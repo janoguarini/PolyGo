@@ -1,0 +1,1763 @@
+{
+ "unit": "b1-u01",
+ "level": "B1",
+ "titleTarget": "Expériences de vie",
+ "strings": [
+  {
+   "id": "4f37915cec",
+   "es": "Experiencias de vida",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Expériences de vie"
+  },
+  {
+   "id": "33c0c12293",
+   "es": "Habla de tus experiencias de vida con el passé composé y sus participios irregulares (j'ai vécu, j'ai connu, j'ai appris, j'ai mis…), pregunta con déjà, responde con ne… jamais o pas encore y di cuántas veces y cuándo pasó.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "0cfbb9b48b",
+   "es": "Puedes hablar de tus experiencias de vida, preguntarle a alguien si alguna vez hizo algo y contar cuándo y cómo pasó.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "eb382f4cb1",
+   "es": "Passé composé ampliado · déjà, jamais, pas encore · une fois, plusieurs fois",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ab457ec9a7",
+   "es": "El passé composé se forma con avoir (o être) en presente + participio. Muchos verbos frecuentes tienen participio irregular: vivre → vécu, connaître → connu, écrire → écrit, apprendre → appris (como prendre → pris), mettre → mis, ouvrir → ouvert, être → été, avoir → eu. Para hablar de experiencias: déjà (ya, alguna vez) va entre el auxiliar y el participio: Tu as déjà goûté la poutine? Para negar: ne… jamais (nunca) y ne… pas encore (todavía no) rodean al auxiliar: je n'ai jamais goûté, je ne suis pas encore allé. El pronombre y (allá) va delante del auxiliar: je n'y suis jamais allé. Para contar las veces: une fois, deux fois, plusieurs fois, pour la première fois. Diferencia importante con el español: en español cambias de tiempo («¿alguna vez has ido?» / «fui en 2023»), pero el francés usa el passé composé en los dos casos: Je suis allé à Montréal plusieurs fois; la première fois, c'était en 2019. Para describir cómo era (la escena), sigue el imparfait: c'était, il faisait.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "de18c4845c",
+   "es": "¿Alguna vez fuiste a Quebec? — No, nunca fui.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tu es déjà allé au Québec? — Non, je n'y suis jamais allé."
+  },
+  {
+   "id": "1abbb61d7a",
+   "es": "Viví dos años en Dakar y aprendí muchas cosas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "J'ai vécu deux ans à Dakar et j'ai appris beaucoup de choses."
+  },
+  {
+   "id": "c61b14f7f8",
+   "es": "Fui a Montreal varias veces; la primera vez fue en 2019.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je suis allée à Montréal plusieurs fois; la première fois, c'était en 2019."
+  },
+  {
+   "id": "64e5ce8ff4",
+   "es": "la experiencia",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "l'expérience"
+  },
+  {
+   "id": "6c53bf1783",
+   "es": "Vivir en el exterior es una linda experiencia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vivre à l'étranger, c'est une belle expérience."
+  },
+  {
+   "id": "2596acd5ff",
+   "es": "por primera vez",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "pour la première fois"
+  },
+  {
+   "id": "d43f962156",
+   "es": "Ayer probé la poutine por primera vez.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hier, j'ai goûté la poutine pour la première fois."
+  },
+  {
+   "id": "0b6396df64",
+   "es": "una vez",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "une fois"
+  },
+  {
+   "id": "f55461182f",
+   "es": "Fui a París una vez, en 2018.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je suis allé à Paris une fois, en 2018."
+  },
+  {
+   "id": "f62c40f81c",
+   "es": "varias veces",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "plusieurs fois"
+  },
+  {
+   "id": "5067c88e91",
+   "es": "Fui a Lyon varias veces.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je suis allée à Lyon plusieurs fois."
+  },
+  {
+   "id": "06fe5f24d6",
+   "es": "en mi vida",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "de ma vie"
+  },
+  {
+   "id": "49a38bead5",
+   "es": "de mi vida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "de ma vie"
+  },
+  {
+   "id": "a4b58538ba",
+   "es": "¡Es el día más lindo de mi vida!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'est le plus beau jour de ma vie!"
+  },
+  {
+   "id": "385d55c7a0",
+   "es": "viví",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "j'ai vécu"
+  },
+  {
+   "id": "fccc6fc900",
+   "es": "he vivido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai vécu"
+  },
+  {
+   "id": "3dc82f03d5",
+   "es": "yo viví",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai vécu"
+  },
+  {
+   "id": "e33c46e446",
+   "es": "Viví dos años en Canadá.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai vécu deux ans au Canada."
+  },
+  {
+   "id": "40c0bd8f0c",
+   "es": "conocí",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "j'ai connu"
+  },
+  {
+   "id": "ac1a00e052",
+   "es": "he conocido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai connu"
+  },
+  {
+   "id": "981bf5db56",
+   "es": "yo conocí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai connu"
+  },
+  {
+   "id": "cef67200cf",
+   "es": "Conocí a mi esposa en la universidad.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "J'ai connu ma femme à l'université."
+  },
+  {
+   "id": "a215264e4b",
+   "es": "escribí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "j'ai écrit"
+  },
+  {
+   "id": "c18b7b3b62",
+   "es": "he escrito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai écrit"
+  },
+  {
+   "id": "ef8b764901",
+   "es": "yo escribí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai écrit"
+  },
+  {
+   "id": "a2ff9eee8d",
+   "es": "Le escribí un mensaje largo a mi hermana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai écrit un long message à ma sœur."
+  },
+  {
+   "id": "89e67b2951",
+   "es": "aprendí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "j'ai appris"
+  },
+  {
+   "id": "98dde139e9",
+   "es": "he aprendido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai appris"
+  },
+  {
+   "id": "7838d79592",
+   "es": "yo aprendí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai appris"
+  },
+  {
+   "id": "eb66d392c1",
+   "es": "Aprendí francés en Lyon.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "J'ai appris le français à Lyon."
+  },
+  {
+   "id": "2d474e0bec",
+   "es": "probé",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "j'ai goûté"
+  },
+  {
+   "id": "5bd6872739",
+   "es": "he probado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai goûté"
+  },
+  {
+   "id": "ca806fb496",
+   "es": "yo probé",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai goûté"
+  },
+  {
+   "id": "aac2b3129d",
+   "es": "En Canadá probé la poutine.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Au Canada, j'ai goûté la poutine."
+  },
+  {
+   "id": "9a6c74f2f1",
+   "es": "abrí",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "j'ai ouvert"
+  },
+  {
+   "id": "a42d77b291",
+   "es": "he abierto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai ouvert"
+  },
+  {
+   "id": "21eba0f408",
+   "es": "yo abrí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai ouvert"
+  },
+  {
+   "id": "ff5d42728e",
+   "es": "Abrí la ventana: ¡hace calor!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai ouvert la fenêtre: il fait chaud!"
+  },
+  {
+   "id": "5e76f29022",
+   "es": "puse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "j'ai mis"
+  },
+  {
+   "id": "36fa1f6325",
+   "es": "he puesto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai mis"
+  },
+  {
+   "id": "3be31a504a",
+   "es": "yo puse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai mis"
+  },
+  {
+   "id": "40f0f69c6e",
+   "es": "Puse mi pasaporte en la maleta.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "J'ai mis mon passeport dans la valise."
+  },
+  {
+   "id": "0a83cc5770",
+   "es": "inolvidable",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "inoubliable"
+  },
+  {
+   "id": "b4659da760",
+   "es": "Fue un viaje inolvidable.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "C'était un voyage inoubliable."
+  },
+  {
+   "id": "ef38baad96",
+   "es": "el idioma",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la langue"
+  },
+  {
+   "id": "04690a674d",
+   "es": "la lengua",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la langue"
+  },
+  {
+   "id": "11df9df612",
+   "es": "¿Cuántos idiomas hablas?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Tu parles combien de langues?"
+  },
+  {
+   "id": "4a27c5ddfd",
+   "es": "el sueño",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le rêve"
+  },
+  {
+   "id": "e34708b1d9",
+   "es": "Mi sueño es vivir en París.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mon rêve, c'est de vivre à Paris."
+  },
+  {
+   "id": "c4bb5e318d",
+   "es": "cumplir un sueño",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "réaliser un rêve"
+  },
+  {
+   "id": "2ac33e20a3",
+   "es": "realizar un sueño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "réaliser un rêve"
+  },
+  {
+   "id": "8a3deecb0a",
+   "es": "Quiero cumplir mi sueño: vivir en Montreal.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je veux réaliser mon rêve: vivre à Montréal."
+  },
+  {
+   "id": "e8cc811629",
+   "es": "me sorprendió",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ça m'a surpris"
+  },
+  {
+   "id": "9d9a11c89e",
+   "es": "eso me sorprendió",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ça m'a surpris"
+  },
+  {
+   "id": "e5b5ee1cef",
+   "es": "El precio me sorprendió: ¡era muy caro!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Le prix m'a surpris: c'était très cher!"
+  },
+  {
+   "id": "f61eefa78a",
+   "es": "Tu as déjà…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0686d8be1c",
+   "es": "Preguntarle a alguien si alguna vez hizo algo y responder con déjà, ne… jamais y pas encore.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6feb1973eb",
+   "es": "Para preguntar por una experiencia, el francés usa el passé composé con déjà (ya, alguna vez) entre el auxiliar y el participio: Tu as déjà goûté la poutine? (¿alguna vez probaste la poutine?). Para responder que no: ne… jamais (nunca) o ne… pas encore (todavía no), que rodean al auxiliar: je n'ai jamais goûté, je ne suis pas encore allée. Con être, el participio concuerda: elle est allée. Vivre (vivir) tiene participio irregular: j'ai vécu. De ma vie (en mi vida) refuerza una experiencia: c'est la plus belle expérience de ma vie. L'expérience es femenino: une belle expérience.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "436862e009",
+   "es": "¿Alguna vez probaste la poutine? — No, nunca.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tu as déjà goûté la poutine? — Non, jamais."
+  },
+  {
+   "id": "2e6b2b6053",
+   "es": "Todavía no fui a Japón.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je ne suis pas encore allée au Japon."
+  },
+  {
+   "id": "04c84e053a",
+   "es": "Preguntas por una experiencia con Tu as déjà… + participio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "841c8a58d3",
+   "es": "Respondes con je n'ai jamais… o je n'ai pas encore…, y usas j'ai vécu y de ma vie.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1b2dc922e1",
+   "es": "¿Qué significa «j'ai goûté»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2dd8634a9d",
+   "es": "me gustó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c8b297bbce",
+   "es": "cociné",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13992b3772",
+   "es": "pregunté",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cea4d11140",
+   "es": "Nunca probé la poutine.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Je n'ai jamais goûté la poutine."
+  },
+  {
+   "id": "4a3d392b67",
+   "es": "Ne… jamais (nunca) rodea al auxiliar: je n'ai jamais goûté. Déjà y souvent no van con ne: «je n'ai déjà goûté» no existe.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "jamais"
+  },
+  {
+   "id": "c1040a4aec",
+   "es": "Viví dos años en Dakar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'ai vécu deux ans à Dakar."
+  },
+  {
+   "id": "e8f1bc9c17",
+   "es": "El participio de vivre es irregular: vécu. Después de j'ai va el participio, no el infinitivo (vivre) ni el presente (habite).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vécu"
+  },
+  {
+   "id": "1d78a2f2aa",
+   "es": "Jamais (nunca) y pas encore (todavía no) se oyen bien distintos; en la frase afirmativa no hay ne.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je n'ai jamais goûté la poutine."
+  },
+  {
+   "id": "ce9c4b521a",
+   "es": "Es la experiencia más linda de mi vida.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C'est la plus belle expérience de ma vie."
+  },
+  {
+   "id": "c36824240a",
+   "es": "En una radio de Lyon, Antoine entrevista a Camille, una viajera de la ciudad.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u1-radio"
+  },
+  {
+   "id": "eee0f2f246",
+   "es": "¿Qué probó Camille en Canadá?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u1-radio"
+  },
+  {
+   "id": "dc49f806dc",
+   "es": "La poutine: papas fritas con queso",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u1-radio"
+  },
+  {
+   "id": "0bbfc4a850",
+   "es": "Un plato de pescado de Dakar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f88b5b181f",
+   "es": "Nada: no le gusta la comida rara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3d8098d6a",
+   "es": "Comida japonesa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ada64b33ee",
+   "es": "Camille dice «Au Canada, j'ai goûté la poutine: des frites avec du fromage. J'ai adoré!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u1-radio"
+  },
+  {
+   "id": "b34c41a411",
+   "es": "¿A qué país todavía no fue Camille?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u1-radio"
+  },
+  {
+   "id": "ccbac7d75a",
+   "es": "A Japón, pero va a ir el año que viene",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u1-radio"
+  },
+  {
+   "id": "06b50b2764",
+   "es": "A Canadá, porque hace mucho frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3cc7c6b3f8",
+   "es": "A Senegal, porque le da miedo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7ebe3750f",
+   "es": "A Francia, aunque vive en Lyon",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3fbcd5d399",
+   "es": "A la pregunta «Il y a un pays où vous n'êtes jamais allée?», Camille responde «Je ne suis pas encore allée au Japon, mais j'irai l'année prochaine!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u1-radio"
+  },
+  {
+   "id": "cb4cb27f9b",
+   "es": "Responde sobre ti con «Oui, j'ai vécu…» o «Non, je n'ai jamais vécu…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu as déjà vécu à l'étranger?"
+  },
+  {
+   "id": "de28cb160b",
+   "es": "Connu, appris, écrit",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "efadb7975a",
+   "es": "Usar los participios irregulares connu, appris y écrit para contar lo que conociste, aprendiste y escribiste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f7b29c1425",
+   "es": "Muchos verbos frecuentes tienen participio irregular y conviene aprenderlos con j'ai: connaître → j'ai connu, apprendre → j'ai appris (como prendre → pris), écrire → j'ai écrit, vivre → j'ai vécu. Connaître en passé composé es «conocer por primera vez»: j'ai connu ma femme à Lyon (conocí a mi esposa en Lyon). Ojo: en francés no hay «a» delante de la persona. Apprendre à + infinitivo es «aprender a»: j'ai appris à danser. La langue es el idioma (y también la lengua del cuerpo); es femenino: une langue, trois langues.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "61d0cd8b35",
+   "es": "Conocí a Lucas en la universidad.",
+   "kinds": [
+    "example"
+   ],
+   "target": "J'ai connu Lucas à l'université."
+  },
+  {
+   "id": "98b6ec84bb",
+   "es": "Usas los participios irregulares connu, appris, écrit y vécu.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7cca6d5dfe",
+   "es": "Dices qué idiomas aprendiste con j'ai appris y la langue, y usas apprendre à + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dfecbe30c8",
+   "es": "¿Qué significa «j'ai appris»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6fdca6b4da",
+   "es": "enseñé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "742f88b6e3",
+   "es": "Conocer a alguien por primera vez es connaître en passé composé: j'ai connu. «J'ai écrit ma femme» o «j'ai appris ma femme» no tienen sentido.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "connu"
+  },
+  {
+   "id": "e3f1abc687",
+   "es": "Aprendí a bailar en París.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'ai appris à danser à Paris."
+  },
+  {
+   "id": "c1c79f0292",
+   "es": "Como en español, se aprende «a» hacer algo: apprendre à + infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "à"
+  },
+  {
+   "id": "0df41e4542",
+   "es": "Se hablan idiomas: des langues. Pays (países) y villes (ciudades) no se hablan.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "langues"
+  },
+  {
+   "id": "14e78afb87",
+   "es": "Ayer le escribí un mensaje largo a mi mamá.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hier, j'ai écrit un long message à ma mère."
+  },
+  {
+   "id": "acde386120",
+   "es": "El participio de écrire es écrit (la t final no se pronuncia). Después de j'ai no van el infinitivo écrire ni el presente écris.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "écrit"
+  },
+  {
+   "id": "448fd02f7f",
+   "es": "¿Cuánto tiempo vivió Camille en Canadá?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u1-radio"
+  },
+  {
+   "id": "bf1cf74386",
+   "es": "Dos años",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u1-radio"
+  },
+  {
+   "id": "95917176cc",
+   "es": "Un año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c423a6926",
+   "es": "Veinticinco años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "991fb23a8b",
+   "es": "Nunca vivió allá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "144cc2d720",
+   "es": "Camille dice «J'ai vécu deux ans au Canada et un an au Sénégal». Veinticinco es el número de países que visitó.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u1-radio"
+  },
+  {
+   "id": "2a60ed78a4",
+   "es": "Aprendí francés en la escuela.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'ai appris le français à l'école."
+  },
+  {
+   "id": "ea56af9d4f",
+   "es": "Responde con «J'ai appris…» y un número de idiomas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu as appris combien de langues?"
+  },
+  {
+   "id": "3fc5f8dd2a",
+   "es": "Ouvert, mis, été, eu",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "48e8e01e15",
+   "es": "Contar lo que abriste o pusiste, usar j'ai été y j'ai eu, y decir qué te sorprendió.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "039eb20f69",
+   "es": "Más participios irregulares: ouvrir → j'ai ouvert, mettre → j'ai mis. Los auxiliares también tienen participio: être → j'ai été (fui, estuve) y avoir → j'ai eu (tuve): j'ai été malade, j'ai eu peur. Ojo: el passé composé de être se forma con avoir (j'ai été, nunca «je suis été»). Ça m'a surpris es «me sorprendió»: lo que sorprende es el sujeto, como en español. En plural: les prix m'ont surpris (los precios me sorprendieron). La pronunciación de eu es como la u francesa: j'ai eu suena «yé u».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9587455657",
+   "es": "Usas j'ai ouvert, j'ai mis, j'ai été y j'ai eu.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "40b64b4099",
+   "es": "Dices lo que te sorprendió con ça m'a surpris (y m'ont surpris en plural).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "55109b644b",
+   "es": "¿Qué significa «ça m'a surpris»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5d42adc949",
+   "es": "me asustó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "820ff1e955",
+   "es": "me olvidé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "72c137feca",
+   "es": "Mi hermana abrió un pequeño café en Lille.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ma sœur a ouvert un petit café à Lille."
+  },
+  {
+   "id": "77f9889194",
+   "es": "El participio de ouvrir es ouvert. Después de a va el participio, no el infinitivo; y un café no se aprende.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ouvert"
+  },
+  {
+   "id": "ab32f1efc7",
+   "es": "Fue una linda experiencia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ça a été une belle expérience."
+  },
+  {
+   "id": "b813e3dac1",
+   "es": "El participio de être es été y su auxiliar es avoir: ça a été (fue). Eu es el participio de avoir (tener).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "été"
+  },
+  {
+   "id": "be931d9634",
+   "es": "Los precios me sorprendieron.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Les prix m'ont surpris."
+  },
+  {
+   "id": "f65b2d0adf",
+   "es": "Lo que sorprende es el sujeto: les prix es plural, así que el auxiliar es ont (m'ont surpris), como «me sorprendieron». Surprendre lleva avoir, no être.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ont"
+  },
+  {
+   "id": "1d4844acfd",
+   "es": "J'ai ouvert (abrí) tiene una sílaba más que j'ouvre (abro); fermé es lo contrario: cerré.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'ai ouvert la fenêtre."
+  },
+  {
+   "id": "2e931e3f7f",
+   "es": "Manon cumple treinta años y publica una lista de lo que hizo hasta ahora.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u1-liste"
+  },
+  {
+   "id": "b83f1cb7cd",
+   "es": "¿Qué escribió Manon?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u1-liste"
+  },
+  {
+   "id": "31828ff1b2",
+   "es": "Un libro de cocina que nadie compró",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u1-liste"
+  },
+  {
+   "id": "a2ebd92fe4",
+   "es": "Una guía de viaje de Montreal",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d698af49c",
+   "es": "Un mensaje a su hermana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b6e1f435f",
+   "es": "Una novela sobre Lille",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e67dc24bee",
+   "es": "Manon escribe «J'ai écrit un livre de cuisine, mais personne ne l'a acheté!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u1-liste"
+  },
+  {
+   "id": "a143d23048",
+   "es": "¿Qué abrió Manon con su hermana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u1-liste"
+  },
+  {
+   "id": "54f563fc19",
+   "es": "Un pequeño café en Lille",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u1-liste"
+  },
+  {
+   "id": "ad3447e345",
+   "es": "Una librería en Nantes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e9729e8b96",
+   "es": "Un restaurante en Montreal",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fec1c974a7",
+   "es": "Una escuela de idiomas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6059e36fb5",
+   "es": "Manon escribe «J'ai ouvert un petit café à Lille avec ma sœur».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u1-liste"
+  },
+  {
+   "id": "b0d32a7571",
+   "es": "Me sorprendió: ¡era muy caro!",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ça m'a surpris: c'était très cher!"
+  },
+  {
+   "id": "e7600597ce",
+   "es": "¿Dónde pusiste las llaves? Responde que las pusiste sobre la mesa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Où est-ce que tu as mis les clés?"
+  },
+  {
+   "id": "c152c6fd35",
+   "es": "Une fois, plusieurs fois",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1707869cd2",
+   "es": "Decir cuántas veces hiciste algo y cuándo pasó, siempre con el passé composé.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b443fd4c21",
+   "es": "Para contar las veces: une fois (una vez), deux fois, plusieurs fois (varias veces), pour la première fois (por primera vez); fois es femenino: la première fois. Plusieurs no cambia y su s suena como z delante de vocal. Diferencia con el español: en español dices «he ido varias veces» pero «fui en 2019»; el francés usa el passé composé en los dos casos: je suis allé à Lyon plusieurs fois; j'y suis allé en 2019. Para describir cómo era, el imparfait: la première fois, c'était en 2019; il faisait froid. Inoubliable (inolvidable) es igual en masculino y femenino: un voyage inoubliable, une expérience inoubliable.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3278b912f3",
+   "es": "Vine varias veces. La primera vez fue en 2019.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je suis venue plusieurs fois. La première fois, c'était en 2019."
+  },
+  {
+   "id": "5442a8fd63",
+   "es": "Dices cuántas veces con une fois, plusieurs fois y pour la première fois.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7757ea0cf2",
+   "es": "Cuentas cuándo pasó con el passé composé, y describes con inoubliable.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c866d1e6a8",
+   "es": "¿Qué significa «plusieurs fois»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d587ef1a1a",
+   "es": "muchas cosas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "70be658ecd",
+   "es": "Fui a Montreal varias veces: en 2019, en 2021 y en 2023.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je suis allée à Montréal plusieurs fois: en 2019, en 2021 et en 2023."
+  },
+  {
+   "id": "518ffcb8bf",
+   "es": "Fue tres veces, así que son plusieurs fois (varias veces). Une fois es una sola vez.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "plusieurs"
+  },
+  {
+   "id": "99ed08674f",
+   "es": "Probé la bouillabaisse por primera vez.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'ai goûté la bouillabaisse pour la première fois."
+  },
+  {
+   "id": "b81297b580",
+   "es": "Fois es femenino, así que es la première fois (premier es masculino).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "première"
+  },
+  {
+   "id": "5fa6bc3881",
+   "es": "Hace falta un adjetivo: inoubliable (inolvidable). Jamais y déjà son adverbios y no describen el viaje.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "inoubliable"
+  },
+  {
+   "id": "20a5574a3f",
+   "es": "En una fiesta en Montreal, Félix conoce a Lucie, una estudiante de Burdeos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u1-fete"
+  },
+  {
+   "id": "48e556d153",
+   "es": "Félix",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u1-fete"
+  },
+  {
+   "id": "9181c13751",
+   "es": "Lucie",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u1-fete"
+  },
+  {
+   "id": "390194a7fe",
+   "es": "¿Es la primera vez que Lucie va a Montreal?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u1-fete"
+  },
+  {
+   "id": "78bda3b647",
+   "es": "No, fue varias veces; la primera fue en 2019",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u1-fete"
+  },
+  {
+   "id": "82431d0d06",
+   "es": "Sí, llegó esta semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "712d671d0d",
+   "es": "Sí, vino con su universidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d840f7dcb2",
+   "es": "No, vive en Montreal desde 2019",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3bf70d0850",
+   "es": "Lucie responde «Non, je suis venue plusieurs fois. La première fois, c'était en 2019, avec mon université».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u1-fete"
+  },
+  {
+   "id": "e9434eaeac",
+   "es": "¿Qué le sorprendió a Lucie en Montreal?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u1-fete"
+  },
+  {
+   "id": "ae714ed079",
+   "es": "El frío del invierno",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u1-fete"
+  },
+  {
+   "id": "7379c623cc",
+   "es": "La poutine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ad4825339",
+   "es": "Un partido de hockey",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d313e1c6c9",
+   "es": "La gente de la fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "567ba13d96",
+   "es": "Félix le pregunta «Et tu as connu l'hiver de Montréal?» y Lucie dice «il faisait moins trente. Ça m'a surpris!». La poutine no le gustó y todavía no vio hockey.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u1-fete"
+  },
+  {
+   "id": "2c67a25cba",
+   "es": "Fui a Lyon varias veces. La primera vez fue en 2020.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je suis allé à Lyon plusieurs fois. La première fois, c'était en 2020."
+  },
+  {
+   "id": "903b5b7766",
+   "es": "¿Alguna vez tomaste el avión? Responde con «une fois», «plusieurs fois» o «jamais».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu as déjà pris l'avion?"
+  },
+  {
+   "id": "0240a4269a",
+   "es": "Réaliser un rêve",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0ca2e305f3",
+   "es": "Hablar de tus sueños y de las experiencias que te marcaron, combinando todo lo de la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9fccd082be",
+   "es": "Le rêve es el sueño que deseas (tener sueño, en cambio, es avoir sommeil). Para decir cuál es: mon rêve, c'est de + infinitivo (mi sueño es…). Réaliser un rêve es «cumplir un sueño»: j'ai réalisé mon rêve. Ahora combina todo: el passé composé para tus experiencias y para decir cuándo pasaron (j'ai vécu, j'ai appris, je suis allé en 2022), déjà / jamais / pas encore, las veces (une fois, plusieurs fois) y lo que sentiste (ça m'a surpris, c'était inoubliable).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cfb6227dff",
+   "es": "El año pasado cumplí mi sueño: vi el mar.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "L'année dernière, j'ai réalisé mon rêve: j'ai vu la mer."
+  },
+  {
+   "id": "1ecef0ea38",
+   "es": "Hablas de tus sueños con le rêve, mon rêve, c'est de… y réaliser un rêve.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a12e5cc00e",
+   "es": "Cuentas tus experiencias con el passé composé, las veces y lo que sentiste.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cf9f4398e2",
+   "es": "¿Qué significa «réaliser un rêve»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f1c8e0ae0b",
+   "es": "tener un sueño",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "822c8991da",
+   "es": "dormir bien",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "235f42886f",
+   "es": "olvidar un sueño",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98d840b2a6",
+   "es": "Mon rêve, c'est de + infinitivo: mi sueño es… Langue y fois son femeninos (ma langue, une fois) y no tienen sentido aquí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "rêve"
+  },
+  {
+   "id": "a946a008c8",
+   "es": "Cumplir un sueño es réaliser un rêve; en passé composé: j'ai réalisé. Después de j'ai no va el infinitivo, y un sueño no se «pone» (mis).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "réalisé"
+  },
+  {
+   "id": "eb5470514a",
+   "es": "Vivre (vivir) y venir (venir) suenan distinto; c'était es el pasado de c'est.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Mon rêve, c'est de vivre à Montréal."
+  },
+  {
+   "id": "48477f0b76",
+   "es": "¿Qué todavía no aprendió Manon?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u1-liste"
+  },
+  {
+   "id": "23e76b3dd6",
+   "es": "A bailar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u1-liste"
+  },
+  {
+   "id": "9d7e53a739",
+   "es": "A cocinar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b3b06f6aee",
+   "es": "A hablar inglés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0dc58f8172",
+   "es": "A viajar sola",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c17e34ccfb",
+   "es": "Manon escribe «Mais je n'ai pas encore appris à danser!». Pas encore es «todavía no».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u1-liste"
+  },
+  {
+   "id": "c623eada22",
+   "es": "Jade le escribe a su amiga Inès durante un viaje a Marsella.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u1-courriel"
+  },
+  {
+   "id": "5223b79908",
+   "es": "¿Qué le sorprendió a Jade de la bouillabaisse?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u1-courriel"
+  },
+  {
+   "id": "5068dc632f",
+   "es": "Que es una sopa de pescado muy cara",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u1-courriel"
+  },
+  {
+   "id": "86dc518841",
+   "es": "Que es muy barata en Marsella",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e33d41ec5",
+   "es": "Que no tiene pescado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7cb1fb7695",
+   "es": "Que ya la probó varias veces",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "353d125299",
+   "es": "Jade escribe «j'ai goûté la bouillabaisse pour la première fois. Ça m'a surpris: c'est une soupe de poisson, mais elle est très chère!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u1-courriel"
+  },
+  {
+   "id": "4ce82b9b60",
+   "es": "¿Qué hizo Jade con sus fotos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u1-courriel"
+  },
+  {
+   "id": "cf52e5d69b",
+   "es": "Las puso en línea",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u1-courriel"
+  },
+  {
+   "id": "4997532a18",
+   "es": "Se las mandó a su mamá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "03f84189cb",
+   "es": "Las borró",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8a302f50be",
+   "es": "Todavía no sacó ninguna",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c68d09ffc",
+   "es": "Jade escribe «J'ai mis beaucoup de photos en ligne, tu les as vues?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u1-courriel"
+  },
+  {
+   "id": "3ceff3fb0f",
+   "es": "El año pasado cumplí un sueño: aprendí a bailar.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "L'année dernière, j'ai réalisé un rêve: j'ai appris à danser."
+  },
+  {
+   "id": "efaab42833",
+   "es": "¿Cuál es tu sueño? Responde con «Mon rêve, c'est de…» + infinitivo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quel est ton rêve?"
+  },
+  {
+   "id": "73af4a711d",
+   "es": "Una experiencia inolvidable",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "417ec6b79c",
+   "es": "Cuenta una experiencia inolvidable (real o inventada): dónde y cuándo pasó, qué hiciste por primera vez y qué te sorprendió. Usa el passé composé con participios como vécu, appris o goûté, una marca de experiencia (déjà, jamais, une fois, plusieurs fois…) y una marca de tiempo (en 2022, il y a deux ans, l'année dernière…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "da49c0d65d",
+   "es": "el desierto",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "le désert"
+  },
+  {
+   "id": "6e8ab5c423",
+   "es": "guiso senegalés con salsa de maní",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "le mafé"
+  },
+  {
+   "id": "3eb6cf1581",
+   "es": "idioma de Senegal",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "le wolof"
+  },
+  {
+   "id": "d15adc29d2",
+   "es": "Usas el passé composé (j'ai vécu, j'ai appris, je suis allé…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "91af92d13f",
+   "es": "Usas déjà, jamais, pas encore, une fois, plusieurs fois o pour la première fois",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e57ce015d5",
+   "es": "Dices cuándo pasó (en 2022, il y a deux ans, l'année dernière, en juillet…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3890f476b1",
+   "es": "Escribes al menos 5 oraciones",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0e06a37ebf",
+   "es": "Uso el passé composé con participios irregulares (j'ai vécu, j'ai appris, j'ai été…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "c394f95077",
+   "es": "Digo cuándo pasó (en 2022, il y a deux ans) sin cambiar de tiempo, como hace el francés.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "a65c94c808",
+   "es": "Digo cuántas veces y cómo me sentí: pour la première fois, ça m'a surpris, c'était inoubliable.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.b1-u1-radio": {
+   "setting": "En una radio de Lyon, Antoine entrevista a Camille, una viajera de la ciudad.",
+   "lines": [
+    "Antoine: Bonjour à tous! Aujourd'hui, nous sommes avec Camille, une voyageuse de Lyon. Camille, vous avez visité combien de pays?",
+    "Camille: Vingt-cinq, je pense. J'ai vécu deux ans au Canada et un an au Sénégal.",
+    "Antoine: Quelle a été la plus belle expérience de votre vie?",
+    "Camille: Au Sénégal, j'ai vécu avec une famille de Dakar. C'était la plus belle expérience de ma vie!",
+    "Antoine: Et la cuisine? Vous avez déjà goûté quelque chose de très bizarre?",
+    "Camille: Oui! Au Canada, j'ai goûté la poutine: des frites avec du fromage. J'ai adoré!",
+    "Antoine: Il y a un pays où vous n'êtes jamais allée?",
+    "Camille: Je ne suis pas encore allée au Japon, mais j'irai l'année prochaine!"
+   ]
+  },
+  "fr.stim.b1-u1-liste": {
+   "setting": "Manon cumple treinta años y publica una lista de lo que hizo hasta ahora.",
+   "lines": [
+    "Samedi, c'est mon anniversaire: 30 ans! Voici ce que j'ai fait avant 30 ans.",
+    "J'ai vécu dans trois villes: Nantes, Lille et Montréal.",
+    "J'ai écrit un livre de cuisine, mais personne ne l'a acheté!",
+    "J'ai appris trois langues: l'anglais, l'espagnol et l'italien.",
+    "J'ai ouvert un petit café à Lille avec ma sœur.",
+    "Je n'ai jamais eu peur de partir.",
+    "Mais je n'ai pas encore appris à danser! Et vous? Qu'est-ce que vous avez fait avant 30 ans?"
+   ]
+  },
+  "fr.stim.b1-u1-fete": {
+   "setting": "En una fiesta en Montreal, Félix conoce a Lucie, una estudiante de Burdeos.",
+   "lines": [
+    "Félix: Salut, moi c'est Félix. C'est la première fois que tu viens à Montréal?",
+    "Lucie: Non, je suis venue plusieurs fois. La première fois, c'était en 2019, avec mon université.",
+    "Félix: Et tu as déjà goûté la poutine?",
+    "Lucie: Oui, une fois, mais je n'ai pas aimé. Et je n'ai jamais vu de match de hockey!",
+    "Félix: Moi, j'en ai vu plusieurs! Si tu veux, on y va ensemble samedi.",
+    "Lucie: Avec plaisir! Ici, j'ai connu des gens très sympas.",
+    "Félix: Et tu as connu l'hiver de Montréal?",
+    "Lucie: Oui, en janvier 2019: il faisait moins trente. Ça m'a surpris!"
+   ]
+  },
+  "fr.stim.b1-u1-courriel": {
+   "setting": "Jade le escribe a su amiga Inès durante un viaje a Marsella.",
+   "lines": [
+    "Chère Inès,",
+    "Je t'écris depuis Marseille. Ce voyage est inoubliable!",
+    "Je suis arrivée lundi. Mardi, je suis allée aux Calanques: la mer est très belle.",
+    "Hier, j'ai goûté la bouillabaisse pour la première fois. Ça m'a surpris: c'est une soupe de poisson, mais elle est très chère!",
+    "J'ai mis beaucoup de photos en ligne, tu les as vues?",
+    "Tu es venue ici en 2022, non? Qu'est-ce que tu as préféré?",
+    "Je vais rentrer à Paris dimanche. Bises!"
+   ]
+  }
+ }
+}

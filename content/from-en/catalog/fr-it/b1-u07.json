@@ -1,0 +1,1648 @@
+{
+ "unit": "b1-u07",
+ "level": "B1",
+ "titleTarget": "Santé et bien-être",
+ "strings": [
+  {
+   "id": "ef55601469",
+   "es": "Aconsejar con el condicional (à ta place, tu ferais mieux de, ce serait mieux de), hablar de la dieta, el ejercicio, el sueño y el estrés, y reaccionar a lo que cuenta otra persona con je suis content que y j'ai peur que + subjonctif. Plus… plus y de plus en plus.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "f593e34742",
+   "es": "Puedes dar y pedir consejos de salud, hablar del estrés y de hábitos sanos, decir que cuanto más haces algo mejor (o peor) te sientes y reaccionar con emoción a lo que te cuenta otra persona.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "8e2f2a9165",
+   "es": "Consejos con el condicional · je suis content que / j'ai peur que + subjonctif · plus… plus",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "32a6f997f9",
+   "es": "Para aconsejar ya conoces tu devrais + infinitivo. Para ponerte en el lugar del otro se dice à ta place (con vous, à votre place) y después el condicional: à ta place, je dormirais. El condicional se forma con la raíz del futuro y las terminaciones del imparfait: je dormirais, je parlerais, je ferais, j'irais. Un consejo más directo: tu ferais mieux de + infinitivo (más te vale, mejor deberías): tu ferais mieux de rester au lit. Y ce serait mieux de + infinitivo (sería mejor): ce serait mieux de marcher un peu. Ojo: aquí «mejor» es mieux (adverbio), nunca meilleur. Con los verbos de sentimiento (je suis content que, j'ai peur que), si la otra persona hace la acción, el verbo va en subjonctif, como con je veux que (U5): je suis content que tu ailles mieux, j'ai peur que tu sois malade, j'ai peur que tu ne dormes pas assez. Si el sujeto es el mismo, de + infinitivo: je suis content de faire du sport. Para decir que dos cosas crecen juntas: plus…, plus… sin artículo (cuanto más…, más…): plus je médite, plus je suis calme. Con bien, plus…, mieux…: plus je dors, mieux je me sens. De plus en plus es «cada vez más»: j'ai de plus en plus de stress.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "c27b094f7c",
+   "es": "En tu lugar, dormiría un poco más.",
+   "kinds": [
+    "example"
+   ],
+   "target": "À ta place, je dormirais un peu plus."
+  },
+  {
+   "id": "048a51cc48",
+   "es": "Temo que no duermas lo suficiente.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "J'ai peur que tu ne dormes pas assez."
+  },
+  {
+   "id": "9e5a95fea1",
+   "es": "Cuanto más duermo, mejor me siento.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Plus je dors, mieux je me sens."
+  },
+  {
+   "id": "160245fd9b",
+   "es": "en tu lugar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "à ta place"
+  },
+  {
+   "id": "c51b47ddff",
+   "es": "yo que tú",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "à ta place"
+  },
+  {
+   "id": "f5391a1800",
+   "es": "yo en tu lugar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "à ta place"
+  },
+  {
+   "id": "cc657ec390",
+   "es": "¿Estás agotado? En tu lugar, dormiría un poco.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tu es épuisé? À ta place, je dormirais un peu."
+  },
+  {
+   "id": "266164402c",
+   "es": "más te vale",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "tu ferais mieux de"
+  },
+  {
+   "id": "35228ef973",
+   "es": "mejor deberías",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tu ferais mieux de"
+  },
+  {
+   "id": "482887fde5",
+   "es": "harías mejor en",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tu ferais mieux de"
+  },
+  {
+   "id": "2742904a98",
+   "es": "Tienes fiebre: más te vale quedarte en la cama.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu as de la fièvre: tu ferais mieux de rester au lit."
+  },
+  {
+   "id": "e1f8658416",
+   "es": "me alegra que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je suis content que"
+  },
+  {
+   "id": "1301e00245",
+   "es": "me alegro de que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je suis content que"
+  },
+  {
+   "id": "95a43ee732",
+   "es": "estoy contento de que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je suis content que"
+  },
+  {
+   "id": "3c9ced692e",
+   "es": "Me alegra que estés mejor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Je suis content que tu ailles mieux."
+  },
+  {
+   "id": "c2efd0fa4b",
+   "es": "temo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "j'ai peur que"
+  },
+  {
+   "id": "5f67b845c0",
+   "es": "tengo miedo de que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai peur que"
+  },
+  {
+   "id": "561f64c937",
+   "es": "me da miedo que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'ai peur que"
+  },
+  {
+   "id": "a917a204e4",
+   "es": "Temo que estés enfermo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "J'ai peur que tu sois malade."
+  },
+  {
+   "id": "0bae2efa87",
+   "es": "me preocupa",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ça m'inquiète"
+  },
+  {
+   "id": "0781723c67",
+   "es": "eso me preocupa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ça m'inquiète"
+  },
+  {
+   "id": "85d9651f68",
+   "es": "No duermes lo suficiente, y eso me preocupa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu ne dors pas assez, et ça m'inquiète."
+  },
+  {
+   "id": "3958118122",
+   "es": "la salud",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la santé"
+  },
+  {
+   "id": "933531beed",
+   "es": "Fumar es malo para la salud.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Fumer, c'est mauvais pour la santé."
+  },
+  {
+   "id": "c9255b1f37",
+   "es": "el estrés",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le stress"
+  },
+  {
+   "id": "292942273b",
+   "es": "Tengo mucho estrés en el trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai beaucoup de stress au travail."
+  },
+  {
+   "id": "bea9e0abea",
+   "es": "la dieta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le régime"
+  },
+  {
+   "id": "51f0be9213",
+   "es": "el régimen",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le régime"
+  },
+  {
+   "id": "92f5190a61",
+   "es": "Mi dieta tiene muchas verduras y poca carne.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon régime a beaucoup de légumes et peu de viande."
+  },
+  {
+   "id": "b278a37566",
+   "es": "sano",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sain"
+  },
+  {
+   "id": "20e2034241",
+   "es": "saludable",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sain"
+  },
+  {
+   "id": "617bdf4297",
+   "es": "Quisiera una vida más sana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je voudrais une vie plus saine."
+  },
+  {
+   "id": "07d8c7d6e2",
+   "es": "el ejercicio",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "l'exercice"
+  },
+  {
+   "id": "72160b7f05",
+   "es": "Hago ejercicio tres veces por semana.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je fais de l'exercice trois fois par semaine."
+  },
+  {
+   "id": "aeba90d907",
+   "es": "cuidarse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "prendre soin de soi"
+  },
+  {
+   "id": "4dee7a0bbc",
+   "es": "cuidar de uno mismo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prendre soin de soi"
+  },
+  {
+   "id": "405bd0bb27",
+   "es": "Cuando uno tiene estrés, hay que cuidarse.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quand on a du stress, il faut prendre soin de soi."
+  },
+  {
+   "id": "a021e1c974",
+   "es": "adelgazar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "maigrir"
+  },
+  {
+   "id": "e04f59f2bc",
+   "es": "bajar de peso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "maigrir"
+  },
+  {
+   "id": "f4d51e4233",
+   "es": "Mi papá quiere adelgazar antes del verano.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mon père veut maigrir avant l'été."
+  },
+  {
+   "id": "7caabcdefa",
+   "es": "fumar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "fumer"
+  },
+  {
+   "id": "9cc2311840",
+   "es": "No hay que fumar en el hospital.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il ne faut pas fumer à l'hôpital."
+  },
+  {
+   "id": "5cef572862",
+   "es": "agotado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "épuisé"
+  },
+  {
+   "id": "f089aec291",
+   "es": "exhausto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "épuisé"
+  },
+  {
+   "id": "d52ecf1f3f",
+   "es": "Trabajo doce horas por día y estoy agotado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je travaille douze heures par jour et je suis épuisé."
+  },
+  {
+   "id": "aafcc3672f",
+   "es": "el bienestar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le bien-être"
+  },
+  {
+   "id": "3bb7cc8058",
+   "es": "Para mi bienestar, hago deporte y medito.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Pour mon bien-être, je fais du sport et je médite."
+  },
+  {
+   "id": "3a34598f4e",
+   "es": "cuanto más… más",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "plus… plus"
+  },
+  {
+   "id": "b719b5cc1c",
+   "es": "Cuanto más duermo, más en forma estoy.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Plus je dors, plus je suis en forme."
+  },
+  {
+   "id": "9618ca0067",
+   "es": "meditar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "méditer"
+  },
+  {
+   "id": "05164b0b06",
+   "es": "Me gusta meditar por la mañana, antes del trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'aime méditer le matin, avant le travail."
+  },
+  {
+   "id": "61a151e49a",
+   "es": "À ta place, je dormirais",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2250a005e2",
+   "es": "Aconsejar con à ta place, tu ferais mieux de y ce serait mieux de.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "db2abe161d",
+   "es": "Ya aconsejas con tu devrais + infinitivo. Para ponerte en el lugar del otro, el francés dice à ta place (en tu lugar; con vous, à votre place) y después un verbo en condicional: à ta place, je dormirais. El condicional es la raíz del futuro + -ais: dormir → je dormirais, parler → je parlerais, faire → je ferais. Tu ferais mieux de + infinitivo (más te vale) es un consejo más directo. Ce serait mieux de + infinitivo es «sería mejor». En los dos casos «mejor» es mieux, nunca meilleur.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b715d4e61f",
+   "es": "Más te vale quedarte en la cama.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tu ferais mieux de rester au lit."
+  },
+  {
+   "id": "d43ee82e0e",
+   "es": "Aconsejas con à ta place + un verbo en condicional (-rais).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "050b18bb55",
+   "es": "Das un consejo más directo con tu ferais mieux de y ce serait mieux de + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4e41b90fb5",
+   "es": "¿Qué significa «à ta place»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d6f227300c",
+   "es": "en tu opinión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79bc7aab65",
+   "es": "a tu lado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7b263feb27",
+   "es": "Después de à ta place el verbo va en condicional: dormir → je dormirais (dormiría). Dors es presente, dormais es imparfait y dormir es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dormirais"
+  },
+  {
+   "id": "5efd1d026e",
+   "es": "¿Qué significa «épuisé»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "36a4566e70",
+   "es": "En je parlerais se oye una sílaba más (par-le-rais) que en je parle: es el condicional del consejo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "À ta place, je parlerais avec le médecin."
+  },
+  {
+   "id": "b2fa210562",
+   "es": "¿Tienes fiebre? Más te vale quedarte en la cama.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu as de la fièvre? Tu ferais mieux de rester au lit."
+  },
+  {
+   "id": "338c9b86cf",
+   "es": "Después de tu ferais mieux de va siempre un infinitivo: rester. Restes es el presente y resté, el participio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "rester"
+  },
+  {
+   "id": "4d67b776e2",
+   "es": "Sería mejor comer en casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ce serait mieux de manger à la maison."
+  },
+  {
+   "id": "7c80718357",
+   "es": "Ce serait mieux de + infinitivo: «mejor» como adverbio es mieux. Meilleur es adjetivo (un meilleur médecin) y no puede ir aquí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mieux"
+  },
+  {
+   "id": "59b073a379",
+   "es": "Más te vale quedarte en casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu ferais mieux de rester à la maison."
+  },
+  {
+   "id": "83fdf33845",
+   "es": "En tu lugar, hablaría con el médico.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "À ta place, je parlerais avec le médecin."
+  },
+  {
+   "id": "f2d9752592",
+   "es": "Tu amigo está agotado. Aconséjale con «À ta place…» y el condicional de dormir.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je suis épuisé. Qu'est-ce que je fais?"
+  },
+  {
+   "id": "eb58cfb02e",
+   "es": "Un régime sain",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3797286030",
+   "es": "Hablar de la dieta, el ejercicio, el peso y el cigarrillo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "da3948985c",
+   "es": "Le régime es lo que comes habitualmente y también la dieta para adelgazar (faire un régime, hacer dieta). Sain es sano y concuerda como cualquier adjetivo: une vie saine. Ojo: hacer ejercicio lleva partitivo en francés: faire de l'exercice. Maigrir (adelgazar) se conjuga como finir: je maigris, j'ai maigri. Fumer es regular: je fume, tu fumes; dejar de fumar es arrêter de fumer.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fe42571e1c",
+   "es": "Hablas de tu dieta y dices que haces ejercicio con faire de l'exercice.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e7fde44fc8",
+   "es": "Dices que alguien quiere adelgazar o que dejó de fumar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5032e48558",
+   "es": "Hacer ejercicio es faire de l'exercice, con partitivo (como faire du sport). En español no lleva artículo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "f7d82847dc",
+   "es": "Mathieu va a la consulta de Sylvie, su nutricionista en Montpellier. Se tratan de vous.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u7-nutritionniste"
+  },
+  {
+   "id": "444c1929a1",
+   "es": "Sylvie",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u7-nutritionniste"
+  },
+  {
+   "id": "f5e088d298",
+   "es": "Mathieu",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u7-nutritionniste"
+  },
+  {
+   "id": "f4b34978e0",
+   "es": "¿Qué hace todavía Mathieu que no es sano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u7-nutritionniste"
+  },
+  {
+   "id": "4815e81a2a",
+   "es": "Toma refresco todos los días.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u7-nutritionniste"
+  },
+  {
+   "id": "429840cbc4",
+   "es": "Come demasiada carne.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b5374f20a",
+   "es": "Fuma después del trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2926baee9",
+   "es": "No come verduras.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f4ebb397e",
+   "es": "Mathieu dice «je bois encore du soda tous les jours» y Sylvie responde «Le soda, ce n'est pas du tout sain».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u7-nutritionniste"
+  },
+  {
+   "id": "5e244dd76a",
+   "es": "¿Por qué Mathieu no hace ejercicio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u7-nutritionniste"
+  },
+  {
+   "id": "23c45b0aaa",
+   "es": "Vuelve del trabajo agotado y no tiene tiempo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u7-nutritionniste"
+  },
+  {
+   "id": "28d97d6c37",
+   "es": "No le gusta el deporte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "151f54d46b",
+   "es": "Le duele la espalda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "199d713fde",
+   "es": "Trabaja por la mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "04176db5ea",
+   "es": "Dice «je rentre du travail épuisé et je n'ai pas le temps».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u7-nutritionniste"
+  },
+  {
+   "id": "055c5db8ef",
+   "es": "¿Qué le aconseja Sylvie sobre la carne?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u7-nutritionniste"
+  },
+  {
+   "id": "d0941327a4",
+   "es": "Comer más pescado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u7-nutritionniste"
+  },
+  {
+   "id": "2f1646c50e",
+   "es": "No comer nada de carne.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16f83ddd69",
+   "es": "Comer carne todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "173b741926",
+   "es": "Comer más verduras con la carne.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a114442f22",
+   "es": "Sylvie dice «Oui, mais pas trop. Vous feriez mieux de manger plus de poisson».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u7-nutritionniste"
+  },
+  {
+   "id": "2ab0dad89d",
+   "es": "Mi hermana quiere adelgazar: come más verduras y menos pan.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ma sœur veut maigrir: elle mange plus de légumes et moins de pain."
+  },
+  {
+   "id": "e74655295c",
+   "es": "Comer más verduras y menos pan es para adelgazar: maigrir. Grandir es crecer y fumer, fumar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "maigrir"
+  },
+  {
+   "id": "a998f9ee3e",
+   "es": "Quisiera una dieta más sana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je voudrais un régime plus sain."
+  },
+  {
+   "id": "f7a5a1ce67",
+   "es": "Responde que sí: haces ejercicio tres veces por semana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu fais de l'exercice?"
+  },
+  {
+   "id": "1ef1c46403",
+   "es": "Plus je dors, mieux je me sens",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "00c3e9fd8c",
+   "es": "Decir que dos cosas crecen juntas con plus… plus y de plus en plus.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "76d0ca7b08",
+   "es": "Para decir que una cosa crece con otra, el francés repite plus al principio de las dos partes, sin artículo: plus je médite, plus je suis calme (cuanto más medito, más tranquila estoy). Con bien no se dice «plus bien», sino mieux: plus je dors, mieux je me sens. También funciona con moins: plus tu bois de café, moins tu dors. «Cada vez más» es de plus en plus: j'ai de plus en plus de stress. Le stress es masculino y se pronuncia con s al principio, sin la e del español.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "91a7ecf5f1",
+   "es": "Tengo cada vez más estrés en el trabajo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "J'ai de plus en plus de stress au travail."
+  },
+  {
+   "id": "6036b949be",
+   "es": "Dices «cuanto más…, más / mejor…» con plus…, plus / mieux…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1a3bfa717e",
+   "es": "Hablas del estrés y del sueño, y dices «cada vez más» con de plus en plus.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "49dfa17eba",
+   "es": "¿Qué significa «le stress»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ba9f778f59",
+   "es": "el descanso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f8005bf89b",
+   "es": "Cuanto más café tomas, menos duermes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Plus tu bois de café, moins tu dors."
+  },
+  {
+   "id": "4c94e1fc8d",
+   "es": "Después de plus…, la segunda parte empieza con plus, moins o mieux. Más café quiere decir menos sueño: moins tu dors. Très no puede ir aquí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "moins"
+  },
+  {
+   "id": "76d5c2cdae",
+   "es": "Un artículo breve de una página de salud.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u7-dormir"
+  },
+  {
+   "id": "89d0d75a5e",
+   "es": "¿A partir de qué hora no hay que tomar café, según el artículo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u7-dormir"
+  },
+  {
+   "id": "3f1cca2685",
+   "es": "Después de las cinco de la tarde.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u7-dormir"
+  },
+  {
+   "id": "75b8fff724",
+   "es": "Después del almuerzo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "82b70ce050",
+   "es": "Una hora antes de dormir.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9229575234",
+   "es": "Después de la cena.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a075a262b1",
+   "es": "El artículo dice «ne buvez pas de café après cinq heures de l'après-midi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u7-dormir"
+  },
+  {
+   "id": "3ca95a793e",
+   "es": "¿Por qué hay que apagar el celular una hora antes de dormir?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u7-dormir"
+  },
+  {
+   "id": "6d8b4d0187",
+   "es": "Porque cuanto más miras la pantalla, peor duermes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u7-dormir"
+  },
+  {
+   "id": "71c75d3441",
+   "es": "Porque la luz despierta a la familia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fbe489fa97",
+   "es": "Porque los mensajes dan estrés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "84500e7f0d",
+   "es": "Porque gasta mucha batería.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7a8d9466bb",
+   "es": "Dice «plus vous regardez l'écran, plus vous dormez mal».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u7-dormir"
+  },
+  {
+   "id": "3090c7f0c2",
+   "es": "¿Qué recomienda el artículo si tienes mucho estrés?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u7-dormir"
+  },
+  {
+   "id": "043d1f4259",
+   "es": "Meditar diez minutos por la noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u7-dormir"
+  },
+  {
+   "id": "2696c35e00",
+   "es": "Caminar una hora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "83d2d4b588",
+   "es": "Hablar con un médico.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8eaf0b55b",
+   "es": "Dormir la siesta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9eb1e442de",
+   "es": "El artículo dice «si vous avez beaucoup de stress, méditez dix minutes le soir».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u7-dormir"
+  },
+  {
+   "id": "4adbe112bf",
+   "es": "«Cada vez más» es de plus en plus: las dos palabras son plus. «De plus en moins» no existe.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "plus"
+  },
+  {
+   "id": "a36cfcb6fc",
+   "es": "Di que tienes mucho estrés en el trabajo (empieza con «J'ai»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pourquoi tu es épuisée?"
+  },
+  {
+   "id": "3c2cd4004b",
+   "es": "J'ai peur que tu sois malade",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "336de6785f",
+   "es": "Expresar preocupación con j'ai peur que + subjonctif y ça m'inquiète, y hablar de cuidarse.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bb8cd9b083",
+   "es": "Cuando reaccionas a lo que hace otra persona, el verbo después de que va en subjonctif: j'ai peur que tu sois malade (temo que estés enfermo). Se forma como en U5, con la raíz de ils + -e, -es, -e: ils dorment → que tu dormes, ils prennent → que tu prennes. Con travailler, que tu travailles suena igual que el presente. Si hablas de ti mismo, de + infinitivo: j'ai peur d'être malade. Ça m'inquiète (me preocupa) va solo, después de lo que te preocupa. Prendre soin de soi es cuidarse; a un amigo le dices prends soin de toi (cuídate).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "638bd8800b",
+   "es": "¡Cuídate!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Prends soin de toi!"
+  },
+  {
+   "id": "2d3d2e5272",
+   "es": "Dices qué te preocupa de alguien con j'ai peur que + subjonctif o con ça m'inquiète.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "601f7bcd83",
+   "es": "Le dices a un amigo que se cuide y hablas de meditar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "68d08f8e3b",
+   "es": "¿Qué significa «j'ai peur que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a8a05c097d",
+   "es": "J'ai peur que + otra persona lleva subjonctif: ils dorment → que tu dormes. Dors es el presente y dormir sólo va sin que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dormes"
+  },
+  {
+   "id": "f046677b5c",
+   "es": "Élodie y Sandrine, dos amigas que trabajan en la misma oficina de Lyon, hablan a la hora del almuerzo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u7-stress"
+  },
+  {
+   "id": "6daddfae52",
+   "es": "¿Qué le preocupa a Élodie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u7-stress"
+  },
+  {
+   "id": "c686e6183a",
+   "es": "Que Sandrine trabaja hasta muy tarde.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u7-stress"
+  },
+  {
+   "id": "86f38241e7",
+   "es": "Que Sandrine come mal.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e1f65428ca",
+   "es": "Que Sandrine quiere cambiar de trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b78b4417e4",
+   "es": "Que Sandrine fuma mucho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d1a3d87b5",
+   "es": "Élodie dice «Ça m'inquiète. Hier, tu es partie du bureau à dix heures du soir!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u7-stress"
+  },
+  {
+   "id": "596f414876",
+   "es": "¿Qué le aconseja Élodie a Sandrine?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u7-stress"
+  },
+  {
+   "id": "04ec528960",
+   "es": "Hablar con su jefe.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u7-stress"
+  },
+  {
+   "id": "55be2d6a99",
+   "es": "Terminar el proyecto el viernes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7320987d39",
+   "es": "Cambiar de oficina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b7291c0fd",
+   "es": "Ir al médico.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c712f6448b",
+   "es": "Dice «J'ai peur que tu sois malade. À ta place, je parlerais avec lui», y lui es el jefe (le patron) de Sandrine.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u7-stress"
+  },
+  {
+   "id": "9ab355de5d",
+   "es": "¿Qué hace Élodie contra el estrés?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u7-stress"
+  },
+  {
+   "id": "63dd5c2798",
+   "es": "Medita diez minutos todas las mañanas.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u7-stress"
+  },
+  {
+   "id": "35c68d018e",
+   "es": "Nada después del trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2dbdbbfa9",
+   "es": "Duerme la siesta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7c1fa8d0f1",
+   "es": "Camina hasta la oficina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eaa40e0aad",
+   "es": "Élodie dice «Je médite dix minutes tous les matins. Plus je médite, plus je suis calme».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u7-stress"
+  },
+  {
+   "id": "aaad5f8b03",
+   "es": "Temo que fumes demasiado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'ai peur que tu fumes trop."
+  },
+  {
+   "id": "a853ef6d0b",
+   "es": "Después de j'ai peur que + tu, el subjonctif termina en -es: que tu fumes. Fume es la forma de je o il, y fumer, el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fumes"
+  },
+  {
+   "id": "5f5d2cd551",
+   "es": "Temo que trabajes demasiado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'ai peur que tu travailles trop."
+  },
+  {
+   "id": "75fb5f0418",
+   "es": "Di que meditas todas las mañanas (empieza con «Je médite»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu fais pour prendre soin de toi?"
+  },
+  {
+   "id": "2035f4b822",
+   "es": "Je suis content que tu ailles mieux",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f7365db496",
+   "es": "Reaccionar a una buena noticia con je suis content que + subjonctif y hablar del bienestar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3f02c02444",
+   "es": "Je suis content que (me alegra que) funciona como j'ai peur que: si la otra persona hace la acción, el verbo va en subjonctif. Algunos son irregulares: aller → que tu ailles, être → que tu sois, faire → que tu fasses: je suis content que tu ailles mieux. Una mujer dice je suis contente que. Con el mismo sujeto, de + infinitivo: je suis content de faire du sport. Le bien-être (el bienestar) es masculino y lleva guion: es más que la salud (dormir bien, tener tiempo libre, ver a los amigos).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "469ab9ba47",
+   "es": "Reaccionas a una buena noticia con je suis content que + subjonctif.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "911f0df8c8",
+   "es": "Hablas del bienestar y animas a un amigo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7d7b595b89",
+   "es": "¿Qué significa «je suis content que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d57ea71da3",
+   "es": "Je suis content que + otra persona lleva subjonctif. Aller es irregular: que tu ailles. Vas es el presente y aller, el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ailles"
+  },
+  {
+   "id": "f5ac5f0c43",
+   "es": "Bastien le escribe a su amigo Karim, que tuvo un año difícil.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u7-message"
+  },
+  {
+   "id": "bd72c32128",
+   "es": "¿Cómo sabe Bastien que Karim está mejor?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u7-message"
+  },
+  {
+   "id": "32fb01843d",
+   "es": "Se lo dijo la hermana de Karim.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u7-message"
+  },
+  {
+   "id": "ee5fdea5f6",
+   "es": "Karim lo llamó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b1878f4ed6",
+   "es": "Lo vio en el trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5dbf08365d",
+   "es": "Se lo dijo el médico de Karim.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "70fddfff53",
+   "es": "Bastien escribe «Ta sœur m'a dit que tu allais mieux».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u7-message"
+  },
+  {
+   "id": "ac73c8518b",
+   "es": "¿Qué cambió Karim en su vida?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u7-message"
+  },
+  {
+   "id": "d6de7e00d6",
+   "es": "Dejó de fumar, hace deporte y come mejor.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u7-message"
+  },
+  {
+   "id": "5f1ac49d21",
+   "es": "Cambió de trabajo y se mudó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6670a5f537",
+   "es": "Empezó a meditar y duerme más.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f36ea6acb4",
+   "es": "Trabaja menos y se fue de vacaciones.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47a4522256",
+   "es": "Bastien escribe «tu as une vie plus saine: tu as arrêté de fumer, tu fais du sport et tu manges mieux».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u7-message"
+  },
+  {
+   "id": "f82afc4e42",
+   "es": "¿Qué le preocupa todavía a Bastien?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u7-message"
+  },
+  {
+   "id": "0d125d34a9",
+   "es": "Que Karim trabaje demasiado, como antes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u7-message"
+  },
+  {
+   "id": "93549614aa",
+   "es": "Que Karim no duerma.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a9e0b917a9",
+   "es": "Que Karim vuelva a fumar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "062b3e4685",
+   "es": "Que Karim esté solo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89072bc059",
+   "es": "Escribe «j'ai peur que tu travailles trop, comme avant» y le recuerda que su bienestar es lo más importante.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u7-message"
+  },
+  {
+   "id": "857832b28a",
+   "es": "¿Qué significa «le bien-être»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0bc918f066",
+   "es": "Me alegra mucho que te cuides.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je suis très content que tu prennes soin de toi."
+  },
+  {
+   "id": "c6cf8955fb",
+   "es": "Tu amigo te da una buena noticia. Reacciona con «Je suis content que…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Maintenant, je fais du sport tous les jours."
+  },
+  {
+   "id": "57ef53f241",
+   "es": "Consejos para un amigo estresado",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "2defe1defd",
+   "es": "Un amigo te cuenta que está agotado y estresado. Escríbele un mensaje: reacciona a lo que te cuenta, dile qué te preocupa y dale consejos con el condicional.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "f799dd6261",
+   "es": "Das un consejo con el condicional (à ta place…, tu ferais mieux de…, ce serait mieux de…, tu devrais…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "16eb34e8e8",
+   "es": "Reaccionas con j'ai peur que o je suis content(e) que + subjonctif",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "81cf94cc0e",
+   "es": "Nombras un hábito sano (l'exercice, dormir, méditer, le régime, prendre soin de toi…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "976f260b72",
+   "es": "Después de à ta place uso un verbo en condicional (je parlerais, je dormirais).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "6762deefb8",
+   "es": "Después de tu ferais mieux de y ce serait mieux de uso un infinitivo (marcher, rester).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "a57fa65758",
+   "es": "Después de j'ai peur que / je suis content que, el verbo de la otra persona va en subjonctif (sois, dormes, ailles).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.b1-u7-nutritionniste": {
+   "setting": "Mathieu va a la consulta de Sylvie, su nutricionista en Montpellier. Se tratan de vous.",
+   "lines": [
+    "Sylvie: Bonjour, monsieur. Alors, ça va avec le régime?",
+    "Mathieu: Pas très bien. Je mange plus de légumes, mais je bois encore du soda tous les jours.",
+    "Sylvie: Le soda, ce n'est pas du tout sain. À votre place, je boirais de l'eau.",
+    "Mathieu: D'accord. C'est que je voudrais maigrir avant l'été.",
+    "Sylvie: Pour maigrir, il faut aussi faire de l'exercice.",
+    "Mathieu: Oui, mais je rentre du travail épuisé et je n'ai pas le temps.",
+    "Sylvie: Alors ce serait mieux de marcher une demi-heure le matin, avant le travail.",
+    "Mathieu: Bon, je vais essayer. Et la viande?",
+    "Sylvie: Oui, mais pas trop. Vous feriez mieux de manger plus de poisson."
+   ]
+  },
+  "fr.stim.b1-u7-dormir": {
+   "setting": "Un artículo breve de una página de salud.",
+   "lines": [
+    "Beaucoup de gens dorment mal et sont fatigués toute la journée.",
+    "Pourtant, bien dormir est très important pour la santé.",
+    "D'abord, ne buvez pas de café après cinq heures de l'après-midi.",
+    "Il vaut mieux aussi dîner tôt.",
+    "Éteignez votre portable une heure avant de dormir: plus vous regardez l'écran, plus vous dormez mal.",
+    "Et si vous avez beaucoup de stress, méditez dix minutes le soir.",
+    "Plus le soir est calme, mieux vous dormez."
+   ]
+  },
+  "fr.stim.b1-u7-stress": {
+   "setting": "Élodie y Sandrine, dos amigas que trabajan en la misma oficina de Lyon, hablan a la hora del almuerzo.",
+   "lines": [
+    "Élodie: Sandrine, tu es très fatiguée, non? Ça va?",
+    "Sandrine: Pas très bien. J'ai beaucoup de stress au travail et je dors très mal.",
+    "Élodie: Ça m'inquiète. Hier, tu es partie du bureau à dix heures du soir!",
+    "Sandrine: Mon patron veut le projet pour vendredi.",
+    "Élodie: J'ai peur que tu sois malade. À ta place, je parlerais avec lui.",
+    "Sandrine: Tu as raison. Et toi, qu'est-ce que tu fais quand tu as du stress?",
+    "Élodie: Je médite dix minutes tous les matins. Plus je médite, plus je suis calme.",
+    "Sandrine: Méditer? Je ne l'ai jamais fait.",
+    "Élodie: Ce soir, je t'envoie une appli: elle est très bien."
+   ]
+  },
+  "fr.stim.b1-u7-message": {
+   "setting": "Bastien le escribe a su amigo Karim, que tuvo un año difícil.",
+   "lines": [
+    "Salut, Karim!",
+    "Ta sœur m'a dit que tu allais mieux.",
+    "Je suis très content que tu prennes soin de toi!",
+    "Maintenant, tu as une vie plus saine: tu as arrêté de fumer, tu fais du sport et tu manges mieux.",
+    "Mais j'ai peur que tu travailles trop, comme avant.",
+    "N'oublie pas: ton bien-être, c'est le plus important.",
+    "On va nager samedi? Bises, Bastien"
+   ]
+  }
+ }
+}

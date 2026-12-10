@@ -1,0 +1,1492 @@
+{
+ "unit": "a2-u07",
+ "level": "A2",
+ "titleTarget": "Travail et études",
+ "strings": [
+  {
+   "id": "3329336d88",
+   "es": "Devoir, pouvoir, vouloir + infinitivo e il faut; depuis + presente frente a il y a y pendant; d'abord, ensuite, enfin, parce que; la entrevista, la pasantía, el CV. Falsos amigos: le stage, réussir un examen.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "4a88bcaf76",
+   "es": "Puedes decir lo que tienes que hacer, lo que puedes y lo que quieres, contar desde cuándo trabajas o estudias y hablar de una entrevista, una pasantía o un examen.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "7f2e9d27a9",
+   "es": "Devoir, pouvoir, vouloir + infinitivo · depuis",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "164b4dfcfa",
+   "es": "Je dois (tengo que), je peux (puedo) y je veux (quiero) van seguidos de un infinitivo: je dois travailler, je peux venir. Con tu, las formas son iguales: tu dois, tu peux, tu veux. Il faut + infinitivo es la obligación general (hay que): il faut envoyer un CV; il faut + sustantivo, lo que hace falta: il faut un diplôme. Para algo que empezó y sigue, el francés usa el presente con depuis: je travaille ici depuis deux ans (trabajo aquí desde hace dos años). Para algo terminado, passé composé con il y a (hace) o pendant (durante).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "d6c41b03a3",
+   "es": "Tengo que trabajar el sábado.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je dois travailler samedi."
+  },
+  {
+   "id": "8bb6f6ceca",
+   "es": "Hay que mandar tu currículum.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il faut envoyer ton CV."
+  },
+  {
+   "id": "d90ee2e3be",
+   "es": "Trabajo aquí desde hace dos años.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Je travaille ici depuis deux ans."
+  },
+  {
+   "id": "579ec09765",
+   "es": "tengo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je dois"
+  },
+  {
+   "id": "b2cf7db7a5",
+   "es": "debo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je dois"
+  },
+  {
+   "id": "fc65029c0a",
+   "es": "Tengo que tomar el tren a las ocho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je dois prendre le train à huit heures."
+  },
+  {
+   "id": "035615dcf1",
+   "es": "puedo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je peux"
+  },
+  {
+   "id": "ae7d7d039f",
+   "es": "yo puedo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je peux"
+  },
+  {
+   "id": "ca4f3bf4d7",
+   "es": "¿Puedo venir mañana?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je peux venir demain?"
+  },
+  {
+   "id": "20d82ec49c",
+   "es": "yo quiero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je veux"
+  },
+  {
+   "id": "681e9435b6",
+   "es": "Quiero hacer una pasantía en París.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je veux faire un stage à Paris."
+  },
+  {
+   "id": "09b1a81d8a",
+   "es": "hay que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il faut"
+  },
+  {
+   "id": "60fdbb3261",
+   "es": "es necesario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "il faut"
+  },
+  {
+   "id": "071ac4860e",
+   "es": "Hay que tomar el metro.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Il faut prendre le métro."
+  },
+  {
+   "id": "3ca0fcbafe",
+   "es": "desde hace",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "depuis"
+  },
+  {
+   "id": "1e06e6dac2",
+   "es": "desde",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "depuis"
+  },
+  {
+   "id": "3d64c1cca8",
+   "es": "durante",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "pendant"
+  },
+  {
+   "id": "1600ee24fd",
+   "es": "Hice una pasantía durante tres meses.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai fait un stage pendant trois mois."
+  },
+  {
+   "id": "89a5c6b8bd",
+   "es": "la entrevista",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "l'entretien"
+  },
+  {
+   "id": "2dbc7696f3",
+   "es": "la entrevista de trabajo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'entretien"
+  },
+  {
+   "id": "bc40c22746",
+   "es": "Mañana tengo una entrevista a las diez.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai un entretien demain à dix heures."
+  },
+  {
+   "id": "ec955bdd96",
+   "es": "la pasantía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le stage"
+  },
+  {
+   "id": "8fd2c8df73",
+   "es": "las prácticas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le stage"
+  },
+  {
+   "id": "90524fe612",
+   "es": "Hago una pasantía en una empresa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je fais un stage dans une entreprise."
+  },
+  {
+   "id": "532eab1f55",
+   "es": "el currículum",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le CV"
+  },
+  {
+   "id": "419e90821e",
+   "es": "el CV",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le CV"
+  },
+  {
+   "id": "a284420e31",
+   "es": "Este es mi currículum.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'est mon CV."
+  },
+  {
+   "id": "705b3c03d3",
+   "es": "el sueldo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le salaire"
+  },
+  {
+   "id": "b97b495905",
+   "es": "el salario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le salaire"
+  },
+  {
+   "id": "99fc44b1da",
+   "es": "Es un buen sueldo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'est un bon salaire."
+  },
+  {
+   "id": "e4fe1c2054",
+   "es": "el compañero de trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le collègue"
+  },
+  {
+   "id": "b6dad70ac0",
+   "es": "la compañera de trabajo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le collègue"
+  },
+  {
+   "id": "77b8f5da32",
+   "es": "el colega",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le collègue"
+  },
+  {
+   "id": "714e0af33f",
+   "es": "Mi compañera de trabajo se llama Nadia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma collègue s'appelle Nadia."
+  },
+  {
+   "id": "ad870efb6f",
+   "es": "la reunión de trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la réunion"
+  },
+  {
+   "id": "20cd6cfd62",
+   "es": "La reunión empieza a las nueve.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La réunion commence à neuf heures."
+  },
+  {
+   "id": "19bac31923",
+   "es": "la universidad",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "l'université"
+  },
+  {
+   "id": "7f9d0d71d3",
+   "es": "la facultad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'université"
+  },
+  {
+   "id": "d1ccc7f1fd",
+   "es": "Mi hermana estudia en la universidad.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ma sœur étudie à l'université."
+  },
+  {
+   "id": "85fda57def",
+   "es": "el examen",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'examen"
+  },
+  {
+   "id": "3846d3cfc7",
+   "es": "Mañana tengo un examen.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Demain, j'ai un examen."
+  },
+  {
+   "id": "d32ee4c3f3",
+   "es": "aprobar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "réussir"
+  },
+  {
+   "id": "fc30aea15a",
+   "es": "tener éxito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "réussir"
+  },
+  {
+   "id": "697193a288",
+   "es": "Quiero aprobar el examen.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Je veux réussir l'examen."
+  },
+  {
+   "id": "367b9e11d1",
+   "es": "el título",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "le diplôme"
+  },
+  {
+   "id": "18382ede9c",
+   "es": "el diploma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le diplôme"
+  },
+  {
+   "id": "0f62595f1e",
+   "es": "Tengo el título desde hace un año.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "J'ai mon diplôme depuis un an."
+  },
+  {
+   "id": "ae92a97171",
+   "es": "el empleo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "l'emploi"
+  },
+  {
+   "id": "9035c82f26",
+   "es": "el puesto",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "l'emploi"
+  },
+  {
+   "id": "fda24eff13",
+   "es": "Busco empleo en Lyon.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je cherche un emploi à Lyon."
+  },
+  {
+   "id": "ea261425a0",
+   "es": "Je dois, je peux, je veux",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "38ebf3875f",
+   "es": "Decir lo que tienes que hacer, lo que puedes y lo que quieres.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "aa510cb08e",
+   "es": "Je dois (tengo que), je peux (puedo) y je veux (quiero) van seguidos de un infinitivo: je dois travailler, je peux venir, je veux partir. Con tu, las formas son iguales: tu dois, tu peux, tu veux. En la negación, ne… pas rodea al verbo conjugado: je ne peux pas venir. Pronunciación: peux y veux sólo se distinguen por la primera consonante (p / v), y la x final no suena.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b769a8b1ab",
+   "es": "¿Puedes venir a la reunión?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tu peux venir à la réunion?"
+  },
+  {
+   "id": "b1c25a2bd3",
+   "es": "Usas je dois, je peux y je veux + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "77fc0996a2",
+   "es": "Distingues peux y veux al oído.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "906a8e6bcd",
+   "es": "¿Qué significa «je dois»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b40d178678",
+   "es": "Peux empieza con p y veux, con v: es la única diferencia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je peux venir."
+  },
+  {
+   "id": "ae66506f5c",
+   "es": "Tengo que trabajar el sábado: hay una reunión.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je dois travailler samedi: il y a une réunion."
+  },
+  {
+   "id": "f50f282ebd",
+   "es": "Tener que + infinitivo: je dois travailler.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dois"
+  },
+  {
+   "id": "a0d139b076",
+   "es": "Después de peux, dois o veux va el infinitivo: venir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "venir"
+  },
+  {
+   "id": "5b0b7c9968",
+   "es": "¿Qué significa «je veux»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cd22026de9",
+   "es": "¿Qué significa «la réunion»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e679e616a3",
+   "es": "No puedo ir a la reunión.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je ne peux pas venir à la réunion."
+  },
+  {
+   "id": "1aac93fa53",
+   "es": "Tengo que ir a la reunión.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je dois aller à la réunion."
+  },
+  {
+   "id": "ecd0b557c6",
+   "es": "¿Puedes venir el sábado? (Responde que no, que tienes que trabajar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu peux venir samedi?"
+  },
+  {
+   "id": "57716c8948",
+   "es": "Il faut un CV",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c1daf9f0e8",
+   "es": "Hablar de lo que hace falta para conseguir un empleo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e8e0c58f4f",
+   "es": "Il faut + infinitivo es la obligación general, sin persona (hay que): il faut envoyer un CV. Con un sustantivo dice lo que hace falta: il faut un diplôme. Nunca cambia de forma. Ojo al oído: il faut y il fait se distinguen por la vocal, y en los dos la t final no suena. Falso amigo: l'entretien es la entrevista de trabajo, no el entretenimiento.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6b1e601ced",
+   "es": "Para el puesto hace falta una entrevista.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Pour l'emploi, il faut un entretien."
+  },
+  {
+   "id": "3063639e54",
+   "es": "Dices lo que hay que hacer con il faut + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7b58f5c38b",
+   "es": "Hablas de l'emploi, le CV, l'entretien y le salaire.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9874570ef4",
+   "es": "¿Qué significa «il faut»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d4969dfc86",
+   "es": "Il faut es impersonal (hay que); je dois es personal (tengo que).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "il faut"
+  },
+  {
+   "id": "437b0c90db",
+   "es": "Il faut (hace falta) e il fait (hace) sólo cambian la vocal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il faut un CV."
+  },
+  {
+   "id": "7db22ef862",
+   "es": "Para el puesto hay que hablar francés.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pour l'emploi, il faut parler français."
+  },
+  {
+   "id": "7072ed1633",
+   "es": "Después de il faut va el infinitivo: il faut parler.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "parler"
+  },
+  {
+   "id": "65fcf30b13",
+   "es": "¿Qué significa «l'entretien»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f23933b72f",
+   "es": "el entretenimiento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "69b13cba0f",
+   "es": "Falso amigo: l'entretien es la entrevista de trabajo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "l'entretien"
+  },
+  {
+   "id": "7cbfd663a0",
+   "es": "Un aviso de empleo en la vitrina de un café.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u7-annonce"
+  },
+  {
+   "id": "b9529794bf",
+   "es": "¿Qué hay que saber hacer para el puesto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u7-annonce"
+  },
+  {
+   "id": "d1b47d96a5",
+   "es": "Hablar francés y español.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u7-annonce"
+  },
+  {
+   "id": "f50b2d39b8",
+   "es": "Cocinar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "673ee0a474",
+   "es": "Tener un título universitario.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c36fad47c4",
+   "es": "Hablar inglés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "07476a62fd",
+   "es": "El aviso dice «Il faut parler français et espagnol».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u7-annonce"
+  },
+  {
+   "id": "4d6a61a13d",
+   "es": "¿Cuánto es el sueldo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u7-annonce"
+  },
+  {
+   "id": "47eb292180",
+   "es": "1800 euros por mes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u7-annonce"
+  },
+  {
+   "id": "26af8dedf6",
+   "es": "1800 euros por semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fbaac2362b",
+   "es": "800 euros por mes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "241f3e2775",
+   "es": "El aviso dice «Le salaire: 1 800 euros par mois».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u7-annonce"
+  },
+  {
+   "id": "22bf4ac84b",
+   "es": "¿Qué significa «le salaire»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "43f9e94d10",
+   "es": "¿Qué hace falta para el puesto? (Responde que hace falta un currículum.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce qu'il faut pour l'emploi?"
+  },
+  {
+   "id": "3a9da5e66b",
+   "es": "Depuis deux ans",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "98efd46911",
+   "es": "Decir desde cuándo haces algo y cuánto duró.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "58a3e0da04",
+   "es": "Para algo que empezó en el pasado y sigue hoy, el francés usa el presente con depuis: je travaille ici depuis deux ans (trabajo aquí desde hace dos años). Para algo terminado, passé composé con pendant (durante): j'ai fait un stage pendant six mois. Falso amigo: le stage es la pasantía, y le collègue (la collègue), el compañero o la compañera de trabajo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "29cec828aa",
+   "es": "Hice una pasantía durante seis meses.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "J'ai fait un stage pendant six mois."
+  },
+  {
+   "id": "411a17cc01",
+   "es": "Usas depuis + presente para algo que sigue.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0b016c1226",
+   "es": "Usas pendant para una duración cerrada.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dcc8ef1369",
+   "es": "¿Qué significa «depuis»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c195b63407",
+   "es": "¿Qué significa «le stage»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0b19dcf76e",
+   "es": "el escenario",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e96f3f234c",
+   "es": "Falso amigo: le stage es la pasantía (las prácticas).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le stage"
+  },
+  {
+   "id": "a09e5bc8ae",
+   "es": "Deux tiene una sola vocal; douze termina con un sonido z.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je travaille ici depuis deux ans."
+  },
+  {
+   "id": "57938d7e43",
+   "es": "Trabajo aquí desde hace tres años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je travaille ici depuis trois ans."
+  },
+  {
+   "id": "a5b6454ef8",
+   "es": "Algo que sigue hoy: presente + depuis.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "depuis"
+  },
+  {
+   "id": "9790295e31",
+   "es": "Algo terminado con una duración: passé composé + pendant.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pendant"
+  },
+  {
+   "id": "30ee723225",
+   "es": "Primer día de Marc en una oficina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u7-collegues"
+  },
+  {
+   "id": "a73dae46bf",
+   "es": "¿Cuánto tiempo va a durar la pasantía de Marc?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u7-collegues"
+  },
+  {
+   "id": "3e230ddc9e",
+   "es": "Seis meses.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u7-collegues"
+  },
+  {
+   "id": "394e0ce2ba",
+   "es": "Tres años.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "07c8a4e4c1",
+   "es": "Tres meses.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "41f6c9312d",
+   "es": "Un año.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "128d3785c4",
+   "es": "Marc dice «Je fais un stage ici pendant six mois».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u7-collegues"
+  },
+  {
+   "id": "28188d24be",
+   "es": "¿Desde cuándo trabaja Inès en la oficina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u7-collegues"
+  },
+  {
+   "id": "0746c55d7f",
+   "es": "Desde hace tres años.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u7-collegues"
+  },
+  {
+   "id": "9c34eedff0",
+   "es": "Desde hace seis meses.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "68e6acf759",
+   "es": "Empieza hoy.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75e1f9b00a",
+   "es": "Desde hace un año.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d83c40d9bb",
+   "es": "Inès dice «je travaille ici depuis trois ans».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u7-collegues"
+  },
+  {
+   "id": "508e04afd8",
+   "es": "Trabajo en la empresa desde hace un año.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je travaille dans l'entreprise depuis un an."
+  },
+  {
+   "id": "a5d7a7ee7d",
+   "es": "¿Desde cuándo vives en Lyon? (Responde que desde hace dos años.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu habites à Lyon depuis quand?"
+  },
+  {
+   "id": "c2d73e1ef5",
+   "es": "Réussir l'examen",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2f3c3c7c91",
+   "es": "Hablar de la universidad, los exámenes y el título.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fcb5fb25a8",
+   "es": "Falso amigo: réussir un examen es aprobarlo (passer un examen es rendirlo, no aprobarlo). Le diplôme es el título, y l'université es femenino: à l'université. Pronunciación: en examen, la x suena como gz y el final -en es una vocal nasal, como la de vin.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "514471b754",
+   "es": "Dices aprobar con réussir.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "787fe24a45",
+   "es": "Hablas de l'université, l'examen y le diplôme.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4999d521e5",
+   "es": "¿Qué significa «réussir»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "336e44c5fa",
+   "es": "rendir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2254fb7293",
+   "es": "reunir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "efaed1fbd9",
+   "es": "estudiar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fc55063636",
+   "es": "Réussir un examen es aprobarlo; no tiene nada que ver con reunir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "réussir"
+  },
+  {
+   "id": "f3c7da9102",
+   "es": "Después de je veux va el infinitivo: réussir. Réussi es el participio (j'ai réussi).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "réussir"
+  },
+  {
+   "id": "d7bdf7f6aa",
+   "es": "¿Qué significa «le diplôme»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2e8d7f0c36",
+   "es": "Para aprobar el examen hay que estudiar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pour réussir l'examen, il faut étudier."
+  },
+  {
+   "id": "4089799b36",
+   "es": "Hay que = il faut. Il fait se usa con el clima o con faire.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "faut"
+  },
+  {
+   "id": "324e4e5a3e",
+   "es": "¿Qué significa «l'université»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "09c83ec2a7",
+   "es": "¿Aprobaste el examen? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu as réussi l'examen?"
+  },
+  {
+   "id": "091ac9cfd9",
+   "es": "D'abord, ensuite, enfin",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4776001d21",
+   "es": "Contar los pasos de una búsqueda de empleo y dar razones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3456da1ee7",
+   "es": "Para ordenar los pasos: d'abord (primero), ensuite (después) y enfin (por último). Para dar una razón: parce que (porque); delante de vocal, parce qu': parce qu'il faut travailler. En enfin hay dos nasales distintas: en- suena como la preposición en (en France) y -fin, como vin.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bfbfafe8ba",
+   "es": "Primero tengo una entrevista. Después, una reunión.",
+   "kinds": [
+    "example"
+   ],
+   "target": "D'abord, j'ai un entretien. Ensuite, une réunion."
+  },
+  {
+   "id": "6db6bb2544",
+   "es": "No puedo ir porque tengo que trabajar.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je ne peux pas venir parce que je dois travailler."
+  },
+  {
+   "id": "d04077d5f9",
+   "es": "Ordenas los pasos con d'abord, ensuite y enfin.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cedf3a7440",
+   "es": "Das razones con parce que.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "928e1416d8",
+   "es": "Hugo le escribe a su amiga Sarah.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u7-courriel"
+  },
+  {
+   "id": "ca04f2cb96",
+   "es": "¿Qué tiene Hugo el lunes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u7-courriel"
+  },
+  {
+   "id": "7960ec6de9",
+   "es": "Una entrevista de trabajo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u7-courriel"
+  },
+  {
+   "id": "744cc2bb46",
+   "es": "Un examen.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b96f5c7b63",
+   "es": "Una reunión con sus compañeros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "650bbb498f",
+   "es": "Una fiesta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7499e66f6f",
+   "es": "Hugo escribe «Lundi, j'ai un entretien pour un emploi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u7-courriel"
+  },
+  {
+   "id": "28d1e24d17",
+   "es": "¿Qué tiene que hacer primero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u7-courriel"
+  },
+  {
+   "id": "00251dad0d",
+   "es": "Mandar su currículum y su título.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u7-courriel"
+  },
+  {
+   "id": "4991e94973",
+   "es": "Hablar con una ingeniera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75a5c5d2a8",
+   "es": "Empezar a trabajar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfb7879ec7",
+   "es": "Rendir un examen.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "360e54b50d",
+   "es": "Escribe «D'abord, il faut envoyer mon CV et mon diplôme».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u7-courriel"
+  },
+  {
+   "id": "6bc6873b1f",
+   "es": "¿Por qué está contento Hugo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u7-courriel"
+  },
+  {
+   "id": "ae7a601112",
+   "es": "Porque el sueldo es bueno.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u7-courriel"
+  },
+  {
+   "id": "0bed381e4f",
+   "es": "Porque aprobó un examen.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5f0d02791",
+   "es": "Porque ya tiene el puesto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c49678bbc",
+   "es": "Porque se va de vacaciones.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e17c050e1c",
+   "es": "Escribe «Je suis content parce que le salaire est bon».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u7-courriel"
+  },
+  {
+   "id": "d629ec8958",
+   "es": "Porque (para responder) es parce que; pourquoi es por qué (para preguntar).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "parce que"
+  },
+  {
+   "id": "2d189a9df1",
+   "es": "¿Hasta cuándo se puede mandar el currículum al café?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u7-annonce"
+  },
+  {
+   "id": "6a881d1340",
+   "es": "Hasta el viernes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u7-annonce"
+  },
+  {
+   "id": "4d95db02dc",
+   "es": "Hasta el lunes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "946624e535",
+   "es": "Hasta el sábado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4bd1ec701d",
+   "es": "No hay fecha.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81e91ad000",
+   "es": "El aviso termina con «Envoyez votre CV avant vendredi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u7-annonce"
+  },
+  {
+   "id": "1e778197fe",
+   "es": "Mi compañera de trabajo trabaja aquí desde hace cinco años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ma collègue travaille ici depuis cinq ans."
+  },
+  {
+   "id": "2f8580e009",
+   "es": "Primero tengo una entrevista. Después tengo una reunión.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "D'abord, j'ai un entretien. Ensuite, j'ai une réunion."
+  },
+  {
+   "id": "330b9aca0b",
+   "es": "¿Por qué no puedes venir? (Responde que es porque tienes que estudiar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pourquoi tu ne peux pas venir?"
+  },
+  {
+   "id": "b7fe179e81",
+   "es": "Pedir una pasantía",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "c6a76036ab",
+   "es": "Escríbele a una empresa para pedir una pasantía: preséntate, cuenta qué estudias desde cuándo y qué quieres hacer.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "b6f6a0e9b2",
+   "es": "Usas devoir, pouvoir o vouloir (je veux, je peux, je dois…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d18bea0a58",
+   "es": "Dices desde cuándo o durante cuánto tiempo (depuis…, pendant…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "cfd157760a",
+   "es": "Uso depuis + tiempo para algo que sigue hoy.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "8be1374338",
+   "es": "Después de je veux, je peux y je dois va un infinitivo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a2-u7-annonce": {
+   "setting": "Un aviso de empleo en la vitrina de un café.",
+   "lines": [
+    "Le Café Margot cherche un serveur ou une serveuse.",
+    "Emploi à Lyon, du mardi au samedi, le soir.",
+    "Il faut parler français et espagnol.",
+    "Le salaire: 1 800 euros par mois.",
+    "Les entretiens sont le lundi.",
+    "Envoyez votre CV avant vendredi."
+   ]
+  },
+  "fr.stim.a2-u7-collegues": {
+   "setting": "Primer día de Marc en una oficina.",
+   "lines": [
+    "Inès: Bonjour! Tu es le nouveau collègue?",
+    "Marc: Oui, je m'appelle Marc. Je fais un stage ici pendant six mois.",
+    "Inès: Enchantée! Moi, je travaille ici depuis trois ans.",
+    "Marc: Et tu aimes le travail?",
+    "Inès: Oui, beaucoup. Mes collègues sont très sympas."
+   ]
+  },
+  "fr.stim.a2-u7-courriel": {
+   "setting": "Hugo le escribe a su amiga Sarah.",
+   "lines": [
+    "Salut, Sarah!",
+    "Lundi, j'ai un entretien pour un emploi à Marseille.",
+    "D'abord, il faut envoyer mon CV et mon diplôme.",
+    "Ensuite, je dois parler avec une ingénieure de l'entreprise.",
+    "Enfin, si tout va bien, je commence le travail dans un mois!",
+    "Je suis content parce que le salaire est bon.",
+    "À bientôt! Hugo"
+   ]
+  }
+ }
+}

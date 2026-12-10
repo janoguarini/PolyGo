@@ -49,6 +49,7 @@ import { ES_BANK_FR } from './es/support-fr';
 import { ES_BANK_IT } from './es/support-it';
 import { ES_BANK_PT } from './es/support-pt';
 import { FR_BANK_EN } from './fr/support-en';
+import { FR_BANK_IT } from './fr/support-it';
 import { FR_BANK_PT } from './fr/support-pt';
 import { IT_BANK_EN } from './it/support-en';
 import { IT_BANK_FR } from './it/support-fr';
@@ -89,7 +90,7 @@ const ROW_SOURCES: Record<RankedBankLanguage, readonly string[]> = {
 const EXTRA_SUPPORT: Record<RankedBankLanguage, Readonly<Record<string, BankSupport>>> = {
   en: {},
   es: { fr: ES_BANK_FR, pt: ES_BANK_PT, it: ES_BANK_IT },
-  fr: { en: FR_BANK_EN, pt: FR_BANK_PT },
+  fr: { en: FR_BANK_EN, pt: FR_BANK_PT, it: FR_BANK_IT },
   it: { en: IT_BANK_EN, fr: IT_BANK_FR, pt: IT_BANK_PT },
   pt: { en: PT_BANK_EN, fr: PT_BANK_FR },
   zh: { en: ZH_BANK_EN, fr: ZH_BANK_FR, pt: ZH_BANK_PT },

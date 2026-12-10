@@ -181,6 +181,19 @@ const COURSES = [
     word: ['esi-hola', /ciao|salve/i],
     publish: '20270328120200_publish_es_from_it.sql',
   },
+  // Francés para italohablantes (20270329120000_fr_from_it_course.sql).
+  {
+    code: 'fr-from-it',
+    target: 'fr',
+    source: 'it',
+    prefix: 'fri',
+    levels: [['A1', 17], ['A2', 13], ['B1', 12]],
+    lessons: 480,
+    words: 752,
+    exercises: 4198,
+    word: ['fri-bonjour', /buongiorno|ciao/i],
+    publish: '20270329120200_publish_fr_from_it.sql',
+  },
   // Italiano para francófonos (20270315120000_it_from_fr_course.sql).
   {
     code: 'it-from-fr',

@@ -1,0 +1,1392 @@
+{
+ "unit": "a1-u05",
+ "level": "A1",
+ "titleTarget": "Les objets et les couleurs",
+ "strings": [
+  {
+   "id": "ddb41b8e4e",
+   "es": "Objetos y colores",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Les objets et les couleurs"
+  },
+  {
+   "id": "1b71e68728",
+   "es": "Objetos de todos los días con c'est / ce sont, un / une / des y le / la / les; los colores y la concordancia (vert / verte). La s del plural no suena.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "9fe13583ff",
+   "es": "Puedes nombrar objetos, preguntar qué es algo, decir de qué color es y describirlo con chico o grande.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "bbb3a2408c",
+   "es": "Artículos · c'est / ce sont · el color después del sustantivo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b4ae2e9e35",
+   "es": "Cada sustantivo tiene género: un / le con masculinos, une / la con femeninos, l' delante de vocal y des / les en plural. A veces el género no coincide con el español: la couleur (el color), le stylo (el bolígrafo). Para nombrar algo: c'est + un / une (singular) y ce sont + des (plural); se pregunta qu'est-ce que c'est? El color va después del sustantivo y concuerda: un sac vert, une chaise verte, des chaises vertes. Petit y grand van antes: un petit livre, une grande table. La s del plural no suena: livre y livres se dicen igual, la diferencia se oye en le / les.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "f486902287",
+   "es": "¿Qué es esto? — Es un bolígrafo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Qu'est-ce que c'est? — C'est un stylo."
+  },
+  {
+   "id": "451d7eedda",
+   "es": "Son llaves.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ce sont des clés."
+  },
+  {
+   "id": "7df6a43727",
+   "es": "Es una mesa chica y blanca.",
+   "kinds": [
+    "example"
+   ],
+   "target": "C'est une petite table blanche."
+  },
+  {
+   "id": "3142ddf7e3",
+   "es": "esto es",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "c'est"
+  },
+  {
+   "id": "c0bc1e08f9",
+   "es": "es",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "c'est"
+  },
+  {
+   "id": "4b8909d7a1",
+   "es": "eso es",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "c'est"
+  },
+  {
+   "id": "1aa7f53950",
+   "es": "Es mi bolso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'est mon sac."
+  },
+  {
+   "id": "188ff6e92b",
+   "es": "estos son",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ce sont"
+  },
+  {
+   "id": "98aa667548",
+   "es": "son",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ce sont"
+  },
+  {
+   "id": "4c36a28757",
+   "es": "esos son",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ce sont"
+  },
+  {
+   "id": "b09f094307",
+   "es": "Estas son mis llaves.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ce sont mes clés."
+  },
+  {
+   "id": "12c4a27de4",
+   "es": "¿qué es esto?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "qu'est-ce que c'est?"
+  },
+  {
+   "id": "dc68a15f5c",
+   "es": "¿qué es eso?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "qu'est-ce que c'est?"
+  },
+  {
+   "id": "be238bee9e",
+   "es": "¿qué es?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "qu'est-ce que c'est?"
+  },
+  {
+   "id": "ecfcabedbd",
+   "es": "¿Qué es esto? — Es un libro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Qu'est-ce que c'est? — C'est un livre."
+  },
+  {
+   "id": "daaeb4c54c",
+   "es": "el libro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le livre"
+  },
+  {
+   "id": "51fcab3c87",
+   "es": "Es el libro de Paul.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'est le livre de Paul."
+  },
+  {
+   "id": "d9ff128461",
+   "es": "el bolígrafo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le stylo"
+  },
+  {
+   "id": "4ee65cec60",
+   "es": "la lapicera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le stylo"
+  },
+  {
+   "id": "0e5b2bdb39",
+   "es": "la birome",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le stylo"
+  },
+  {
+   "id": "85c0367a92",
+   "es": "El bolígrafo es azul.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le stylo est bleu."
+  },
+  {
+   "id": "5f6908165e",
+   "es": "el bolso",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le sac"
+  },
+  {
+   "id": "374b496154",
+   "es": "la cartera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le sac"
+  },
+  {
+   "id": "55da061e8a",
+   "es": "la mochila",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le sac"
+  },
+  {
+   "id": "b51555a9b9",
+   "es": "Mi bolso es negro.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mon sac est noir."
+  },
+  {
+   "id": "24627e2a95",
+   "es": "la mesa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la table"
+  },
+  {
+   "id": "ddadeea541",
+   "es": "La mesa es grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La table est grande."
+  },
+  {
+   "id": "6742ca0d2a",
+   "es": "la silla",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la chaise"
+  },
+  {
+   "id": "0fac00b950",
+   "es": "La silla es chica.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La chaise est petite."
+  },
+  {
+   "id": "716ba359fb",
+   "es": "el teléfono",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le téléphone"
+  },
+  {
+   "id": "b016c8100e",
+   "es": "el celular",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le téléphone"
+  },
+  {
+   "id": "a922314d47",
+   "es": "¿Es tu teléfono?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'est ton téléphone?"
+  },
+  {
+   "id": "fe84cddf73",
+   "es": "la llave",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la clé"
+  },
+  {
+   "id": "740bc7acda",
+   "es": "Tengo la llave.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai la clé."
+  },
+  {
+   "id": "f57ec94092",
+   "es": "el color",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la couleur"
+  },
+  {
+   "id": "0f12a85aa1",
+   "es": "¿De qué color es tu bolso?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "De quelle couleur est ton sac?"
+  },
+  {
+   "id": "49bfb8998b",
+   "es": "rojo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "rouge"
+  },
+  {
+   "id": "a691c809be",
+   "es": "roja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rouge"
+  },
+  {
+   "id": "34d5c903e3",
+   "es": "Mi teléfono es rojo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon téléphone est rouge."
+  },
+  {
+   "id": "a4bd1d3a69",
+   "es": "azul",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "bleu"
+  },
+  {
+   "id": "d81584f315",
+   "es": "Tengo un bolso azul.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai un sac bleu."
+  },
+  {
+   "id": "ec061fafb7",
+   "es": "verde",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "vert"
+  },
+  {
+   "id": "11a706adb8",
+   "es": "Es una silla verde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'est une chaise verte."
+  },
+  {
+   "id": "f59e28f8bb",
+   "es": "negro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "noir"
+  },
+  {
+   "id": "ef9ab3d75b",
+   "es": "negra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "noir"
+  },
+  {
+   "id": "00e8aa79eb",
+   "es": "Son bolígrafos negros.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ce sont des stylos noirs."
+  },
+  {
+   "id": "d599668f93",
+   "es": "blanco",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "blanc"
+  },
+  {
+   "id": "91262d0ed1",
+   "es": "blanca",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "blanc"
+  },
+  {
+   "id": "80257131b4",
+   "es": "La mesa es blanca.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "La table est blanche."
+  },
+  {
+   "id": "e07198ba05",
+   "es": "amarillo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "jaune"
+  },
+  {
+   "id": "1a2c31244f",
+   "es": "amarilla",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "jaune"
+  },
+  {
+   "id": "27d35ce7fc",
+   "es": "Tengo una llave amarilla.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai une clé jaune."
+  },
+  {
+   "id": "5a7e7a8a9b",
+   "es": "chico",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "petit"
+  },
+  {
+   "id": "057bb44c9d",
+   "es": "chica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "petit"
+  },
+  {
+   "id": "8d34b7b6ce",
+   "es": "pequeño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "petit"
+  },
+  {
+   "id": "91b00b35a1",
+   "es": "pequeña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "petit"
+  },
+  {
+   "id": "9cc4379ef9",
+   "es": "Es un libro chico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'est un petit livre."
+  },
+  {
+   "id": "34ca6bb103",
+   "es": "grande",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "grand"
+  },
+  {
+   "id": "175d374a1e",
+   "es": "alto",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "grand"
+  },
+  {
+   "id": "478cc1059b",
+   "es": "alta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "grand"
+  },
+  {
+   "id": "bea7d7f8d3",
+   "es": "Es una mesa grande.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "C'est une grande table."
+  },
+  {
+   "id": "f325e33b7c",
+   "es": "Qu'est-ce que c'est?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "12b1e2d537",
+   "es": "Nombrar objetos con c'est un / une y preguntar qué es algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a4f713f39b",
+   "es": "Para nombrar un objeto: c'est + un / une + sustantivo. Un va con los masculinos y une con los femeninos, y el género no siempre coincide con el español: le stylo es masculino (el bolígrafo). Para preguntar: qu'est-ce que c'est? En qu'est-ce que c'est la s de est no suena: se dice todo en un solo bloque. Ojo: para presentar un objeto no se usa il est (nunca «il est un stylo»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "97a98aa58d",
+   "es": "¿Qué es esto? — Es un bolso.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Qu'est-ce que c'est? — C'est un sac."
+  },
+  {
+   "id": "573669bf80",
+   "es": "Es una llave.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "C'est une clé."
+  },
+  {
+   "id": "b30d381f22",
+   "es": "Nombras objetos con c'est un o c'est une.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "056f07a3ed",
+   "es": "Preguntas qué es algo con qu'est-ce que c'est?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "70439fe1d0",
+   "es": "¿Qué significa «le livre»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "58e966a6c3",
+   "es": "Clé es femenino: une clé (y la clé).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "une"
+  },
+  {
+   "id": "2edded6519",
+   "es": "¿Qué significa «qu'est-ce que c'est?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d81425eef6",
+   "es": "Es un bolígrafo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C'est un stylo."
+  },
+  {
+   "id": "d49809f6e1",
+   "es": "Para presentar un objeto: c'est + un / une. Il est va con un adjetivo (il est bleu), no con un + sustantivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "C'est"
+  },
+  {
+   "id": "f63ef30a45",
+   "es": "Es un libro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "C'est un livre."
+  },
+  {
+   "id": "c4829e19aa",
+   "es": "¿Qué es esto? (Responde que es una llave.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que c'est? 🔑"
+  },
+  {
+   "id": "92e48c57b1",
+   "es": "Le, la, les · ce sont",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4d599c9c3a",
+   "es": "Usar los artículos y hablar de varios objetos con ce sont.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1df329f15f",
+   "es": "Los artículos definidos son le (masculino), la (femenino), l' delante de vocal y les (plural). En plural, un / une pasa a des, que en español muchas veces no se dice: ce sont des chaises (son sillas). Con varios objetos se usa ce sont en lugar de c'est. La s del plural no suena: livre y livres se pronuncian igual, y lo que se oye es le / les.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "45927d84d5",
+   "es": "Son sillas.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Ce sont des chaises."
+  },
+  {
+   "id": "5d31be0617",
+   "es": "Es la mesa de Claire.",
+   "kinds": [
+    "example"
+   ],
+   "target": "C'est la table de Claire."
+  },
+  {
+   "id": "b472fa0edd",
+   "es": "Eliges le, la, les o des según el género y el número.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "18c26e4507",
+   "es": "Usas c'est con un objeto y ce sont con varios.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d433619678",
+   "es": "¿Qué significa «la chaise»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "52f1933f6d",
+   "es": "¿Qué significa «la table»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a61bafffd7",
+   "es": "Livre y livres suenan igual: el plural se oye en les (en vez de le) y en ce sont.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ce sont les livres de Paul."
+  },
+  {
+   "id": "7deeedb3e6",
+   "es": "Con varios objetos (des chaises) se usa ce sont; c'est es para uno solo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ce sont"
+  },
+  {
+   "id": "a78791c7f9",
+   "es": "Es la mesa de Léa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C'est la table de Léa."
+  },
+  {
+   "id": "2650cd2dcb",
+   "es": "Table es femenino y singular: la table.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la"
+  },
+  {
+   "id": "3a872afcea",
+   "es": "Son bolígrafos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ce sont des stylos."
+  },
+  {
+   "id": "4e36ffa278",
+   "es": "El plural de un / une es des. En español no se dice («son bolígrafos»), pero en francés no se puede omitir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "des"
+  },
+  {
+   "id": "363be6028e",
+   "es": "Son las llaves de Hugo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ce sont les clés de Hugo."
+  },
+  {
+   "id": "e8a7ff6482",
+   "es": "¿Qué es esto? (Responde que son llaves.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que c'est? 🔑🔑"
+  },
+  {
+   "id": "7b218ba0cb",
+   "es": "Les couleurs",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "00bdfe1250",
+   "es": "Decir de qué color es un objeto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7334bbb1d8",
+   "es": "El color va después del sustantivo: un sac rouge (nunca «un rouge sac»). Para preguntar: de quelle couleur est…? Couleur es femenino en francés (la couleur, el color), por eso se dice quelle y no quel; suenan igual. Rouge y jaune ya terminan en e: no cambian en femenino (une chaise rouge). En plural se agrega una s que no suena: des sacs rouges.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3b7aadf83e",
+   "es": "Es un bolso rojo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "C'est un sac rouge."
+  },
+  {
+   "id": "f172ee9eb3",
+   "es": "¿De qué color es tu teléfono?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "De quelle couleur est ton téléphone?"
+  },
+  {
+   "id": "2d1614c2ff",
+   "es": "Pones el color después del sustantivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "260e7b4411",
+   "es": "Preguntas el color con de quelle couleur est…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "023e4b0605",
+   "es": "¿Qué significa «noir»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "37e645702b",
+   "es": "¿Qué significa «la couleur»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "76d7d8606f",
+   "es": "Couleur es femenino en francés: la couleur, aunque en español sea el color.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la couleur"
+  },
+  {
+   "id": "89c5554665",
+   "es": "Couleur es femenina: de quelle couleur. Quel es para masculinos (quel âge); las dos formas suenan igual.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quelle"
+  },
+  {
+   "id": "8a3798ddcb",
+   "es": "Tengo un libro amarillo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'ai un livre jaune."
+  },
+  {
+   "id": "93a916a43b",
+   "es": "¿De qué color es tu bolso? (Responde que es azul.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "De quelle couleur est ton sac?"
+  },
+  {
+   "id": "19ad84eb02",
+   "es": "Vert, verte · petit, grand",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "dfda2aba7a",
+   "es": "Hacer concordar el color y el tamaño con el sustantivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a0a26c8ca9",
+   "es": "Los adjetivos concuerdan: + e en femenino y + s en plural (un sac vert, une chaise verte, des chaises vertes). Blanc es irregular: blanche. Escucha la diferencia: en vert, petit y grand la consonante final no suena, pero en verte, petite y grande sí. En noir / noire y bleu / bleue no se oye ningún cambio. Petit y grand van antes del sustantivo: un petit livre, une grande table.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fa0e018c32",
+   "es": "Es un libro verde chico.",
+   "kinds": [
+    "example"
+   ],
+   "target": "C'est un petit livre vert."
+  },
+  {
+   "id": "f76b12b606",
+   "es": "Haces concordar el adjetivo: vert, verte, verts, vertes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0f36b37d01",
+   "es": "Pones petit y grand antes del sustantivo y el color después.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "35b52e5600",
+   "es": "¿Qué significa «blanc»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3bcdf00883",
+   "es": "Table es femenino singular: blanche (el femenino irregular de blanc).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "blanche"
+  },
+  {
+   "id": "f3836adf0f",
+   "es": "En petite la t final suena; en petit, no.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Une petite clé."
+  },
+  {
+   "id": "aba975a8e0",
+   "es": "Es una silla chica.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C'est une petite chaise."
+  },
+  {
+   "id": "4d3f670195",
+   "es": "Chaise es femenino: petite, con una t que sí se pronuncia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "petite"
+  },
+  {
+   "id": "97d595fa7c",
+   "es": "Son sillas verdes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ce sont des chaises vertes."
+  },
+  {
+   "id": "3a246e7d70",
+   "es": "Chaises es femenino plural: vert + e + s = vertes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vertes"
+  },
+  {
+   "id": "23009fa331",
+   "es": "Léa y Hugo, en la casa de un amigo, miran las cosas que hay sobre un sillón.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u5-sac"
+  },
+  {
+   "id": "787631860d",
+   "es": "¿Cómo es el bolso de Hugo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u5-sac"
+  },
+  {
+   "id": "1442178064",
+   "es": "Grande.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u5-sac"
+  },
+  {
+   "id": "2390fe2064",
+   "es": "Chico.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa626aee76",
+   "es": "Rojo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c0d366d488",
+   "es": "Negro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ee59c5207",
+   "es": "Hugo dice «C'est mon sac. Il est grand, non?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u5-sac"
+  },
+  {
+   "id": "de46b37c1a",
+   "es": "¿De quién es el teléfono negro?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u5-sac"
+  },
+  {
+   "id": "005d2e2bc5",
+   "es": "De Paul.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u5-sac"
+  },
+  {
+   "id": "1121db8c81",
+   "es": "De Hugo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b35aa1ea58",
+   "es": "De Léa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e88e10424f",
+   "es": "Léa pregunta por «le téléphone noir» y Hugo responde «c'est le téléphone de Paul».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u5-sac"
+  },
+  {
+   "id": "ded5481982",
+   "es": "Tengo un bolígrafo verde.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'ai un stylo vert."
+  },
+  {
+   "id": "fdeb681437",
+   "es": "Stylo es masculino en francés: un stylo vert, sin e.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'ai un stylo vert."
+  },
+  {
+   "id": "51f75900c7",
+   "es": "À vendre!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3d3cca70ff",
+   "es": "Entender y describir objetos con su color y su tamaño.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2b4f381d5b",
+   "es": "Ya puedes describir objetos completos: artículo + (petit / grand) + sustantivo + color, con concordancia. Una table blanche, des chaises noires, un grand sac rouge. Recuerda que la s del plural no suena: para saber si es uno o varios, escucha el artículo (le / les, un / des) y c'est / ce sont.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f3cc267146",
+   "es": "Un bolso rojo grande.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Un grand sac rouge."
+  },
+  {
+   "id": "d50f4459c3",
+   "es": "Son llaves amarillas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ce sont des clés jaunes."
+  },
+  {
+   "id": "89f417b21d",
+   "es": "Describes un objeto con su tamaño y su color.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0bcb7011eb",
+   "es": "Distingues singular y plural por el artículo, no por la s.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b6d8d0094b",
+   "es": "Un anuncio de Claire en el pizarrón de la facultad.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u5-annonce"
+  },
+  {
+   "id": "85910db652",
+   "es": "¿Cuántas sillas vende Claire?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u5-annonce"
+  },
+  {
+   "id": "5e776bf16d",
+   "es": "Cuatro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u5-annonce"
+  },
+  {
+   "id": "b3bc6fa50b",
+   "es": "Una.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e02c20cd6",
+   "es": "El anuncio dice «quatre chaises noires».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u5-annonce"
+  },
+  {
+   "id": "119df13683",
+   "es": "¿De qué color es la mesa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u5-annonce"
+  },
+  {
+   "id": "14cc0a2ee1",
+   "es": "Blanca.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u5-annonce"
+  },
+  {
+   "id": "2a1a8514fd",
+   "es": "Negra.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f67cfa0ae",
+   "es": "Roja.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cbdc165ea6",
+   "es": "Amarilla.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f5157f526",
+   "es": "El anuncio dice «une table blanche»; las sillas son negras (noires).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u5-annonce"
+  },
+  {
+   "id": "cbb9b47ed3",
+   "es": "¿Cuánto cuesta el bolso rojo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u5-annonce"
+  },
+  {
+   "id": "2b40025b49",
+   "es": "Cinco euros.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u5-annonce"
+  },
+  {
+   "id": "2cf8083127",
+   "es": "Veinte euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe54b7b7a4",
+   "es": "Dos euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0dbd59fe48",
+   "es": "Cuatro euros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0497e7ae46",
+   "es": "El anuncio dice «Un grand sac rouge: cinq euros».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u5-annonce"
+  },
+  {
+   "id": "ecea2da467",
+   "es": "¿De qué color es el teléfono de Hugo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u5-sac"
+  },
+  {
+   "id": "2cc6094d06",
+   "es": "Azul.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d2ed74ffd",
+   "es": "Blanco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53eb274479",
+   "es": "Hugo dice «Mon téléphone est rouge»; el negro es el de Paul.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u5-sac"
+  },
+  {
+   "id": "46021edf83",
+   "es": "Clé y clés suenan igual: el plural se oye en ce sont y des.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ce sont des clés jaunes."
+  },
+  {
+   "id": "11d62dc229",
+   "es": "¿Qué es esto? — Es un teléfono.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que c'est? — C'est un téléphone."
+  },
+  {
+   "id": "70ed292e2b",
+   "es": "Un solo objeto con un: c'est un téléphone.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "C'est"
+  },
+  {
+   "id": "acaa352bc5",
+   "es": "El libro de Léa es verde.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le livre de Léa est vert."
+  },
+  {
+   "id": "c33bc6849c",
+   "es": "Son llaves negras.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ce sont des clés noires."
+  },
+  {
+   "id": "c4c063e773",
+   "es": "¿Qué es esto? (Responde que es un libro rojo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que c'est? 📕"
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u5-sac": {
+   "setting": "Léa y Hugo, en la casa de un amigo, miran las cosas que hay sobre un sillón.",
+   "lines": [
+    "Léa: Hugo, qu'est-ce que c'est?",
+    "Hugo: C'est mon sac. Il est grand, non?",
+    "Léa: Oui! Et le téléphone noir, c'est ton téléphone?",
+    "Hugo: Non, c'est le téléphone de Paul. Mon téléphone est rouge."
+   ]
+  },
+  "fr.stim.a1-u5-annonce": {
+   "setting": "Un anuncio de Claire en el pizarrón de la facultad.",
+   "lines": [
+    "À vendre!",
+    "Une table blanche et quatre chaises noires: vingt euros.",
+    "Un grand sac rouge: cinq euros.",
+    "Des livres de français: deux euros.",
+    "Claire"
+   ]
+  }
+ }
+}

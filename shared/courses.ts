@@ -296,6 +296,16 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'hidden',
     levels: ['A1', 'A2', 'B1'],
   },
+  /** Francés para italohablantes (docs/FROM_EN.md §8; prefijo fri). Oculto hasta la próxima versión. */
+  {
+    code: 'fr-from-it',
+    target: 'fr',
+    source: 'it',
+    isDefault: false,
+    position: 31,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
@@ -338,9 +348,10 @@ const PORTUGUESE_NAMES: Record<string, string> = {
   ja: 'japonês',
 };
 
-/** Nombre en italiano del idioma de destino (curso con apoyo en italiano: es-from-it). */
+/** Nombre en italiano del idioma de destino (curso con apoyo en italiano: es-, fr-from-it). */
 const ITALIAN_NAMES: Record<string, string> = {
   es: 'spagnolo',
+  fr: 'francese',
 };
 
 /**

@@ -1,0 +1,1372 @@
+{
+ "unit": "a2-u08",
+ "level": "A2",
+ "titleTarget": "La santé",
+ "strings": [
+  {
+   "id": "5839914705",
+   "es": "Salud y bienestar",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "La santé"
+  },
+  {
+   "id": "8bc5061f79",
+   "es": "Avoir mal à con contracción (à la tête, au dos, aux dents); je me sens bien / mal; en la consulta y en la farmacia (vous avez mal où?, depuis quand?); el imperativo con vous (reposez-vous, buvez de l'eau). Géneros distintos: le dos, la dent.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "cb35d84a46",
+   "es": "Puedes decir qué te duele y cómo te sientes, explicarle al médico desde cuándo estás mal y entender y dar consejos de salud.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "cd58c34fa9",
+   "es": "Avoir mal à · el imperativo con vous",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "9fd8c13917",
+   "es": "Para decir qué te duele: avoir mal à + parte del cuerpo con artículo, y à se contrae con le y les: à + le = au (j'ai mal au dos), à + les = aux (j'ai mal aux dents); con la no cambia (à la tête, à la gorge). Ojo con los géneros: le dos (la espalda) es masculino y la dent (el diente), femenino. Para aconsejar con vous se usa el imperativo, que es la forma de vous sin el pronombre: prenez, buvez; en negativo, ne mangez pas trop. Con un verbo pronominal, el pronombre va después, con guion: reposez-vous.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "195a4b3d82",
+   "es": "Me duele la espalda.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "J'ai mal au dos."
+  },
+  {
+   "id": "1323d6702b",
+   "es": "A ella le duelen los dientes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Elle a mal aux dents."
+  },
+  {
+   "id": "0342050a42",
+   "es": "Descanse y tome agua.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Reposez-vous et buvez de l'eau."
+  },
+  {
+   "id": "299d0738b8",
+   "es": "me duele…",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "j'ai mal à…"
+  },
+  {
+   "id": "cfff26e228",
+   "es": "Me duele la cabeza.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "J'ai mal à la tête."
+  },
+  {
+   "id": "071ef41f9c",
+   "es": "la cabeza",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la tête"
+  },
+  {
+   "id": "7e9265f6e6",
+   "es": "Me duele la cabeza desde ayer.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "J'ai mal à la tête depuis hier."
+  },
+  {
+   "id": "eab5ff0eb7",
+   "es": "la espalda",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le dos"
+  },
+  {
+   "id": "be6331880d",
+   "es": "A mi papá le duele la espalda.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mon père a mal au dos."
+  },
+  {
+   "id": "f235106548",
+   "es": "la panza",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le ventre"
+  },
+  {
+   "id": "e9c59c7bf1",
+   "es": "el estómago",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le ventre"
+  },
+  {
+   "id": "09cb00de74",
+   "es": "el vientre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le ventre"
+  },
+  {
+   "id": "d118462333",
+   "es": "Me duele la panza: comí demasiado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai mal au ventre: j'ai trop mangé."
+  },
+  {
+   "id": "6553743124",
+   "es": "la garganta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la gorge"
+  },
+  {
+   "id": "e1f38aa5f6",
+   "es": "A ella le duele la garganta.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Elle a mal à la gorge."
+  },
+  {
+   "id": "fbdcf6dcc9",
+   "es": "los dientes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "les dents"
+  },
+  {
+   "id": "87f18e0414",
+   "es": "A mi hijo le duelen los dientes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon fils a mal aux dents."
+  },
+  {
+   "id": "f9d0deeb38",
+   "es": "la pierna",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la jambe"
+  },
+  {
+   "id": "8b40bb0820",
+   "es": "Me caí: me duele la pierna.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je suis tombé: j'ai mal à la jambe."
+  },
+  {
+   "id": "51d97e46b8",
+   "es": "el brazo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le bras"
+  },
+  {
+   "id": "2e59624be3",
+   "es": "Le duele el brazo desde el lunes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il a mal au bras depuis lundi."
+  },
+  {
+   "id": "314a06be3c",
+   "es": "la fiebre",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la fièvre"
+  },
+  {
+   "id": "ba2d75a885",
+   "es": "Tengo fiebre.",
+   "kinds": [
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "J'ai de la fièvre."
+  },
+  {
+   "id": "44be3f92c2",
+   "es": "el resfrío",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le rhume"
+  },
+  {
+   "id": "9e0757682f",
+   "es": "el resfriado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le rhume"
+  },
+  {
+   "id": "7dd485617d",
+   "es": "Estoy resfriado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai un rhume."
+  },
+  {
+   "id": "49bc8e3c87",
+   "es": "el remedio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le médicament"
+  },
+  {
+   "id": "bbbb81a808",
+   "es": "el medicamento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le médicament"
+  },
+  {
+   "id": "60023e0b48",
+   "es": "Tome el remedio por la mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Prenez le médicament le matin."
+  },
+  {
+   "id": "6af9c6134c",
+   "es": "la receta (médica)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'ordonnance"
+  },
+  {
+   "id": "7613a8e1a2",
+   "es": "la receta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'ordonnance"
+  },
+  {
+   "id": "f14d7aa47f",
+   "es": "Aquí tiene su receta, señora.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voici votre ordonnance, madame."
+  },
+  {
+   "id": "2d0d1b79a1",
+   "es": "me siento",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je me sens"
+  },
+  {
+   "id": "621d84431c",
+   "es": "Hoy me siento bien.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Aujourd'hui, je me sens bien."
+  },
+  {
+   "id": "fc20a91979",
+   "es": "enfermo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "malade"
+  },
+  {
+   "id": "65e177faaf",
+   "es": "enferma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "malade"
+  },
+  {
+   "id": "1fb69067fb",
+   "es": "Hoy estoy enfermo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je suis malade aujourd'hui."
+  },
+  {
+   "id": "2dff4688ec",
+   "es": "cansado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "fatigué"
+  },
+  {
+   "id": "6f35ac9efa",
+   "es": "cansada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fatigué"
+  },
+  {
+   "id": "5657ab3866",
+   "es": "Esta noche estoy muy cansada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je suis très fatiguée ce soir."
+  },
+  {
+   "id": "da77851121",
+   "es": "descanse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "reposez-vous"
+  },
+  {
+   "id": "6e489e6e85",
+   "es": "descansen",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "reposez-vous"
+  },
+  {
+   "id": "c9e0cb8124",
+   "es": "descansá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "reposez-vous"
+  },
+  {
+   "id": "850bfa03d7",
+   "es": "descansa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "reposez-vous"
+  },
+  {
+   "id": "88ebb3bcd9",
+   "es": "Está cansado: ¡descanse!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Vous êtes fatigué: reposez-vous!"
+  },
+  {
+   "id": "92dacb9283",
+   "es": "en forma",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "en forme"
+  },
+  {
+   "id": "51e7a6fe21",
+   "es": "¡Hoy estoy con todas las pilas!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Aujourd'hui, je suis en forme!"
+  },
+  {
+   "id": "e37669aeb6",
+   "es": "J'ai mal à la tête",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6a25759d9c",
+   "es": "Decir qué te duele: la cabeza, la espalda, la panza, la garganta.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bd7d539704",
+   "es": "Para decir qué te duele: j'ai mal à + la parte del cuerpo con artículo. À + le se contrae en au (j'ai mal au dos, au ventre); à la no cambia (à la tête, à la gorge). Ojo: le dos (la espalda) es masculino. Con otra persona: il a mal, elle a mal. Pronunciación: en dos, la s final no suena, e il y elle se distinguen por la vocal y la l final de elle.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2f15b450b2",
+   "es": "Dices qué te duele con j'ai mal à.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "315ed981df",
+   "es": "Usas au con masculinos y à la con femeninos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e30c7c7c9c",
+   "es": "¿Qué significa «j'ai mal à…»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dc55cb20cd",
+   "es": "tengo miedo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3972a15b2e",
+   "es": "Elle termina con una l que suena; il tiene otra vocal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Elle a mal à la tête."
+  },
+  {
+   "id": "71ac905ac9",
+   "es": "Le dos es masculino: à + le = au. J'ai mal au dos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "au"
+  },
+  {
+   "id": "ddfe3a0681",
+   "es": "La gorge es femenino: à la gorge, sin contracción.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "à la"
+  },
+  {
+   "id": "1b63170d5a",
+   "es": "¿Qué significa «le dos»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2cd74a25e5",
+   "es": "Le dos es masculino en francés, aunque la espalda sea femenino.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le dos"
+  },
+  {
+   "id": "fe31156fa5",
+   "es": "¿Qué significa «le ventre»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6ec1630362",
+   "es": "¿Dónde te duele? (Responde que te duele la garganta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu as mal où?"
+  },
+  {
+   "id": "59e5caa450",
+   "es": "Un rhume et de la fièvre",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7d9a166ddd",
+   "es": "Hablar de los dientes, la pierna y el brazo, y decir que tienes fiebre o un resfrío.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8ae648f822",
+   "es": "À + les se contrae en aux: j'ai mal aux dents. Delante de vocal hay liaison: aux yeux se une con un sonido z. La dent (el diente) es femenino. Para la fiebre y el resfrío se usa avoir: j'ai de la fièvre (tengo fiebre), j'ai un rhume (estoy resfriado). En bras, la s final no suena.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "64c3cd2a36",
+   "es": "Me duelen los dientes.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "J'ai mal aux dents."
+  },
+  {
+   "id": "07cd50c81d",
+   "es": "Estoy resfriado y tengo fiebre.",
+   "kinds": [
+    "example"
+   ],
+   "target": "J'ai un rhume et de la fièvre."
+  },
+  {
+   "id": "511b25af4b",
+   "es": "Usas aux con los plurales: aux dents, aux yeux.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bf8ad5560c",
+   "es": "Dices j'ai de la fièvre y j'ai un rhume.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ef3c1802dd",
+   "es": "¿Qué significa «les dents»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c83ab57dcf",
+   "es": "las piernas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f178394c6",
+   "es": "los brazos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee920e3d8d",
+   "es": "En aux yeux hay liaison: se oye un sonido z antes de yeux.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'ai mal aux yeux."
+  },
+  {
+   "id": "3d817e821a",
+   "es": "Con un plural: à + les = aux. J'ai mal aux dents.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aux"
+  },
+  {
+   "id": "ce403f260a",
+   "es": "La fièvre es femenino y se cuenta como cantidad: de la fièvre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de la"
+  },
+  {
+   "id": "45c1076a1e",
+   "es": "¿Qué significa «le rhume»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ed2fd9c395",
+   "es": "¿Qué significa «la jambe»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "abb7f249ff",
+   "es": "Estoy resfriado desde el lunes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'ai un rhume depuis lundi."
+  },
+  {
+   "id": "aa1205ff38",
+   "es": "¿Cómo va? (Responde que no: que estás resfriado.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ça va?"
+  },
+  {
+   "id": "884c8aaa2b",
+   "es": "Je me sens fatigué",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a4095228d8",
+   "es": "Decir cómo te sientes: bien, mal, cansado, enfermo o en forma.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "af57c3bfb1",
+   "es": "Je me sens + adjetivo es me siento: je me sens bien, je me sens mal, je me sens fatigué. Malade es enfermo (je suis malade) y en forme, en forma o con energía. Fatigué concuerda: una mujer dice fatiguée, que suena igual.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "38d21e935b",
+   "es": "Me siento muy cansado.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je me sens très fatigué."
+  },
+  {
+   "id": "874fa12cc9",
+   "es": "Dices cómo te sientes con je me sens.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "34377d906a",
+   "es": "Usas malade, fatigué y en forme.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8fa537986c",
+   "es": "¿Qué significa «je me sens»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d1531a3835",
+   "es": "Estoy enferma: tengo fiebre.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je suis malade: j'ai de la fièvre."
+  },
+  {
+   "id": "d0e73138b6",
+   "es": "Claire está muy cansada esta noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Claire est très fatiguée ce soir."
+  },
+  {
+   "id": "89f668fac2",
+   "es": "Claire es mujer: fatiguée, con una e más que no se pronuncia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fatiguée"
+  },
+  {
+   "id": "d39cb7adda",
+   "es": "Julie se cruza con su amigo Thomas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u8-fatigue"
+  },
+  {
+   "id": "a91139055c",
+   "es": "¿Cómo se siente Thomas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u8-fatigue"
+  },
+  {
+   "id": "f106354192",
+   "es": "Muy cansado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u8-fatigue"
+  },
+  {
+   "id": "057d59a55b",
+   "es": "En forma.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5564fe64f9",
+   "es": "Bien, pero con hambre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7b56d542e",
+   "es": "Un poco triste.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "41b07db9fb",
+   "es": "Thomas responde «Pas du tout. Je me sens très fatigué».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u8-fatigue"
+  },
+  {
+   "id": "2cac481d33",
+   "es": "¿Desde cuándo le duele la garganta a Thomas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u8-fatigue"
+  },
+  {
+   "id": "aabcd3cae1",
+   "es": "Desde hace dos días.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u8-fatigue"
+  },
+  {
+   "id": "20ca381369",
+   "es": "Desde ayer.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cd5886a4f4",
+   "es": "Desde hace una semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63e95a8dba",
+   "es": "No le duele.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebe4842c1d",
+   "es": "Thomas dice «j'ai mal à la gorge depuis deux jours».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u8-fatigue"
+  },
+  {
+   "id": "9029cb1692",
+   "es": "¿Qué significa «en forme»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "62a6ee0af0",
+   "es": "Me siento cansado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je me sens fatigué."
+  },
+  {
+   "id": "be6b4539e2",
+   "es": "¿Estás en forma hoy? (Responde que no, que estás enfermo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu es en forme aujourd'hui?"
+  },
+  {
+   "id": "7d888e95e5",
+   "es": "Chez le médecin",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5a89c6ca02",
+   "es": "Explicarle al médico qué te pasa y desde cuándo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5944f79086",
+   "es": "En la consulta se usa vous: vous avez mal où? (¿dónde le duele?), depuis quand? (¿desde cuándo?). Se responde con depuis + presente: j'ai mal à la tête depuis hier. Cultura: en Francia, el médico te da l'ordonnance (la receta) y en la pharmacie, la de la cruz verde, te dan le médicament. Falso amigo: l'ordonnance no es una ordenanza.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fd5abcac1b",
+   "es": "¿Dónde le duele?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vous avez mal où?"
+  },
+  {
+   "id": "dd646d6bb8",
+   "es": "Aquí tiene su receta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Voici votre ordonnance."
+  },
+  {
+   "id": "0f506d0605",
+   "es": "Explicas qué te duele y desde cuándo con depuis.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "60406ec0cf",
+   "es": "Entiendes l'ordonnance y le médicament.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bcab19d09d",
+   "es": "¿Qué significa «le médicament»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f06f9ff13e",
+   "es": "¿Qué significa «l'ordonnance»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "06f1001d38",
+   "es": "la ordenanza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "14e1aecdb0",
+   "es": "Falso amigo: l'ordonnance es la receta del médico.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "l'ordonnance"
+  },
+  {
+   "id": "a176a1ae23",
+   "es": "Algo que empezó ayer y sigue: presente + depuis.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "depuis"
+  },
+  {
+   "id": "d155f5dba5",
+   "es": "Thomas en la consulta del doctor Morel.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u8-consultation"
+  },
+  {
+   "id": "b20e0d9c11",
+   "es": "Morel",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a2-u8-consultation"
+  },
+  {
+   "id": "7f950a4a56",
+   "es": "¿Qué le duele a Thomas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u8-consultation"
+  },
+  {
+   "id": "372882bd3a",
+   "es": "La garganta y la cabeza.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u8-consultation"
+  },
+  {
+   "id": "69754fcf83",
+   "es": "La espalda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f71ebf399",
+   "es": "La panza y la cabeza.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63ab388f68",
+   "es": "Los dientes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "adbf35dc8f",
+   "es": "Thomas dice «J'ai mal à la gorge et à la tête».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u8-consultation"
+  },
+  {
+   "id": "b55a00e200",
+   "es": "¿Cuándo tiene que tomar el remedio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u8-consultation"
+  },
+  {
+   "id": "2e580478ee",
+   "es": "Por la mañana y por la noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u8-consultation"
+  },
+  {
+   "id": "506a1200ec",
+   "es": "Sólo por la mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "937ab80981",
+   "es": "Cuando le duela la cabeza.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16d6732a45",
+   "es": "El médico dice «prenez ce médicament le matin et le soir».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u8-consultation"
+  },
+  {
+   "id": "28a8631c5c",
+   "es": "Para el remedio hace falta una receta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pour le médicament, il faut une ordonnance."
+  },
+  {
+   "id": "4662c2828b",
+   "es": "Me duele la espalda desde ayer.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'ai mal au dos depuis hier."
+  },
+  {
+   "id": "96ec2fd0a8",
+   "es": "¿Desde cuándo le duele? (Responde que desde hace tres días.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vous avez mal depuis quand?"
+  },
+  {
+   "id": "3e13d4e16d",
+   "es": "Reposez-vous!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5d77839d9b",
+   "es": "Entender y dar consejos de salud con el imperativo de vous.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "61f3a9054e",
+   "es": "Para aconsejar con vous se usa el imperativo: es la forma de vous sin el pronombre (vous prenez → prenez, vous buvez → buvez). En negativo, ne… pas rodea al verbo: ne mangez pas trop. Con un verbo pronominal, el pronombre va después, con guion: reposez-vous (descanse). Il faut + infinitivo también sirve para aconsejar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "17703808a8",
+   "es": "No coma demasiado.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ne mangez pas trop."
+  },
+  {
+   "id": "5f54d2f60f",
+   "es": "Entiendes los consejos del médico en imperativo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "33a11654aa",
+   "es": "Aconsejas con reposez-vous, buvez, prenez y ne mangez pas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8165031c42",
+   "es": "¿Qué significa «reposez-vous»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bcd23e24f0",
+   "es": "En el imperativo, el pronombre va después del verbo: reposez-vous.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "reposez-vous"
+  },
+  {
+   "id": "afca4c7110",
+   "es": "¡No coma demasiado!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ne mangez pas trop!"
+  },
+  {
+   "id": "40d271d3d4",
+   "es": "Imperativo negativo con vous: ne mangez pas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mangez"
+  },
+  {
+   "id": "faacc694ae",
+   "es": "Thomas le escribe a Julie después del médico.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u8-message"
+  },
+  {
+   "id": "f4bb65d219",
+   "es": "¿Qué le aconseja el médico a Thomas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u8-message"
+  },
+  {
+   "id": "12ef824b53",
+   "es": "Que descanse, tome mucha agua y tome el remedio por la noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u8-message"
+  },
+  {
+   "id": "fde7080f7c",
+   "es": "Que vaya a trabajar y tome el remedio por la mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "421fa122b2",
+   "es": "Que no tome agua.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3b9e2b32a3",
+   "es": "Que vuelva a la consulta mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f95a133d5f",
+   "es": "El médico le dice «Reposez-vous, buvez beaucoup d'eau et prenez le médicament le soir».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u8-message"
+  },
+  {
+   "id": "a77add872f",
+   "es": "¿Qué le pregunta Thomas a Julie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u8-message"
+  },
+  {
+   "id": "eb154bdeb4",
+   "es": "Si puede ir a verlo mañana a su casa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u8-message"
+  },
+  {
+   "id": "690f26e893",
+   "es": "Si puede ir con él al médico.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f65759f431",
+   "es": "Si tiene un remedio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b60b9a5ff",
+   "es": "Si está enferma.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "06a4973503",
+   "es": "Escribe «Demain, je serai à la maison: tu peux venir?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u8-message"
+  },
+  {
+   "id": "5503bf02d1",
+   "es": "Tome el remedio por la mañana y por la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Prenez le médicament le matin et le soir."
+  },
+  {
+   "id": "78ae2c3636",
+   "es": "Descanse y tome mucha agua.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Reposez-vous et buvez beaucoup d'eau."
+  },
+  {
+   "id": "23c3e81f1b",
+   "es": "Me duele la cabeza y me siento cansado. (Dale un consejo con vous: que descanse.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'ai mal à la tête et je me sens fatigué."
+  },
+  {
+   "id": "6e35ee2ef1",
+   "es": "Estás enfermo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "e3dde62b54",
+   "es": "Escríbele a un compañero de trabajo para avisar que no vas: qué te duele, cómo te sientes y qué vas a hacer.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "ea10bf0f7b",
+   "es": "Dices qué te duele (j'ai mal à la tête, au dos…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9bcca20c56",
+   "es": "Dices cómo te sientes (je me sens…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5e205a942f",
+   "es": "Uso j'ai mal à la / au / aux según la parte del cuerpo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "37bb04642a",
+   "es": "Concuerdo el adjetivo: fatigué, fatiguée.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a2-u8-fatigue": {
+   "setting": "Julie se cruza con su amigo Thomas.",
+   "lines": [
+    "Julie: Salut, Thomas! Tu es en forme?",
+    "Thomas: Pas du tout. Je me sens très fatigué.",
+    "Julie: Tu es malade?",
+    "Thomas: Oui, j'ai un rhume et j'ai mal à la gorge depuis deux jours.",
+    "Julie: Il faut aller chez le médecin!",
+    "Thomas: Oui, j'ai rendez-vous demain matin."
+   ]
+  },
+  "fr.stim.a2-u8-consultation": {
+   "setting": "Thomas en la consulta del doctor Morel.",
+   "lines": [
+    "Morel: Bonjour, monsieur. Vous avez mal où?",
+    "Thomas: J'ai mal à la gorge et à la tête.",
+    "Morel: Depuis quand?",
+    "Thomas: Depuis deux jours. Et j'ai un peu de fièvre.",
+    "Morel: C'est un rhume. Voici votre ordonnance: prenez ce médicament le matin et le soir."
+   ]
+  },
+  "fr.stim.a2-u8-message": {
+   "setting": "Thomas le escribe a Julie después del médico.",
+   "lines": [
+    "Salut, Julie!",
+    "Je suis allé chez le médecin ce matin.",
+    "J'ai un rhume et un peu de fièvre, mais ce n'est pas grave.",
+    "Le médecin dit: «Reposez-vous, buvez beaucoup d'eau et prenez le médicament le soir.»",
+    "Je ne peux pas aller au travail pendant trois jours.",
+    "Demain, je serai à la maison: tu peux venir?",
+    "Thomas"
+   ]
+  }
+ }
+}

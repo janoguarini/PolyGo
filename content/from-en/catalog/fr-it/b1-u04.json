@@ -1,0 +1,1840 @@
+{
+ "unit": "b1-u04",
+ "level": "B1",
+ "titleTarget": "Projets et objectifs",
+ "strings": [
+  {
+   "id": "c9477fafae",
+   "es": "Planes y metas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Projets et objectifs"
+  },
+  {
+   "id": "021b8ae1b2",
+   "es": "Hablar de tus metas y planes: el futur simple con los irregulares (j'aurai, je pourrai, je saurai, je verrai, je devrai), quand + futur para decir qué harás cuando algo pase (quand j'aurai, quand je finirai), dans + tiempo y un jour.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "619534f5c9",
+   "es": "Puedes hablar de tus metas y de tus planes para el futuro, decir qué harás cuando algo pase y en cuánto tiempo va a pasar.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "7b0ea77dd1",
+   "es": "El futur simple · quand + futur · dans + tiempo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "87ae4cdb78",
+   "es": "El futur simple se forma con el infinitivo + -ai, -as, -a, -ons, -ez, -ont: je travaillerai, tu travailleras, il travaillera, nous travaillerons, vous travaillerez, ils travailleront; los verbos en -re pierden la e: prendre → je prendrai. Algunos verbos frecuentes cambian la raíz pero tienen las mismas terminaciones: avoir → j'aurai, pouvoir → je pourrai, savoir → je saurai, voir → je verrai, devoir → je devrai, y los que ya conoces: aller → j'irai, faire → je ferai, être → je serai, venir → je viendrai (il y a → il y aura). Para un plan cercano y concreto se usa más aller + infinitivo (je vais déménager en juin); el futur sirve para las predicciones, las promesas, los propósitos y los planes más lejanos (un jour, j'aurai une maison à la mer). Diferencia importante con el español: cuando quand habla del futuro, el verbo que sigue va en futur, nunca en presente: quand j'aurai de l'argent, je voyagerai (cuando tenga dinero, viajaré). Lo mismo con dès que: dès que je finirai, je t'appellerai. Para una costumbre, quand va con presente: quand j'ai le temps, je lis (cuando tengo tiempo, leo). Dans + tiempo es dentro de: dans deux ans (dentro de dos años); compara il y a deux ans (hace dos años) y depuis deux ans (desde hace dos años).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "be3449c39e",
+   "es": "Algún día tendré una casa en la playa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Un jour, j'aurai une maison à la mer."
+  },
+  {
+   "id": "441fb8fcda",
+   "es": "Cuando tenga dinero, haré un gran viaje.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Quand j'aurai de l'argent, je ferai un grand voyage."
+  },
+  {
+   "id": "9217b76d38",
+   "es": "Dentro de dos años, viviré en Montreal.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Dans deux ans, j'habiterai à Montréal."
+  },
+  {
+   "id": "169b346e36",
+   "es": "el objetivo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "l'objectif"
+  },
+  {
+   "id": "4624ede460",
+   "es": "Mi objetivo es hablar francés en mi trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon objectif, c'est de parler français à mon travail."
+  },
+  {
+   "id": "687e587d97",
+   "es": "la meta",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le but"
+  },
+  {
+   "id": "d0b13266c8",
+   "es": "el propósito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le but"
+  },
+  {
+   "id": "8d6fa2882e",
+   "es": "el fin",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le but"
+  },
+  {
+   "id": "3c3c4c7641",
+   "es": "Mi meta es vivir en Montreal.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon but est d'habiter à Montréal."
+  },
+  {
+   "id": "4020b717c5",
+   "es": "alcanzar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "atteindre"
+  },
+  {
+   "id": "ed7cb60185",
+   "es": "lograr",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "atteindre"
+  },
+  {
+   "id": "ef6804770f",
+   "es": "llegar a",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "atteindre"
+  },
+  {
+   "id": "ca5ba8bb92",
+   "es": "Con mucho trabajo, vas a alcanzar tu objetivo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Avec beaucoup de travail, tu vas atteindre ton objectif."
+  },
+  {
+   "id": "38039a4821",
+   "es": "ahorrar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "économiser"
+  },
+  {
+   "id": "ee424bc202",
+   "es": "Voy a ahorrar dinero para el viaje.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je vais économiser de l'argent pour le voyage."
+  },
+  {
+   "id": "601fd3a9f7",
+   "es": "mudarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "déménager"
+  },
+  {
+   "id": "082ba13050",
+   "es": "mudarse de casa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "déménager"
+  },
+  {
+   "id": "a54cc902b5",
+   "es": "hacer la mudanza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "déménager"
+  },
+  {
+   "id": "f80219519a",
+   "es": "Mi hermana se va a mudar a Burdeos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma sœur va déménager à Bordeaux."
+  },
+  {
+   "id": "7c0b96d730",
+   "es": "tendré",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "j'aurai"
+  },
+  {
+   "id": "30e92196cc",
+   "es": "yo tendré",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'aurai"
+  },
+  {
+   "id": "2df6b8d61d",
+   "es": "voy a tener",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'aurai"
+  },
+  {
+   "id": "2657e16242",
+   "es": "El año que viene tendré más tiempo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "L'année prochaine, j'aurai plus de temps."
+  },
+  {
+   "id": "113cab4032",
+   "es": "podré",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je pourrai"
+  },
+  {
+   "id": "f6478a537f",
+   "es": "yo podré",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je pourrai"
+  },
+  {
+   "id": "18912cbf5d",
+   "es": "voy a poder",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je pourrai"
+  },
+  {
+   "id": "38df1a1f62",
+   "es": "Mañana podré ir contigo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Demain, je pourrai venir avec toi."
+  },
+  {
+   "id": "aed78b0d9f",
+   "es": "sabré",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "je saurai"
+  },
+  {
+   "id": "1a0a1e8279",
+   "es": "yo sabré",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je saurai"
+  },
+  {
+   "id": "35a1a14861",
+   "es": "voy a saber",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je saurai"
+  },
+  {
+   "id": "fcb30b0948",
+   "es": "El viernes sabré si tengo el trabajo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Vendredi, je saurai si j'ai le travail."
+  },
+  {
+   "id": "7ff03316a7",
+   "es": "veré",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "je verrai"
+  },
+  {
+   "id": "b2cd2a8d47",
+   "es": "yo veré",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je verrai"
+  },
+  {
+   "id": "9fe793055a",
+   "es": "ya veré",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je verrai"
+  },
+  {
+   "id": "d1f7fbbc7c",
+   "es": "voy a ver",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je verrai"
+  },
+  {
+   "id": "1601e2cbae",
+   "es": "Todavía no sé, ya veré mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je ne sais pas encore, je verrai demain."
+  },
+  {
+   "id": "8aee483163",
+   "es": "deberé",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "je devrai"
+  },
+  {
+   "id": "fc5947444b",
+   "es": "tendré que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je devrai"
+  },
+  {
+   "id": "16dc90055b",
+   "es": "yo deberé",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je devrai"
+  },
+  {
+   "id": "05add10e66",
+   "es": "Mañana tendré que irme muy temprano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Demain, je devrai partir très tôt."
+  },
+  {
+   "id": "a59b18041b",
+   "es": "cuando tenga",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quand j'aurai"
+  },
+  {
+   "id": "4db3df82cb",
+   "es": "cuando termine",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "quand je finirai"
+  },
+  {
+   "id": "2e0c513c00",
+   "es": "Cuando termine la pasantía, buscaré un empleo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Quand je finirai mon stage, je chercherai un emploi."
+  },
+  {
+   "id": "6cd31dec38",
+   "es": "algún día",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "un jour"
+  },
+  {
+   "id": "b5f229a1d5",
+   "es": "un día",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "un jour"
+  },
+  {
+   "id": "7406f3e2e4",
+   "es": "Algún día iré a Quebec.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Un jour, j'irai au Québec."
+  },
+  {
+   "id": "7618aba3c4",
+   "es": "el proyecto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le projet"
+  },
+  {
+   "id": "62456411ce",
+   "es": "el plan",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le projet"
+  },
+  {
+   "id": "7cd8c51bf1",
+   "es": "Tengo un proyecto nuevo en el trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai un nouveau projet au travail."
+  },
+  {
+   "id": "a27c6d3a41",
+   "es": "el futuro",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "l'avenir"
+  },
+  {
+   "id": "dcf1fe2c91",
+   "es": "el porvenir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'avenir"
+  },
+  {
+   "id": "78eb1156fc",
+   "es": "Pienso seguido en mi futuro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je pense souvent à mon avenir."
+  },
+  {
+   "id": "2431553b0c",
+   "es": "cambiar de vida",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "changer de vie"
+  },
+  {
+   "id": "db52aa713f",
+   "es": "Quiero cambiar de vida y vivir en el campo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je veux changer de vie et habiter à la campagne."
+  },
+  {
+   "id": "1705aa3c3f",
+   "es": "la licencia de conducir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le permis de conduire"
+  },
+  {
+   "id": "0ab6095b44",
+   "es": "el registro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le permis de conduire"
+  },
+  {
+   "id": "d5b26ba2d2",
+   "es": "el carné de conducir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le permis de conduire"
+  },
+  {
+   "id": "16fa9f38ff",
+   "es": "la licencia de manejo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le permis de conduire"
+  },
+  {
+   "id": "ba9f702b5b",
+   "es": "Mi hija sacó la licencia de conducir ayer.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma fille a eu son permis de conduire hier."
+  },
+  {
+   "id": "f3c16751e6",
+   "es": "Mis metas",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "be2a765999",
+   "es": "Puedes hablar de tus metas y de tus planes con aller + infinitivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b5abed9022",
+   "es": "L'objectif y le but significan objetivo o meta, y los dos son masculinos (un objectif, un but). Mon but est de + infinitivo, o mon objectif, c'est de + infinitivo, es una forma natural de decir una meta. Atteindre es alcanzar o lograr: atteindre un objectif. Le projet es el proyecto, y l'avenir, el futuro (le futur es más bien el tiempo verbal): je pense à mon avenir. Para los planes concretos y cercanos, el francés usa mucho aller + infinitivo, como el español ir a: je vais travailler, on va économiser.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7866856447",
+   "es": "Mi meta es hablar muy bien francés.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Mon but est de parler très bien français."
+  },
+  {
+   "id": "37608b85cc",
+   "es": "Voy a hacer todo para alcanzar mi objetivo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je vais tout faire pour atteindre mon objectif."
+  },
+  {
+   "id": "98051541c7",
+   "es": "Hablas de tus metas con l'objectif, le but, atteindre, le projet y l'avenir.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dca8eb3b84",
+   "es": "Cuentas planes concretos con aller + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ecbfd5cb8a",
+   "es": "¿Qué significa «le but»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5ee658570e",
+   "es": "el mapa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f413a974b8",
+   "es": "la fecha límite",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "9c6d40af2a",
+   "es": "¿Qué significa «atteindre»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e0ea7cf2ee",
+   "es": "intentar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "94fb693851",
+   "es": "esperar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b66da22a9",
+   "es": "La meta de Sophie es vivir en Montreal.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le but de Sophie est d'habiter à Montréal."
+  },
+  {
+   "id": "294e78725a",
+   "es": "But es masculino en francés: le but, aunque en español se diga la meta. Objectif también es masculino: un objectif.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Le"
+  },
+  {
+   "id": "7f90612f5b",
+   "es": "Mañana voy a trabajar en mi proyecto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Demain, je vais travailler sur mon projet."
+  },
+  {
+   "id": "6382031712",
+   "es": "Aller + infinitivo para un plan cercano: je vais travailler. Vas va con tu y va con il / elle.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vais"
+  },
+  {
+   "id": "e3f44df3b2",
+   "es": "¿Qué significa «l'avenir»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "84043b53e8",
+   "es": "el pasado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a508b0620c",
+   "es": "la aventura",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc8ab19ebd",
+   "es": "el regreso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f906078e2",
+   "es": "¿Cuál es tu objetivo para este año? (Responde que tu objetivo es terminar tu proyecto: usa «mon objectif».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quel est ton objectif pour cette année?"
+  },
+  {
+   "id": "a0984c2c0c",
+   "es": "J'aurai, je pourrai",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1f75cf7f00",
+   "es": "Puedes hablar del futuro con los verbos irregulares más frecuentes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "543bfb965b",
+   "es": "El futur simple se forma con el infinitivo + -ai, -as, -a, -ons, -ez, -ont (je travaillerai, tu travailleras). Cinco verbos muy frecuentes cambian la raíz: avoir → j'aurai, pouvoir → je pourrai, savoir → je saurai, voir → je verrai, devoir → je devrai; ya conoces j'irai, je ferai, je serai y je viendrai. La terminación de je es siempre -ai, que suena como la é de café. Ojo: el condicional (j'aurais, je pourrais) se escribe con -ais y suena con una è más abierta; en una conversación rápida casi no se distinguen, así que fíjate en el contexto (demain, l'année prochaine…). Je verrai también sirve para no decidir todavía: je verrai (ya veré).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4dc1204393",
+   "es": "Mañana sabré si aprobé el examen.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Demain, je saurai si j'ai réussi l'examen."
+  },
+  {
+   "id": "0d1c0014dd",
+   "es": "Hablas del futuro con j'aurai, je pourrai, je saurai, je verrai y je devrai.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8d4b10a4f0",
+   "es": "Dices que todavía no decidiste con je verrai (ya veré).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aa129668c3",
+   "es": "¿Qué significa «je pourrai»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "556c0a3e79",
+   "es": "pude",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea456596af",
+   "es": "Je pourrai (con -ai) es futuro: podré. Podría es je pourrais, con -ais.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "je pourrai"
+  },
+  {
+   "id": "a4ce416cdb",
+   "es": "L'année prochaine pide el futuro: avoir → j'aurai. Aura es la forma de il / elle, y avais es el imparfait.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aurai"
+  },
+  {
+   "id": "9ef7e79a74",
+   "es": "Savoir tiene la raíz saur- en el futuro: je saurai. Saura va con il / elle y savait es el imparfait.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "saurai"
+  },
+  {
+   "id": "54f860df01",
+   "es": "Todavía no sé. Ya veré mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je ne sais pas encore. Je verrai demain."
+  },
+  {
+   "id": "3fbe0241bf",
+   "es": "Demain pide el futuro: voir → je verrai (con dos r). Je vois es el presente y vu, el participio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "verrai"
+  },
+  {
+   "id": "66815ba946",
+   "es": "Amandine comparte en internet sus propósitos de año nuevo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u4-resolutions"
+  },
+  {
+   "id": "2e695285c9",
+   "es": "¿Por qué Amandine va a estudiar inglés todos los días?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u4-resolutions"
+  },
+  {
+   "id": "8b40aae8db",
+   "es": "Porque su meta es trabajar en Londres.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u4-resolutions"
+  },
+  {
+   "id": "97667b5806",
+   "es": "Porque su hermana vive en Londres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e68701e090",
+   "es": "Porque tiene un trabajo nuevo en Londres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75dfd01227",
+   "es": "Porque quiere enseñar inglés.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "78453fc268",
+   "es": "Amandine escribe «j'étudierai l'anglais tous les jours, parce que mon but est de travailler à Londres».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u4-resolutions"
+  },
+  {
+   "id": "65a8eb4454",
+   "es": "¿Qué tendrá Amandine en junio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u4-resolutions"
+  },
+  {
+   "id": "b60502a413",
+   "es": "Un examen de inglés.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u4-resolutions"
+  },
+  {
+   "id": "9f878e7a5f",
+   "es": "Unas vacaciones en Londres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "03fc78c595",
+   "es": "Una clase de cocina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "887bc4c005",
+   "es": "Una carrera con su hermana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "417e85e22a",
+   "es": "Amandine escribe «En juin, j'aurai un examen d'anglais, donc je devrai beaucoup étudier».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u4-resolutions"
+  },
+  {
+   "id": "4ee14dffbb",
+   "es": "Mañana sabré si tengo el trabajo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Demain, je saurai si j'ai le travail."
+  },
+  {
+   "id": "842d0923b4",
+   "es": "¿Podrás venir a mi fiesta el sábado? (Responde que sí, que podrás ir: usa «je pourrai».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu pourras venir à ma fête samedi?"
+  },
+  {
+   "id": "c859b5f642",
+   "es": "Quand j'aurai…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f781a4b00c",
+   "es": "Puedes decir qué harás cuando algo pase.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ed5ed52de7",
+   "es": "Cuando hablas del futuro, después de quand va el futur, no el presente ni un subjuntivo: quand j'aurai de l'argent, je ferai un grand voyage (en español: cuando tenga dinero). «Quand j'ai de l'argent, je ferai…» es un error típico de los hispanohablantes. Lo mismo con dès que (en cuanto): dès que je finirai, je t'appellerai. Para una costumbre, en cambio, quand va con el presente, como en español: quand j'ai le temps, je lis (cuando tengo tiempo, leo). Économiser es ahorrar: j'économise, on économise, j'économiserai; économiser de l'argent.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "75a0473119",
+   "es": "Dices qué harás cuando algo pase con quand + futur: quand j'aurai…, quand je finirai…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6b4887ee62",
+   "es": "Hablas de ahorrar con économiser (de l'argent).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0f7db034d5",
+   "es": "¿Qué significa «quand j'aurai»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6b73d7de27",
+   "es": "cuando tengo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b6d5c55c22",
+   "es": "cuando tenía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "86bfe7572c",
+   "es": "cuando tuve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "89d0672f80",
+   "es": "Quand j'aurai habla del futuro: en español, cuando tenga. Cuando tengo (costumbre) es quand j'ai.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quand j'aurai"
+  },
+  {
+   "id": "256baf8df5",
+   "es": "¿Qué significa «économiser»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3e23b615e2",
+   "es": "gastar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "de97b71a30",
+   "es": "ganar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96dda28ecc",
+   "es": "Quand habla del futuro, así que va con futur: quand j'aurai. «Quand j'ai» sería una costumbre, y no combina con je ferai.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aurai"
+  },
+  {
+   "id": "046edb7d94",
+   "es": "Después de quand, para el futuro, va el futur: quand je finirai (el español usa el subjuntivo: cuando termine). Je finis es el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "finirai"
+  },
+  {
+   "id": "e84f46b102",
+   "es": "Nathalie, orientadora de un liceo de Lyon, habla de sus planes con Yanis, un estudiante del último año.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u4-orientation"
+  },
+  {
+   "id": "c5a4d421eb",
+   "es": "Yanis",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u4-orientation"
+  },
+  {
+   "id": "3153be589f",
+   "es": "¿Cuál es la meta de Yanis?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u4-orientation"
+  },
+  {
+   "id": "76d12bc674",
+   "es": "Trabajar en un hospital de Lyon.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u4-orientation"
+  },
+  {
+   "id": "df733423d2",
+   "es": "Estudiar medicina en otro país.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ffc70e383",
+   "es": "Trabajar en la tienda de sus padres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c0fd9a76c5",
+   "es": "Ser profesor en su liceo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b434852553",
+   "es": "Yanis dice «Mon but, c'est de travailler dans un hôpital, ici, à Lyon».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u4-orientation"
+  },
+  {
+   "id": "1de142ab6d",
+   "es": "¿Qué va a hacer Yanis cuando termine el liceo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u4-orientation"
+  },
+  {
+   "id": "5bd80e4d5b",
+   "es": "Pedir ayuda a la universidad.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u4-orientation"
+  },
+  {
+   "id": "ee41c6b21d",
+   "es": "Buscar trabajo en Lyon.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cff20822da",
+   "es": "Hacer un viaje.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2bc7f455b4",
+   "es": "Mudarse a otra ciudad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f9450742c0",
+   "es": "Yanis dice «quand je finirai le lycée, je demanderai cette aide», es decir, la ayuda de la universidad.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u4-orientation"
+  },
+  {
+   "id": "8dbd80ee35",
+   "es": "Cuando tenga dinero, haré un viaje.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Quand j'aurai de l'argent, je ferai un voyage."
+  },
+  {
+   "id": "840a930596",
+   "es": "¿Qué harás cuando tengas dinero? (Responde que, cuando tengas dinero, irás a Montreal: usa «quand j'aurai» y «j'irai».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu feras quand tu auras de l'argent?"
+  },
+  {
+   "id": "f59c4b2984",
+   "es": "Dentro de dos años",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1d814f911a",
+   "es": "Puedes decir en cuánto tiempo pasará algo y hablar de los grandes cambios de tu vida.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9ef1a04602",
+   "es": "Dans + tiempo es dentro de: dans deux ans, j'habiterai à Lyon. No lo confundas con il y a deux ans (hace dos años) ni con depuis deux ans (desde hace dos años). Un jour es algún día (también un día). Déménager es mudarse y no es pronominal: je déménage, on va déménager à Lyon. Changer de + sustantivo sin artículo es cambiar de: changer de vie, changer de travail. Le permis de conduire es la licencia de conducir: passer le permis (rendir el examen), avoir son permis (tenerla).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4449228e5b",
+   "es": "Dentro de dos años, viviré en Lyon.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Dans deux ans, j'habiterai à Lyon."
+  },
+  {
+   "id": "d843659f34",
+   "es": "Algún día cambiaré de vida.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Un jour, je changerai de vie."
+  },
+  {
+   "id": "d183e8c3f0",
+   "es": "Dices en cuánto tiempo pasará algo con dans + tiempo y un jour.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a83fbdb054",
+   "es": "Hablas de grandes cambios con déménager, changer de vie y le permis de conduire.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dd564bb470",
+   "es": "¿Qué significa «déménager»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f223ae0eb6",
+   "es": "limpiar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c2952a0e38",
+   "es": "¿Qué significa «le permis de conduire»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e9cc0890fc",
+   "es": "la autopista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "69e940c4a0",
+   "es": "Dans + tiempo es dentro de, para el futuro: dans deux ans. Il y a deux ans es hace dos años (pasado) y depuis, desde hace.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Dans"
+  },
+  {
+   "id": "03a7aafed3",
+   "es": "Quiero cambiar de vida.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je veux changer de vie."
+  },
+  {
+   "id": "350660e43e",
+   "es": "Changer de + sustantivo sin artículo: changer de vie, changer de travail, changer de ville.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "37297f4cf0",
+   "es": "Élodie y Thomas, una pareja de Estrasburgo, hablan de mudarse al campo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u4-demenagement"
+  },
+  {
+   "id": "894c2e74ce",
+   "es": "¿Por qué quiere Élodie vivir en el campo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u4-demenagement"
+  },
+  {
+   "id": "6daf1a73e4",
+   "es": "La vida es más tranquila y podrá trabajar desde casa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u4-demenagement"
+  },
+  {
+   "id": "ce575ae82f",
+   "es": "Su familia vive cerca de Colmar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ca650170af",
+   "es": "Las casas son más baratas que en Estrasburgo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a35b0f4448",
+   "es": "Thomas tiene un trabajo nuevo allá.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e5ee964e1e",
+   "es": "Élodie dice «À la campagne, la vie est plus calme et je pourrai travailler à la maison».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u4-demenagement"
+  },
+  {
+   "id": "74f9793ce0",
+   "es": "¿Cuándo podrán mudarse, según Élodie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u4-demenagement"
+  },
+  {
+   "id": "bf306dc1ac",
+   "es": "Dentro de un año, si ahorran un poco cada mes.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u4-demenagement"
+  },
+  {
+   "id": "69b28d2297",
+   "es": "El mes que viene.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b688b50ce3",
+   "es": "Dentro de cinco años.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44662cd1e2",
+   "es": "Cuando Thomas termine sus estudios.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1275c50d53",
+   "es": "Élodie dice «Si on économise un peu chaque mois, dans un an, on pourra déménager».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u4-demenagement"
+  },
+  {
+   "id": "b7c1c9210e",
+   "es": "Algún día tendré la licencia de conducir.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Un jour, j'aurai le permis de conduire."
+  },
+  {
+   "id": "afc8725c12",
+   "es": "¿Te vas a quedar en Estrasburgo? (Responde que no, que dentro de dos años te mudarás a Montreal: usa «dans» y «je déménagerai».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu vas rester à Strasbourg?"
+  },
+  {
+   "id": "d8daff15ea",
+   "es": "Dentro de cinco años…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "37288e5c31",
+   "es": "Puedes contar tus planes y metas a largo plazo y decir qué harás cuando algo pase.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0ccc9ab82d",
+   "es": "Para hablar de tu futuro combinas todo: aller + infinitivo para lo cercano (je vais économiser), el futur para lo lejano o lo que prometes (un jour, j'aurai mon café), quand / dès que + futur para lo que harás cuando algo pase (quand j'aurai assez d'argent, je déménagerai) y dans + tiempo para decir cuándo (dans cinq ans). Recuerda también si + presente → futuro, del A2: si tout va bien, je changerai de vie. Después de si nunca va el futuro.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f14d6d4b9a",
+   "es": "Dentro de cinco años seré médico y viviré en el campo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Dans cinq ans, je serai médecin et j'habiterai à la campagne."
+  },
+  {
+   "id": "b18c2e74a7",
+   "es": "Si todo va bien, algún día cambiaré de vida.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Si tout va bien, je changerai de vie un jour."
+  },
+  {
+   "id": "2a8658e88e",
+   "es": "Cuentas tus planes a largo plazo con el futur, dans + tiempo y un jour.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2b82379515",
+   "es": "Dices qué harás cuando algo pase con quand + futur y si + presente.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "97fa9dc356",
+   "es": "Bastien escribe sobre sus planes el día de su cumpleaños.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u4-projet"
+  },
+  {
+   "id": "0e33042a5f",
+   "es": "¿Qué proyecto tiene Bastien?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u4-projet"
+  },
+  {
+   "id": "70b1364b5a",
+   "es": "Abrir un pequeño café en Montpellier.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u4-projet"
+  },
+  {
+   "id": "9f30eb8a02",
+   "es": "Trabajar toda la vida en un bistró de Marsella.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "171f89f03a",
+   "es": "Estudiar música en Montpellier.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9122691890",
+   "es": "Viajar cinco años por el mundo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a3d2205ae6",
+   "es": "Bastien escribe «j'ai un projet: un jour, j'ouvrirai un petit café à Montpellier».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u4-projet"
+  },
+  {
+   "id": "0301b16587",
+   "es": "¿Qué hará Bastien cuando tenga suficiente dinero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u4-projet"
+  },
+  {
+   "id": "c3bf4fa9b3",
+   "es": "Cambiará de vida y se mudará a Montpellier.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u4-projet"
+  },
+  {
+   "id": "a17d436059",
+   "es": "Comprará una casa en Marsella.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d157830749",
+   "es": "Hará un gran viaje.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba5abe7206",
+   "es": "Dejará de trabajar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e67d17036d",
+   "es": "Bastien escribe «Quand j'aurai assez d'argent, je changerai de vie et je déménagerai à Montpellier».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u4-projet"
+  },
+  {
+   "id": "1c9996f962",
+   "es": "¿Qué podrá hacer Amandine cuando sepa cocinar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u4-resolutions"
+  },
+  {
+   "id": "52fc09eb71",
+   "es": "La tarta de su abuela.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u4-resolutions"
+  },
+  {
+   "id": "7050e088d9",
+   "es": "Un pastel para su hermana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3b8f2638ec",
+   "es": "La cena de año nuevo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d0f4fea7e6",
+   "es": "Comida inglesa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "548d52e29f",
+   "es": "Amandine escribe «je vais apprendre à cuisiner: comme ça, je pourrai faire la tarte de ma grand-mère».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u4-resolutions"
+  },
+  {
+   "id": "1288f18ab5",
+   "es": "¿Qué podrá hacer Yanis cuando tenga dieciocho años?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u4-orientation"
+  },
+  {
+   "id": "384e3aba63",
+   "es": "Trabajar los fines de semana en la tienda de sus padres.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u4-orientation"
+  },
+  {
+   "id": "216a77961f",
+   "es": "Sacar la licencia de conducir.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8bb34938b1",
+   "es": "Irse a vivir solo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "754951f8e9",
+   "es": "Yanis dice «Quand j'aurai dix-huit ans, je pourrai travailler le week-end dans le magasin de mes parents».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u4-orientation"
+  },
+  {
+   "id": "8a121d8cec",
+   "es": "¿Cuándo sabrá Thomas si tiene el trabajo nuevo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u4-demenagement"
+  },
+  {
+   "id": "14101d9361",
+   "es": "Esta noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98d30ca0f7",
+   "es": "Dentro de un año.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e3fdcccf3",
+   "es": "El fin de semana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a80993b287",
+   "es": "Élodie pregunta «quand est-ce que tu sauras si tu as ce travail?» y Thomas responde «Lundi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u4-demenagement"
+  },
+  {
+   "id": "dae2bb10c1",
+   "es": "En cuanto tenga el título, buscaré un empleo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dès que j'aurai mon diplôme, je chercherai un emploi."
+  },
+  {
+   "id": "c1cf29b788",
+   "es": "Como quand, dès que (en cuanto) va con futur cuando habla del futuro: dès que j'aurai. El español usa el subjuntivo: en cuanto tenga.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aurai"
+  },
+  {
+   "id": "9929dc643d",
+   "es": "Cuando termine la universidad, me mudaré a París.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Quand je finirai l'université, je déménagerai à Paris."
+  },
+  {
+   "id": "ed43fcf837",
+   "es": "¿Dónde estarás dentro de diez años? (Responde que algún día vivirás en el campo: usa «un jour» y «j'habiterai».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Où est-ce que tu seras dans dix ans?"
+  },
+  {
+   "id": "45e465db5d",
+   "es": "Tus metas",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "c0b87c9fe0",
+   "es": "Cuenta tus metas y tus planes para los próximos años: qué quieres lograr, qué harás para conseguirlo y qué harás cuando algo pase. Usa el futur simple y quand + futur.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "b6d1e4e914",
+   "es": "Usas el futur simple (j'aurai, je pourrai, je travaillerai…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b988569428",
+   "es": "Dices qué harás cuando algo pase con quand + futur (quand j'aurai…, quand je finirai…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "514f36de0b",
+   "es": "Dices cuándo (dans deux ans, un jour…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "6d0ac0fd29",
+   "es": "Uso el futur simple para mis metas (je finirai, j'irai, j'aurai).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "7ee4510da1",
+   "es": "Después de quand uso el futur, no el presente (quand j'aurai, no quand j'ai).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "ccfe5cf9bb",
+   "es": "Digo cuándo con dans + tiempo o un jour.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "9071880b02",
+   "es": "Escritura libre: tu vida dentro de diez años",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "417b0dafc9",
+   "es": "Imagina tu vida dentro de diez años: dónde vivirás, qué harás, con quién estarás y qué será distinto. Di qué harás cuando pasen ciertas cosas. No hay una respuesta correcta: compara tu texto con el modelo y repasa la lista de control.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "08db151c30",
+   "es": "Pista: usa el futur (j'aurai, j'habiterai, je pourrai…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0e536775b2",
+   "es": "Pista: di qué harás cuando algo pase (quand j'aurai…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0570844526",
+   "es": "Pista: di cuándo (dans dix ans, un jour…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ee43255f7d",
+   "es": "Pista: unas 80 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9d47b0e63c",
+   "es": "Uso el futur para hablar de mi vida (j'habiterai, je travaillerai, je ferai).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "37fadfb638",
+   "es": "Después de quand uso el futur: quand j'aurai des enfants.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "0538d4d2cc",
+   "es": "Digo cuándo con dans dix ans o un jour.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.b1-u4-resolutions": {
+   "setting": "Amandine comparte en internet sus propósitos de año nuevo.",
+   "lines": [
+    "Chaque année, en décembre, j'écris mes bonnes résolutions. Cette année, j'ai trois objectifs.",
+    "D'abord, je ferai du sport trois fois par semaine avec ma sœur.",
+    "Ensuite, j'étudierai l'anglais tous les jours, parce que mon but est de travailler à Londres.",
+    "En juin, j'aurai un examen d'anglais, donc je devrai beaucoup étudier.",
+    "Enfin, je vais apprendre à cuisiner: comme ça, je pourrai faire la tarte de ma grand-mère.",
+    "Je ne sais pas si je vais tout réussir, mais je vais essayer. Et toi, quels sont tes objectifs?"
+   ]
+  },
+  "fr.stim.b1-u4-orientation": {
+   "setting": "Nathalie, orientadora de un liceo de Lyon, habla de sus planes con Yanis, un estudiante del último año.",
+   "lines": [
+    "Nathalie: Bonjour, Yanis. Cette année, tu finis le lycée. Qu'est-ce que tu veux faire après?",
+    "Yanis: Je ne sais pas encore. J'aimerais être médecin, mais c'est très long.",
+    "Nathalie: Et quel est ton but? Qu'est-ce que tu veux faire dans la vie?",
+    "Yanis: Mon but, c'est de travailler dans un hôpital, ici, à Lyon.",
+    "Nathalie: C'est un très bon objectif. Si tu travailles bien, tu pourras avoir de l'aide de l'université.",
+    "Yanis: C'est vrai? Alors, quand je finirai le lycée, je demanderai cette aide.",
+    "Nathalie: Très bien. Et en attendant, tu pourrais travailler un peu et économiser?",
+    "Yanis: Oui. Quand j'aurai dix-huit ans, je pourrai travailler le week-end dans le magasin de mes parents."
+   ]
+  },
+  "fr.stim.b1-u4-demenagement": {
+   "setting": "Élodie y Thomas, una pareja de Estrasburgo, hablan de mudarse al campo.",
+   "lines": [
+    "Élodie: Thomas, tu as vu les maisons à la campagne que je t'ai envoyées?",
+    "Thomas: Oui, j'adore la maison avec le grand jardin, près de Colmar.",
+    "Élodie: Moi aussi. À la campagne, la vie est plus calme et je pourrai travailler à la maison.",
+    "Thomas: Mais on n'a pas encore assez d'argent pour déménager.",
+    "Élodie: Je sais. Si on économise un peu chaque mois, dans un an, on pourra déménager.",
+    "Thomas: Tu as raison. Quand j'aurai mon nouveau travail, j'économiserai plus.",
+    "Élodie: Et quand est-ce que tu sauras si tu as ce travail?",
+    "Thomas: Lundi. Et si je l'ai, on fera la fête ce soir-là!"
+   ]
+  },
+  "fr.stim.b1-u4-projet": {
+   "setting": "Bastien escribe sobre sus planes el día de su cumpleaños.",
+   "lines": [
+    "Aujourd'hui, c'est mon anniversaire et j'ai beaucoup pensé à mon avenir.",
+    "Où est-ce que je serai dans cinq ans?",
+    "Je ne sais pas encore, mais j'ai un projet: un jour, j'ouvrirai un petit café à Montpellier.",
+    "D'abord, je travaillerai deux ans dans un bistrot à Marseille pour apprendre le métier.",
+    "Quand j'aurai assez d'argent, je changerai de vie et je déménagerai à Montpellier.",
+    "Dans mon café, il y aura des tables dehors et de la musique le vendredi soir.",
+    "Si ça ne marche pas, au moins, je saurai que j'ai essayé."
+   ]
+  }
+ }
+}

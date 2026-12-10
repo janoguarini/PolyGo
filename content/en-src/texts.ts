@@ -39,9 +39,9 @@ const guillemets = (t: string) => `« ${t} »`;
 /**
  * Otros cursos localizados con consignas generadas propias (content/from-en/namespaces.ts
  * OTHER_LOCALIZED): esf = español, itf = italiano, ptf = portugués, zhf = chino, jaf = japonés y
- * def = alemán para francófonos; esp = español, frp = francés , itp = italiano, zhp = chino, dep = alemán y jpt = japonés para lusófonos; esi = español para italohablantes.
+ * def = alemán para francófonos; esp = español, frp = francés , itp = italiano, zhp = chino, dep = alemán y jpt = japonés para lusófonos; esi = español y fri = francés para italohablantes.
  */
-type Namespace = EnSrcNamespace | 'esf' | 'itf' | 'ptf' | 'zhf' | 'jaf' | 'def' | 'esp' | 'frp' | 'itp' | 'zhp' | 'dep' | 'jpt' | 'esi';
+type Namespace = EnSrcNamespace | 'esf' | 'itf' | 'ptf' | 'zhf' | 'jaf' | 'def' | 'esp' | 'frp' | 'itp' | 'zhp' | 'dep' | 'jpt' | 'esi' | 'fri';
 
 const PROMPTS: Record<Namespace, PromptTexts> = {
   ept: {
@@ -226,6 +226,17 @@ const PROMPTS: Record<Namespace, PromptTexts> = {
     match: 'Abbina ogni parola al suo significato',
     answer: 'Rispondi in spagnolo',
   },
+  fri: {
+    image: 'Che cosa mostra l’immagine?',
+    meaning: (w) => `Che cosa significa ${curly(w)}?`,
+    translate: 'Traduci in francese',
+    complete: 'Scrivi la parola completa',
+    fill: 'Completa la frase',
+    order: 'Metti le parole in ordine',
+    listen: 'Ascolta e scegli quello che senti',
+    match: 'Abbina ogni parola al suo significato',
+    answer: 'Rispondi in francese',
+  },
 };
 
 /** Títulos de las lecciones generadas en francés (inglés y español para francófonos). */
@@ -281,6 +292,7 @@ const PATH: Record<Namespace, PathTexts> = {
   dep: PT_PATH,
   jpt: PT_PATH,
   esi: IT_PATH,
+  fri: IT_PATH,
 };
 
 const isNamespace = (language: string): language is Namespace => language in PROMPTS;

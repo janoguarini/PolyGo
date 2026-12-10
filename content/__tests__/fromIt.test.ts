@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { ALL_COURSES, COURSES, courseLanguageConfig } from '../../shared/courses';
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { ES_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-es-it';
+import { FR_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-fr-it';
 import { contentLanguage, courseSpec, type CourseKey } from '../from-en/namespaces';
 import { targetSource } from '../from-en/sources';
 import { RANKED_BANK_SOURCES } from '../ranked-bank';
@@ -13,7 +14,7 @@ import { fromEnSql } from '../../scripts/build-from-en-sql';
 
 /**
  * Cursos para italohablantes (docs/FROM_EN.md §8): los cursos de siempre con el apoyo en italiano
- * (es-from-it, prefijo esi). Ocultos hasta la próxima versión de la app.
+ * (es-from-it, prefijo esi; fr-from-it, prefijo fri). Ocultos hasta la próxima versión de la app.
  */
 
 const CASES: {
@@ -29,6 +30,13 @@ const CASES: {
     name: 'spagnolo',
     migration: '20270328120100_es_from_it.sql',
     writing: ES_FROM_IT_WRITING_TASKS,
+  },
+  {
+    key: 'fr-it',
+    units: 42,
+    name: 'francese',
+    migration: '20270329120100_fr_from_it.sql',
+    writing: FR_FROM_IT_WRITING_TASKS,
   },
 ];
 

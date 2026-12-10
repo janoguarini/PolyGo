@@ -1,0 +1,1502 @@
+{
+ "unit": "a2-u02",
+ "level": "A2",
+ "titleTarget": "Voyages",
+ "strings": [
+  {
+   "id": "f9d45bddd7",
+   "es": "Viajes",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Voyages"
+  },
+  {
+   "id": "29563778b1",
+   "es": "Passé composé con être (aller, partir, arriver, rester, rentrer, venir, tomber) y la concordancia; il y a + tiempo = hace; el aeropuerto, el hotel, la maleta; en retard / à l'heure. Cultura: el TGV y la SNCF.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "f533f744f7",
+   "es": "Puedes contar un viaje: adónde fuiste, cuándo llegaste y volviste, cuánto te quedaste y si el vuelo o el tren llegó a tiempo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "a97faed4ee",
+   "es": "El passé composé con être",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "0c7d1fb0ce",
+   "es": "Un grupo de verbos, casi todos de movimiento, forma el passé composé con être en lugar de avoir: aller (allé), partir (parti), arriver (arrivé), rester (resté), rentrer (rentré), venir (venu), tomber (tombé). Con être, el participio concuerda con el sujeto como un adjetivo: elle est partie, nous sommes arrivés, elles sont venues (la e y la s que se agregan no suenan). Los demás verbos siguen con avoir: j'ai pris le train, nous avons visité Rome. Il y a + tiempo significa «hace»: je suis parti il y a deux ans.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "3a649ee29e",
+   "es": "Ella se fue a las seis.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Elle est partie à six heures."
+  },
+  {
+   "id": "e52b6c830b",
+   "es": "Llegamos tarde.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nous sommes arrivés en retard."
+  },
+  {
+   "id": "0bc9fa3988",
+   "es": "Hace dos años fui a Roma.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il y a deux ans, je suis allé à Rome."
+  },
+  {
+   "id": "73405777e7",
+   "es": "fui",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je suis allé"
+  },
+  {
+   "id": "ddaaacecc9",
+   "es": "yo fui",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je suis allé"
+  },
+  {
+   "id": "2008acce76",
+   "es": "Ayer fui al cine.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hier, je suis allé au cinéma."
+  },
+  {
+   "id": "afcf8aaed6",
+   "es": "me fui",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je suis parti"
+  },
+  {
+   "id": "f96029b273",
+   "es": "salí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je suis parti"
+  },
+  {
+   "id": "2467209542",
+   "es": "Me fui a las seis.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je suis parti à six heures."
+  },
+  {
+   "id": "5b1463aade",
+   "es": "llegué",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je suis arrivé"
+  },
+  {
+   "id": "9e7a56f83e",
+   "es": "yo llegué",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je suis arrivé"
+  },
+  {
+   "id": "5d0aaba45b",
+   "es": "Llegué al aeropuerto al mediodía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je suis arrivé à l'aéroport à midi."
+  },
+  {
+   "id": "b4e483047a",
+   "es": "me quedé",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je suis resté"
+  },
+  {
+   "id": "38f2445822",
+   "es": "yo me quedé",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je suis resté"
+  },
+  {
+   "id": "f0fff6ed3c",
+   "es": "Me quedé tres días en Lyon.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je suis resté trois jours à Lyon."
+  },
+  {
+   "id": "f6c56ffbc4",
+   "es": "volví",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je suis rentré"
+  },
+  {
+   "id": "81d62821de",
+   "es": "regresé",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je suis rentré"
+  },
+  {
+   "id": "8f2fde6f6b",
+   "es": "Volví a casa en autobús.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je suis rentré à la maison en bus."
+  },
+  {
+   "id": "3958765b23",
+   "es": "vine",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je suis venu"
+  },
+  {
+   "id": "c269ac9692",
+   "es": "yo vine",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je suis venu"
+  },
+  {
+   "id": "4374710a38",
+   "es": "Vine con mi hermana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je suis venu avec ma sœur."
+  },
+  {
+   "id": "963a5221e0",
+   "es": "me caí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "je suis tombé"
+  },
+  {
+   "id": "2eff645ea2",
+   "es": "yo me caí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je suis tombé"
+  },
+  {
+   "id": "65b5f6ff46",
+   "es": "Me caí en la calle.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je suis tombé dans la rue."
+  },
+  {
+   "id": "e5c18a3e1c",
+   "es": "hace dos años",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il y a deux ans"
+  },
+  {
+   "id": "2b5161df1f",
+   "es": "Hace dos años fui a Italia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il y a deux ans, je suis allé en Italie."
+  },
+  {
+   "id": "05b1dcd7e7",
+   "es": "el aeropuerto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "l'aéroport"
+  },
+  {
+   "id": "a58c4431f2",
+   "es": "El aeropuerto está lejos de la ciudad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'aéroport est loin de la ville."
+  },
+  {
+   "id": "b090996268",
+   "es": "la maleta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la valise"
+  },
+  {
+   "id": "d054552d9f",
+   "es": "la valija",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la valise"
+  },
+  {
+   "id": "271c99ce0d",
+   "es": "Mi maleta es muy grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma valise est très grande."
+  },
+  {
+   "id": "8d6217f243",
+   "es": "el pasaporte",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le passeport"
+  },
+  {
+   "id": "80a8874eee",
+   "es": "Mi pasaporte está en mi bolso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon passeport est dans mon sac."
+  },
+  {
+   "id": "86136f8c36",
+   "es": "el hotel",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "l'hôtel"
+  },
+  {
+   "id": "d2d883134b",
+   "es": "El hotel está cerca de la playa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'hôtel est près de la plage."
+  },
+  {
+   "id": "89f4b14a7c",
+   "es": "la estadía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le séjour"
+  },
+  {
+   "id": "59347eeb8b",
+   "es": "la estancia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le séjour"
+  },
+  {
+   "id": "aba8bf268c",
+   "es": "¡Buena estadía en París!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Bon séjour à Paris!"
+  },
+  {
+   "id": "3980f36aff",
+   "es": "el exterior",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'étranger"
+  },
+  {
+   "id": "f27ea2ff59",
+   "es": "el extranjero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'étranger"
+  },
+  {
+   "id": "fb780addd3",
+   "es": "Mi hija vive en el exterior.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma fille habite à l'étranger."
+  },
+  {
+   "id": "9afaf2ef2f",
+   "es": "el vuelo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le vol"
+  },
+  {
+   "id": "027f338d61",
+   "es": "El vuelo a Madrid es a las ocho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le vol pour Madrid est à huit heures."
+  },
+  {
+   "id": "c766747918",
+   "es": "atrasado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "en retard"
+  },
+  {
+   "id": "dfc02909a3",
+   "es": "tarde",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en retard"
+  },
+  {
+   "id": "53de46fe8e",
+   "es": "con retraso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en retard"
+  },
+  {
+   "id": "17172efdeb",
+   "es": "atrasada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en retard"
+  },
+  {
+   "id": "66d1aa592d",
+   "es": "El tren está atrasado.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Le train est en retard."
+  },
+  {
+   "id": "398b31642f",
+   "es": "a tiempo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "à l'heure"
+  },
+  {
+   "id": "ad106d1eac",
+   "es": "puntual",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "à l'heure"
+  },
+  {
+   "id": "757912ecf2",
+   "es": "El vuelo llegó a tiempo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Le vol est arrivé à l'heure."
+  },
+  {
+   "id": "1cec35ae74",
+   "es": "Je suis allé, je suis parti",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8778147f1f",
+   "es": "Contar adónde fuiste y cuándo llegaste con être.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0aa1d72638",
+   "es": "Los verbos de movimiento como aller, partir y arriver forman el passé composé con être, no con avoir: je suis allé, je suis parti, je suis arrivé (nunca «j'ai allé»). El participio concuerda con el sujeto como un adjetivo: elle est allée, ils sont partis, elles sont arrivées. La e y la s que se agregan no suenan.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3a7ffe2ba8",
+   "es": "Fui a París.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je suis allé à Paris."
+  },
+  {
+   "id": "fe0a88c6b9",
+   "es": "Ella llegó al aeropuerto.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Elle est arrivée à l'aéroport."
+  },
+  {
+   "id": "d2fef512cb",
+   "es": "Usas être con aller, partir y arriver: je suis allé.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dfaa2d5e03",
+   "es": "Haces concordar el participio: elle est partie, ils sont arrivés.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b3ee0eb90d",
+   "es": "¿Qué significa «je suis allé»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "06fea0ff1f",
+   "es": "¿Qué significa «l'aéroport»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "78d20f9d54",
+   "es": "Ayer fui a Lyon.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hier, je suis allé à Lyon."
+  },
+  {
+   "id": "34c1412629",
+   "es": "Aller va con être: je suis allé, nunca «j'ai allé».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "suis"
+  },
+  {
+   "id": "ec0a23b501",
+   "es": "Claire llegó al aeropuerto al mediodía.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Claire est arrivée à l'aéroport à midi."
+  },
+  {
+   "id": "25d58cb222",
+   "es": "Con être el participio concuerda: Claire es mujer, arrivée.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "arrivée"
+  },
+  {
+   "id": "1d238acf18",
+   "es": "Escucha el auxiliar: il est o ils sont. La s de partis no suena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ils sont partis."
+  },
+  {
+   "id": "d02fff071d",
+   "es": "Nos fuimos a las seis.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nous sommes partis à six heures."
+  },
+  {
+   "id": "ed26ef228e",
+   "es": "Mi mamá fue a Roma.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ma mère est allée à Rome."
+  },
+  {
+   "id": "9bec7feebb",
+   "es": "¿Adónde fuiste el fin de semana pasado? (Responde que fuiste a Marsella.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Où est-ce que tu es allé le week-end dernier?"
+  },
+  {
+   "id": "4979226e8a",
+   "es": "Je suis resté à l'hôtel",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c7171bac01",
+   "es": "Contar cuánto te quedaste y cuándo volviste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "726834d3a0",
+   "es": "Más verbos con être: rester → resté (quedarse, no «restar»), rentrer → rentré (volver, sobre todo a casa), venir → venu, tomber → tombé. Con nous, vous, ils y elles el participio va en plural: nous sommes restés. En l'hôtel la h no suena, por eso hay elisión: l'hôtel. Le séjour es la estadía.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "14c822b4d0",
+   "es": "Me quedé en el hotel.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je suis resté à l'hôtel."
+  },
+  {
+   "id": "be0c3b9653",
+   "es": "Volvimos el domingo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nous sommes rentrés dimanche."
+  },
+  {
+   "id": "667e0ee498",
+   "es": "Cuentas tu estadía con je suis resté y je suis rentré.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e36e1692d3",
+   "es": "Pones el participio en plural con nous y ils: nous sommes restés.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "effa9fa024",
+   "es": "¿Qué significa «je suis rentré»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e138b8ba13",
+   "es": "¿Qué significa «le séjour»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "eb6e2c428a",
+   "es": "Le séjour es la estadía (y también la sala de una casa).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le séjour"
+  },
+  {
+   "id": "d538cfd7c1",
+   "es": "Nos quedamos tres días en el hotel.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nous sommes restés trois jours à l'hôtel."
+  },
+  {
+   "id": "7a5bd9864c",
+   "es": "Con nous el participio va en plural: nous sommes restés.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "restés"
+  },
+  {
+   "id": "2da394ac2f",
+   "es": "Ella se cayó en la calle.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Elle est tombée dans la rue."
+  },
+  {
+   "id": "91f4f9e827",
+   "es": "Tomber va con être y concuerda: elle est tombée.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tombée"
+  },
+  {
+   "id": "27d64210fa",
+   "es": "Rentré empieza con una vocal nasal, como en vent; venu no tiene nasal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il est venu."
+  },
+  {
+   "id": "2904ad05eb",
+   "es": "Mi estadía en Roma fue muy corta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon séjour à Rome a été très court."
+  },
+  {
+   "id": "a0ca317925",
+   "es": "El domingo volví a casa en tren.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Dimanche, je suis rentré à la maison en train."
+  },
+  {
+   "id": "227bad4fb2",
+   "es": "¿Te quedaste en el hotel? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu es resté à l'hôtel?"
+  },
+  {
+   "id": "7dab3d44dc",
+   "es": "Il y a deux ans",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "07728b6605",
+   "es": "Decir hace cuánto pasó algo y hablar del equipaje.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "85b6dedb42",
+   "es": "Il y a + tiempo significa «hace»: il y a deux ans (hace dos años), il y a une semaine. Ya conoces il y a como «hay»: con una cantidad de tiempo y un verbo en pasado, es «hace». À l'étranger es en el exterior o al exterior: partir à l'étranger. Para viajar llevas la valise (la maleta) y le passeport.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "928d5567c4",
+   "es": "Hace dos años me fui al exterior.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il y a deux ans, je suis parti à l'étranger."
+  },
+  {
+   "id": "a214363398",
+   "es": "Mi pasaporte está en la maleta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mon passeport est dans la valise."
+  },
+  {
+   "id": "1c80bdf96e",
+   "es": "Dices hace cuánto con il y a: il y a deux ans.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9f6a5be8aa",
+   "es": "Nombras la valise, le passeport y l'étranger.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d0ad0ff4cc",
+   "es": "¿Qué significa «il y a deux ans»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a6703019e0",
+   "es": "dentro de dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1767230c9c",
+   "es": "tengo dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e4e430ca2",
+   "es": "hay dos días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "48a83141db",
+   "es": "¿Qué significa «l'étranger»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f13676514e",
+   "es": "Me fui al exterior hace dos años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je suis parti à l'étranger il y a deux ans."
+  },
+  {
+   "id": "4d070499dd",
+   "es": "Hace + tiempo es il y a. Dans deux ans es «dentro de dos años».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "il y a"
+  },
+  {
+   "id": "f2fc10de4f",
+   "es": "¿Dónde está mi pasaporte? — ¡En la maleta!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Où est mon passeport? — Dans la valise!"
+  },
+  {
+   "id": "4c2f6e92ca",
+   "es": "Deux y douze se distinguen por la vocal; il y a (hace) tiene una sílaba más que il a (tiene).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Il y a deux ans."
+  },
+  {
+   "id": "52df9a93ee",
+   "es": "Ella se fue al exterior hace un año.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Elle est partie à l'étranger il y a un an."
+  },
+  {
+   "id": "c094ac0d10",
+   "es": "Hace dos años fui a Madrid.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il y a deux ans, je suis allé à Madrid."
+  },
+  {
+   "id": "2ea891dac1",
+   "es": "¿Tienes tu pasaporte? (Responde que sí, que está en la maleta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu as ton passeport?"
+  },
+  {
+   "id": "6f06339681",
+   "es": "En retard ou à l'heure?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "60529bf9e0",
+   "es": "Decir si un vuelo o un tren llegó a tiempo o atrasado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ce392295d8",
+   "es": "En retard es atrasado o tarde: le vol est en retard, je suis arrivé en retard. À l'heure es a tiempo, puntual: le train est arrivé à l'heure. En Francia, el tren de alta velocidad es el TGV, de la compañía SNCF. En los trenes regionales todavía hay que composter (validar) el pasaje en una máquina antes de subir.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e9af1e036f",
+   "es": "Dices si algo está en retard o llegó à l'heure.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4639b4ab18",
+   "es": "Entiendes una conversación sobre un viaje con demoras.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8ec4e7b1ae",
+   "es": "¿Qué significa «en retard»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c4301ea823",
+   "es": "temprano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4be4e3253b",
+   "es": "El tren llegó a tiempo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le train est arrivé à l'heure."
+  },
+  {
+   "id": "f695a7abad",
+   "es": "A tiempo es à l'heure.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "à l'heure"
+  },
+  {
+   "id": "b1b0d8822b",
+   "es": "Julie llama por teléfono a su amigo Marc desde el aeropuerto.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u2-aeroport"
+  },
+  {
+   "id": "66b7b4521f",
+   "es": "¿Dónde está Julie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u2-aeroport"
+  },
+  {
+   "id": "e186de9081",
+   "es": "En el aeropuerto.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u2-aeroport"
+  },
+  {
+   "id": "23357effbc",
+   "es": "En la estación de tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e72ba9168",
+   "es": "En su casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebacd71716",
+   "es": "En el hotel.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff7815363d",
+   "es": "Julie dice «Je suis arrivée à l'aéroport».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u2-aeroport"
+  },
+  {
+   "id": "9843d454d6",
+   "es": "¿Qué problema tiene Julie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u2-aeroport"
+  },
+  {
+   "id": "6ad945807b",
+   "es": "Su vuelo está atrasado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u2-aeroport"
+  },
+  {
+   "id": "2e7186e50c",
+   "es": "Perdió la maleta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "beb91f8541",
+   "es": "No tiene el pasaporte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "84c19a56cf",
+   "es": "Su tren no llegó.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "14eac2546c",
+   "es": "Dice «mon vol est en retard» y, sobre la maleta, «Elle est avec moi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u2-aeroport"
+  },
+  {
+   "id": "862fb1c1ab",
+   "es": "¿A qué hora va a llegar Julie?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u2-aeroport"
+  },
+  {
+   "id": "3fa1d9e2d0",
+   "es": "Al mediodía.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "26eb766893",
+   "es": "A las seis.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5ff191bec8",
+   "es": "No lo sabe.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b385a91d64",
+   "es": "Marc pregunta a qué hora va a llegar y Julie responde «À minuit».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u2-aeroport"
+  },
+  {
+   "id": "6f9f4bb486",
+   "es": "¿Cómo le fue a Marc?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u2-aeroport"
+  },
+  {
+   "id": "953cfdd688",
+   "es": "Volvió a su casa a las seis y su tren llegó a tiempo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u2-aeroport"
+  },
+  {
+   "id": "d2412a9a79",
+   "es": "Su tren llegó atrasado.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5ab4990484",
+   "es": "Todavía está en el aeropuerto con Julie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8682ad72c1",
+   "es": "Volvió a su casa a medianoche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "120145d4e1",
+   "es": "Marc dice «je suis rentré à six heures. Mon train est arrivé à l'heure!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u2-aeroport"
+  },
+  {
+   "id": "3f0e24de00",
+   "es": "El TGV llegó a tiempo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le TGV est arrivé à l'heure."
+  },
+  {
+   "id": "c33691fc78",
+   "es": "Llegué tarde al trabajo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je suis arrivé en retard au travail."
+  },
+  {
+   "id": "c034094a72",
+   "es": "¿El tren está a tiempo? (Responde que no, que está atrasado.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Le train est à l'heure?"
+  },
+  {
+   "id": "f472ef808c",
+   "es": "Un séjour à l'étranger",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "aae5c2b5b0",
+   "es": "Contar un viaje completo con être y avoir.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0e7634bcd0",
+   "es": "Para contar un viaje se mezclan los dos auxiliares: être con los verbos de movimiento (je suis allé, nous sommes rentrés) y avoir con los demás (j'ai pris le train, nous avons visité Rome). Sólo con être el participio concuerda: Léa est partie; Paul et Léa sont partis (con un varón en el grupo, masculino plural).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c676a6cb5a",
+   "es": "Fuimos a Roma hace dos años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nous sommes allés à Rome il y a deux ans."
+  },
+  {
+   "id": "4d2b558e25",
+   "es": "Léa se fue con su maleta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Léa est partie avec sa valise."
+  },
+  {
+   "id": "2bbb1ab4ce",
+   "es": "Eliges être o avoir según el verbo: je suis allé, j'ai visité.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d92f138add",
+   "es": "Haces concordar el participio sólo con être.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4e07c9be85",
+   "es": "Paul y Léa se fueron de vacaciones.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Paul et Léa sont partis en vacances."
+  },
+  {
+   "id": "a12c20963e",
+   "es": "Un varón y una mujer: masculino plural, partis.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "partis"
+  },
+  {
+   "id": "d941605f11",
+   "es": "Visitamos el museo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nous avons visité le musée."
+  },
+  {
+   "id": "223871d37a",
+   "es": "Visiter no es de movimiento: va con avoir, nous avons visité.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avons"
+  },
+  {
+   "id": "1696cc07c8",
+   "es": "Rentrée tiene una vocal nasal; restée, no: escucha la primera sílaba.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Elle est rentrée."
+  },
+  {
+   "id": "6acb6d9aee",
+   "es": "Una postal de Camille a su amiga Sophie.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u2-carte"
+  },
+  {
+   "id": "1e667ae30f",
+   "es": "¿Cómo fue el viaje de Camille a Marsella?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u2-carte"
+  },
+  {
+   "id": "9b4b910e83",
+   "es": "En TGV: salió a tiempo y fue muy corto.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u2-carte"
+  },
+  {
+   "id": "a1c24c790e",
+   "es": "En avión, con demora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "079cdc71fb",
+   "es": "En auto, muy largo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "57a1a2c56a",
+   "es": "En TGV, pero llegó tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73be70303b",
+   "es": "Escribe «Le TGV est parti de Paris à l'heure et le voyage a été très court».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u2-carte"
+  },
+  {
+   "id": "04939b3a86",
+   "es": "¿Cuánto tiempo se quedó Camille y dónde?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u2-carte"
+  },
+  {
+   "id": "789e2a7255",
+   "es": "Cinco días, en un hotel cerca del mar.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u2-carte"
+  },
+  {
+   "id": "031882d820",
+   "es": "Cinco días, en la casa de Sophie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f3c06433e",
+   "es": "Una semana, en un hotel en la montaña.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5de8ad1cd4",
+   "es": "Dos días, en un hotel en París.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c9b46947ec",
+   "es": "Escribe «Je suis restée cinq jours à l'hôtel, près de la mer».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u2-carte"
+  },
+  {
+   "id": "d03b8df7a1",
+   "es": "¿Qué le pasó a Camille el miércoles?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u2-carte"
+  },
+  {
+   "id": "27a6956668",
+   "es": "Se cayó en la calle, pero está bien.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u2-carte"
+  },
+  {
+   "id": "ce524a1f41",
+   "es": "Perdió el pasaporte.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8fc2c94a83",
+   "es": "Volvió a Lyon.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55493eb836",
+   "es": "Se cayó y está en el hospital.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "de65c2607b",
+   "es": "Escribe «Mercredi, je suis tombée dans la rue, mais ça va!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u2-carte"
+  },
+  {
+   "id": "d25b556ae0",
+   "es": "Ellas vinieron en avión.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Elles sont venues en avion."
+  },
+  {
+   "id": "95d7261ad7",
+   "es": "Hace un año, mi hermana se fue al exterior.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il y a un an, ma sœur est partie à l'étranger."
+  },
+  {
+   "id": "6f5e2a4cec",
+   "es": "¿Adónde fuiste de vacaciones? (Responde que fuiste a Niza y te quedaste una semana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Où est-ce que tu es allé en vacances?"
+  },
+  {
+   "id": "2bfa177ecc",
+   "es": "Un viaje",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "b110ef6127",
+   "es": "Cuenta un viaje que hiciste: adónde fuiste, cuándo saliste y llegaste, cuánto te quedaste. Usa être con los verbos de movimiento.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "abae768240",
+   "es": "Buenos Aires",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "Buenos Aires"
+  },
+  {
+   "id": "ea0b937ea3",
+   "es": "Argentina",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "Argentine"
+  },
+  {
+   "id": "be0b63ee9e",
+   "es": "Usas être + participio (je suis allé, je suis arrivée…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8d4a38ea8c",
+   "es": "Dices cuándo fue (il y a…, hier, le week-end dernier…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9b90893266",
+   "es": "Con aller, partir, arriver, rester, rentrer y venir uso être.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "232cbe7398",
+   "es": "Si soy mujer, el participio lleva e: je suis allée.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a2-u2-aeroport": {
+   "setting": "Julie llama por teléfono a su amigo Marc desde el aeropuerto.",
+   "lines": [
+    "Julie: Salut, Marc! Je suis arrivée à l'aéroport, mais mon vol est en retard.",
+    "Marc: Non! Tu vas arriver à quelle heure?",
+    "Julie: À minuit. Le vol de Paris est toujours en retard!",
+    "Marc: Et ta valise?",
+    "Julie: Elle est avec moi. Et toi, tu es rentré à la maison?",
+    "Marc: Oui, je suis rentré à six heures. Mon train est arrivé à l'heure!"
+   ]
+  },
+  "fr.stim.a2-u2-carte": {
+   "setting": "Una postal de Camille a su amiga Sophie.",
+   "lines": [
+    "Chère Sophie,",
+    "Je suis arrivée à Marseille lundi. Le TGV est parti de Paris à l'heure et le voyage a été très court.",
+    "Je suis restée cinq jours à l'hôtel, près de la mer.",
+    "Mercredi, je suis tombée dans la rue, mais ça va!",
+    "Dimanche, je vais rentrer à Lyon.",
+    "Bises, Camille"
+   ]
+  }
+ }
+}

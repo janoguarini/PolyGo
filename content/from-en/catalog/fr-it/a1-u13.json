@@ -1,0 +1,1521 @@
+{
+ "unit": "a1-u13",
+ "level": "A1",
+ "titleTarget": "Le travail",
+ "strings": [
+  {
+   "id": "7354c8d06f",
+   "es": "Trabajo y estudios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Le travail"
+  },
+  {
+   "id": "27722361c2",
+   "es": "Profesiones con género, la profesión sin artículo con être, être y avoir en plural (ils‿ont / ils sont), je commence y je finis. Falso amigo: le bureau.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "a1a8d95664",
+   "es": "Puedes preguntar y decir a qué se dedica alguien, dónde trabaja y a qué hora empieza y termina, y hablar de tu familia en plural.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "37ea96894e",
+   "es": "Je suis médecin · nous sommes, ils ont · je finis",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "306f02d0cf",
+   "es": "Con être, la profesión va sin artículo: elle est médecin, je suis professeur (nunca «je suis un professeur»); con c'est, en cambio, sí: c'est un médecin. Muchas profesiones tienen femenino: serveur → serveuse, vendeur → vendeuse, infirmier → infirmière, boulanger → boulangère. Être y avoir en plural: nous sommes, vous êtes, ils sont; nous avons, vous avez, ils ont. Ojo con la liaison: en ils ont la s se une a la vocal con un sonido z; en ils sont se oye una s. Finir es un verbo en -ir: je finis, tu finis, il finit (suenan igual).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "2393adff99",
+   "es": "Ella es médica.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Elle est médecin."
+  },
+  {
+   "id": "cd7abfe150",
+   "es": "Somos profesores y tenemos dos hijos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nous sommes professeurs et nous avons deux enfants."
+  },
+  {
+   "id": "31d313d780",
+   "es": "Empiezo a las nueve y termino a las cinco.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je commence à neuf heures et je finis à cinq heures."
+  },
+  {
+   "id": "321a61f272",
+   "es": "el trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le travail"
+  },
+  {
+   "id": "305b3d60f2",
+   "es": "Me gusta mi trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'aime mon travail."
+  },
+  {
+   "id": "8348946619",
+   "es": "la profesión",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "le métier"
+  },
+  {
+   "id": "b2289810eb",
+   "es": "el oficio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le métier"
+  },
+  {
+   "id": "3c78d7befa",
+   "es": "¿Cuál es tu profesión?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Quel est ton métier?"
+  },
+  {
+   "id": "1aea5c98d8",
+   "es": "¿a qué te dedicas?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "qu'est-ce que tu fais dans la vie?"
+  },
+  {
+   "id": "879fb58134",
+   "es": "¿a qué te dedicás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "qu'est-ce que tu fais dans la vie?"
+  },
+  {
+   "id": "36f9b6bce3",
+   "es": "¿de qué trabajás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "qu'est-ce que tu fais dans la vie?"
+  },
+  {
+   "id": "cd4766b047",
+   "es": "¿de qué trabajas?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "qu'est-ce que tu fais dans la vie?"
+  },
+  {
+   "id": "d97d6d50af",
+   "es": "¿A qué te dedicas? — Soy profesor.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Qu'est-ce que tu fais dans la vie? — Je suis professeur."
+  },
+  {
+   "id": "6fc2b7bbff",
+   "es": "el médico",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le médecin"
+  },
+  {
+   "id": "f4a2b44d18",
+   "es": "la médica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le médecin"
+  },
+  {
+   "id": "6e603b9756",
+   "es": "el doctor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le médecin"
+  },
+  {
+   "id": "b428a31bd6",
+   "es": "la doctora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le médecin"
+  },
+  {
+   "id": "8d8ab331f9",
+   "es": "Mi hermana es médica.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ma sœur est médecin."
+  },
+  {
+   "id": "5ecb5fa049",
+   "es": "el enfermero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'infirmier"
+  },
+  {
+   "id": "158172a9c4",
+   "es": "la enfermera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'infirmier"
+  },
+  {
+   "id": "51ce4e1407",
+   "es": "Es enfermero en el hospital.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il est infirmier à l'hôpital."
+  },
+  {
+   "id": "c0f429072d",
+   "es": "el mesero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le serveur"
+  },
+  {
+   "id": "16f07aff83",
+   "es": "la moza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le serveur"
+  },
+  {
+   "id": "f68b05166e",
+   "es": "el camarero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le serveur"
+  },
+  {
+   "id": "b3a653b812",
+   "es": "la camarera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le serveur"
+  },
+  {
+   "id": "531200b199",
+   "es": "el mozo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le serveur"
+  },
+  {
+   "id": "4637c8740d",
+   "es": "la mesera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le serveur"
+  },
+  {
+   "id": "7b5a693a48",
+   "es": "El mesero trabaja por la noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le serveur travaille le soir."
+  },
+  {
+   "id": "33d93e170b",
+   "es": "el vendedor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le vendeur"
+  },
+  {
+   "id": "3cc46d4158",
+   "es": "la vendedora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le vendeur"
+  },
+  {
+   "id": "03d39af7e2",
+   "es": "Mi mamá es vendedora en una tienda.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ma mère est vendeuse dans un magasin."
+  },
+  {
+   "id": "1e0b7caca4",
+   "es": "el profesor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le professeur"
+  },
+  {
+   "id": "d5179ee983",
+   "es": "la profesora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le professeur"
+  },
+  {
+   "id": "1d6cea0f16",
+   "es": "el docente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le professeur"
+  },
+  {
+   "id": "c53afc3185",
+   "es": "El profesor de francés es de París.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le professeur de français est de Paris."
+  },
+  {
+   "id": "ffa8bb8031",
+   "es": "el ingeniero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'ingénieur"
+  },
+  {
+   "id": "1fdd255eae",
+   "es": "la ingeniera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'ingénieur"
+  },
+  {
+   "id": "bcf3ed1a5a",
+   "es": "Mi hermano es ingeniero.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon frère est ingénieur."
+  },
+  {
+   "id": "ee0f846fbd",
+   "es": "el panadero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le boulanger"
+  },
+  {
+   "id": "8e771ea034",
+   "es": "la panadera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le boulanger"
+  },
+  {
+   "id": "74d95829c8",
+   "es": "El panadero empieza a las cuatro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le boulanger commence à quatre heures."
+  },
+  {
+   "id": "eff8247e54",
+   "es": "la oficina",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "le bureau"
+  },
+  {
+   "id": "28e1444ec0",
+   "es": "el escritorio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le bureau"
+  },
+  {
+   "id": "4e9a0ec27b",
+   "es": "La oficina está cerca de la estación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le bureau est près de la gare."
+  },
+  {
+   "id": "2e3d3d68ba",
+   "es": "el hospital",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'hôpital"
+  },
+  {
+   "id": "8f45ca4e61",
+   "es": "El hospital está a la izquierda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'hôpital est à gauche."
+  },
+  {
+   "id": "1a097352cb",
+   "es": "la escuela",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'école"
+  },
+  {
+   "id": "bb930e48a6",
+   "es": "el colegio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'école"
+  },
+  {
+   "id": "62d2ea2399",
+   "es": "Los chicos van a la escuela.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Les enfants vont à l'école."
+  },
+  {
+   "id": "21920e2b52",
+   "es": "somos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nous sommes"
+  },
+  {
+   "id": "e5b724a03b",
+   "es": "nosotros somos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "nous sommes"
+  },
+  {
+   "id": "226866caf6",
+   "es": "Somos estudiantes.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Nous sommes étudiants."
+  },
+  {
+   "id": "7270a447c3",
+   "es": "ellos son",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ils sont"
+  },
+  {
+   "id": "c6c8d4955d",
+   "es": "ellas son",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ils sont"
+  },
+  {
+   "id": "db210a92de",
+   "es": "Son meseros.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ils sont serveurs."
+  },
+  {
+   "id": "0274465c7b",
+   "es": "tenemos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nous avons"
+  },
+  {
+   "id": "9648fb2c48",
+   "es": "nosotros tenemos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "nous avons"
+  },
+  {
+   "id": "0de04434a0",
+   "es": "Tenemos dos hijos.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Nous avons deux enfants."
+  },
+  {
+   "id": "dbd27627a0",
+   "es": "ellos tienen",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ils ont"
+  },
+  {
+   "id": "6fe3f0d867",
+   "es": "ellas tienen",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ils ont"
+  },
+  {
+   "id": "77f04c9606",
+   "es": "Tienen un perro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ils ont un chien."
+  },
+  {
+   "id": "046d1e7533",
+   "es": "la empresa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'entreprise"
+  },
+  {
+   "id": "7f076e65e4",
+   "es": "Trabajo en una empresa grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je travaille dans une grande entreprise."
+  },
+  {
+   "id": "83c95a7a0b",
+   "es": "empiezo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je commence"
+  },
+  {
+   "id": "4d14e842e6",
+   "es": "comienzo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je commence"
+  },
+  {
+   "id": "4796eeb43a",
+   "es": "Empiezo a las nueve.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Je commence à neuf heures."
+  },
+  {
+   "id": "769efea553",
+   "es": "termino",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je finis"
+  },
+  {
+   "id": "09868101ed",
+   "es": "Termino el trabajo a las seis.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je finis le travail à six heures."
+  },
+  {
+   "id": "814556f3a2",
+   "es": "Qu'est-ce que tu fais dans la vie?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cc0672c1a3",
+   "es": "Preguntar y decir a qué se dedica alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bafc25c9d0",
+   "es": "Para preguntar la profesión: qu'est-ce que tu fais dans la vie? (literalmente, «¿qué haces en la vida?»). Se responde con je suis + profesión, sin artículo: je suis médecin, nunca «je suis un médecin». Con c'est, en cambio, sí va el artículo: c'est un médecin. Médecin sirve también para una mujer: elle est médecin.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5c3b77bf28",
+   "es": "Preguntas la profesión con qu'est-ce que tu fais dans la vie?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9a9524128e",
+   "es": "Dices je suis médecin sin artículo, pero c'est un médecin.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "453af17547",
+   "es": "¿Qué significa «le médecin»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5fd747a955",
+   "es": "¿Qué significa «qu'est-ce que tu fais dans la vie?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ac056ff2de",
+   "es": "¿qué haces hoy?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5322bac6c",
+   "es": "Con être, la profesión va sin artículo: elle est médecin.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "médecin"
+  },
+  {
+   "id": "db3b2be530",
+   "es": "¿A qué te dedicas? — Soy ingeniero.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu fais dans la vie? — Je suis ingénieur."
+  },
+  {
+   "id": "4de47b607c",
+   "es": "La vie es la vida; no la confundas con la ville, la ciudad.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vie"
+  },
+  {
+   "id": "8e68480a88",
+   "es": "¿Mi papá? Es médico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon père? C'est un médecin."
+  },
+  {
+   "id": "0259abba95",
+   "es": "Con artículo se usa c'est: c'est un médecin. Sin artículo, il est médecin.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "C'est"
+  },
+  {
+   "id": "4935a02caa",
+   "es": "Soy profesor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je suis professeur."
+  },
+  {
+   "id": "bb5e102c00",
+   "es": "¿A qué te dedicas? (Responde que eres ingeniero.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu fais dans la vie?"
+  },
+  {
+   "id": "e4b7e16942",
+   "es": "Serveur, serveuse",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "729626280a",
+   "es": "Decir profesiones en masculino y femenino.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8f3ff22d7f",
+   "es": "Muchas profesiones cambian en femenino: -eur pasa a -euse (serveur, serveuse; vendeur, vendeuse), -ier a -ière (infirmier, infirmière) y -er a -ère (boulanger, boulangère). En el femenino la r final suena: boulangère, infirmière; en boulanger e infirmier, no. Médecin no cambia.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7fbd61ca73",
+   "es": "Él es mesero y ella es mesera.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il est serveur et elle est serveuse."
+  },
+  {
+   "id": "b63aa7fda3",
+   "es": "Mi papá es panadero.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mon père est boulanger."
+  },
+  {
+   "id": "ad594d3bde",
+   "es": "Formas el femenino: serveuse, vendeuse, infirmière, boulangère.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3f5c4388fd",
+   "es": "Oyes la r final en el femenino: boulangère.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9790c6012e",
+   "es": "¿Qué significa «le serveur»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3632200914",
+   "es": "Vendeur pasa a vendeuse en femenino (-eur → -euse).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vendeuse"
+  },
+  {
+   "id": "dc645b8263",
+   "es": "Claire es enfermera.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Claire est infirmière."
+  },
+  {
+   "id": "fdcfca7a54",
+   "es": "Claire es una mujer, en singular: infirmière (-ier → -ière).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "infirmière"
+  },
+  {
+   "id": "48df61d29f",
+   "es": "En boulangère la r final suena; en boulanger, no.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Elle est boulangère."
+  },
+  {
+   "id": "5cd0008219",
+   "es": "¿Qué significa «le vendeur»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9e2e9e8b36",
+   "es": "Serveur pasa a serveuse en femenino.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "serveuse"
+  },
+  {
+   "id": "8ae0651a81",
+   "es": "Mi hermana es vendedora.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ma sœur est vendeuse."
+  },
+  {
+   "id": "d9aadf6570",
+   "es": "¿Tu mamá es enfermera? (Responde que sí, que es enfermera.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ta mère est infirmière?"
+  },
+  {
+   "id": "9bff2909a2",
+   "es": "Au bureau, à l'hôpital",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "81b54ebc1b",
+   "es": "Decir dónde trabaja alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d67c6545fb",
+   "es": "Para el lugar de trabajo: à l'hôpital, à l'école, au bureau (à + le = au) o dans une entreprise. Falso amigo: le bureau es la oficina (y también el escritorio). Delante de h muda hay elisión: l'hôpital. Le travail es el trabajo; je travaille, trabajo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b5dea0023b",
+   "es": "Trabajo en la oficina.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je travaille au bureau."
+  },
+  {
+   "id": "e8097e5b5e",
+   "es": "Dices dónde trabajas: au bureau, à l'hôpital, dans une entreprise.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5f29ce6040",
+   "es": "Recuerdas que le bureau es la oficina.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1cd5d67d26",
+   "es": "¿Qué significa «le bureau»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "36d91cd517",
+   "es": "Falso amigo: le bureau es la oficina (o el escritorio).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le bureau"
+  },
+  {
+   "id": "d02143bed9",
+   "es": "Le bureau es masculino: à + le = au bureau.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "au"
+  },
+  {
+   "id": "14a16eb2e8",
+   "es": "El enfermero trabaja en el hospital.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "L'infirmier travaille à l'hôpital."
+  },
+  {
+   "id": "9b60888286",
+   "es": "Sarah y Karim se conocen en una fiesta y hablan de su trabajo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u13-soiree"
+  },
+  {
+   "id": "7e8c729e4e",
+   "es": "Sarah",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u13-soiree"
+  },
+  {
+   "id": "f6c9942480",
+   "es": "Karim",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a1-u13-soiree"
+  },
+  {
+   "id": "fa44daef64",
+   "es": "¿A qué se dedica Karim?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u13-soiree"
+  },
+  {
+   "id": "d104c67ce6",
+   "es": "Es enfermero en un hospital.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u13-soiree"
+  },
+  {
+   "id": "a5e81b6005",
+   "es": "Es médico en un hospital.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f465969b97",
+   "es": "Es ingeniero en Lyon.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c541f3a22",
+   "es": "Es profesor en una escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d01bfa26c",
+   "es": "Karim responde «Je suis infirmier. Je travaille à l'hôpital».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u13-soiree"
+  },
+  {
+   "id": "f2a1dffc7b",
+   "es": "¿Dónde trabaja Sarah?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u13-soiree"
+  },
+  {
+   "id": "c29cc7abc0",
+   "es": "En una empresa en Lyon.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u13-soiree"
+  },
+  {
+   "id": "c4f8d366a1",
+   "es": "En el hospital, con Karim.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3178471c1b",
+   "es": "En una escuela de Lyon.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b9ef41727",
+   "es": "En una estación de tren.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3d3f12ae4f",
+   "es": "Sarah dice «Je suis ingénieure. Je travaille dans une entreprise à Lyon».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u13-soiree"
+  },
+  {
+   "id": "d3c33279d3",
+   "es": "¿Qué significa «le travail»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "476899e3f2",
+   "es": "¿Dónde trabajas? (Responde que trabajas en una empresa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu travailles où?"
+  },
+  {
+   "id": "5b4b2a542b",
+   "es": "Nous sommes, ils ont",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "633df6e28d",
+   "es": "Usar être y avoir en plural.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8e803c8921",
+   "es": "Être: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Avoir: j'ai, tu as, il a, nous avons, vous avez, ils ont. Con elles es igual: elles sont, elles ont. Ojo con la liaison: en ils ont y en nous avons, la s se une a la vocal con un sonido z; en ils sont se oye una s. La profesión sigue sin artículo en plural: ils sont serveurs.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dd7351f8c7",
+   "es": "Tienen dos hijos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ils ont deux enfants."
+  },
+  {
+   "id": "869f4e7520",
+   "es": "Conjugas être y avoir con nous, ils y elles.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "51656342c1",
+   "es": "Distingues ils ont (sonido z) de ils sont (sonido s).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ecc76a36b5",
+   "es": "¿Qué significa «nous sommes»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "efff913496",
+   "es": "En ils ont, la liaison suena como una z; en ils sont, se oye una s.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ils ont deux enfants."
+  },
+  {
+   "id": "062b63c0c4",
+   "es": "Con nous: nous sommes. Vous êtes y ils sont son otras personas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sommes"
+  },
+  {
+   "id": "203a5c8256",
+   "es": "Tienen un perro y un gato.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ils ont un chien et un chat."
+  },
+  {
+   "id": "26ef83b3e5",
+   "es": "Tener es avoir: ils ont. Ils sont es «son».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ont"
+  },
+  {
+   "id": "e1813b418c",
+   "es": "Mis padres son médicos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mes parents sont médecins."
+  },
+  {
+   "id": "a313aa87c0",
+   "es": "Mes parents = ils: ils sont. La profesión va sin artículo también en plural.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sont"
+  },
+  {
+   "id": "126eae4e02",
+   "es": "¿A Sarah le gusta su trabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u13-soiree"
+  },
+  {
+   "id": "6c624f3966",
+   "es": "Sí, mucho.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u13-soiree"
+  },
+  {
+   "id": "b7669c2c09",
+   "es": "No, para nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47c31fdded",
+   "es": "Prefiere trabajar en el hospital.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "841675c8c0",
+   "es": "Karim pregunta «Tu aimes ton travail?» y Sarah responde «Oui, beaucoup!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u13-soiree"
+  },
+  {
+   "id": "08a932c4cf",
+   "es": "Ellas son enfermeras en el hospital.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Elles sont infirmières à l'hôpital."
+  },
+  {
+   "id": "010575421a",
+   "es": "Somos profesores.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Nous sommes professeurs."
+  },
+  {
+   "id": "ddce6e4d31",
+   "es": "Je commence, je finis",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8bfef8c7b1",
+   "es": "Decir a qué hora empiezas y terminas de trabajar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "844139f976",
+   "es": "Je commence es un verbo en -er, como je parle. Je finis es un verbo en -ir: je finis, tu finis, il finit; las tres formas suenan igual. Con la hora: je commence à neuf heures, je finis à cinq heures. En Francia, la jornada legal es de 35 horas por semana.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "95fbc93854",
+   "es": "Él termina a las seis.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il finit à six heures."
+  },
+  {
+   "id": "56e8f4b0f6",
+   "es": "Dices a qué hora empiezas con je commence à…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "22925a1da9",
+   "es": "Conjugas je finis, tu finis, il finit.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9924aded41",
+   "es": "¿Qué significa «je finis»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a8d5eac9fb",
+   "es": "¿Qué significa «je commence»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b39afbebd9",
+   "es": "Empiezo el trabajo a las nueve.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je commence le travail à neuf heures."
+  },
+  {
+   "id": "782fb0b563",
+   "es": "Con je: je commence, sin s.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "commence"
+  },
+  {
+   "id": "b1bb6378fd",
+   "es": "Con il: il finit, con t. Je finis y tu finis llevan s. Las tres suenan igual.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "finit"
+  },
+  {
+   "id": "ca47867ca2",
+   "es": "Una chica describe en qué trabaja cada uno en su familia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a1-u13-famille"
+  },
+  {
+   "id": "450a17c8bc",
+   "es": "¿A qué hora empieza a trabajar el papá?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u13-famille"
+  },
+  {
+   "id": "a10b8e256c",
+   "es": "A las cuatro de la mañana.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u13-famille"
+  },
+  {
+   "id": "9115f600b6",
+   "es": "A las cuatro de la tarde.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a224ac188d",
+   "es": "A las siete.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15567dcbe2",
+   "es": "A las nueve de la mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6491b3150f",
+   "es": "El texto dice «il commence à quatre heures du matin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u13-famille"
+  },
+  {
+   "id": "af60f76bdd",
+   "es": "¿Dónde trabaja la mamá?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u13-famille"
+  },
+  {
+   "id": "15d7d8fbcb",
+   "es": "En una escuela.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u13-famille"
+  },
+  {
+   "id": "23b8191653",
+   "es": "En un hospital.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "831ca084de",
+   "es": "En una tienda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "28a3c8d03a",
+   "es": "En una panadería.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a5d09c285",
+   "es": "El texto dice «Ma mère est professeure dans une école».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u13-famille"
+  },
+  {
+   "id": "6873cb3324",
+   "es": "¿Qué hace la chica que escribe?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a1-u13-famille"
+  },
+  {
+   "id": "23ad291960",
+   "es": "Es vendedora en una tienda.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a1-u13-famille"
+  },
+  {
+   "id": "9a928612e3",
+   "es": "Es panadera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc8883871d",
+   "es": "Es mesera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35135832f9",
+   "es": "Escribe «Moi, je suis vendeuse dans un magasin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a1-u13-famille"
+  },
+  {
+   "id": "36dc14dbfc",
+   "es": "Empiezo a las ocho y termino a las cinco.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Je commence à huit heures et je finis à cinq heures."
+  },
+  {
+   "id": "f8c96d3b74",
+   "es": "¿A qué hora empiezas? (Responde que empiezas a las nueve.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu commences à quelle heure?"
+  },
+  {
+   "id": "d475758770",
+   "es": "Tu trabajo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "258c4afab6",
+   "es": "Cuenta qué haces (trabajo o estudio), dónde y cuándo empiezas y terminas. Agrega a alguien de tu familia.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "409c9af158",
+   "es": "Dices un oficio sin artículo (je suis professeur…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "db6c466373",
+   "es": "Dices dónde trabajas o estudias (je travaille dans… / à…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5794cacc92",
+   "es": "Digo el oficio sin un ni une: je suis médecin.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "31019a69ac",
+   "es": "Uso dans une école, à l'hôpital, au bureau.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a1-u13-soiree": {
+   "setting": "Sarah y Karim se conocen en una fiesta y hablan de su trabajo.",
+   "lines": [
+    "Sarah: Qu'est-ce que tu fais dans la vie, Karim?",
+    "Karim: Je suis infirmier. Je travaille à l'hôpital.",
+    "Sarah: Moi, je suis ingénieure. Je travaille dans une entreprise à Lyon.",
+    "Karim: Tu aimes ton travail?",
+    "Sarah: Oui, beaucoup! Et mon bureau est près de la gare."
+   ]
+  },
+  "fr.stim.a1-u13-famille": {
+   "setting": "Una chica describe en qué trabaja cada uno en su familia.",
+   "lines": [
+    "Nous sommes la famille Martin.",
+    "Mon père est boulanger: il commence à quatre heures du matin!",
+    "Ma mère est professeure dans une école.",
+    "Moi, je suis vendeuse dans un magasin. Je finis à sept heures."
+   ]
+  }
+ }
+}

@@ -1,0 +1,1946 @@
+{
+ "unit": "b1-u11",
+ "level": "B1",
+ "titleTarget": "Opinions et relations",
+ "strings": [
+  {
+   "id": "a42eddee79",
+   "es": "Opiniones y relaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Opinions et relations"
+  },
+  {
+   "id": "45ea961f95",
+   "es": "Dar tu opinión con argumentos a favor y en contra (d'un côté, de l'autre côté, en revanche, être contre), conversar y convencer, hablar de la amistad y la confianza e imaginar situaciones irreales con si j'avais, si je pouvais y si j'étais + condicional.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "1e933bf62c",
+   "es": "Puedes dar una opinión con argumentos, aceptar o rechazar la de otra persona con cortesía, aconsejar con si j'étais toi e imaginar qué harías en una situación hipotética.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "6fce999118",
+   "es": "Si + imparfait → conditionnel · d'un côté / de l'autre côté · en revanche",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "4096767747",
+   "es": "Para imaginar algo irreal o poco probable, el francés usa si + imparfait en una mitad y el conditionnel en la otra: si j'avais le temps, j'irais (si tuviera tiempo, iría). Ojo, la gran diferencia con el español: después de si nunca va el subjuntivo ni el condicional, sino el imparfait que ya conoces del A2: si j'avais, si j'étais, si je pouvais (nunca «si j'aurais»). El conditionnel se arma con la raíz del futuro y las terminaciones del imparfait (-ais, -ais, -ait, -ions, -iez, -aient): j'irai → j'irais, je ferai → je ferais, je serai → je serais, j'aurai → j'aurais, je pourrai → je pourrais; con los verbos regulares, el infinitivo + -ais: je parlerais, j'habiterais. Las dos mitades pueden cambiar de lugar: j'irais si je pouvais. Compara con el A2: s'il pleut, on restera à la maison es una condición real (si + presente → futuro); si j'avais de l'argent, j'irais es imaginada. Para ordenar argumentos: d'un côté… (por un lado) y de l'autre côté… (por otro lado); en revanche (en cambio) compara a dos personas o cosas; être contre (estar en contra) va sin de: je suis contre le projet.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "526519478d",
+   "es": "Si tuviera tiempo, iría al cine.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Si j'avais le temps, j'irais au cinéma."
+  },
+  {
+   "id": "8082ef4331",
+   "es": "Si yo fuera tú, hablaría con ella.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Si j'étais toi, je parlerais avec elle."
+  },
+  {
+   "id": "517ae70173",
+   "es": "Por un lado, la ciudad tiene muchas ventajas; por otro lado, hay demasiado ruido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "D'un côté, la ville a beaucoup d'avantages; de l'autre côté, il y a trop de bruit."
+  },
+  {
+   "id": "a82386ee46",
+   "es": "dar su opinión",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "donner son avis"
+  },
+  {
+   "id": "e1adbee564",
+   "es": "opinar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "donner son avis"
+  },
+  {
+   "id": "ca4028f21b",
+   "es": "dar tu opinión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "donner son avis"
+  },
+  {
+   "id": "43bc34a9ec",
+   "es": "dar la opinión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "donner son avis"
+  },
+  {
+   "id": "4498966cef",
+   "es": "dar mi opinión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "donner son avis"
+  },
+  {
+   "id": "4ce7f71205",
+   "es": "¿Puedes dar tu opinión?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tu peux donner ton avis?"
+  },
+  {
+   "id": "187dafa2aa",
+   "es": "conversar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "discuter"
+  },
+  {
+   "id": "739b81aa9c",
+   "es": "charlar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "discuter"
+  },
+  {
+   "id": "0b11480c92",
+   "es": "hablar de un tema",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "discuter"
+  },
+  {
+   "id": "218d2292af",
+   "es": "Vamos a conversar sobre el teletrabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "On va discuter du télétravail."
+  },
+  {
+   "id": "e832263a65",
+   "es": "convencer",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "convaincre"
+  },
+  {
+   "id": "416f7343c6",
+   "es": "persuadir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "convaincre"
+  },
+  {
+   "id": "b419759d7f",
+   "es": "No puedo convencer a mi papá.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je ne peux pas convaincre mon père."
+  },
+  {
+   "id": "9b7c66f852",
+   "es": "estar en contra",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "être contre"
+  },
+  {
+   "id": "5c4a08ead3",
+   "es": "oponerse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "être contre"
+  },
+  {
+   "id": "4bc7de9112",
+   "es": "Mi abuela está en contra de los celulares en la mesa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ma grand-mère est contre les portables à table."
+  },
+  {
+   "id": "8c0858af6b",
+   "es": "por un lado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "d'un côté"
+  },
+  {
+   "id": "e54b8bcc72",
+   "es": "por una parte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "d'un côté"
+  },
+  {
+   "id": "b6d9e95025",
+   "es": "Por un lado, me gusta mi trabajo; por otro lado, el sueldo es bajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "D'un côté, j'aime mon travail; de l'autre côté, le salaire est petit."
+  },
+  {
+   "id": "3cb0b60b56",
+   "es": "por otro lado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "de l'autre côté"
+  },
+  {
+   "id": "990d509cdd",
+   "es": "por otra parte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "de l'autre côté"
+  },
+  {
+   "id": "34228474b6",
+   "es": "La ciudad es cara. Por otro lado, hay mucho trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La ville est chère. De l'autre côté, il y a beaucoup de travail."
+  },
+  {
+   "id": "2584a0170b",
+   "es": "en cambio",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "en revanche"
+  },
+  {
+   "id": "3a3dfba0b6",
+   "es": "por el contrario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en revanche"
+  },
+  {
+   "id": "89f96be802",
+   "es": "en contraste",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "en revanche"
+  },
+  {
+   "id": "04a1f50ad5",
+   "es": "Yo prefiero el campo; mi hermana, en cambio, prefiere la ciudad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je préfère la campagne; ma sœur, en revanche, préfère la ville."
+  },
+  {
+   "id": "bcd50deed2",
+   "es": "me parece que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "je trouve que"
+  },
+  {
+   "id": "077f7d6569",
+   "es": "encuentro que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je trouve que"
+  },
+  {
+   "id": "efdee897e7",
+   "es": "opino que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je trouve que"
+  },
+  {
+   "id": "385cb98787",
+   "es": "Me parece que esta película es demasiado larga.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je trouve que ce film est trop long."
+  },
+  {
+   "id": "68076fa6a1",
+   "es": "si tuviera",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "si j'avais"
+  },
+  {
+   "id": "b4d1a5df4a",
+   "es": "si yo tuviera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si j'avais"
+  },
+  {
+   "id": "65a3e74758",
+   "es": "si tuviese",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si j'avais"
+  },
+  {
+   "id": "b5ac72d1bc",
+   "es": "Si tuviera dinero, iría a Montreal.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Si j'avais de l'argent, j'irais à Montréal."
+  },
+  {
+   "id": "85107c58d1",
+   "es": "si pudiera",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "si je pouvais"
+  },
+  {
+   "id": "fa07d8f0e6",
+   "es": "si yo pudiera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si je pouvais"
+  },
+  {
+   "id": "0364f50e20",
+   "es": "si pudiese",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si je pouvais"
+  },
+  {
+   "id": "7d66756085",
+   "es": "Si pudiera, viviría cerca del mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Si je pouvais, j'habiterais près de la mer."
+  },
+  {
+   "id": "02c8ddbe6a",
+   "es": "si fuera",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "si j'étais"
+  },
+  {
+   "id": "071e3f2811",
+   "es": "si yo fuera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si j'étais"
+  },
+  {
+   "id": "b0398180ee",
+   "es": "si estuviera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si j'étais"
+  },
+  {
+   "id": "13b86fb732",
+   "es": "si yo estuviera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "si j'étais"
+  },
+  {
+   "id": "b9f1072a9e",
+   "es": "Si yo fuera tú, no me iría.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Si j'étais toi, je ne partirais pas."
+  },
+  {
+   "id": "9289756a92",
+   "es": "iría",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "j'irais"
+  },
+  {
+   "id": "96b480643f",
+   "es": "yo iría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'irais"
+  },
+  {
+   "id": "508b1d9d5a",
+   "es": "Iría contigo, pero tengo que trabajar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'irais avec toi, mais je dois travailler."
+  },
+  {
+   "id": "2635d17941",
+   "es": "haría",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "je ferais"
+  },
+  {
+   "id": "705c2b1806",
+   "es": "yo haría",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je ferais"
+  },
+  {
+   "id": "b5e0f48ec4",
+   "es": "Yo no haría eso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Moi, je ne ferais pas ça."
+  },
+  {
+   "id": "57217b3dce",
+   "es": "la amistad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "l'amitié"
+  },
+  {
+   "id": "09543470b3",
+   "es": "La amistad es muy importante para mí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'amitié est très importante pour moi."
+  },
+  {
+   "id": "6ca772ed75",
+   "es": "confiar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "faire confiance"
+  },
+  {
+   "id": "eb7be9666e",
+   "es": "tener confianza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "faire confiance"
+  },
+  {
+   "id": "7f2bfb3be7",
+   "es": "Puedes confiar en mí.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tu peux me faire confiance."
+  },
+  {
+   "id": "2db00c4976",
+   "es": "el respeto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le respect"
+  },
+  {
+   "id": "b74639255e",
+   "es": "Con todo respeto, no estoy de acuerdo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Avec tout mon respect, je ne suis pas d'accord."
+  },
+  {
+   "id": "678ef0016d",
+   "es": "el debate",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le débat"
+  },
+  {
+   "id": "03813c5808",
+   "es": "la discusión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le débat"
+  },
+  {
+   "id": "2f310d4e64",
+   "es": "El debate de esta noche es sobre el teletrabajo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Le débat de ce soir est sur le télétravail."
+  },
+  {
+   "id": "3e3d3818b2",
+   "es": "D'un côté… de l'autre côté",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f7387c2474",
+   "es": "Puedes dar tu opinión y ordenar los argumentos a favor y en contra de algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1b93b0ba33",
+   "es": "Donner son avis es dar su opinión: tu peux donner ton avis? (el posesivo cambia: mon avis, ton avis, son avis). Además de à mon avis y je pense que (A2), je trouve que también presenta una opinión, más personal, como «me parece que»: je trouve que ce film est trop long. Para ordenar dos argumentos: d'un côté… (por un lado) abre el primero y de l'autre côté… (por otro lado) el segundo; también oirás d'un autre côté. Le débat (el debate) es masculino, con tilde aguda en la é. Pronunciación: en côté, la ô es cerrada, como una o bien redonda.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ccc2344980",
+   "es": "Por un lado, la ciudad es cara; por otro lado, hay trabajo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "D'un côté, la ville est chère; de l'autre côté, il y a du travail."
+  },
+  {
+   "id": "695dca5938",
+   "es": "Me parece que el debate estuvo muy bien.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Je trouve que le débat était très bien."
+  },
+  {
+   "id": "64cbee54b8",
+   "es": "Das tu opinión con je trouve que y pides la de otra persona con donner son avis.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ebaac8f8ff",
+   "es": "Ordenas dos argumentos con d'un côté… de l'autre côté.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fc495cc599",
+   "es": "¿Qué significa «donner son avis»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "989ba1bae4",
+   "es": "estar de acuerdo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "792a87261c",
+   "es": "tener razón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "650a91250d",
+   "es": "dar un consejo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c2856ef845",
+   "es": "¿Qué significa «je trouve que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e3196f76be",
+   "es": "busco que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe9b48009f",
+   "es": "estoy en contra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4983142717",
+   "es": "Trouver es encontrar, pero je trouve que + frase presenta una opinión: me parece que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "je trouve que"
+  },
+  {
+   "id": "cafa711ee8",
+   "es": "Por un lado, el apartamento es barato; por otro lado, está muy lejos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "D'un côté, l'appartement est bon marché; de l'autre côté, il est très loin."
+  },
+  {
+   "id": "d11e9e5204",
+   "es": "El segundo argumento va con de l'autre côté (por otro lado). D'un côté sólo abre el primero y no se repite.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "autre"
+  },
+  {
+   "id": "a945fb6fac",
+   "es": "Me parece que tienes razón.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je trouve que tu as raison."
+  },
+  {
+   "id": "3c32448d04",
+   "es": "Con je, el verbo termina en -e: je trouve. Trouves va con tu y trouver es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "trouve"
+  },
+  {
+   "id": "7a9a4fc7d4",
+   "es": "Escucha el verbo del principio (trouve, no pense) y el adjetivo: bonne idée, no mauvaise idée.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je trouve que c'est une bonne idée."
+  },
+  {
+   "id": "d4ba42ea85",
+   "es": "¿Puedes dar tu opinión sobre el teletrabajo?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu peux donner ton avis sur le télétravail?"
+  },
+  {
+   "id": "722ec1887f",
+   "es": "Dar tu opinión es donner ton avis (avis, como en à mon avis). Un avantage es una ventaja y un problème, un problema.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avis"
+  },
+  {
+   "id": "90cd40af3a",
+   "es": "Por un lado, es barato; por otro lado, está lejos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "D'un côté, c'est bon marché; de l'autre côté, c'est loin."
+  },
+  {
+   "id": "a836207dc0",
+   "es": "¿Te parece que la ciudad es cara? (Responde que sí, con «je trouve que».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu trouves que la ville est chère?"
+  },
+  {
+   "id": "5c1106af6e",
+   "es": "Je suis contre · en revanche",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4c49e56ee4",
+   "es": "Puedes decir que estás en contra de algo, contrastar dos puntos de vista y hablar de conversar y convencer.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0f5c765694",
+   "es": "Être contre es estar en contra, y en francés va sin de: je suis contre le projet, il est contre les portables à table. Para preguntar la posición de alguien: tu es pour ou contre? En revanche contrasta a dos personas o cosas (en cambio): mon frère préfère la campagne; moi, en revanche, je préfère la ville. No lo confundas con de l'autre côté, que suma un segundo argumento a la misma opinión. Ojo con discuter: es conversar o hablar de un tema (on va discuter du télétravail), sin pelea; pelearse es se disputer (A2). Convaincre es convencer y su participio es convaincu: tu m'as convaincu (me convenciste). En Francia el debate es casi un deporte nacional: discrepar con argumentos no es descortés, pero se suaviza con tu as raison, mais…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d160e75bbe",
+   "es": "Estoy en contra del teletrabajo todos los días.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Je suis contre le télétravail tous les jours."
+  },
+  {
+   "id": "e440dd97be",
+   "es": "Inès prefiere la ciudad; Hugo, en cambio, prefiere el campo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Inès préfère la ville; Hugo, en revanche, préfère la campagne."
+  },
+  {
+   "id": "57fe9de41a",
+   "es": "Dices que estás en contra de algo con être contre, sin de.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f3950a920b",
+   "es": "Contrastas dos puntos de vista con en revanche y hablas de discuter y convaincre.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f36641b922",
+   "es": "¿Qué significa «être contre»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "73a931af15",
+   "es": "Estar en contra es être contre, seguido directamente del sustantivo: je suis contre le télétravail (sin «de»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "contre"
+  },
+  {
+   "id": "44775b08b4",
+   "es": "Mi hermano prefiere el campo; yo, en cambio, prefiero la ciudad.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mon frère préfère la campagne; moi, en revanche, je préfère la ville."
+  },
+  {
+   "id": "90d12c36a3",
+   "es": "En revanche contrasta a dos personas: mon frère… moi, en revanche… «En côté» y «en avis» no existen, y contre significa en contra.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "revanche"
+  },
+  {
+   "id": "9ccf5d9108",
+   "es": "Escucha la negación (je n'aime pas) y el final: lui (él) suena muy distinto de elle (ella).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je n'aime pas discuter avec lui."
+  },
+  {
+   "id": "bbc39b115a",
+   "es": "En una clase en Lyon, la profesora y tres estudiantes debaten sobre el teletrabajo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u11-debat"
+  },
+  {
+   "id": "4782a85371",
+   "es": "Professeure",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u11-debat"
+  },
+  {
+   "id": "4777861142",
+   "es": "¿Qué opina Hugo del teletrabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u11-debat"
+  },
+  {
+   "id": "c3e158472e",
+   "es": "Está en contra del teletrabajo todos los días.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u11-debat"
+  },
+  {
+   "id": "97fae68cbc",
+   "es": "Quiere trabajar en su casa todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c6d439227",
+   "es": "No tiene opinión.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eaa9338f9d",
+   "es": "Prefiere tomar el autobús.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "101178e891",
+   "es": "Hugo dice «de l'autre côté, on est seul à la maison. Moi, je suis contre le télétravail tous les jours».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u11-debat"
+  },
+  {
+   "id": "ede8c61ec2",
+   "es": "¿Cuál es la desventaja más grande, según Camille?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u11-debat"
+  },
+  {
+   "id": "d638a2d1db",
+   "es": "Que no se habla con los compañeros de trabajo.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u11-debat"
+  },
+  {
+   "id": "d4bd8a446f",
+   "es": "Que es más caro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a364cfc5e5",
+   "es": "Que hay que tomar el autobús.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4560dd1924",
+   "es": "Que hay menos tiempo para la familia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e8d29d39a",
+   "es": "Camille dice «Je trouve que le plus grand inconvénient, c'est qu'on ne parle pas avec ses collègues».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u11-debat"
+  },
+  {
+   "id": "c1eb6e4407",
+   "es": "No puedo convencer a mi papá: está en contra del viaje.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je ne peux pas convaincre mon père: il est contre le voyage."
+  },
+  {
+   "id": "fd77cb1af6",
+   "es": "Convencer a alguien es convaincre quelqu'un, sin preposición: convaincre mon père. Discuter necesita avec (discuter avec mon père) y contre no es un verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "convaincre"
+  },
+  {
+   "id": "05523a9226",
+   "es": "Mi hermana, en cambio, prefiere la ciudad.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ma sœur, en revanche, préfère la ville."
+  },
+  {
+   "id": "6b9f47edcd",
+   "es": "¿Estás a favor o en contra del teletrabajo? (Responde que estás en contra, con «je suis contre».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu es pour ou contre le télétravail?"
+  },
+  {
+   "id": "a202f13f9b",
+   "es": "Si j'avais…, j'irais",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7ccbac2194",
+   "es": "Puedes imaginar situaciones irreales con si + imparfait y el conditionnel.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9b60eff7f1",
+   "es": "Para hablar de algo irreal o poco probable: si + imparfait y después el conditionnel: si j'avais de l'argent, j'irais au Canada (si tuviera dinero, iría a Canadá). Aquí está la gran diferencia con el español: donde tú dices si tuviera o si pudiera (subjuntivo), el francés usa el imparfait que ya conoces: si j'avais, si je pouvais, si j'étais. Y después de si nunca va el condicional: si j'avais, nunca «si j'aurais». El conditionnel se forma con la raíz del futuro + las terminaciones del imparfait: j'irai → j'irais, je ferai → je ferais, j'aurai → j'aurais; con tu, la misma terminación -ais: tu irais, tu ferais; con il / elle / on, -ait. Pronunciación: j'irai (futuro) termina en una e cerrada y j'irais (condicional) en una è abierta; en el habla rápida casi suenan igual, y el si + imparfait te dice cuál es.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "557a81938e",
+   "es": "Si tuviera dinero, iría a Canadá.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Si j'avais de l'argent, j'irais au Canada."
+  },
+  {
+   "id": "7df11222ea",
+   "es": "Si pudiera, trabajaría menos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Si je pouvais, je travaillerais moins."
+  },
+  {
+   "id": "4085a615fc",
+   "es": "Imaginas situaciones irreales con si j'avais, si je pouvais o si j'étais + conditionnel.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "97bc216091",
+   "es": "Después de si usas el imparfait, nunca el condicional: si j'avais, j'irais.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dffab59903",
+   "es": "Si tuviera tiempo, iría al cine esta noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Si j'avais le temps, j'irais au cinéma ce soir."
+  },
+  {
+   "id": "c64c013498",
+   "es": "Una condición irreal lleva el imparfait después de si: si j'avais. El condicional (j'aurais) y el futuro (j'aurai) nunca van después de si, y si j'ai es una condición real.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avais"
+  },
+  {
+   "id": "0b5774133d",
+   "es": "Si pudiera, iría a Canadá.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Si je pouvais, j'irais au Canada."
+  },
+  {
+   "id": "76ee0b4518",
+   "es": "Con si + imparfait (si je pouvais), la otra mitad va en conditionnel: j'irais. J'irai (futuro) va con si + presente, j'allais es imparfait y j'ai no tiene sentido aquí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "irais"
+  },
+  {
+   "id": "c0f8e9eac3",
+   "es": "Fíjate en el verbo después de si: avais (dos sílabas) frente a ai (una). J'irais y j'irai sólo se distinguen en el habla cuidada; el si + imparfait te confirma que es j'irais. Y el final: Montréal, no Paris.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Si j'avais de l'argent, j'irais à Montréal."
+  },
+  {
+   "id": "a8f3993397",
+   "es": "¿Qué harías si tuvieras un mes de vacaciones?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu ferais si tu avais un mois de vacances?"
+  },
+  {
+   "id": "fc23a988a3",
+   "es": "Con tu, el conditionnel también termina en -ais: tu ferais (harías). Tu fais es presente y tu feras, futuro: no van con si + imparfait.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ferais"
+  },
+  {
+   "id": "9049a17ed9",
+   "es": "Tres amigos en Marsella imaginan qué harían con mucho dinero.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u11-prix"
+  },
+  {
+   "id": "012c781f44",
+   "es": "Malik",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u11-prix"
+  },
+  {
+   "id": "d0b6e705c1",
+   "es": "Léo",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.b1-u11-prix"
+  },
+  {
+   "id": "c15b0ca0ae",
+   "es": "¿Qué haría Sarah con un millón de euros?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u11-prix"
+  },
+  {
+   "id": "5eec674167",
+   "es": "Iría a Canadá con toda su familia.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u11-prix"
+  },
+  {
+   "id": "21a1750faf",
+   "es": "Compraría una casa en el campo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfefcda065",
+   "es": "Dejaría su trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7db84fbeca",
+   "es": "Dormiría todo el día.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ffefbfe8b",
+   "es": "Sarah dice «Si j'avais un million d'euros, j'irais au Canada avec toute ma famille».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u11-prix"
+  },
+  {
+   "id": "aec876c202",
+   "es": "¿Qué cambiaría Sarah en su trabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u11-prix"
+  },
+  {
+   "id": "a4fa589b00",
+   "es": "Trabajaría menos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u11-prix"
+  },
+  {
+   "id": "bd12731e00",
+   "es": "Lo dejaría.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c25aa50863",
+   "es": "Trabajaría desde su casa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2502cc8a1b",
+   "es": "Pediría más dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "841d3c287d",
+   "es": "No quiere dejarlo («Non, j'aime mon travail»), pero dice «si je pouvais, je travaillerais moins».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u11-prix"
+  },
+  {
+   "id": "64f2b04bfb",
+   "es": "Iría contigo si tuviera tiempo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'irais avec toi si j'avais le temps."
+  },
+  {
+   "id": "88188df262",
+   "es": "Si pudieras irte mañana, ¿adónde irías? (Di adónde irías, por ejemplo a Canadá, con «j'irais».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Si tu pouvais partir demain, où est-ce que tu irais?"
+  },
+  {
+   "id": "90d5150363",
+   "es": "Si j'étais toi…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "abd95401dc",
+   "es": "Puedes aconsejar con si j'étais toi y hablar de la amistad, la confianza y el respeto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "768d72dd07",
+   "es": "Si j'étais toi (si yo fuera tú) + conditionnel es una forma suave y muy común de aconsejar: si j'étais toi, je parlerais avec lui. Ya conoces otra de U7: à ta place, je… (en tu lugar). Étais es el imparfait de être, igual que en j'étais petit (A2); el conditionnel de être es je serais. Confiar se dice faire confiance à: on peut faire confiance à ses voisins; con pronombre, delante del infinitivo: tu peux me faire confiance (puedes confiar en mí). En español se confía en alguien; en francés se «hace confianza a» alguien. L'amitié (la amistad) es femenino, como casi todos los sustantivos en -té, y le respect (el respeto), masculino; la c y la t finales de respect no se pronuncian. Para discrepar con cortesía: avec tout mon respect, je ne suis pas d'accord.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b89d237c02",
+   "es": "Si yo fuera tú, hablaría con Lucas.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Si j'étais toi, je parlerais avec Lucas."
+  },
+  {
+   "id": "ea512b266f",
+   "es": "Aconsejas con si j'étais toi + conditionnel.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7a5c94bd6c",
+   "es": "Hablas de l'amitié, le respect y faire confiance à quelqu'un.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7665e2f394",
+   "es": "¿Qué significa «l'amitié»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "12ab7e7ad7",
+   "es": "el amor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4ecf3765be",
+   "es": "la confianza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eac6b6877e",
+   "es": "Si j'étais toi es la forma fija de «si yo fuera tú»: después de si va el imparfait de être (étais). «Si j'ai toi» no tiene sentido y el condicional (j'aurais) nunca va después de si.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "étais"
+  },
+  {
+   "id": "02368f1e78",
+   "es": "Confiar es faire confiance (à quelqu'un); el pronombre va delante del infinitivo: me faire confiance. «Faire avis» y «faire débat» no significan nada aquí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "confiance"
+  },
+  {
+   "id": "4b7f9987b8",
+   "es": "Escucha la negación (je ne suis pas) y el final: d'accord, no content. En respect no se pronuncian la c ni la t finales.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Avec tout mon respect, je ne suis pas d'accord."
+  },
+  {
+   "id": "549a9b6353",
+   "es": "Théo le escribe a Claire, que responde cartas de lectores en una columna de consejos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u11-lettre"
+  },
+  {
+   "id": "b065de404c",
+   "es": "¿Qué problema tiene Théo con Lucas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u11-lettre"
+  },
+  {
+   "id": "38dad89ef8",
+   "es": "Lucas siempre cancela sus citas a último momento.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u11-lettre"
+  },
+  {
+   "id": "f8f6fd79e0",
+   "es": "Lucas le debe dinero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "57e74d0b6e",
+   "es": "Lucas nunca contesta sus mensajes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad5b06d5ed",
+   "es": "Lucas se mudó a otra ciudad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2d19c1d64",
+   "es": "Théo escribe «Mon meilleur ami, Lucas, annule toujours nos rendez-vous au dernier moment».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u11-lettre"
+  },
+  {
+   "id": "8a43a682b5",
+   "es": "¿Por qué Théo todavía no habló con Lucas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u11-lettre"
+  },
+  {
+   "id": "f5f40008f3",
+   "es": "No quiere pelearse con él.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u11-lettre"
+  },
+  {
+   "id": "45580bc847",
+   "es": "Tiene demasiado trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5ce46f03d3",
+   "es": "Su hermana le dijo que no lo haga.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9827f1f9d0",
+   "es": "Lucas está enojado con él.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad08c164a3",
+   "es": "Théo escribe «Ma sœur pense que je devrais lui parler, mais je ne veux pas me disputer avec lui»: se disputer es pelearse.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u11-lettre"
+  },
+  {
+   "id": "ade0881001",
+   "es": "Claire responde la carta de Théo en su columna de consejos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u11-reponse"
+  },
+  {
+   "id": "ae9d1e46ac",
+   "es": "¿Qué haría Claire en el lugar de Théo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u11-reponse"
+  },
+  {
+   "id": "c0dceb5d08",
+   "es": "Hablaría con Lucas y le diría que está triste.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u11-reponse"
+  },
+  {
+   "id": "414820c05c",
+   "es": "Dejaría de ver a Lucas.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45b30184fd",
+   "es": "Esperaría sin decir nada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "04743e56fa",
+   "es": "Le pediría ayuda a la hermana de Théo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c38d884a1c",
+   "es": "Claire escribe «Si j'étais toi, je parlerais à Lucas et je lui dirais que tu es triste»: dirais es el conditionnel de dire.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u11-reponse"
+  },
+  {
+   "id": "6cc48cfde6",
+   "es": "Si yo fuera tú, no iría.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Si j'étais toi, je n'irais pas."
+  },
+  {
+   "id": "5cdb2313da",
+   "es": "¿Puedo confiar en ti? (Responde que sí, con «tu peux me faire confiance».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je peux te faire confiance?"
+  },
+  {
+   "id": "77a91216f6",
+   "es": "Qu'est-ce que tu ferais?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ecdaba8528",
+   "es": "Puedes defender una opinión con argumentos, reaccionar con cortesía a la de otros e imaginar alternativas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "adb9ef4fee",
+   "es": "Ahora junta todo: presenta el tema, da argumentos con d'un côté… de l'autre côté…, compara con en revanche, toma posición (je suis d'accord, je suis contre) e imagina alternativas con si + imparfait. En una discusión, reconoce lo que dice el otro antes de discrepar: tu as raison, mais… o, más formal, avec tout mon respect… La mitad con si también puede ir al final, sin coma: j'irais si je pouvais. En la hipótesis, la voz sube al final de la parte con si y baja al final de la frase: si j'avais le temps (↗), j'irais (↘).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1c4e3ac0ed",
+   "es": "Tienes razón, pero si yo fuera el jefe, no haría eso.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tu as raison, mais si j'étais le patron, je ne ferais pas ça."
+  },
+  {
+   "id": "09c52328ad",
+   "es": "Por un lado, me encanta la ciudad; por otro lado, si pudiera, viviría en el campo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "D'un côté, j'adore la ville; de l'autre côté, si je pouvais, j'habiterais à la campagne."
+  },
+  {
+   "id": "a65872cc71",
+   "es": "Defiendes una opinión con argumentos y conectores.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b1b3e64f3d",
+   "es": "Discrepas con cortesía e imaginas qué harías en otra situación.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1b6477ae5a",
+   "es": "Tres personas responden una pregunta en un foro de internet.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.b1-u11-forum"
+  },
+  {
+   "id": "379e2d44c3",
+   "es": "¿Por qué prefiere Inès la ciudad?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u11-forum"
+  },
+  {
+   "id": "07e1868190",
+   "es": "Porque hay trabajo, cines y museos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u11-forum"
+  },
+  {
+   "id": "90a22f3a02",
+   "es": "Porque es tranquila.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d5732682d",
+   "es": "Porque se puede confiar en los vecinos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0641e318a0",
+   "es": "Porque es más barata.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af2182a485",
+   "es": "Inès escribe «Je trouve que la ville a plus d'avantages: il y a du travail, des cinémas et des musées».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u11-forum"
+  },
+  {
+   "id": "42116ad2d3",
+   "es": "¿Qué le gusta a Hugo de su pueblo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u11-forum"
+  },
+  {
+   "id": "590abf6312",
+   "es": "Que se puede confiar en los vecinos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u11-forum"
+  },
+  {
+   "id": "4602315e05",
+   "es": "Que hay mucho trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1bdc56e2d8",
+   "es": "Que hay muchos cines.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a826c2ee27",
+   "es": "Que está cerca del mar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e1d5dc9dc",
+   "es": "Hugo está en contra de la vida en la ciudad por el ruido y el estrés, y escribe «Dans mon village, on peut faire confiance à ses voisins».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u11-forum"
+  },
+  {
+   "id": "e7a11ae3e8",
+   "es": "¿Qué necesitaría Camille para irse al campo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u11-forum"
+  },
+  {
+   "id": "8b388e39e4",
+   "es": "Un trabajo que pudiera hacer desde su casa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u11-forum"
+  },
+  {
+   "id": "070e69af5b",
+   "es": "Más perros.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f1ddf38c4a",
+   "es": "Una casa más grande en la ciudad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65230f47eb",
+   "es": "El permiso de su familia.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad98e49f04",
+   "es": "Camille escribe «Si j'avais un travail à la maison, je partirais demain».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u11-forum"
+  },
+  {
+   "id": "8faaee281c",
+   "es": "Según Claire, ¿qué es una amistad sin respeto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u11-reponse"
+  },
+  {
+   "id": "ea18436ae8",
+   "es": "No es una verdadera amistad.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u11-reponse"
+  },
+  {
+   "id": "5eeb4a5d35",
+   "es": "La mejor amistad.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "007738e87d",
+   "es": "Una amistad normal.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24c20a82dc",
+   "es": "Un problema fácil de resolver.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e509c7a93",
+   "es": "Claire escribe «À mon avis, une amitié sans respect n'est pas une vraie amitié».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u11-reponse"
+  },
+  {
+   "id": "77b5a698ec",
+   "es": "¿Qué haría Malik con un millón de euros?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u11-prix"
+  },
+  {
+   "id": "c1aaa23acb",
+   "es": "Nada: dormiría todo el día.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u11-prix"
+  },
+  {
+   "id": "18498064a2",
+   "es": "Viajaría a Canadá.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a79f0fcc1",
+   "es": "Viviría en el campo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bd171b9c20",
+   "es": "Malik dice «Moi, je ne ferais rien. Je dormirais toute la journée!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u11-prix"
+  },
+  {
+   "id": "bf07403389",
+   "es": "¿Qué propone Hugo al final del debate?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.b1-u11-debat"
+  },
+  {
+   "id": "eec571e11f",
+   "es": "Trabajar dos días en casa y tres en la oficina.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.b1-u11-debat"
+  },
+  {
+   "id": "5198ecbf32",
+   "es": "Trabajar en casa todos los días.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f56b03292",
+   "es": "Trabajar sólo en la oficina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "240abf5c88",
+   "es": "Trabajar los sábados.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b0986d9ce5",
+   "es": "Cuando la profesora pregunta «Inès t'a convaincu?», Hugo dice «Un peu. À mon avis, le mieux, c'est deux jours à la maison et trois jours au bureau».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.b1-u11-debat"
+  },
+  {
+   "id": "4cda1b517c",
+   "es": "Me convenciste: ahora estoy de acuerdo contigo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu m'as convaincu: maintenant, je suis d'accord avec toi."
+  },
+  {
+   "id": "d035973868",
+   "es": "Después de tu m'as va el participio: convaincu (passé composé de convaincre). Convaincre y discuter son infinitivos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "convaincu"
+  },
+  {
+   "id": "636f9387ed",
+   "es": "Escucha el principio (tu as raison, sin negación) y el final: je suis contre, no je suis d'accord.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Tu as raison, mais je suis contre."
+  },
+  {
+   "id": "409388268b",
+   "es": "Si pudiera, viviría en el campo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Si je pouvais, j'habiterais à la campagne."
+  },
+  {
+   "id": "081966d144",
+   "es": "¿Qué harías si tuvieras un mes de vacaciones? (Di qué harías, por ejemplo ir a Bretaña, con «j'irais» o «je ferais».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce que tu ferais si tu avais un mois de vacances?"
+  },
+  {
+   "id": "f52e655e87",
+   "es": "Da tu opinión sobre un tema (el teletrabajo, vivir en la ciudad o en el campo, los celulares en la mesa…). Da un argumento de cada lado con d'un côté / de l'autre côté, toma posición y di qué harías si las cosas fueran distintas (si j'avais…, si je pouvais…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "407d14768b",
+   "es": "Das un primer argumento con d'un côté",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "17d0f92d8a",
+   "es": "Das un segundo argumento con de l'autre côté o en revanche",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d071960834",
+   "es": "Imaginas una situación irreal con si + imparfait (si j'avais, si je pouvais, si j'étais…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d2d6a3be27",
+   "es": "Dices qué harías con el conditionnel (j'irais, je ferais, je serais, je travaillerais…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "25bdac2e34",
+   "es": "Abro el primer argumento con d'un côté y el segundo con de l'autre côté.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "ca2ee99372",
+   "es": "Después de si uso el imparfait (si j'avais, si je pouvais), nunca el condicional.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "4e40671827",
+   "es": "Digo qué haría con el conditionnel: j'irais, je ferais, je travaillerais.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.b1-u11-debat": {
+   "setting": "En una clase en Lyon, la profesora y tres estudiantes debaten sobre el teletrabajo.",
+   "lines": [
+    "Professeure: Aujourd'hui, le débat est sur le télétravail. Qui veut donner son avis?",
+    "Inès: Moi! D'un côté, le télétravail a beaucoup d'avantages: on ne prend pas le bus et c'est moins cher.",
+    "Hugo: Tu as raison, mais de l'autre côté, on est seul à la maison. Moi, je suis contre le télétravail tous les jours.",
+    "Camille: Je trouve que le plus grand inconvénient, c'est qu'on ne parle pas avec ses collègues.",
+    "Inès: En revanche, à la maison, j'ai plus de temps pour ma famille et pour le sport.",
+    "Professeure: Très bien. Hugo, Inès t'a convaincu?",
+    "Hugo: Un peu. À mon avis, le mieux, c'est deux jours à la maison et trois jours au bureau.",
+    "Camille: Je suis d'accord! C'est la meilleure solution."
+   ]
+  },
+  "fr.stim.b1-u11-prix": {
+   "setting": "Tres amigos en Marsella imaginan qué harían con mucho dinero.",
+   "lines": [
+    "Malik: Dis, Sarah, si tu gagnais un million d'euros, qu'est-ce que tu ferais?",
+    "Sarah: Si j'avais un million d'euros, j'irais au Canada avec toute ma famille.",
+    "Malik: Et ton travail? Tu arrêterais?",
+    "Sarah: Non, j'aime mon travail. Mais si je pouvais, je travaillerais moins.",
+    "Léo: Moi, j'achèterais une grande maison à la campagne, près de la mer.",
+    "Malik: Moi, je ne ferais rien. Je dormirais toute la journée!",
+    "Léo: Si j'étais toi, j'irais au Canada avec Sarah. C'est beaucoup mieux!"
+   ]
+  },
+  "fr.stim.b1-u11-lettre": {
+   "setting": "Théo le escribe a Claire, que responde cartas de lectores en una columna de consejos.",
+   "lines": [
+    "Chère Claire,",
+    "Mon meilleur ami, Lucas, annule toujours nos rendez-vous au dernier moment.",
+    "D'un côté, il travaille beaucoup; de l'autre côté, je ne peux plus lui faire confiance.",
+    "Ma sœur pense que je devrais lui parler, mais je ne veux pas me disputer avec lui.",
+    "Notre amitié est très importante pour moi.",
+    "Si vous étiez à ma place, qu'est-ce que vous feriez?"
+   ]
+  },
+  "fr.stim.b1-u11-reponse": {
+   "setting": "Claire responde la carta de Théo en su columna de consejos.",
+   "lines": [
+    "Cher Théo,",
+    "Merci de me faire confiance.",
+    "À mon avis, une amitié sans respect n'est pas une vraie amitié.",
+    "Si j'étais toi, je parlerais à Lucas et je lui dirais que tu es triste.",
+    "D'un côté, il a beaucoup de travail; de l'autre côté, ton temps est important aussi.",
+    "Si c'est un vrai ami, il va comprendre.",
+    "Bon courage!"
+   ]
+  },
+  "fr.stim.b1-u11-forum": {
+   "setting": "Tres personas responden una pregunta en un foro de internet.",
+   "lines": [
+    "Inès, de Paris: Je trouve que la ville a plus d'avantages: il y a du travail, des cinémas et des musées.",
+    "En revanche, à la campagne, il n'y a rien à faire.",
+    "Hugo, de Bretagne: Je ne suis pas d'accord. J'habite dans un village et je suis contre la vie en ville: il y a trop de bruit et trop de stress.",
+    "Dans mon village, on peut faire confiance à ses voisins.",
+    "Camille, de Genève: D'un côté, j'adore la ville; de l'autre côté, si je pouvais, j'habiterais à la campagne avec mes chiens.",
+    "Si j'avais un travail à la maison, je partirais demain."
+   ]
+  }
+ }
+}

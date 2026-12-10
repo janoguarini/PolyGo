@@ -70,6 +70,8 @@ export const OTHER_LOCALIZED = {
   'ja-pt': { target: 'ja', namespace: 'jpt', support: 'pt', targetName: 'japonês' },
   // Español para italohablantes: el español de siempre (apoyo en inglés) con el apoyo en italiano.
   'es-it': { target: 'es', namespace: 'esi', support: 'it', targetName: 'spagnolo' },
+  // Francés para italohablantes: el francés desde español (apoyo en español) con el apoyo en italiano.
+  'fr-it': { target: 'fr', namespace: 'fri', support: 'it', targetName: 'francese' },
 } as const;
 
 type OtherKey = keyof typeof OTHER_LOCALIZED;

@@ -460,3 +460,31 @@ siempre (apoyo en inglés) con la capa de apoyo en **italiano**: mismo mecanismo
   tiempo; «Studio spagnolo da due anni» (b1-u02) admite también *desde hace*.
 - Visto en el catálogo (igual que es-fr y es-pt): a2-u11 4b6b011109 da «the girlfriend» como traducción
   aceptada de *el novio*.
+
+### Francés para italohablantes (fr-from-it)
+
+Estado (2026-12-10): **listo en local**, oculto. El francés de siempre (desde español, el mismo origen
+que fr-from-en y fr-from-pt) con la capa de apoyo traducida del **español** al italiano.
+
+- Clave `fr-it`, espacio de ids `fri`; consignas en italiano («Traduci in francese», «Rispondi in
+  francese»); restos del español: signos, tildes que el italiano no usa y palabras como *qué*, *muy*,
+  *también*.
+- Catálogo `content/from-en/catalog/fr-it/` (7.898 textos) y traducciones `content/from-en/fr-it/`,
+  según `content/from-en/BRIEF_FR_IT.md` (lo que funciona como el italiano: partitivo, *en* = «ne»,
+  *y* = «ci», *être* + concordancia; lo difícil: pronombre sujeto obligatorio, *ne… pas*, *vous* =
+  «Lei», *avoir* donde el italiano usa «essere» —*j’ai été*, *j’ai vécu*—, *je pense que* +
+  indicativo, pronunciación, géneros y falsos amigos: *salir*, *fermer*, *tasse*, *magasin*…).
+- Alta: `supabase/migrations/20270329120000_fr_from_it_course.sql` (prefijo fri, posición 31; requiere
+  20270328120000). Carga: `20270329120100_fr_from_it.sql` (42 unidades · 480 lecciones · 752 palabras
+  · 4.198 ejercicios, sin publicar). Publicación: `supabase/pending/20270329120200_publish_fr_from_it.sql`.
+- Ranked: `content/ranked-bank/fr/support-it.ts` (962 textos); carga
+  `supabase/pending/20270329120300_ranked_bank_fr_it.sql` (el banco entero, con el italiano del
+  francés y del español: reemplaza a 20270328120400).
+- App: `fr-from-it` oculto en shared/courses.ts (posición 31); escritura en
+  `content/from-en/generated/writing-fr-it.ts` (40 tareas); nivelación `fr-it`.
+- Para la revisión nativa: ciudades con nombre italiano (Lione, Parigi, Marsiglia); *la patronne* =
+  «la titolare»; *le séjour* = «la permanenza» («il soggiorno» aceptada: el distractor «la sala» de
+  a2-u02 también es correcto); participios femeninos aceptados en a2-u02; «(con venir de)» en b1-u02.
+- Visto en el francés desde español (en producción, sin tocar): a2-u06 (40d923776a) «Ça te dit de
+  aller au cinéma?» sin elisión (debería ser *d’aller*); a2-u12 (f1327ae3eb) la pista pide responder
+  «de acuerdo con él o ella» a «Tu es d’accord avec moi?»; a2-u12 (b3c7c5d130) «dá» por «da».

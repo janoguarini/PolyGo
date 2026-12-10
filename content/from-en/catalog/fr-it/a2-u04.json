@@ -1,0 +1,1352 @@
+{
+ "unit": "a2-u04",
+ "level": "A2",
+ "titleTarget": "Quand j'étais petit",
+ "strings": [
+  {
+   "id": "db63265dc8",
+   "es": "Cuando era chico",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Quand j'étais petit"
+  },
+  {
+   "id": "b59f69c91c",
+   "es": "El imparfait para describir el pasado y lo habitual: j'étais, j'avais, j'habitais, je jouais, il y avait, c'était; d'habitude, avant, chaque.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "66d384bffb",
+   "es": "Puedes contar cómo era tu infancia: dónde vivías, cómo eras, qué había y qué hacías normalmente, y compararlo con tu vida de ahora.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "ba6cb114f5",
+   "es": "El imparfait: j'étais, j'avais, j'habitais",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "105e9690d9",
+   "es": "El imparfait es el pasado para describir y para contar lo habitual, como el imperfecto español (era, tenía, vivía, jugaba). Se forma con la raíz de nous en presente (nous habitons → habit-) y las terminaciones -ais, -ais, -ait, -ions, -iez, -aient: j'habitais, il habitait, nous habitions. Être es irregular: j'étais, c'était. Avoir: j'avais, il y avait (había). La edad va con avoir: quand j'avais dix ans, nunca «j'étais dix ans». Las terminaciones -ais, -ait y -aient suenan igual: la s, la t y el -ent finales no se pronuncian.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "cbc34c268c",
+   "es": "Cuando era chico, vivía en el campo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quand j'étais petit, j'habitais à la campagne."
+  },
+  {
+   "id": "5d3f426b84",
+   "es": "Normalmente jugaba con mi hermano.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "D'habitude, je jouais avec mon frère."
+  },
+  {
+   "id": "5dcb845914",
+   "es": "Había un jardín grande.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il y avait un grand jardin."
+  },
+  {
+   "id": "27744b3b41",
+   "es": "yo era",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "j'étais"
+  },
+  {
+   "id": "a4a7fe3e2f",
+   "es": "yo estaba",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'étais"
+  },
+  {
+   "id": "8033eff710",
+   "es": "Yo era un chico tímido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'étais un enfant timide."
+  },
+  {
+   "id": "c944b138c3",
+   "es": "tenía",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "j'avais"
+  },
+  {
+   "id": "331852c828",
+   "es": "yo tenía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'avais"
+  },
+  {
+   "id": "019f1ffdc2",
+   "es": "Cuando tenía diez años, tenía un perro.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Quand j'avais dix ans, j'avais un chien."
+  },
+  {
+   "id": "ddc4005dd7",
+   "es": "vivía",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "j'habitais"
+  },
+  {
+   "id": "bd9b2b740e",
+   "es": "yo vivía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "j'habitais"
+  },
+  {
+   "id": "8f53fda304",
+   "es": "Antes vivía en Marsella.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Avant, j'habitais à Marseille."
+  },
+  {
+   "id": "f1c27c5c35",
+   "es": "jugaba",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "je jouais"
+  },
+  {
+   "id": "091a9b50f7",
+   "es": "yo jugaba",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "je jouais"
+  },
+  {
+   "id": "bd8391a799",
+   "es": "Jugaba al fútbol con mis amigos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Je jouais au foot avec mes amis."
+  },
+  {
+   "id": "126a329a93",
+   "es": "había",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "il y avait"
+  },
+  {
+   "id": "abcd0d97a5",
+   "es": "En el pueblo había una panadería.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Dans le village, il y avait une boulangerie."
+  },
+  {
+   "id": "49eaab7e75",
+   "es": "era",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "c'était"
+  },
+  {
+   "id": "fe32f47ebc",
+   "es": "estaba",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "c'était"
+  },
+  {
+   "id": "baacef27d1",
+   "es": "Era una casita blanca.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'était une petite maison blanche."
+  },
+  {
+   "id": "856decf279",
+   "es": "cuando era chico",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "quand j'étais petit"
+  },
+  {
+   "id": "279950c95b",
+   "es": "cuando era chica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quand j'étais petit"
+  },
+  {
+   "id": "c9aa769810",
+   "es": "cuando era pequeño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quand j'étais petit"
+  },
+  {
+   "id": "13d9f9819d",
+   "es": "Cuando era chico, me encantaban los gatos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quand j'étais petit, j'adorais les chats."
+  },
+  {
+   "id": "6b4f985b58",
+   "es": "normalmente",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "d'habitude"
+  },
+  {
+   "id": "e9a624a83b",
+   "es": "por lo general",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "d'habitude"
+  },
+  {
+   "id": "554e77fc13",
+   "es": "habitualmente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "d'habitude"
+  },
+  {
+   "id": "60a6c2661d",
+   "es": "antes",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "avant"
+  },
+  {
+   "id": "107b68789e",
+   "es": "Antes vivía en Lyon. Ahora vivo en París.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Avant, j'habitais à Lyon. Maintenant, j'habite à Paris."
+  },
+  {
+   "id": "c7e487439f",
+   "es": "la infancia",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "l'enfance"
+  },
+  {
+   "id": "8f61033db5",
+   "es": "la niñez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'enfance"
+  },
+  {
+   "id": "56ae3172c8",
+   "es": "Mi infancia fue muy linda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon enfance était très belle."
+  },
+  {
+   "id": "cb88ce50aa",
+   "es": "el pueblo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "le village"
+  },
+  {
+   "id": "181545f354",
+   "es": "Mis abuelos vivían en un pueblito.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mes grands-parents habitaient dans un petit village."
+  },
+  {
+   "id": "b1cc7c6bcf",
+   "es": "el campo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la campagne"
+  },
+  {
+   "id": "badb443cf9",
+   "es": "Cuando era chica, vivía en el campo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Quand j'étais petite, j'habitais à la campagne."
+  },
+  {
+   "id": "6a54d3d425",
+   "es": "el juguete",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le jouet"
+  },
+  {
+   "id": "7b83b79db2",
+   "es": "Mi juguete preferido era una bicicletita roja.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mon jouet préféré, c'était un petit vélo rouge."
+  },
+  {
+   "id": "00d3b776b5",
+   "es": "la escuela primaria",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "l'école primaire"
+  },
+  {
+   "id": "85594ffa09",
+   "es": "la primaria",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "l'école primaire"
+  },
+  {
+   "id": "7315e4ca60",
+   "es": "La primaria estaba al lado de casa.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "L'école primaire était à côté de la maison."
+  },
+  {
+   "id": "74767fb716",
+   "es": "cada",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "chaque"
+  },
+  {
+   "id": "ebbb8748a4",
+   "es": "Cada verano íbamos a lo de mis abuelos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Chaque été, on allait chez mes grands-parents."
+  },
+  {
+   "id": "11a4331ce3",
+   "es": "el recuerdo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "le souvenir"
+  },
+  {
+   "id": "0d8d0a0add",
+   "es": "Tengo muchos recuerdos de mi infancia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "J'ai beaucoup de souvenirs de mon enfance."
+  },
+  {
+   "id": "864e6e6152",
+   "es": "crecer",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "grandir"
+  },
+  {
+   "id": "6fead39f1d",
+   "es": "Crecer en el campo es muy lindo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Grandir à la campagne, c'est très beau."
+  },
+  {
+   "id": "2383defae0",
+   "es": "Quand j'étais petit",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cecc5b6fc0",
+   "es": "Decir cómo eras y qué tenías de chico.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2e6fa30483",
+   "es": "Para describir tu infancia usas el imparfait: j'étais (yo era) y j'avais (tenía). Quand j'étais petit es «cuando era chico»; una mujer dice quand j'étais petite, y en el femenino la t sí suena. La edad va con avoir: quand j'avais dix ans (cuando tenía diez años). En j'étais y j'avais la s final no suena: terminan en una e abierta.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "dc491d808e",
+   "es": "Cuando era chico, era tímido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quand j'étais petit, j'étais timide."
+  },
+  {
+   "id": "78f92169ca",
+   "es": "Describes cómo eras con j'étais.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "46389f05a9",
+   "es": "Dices qué tenías y tu edad con j'avais.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d8f6ada606",
+   "es": "¿Qué significa «j'étais»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2b6bf7c2de",
+   "es": "¿Qué significa «j'avais»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9aaa8b2007",
+   "es": "Cuando tenía ocho años, era muy tímido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quand j'avais huit ans, j'étais très timide."
+  },
+  {
+   "id": "e2666e74b3",
+   "es": "La edad va con avoir, y en pasado descriptivo: j'avais huit ans.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avais"
+  },
+  {
+   "id": "696e9571c5",
+   "es": "Cuando era chica, era deportista.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quand j'étais petite, j'étais sportive."
+  },
+  {
+   "id": "01eb7df79b",
+   "es": "Habla una mujer (sportive): petite, con la t final que suena.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "petite"
+  },
+  {
+   "id": "59e29a130c",
+   "es": "J'étais (imparfait) termina en e abierta; je suis es presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'étais timide."
+  },
+  {
+   "id": "09cdec3209",
+   "es": "¿Qué significa «l'enfance»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "427ee50a08",
+   "es": "No confundas l'enfance (la infancia) con l'enfant (el niño).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "l'enfance"
+  },
+  {
+   "id": "5a0a8540e7",
+   "es": "Yo era un chico muy tímido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "J'étais un enfant très timide."
+  },
+  {
+   "id": "613b42710d",
+   "es": "Cuando era chico, era muy tímido.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Quand j'étais petit, j'étais très timide."
+  },
+  {
+   "id": "50137d8d6c",
+   "es": "¿De chico eras deportista? (Responde que sí, que eras muy deportista.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quand tu étais petit, tu étais sportif?"
+  },
+  {
+   "id": "431cd2f5ba",
+   "es": "Dónde vivía",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "db80855a4c",
+   "es": "Contar dónde vivías y cómo era el lugar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "313de38d5e",
+   "es": "El imparfait se arma con la raíz de nous: nous habitons → habit- + -ais: j'habitais, il habitait, nous habitions, ils habitaient. -ais, -ait y -aient suenan igual. Il y a (hay) pasa a il y avait (había). Avant es antes. Falso amigo: la campagne es el campo, no una campaña.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "97dff3b62e",
+   "es": "Antes vivía en el campo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Avant, j'habitais à la campagne."
+  },
+  {
+   "id": "50e816f4e0",
+   "es": "Cuentas dónde vivías con j'habitais.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "325f7744bb",
+   "es": "Describes el lugar con il y avait.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6aed4c7f28",
+   "es": "¿Qué significa «la campagne»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bbde61a438",
+   "es": "la campaña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb2d4b28f7",
+   "es": "Falso amigo: la campagne es el campo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la campagne"
+  },
+  {
+   "id": "7c7fcd8183",
+   "es": "¿Qué significa «il y avait»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "194673e560",
+   "es": "J'habitais termina en una e abierta; j'habite, en una e muda.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "J'habitais dans un village."
+  },
+  {
+   "id": "d57bf5cf11",
+   "es": "Antes vivía en Lyon.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Avant, j'habitais à Lyon."
+  },
+  {
+   "id": "fdbaa24324",
+   "es": "Con je, el imparfait termina en -ais: j'habitais. Habitait es para il o elle.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "habitais"
+  },
+  {
+   "id": "f78cc7b055",
+   "es": "Había: il y avait, el imparfait de il y a.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avait"
+  },
+  {
+   "id": "65e3200abf",
+   "es": "Antes vivía en un pueblo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Avant, j'habitais dans un village."
+  },
+  {
+   "id": "6d832a2173",
+   "es": "¿Qué había en tu pueblo? (Responde: había una panadería.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qu'est-ce qu'il y avait dans ton village?"
+  },
+  {
+   "id": "58a8e3a0f7",
+   "es": "Juegos y costumbres",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3537564894",
+   "es": "Contar qué hacías normalmente de chico.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5e7b80e053",
+   "es": "El imparfait también cuenta lo habitual, lo que hacías siempre: je jouais (jugaba), on allait (íbamos). Va con d'habitude (normalmente), chaque (cada: chaque été, chaque dimanche), tous les jours y souvent. Escucha la diferencia: je joue (presente), je jouais (imparfait, termina en e abierta) y j'ai joué (passé composé).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0551846684",
+   "es": "Cada verano íbamos a la playa.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Chaque été, on allait à la plage."
+  },
+  {
+   "id": "2ea55ac481",
+   "es": "Cuentas costumbres con el imparfait: je jouais, on allait.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1477f8280a",
+   "es": "Usas d'habitude y chaque para lo que se repetía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2508f57841",
+   "es": "¿Qué significa «chaque»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c8f7ce2760",
+   "es": "todos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7d8fec3c3",
+   "es": "¿Qué significa «le jouet»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cfa311fd71",
+   "es": "el juego",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9cd32f61ae",
+   "es": "el regalo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "68f59b611a",
+   "es": "Je jouais termina en e abierta; je joue, sin vocal final; j'ai joué tiene el ai delante.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Je jouais au foot."
+  },
+  {
+   "id": "5c2bbe320e",
+   "es": "Costumbre del pasado con je: je jouais.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "jouais"
+  },
+  {
+   "id": "0a2b61ae62",
+   "es": "Chaque (cada) va con un sustantivo en singular: chaque été.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Chaque"
+  },
+  {
+   "id": "0d2f8c95a7",
+   "es": "No tenía muchos juguetes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Je n'avais pas beaucoup de jouets."
+  },
+  {
+   "id": "f34accc624",
+   "es": "Juguetes: les jouets.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "jouets"
+  },
+  {
+   "id": "95b7d2c436",
+   "es": "Cada domingo íbamos a lo de mis abuelos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Chaque dimanche on allait chez mes grands-parents."
+  },
+  {
+   "id": "3d9e709e0d",
+   "es": "Normalmente jugaba al fútbol con mis amigos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "D'habitude, je jouais au foot avec mes amis."
+  },
+  {
+   "id": "2e1f6c0899",
+   "es": "¿Qué hacías los fines de semana de chico? (Responde: jugaba al fútbol.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quand tu étais petit, qu'est-ce que tu faisais le week-end?"
+  },
+  {
+   "id": "6fb121fab8",
+   "es": "La escuela y los recuerdos",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "bd84ae5bae",
+   "es": "Describir lugares del pasado y hablar de tus recuerdos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c4a985059f",
+   "es": "C'était (era, estaba) describe en pasado: c'était loin, c'était beau. Escucha la diferencia con c'est (presente). Le souvenir es el recuerdo (también el souvenir de un viaje). Grandir es crecer; para decir dónde creciste: j'ai grandi à… En Francia, l'école primaire va de los 6 a los 11 años.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1061b54d9a",
+   "es": "Crecí en un pueblito.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "J'ai grandi dans un petit village."
+  },
+  {
+   "id": "487aab4f34",
+   "es": "Describes el pasado con c'était.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eb39cf163e",
+   "es": "Cuentas tus souvenirs y dónde creciste: j'ai grandi à…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "112a174837",
+   "es": "¿Qué significa «le souvenir»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f234b25acd",
+   "es": "Le souvenir es, ante todo, el recuerdo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le souvenir"
+  },
+  {
+   "id": "65062d59f5",
+   "es": "C'était tiene una sílaba más que c'est y termina en e abierta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "C'était loin."
+  },
+  {
+   "id": "5db29fc626",
+   "es": "Para describir en pasado: c'était.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "c'était"
+  },
+  {
+   "id": "bb63237a3d",
+   "es": "Con j'ai va el participio: j'ai grandi (crecí). Grandir es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "grandi"
+  },
+  {
+   "id": "19c2bac6f1",
+   "es": "Léa mira una foto vieja con su abuela Hélène.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u4-photo"
+  },
+  {
+   "id": "a00af4cc44",
+   "es": "Hélène",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "fr.stim.a2-u4-photo"
+  },
+  {
+   "id": "cad91253c3",
+   "es": "¿Cuántos años tenía Hélène en la foto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u4-photo"
+  },
+  {
+   "id": "4c970b5d49",
+   "es": "Dieciocho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f99a115c74",
+   "es": "Hélène dice «J'avais huit ans».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u4-photo"
+  },
+  {
+   "id": "bac1b7e563",
+   "es": "¿Dónde vivía Hélène de chica?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u4-photo"
+  },
+  {
+   "id": "f241c9d226",
+   "es": "En el campo, en un pueblo de Bretaña.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u4-photo"
+  },
+  {
+   "id": "1d6f99c527",
+   "es": "En una ciudad grande.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ca94706980",
+   "es": "Al lado de la playa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fec89d0b25",
+   "es": "En París, con sus abuelos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15e91fd558",
+   "es": "Dice «C'était dans mon village, en Bretagne» y responde que sí a «Tu habitais à la campagne?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u4-photo"
+  },
+  {
+   "id": "0531e3e48c",
+   "es": "¿Cómo iba Hélène a la escuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u4-photo"
+  },
+  {
+   "id": "b6f4125bf0",
+   "es": "A pie, con sus hermanos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u4-photo"
+  },
+  {
+   "id": "b19b299a44",
+   "es": "En auto, con su padre.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "897ccc4a24",
+   "es": "En bici, sola.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "750fe9772d",
+   "es": "Cuenta «D'habitude, j'y allais à pied avec mes frères».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u4-photo"
+  },
+  {
+   "id": "cd44ada11f",
+   "es": "Tengo muchos recuerdos de la escuela primaria.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "J'ai beaucoup de souvenirs de l'école primaire."
+  },
+  {
+   "id": "d58a846485",
+   "es": "¿Cómo era tu primaria? (Responde que era muy buena.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "C'était comment, ton école primaire?"
+  },
+  {
+   "id": "f218f60767",
+   "es": "Antes y ahora",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "94ee1f4d0d",
+   "es": "Comparar tu infancia con tu vida de hoy.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5d13643b0a",
+   "es": "Para comparar: avant + imparfait (avant, j'habitais…) y maintenant o aujourd'hui + presente (maintenant, j'habite…). Con nous, el imparfait termina en -ions: nous allions, nous habitions. Y con on, en -ait: on allait, on jouait.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1516a047ed",
+   "es": "Antes vivía en el campo. Ahora vivo en París.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Avant, j'habitais à la campagne. Maintenant, j'habite à Paris."
+  },
+  {
+   "id": "60f4c894e4",
+   "es": "Cuando era chica, tenía un gato.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quand j'étais petite, j'avais un chat."
+  },
+  {
+   "id": "fc897a39ec",
+   "es": "Contrastas avant (imparfait) con maintenant (presente).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5dc6f44119",
+   "es": "Cuentas un recuerdo de infancia completo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "746536f624",
+   "es": "Antes tenía un gato. Ahora tengo un perro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Avant, j'avais un chat. Maintenant, j'ai un chien."
+  },
+  {
+   "id": "739f81d6a3",
+   "es": "Maintenant va con presente: j'ai.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ai"
+  },
+  {
+   "id": "08857a8d92",
+   "es": "Cada verano íbamos al campo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Chaque été, nous allions à la campagne."
+  },
+  {
+   "id": "8cea280d81",
+   "es": "Costumbre del pasado con nous: nous allions (-ions).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "allions"
+  },
+  {
+   "id": "9510417f69",
+   "es": "Thomas publica un recuerdo en una red social.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "fr.stim.a2-u4-souvenirs"
+  },
+  {
+   "id": "9c77ba1b34",
+   "es": "¿Dónde pasaba Thomas los veranos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u4-souvenirs"
+  },
+  {
+   "id": "e9f9cb7bf9",
+   "es": "En el campo, en la casa de sus abuelos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u4-souvenirs"
+  },
+  {
+   "id": "81b2f17aed",
+   "es": "En Lyon, en su apartamento.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d236435c63",
+   "es": "En la playa, con sus padres.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7e04b6deb8",
+   "es": "Escribe «Chaque été, on allait chez mes grands-parents, à la campagne».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u4-souvenirs"
+  },
+  {
+   "id": "dcd29f0fe2",
+   "es": "¿Tenía Thomas muchos juguetes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u4-souvenirs"
+  },
+  {
+   "id": "6e097a3e11",
+   "es": "No, pero era muy feliz.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "fr.stim.a2-u4-souvenirs"
+  },
+  {
+   "id": "bf5b761a84",
+   "es": "Sí, muchísimos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0934f5c33",
+   "es": "No, y era muy triste.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b9a03c7a3b",
+   "es": "Dice «Je n'avais pas beaucoup de jouets, mais j'étais très heureux».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u4-souvenirs"
+  },
+  {
+   "id": "6954c5721e",
+   "es": "¿Dónde vive Thomas ahora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "fr.stim.a2-u4-souvenirs"
+  },
+  {
+   "id": "1235005b7c",
+   "es": "En el campo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fc25fceae5",
+   "es": "En la casa de sus abuelos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ffdc40636",
+   "es": "De chico vivía en Lyon («Quand j'étais petit, j'habitais à Lyon»), pero «Aujourd'hui, j'habite à Paris».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fr.stim.a2-u4-souvenirs"
+  },
+  {
+   "id": "9c3f650b54",
+   "es": "Normalmente jugábamos en el jardín.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "D'habitude on jouait dans le jardin."
+  },
+  {
+   "id": "e774c4ac5a",
+   "es": "Y antes, ¿dónde vivías? (Responde que antes vivías en Lyon.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Et avant, tu habitais où?"
+  },
+  {
+   "id": "d2d4090140",
+   "es": "Cuando eras chico",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "d9e74cec76",
+   "es": "Cuenta cómo era tu vida cuando eras chico: dónde vivías, cómo era el lugar y qué hacías siempre. Usa el imparfait.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "ca7675ccdb",
+   "es": "Usas el imparfait (j'étais, j'habitais, il y avait, je jouais…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "79098576a7",
+   "es": "Marcas la costumbre (d'habitude, quand, avant, chaque…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d0afc61284",
+   "es": "Describo y cuento costumbres con el imparfait.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "e41b061688",
+   "es": "Uso d'habitude, chaque y quand j'étais petit.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "fr.stim.a2-u4-photo": {
+   "setting": "Léa mira una foto vieja con su abuela Hélène.",
+   "lines": [
+    "Léa: C'est toi sur la photo, mamie?",
+    "Hélène: Oui! J'avais huit ans. C'était dans mon village, en Bretagne.",
+    "Léa: Tu habitais à la campagne?",
+    "Hélène: Oui, avec mes parents et mes quatre frères. Il y avait des vaches et un grand jardin.",
+    "Léa: Et l'école?",
+    "Hélène: L'école primaire était à côté de l'église. D'habitude, j'y allais à pied avec mes frères."
+   ]
+  },
+  "fr.stim.a2-u4-souvenirs": {
+   "setting": "Thomas publica un recuerdo en una red social.",
+   "lines": [
+    "Quand j'étais petit, j'habitais à Lyon, dans un petit appartement.",
+    "Chaque été, on allait chez mes grands-parents, à la campagne.",
+    "Je jouais dehors tous les jours avec mon cousin Hugo.",
+    "Je n'avais pas beaucoup de jouets, mais j'étais très heureux.",
+    "Aujourd'hui, j'habite à Paris, mais j'adore toujours la campagne."
+   ]
+  }
+ }
+}
