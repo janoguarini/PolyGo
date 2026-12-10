@@ -1,0 +1,1162 @@
+{
+ "unit": "a1-u03",
+ "level": "A1",
+ "titleTarget": "Números y edad",
+ "strings": [
+  {
+   "id": "406aec9f32",
+   "es": "Numbers and age",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Números y edad"
+  },
+  {
+   "id": "bdb9981b1f",
+   "es": "Count from one to twelve and say twenty, use tener (tengo, tienes, tiene) and say and ask how old someone is.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "2cb42cef90",
+   "es": "You can count from one to twelve, say twenty, say how old you are and ask other people how old they are.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "743e736df9",
+   "es": "Tener · age with tener · un año",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "c50eef863d",
+   "es": "Tener (to have) in the singular: yo tengo, tú tienes, él / ella / usted tiene. It is irregular in two ways: yo has a g (tengo), and in tienes and tiene the e of the stem becomes ie (ten- → tien-). In Spanish you “have” years: tengo veinte años (I am twenty years old) — never soy veinte. To ask a friend: ¿cuántos años tienes?; with usted: ¿cuántos años tiene? Uno becomes un before a masculine noun: un año, but uno, dos, tres when you count. Año has an ñ (like the ny in canyon): always write it. The v in veinte and nueve sounds exactly like a b, and the r in tres and cuatro is a quick tap, like the tt in American butter.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "64061a58e5",
+   "es": "I am twenty years old.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tengo veinte años."
+  },
+  {
+   "id": "36e9745f27",
+   "es": "How old are you? — I’m twelve.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Cuántos años tienes? — Tengo doce."
+  },
+  {
+   "id": "affeb16c13",
+   "es": "Thiago is one year old.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Thiago tiene un año."
+  },
+  {
+   "id": "7692c3ad35",
+   "es": "one",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "uno"
+  },
+  {
+   "id": "3fc4ccfe74",
+   "es": "two",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "dos"
+  },
+  {
+   "id": "7651cdfead",
+   "es": "I speak two languages.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Hablo dos idiomas."
+  },
+  {
+   "id": "8b5b9db0c1",
+   "es": "three",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "tres"
+  },
+  {
+   "id": "0deaa6cf9f",
+   "es": "Tomás is three years old.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tomás tiene tres años."
+  },
+  {
+   "id": "04efaf080f",
+   "es": "four",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cuatro"
+  },
+  {
+   "id": "8128055389",
+   "es": "Two and two are four.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Dos y dos son cuatro."
+  },
+  {
+   "id": "222b0bd51f",
+   "es": "five",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cinco"
+  },
+  {
+   "id": "ebb267156b",
+   "es": "Valentina is five years old.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Valentina tiene cinco años."
+  },
+  {
+   "id": "44778d8236",
+   "es": "six",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "seis"
+  },
+  {
+   "id": "cf49ec9e28",
+   "es": "Mateo is six years old.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mateo tiene seis años."
+  },
+  {
+   "id": "3ba8d02b16",
+   "es": "seven",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "siete"
+  },
+  {
+   "id": "a764f71297",
+   "es": "Sofía is seven years old.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sofía tiene siete años."
+  },
+  {
+   "id": "c195d2d875",
+   "es": "eight",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ocho"
+  },
+  {
+   "id": "517ab2d216",
+   "es": "Diego is eight years old.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Diego tiene ocho años."
+  },
+  {
+   "id": "edcd8e701a",
+   "es": "nine",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "nueve"
+  },
+  {
+   "id": "91909c5585",
+   "es": "Camila is nine years old.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Camila tiene nueve años."
+  },
+  {
+   "id": "e4432baa90",
+   "es": "ten",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "diez"
+  },
+  {
+   "id": "f144c97c43",
+   "es": "She is ten years old.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ella tiene diez años."
+  },
+  {
+   "id": "e979074ebd",
+   "es": "eleven",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "once"
+  },
+  {
+   "id": "764ebc22ec",
+   "es": "Claire is eleven years old.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Claire tiene once años."
+  },
+  {
+   "id": "d1a749ad87",
+   "es": "twelve",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "doce"
+  },
+  {
+   "id": "c129db187f",
+   "es": "A year has twelve months.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Un año tiene doce meses."
+  },
+  {
+   "id": "7c2c4df740",
+   "es": "twenty",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "veinte"
+  },
+  {
+   "id": "df30aa02f7",
+   "es": "I’m twenty years old.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Tengo veinte años."
+  },
+  {
+   "id": "9759ba9bd9",
+   "es": "I have",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tengo"
+  },
+  {
+   "id": "f59f938be8",
+   "es": "I’m twenty years old and I’m a student.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Tengo veinte años y soy estudiante."
+  },
+  {
+   "id": "63cbc0b28f",
+   "es": "you have, informal",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "tienes"
+  },
+  {
+   "id": "2ef30f4256",
+   "es": "Are you twelve years old?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Tienes doce años?"
+  },
+  {
+   "id": "47317c4adc",
+   "es": "he has",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "tiene"
+  },
+  {
+   "id": "e9365808bf",
+   "es": "she has",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tiene"
+  },
+  {
+   "id": "28ea19f755",
+   "es": "you have, formal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tiene"
+  },
+  {
+   "id": "3d88ae7826",
+   "es": "He is eleven years old.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Él tiene once años."
+  },
+  {
+   "id": "9dca3fae63",
+   "es": "how old are you?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "¿cuántos años tienes?"
+  },
+  {
+   "id": "72d347496a",
+   "es": "Hi! How old are you?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¡Hola! ¿Cuántos años tienes?"
+  },
+  {
+   "id": "fce2c2f492",
+   "es": "the year",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el año"
+  },
+  {
+   "id": "4cb4ea2558",
+   "es": "year",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el año"
+  },
+  {
+   "id": "10d66192e8",
+   "es": "Uno, dos, tres",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "45944a994d",
+   "es": "Count from one to six.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "be2331a7ae",
+   "es": "One to six: uno, dos, tres, cuatro, cinco, seis. Every vowel is pronounced: cu-a-tro. The r in tres and cuatro is a quick tap of the tongue, like the tt in American butter. The ei in seis sounds like the ey in they.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ff8685c92f",
+   "es": "One, two, three, four, five, six.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Uno, dos, tres, cuatro, cinco, seis."
+  },
+  {
+   "id": "d0eea26f75",
+   "es": "You count from one to six.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "148bb80233",
+   "es": "You say a number before a noun: dos idiomas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fd67da20b1",
+   "es": "What does the picture show?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6210372ff9",
+   "es": "What does “cinco” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f3def6120d",
+   "es": "One, two, three, four.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Uno, dos, tres, cuatro."
+  },
+  {
+   "id": "1072f47d2b",
+   "es": "Uno, dos, tres, cuatro: one, two, three, four.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tres"
+  },
+  {
+   "id": "685b5d023a",
+   "es": "Dos y dos son cuatro: 2 + 2 = 4.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cuatro"
+  },
+  {
+   "id": "28371fc2fc",
+   "es": "Write the next number in words.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Uno, dos, tres, cuatro, cinco…"
+  },
+  {
+   "id": "d23c5109d0",
+   "es": "Siete, ocho… ¡veinte!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9db8e629b2",
+   "es": "Count from seven to twelve and say twenty.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "04d8c633b5",
+   "es": "Seven to twelve: siete, ocho, nueve, diez, once, doce. And twenty: veinte. Careful: once is not the English word once — it means eleven. The v in nueve and veinte sounds exactly like a b, and the z in diez sounds like an s. Doce (twelve) has two syllables and dos (two) has one: listen for the e at the end.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "01dbf1a4e6",
+   "es": "Seven, eight, nine, ten.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Siete, ocho, nueve, diez."
+  },
+  {
+   "id": "bc6047755c",
+   "es": "Eleven, twelve… twenty!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Once, doce… ¡veinte!"
+  },
+  {
+   "id": "aec4786e50",
+   "es": "You count from seven to twelve and say veinte.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e894ca3fad",
+   "es": "You remember that once means eleven.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "134cd0219a",
+   "es": "What does “once” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6e9ab6f71f",
+   "es": "Once is a false friend: it means eleven.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "once"
+  },
+  {
+   "id": "27965df039",
+   "es": "Eight, nine, ten, eleven.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ocho, nueve, diez, once."
+  },
+  {
+   "id": "5093979168",
+   "es": "Ocho, nueve, diez, once: 8, 9, 10, 11.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "diez"
+  },
+  {
+   "id": "b3f0014f23",
+   "es": "Ten and ten are twenty.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Diez y diez son veinte."
+  },
+  {
+   "id": "9375307f5d",
+   "es": "Diez y diez son veinte: 10 + 10 = 20. The v sounds like a b.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "veinte"
+  },
+  {
+   "id": "1e598c3b7e",
+   "es": "What does “veinte” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a02c11f74c",
+   "es": "twelve students",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "doce estudiantes"
+  },
+  {
+   "id": "5dcb48bcd6",
+   "es": "Tengo veinte años",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "614e79cd60",
+   "es": "Say how old you are with tener.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5ec0198b8a",
+   "es": "In English you are twenty; in Spanish you have twenty years: tengo veinte años. Never say soy veinte. Tengo means I have. Año (year) has an ñ, like the ny in canyon: always write it. For one year, uno becomes un: tengo un año.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2f84b37532",
+   "es": "I’m a student and I’m twenty.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Soy estudiante y tengo veinte años."
+  },
+  {
+   "id": "5a22873b1d",
+   "es": "You say your age with tengo + number + años.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "810a64b118",
+   "es": "You say un año, not uno año.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a3cfc37010",
+   "es": "What does “tengo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e396e723ed",
+   "es": "Age goes with tener, not ser or estar: tengo veinte años (literally, I have twenty years).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tengo"
+  },
+  {
+   "id": "2e8f50ac86",
+   "es": "What does “el año” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0263c9382e",
+   "es": "the student",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7272b949ef",
+   "es": "I’m one year old.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tengo un año."
+  },
+  {
+   "id": "c6bd8e6b1d",
+   "es": "One year is singular: un año. Uno becomes un before a masculine noun. Años is the plural.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "año"
+  },
+  {
+   "id": "48a25817fd",
+   "es": "I'm eight years old.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tengo ocho años."
+  },
+  {
+   "id": "3b4e2b8b5f",
+   "es": "I'm a student and I'm twenty years old.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Soy estudiante y tengo veinte años."
+  },
+  {
+   "id": "9652f1030d",
+   "es": "¿Cuántos años tienes?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1b8027b5a5",
+   "es": "Ask how old someone is with tú or usted, and talk about other people’s age.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2f7f316395",
+   "es": "Tener with other people: tú tienes (to a friend) and él, ella and usted tiene. Notice the change: tengo has a g, and in tienes and tiene the e becomes ie. The only difference between tienes and tiene is the final s: listen for it. To ask a friend: ¿cuántos años tienes? With usted: ¿cuántos años tiene?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bd850b235a",
+   "es": "How old are you? — I’m twenty.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Cuántos años tienes? — Tengo veinte."
+  },
+  {
+   "id": "81cac5344e",
+   "es": "Valentina is six years old.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Valentina tiene seis años."
+  },
+  {
+   "id": "088fbc804d",
+   "es": "You ask a friend ¿cuántos años tienes?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bb27037175",
+   "es": "You say yo tengo, tú tienes and él, ella or usted tiene.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3d928d2342",
+   "es": "What does “¿cuántos años tienes?” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2a6065d2b0",
+   "es": "How old are you, Sofía? (to a friend)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuántos años tienes, Sofía?"
+  },
+  {
+   "id": "21d77e0381",
+   "es": "To a friend you use tú: ¿cuántos años tienes? Tiene (no final s) is for él, ella or usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tienes"
+  },
+  {
+   "id": "d6f65269a6",
+   "es": "With ella (Valentina) the verb is tiene. Age always goes with tener.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tiene"
+  },
+  {
+   "id": "02bacd94c6",
+   "es": "Two mothers talk at a playground in Lima while their children play.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u3-plaza"
+  },
+  {
+   "id": "dea210f058",
+   "es": "Ana",
+   "kinds": [
+    "context.speaker",
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u3-plaza"
+  },
+  {
+   "id": "77b2602955",
+   "es": "How old is Valentina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u3-plaza"
+  },
+  {
+   "id": "58ea8edc90",
+   "es": "Six",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u3-plaza"
+  },
+  {
+   "id": "7f9966f447",
+   "es": "Eight",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "926f52d1c1",
+   "es": "Three",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9092f16963",
+   "es": "Seven",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c65998e589",
+   "es": "Ana says “Ella es Valentina. Tiene seis años”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u3-plaza"
+  },
+  {
+   "id": "531f8b74da",
+   "es": "How old is Mateo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u3-plaza"
+  },
+  {
+   "id": "5b0be09ee6",
+   "es": "Eleven",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f846237bef",
+   "es": "Camila says “Él es Mateo. Tiene ocho años”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u3-plaza"
+  },
+  {
+   "id": "ff379a072b",
+   "es": "Who is three years old?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u3-plaza"
+  },
+  {
+   "id": "2376275696",
+   "es": "Tomás",
+   "kinds": [
+    "exercise.option",
+    "context.speaker"
+   ],
+   "target": "es.stim.a1-u3-plaza"
+  },
+  {
+   "id": "8272dcce0d",
+   "es": "Mateo",
+   "kinds": [
+    "exercise.option",
+    "context.speaker"
+   ]
+  },
+  {
+   "id": "3ccaf21610",
+   "es": "Camila says “Él es Tomás. Tiene tres años”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u3-plaza"
+  },
+  {
+   "id": "1de93af92d",
+   "es": "Say you are twenty (e.g. «Tengo veinte años»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuántos años tienes?"
+  },
+  {
+   "id": "0c885ec84b",
+   "es": "Uno, dos, tres… ¡veinte!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "97a7cb0ff5",
+   "es": "Understand ages and numbers in a conversation and a form.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7b7f1b94de",
+   "es": "In almost every Spanish-speaking country children start primary school at six. On a form you often see nombre (name), nacionalidad (nationality) and edad (age). And remember: un año tiene doce meses — a year has twelve months.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1f0a13cbaf",
+   "es": "Mateo is seven years old.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mateo tiene siete años."
+  },
+  {
+   "id": "b477795e64",
+   "es": "You understand ages in a short conversation and on a form.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "14d8ae81e4",
+   "es": "You ask and answer about age with tú and with usted.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "30a4d0b12b",
+   "es": "Kevin, an exchange student, talks to Mateo, the young son of his host family.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u3-edad"
+  },
+  {
+   "id": "2d4cf62b7e",
+   "es": "Twenty",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3db9db22f2",
+   "es": "Mateo says “Yo tengo siete”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u3-edad"
+  },
+  {
+   "id": "2b12faa67b",
+   "es": "How old is Kevin?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u3-edad"
+  },
+  {
+   "id": "b9e0b590c2",
+   "es": "Twelve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91617f4849",
+   "es": "Ten",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c24086dd1",
+   "es": "Kevin says “Tengo veinte años”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u3-edad"
+  },
+  {
+   "id": "46955daecb",
+   "es": "What does Mateo ask Kevin?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u3-edad"
+  },
+  {
+   "id": "b43dd63697",
+   "es": "How old he is",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u3-edad"
+  },
+  {
+   "id": "a868ca2761",
+   "es": "Where he is from",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1f9b3d272a",
+   "es": "How he is",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "57a47b0cb4",
+   "es": "What his name is",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d01859560",
+   "es": "Mateo asks “¿Cuántos años tienes?”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u3-edad"
+  },
+  {
+   "id": "ec5ba0a8a8",
+   "es": "A registration form for a Spanish course for children in Bogotá.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u3-ficha"
+  },
+  {
+   "id": "52efd6be7d",
+   "es": "How old is Claire?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u3-ficha"
+  },
+  {
+   "id": "8b12507783",
+   "es": "One",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dde220b1e0",
+   "es": "The form says “Edad: once años”. Once means eleven, not one.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u3-ficha"
+  },
+  {
+   "id": "dbe17a9c9d",
+   "es": "How many languages does Claire speak?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u3-ficha"
+  },
+  {
+   "id": "94a72c074c",
+   "es": "Two",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "12f5aedc5d",
+   "es": "Four",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce3cee5a2d",
+   "es": "The form says “francés, inglés y un poco de español”: three languages.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u3-ficha"
+  },
+  {
+   "id": "a6152100fd",
+   "es": "A year has twelve months: doce meses.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "doce"
+  },
+  {
+   "id": "be7e5e1b7e",
+   "es": "A man asks you formally. Say you are twenty (e.g. «Tengo veinte años»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuántos años tiene usted?"
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u3-plaza": {
+   "setting": "Two mothers talk at a playground in Lima while their children play.",
+   "lines": [
+    "Ana: ¡Hola! Ella es Valentina. Tiene seis años.",
+    "Camila: Hola, Valentina. Él es Mateo. Tiene ocho años.",
+    "Ana: ¿Y él? ¿Cuántos años tiene?",
+    "Camila: Él es Tomás. Tiene tres años."
+   ]
+  },
+  "es.stim.a1-u3-edad": {
+   "setting": "Kevin, an exchange student, talks to Mateo, the young son of his host family.",
+   "lines": [
+    "Kevin: ¡Hola! ¿Cómo te llamas?",
+    "Mateo: Mateo. ¿Cuántos años tienes?",
+    "Kevin: Tengo veinte años. ¿Y tú, Mateo?",
+    "Mateo: Yo tengo siete. ¡Veinte son muchos!"
+   ]
+  },
+  "es.stim.a1-u3-ficha": {
+   "setting": "A registration form for a Spanish course for children in Bogotá.",
+   "lines": [
+    "Nombre: Claire",
+    "Nacionalidad: francesa",
+    "Edad: once años",
+    "Ciudad: París",
+    "Idiomas: francés, inglés y un poco de español"
+   ]
+  }
+ }
+}

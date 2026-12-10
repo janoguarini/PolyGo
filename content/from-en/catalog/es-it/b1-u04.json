@@ -1,0 +1,1905 @@
+{
+ "unit": "b1-u04",
+ "level": "B1",
+ "titleTarget": "Planes y metas",
+ "strings": [
+  {
+   "id": "3a83fffbff",
+   "es": "Plans and goals",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Planes y metas"
+  },
+  {
+   "id": "274818ee7d",
+   "es": "Talk about your goals and plans: use the future (tendré, podré, saldré, sabré, pondré), say what you will do when something happens with cuando + subjunctive (cuando tenga, cuando termine), and say when with dentro de and algún día.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "c8179402d9",
+   "es": "You can talk about your goals and plans for the future, say what you will do when something happens and say how long from now it will happen.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "309dd957b9",
+   "es": "The future · cuando + subjunctive · dentro de",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "5f94cd76db",
+   "es": "The simple future is formed by adding the same endings to the whole infinitive of -ar, -er and -ir verbs: -é, -ás, -á, -emos, -án (viajaré, comerás, vivirá, estudiaremos, trabajarán). Every form except nosotros has a written accent, and the stress falls on the ending: tra-ba-ja-RÉ. A few frequent verbs change their stem but keep the endings: tener → tendré, poder → podré, salir → saldré, venir → vendré, poner → pondré, saber → sabré, hacer → haré, decir → diré (and hay → habrá). In everyday Latin American Spanish, ir a + infinitive is the usual way to talk about concrete plans (voy a viajar en junio); the simple future is used for predictions, promises and resolutions, and for plans that feel more distant or less certain (algún día tendré una casa en la playa). When cuando refers to the future, the verb after it goes in the present subjunctive, never in the future: cuando tenga dinero, viajaré (not cuando tendré). The present subjunctive swaps the vowel of the ending: -ar verbs take e (terminar → termine, llegar → llegue) and -er / -ir verbs take a, built on the yo form of the present (tengo → tenga, puedo → pueda). For habits, cuando takes the ordinary present: cuando tengo tiempo, leo (whenever I have time, I read). Dentro de + time means “in … from now”: dentro de dos años (in two years); compare hace dos años (two years ago). In Latin America you will also hear en dos años with the same meaning.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "ffaa39ea56",
+   "es": "Some day I will have a house at the beach.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Algún día tendré una casa en la playa."
+  },
+  {
+   "id": "571422fc2c",
+   "es": "When I have money, I will travel to Madrid.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Cuando tenga dinero, viajaré a Madrid."
+  },
+  {
+   "id": "28045f52a0",
+   "es": "In two years, I will live in Mérida.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Dentro de dos años, viviré en Mérida."
+  },
+  {
+   "id": "0304523eff",
+   "es": "goal",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el objetivo"
+  },
+  {
+   "id": "3a4b3ed17f",
+   "es": "the goal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el objetivo"
+  },
+  {
+   "id": "d454bec656",
+   "es": "objective",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el objetivo"
+  },
+  {
+   "id": "74bef1ec6c",
+   "es": "My goal is to speak English very well.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi objetivo es hablar inglés muy bien."
+  },
+  {
+   "id": "4ec814be6b",
+   "es": "aim, goal",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la meta"
+  },
+  {
+   "id": "a27f98238d",
+   "es": "aim",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la meta"
+  },
+  {
+   "id": "9700116aa5",
+   "es": "the aim",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la meta"
+  },
+  {
+   "id": "93377a1fc9",
+   "es": "finish line",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la meta"
+  },
+  {
+   "id": "e3d8cb85a0",
+   "es": "My aim for this year is to save money.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi meta para este año es ahorrar dinero."
+  },
+  {
+   "id": "519500aeca",
+   "es": "to achieve",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "lograr"
+  },
+  {
+   "id": "9c81629970",
+   "es": "to manage to",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lograr"
+  },
+  {
+   "id": "2a15fa2d7f",
+   "es": "With a lot of work, you’ll achieve everything.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Con mucho trabajo, vas a lograr todo."
+  },
+  {
+   "id": "8577909624",
+   "es": "to get, to manage",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "conseguir"
+  },
+  {
+   "id": "d19001006c",
+   "es": "to obtain",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "conseguir"
+  },
+  {
+   "id": "57d51b9faf",
+   "es": "I want to get a new job.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quiero conseguir un trabajo nuevo."
+  },
+  {
+   "id": "b75a18a718",
+   "es": "to save (money)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ahorrar"
+  },
+  {
+   "id": "bc56e2535a",
+   "es": "to save",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ahorrar"
+  },
+  {
+   "id": "1216bb89e3",
+   "es": "I’m going to save money for the trip.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voy a ahorrar dinero para el viaje."
+  },
+  {
+   "id": "af3882c22b",
+   "es": "to move (house)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "mudarse"
+  },
+  {
+   "id": "b65e70379d",
+   "es": "to move",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mudarse"
+  },
+  {
+   "id": "9b4ddee449",
+   "es": "My sister wants to move to Querétaro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi hermana quiere mudarse a Querétaro."
+  },
+  {
+   "id": "8008bb0d4c",
+   "es": "I will have",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tendré"
+  },
+  {
+   "id": "6758697318",
+   "es": "I'll have",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tendré"
+  },
+  {
+   "id": "267e3ed76f",
+   "es": "Next year I’ll have more time.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El año que viene tendré más tiempo."
+  },
+  {
+   "id": "8eb88d96c8",
+   "es": "I will be able to",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "podré"
+  },
+  {
+   "id": "a79671b09e",
+   "es": "I'll be able to",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "podré"
+  },
+  {
+   "id": "574a72387b",
+   "es": "In a month I’ll be able to speak better.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dentro de un mes podré hablar mejor."
+  },
+  {
+   "id": "d3527cfd08",
+   "es": "I will go out",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "saldré"
+  },
+  {
+   "id": "312350c375",
+   "es": "I will leave",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "saldré"
+  },
+  {
+   "id": "2b8a536a0a",
+   "es": "I'll go out",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "saldré"
+  },
+  {
+   "id": "b1e2c0a750",
+   "es": "Tomorrow I’ll leave the office early.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mañana saldré temprano de la oficina."
+  },
+  {
+   "id": "4abd10bc42",
+   "es": "I will know",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sabré"
+  },
+  {
+   "id": "74b142aa29",
+   "es": "I'll know",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sabré"
+  },
+  {
+   "id": "14a702f839",
+   "es": "On Friday I’ll know if I have the job.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El viernes sabré si tengo el trabajo."
+  },
+  {
+   "id": "c5f8403a85",
+   "es": "I will put",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "pondré"
+  },
+  {
+   "id": "9cdf8e4a10",
+   "es": "I'll put",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pondré"
+  },
+  {
+   "id": "0414c9edcb",
+   "es": "I will set",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pondré"
+  },
+  {
+   "id": "742378fd16",
+   "es": "Tonight I’ll set the table for dinner.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Esta noche pondré la mesa para la cena."
+  },
+  {
+   "id": "a3ff476105",
+   "es": "when I have",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cuando tenga"
+  },
+  {
+   "id": "5d621612f6",
+   "es": "When I have money, I’ll travel to Madrid.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Cuando tenga dinero, viajaré a Madrid."
+  },
+  {
+   "id": "a0e2fe90d0",
+   "es": "when I finish",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cuando termine"
+  },
+  {
+   "id": "9dabd657a8",
+   "es": "When I finish university, I’ll look for a job.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Cuando termine la universidad, buscaré trabajo."
+  },
+  {
+   "id": "3cc902fa88",
+   "es": "in (time from now)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dentro de"
+  },
+  {
+   "id": "3bae7bc182",
+   "es": "In two years, I’ll live in Mérida.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dentro de dos años, viviré en Mérida."
+  },
+  {
+   "id": "0b19e8fe56",
+   "es": "some day",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "algún día"
+  },
+  {
+   "id": "233c0ee429",
+   "es": "someday",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "algún día"
+  },
+  {
+   "id": "3a30913e82",
+   "es": "one day",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "algún día"
+  },
+  {
+   "id": "d5014b27fa",
+   "es": "Some day I’m going to live at the beach.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Algún día voy a vivir en la playa."
+  },
+  {
+   "id": "244210e484",
+   "es": "project",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el proyecto"
+  },
+  {
+   "id": "059df477b2",
+   "es": "the project",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el proyecto"
+  },
+  {
+   "id": "64879f7d6b",
+   "es": "plan",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el proyecto"
+  },
+  {
+   "id": "23f231ebd8",
+   "es": "I have a new project at work.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tengo un proyecto nuevo en el trabajo."
+  },
+  {
+   "id": "ebb3de8a3d",
+   "es": "future",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el futuro"
+  },
+  {
+   "id": "6b076416df",
+   "es": "the future",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el futuro"
+  },
+  {
+   "id": "2ae1040e68",
+   "es": "In the future, I want to live in the countryside.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En el futuro, quiero vivir en el campo."
+  },
+  {
+   "id": "f3c16751e6",
+   "es": "Mis metas",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "62969ea141",
+   "es": "Talk about your goals and your plans with ir a.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c60eb9333c",
+   "es": "El objetivo and la meta both mean goal (la meta is also the finish line of a race); mi meta es + infinitive is a natural way to state one: mi meta es hablar español. Lograr means to achieve (lograr un objetivo, lograr + infinitive). Conseguir means to get or obtain (conseguir un trabajo) and also to manage to do something; it changes e to i like seguir: consigo, consigues, consigue, conseguimos, and in the preterite conseguí, consiguió. Remember that for concrete plans, the most common form in Latin America is ir a + infinitive: voy a estudiar, vamos a viajar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "90c7214f93",
+   "es": "My goal is to speak Spanish very well.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi meta es hablar español muy bien."
+  },
+  {
+   "id": "d7408d85b4",
+   "es": "I’m going to get a new job.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Voy a conseguir un trabajo nuevo."
+  },
+  {
+   "id": "c2bae8bff9",
+   "es": "You talk about your goals with el objetivo, la meta, lograr and conseguir.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b0ca8db280",
+   "es": "You talk about concrete plans with ir a + infinitive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "42e104d868",
+   "es": "What does “la meta” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "60be986175",
+   "es": "map",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dfc8aeb398",
+   "es": "deadline",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "84d02759b2",
+   "es": "What does “lograr” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8689a85181",
+   "es": "to try",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "31aa2c01b3",
+   "es": "to arrive",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96cd6957d3",
+   "es": "Ana’s goal is to live in Madrid.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La meta de Ana es vivir en Madrid."
+  },
+  {
+   "id": "f949d921cf",
+   "es": "Meta is feminine: la meta. Its synonym objetivo is masculine: el objetivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "La"
+  },
+  {
+   "id": "bc59622b11",
+   "es": "Yesterday my brother got a new job.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ayer mi hermano consiguió un trabajo nuevo."
+  },
+  {
+   "id": "58b95b8155",
+   "es": "Conseguir changes e to i in the él / ella preterite: consiguió (like pidió). Conseguí is “I got” and consigo is “I get”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "consiguió"
+  },
+  {
+   "id": "a3a45e82ba",
+   "es": "Next year I’m going to study in Bogotá.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El año que viene yo voy a estudiar en Bogotá."
+  },
+  {
+   "id": "fdaa50b2f0",
+   "es": "Ir a + infinitive is the most common way to talk about plans. With yo, ir is voy: voy a estudiar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "voy"
+  },
+  {
+   "id": "4df41a6190",
+   "es": "In the future I want to work on a big project.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En el futuro quiero trabajar en un proyecto grande."
+  },
+  {
+   "id": "8c853cfb6c",
+   "es": "My goal is to get a new job.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi objetivo es conseguir un trabajo nuevo."
+  },
+  {
+   "id": "d5d3e8d9bb",
+   "es": "Say that your goal is to speak Spanish very well (use «mi meta es»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuál es tu meta para este año?"
+  },
+  {
+   "id": "b89b62189c",
+   "es": "Tendré, podré, saldré",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6937cb1cab",
+   "es": "Talk about the future and make resolutions with the simple future.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fe4dcc2a4e",
+   "es": "The simple future adds -é, -ás, -á, -emos, -án to the whole infinitive: estudiar → estudiaré, aprender → aprenderé, vivir → viviré. Some frequent verbs shorten their stem but keep the same endings: tener → tendré, poder → podré, salir → saldré. Listen for the stress: it falls on the ending, which carries a written accent (ten-DRÉ, po-DRÁS), except in the nosotros form (tendremos). In conversation, ir a is more common for concrete plans; the simple future sounds more like a resolution, a promise or a prediction, and goes well with algún día (some day). New Year’s resolutions are los propósitos de año nuevo: in Mexico and many other countries, people eat twelve grapes at midnight and make a wish for each month of the year.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ca629e0c3e",
+   "es": "Tomorrow I will leave the office early.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mañana saldré temprano de la oficina."
+  },
+  {
+   "id": "91bfc9d80f",
+   "es": "You form the future with the infinitive + -é, -ás, -á, -emos, -án (estudiaré).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6a59fce222",
+   "es": "You use tendré, podré and saldré for resolutions and plans, and algún día for the distant future.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "40a9a83ead",
+   "es": "What does “tendré” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3c8573c447",
+   "es": "I would have",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3b0e0a7f59",
+   "es": "What does “algún día” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b2193a00ba",
+   "es": "the other day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2affe4b2ef",
+   "es": "all day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00542d864e",
+   "es": "Next year I will have more free time.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El año que viene tendré más tiempo libre."
+  },
+  {
+   "id": "2f80887a02",
+   "es": "El año que viene points to the future: tendré. Tener shortens its stem in the future (tendr-, not tener-).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tendré"
+  },
+  {
+   "id": "3066c45d5b",
+   "es": "Mañana needs a future form: saldré (salir → saldr-). Salí and salió are past forms.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "saldré"
+  },
+  {
+   "id": "c2173801b7",
+   "es": "Gabriela shares her New Year’s resolutions online.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u4-propositos"
+  },
+  {
+   "id": "4bb99855d6",
+   "es": "How often will Gabriela go running?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u4-propositos"
+  },
+  {
+   "id": "0809deb748",
+   "es": "Three times a week",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u4-propositos"
+  },
+  {
+   "id": "393349fba6",
+   "es": "Once a week",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8eeb0334c4",
+   "es": "Gabriela writes “saldré a correr tres veces por semana con mi hermana”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u4-propositos"
+  },
+  {
+   "id": "a3083ef2c2",
+   "es": "Why will Gabriela study English every day?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u4-propositos"
+  },
+  {
+   "id": "2dbff42f05",
+   "es": "Her goal is to work in the United States",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u4-propositos"
+  },
+  {
+   "id": "7ccde92aab",
+   "es": "She is going to live with her family in London",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fcdd83eac0",
+   "es": "She needs it for her studies",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "186b7bb563",
+   "es": "Her sister is teaching her",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97ecc03bfc",
+   "es": "She writes “estudiaré inglés todos los días, porque mi objetivo es trabajar en Estados Unidos”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u4-propositos"
+  },
+  {
+   "id": "91690c31cc",
+   "es": "Say that you will go out with your friends (use «saldré»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué harás el sábado?"
+  },
+  {
+   "id": "4e7f6d2571",
+   "es": "Sabré, pondré · dentro de",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "215c279508",
+   "es": "Use more irregular futures and say how long from now something will happen.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "09fbe206f5",
+   "es": "More verbs with a short stem in the future: saber → sabré, poner → pondré, hacer → haré, decir → diré, venir → vendré. Saber + infinitive means to know how to: sabré cocinar (I’ll know how to cook). Poner la mesa is to set the table. To say how long from now something will happen, use dentro de + time: dentro de dos semanas (in two weeks). It looks forward, while hace + time looks back: hace dos semanas (two weeks ago). In Latin America you will also hear en dos semanas with the same meaning.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0584b7aff4",
+   "es": "In a week I will know if I have the job.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Dentro de una semana sabré si tengo el trabajo."
+  },
+  {
+   "id": "5e7ee0f741",
+   "es": "I will tell you tomorrow.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Te lo diré mañana."
+  },
+  {
+   "id": "cbbacb475e",
+   "es": "You use sabré, pondré, haré, diré and vendré.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6dd5944282",
+   "es": "You say how long from now with dentro de + time (dentro de dos años).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4613b86577",
+   "es": "What does “dentro de” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9fc061cd14",
+   "es": "What does “sabré” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "944a18540f",
+   "es": "I knew",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1ebe4c4e7",
+   "es": "I would know",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ec04781d0",
+   "es": "I have an exam in two weeks.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dentro de dos semanas tengo un examen."
+  },
+  {
+   "id": "12d9a0834c",
+   "es": "Dentro de + time looks forward (in two weeks). Hace + time looks back (two weeks ago), and desde means since.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Dentro de"
+  },
+  {
+   "id": "f0ad71a4d4",
+   "es": "Tonight I will set the table for dinner.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Esta noche pondré la mesa para la cena."
+  },
+  {
+   "id": "3d5966e02d",
+   "es": "Poner has a short stem in the future: pondré (not poneré). Puse is the preterite (I put).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pondré"
+  },
+  {
+   "id": "423315be11",
+   "es": "On Monday I will know if I have the job.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El lunes sabré si tengo el trabajo."
+  },
+  {
+   "id": "3b8b2883d9",
+   "es": "El lunes points to the future: sabré (saber → sabr-). Supe and sabía are past forms.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sabré"
+  },
+  {
+   "id": "2e61e18a1e",
+   "es": "Tomás writes about his plans on his birthday.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u4-cafeteria"
+  },
+  {
+   "id": "0abe898abd",
+   "es": "What is Tomás’s project?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u4-cafeteria"
+  },
+  {
+   "id": "fcf957d5ef",
+   "es": "To open a small café in Oaxaca",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u4-cafeteria"
+  },
+  {
+   "id": "fa0fd64ad3",
+   "es": "To study in Puebla",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef05b3d0c6",
+   "es": "To work in a hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2fbc3e8be",
+   "es": "To travel for five years",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f70d6cc255",
+   "es": "Tomás writes “tengo un proyecto: quiero abrir una pequeña cafetería en Oaxaca”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u4-cafeteria"
+  },
+  {
+   "id": "00ca4599ac",
+   "es": "What will Tomás do in his café?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u4-cafeteria"
+  },
+  {
+   "id": "bc28d9d8ec",
+   "es": "Put tables on the street and have music on Fridays",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u4-cafeteria"
+  },
+  {
+   "id": "a0a52b5f88",
+   "es": "Sell books and magazines",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ddec7f3060",
+   "es": "Open only on weekends",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95c0dc93b5",
+   "es": "Cook his grandmother’s recipes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4ba05e6028",
+   "es": "He writes “en mi cafetería pondré mesas en la calle y habrá música los viernes”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u4-cafeteria"
+  },
+  {
+   "id": "ddbccb1847",
+   "es": "In two years I will know how to cook very well.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Dentro de dos años sabré cocinar muy bien."
+  },
+  {
+   "id": "3c80e16d11",
+   "es": "Say that you will set the table (use «pondré»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Quién pone la mesa esta noche?"
+  },
+  {
+   "id": "081b66b5cd",
+   "es": "Cuando tenga dinero…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5ffe5ffdb6",
+   "es": "Say what you will do when something happens, and talk about saving and moving.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "412ed86e96",
+   "es": "When cuando talks about the future, the verb after it goes in the present subjunctive, never in the future: cuando tenga dinero, viajaré (not cuando tendré). The subjunctive swaps the vowel of the ending: -ar verbs take e (terminar → termine, llegar → llegue) and -er / -ir verbs take a, starting from the yo form (tengo → tenga). The other half of the sentence uses the future, ir a or the present: cuando termine, te llamo. For habits, cuando takes the ordinary present: cuando tengo tiempo, leo (whenever I have time, I read). Mudarse is to move house: me voy a mudar or voy a mudarme (the pronoun goes before the verb or on the infinitive). Ahorrar is to save money.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d879458e24",
+   "es": "When I finish university, I’m going to move to Lima.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Cuando termine la universidad, voy a mudarme a Lima."
+  },
+  {
+   "id": "f85cd85f3e",
+   "es": "You say what you will do when something happens with cuando + subjunctive (cuando tenga, cuando termine).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "84687028bd",
+   "es": "You talk about habits with cuando + present (cuando tengo tiempo…).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8fa685431f",
+   "es": "What does “ahorrar” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "07bd0a8d1d",
+   "es": "to spend",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "06c5428a7e",
+   "es": "to borrow",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b62f57ff6f",
+   "es": "to earn",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "12760b4e08",
+   "es": "Cuando + a future event takes the subjunctive: cuando tenga. Spanish never uses the future after cuando (cuando tendré is wrong).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tenga"
+  },
+  {
+   "id": "30cb38b021",
+   "es": "Whenever I have time, I always read a book.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cuando tengo tiempo, siempre leo un libro."
+  },
+  {
+   "id": "41adcdaea2",
+   "es": "This is a habit (siempre leo), not a future event, so cuando takes the ordinary present: cuando tengo tiempo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tengo"
+  },
+  {
+   "id": "ba0ea2601f",
+   "es": "When I finish university, I’m going to look for a job.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cuando termine la universidad, voy a buscar trabajo."
+  },
+  {
+   "id": "5157676cf0",
+   "es": "The plan is in the future (voy a buscar), so cuando takes the subjunctive: termine (-ar verb → e).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "termine"
+  },
+  {
+   "id": "33c08c249a",
+   "es": "Elena, a school counselor in Monterrey, talks with Mateo, a student in his last year of high school, about his plans.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "24d4d03a49",
+   "es": "What is Mateo’s goal?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "0523d1d7b6",
+   "es": "To work as a doctor in a hospital in his city",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "926ecb02e1",
+   "es": "To study abroad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "29651e2731",
+   "es": "To open a shop with his parents",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "78ae0d0bdf",
+   "es": "To become a teacher in Monterrey",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ffaade354c",
+   "es": "Mateo says “Mi meta es trabajar como médico en un hospital de mi ciudad”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "247f8c6074",
+   "es": "What will Mateo do when he finishes high school?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "d83c690124",
+   "es": "Ask the university for financial help",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "ee9845fea7",
+   "es": "Start working full time",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "41eac50e0e",
+   "es": "Move to another city",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2cdc47e100",
+   "es": "Take a year off to travel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "caa13cdd87",
+   "es": "Elena tells him he can “conseguir ayuda de la universidad”, and he answers “cuando termine la prepa, voy a pedir esa ayuda”. La prepa is high school in Mexico.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "e598f03ee1",
+   "es": "Andrea and Luis, a couple from Mexico City, talk about moving to Querétaro.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u4-mudanza"
+  },
+  {
+   "id": "253387e862",
+   "es": "Andrea",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u4-mudanza"
+  },
+  {
+   "id": "1be075b904",
+   "es": "Luis",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u4-mudanza"
+  },
+  {
+   "id": "ccff80db52",
+   "es": "Why does Andrea like the idea of living in Querétaro?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u4-mudanza"
+  },
+  {
+   "id": "01bf273249",
+   "es": "Life is calmer there and she can work from home",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u4-mudanza"
+  },
+  {
+   "id": "27d510238f",
+   "es": "Her family lives there",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7659bc4ff9",
+   "es": "The apartments are cheaper than in Mexico City",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47eefb9e4d",
+   "es": "Luis has a new job there",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "129d56c0f1",
+   "es": "Andrea says “Allá la vida es más tranquila y yo puedo trabajar desde casa”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u4-mudanza"
+  },
+  {
+   "id": "8456488b56",
+   "es": "When I finish university, I am going to move to Lima.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Cuando termine la universidad, voy a mudarme a Lima."
+  },
+  {
+   "id": "9f2438e0dd",
+   "es": "Say that you are going to save money to move (use «ahorrar» and «para mudarme»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué vas a hacer este año?"
+  },
+  {
+   "id": "81216e69e3",
+   "es": "Dentro de cinco años",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d0d6b44d70",
+   "es": "Talk about your future in a connected way and react to other people’s plans.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1c0e7b6c8b",
+   "es": "To talk about your future, combine everything: ir a for concrete plans (voy a estudiar), the future for predictions and resolutions (tendré, podré), cuando + subjunctive for what depends on something else (cuando tenga trabajo…) and dentro de or algún día for when. To sound less certain, use creo que + future (creo que viviré en Lima) or no sé si… (I don’t know if…). To react to someone’s plans: ¡Qué buena idea!, ¡Ojalá que sí! (I hope so!) or ¡Vas a lograrlo! (You’ll make it!).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "68cb8290e0",
+   "es": "I think that in five years I will have my own business.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Creo que dentro de cinco años tendré mi propio negocio."
+  },
+  {
+   "id": "1d1a18e2d0",
+   "es": "When I get the job, we will go out for dinner.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Cuando tenga el trabajo, saldremos a cenar."
+  },
+  {
+   "id": "feeb50ee37",
+   "es": "You talk about your future combining ir a, the future, cuando + subjunctive and dentro de.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "285367935e",
+   "es": "You show doubt with creo que and no sé si, and react with ¡Ojalá que sí!",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cd15fdb5b5",
+   "es": "What does Gabriela say about her resolutions at the end?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u4-propositos"
+  },
+  {
+   "id": "6ba973c5e9",
+   "es": "She doesn’t know if she will achieve them all, but she will try",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u4-propositos"
+  },
+  {
+   "id": "caa8d9bbd2",
+   "es": "She is sure she will achieve them all",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cc58733acf",
+   "es": "She has already achieved one of them",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ad790620a",
+   "es": "She will start them next year",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "26eaa092ac",
+   "es": "Gabriela writes “No sé si lo voy a lograr todo, pero lo voy a intentar”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u4-propositos"
+  },
+  {
+   "id": "185133da82",
+   "es": "What will Tomás know if his project doesn’t work out?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u4-cafeteria"
+  },
+  {
+   "id": "b5ee952fcf",
+   "es": "That at least he tried",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u4-cafeteria"
+  },
+  {
+   "id": "b24e8090ee",
+   "es": "That he has to go back to Puebla",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee33c5afe9",
+   "es": "That he needs more money",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "54065eef73",
+   "es": "That Oaxaca was a bad idea",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9cb6ffd806",
+   "es": "He writes “Si no sale bien, por lo menos sabré que lo intenté”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u4-cafeteria"
+  },
+  {
+   "id": "c73a068c3c",
+   "es": "When will Mateo be able to work at his parents’ shop?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "17b40f64bd",
+   "es": "When he turns eighteen",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "aa1e0f7081",
+   "es": "When he finishes university",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8363a9b5e6",
+   "es": "This summer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42a747cafd",
+   "es": "He already works there",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c69696d15d",
+   "es": "Mateo says “Cuando tenga dieciocho años, podré trabajar los fines de semana en la tienda de mis papás”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u4-orientadora"
+  },
+  {
+   "id": "aa5473656b",
+   "es": "When could Andrea and Luis move, according to Andrea?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u4-mudanza"
+  },
+  {
+   "id": "349461101e",
+   "es": "In a year, if they save a little every month",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u4-mudanza"
+  },
+  {
+   "id": "74e53211fe",
+   "es": "Next month",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eea7e90840",
+   "es": "When Luis finishes his studies",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d293401abf",
+   "es": "In five years",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "554ed15204",
+   "es": "Andrea says “Si ahorramos un poco cada mes, dentro de un año podremos mudarnos”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u4-mudanza"
+  },
+  {
+   "id": "a589d4a416",
+   "es": "What will they do if Luis gets the new job?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u4-mudanza"
+  },
+  {
+   "id": "5b524ce303",
+   "es": "Go out for dinner that night",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u4-mudanza"
+  },
+  {
+   "id": "3713829a98",
+   "es": "Move the next day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2aaa95c8d1",
+   "es": "Buy an apartment",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "64c4033e07",
+   "es": "Visit Querétaro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "21733de5b4",
+   "es": "Luis says “si me lo dan, esa noche saldremos a cenar”: saldremos is the nosotros form of saldré.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u4-mudanza"
+  },
+  {
+   "id": "d1cc176193",
+   "es": "When I get home, I will send you a message.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cuando llegue a casa, te mando un mensaje."
+  },
+  {
+   "id": "a98ead7e59",
+   "es": "Like cuando tenga and cuando termine: a future event after cuando takes the subjunctive. Llegar is an -ar verb, so it takes e: llegue (with u to keep the hard g sound).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "llegue"
+  },
+  {
+   "id": "9394b6ca51",
+   "es": "In five years I will have my own business.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Dentro de cinco años tendré mi propio negocio."
+  },
+  {
+   "id": "232a434927",
+   "es": "Say that when you finish university you will look for a job (use «cuando termine» and «buscaré»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué harás cuando termines la universidad?"
+  },
+  {
+   "id": "d8c1228750",
+   "es": "Your goals",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "022fcd5fc4",
+   "es": "Write about your goals for the next few years: what you want to achieve, what you will do when something happens (cuando + subjunctive) and when it will happen (dentro de, algún día). Use the future.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "860e6c7606",
+   "es": "You use the simple future (tendré, podré, saldré, viajaré…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "539f43946d",
+   "es": "You use cuando + subjunctive (cuando tenga…, cuando termine…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a06ae222cd",
+   "es": "You say when with dentro de or algún día",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4e352ef46b",
+   "es": "I use the future for goals and resolutions (ahorraré, tendré, podré).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "e21bed9a8b",
+   "es": "After cuando I use the subjunctive, never the future: cuando tenga, cuando termine.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "90a60070c5",
+   "es": "I say when with dentro de + time or algún día.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "d725360f0d",
+   "es": "Free writing: your life in ten years",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "15e6e42a59",
+   "es": "Imagine your life in ten years: where you will live, what you will do, who you will be with and what will be different. Say what you will do when certain things happen. There is no right answer: compare your text with the model and go through the checklist.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "b80137376c",
+   "es": "Tip: use the future (tendré, viviré, podré…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3f8c729a40",
+   "es": "Tip: say what you will do when something happens (cuando tenga…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9954163c11",
+   "es": "Tip: say when (dentro de…, algún día)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e5c6d8e0b5",
+   "es": "Tip: about 80 words",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f534f79d41",
+   "es": "I use the future for predictions (viviré, trabajaré, tendré).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3a2df18121",
+   "es": "I use cuando + subjunctive for what depends on something else (cuando tenga hijos…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "1cc41a2d1e",
+   "es": "I say when (dentro de diez años, algún día) and give a reason with porque.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.b1-u4-propositos": {
+   "setting": "Gabriela shares her New Year’s resolutions online.",
+   "lines": [
+    "En diciembre siempre escribo mis propósitos para el año nuevo, y este año tengo tres metas.",
+    "Primero, saldré a correr tres veces por semana con mi hermana.",
+    "Segundo, estudiaré inglés todos los días, porque mi objetivo es trabajar en Estados Unidos.",
+    "También aprenderé a cocinar: algún día podré hacer la comida de mi abuela.",
+    "No sé si lo voy a lograr todo, pero lo voy a intentar.",
+    "¿Y ustedes? ¿Cuáles son sus metas para este año?"
+   ]
+  },
+  "es.stim.b1-u4-cafeteria": {
+   "setting": "Tomás writes about his plans on his birthday.",
+   "lines": [
+    "Hoy es mi cumpleaños y pensé mucho en mi futuro.",
+    "¿Dónde estaré dentro de cinco años?",
+    "Todavía no lo sé, pero tengo un proyecto: quiero abrir una pequeña cafetería en Oaxaca.",
+    "Primero, trabajaré dos años en un café de Puebla para aprender.",
+    "Después, en mi cafetería pondré mesas en la calle y habrá música los viernes.",
+    "Si no sale bien, por lo menos sabré que lo intenté."
+   ]
+  },
+  "es.stim.b1-u4-orientadora": {
+   "setting": "Elena, a school counselor in Monterrey, talks with Mateo, a student in his last year of high school, about his plans.",
+   "lines": [
+    "Elena: Hola, Mateo. Este año terminas la prepa, ¿verdad? ¿Qué planes tienes?",
+    "Mateo: Todavía no sé. Me gustaría estudiar Medicina, pero es muy caro.",
+    "Elena: Bueno, ¿y cuál es tu meta? ¿Qué quieres lograr?",
+    "Mateo: Mi meta es trabajar como médico en un hospital de mi ciudad.",
+    "Elena: Es una meta muy buena. Si tienes buenas notas, puedes conseguir ayuda de la universidad.",
+    "Mateo: ¿En serio? Entonces, cuando termine la prepa, voy a pedir esa ayuda.",
+    "Elena: Muy bien. Y mientras tanto, ¿puedes trabajar y ahorrar un poco?",
+    "Mateo: Sí. Cuando tenga dieciocho años, podré trabajar los fines de semana en la tienda de mis papás."
+   ]
+  },
+  "es.stim.b1-u4-mudanza": {
+   "setting": "Andrea and Luis, a couple from Mexico City, talk about moving to Querétaro.",
+   "lines": [
+    "Andrea: Luis, ¿ya viste los apartamentos de Querétaro que te mandé?",
+    "Luis: Sí, me encanta el de dos dormitorios. Está cerca de un parque.",
+    "Andrea: A mí también. Allá la vida es más tranquila y yo puedo trabajar desde casa.",
+    "Luis: Pero todavía no tenemos dinero para mudarnos.",
+    "Andrea: Ya sé. Si ahorramos un poco cada mes, dentro de un año podremos mudarnos.",
+    "Luis: Tienes razón. Cuando tenga el trabajo nuevo, ahorraré más.",
+    "Andrea: ¿Y cuándo sabrás si te dan el trabajo?",
+    "Luis: El lunes. ¡Ojalá que sí! Y si me lo dan, esa noche saldremos a cenar."
+   ]
+  }
+ }
+}

@@ -1,0 +1,1411 @@
+{
+ "unit": "a2-u11",
+ "level": "A2",
+ "titleTarget": "Relaciones y experiencias",
+ "strings": [
+  {
+   "id": "cbd535bce5",
+   "es": "Relationships and experiences",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Relaciones y experiencias"
+  },
+  {
+   "id": "968c767e0b",
+   "es": "Tell how people met and get along with reflexive verbs in the past, use double negatives (no… nunca, nada, nadie) and talk about experiences with alguna vez and he estado.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "e5621a8201",
+   "es": "You can tell how a couple met and how people get along, say what never or no longer happens, and ask and answer about life experiences.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "da6196ec24",
+   "es": "Reflexive verbs in the past · double negation · he estado",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "7890efa835",
+   "es": "Reflexive verbs carry a pronoun that matches the subject: me desperté (I woke up), te despertaste (tú), se despertó, nos conocimos, se casaron. With a plural subject, nos and se often mean “each other”: nos conocimos (we met), se pelean (they argue), se llevan bien (they get along). Negation in Spanish is double, and the two negatives do not cancel each other: no + verb + nada, nadie or nunca (no tengo nada, no vino nadie). If nunca or nadie goes before the verb, there is no no: nunca vino nadie. Ya no means no longer. The present perfect is he, has, ha, hemos, han + a participle (estado, sido): he estado, ha sido. In Spain it is used all the time for the recent past. In Latin America the simple past is the everyday past (hoy comí, ya terminé, ¿alguna vez fuiste a Cancún?), and the perfect appears in some contexts, especially for life experiences and for a period that is not over yet (este año ha sido increíble). You should recognise it and can use it. The h is silent: he, has and ha sound just like e, as and a.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "0186405fbc",
+   "es": "We met at college and got married in the summer.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nos conocimos en la facultad y nos casamos en el verano."
+  },
+  {
+   "id": "5ea1d4d18e",
+   "es": "Nobody came to the party.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "No vino nadie a la fiesta."
+  },
+  {
+   "id": "e6f45bf8da",
+   "es": "Have you ever been to Cusco? — No, never.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Alguna vez has estado en Cusco? — No, nunca."
+  },
+  {
+   "id": "e29deaeebe",
+   "es": "I woke up",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "me desperté"
+  },
+  {
+   "id": "2e8d3899c1",
+   "es": "Today I woke up very late.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Hoy me desperté muy tarde."
+  },
+  {
+   "id": "15c4e97d0a",
+   "es": "we met",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nos conocimos"
+  },
+  {
+   "id": "3b8674e817",
+   "es": "We met at college.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nos conocimos en la facultad."
+  },
+  {
+   "id": "fff5f7d0ca",
+   "es": "to get married",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "casarse"
+  },
+  {
+   "id": "00bb56a877",
+   "es": "My sister is going to get married in December.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi hermana va a casarse en diciembre."
+  },
+  {
+   "id": "af3a6f6d2a",
+   "es": "to argue",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "pelearse"
+  },
+  {
+   "id": "922cec70a4",
+   "es": "to fight",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pelearse"
+  },
+  {
+   "id": "de6a2a067e",
+   "es": "My siblings argue every day.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mis hermanos se pelean todos los días."
+  },
+  {
+   "id": "2e2f505b46",
+   "es": "to get along",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "llevarse bien"
+  },
+  {
+   "id": "5ab6b7d8ad",
+   "es": "to get on well",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "llevarse bien"
+  },
+  {
+   "id": "fbdd43bdb1",
+   "es": "I get along very well with my sister.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Me llevo muy bien con mi hermana."
+  },
+  {
+   "id": "f9811a99ca",
+   "es": "the boyfriend",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el novio"
+  },
+  {
+   "id": "4b6b011109",
+   "es": "the girlfriend",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el novio"
+  },
+  {
+   "id": "dfab975ed3",
+   "es": "My boyfriend’s name is Diego.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi novio se llama Diego."
+  },
+  {
+   "id": "65c20cacb2",
+   "es": "the partner",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la pareja"
+  },
+  {
+   "id": "cea2f8419f",
+   "es": "the couple",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la pareja"
+  },
+  {
+   "id": "8d028afb48",
+   "es": "My partner is from Medellín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi pareja es de Medellín."
+  },
+  {
+   "id": "0c24734d7b",
+   "es": "together",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "juntos"
+  },
+  {
+   "id": "93b2b5eaff",
+   "es": "We’re going to the party together.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vamos juntos a la fiesta."
+  },
+  {
+   "id": "6497e4b3d7",
+   "es": "never",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nunca"
+  },
+  {
+   "id": "56c5a1aca9",
+   "es": "I never drink coffee at night.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nunca tomo café de noche."
+  },
+  {
+   "id": "fd9305af82",
+   "es": "no longer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ya no"
+  },
+  {
+   "id": "027027a88f",
+   "es": "not anymore",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ya no"
+  },
+  {
+   "id": "142c8ea5b6",
+   "es": "I no longer live in Guadalajara.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ya no vivo en Guadalajara."
+  },
+  {
+   "id": "1785cfc3bc",
+   "es": "nothing",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nada"
+  },
+  {
+   "id": "ee0874170b",
+   "es": "anything",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "nada"
+  },
+  {
+   "id": "70f1019aad",
+   "es": "There’s nothing on the table.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No hay nada en la mesa."
+  },
+  {
+   "id": "0422520151",
+   "es": "no one",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "nadie"
+  },
+  {
+   "id": "3fc9b68945",
+   "es": "something",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "algo"
+  },
+  {
+   "id": "87b33a1f13",
+   "es": "Do you want something to drink?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Quieres tomar algo?"
+  },
+  {
+   "id": "5102031e3c",
+   "es": "hardly ever",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "casi nunca"
+  },
+  {
+   "id": "291630d5c5",
+   "es": "almost never",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "casi nunca"
+  },
+  {
+   "id": "75f3fe812b",
+   "es": "I hardly ever eat meat.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Casi nunca como carne."
+  },
+  {
+   "id": "e8d818d7c2",
+   "es": "I have been",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "he estado"
+  },
+  {
+   "id": "e526c693cd",
+   "es": "I've been",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "he estado"
+  },
+  {
+   "id": "64401f4c97",
+   "es": "I have never been to Cusco.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Nunca he estado en Cusco."
+  },
+  {
+   "id": "63212655f2",
+   "es": "ever",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "alguna vez"
+  },
+  {
+   "id": "94329289b7",
+   "es": "Have you ever been to Cancún?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "¿Alguna vez fuiste a Cancún?"
+  },
+  {
+   "id": "b565cf4691",
+   "es": "it has been",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ha sido"
+  },
+  {
+   "id": "74a40d302f",
+   "es": "it's been",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ha sido"
+  },
+  {
+   "id": "ac80300444",
+   "es": "It’s been a long day.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ha sido un día largo."
+  },
+  {
+   "id": "1cdc28c56b",
+   "es": "Me desperté, nos conocimos",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3fe001ec53",
+   "es": "Say when you woke up and tell how you met someone.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3f487abbfa",
+   "es": "Reflexive verbs carry a pronoun that matches the subject: me desperté (I woke up), te despertaste (you woke up, tú), se despertó (he or she woke up; also usted). With nos, the action is often mutual: nos conocimos (we met, literally “we got to know each other”). In the past, conocer is the verb for meeting someone for the first time. El novio and la novia are boyfriend and girlfriend; la pareja (partner, or couple) is always feminine, even when it is a man.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2f0fd8d41c",
+   "es": "My boyfriend and I met on a trip.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi novio y yo nos conocimos en un viaje."
+  },
+  {
+   "id": "17b363e26f",
+   "es": "You use me desperté and nos conocimos to tell a story in the past.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bf5bec9a70",
+   "es": "You talk about your novio, novia or pareja.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f6af929fff",
+   "es": "What does “me desperté” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0a66c81e20",
+   "es": "I went to bed",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5bd41064f2",
+   "es": "I got up",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d24e913d0",
+   "es": "What does “la pareja” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7d941e5a89",
+   "es": "Yesterday I woke up at six.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ayer me desperté a las seis."
+  },
+  {
+   "id": "7d1c31f006",
+   "es": "The pronoun matches the subject: yo → me desperté. Te is for tú, se for él, ella or usted, nos for nosotros.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "me"
+  },
+  {
+   "id": "40aab83b39",
+   "es": "My boyfriend and I met at college.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi novio y yo nos conocimos en la facultad."
+  },
+  {
+   "id": "bfec6839f5",
+   "es": "Mi novio y yo = nosotros, so nos conocimos. Se conocieron is “they met”; conocí is “I met”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "conocimos"
+  },
+  {
+   "id": "4b5fc6e19d",
+   "es": "My partner’s name is Martín. He’s from Cusco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi pareja se llama Martín. Es de Cusco."
+  },
+  {
+   "id": "31744ff258",
+   "es": "Martín is a man, so esposa, hermana and mamá don’t fit. La pareja is always feminine, even for a man.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pareja"
+  },
+  {
+   "id": "8f7ed93677",
+   "es": "We met on a trip.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nos conocimos en un viaje."
+  },
+  {
+   "id": "44f2f62c24",
+   "es": "Today I woke up at seven.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Hoy me desperté a las siete."
+  },
+  {
+   "id": "7427876c0f",
+   "es": "My girlfriend and I met in Buenos Aires.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi novia y yo nos conocimos en Buenos Aires."
+  },
+  {
+   "id": "a9e590ac1a",
+   "es": "Casarse, pelearse, llevarse bien",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "db21d71327",
+   "es": "Say who got married, who argues and who gets along.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "48f72dca67",
+   "es": "Some verbs come with -se in the infinitive: casarse (to get married), pelearse (to argue), llevarse bien (to get along). The se changes with the person: nos casamos, se casaron (they got married), se pelean, me llevo bien con mi hermana. Note the preposition: llevarse bien con alguien, casarse con alguien. Juntos (together) agrees like an adjective: juntas for women. The wedding itself is la boda (in Argentina, el casamiento).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4f9d7c6dcd",
+   "es": "My parents got married in the summer.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mis padres se casaron en el verano."
+  },
+  {
+   "id": "a3d533c810",
+   "es": "You use casarse, pelearse and llevarse bien with the right pronoun.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ff6bd25f6b",
+   "es": "You say together with juntos or juntas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "082d916580",
+   "es": "What does “casarse” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ba8c0b0b99",
+   "es": "to wake up",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "607856630a",
+   "es": "What does “pelearse” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ff01a4d7e4",
+   "es": "Mis padres = ellos, in the past: se casaron. Nos casamos is “we got married”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "casaron"
+  },
+  {
+   "id": "d0b8c05ce4",
+   "es": "I get along well with my brother.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me llevo bien con mi hermano."
+  },
+  {
+   "id": "3e2de168ab",
+   "es": "Llevarse bien con alguien: to get along with someone.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "con"
+  },
+  {
+   "id": "385082b4d1",
+   "es": "Lucía and Ana always go to the cinema together.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lucía y Ana siempre van juntas al cine."
+  },
+  {
+   "id": "6a3c005a83",
+   "es": "Juntos agrees with the people: two women → juntas. Juntos is for men or a mixed group.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "juntas"
+  },
+  {
+   "id": "61e1486348",
+   "es": "My parents got married in Medellín.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mis padres se casaron en Medellín."
+  },
+  {
+   "id": "72ebff023d",
+   "es": "My brothers argue a lot.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mis hermanos se pelean mucho."
+  },
+  {
+   "id": "a714a66019",
+   "es": "Answer yes (start with «Sí, me llevo…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Te llevas bien con tu familia?"
+  },
+  {
+   "id": "5df67ccdc7",
+   "es": "Nunca, nada, nadie",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ef602be657",
+   "es": "Say what never, no longer or hardly ever happens, with double negatives.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0004deb87c",
+   "es": "In Spanish two negatives don’t cancel each other: no + verb + nada, nadie or nunca. No tengo nada (I don’t have anything), no vino nadie (nobody came). If nunca or nadie goes before the verb, you drop no: nunca tomo café. The opposites are algo (something) / nada, alguien (someone) / nadie, siempre / nunca. Ya no means no longer, and casi nunca means hardly ever.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b24cbec629",
+   "es": "You make double negatives: no tengo nada, no vino nadie.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "da75e01934",
+   "es": "You use nunca, casi nunca and ya no to talk about frequency and change.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "21abaf3a63",
+   "es": "What does “nadie” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a7902b89f6",
+   "es": "What does “ya no” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cdf5c74891",
+   "es": "I don’t have anything in my backpack.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "No tengo nada en la mochila."
+  },
+  {
+   "id": "9b4720dfd0",
+   "es": "After no + verb, Spanish uses nada (not algo): no tengo nada. Nadie is for people.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nada"
+  },
+  {
+   "id": "f3bd3f0ebd",
+   "es": "When nadie comes after the verb, the sentence needs no in front: no vino nadie. Nadie vino is also correct.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "No"
+  },
+  {
+   "id": "d9557370e9",
+   "es": "Two friends, Sofía and Tomás, talk about their parents.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u11-padres"
+  },
+  {
+   "id": "bb3f5623f9",
+   "es": "How do Tomás’s parents get along?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u11-padres"
+  },
+  {
+   "id": "2fd8f284aa",
+   "es": "Very well: they hardly ever argue",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u11-padres"
+  },
+  {
+   "id": "a0ddf6fc62",
+   "es": "Badly: they argue every day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f54962b97",
+   "es": "They no longer live together",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfe1aee8f7",
+   "es": "Tomás doesn’t know",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df46602418",
+   "es": "Tomás says “Casi nunca se pelean y se llevan muy bien”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u11-padres"
+  },
+  {
+   "id": "745a48b427",
+   "es": "What does Sofía say about her own parents?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u11-padres"
+  },
+  {
+   "id": "b676988bf9",
+   "es": "They are no longer together, but they get along",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u11-padres"
+  },
+  {
+   "id": "56af85c651",
+   "es": "They got married at college",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e9d623e70",
+   "es": "They argue a lot",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e6be3431a",
+   "es": "They have been together for thirty years",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "78d14f6923",
+   "es": "Sofía says “Mis padres ya no están juntos, pero se llevan bien”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u11-padres"
+  },
+  {
+   "id": "f857c1ddd7",
+   "es": "Say no, you don’t want anything (use «nada»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Quieres algo?"
+  },
+  {
+   "id": "1e580ecef3",
+   "es": "¿Alguna vez…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "03fcfef9a8",
+   "es": "Ask and answer about life experiences, and recognise the present perfect.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "66319c10c0",
+   "es": "The present perfect is he (yo), has (tú), ha (él, ella, usted) + a participle ending in -ado or -ido: he estado (I have been), ha sido (it has been). In Spain it is used all the time for the recent past. In Latin America the simple past is the everyday past, even for experiences: ¿Alguna vez fuiste a Cancún? (Have you ever been to Cancún?). The perfect is still used in some contexts, especially for life experiences (¿alguna vez has estado en Cancún?) and for a period that is not over (ha sido un día largo), so you will hear and read both. Alguna vez means ever. The h is silent: he, has and ha sound exactly like e, as and a.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0735daf638",
+   "es": "Have you ever been to Cancún? — No, never.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Alguna vez fuiste a Cancún? — No, nunca."
+  },
+  {
+   "id": "3f29096eac",
+   "es": "You ask about experiences with ¿alguna vez…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9b9d3c25c1",
+   "es": "You recognise he estado and ha sido and know that the h is silent.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4fab9a426e",
+   "es": "What does “alguna vez” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8901d6ffdc",
+   "es": "What does “he estado” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8ba82d0e41",
+   "es": "I have never been abroad.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nunca he estado en el extranjero."
+  },
+  {
+   "id": "accb193786",
+   "es": "For yo, the perfect uses he: he estado. Has is for tú, ha for él, ella or usted. The h is never pronounced.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "he"
+  },
+  {
+   "id": "6682990a40",
+   "es": "This year has been very long.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Este año ha sido muy largo."
+  },
+  {
+   "id": "4db8063669",
+   "es": "Este año is third person, so ha: ha sido (it has been).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ha"
+  },
+  {
+   "id": "85c2b0b15b",
+   "es": "Camila writes a post about her year on a social network.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u11-viaje"
+  },
+  {
+   "id": "8331c32115",
+   "es": "What had Camila never done before this year?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u11-viaje"
+  },
+  {
+   "id": "c117ea8cdd",
+   "es": "Travel abroad",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u11-viaje"
+  },
+  {
+   "id": "54216c4be6",
+   "es": "Buy a plane ticket",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e9b6bcfd50",
+   "es": "Have a boyfriend",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9db625305b",
+   "es": "Visit Guadalajara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "322d00035b",
+   "es": "In March she thought “Nunca he estado en el extranjero”: I have never been abroad.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u11-viaje"
+  },
+  {
+   "id": "e707819286",
+   "es": "Who did Camila know in Lima when she arrived?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u11-viaje"
+  },
+  {
+   "id": "3fad99b521",
+   "es": "Nobody",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u11-viaje"
+  },
+  {
+   "id": "ee342cc7bc",
+   "es": "Her boyfriend",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "721c2d1b50",
+   "es": "A friend from Guadalajara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "364f20f7b5",
+   "es": "Her family",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8d6326cf61",
+   "es": "She writes “No conocía a nadie”: she didn’t know anybody.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u11-viaje"
+  },
+  {
+   "id": "4e572984a0",
+   "es": "Historias de pareja",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "396c4f70fe",
+   "es": "Understand and tell a short story about a relationship.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ea5e8d6d45",
+   "es": "To tell a love story, people in Latin America use the simple past for the events (nos conocimos, se casaron) and the present for how things are now (se llevan bien, ya no están juntos). Hace + time means ago: nos conocimos hace dos años. Nosotros forms of -ar verbs are the same in the present and the past (nos peleamos = we argue / we argued): the context tells you which.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6c5c4276bb",
+   "es": "We met two years ago and now we live together.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Nos conocimos hace dos años y ahora vivimos juntos."
+  },
+  {
+   "id": "b795ddeab7",
+   "es": "We never argue.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nunca nos peleamos."
+  },
+  {
+   "id": "4e8b87d799",
+   "es": "You tell how a couple met, when they got married and how they get along.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ae27982395",
+   "es": "You understand a post about a first experience.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3a065934df",
+   "es": "Where did Tomás’s parents meet?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u11-padres"
+  },
+  {
+   "id": "9886dd3ff5",
+   "es": "At college",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u11-padres"
+  },
+  {
+   "id": "df6fc53ac3",
+   "es": "On a trip",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "371c5746c5",
+   "es": "At work",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "526e9f74cb",
+   "es": "At a party",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0cbd1f9934",
+   "es": "Tomás says “Se conocieron en la facultad, hace treinta años”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u11-padres"
+  },
+  {
+   "id": "d5e6c07f1d",
+   "es": "When did they get married?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u11-padres"
+  },
+  {
+   "id": "fc0d5b916c",
+   "es": "In the summer, after college",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u11-padres"
+  },
+  {
+   "id": "9501d5df40",
+   "es": "Thirty years before college",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "186e99e399",
+   "es": "In the winter",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "629bd0756c",
+   "es": "They never got married",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53cd4bbc67",
+   "es": "Sofía asks “¿Y se casaron después de la facultad?” and Tomás answers “Sí, en el verano”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u11-padres"
+  },
+  {
+   "id": "94a2daea0d",
+   "es": "Who is Mateo now?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u11-viaje"
+  },
+  {
+   "id": "197dd757dd",
+   "es": "Camila’s boyfriend",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u11-viaje"
+  },
+  {
+   "id": "105680efa2",
+   "es": "Camila’s husband",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da81573ace",
+   "es": "A friend from Lima",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "227f97447d",
+   "es": "Camila’s brother",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9cedb4b156",
+   "es": "She writes “Ahora somos novios y viajamos juntos”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u11-viaje"
+  },
+  {
+   "id": "60486c638b",
+   "es": "How has this year been for Camila?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u11-viaje"
+  },
+  {
+   "id": "60033b9c96",
+   "es": "Amazing",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u11-viaje"
+  },
+  {
+   "id": "9a5c2f0862",
+   "es": "Very hard",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95717a529c",
+   "es": "Long and boring",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bba9081f10",
+   "es": "Like every year",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75bbcc3e33",
+   "es": "Her post starts “Este año ha sido increíble”: this year has been amazing.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u11-viaje"
+  },
+  {
+   "id": "1cc6a24bdf",
+   "es": "We never argue. We get along very well.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nunca nos peleamos. Nos llevamos muy bien."
+  },
+  {
+   "id": "9de85ccc44",
+   "es": "With nos the verb is in the nosotros form: nos peleamos (we argue). Pelean is for ellos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "peleamos"
+  },
+  {
+   "id": "35a39130b4",
+   "es": "Answer no, never (use «nunca»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Alguna vez fuiste a Cancún?"
+  },
+  {
+   "id": "be799fbb4a",
+   "es": "A couple",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "fb33eca3dd",
+   "es": "Write how two people met (you and your partner, your parents, some friends) and what their relationship is like now. Use a negative word (nunca, nadie, nada, ya no).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "d477e0b876",
+   "es": "Santiago (Chile)",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "Santiago"
+  },
+  {
+   "id": "da2cbf7f93",
+   "es": "You use a reflexive verb (nos conocimos, se casaron, nos llevamos bien…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "34bed0d516",
+   "es": "You use a negative word (nunca, nadie, nada, ya no…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0fdafc1ef8",
+   "es": "I use se / nos with reflexive and reciprocal verbs.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "aabe44b81d",
+   "es": "I use double negation correctly: no viene nadie / nadie viene.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a2-u11-padres": {
+   "setting": "Two friends, Sofía and Tomás, talk about their parents.",
+   "lines": [
+    "Sofía: Tomás, ¿cómo se conocieron tus padres?",
+    "Tomás: Se conocieron en la facultad, hace treinta años. Estudiaban juntos.",
+    "Sofía: ¡Qué lindo! ¿Y se casaron después de la facultad?",
+    "Tomás: Sí, en el verano. Casi nunca se pelean y se llevan muy bien.",
+    "Sofía: Mis padres ya no están juntos, pero se llevan bien.",
+    "Tomás: ¡Qué bien!"
+   ]
+  },
+  "es.stim.a2-u11-viaje": {
+   "setting": "Camila writes a post about her year on a social network.",
+   "lines": [
+    "Este año ha sido increíble.",
+    "En marzo me desperté un día y pensé: «Nunca he estado en el extranjero».",
+    "Entonces compré un pasaje a Lima.",
+    "No conocía a nadie, pero no tuve miedo.",
+    "Allá conocí a Mateo, un chico de Guadalajara. Ahora somos novios y viajamos juntos.",
+    "¿Y tú? ¿Alguna vez viajaste solo?"
+   ]
+  }
+ }
+}

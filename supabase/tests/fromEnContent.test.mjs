@@ -168,6 +168,19 @@ const COURSES = [
     word: ['jpt-arigatou-gozaimasu', /obrigad/i],
     publish: '20270327120200_publish_ja_from_pt.sql',
   },
+  // Español para italohablantes (20270328120000_es_from_it_course.sql).
+  {
+    code: 'es-from-it',
+    target: 'es',
+    source: 'it',
+    prefix: 'esi',
+    levels: [['A1', 17], ['A2', 12], ['B1', 12]],
+    lessons: 470,
+    words: 737,
+    exercises: 4091,
+    word: ['esi-hola', /ciao|salve/i],
+    publish: '20270328120200_publish_es_from_it.sql',
+  },
   // Italiano para francófonos (20270315120000_it_from_fr_course.sql).
   {
     code: 'it-from-fr',

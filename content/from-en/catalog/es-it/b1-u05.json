@@ -1,0 +1,1679 @@
+{
+ "unit": "b1-u05",
+ "level": "B1",
+ "titleTarget": "Trabajo y estudios",
+ "strings": [
+  {
+   "id": "b9a6a0ca22",
+   "es": "Meet the present subjunctive: say what you want or hope others will do (quiero que, espero que) and what is important or necessary (es importante que, es necesario que), apply for a job, get through an interview with usted and write a formal email.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "8026cde136",
+   "es": "You can apply for a job or a scholarship, introduce yourself in an interview using usted, say what you want, hope or need others to do with the subjunctive, and write a short formal email.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "daac0114f2",
+   "es": "Present subjunctive · quiero que, espero que, es importante / necesario que",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "da4e1f0c3a",
+   "es": "Spanish has a verb mood called the subjunctive. At B1 you use it after expressions of wanting, hoping and necessity when the sentence has two different subjects: quiero que trabajes (I want you to work). English uses an infinitive here (I want you to work); Spanish needs que + subjunctive. With only one subject, or with a general rule, keep the infinitive: quiero trabajar (I want to work), es importante llegar a tiempo (it is important to be on time), but es importante que llegues a tiempo (it is important that you are on time). How to form it: take the yo form of the present, drop the -o and switch the vowel. -ar verbs take e: hablo → hable, hables, hable, hablemos, hablen; -er and -ir verbs take a: como → coma, vivo → viva. Because it starts from the yo form, irregular stems carry over: tengo → tenga, hago → haga, puedo → pueda, conozco → conozca. A few verbs must be learned by heart: ser → sea, ir → vaya, saber → sepa, estar → esté, dar → dé (with an accent to tell it apart from de, of). Spelling keeps the sound: llegar → llegue, buscar → busque. The usted form of the subjunctive is the same as the él / ella form, which is why it also appears in formal requests and ads: mande su currículum. In a formal email, start with Estimado señor: or Estimada señora: (a colon, not a comma), state your purpose with le escribo para + infinitive, and close with Atentamente.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "f392fcb21b",
+   "es": "I want you to talk to the client today.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Quiero que hables con el cliente hoy."
+  },
+  {
+   "id": "e822bdf29e",
+   "es": "You need to know English for this position. (formal)",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Es necesario que sepa inglés para este puesto."
+  },
+  {
+   "id": "d858140f5b",
+   "es": "I hope they give you the scholarship.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Espero que te den la beca."
+  },
+  {
+   "id": "849b8430de",
+   "es": "I want (someone) to",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quiero que"
+  },
+  {
+   "id": "29ac8ea495",
+   "es": "I want you to",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quiero que"
+  },
+  {
+   "id": "9ec8bdde9a",
+   "es": "I want that",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quiero que"
+  },
+  {
+   "id": "9d90959a05",
+   "es": "I hope (that)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "espero que"
+  },
+  {
+   "id": "08fe172c8a",
+   "es": "I hope",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "espero que"
+  },
+  {
+   "id": "4719f1d2cf",
+   "es": "I hope you have good luck in the interview.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Espero que tengas suerte en la entrevista."
+  },
+  {
+   "id": "2fd891db11",
+   "es": "it's important that",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "es importante que"
+  },
+  {
+   "id": "03701b9c80",
+   "es": "it is important that",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "es importante que"
+  },
+  {
+   "id": "49fe933cdd",
+   "es": "It’s important that you get to your shift on time.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Es importante que llegues a tiempo a tu turno."
+  },
+  {
+   "id": "b1c4731620",
+   "es": "it's necessary that",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "es necesario que"
+  },
+  {
+   "id": "75adc0b8aa",
+   "es": "it is necessary that",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "es necesario que"
+  },
+  {
+   "id": "16f0072c71",
+   "es": "the boss",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el jefe"
+  },
+  {
+   "id": "5c80812651",
+   "es": "the manager",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el jefe"
+  },
+  {
+   "id": "2e7b6f19a0",
+   "es": "My boss wants me to work on Saturday.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi jefe quiere que trabaje el sábado."
+  },
+  {
+   "id": "dacf83a584",
+   "es": "the position (job)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el puesto"
+  },
+  {
+   "id": "2871fa9a03",
+   "es": "the post",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el puesto"
+  },
+  {
+   "id": "22e0891b15",
+   "es": "I want to apply for the receptionist position.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quiero solicitar el puesto de recepcionista."
+  },
+  {
+   "id": "62c469776f",
+   "es": "to apply for",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "solicitar"
+  },
+  {
+   "id": "ddf612183f",
+   "es": "to request",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "solicitar"
+  },
+  {
+   "id": "825870f656",
+   "es": "I’m going to apply for a scholarship to study in Madrid.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voy a solicitar una beca para estudiar en Madrid."
+  },
+  {
+   "id": "24b608748f",
+   "es": "to hire",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "contratar"
+  },
+  {
+   "id": "5b2cdf554b",
+   "es": "to employ",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "contratar"
+  },
+  {
+   "id": "4b478dfcc0",
+   "es": "The company is going to hire three engineers.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La empresa va a contratar a tres ingenieros."
+  },
+  {
+   "id": "d84bb90b66",
+   "es": "the degree (course)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la carrera"
+  },
+  {
+   "id": "0b4463faf7",
+   "es": "the career",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la carrera"
+  },
+  {
+   "id": "c07487547f",
+   "es": "I did my engineering degree in Monterrey.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estudié la carrera de ingeniería en Monterrey."
+  },
+  {
+   "id": "168e252c48",
+   "es": "the scholarship",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la beca"
+  },
+  {
+   "id": "41fd637640",
+   "es": "the grant",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la beca"
+  },
+  {
+   "id": "0625ec2018",
+   "es": "My sister has a scholarship to study in Bogotá.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi hermana tiene una beca para estudiar en Bogotá."
+  },
+  {
+   "id": "3d2dec7735",
+   "es": "the client",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el cliente"
+  },
+  {
+   "id": "33c83fea41",
+   "es": "the customer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el cliente"
+  },
+  {
+   "id": "8fb51354e1",
+   "es": "Today I have a meeting with a client from Lima.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hoy tengo una reunión con un cliente de Lima."
+  },
+  {
+   "id": "9ee3d9b285",
+   "es": "dear (formal)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "estimado"
+  },
+  {
+   "id": "2b118c1664",
+   "es": "Dear Madam, I am writing to request information.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estimada señora: Le escribo para solicitar información."
+  },
+  {
+   "id": "68b1b258a3",
+   "es": "sincerely",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "atentamente"
+  },
+  {
+   "id": "f19cfcfcbb",
+   "es": "yours sincerely",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "atentamente"
+  },
+  {
+   "id": "9df388e96b",
+   "es": "yours faithfully",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "atentamente"
+  },
+  {
+   "id": "fffb3aa3f8",
+   "es": "kind regards",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "atentamente"
+  },
+  {
+   "id": "d73509c70c",
+   "es": "Thank you for your time. Sincerely, Valeria.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gracias por su tiempo. Atentamente, Valeria."
+  },
+  {
+   "id": "a96c71ba63",
+   "es": "the deadline",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la fecha límite"
+  },
+  {
+   "id": "f9447cdb68",
+   "es": "The deadline to apply for the scholarship is April 30.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La fecha límite para solicitar la beca es el 30 de abril."
+  },
+  {
+   "id": "1184740ad6",
+   "es": "to resign",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "renunciar"
+  },
+  {
+   "id": "0d8ccd4d9a",
+   "es": "to quit",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "renunciar"
+  },
+  {
+   "id": "e582f12fb6",
+   "es": "Rodrigo wants to quit because the salary is very low.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Rodrigo quiere renunciar porque el sueldo es muy bajo."
+  },
+  {
+   "id": "fd19d5f3b7",
+   "es": "the shift",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el turno"
+  },
+  {
+   "id": "61364a6474",
+   "es": "This week I have the night shift.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Esta semana tengo el turno de la noche."
+  },
+  {
+   "id": "e74113d6d0",
+   "es": "the promotion",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el ascenso"
+  },
+  {
+   "id": "a05165fd8a",
+   "es": "Paola is the new boss: congratulations on the promotion!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Paola es la nueva jefa: ¡felicidades por el ascenso!"
+  },
+  {
+   "id": "270b80967e",
+   "es": "Quiero que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "97808f7034",
+   "es": "Say what you want or hope someone else will do with quiero que and espero que + subjunctive.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2e49cb22ec",
+   "es": "Compare quiero trabajar (I want to work: one subject) with quiero que trabajes (I want you to work: two subjects). When the person who wants and the person who acts are different, Spanish uses que + a new verb form, the present subjunctive. English says I want you to…, Spanish says literally “I want that you work”. To form it, take the yo form of the present, drop the -o and swap the vowel: -ar verbs take e (trabajo → trabaje, trabajes), -er and -ir verbs take a (como → coma, vivo → viva). Irregular yo forms carry over: tengo → tenga, tengas. Espero que works the same way: espero que tengas un buen día. You already know one subjunctive: ojalá que no llueva. A few forms are special: dar → dé, den (espero que me den el puesto).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a52ea888e4",
+   "es": "My boss wants me to arrive at eight.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mi jefe quiere que llegue a las ocho."
+  },
+  {
+   "id": "7b28ba2e91",
+   "es": "I hope you have a good day.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Espero que tengas un buen día."
+  },
+  {
+   "id": "5ab343d660",
+   "es": "You say what you want someone else to do with quiero que + subjunctive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8ab02637f3",
+   "es": "You form the regular subjunctive from the yo form: trabajo → trabaje, tengo → tenga.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9aedc688db",
+   "es": "What does “quiero que” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b7c9168cde",
+   "es": "Two subjects (my boss wants / I arrive), so que + subjunctive: llegue. The g becomes gu to keep the hard sound: llegar → llegue.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "llegue"
+  },
+  {
+   "id": "79e05636ed",
+   "es": "What does “espero que” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "11d58ffd80",
+   "es": "I’m sure that",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7647bb9d98",
+   "es": "Espero que + subjunctive. The yo form tengo gives the subjunctive tenga, tengas (tú). Tienes is the ordinary present.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tengas"
+  },
+  {
+   "id": "232bec2ebf",
+   "es": "I hope they give me the job.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Espero que me den el puesto."
+  },
+  {
+   "id": "5840450c21",
+   "es": "Dar has a short subjunctive: dé, des, dé, demos, den. Here “they” give, so den. Dan is the ordinary present.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "den"
+  },
+  {
+   "id": "6c52453bbc",
+   "es": "I want you to talk to the boss.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quiero que hables con el jefe."
+  },
+  {
+   "id": "21b2e3bd68",
+   "es": "I hope you get the job.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Espero que consigas el puesto."
+  },
+  {
+   "id": "a5e4632fc9",
+   "es": "Say your boss wants you to work on Saturday (start with «Quiere que»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué quiere tu jefe?"
+  },
+  {
+   "id": "d8aaebebda",
+   "es": "Es importante que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2970a050e7",
+   "es": "Say what is important or necessary for a job with es importante que and es necesario que, and use the most common irregular subjunctives.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "134a5cd3e3",
+   "es": "Es importante que and es necesario que are followed by the subjunctive when they talk about a specific person: es importante que llegues a tiempo (that you are on time). For a general rule, use the infinitive: es importante llegar a tiempo. Some very common verbs have irregular subjunctives that you need to learn now: ser → sea, ir → vaya, saber → sepa, estar → esté, hacer → haga, poder → pueda, tener → tenga. Job ads use them a lot, often with usted, whose form is the same as él / ella: es necesario que sepa inglés. Esté has an accent mark (esté, not este, this). El turno is a work shift: el turno de la mañana, de la tarde, de la noche.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a965cd4f6f",
+   "es": "You need to know English. (formal)",
+   "kinds": [
+    "example"
+   ],
+   "target": "Es necesario que sepa inglés."
+  },
+  {
+   "id": "713a4618d0",
+   "es": "You say what is necessary or important for someone with es necesario / importante que + subjunctive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fe921eb411",
+   "es": "You recognize the irregular subjunctives sea, vaya, sepa, esté, haga, pueda and tenga.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "708df19e44",
+   "es": "What does “es necesario que” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "91d8974b42",
+   "es": "it's possible that",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58c1427ad5",
+   "es": "Saber has an irregular subjunctive: sepa, sepas, sepa… With usted the form is sepa. Sabe is the ordinary present.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sepa"
+  },
+  {
+   "id": "24e046f70a",
+   "es": "It’s important that the customer is happy.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Es importante que el cliente esté contento."
+  },
+  {
+   "id": "5c268eda7c",
+   "es": "Contento goes with estar, and after es importante que you need the subjunctive of estar: esté (with an accent). Sea is the subjunctive of ser.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "esté"
+  },
+  {
+   "id": "78895d914a",
+   "es": "It’s necessary that you go to the bank today.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Es necesario que vayas al banco hoy."
+  },
+  {
+   "id": "06f0f5c9aa",
+   "es": "Ir has an irregular subjunctive: vaya, vayas (tú), vaya… Vas is the ordinary present.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vayas"
+  },
+  {
+   "id": "b7634e95f4",
+   "es": "A job ad from a hotel in Guadalajara.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "ce55cdbca4",
+   "es": "Which shift is the job for?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "68b2909439",
+   "es": "The afternoon shift, from 2 to 10 p.m.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "2a6278ff5d",
+   "es": "The morning shift",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fc4a040a1d",
+   "es": "The night shift, from 10 p.m.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d39c3c320c",
+   "es": "Only weekends",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df683911f2",
+   "es": "The ad says “busca recepcionista para el turno de la tarde” and “de las dos de la tarde a las diez de la noche”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "47d3e1f6fb",
+   "es": "What is necessary for the job?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "0f71b9f15f",
+   "es": "Speaking English and having experience with customers",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "4dd6ade6e2",
+   "es": "Having a university degree",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "80641c8e5b",
+   "es": "Living in the center",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fcac9d14e8",
+   "es": "Working on Sundays",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "87ae943447",
+   "es": "The ad says “Es necesario que hable inglés y que tenga experiencia con clientes”. Hable and tenga are subjunctives.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "f279388a1e",
+   "es": "Say it is necessary that the person speaks English (start with «Es necesario que»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué es necesario para el puesto?"
+  },
+  {
+   "id": "a472a489c2",
+   "es": "Introduce yourself in a job interview using usted and talk about your degree and your experience.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "68e110c50b",
+   "es": "In a job interview people use usted, which takes the él / ella forms: ¿Qué carrera estudió? (What did you study?), ¿Por qué quiere trabajar con nosotros? La carrera is your university degree program (four or five years in most of Latin America): estudié la carrera de ingeniería. It can also mean career. Contratar is to hire; when you hire a person, add the personal a: contratar a dos ingenieros. Polite commands to usted use the subjunctive form too: siéntese, por favor (sit down, please).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "14cf56c470",
+   "es": "What did you study? (formal)",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Qué carrera estudió usted?"
+  },
+  {
+   "id": "3f4fc2e22c",
+   "es": "The company wants to hire two engineers.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "La empresa quiere contratar a dos ingenieros."
+  },
+  {
+   "id": "eca3beaaee",
+   "es": "You answer interview questions about your degree and experience with usted.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4023735039",
+   "es": "You talk about hiring with contratar a + person.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a976db52c5",
+   "es": "What does “contratar” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9e8f5f95ba",
+   "es": "to meet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce0fef10ea",
+   "es": "I finished my medical degree last year.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Terminé la carrera de medicina el año pasado."
+  },
+  {
+   "id": "189b2ddaf0",
+   "es": "La carrera is the whole university program: la carrera de medicina, de ingeniería. El título is the diploma you get at the end.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "carrera"
+  },
+  {
+   "id": "da9a512c9c",
+   "es": "A job interview at a company in Monterrey. Javier, the manager, and Valeria, the candidate, use usted.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "fccd9fa643",
+   "es": "What did Valeria study?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "729bb48d0f",
+   "es": "Engineering",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "c4d3d42ed3",
+   "es": "Medicine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4a6939e61e",
+   "es": "She didn’t go to university",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce84286b03",
+   "es": "Valeria answers “Soy ingeniera. Terminé la carrera el año pasado”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "4f4caabc71",
+   "es": "Why does Valeria need to know English?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "465b0ead4c",
+   "es": "She will talk to clients from the United States",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "20b5747dd6",
+   "es": "She will live in Chicago",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "453747063f",
+   "es": "Her boss doesn’t speak Spanish",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ea17110a4",
+   "es": "She has to write the reports in English",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "efd647f20a",
+   "es": "Javier says “va a hablar con clientes de Estados Unidos, así que es necesario que sepa inglés”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "30fe3750ac",
+   "es": "What does Javier say at the end?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "2938531cbd",
+   "es": "They want to hire someone this month and he will call her on Friday",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "c271ea4936",
+   "es": "She has the job and starts on Monday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6e9432390",
+   "es": "They don’t want to hire anyone this year",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09583f717a",
+   "es": "She has to come back for another interview tomorrow",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3d8de2bfe",
+   "es": "Javier says “Queremos contratar a alguien este mes. La llamo el viernes.” La is the object pronoun for usted when you speak to a woman.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u5-entrevista"
+  },
+  {
+   "id": "2207ce23a2",
+   "es": "Contratar a + person: to hire someone. Solicitar is what the candidate does (to apply for a job), not the company.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "contratar"
+  },
+  {
+   "id": "9aa2fa6458",
+   "es": "I hope the company hires me.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Espero que la empresa me contrate."
+  },
+  {
+   "id": "e2aca78b51",
+   "es": "You are in a job interview. Say you studied engineering (start with «Estudié»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué carrera estudió?"
+  },
+  {
+   "id": "9b915cf349",
+   "es": "Le escribo para…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "dc0124d593",
+   "es": "Understand and write a formal work email, and talk about deadlines, promotions and resigning.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7f1888b1d8",
+   "es": "A formal email in Spanish opens with Estimado señor: or Estimada señora: (estimado agrees with the person, and a colon follows, not a comma). To a group: Estimados señores: or Estimado equipo:. State why you are writing with le escribo para + infinitive (les escribo to several people, using ustedes). Close with Atentamente (Sincerely) and your name. Renunciar a means to resign from: renunciar a un puesto. Careful with el ascenso (promotion): el ascensor is the elevator.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4ff91f282b",
+   "es": "Dear Madam, I am writing to apply for the position.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estimada señora: Le escribo para solicitar el puesto."
+  },
+  {
+   "id": "21ee814523",
+   "es": "Rodrigo resigned from his position last week.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Rodrigo renunció a su puesto la semana pasada."
+  },
+  {
+   "id": "139446cf8b",
+   "es": "You write a formal email with estimado, le escribo para… and atentamente.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9f228f447c",
+   "es": "You talk about deadlines, promotions and resigning from a job.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0beb6b189c",
+   "es": "What does “el ascenso” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "471cc83035",
+   "es": "Dear Mrs. Pérez, I am writing to apply for the position.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estimada señora Pérez: Le escribo para solicitar el puesto."
+  },
+  {
+   "id": "924fc42bbd",
+   "es": "Estimado agrees with the person: estimado señor, estimada señora. Atentamente goes at the end of the email, and hola is too informal here.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Estimada"
+  },
+  {
+   "id": "a950eeea46",
+   "es": "If they don’t give me the promotion, I’m going to quit.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Si no me dan el ascenso, voy a renunciar."
+  },
+  {
+   "id": "692c232b48",
+   "es": "Renunciar is to resign or quit a job (renunciar a un puesto). Contratar is what the company does when it hires you.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "renunciar"
+  },
+  {
+   "id": "a66821a1f4",
+   "es": "Mónica, the head of a sales team in Bogotá, writes to her team.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u5-correo"
+  },
+  {
+   "id": "253349cb79",
+   "es": "Why is Rodrigo leaving the team?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u5-correo"
+  },
+  {
+   "id": "3d93120923",
+   "es": "He resigned because he is moving to Lima",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u5-correo"
+  },
+  {
+   "id": "b8f968173c",
+   "es": "He got a promotion",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c71f9855f8",
+   "es": "The company didn’t want him",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c6e3ee153f",
+   "es": "He is going to study in Bogotá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb4ad600be",
+   "es": "Mónica writes “Rodrigo renunció a su puesto la semana pasada porque se muda a Lima”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u5-correo"
+  },
+  {
+   "id": "e8e5468f07",
+   "es": "What happened to Paola?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u5-correo"
+  },
+  {
+   "id": "1361c0c535",
+   "es": "She got a promotion: she is the new head of the team",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u5-correo"
+  },
+  {
+   "id": "f306409794",
+   "es": "She resigned",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff5cbe07ef",
+   "es": "She is moving to Lima",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "feb5af72c1",
+   "es": "She has to write the whole report",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2ab216a02b",
+   "es": "Mónica writes “Paola es la nueva jefa del equipo: ¡felicidades por el ascenso, Paola!”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u5-correo"
+  },
+  {
+   "id": "ed612e444f",
+   "es": "When is the deadline for the report?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u5-correo"
+  },
+  {
+   "id": "adbee29d3a",
+   "es": "Friday the 20th",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u5-correo"
+  },
+  {
+   "id": "1b471af053",
+   "es": "The deadline is “el viernes 20”. Thursday is the day for each person to finish their part, so that they can check it together on Friday.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u5-correo"
+  },
+  {
+   "id": "c1cba2f654",
+   "es": "It’s important that you send the report before the deadline.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Es importante que mandes el informe antes de la fecha límite."
+  },
+  {
+   "id": "1f0b9b8f98",
+   "es": "In a formal email, say you are writing to apply for the position (start with «Le escribo para»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Para qué le escribe a la empresa?"
+  },
+  {
+   "id": "362e6e65e8",
+   "es": "La beca",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e9ebafdafc",
+   "es": "Understand a conversation about a scholarship and a job ad, and use the subjunctive to talk about requirements and wishes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2b27039a42",
+   "es": "La beca is a scholarship or grant: solicitar una beca (to apply for a scholarship). Requirements are often given with es necesario que + subjunctive: es necesario que tengas buenas notas (las notas = grades). Wishes and good luck use espero que: ¡espero que te den la beca! When a pronoun goes with an infinitive, it is attached to the end: quiero solicitarla (la = la beca).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2746a55176",
+   "es": "I want to apply for a scholarship to study in Madrid.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Quiero solicitar una beca para estudiar en Madrid."
+  },
+  {
+   "id": "0960b6a65f",
+   "es": "You need to have good grades.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Es necesario que tengas buenas notas."
+  },
+  {
+   "id": "16347ac75b",
+   "es": "You understand the requirements and the deadline for a scholarship.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0458ebb010",
+   "es": "You wish someone luck with espero que + subjunctive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9b351569b0",
+   "es": "What does “la beca” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "95d73e2640",
+   "es": "Two university students in Lima talk about a scholarship.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u5-beca"
+  },
+  {
+   "id": "6984772da8",
+   "es": "Carmen",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u5-beca"
+  },
+  {
+   "id": "45e00519f3",
+   "es": "What does Andrés want to do?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u5-beca"
+  },
+  {
+   "id": "67cdeec165",
+   "es": "Apply for a scholarship to study in Madrid for a year",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u5-beca"
+  },
+  {
+   "id": "680fe64a4c",
+   "es": "Get a job in Madrid",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f6e258f2e9",
+   "es": "Study English in Lima",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a22576314f",
+   "es": "Visit Carmen in Madrid",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf1901c417",
+   "es": "Carmen asks about “la beca para estudiar un año en Madrid” and Andrés answers “¡quiero solicitarla!”: la = la beca.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u5-beca"
+  },
+  {
+   "id": "f55d297daf",
+   "es": "What is necessary for the scholarship?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u5-beca"
+  },
+  {
+   "id": "07e37c1edc",
+   "es": "Good grades and a letter in Spanish and English",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u5-beca"
+  },
+  {
+   "id": "5bd35818a8",
+   "es": "A job interview in English",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96ab72014d",
+   "es": "Two years of work experience",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a05c613a74",
+   "es": "A letter from a teacher",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1246ab7d9e",
+   "es": "Carmen says “Es necesario que tengas buenas notas y que escribas una carta en español y en inglés”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u5-beca"
+  },
+  {
+   "id": "1befc5ec6a",
+   "es": "How long does Andrés have before the deadline?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u5-beca"
+  },
+  {
+   "id": "4b000b647f",
+   "es": "Three weeks",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u5-beca"
+  },
+  {
+   "id": "83ccfb16cd",
+   "es": "Three days",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65f07f1eb8",
+   "es": "Until May",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b45343993",
+   "es": "One year",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c87a98855b",
+   "es": "The deadline is April 30, and Carmen says “así que tienes tres semanas”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u5-beca"
+  },
+  {
+   "id": "aa6e5e9ab4",
+   "es": "It’s important that you send the letter before the deadline.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Es importante que mandes la carta antes de la fecha límite."
+  },
+  {
+   "id": "c40b38d63b",
+   "es": "Mandar is a regular -ar verb: mando → mande, mandes (tú). After es importante que + a specific person, use the subjunctive.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mandes"
+  },
+  {
+   "id": "cc60d055bd",
+   "es": "How do you apply for the job in the hotel ad?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "96a7ea35c5",
+   "es": "Send your CV before March 15",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "99cb299a7b",
+   "es": "Go to the hotel on Saturday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3af8724cd4",
+   "es": "Call the hotel in the afternoon",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2073d1198f",
+   "es": "Write a letter in English",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a8666be58",
+   "es": "The ad ends with “Para solicitar el puesto, mande su currículum antes del 15 de marzo”. Mande is the usted form (a subjunctive).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u5-anuncio"
+  },
+  {
+   "id": "5275749302",
+   "es": "It’s necessary that you write a letter in Spanish.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Es necesario que escribas una carta en español."
+  },
+  {
+   "id": "c5c33d6c66",
+   "es": "Wish her luck: say you hope she gets the job (start with «Espero que»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu amiga tiene una entrevista mañana. ¿Qué le dices?"
+  },
+  {
+   "id": "079680cee0",
+   "es": "A formal email to apply for a job",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "3a2ebac8f8",
+   "es": "Write a formal email to apply for a job (real or invented details). Open with estimado / estimada, say why you are writing (le escribo para…), what you studied and what experience you have, say what you hope for with espero que + subjunctive, and close with atentamente. Use usted and do not include any real contact details.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "8bd0f4bb7d",
+   "es": "tourism",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "turismo"
+  },
+  {
+   "id": "9b6942ee65",
+   "es": "You open with Estimado or Estimada (Estimada señora:…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "13a9ffa413",
+   "es": "You say why you are writing (le escribo para…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7c117df6be",
+   "es": "You use a wish or need + que (espero que, quiero que, es importante que, es necesario que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "99d92e86a2",
+   "es": "You close with Atentamente",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "00b8b67698",
+   "es": "I open with Estimado / Estimada + a colon and close with Atentamente.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "6cfdca39f2",
+   "es": "I use usted all the time: su hotel, le escribo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5880f1fda0",
+   "es": "After espero que or es importante que, the verb is in the subjunctive (llame, pueda, tenga).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.b1-u5-anuncio": {
+   "setting": "A job ad from a hotel in Guadalajara.",
+   "lines": [
+    "Hotel en Guadalajara busca recepcionista para el turno de la tarde.",
+    "Es necesario que hable inglés y que tenga experiencia con clientes.",
+    "También es importante que sepa usar la computadora y que pueda trabajar los sábados.",
+    "El turno es de martes a sábado, de las dos de la tarde a las diez de la noche.",
+    "El sueldo es de doce mil pesos al mes.",
+    "Para solicitar el puesto, mande su currículum antes del 15 de marzo."
+   ]
+  },
+  "es.stim.b1-u5-entrevista": {
+   "setting": "A job interview at a company in Monterrey. Javier, the manager, and Valeria, the candidate, use usted.",
+   "lines": [
+    "Javier: Buenos días, Valeria. Siéntese, por favor. ¿Qué carrera estudió?",
+    "Valeria: Soy ingeniera. Terminé la carrera el año pasado en Monterrey.",
+    "Javier: ¿Y por qué quiere trabajar con nosotros?",
+    "Valeria: Porque es una empresa grande y me gusta mucho trabajar con clientes.",
+    "Javier: Bien. En este puesto va a hablar con clientes de Estados Unidos, así que es necesario que sepa inglés.",
+    "Valeria: No hay problema: viví dos años en Chicago y hablo inglés todos los días.",
+    "Javier: Perfecto. Queremos contratar a alguien este mes. La llamo el viernes.",
+    "Valeria: Muchas gracias, señor. Entonces espero que me llame el viernes."
+   ]
+  },
+  "es.stim.b1-u5-correo": {
+   "setting": "Mónica, the head of a sales team in Bogotá, writes to her team.",
+   "lines": [
+    "Estimado equipo:",
+    "Les escribo para contarles dos cosas importantes.",
+    "Primero, como ya saben, Rodrigo renunció a su puesto la semana pasada porque se muda a Lima.",
+    "Por eso, desde el lunes Paola es la nueva jefa del equipo: ¡felicidades por el ascenso, Paola!",
+    "También, el informe del proyecto tiene una fecha límite: el viernes 20.",
+    "Es necesario que cada uno haga su parte antes del jueves, porque quiero que lo revisemos juntos el viernes por la mañana.",
+    "Muchas gracias por su trabajo.",
+    "Atentamente, Mónica"
+   ]
+  },
+  "es.stim.b1-u5-beca": {
+   "setting": "Two university students in Lima talk about a scholarship.",
+   "lines": [
+    "Carmen: Andrés, ¿ya viste la beca para estudiar un año en Madrid?",
+    "Andrés: Sí, ¡quiero solicitarla! Pero no sé qué hay que hacer.",
+    "Carmen: Es necesario que tengas buenas notas y que escribas una carta en español y en inglés.",
+    "Andrés: ¿Y cuál es la fecha límite?",
+    "Carmen: El 30 de abril. Es importante que mandes todo antes, así que tienes tres semanas.",
+    "Andrés: Es poco tiempo… ¿Me ayudas con la carta en inglés?",
+    "Carmen: Claro. ¡Espero que te den la beca!",
+    "Andrés: Gracias. Si me la dan, ¡te invito a Madrid!"
+   ]
+  }
+ }
+}

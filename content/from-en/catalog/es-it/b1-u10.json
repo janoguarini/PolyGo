@@ -1,0 +1,1764 @@
+{
+ "unit": "b1-u10",
+ "level": "B1",
+ "titleTarget": "Noticias y medios",
+ "strings": [
+  {
+   "id": "d6965e272b",
+   "es": "News and media",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Noticias y medios"
+  },
+  {
+   "id": "4260fd64b6",
+   "es": "Talk about the news and the media you follow, tell a news story, and report what other people said, asked or asked you to do: dijo que era, explicó que iba a, me preguntó si, me pidió que + subjunctive, según.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "45cf1e622a",
+   "es": "You can tell a piece of news, report what someone said, asked or asked you to do, and say where you get your news and according to whom something happened.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "8b726d30d2",
+   "es": "Reported speech: dijo que era · me preguntó si · me pidió que + subjunctive · según",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "100c8f4486",
+   "es": "To report what someone said in the past, use dijo que, explicó que or contó que + a sentence. As in English, the verb usually moves one step back in time: “es importante” → explicó que era importante (present → imperfect); “va a llover” → dijo que iba a llover (va a → iba a); “el cliente vendrá” → contó que el cliente vendría (future → conditional, which ends in -ía: vendría, tendría, sería). In everyday Latin American Spanish, if what was said is still true, people often keep the present: me dijo que está enfermo (he is still sick). Reported yes / no questions use si (if, without an accent): “¿Tienes tiempo?” → me preguntó si tenía tiempo. Question words keep their accent: me preguntó dónde vivía, cuándo llegaba. Do not confuse preguntar (to ask a question) with pedir (to ask for something, or to ask someone to do something). After pedir que, Spanish uses the subjunctive: me pide que llame (she asks me to call). After me pidió que, Latin Americans very often keep the present subjunctive when the request is still valid: me pidió que la llame mañana. In books and the news you will also see the imperfect subjunctive, me pidió que la llamara: you only need to recognize it at this level. Según (according to) goes before a noun or a subject pronoun: según el periódico, según ella, según tú. Reported questions are statements, so the voice does not rise at the end.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "78d5775959",
+   "es": "The boss explained that the project was very important.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "La jefa explicó que el proyecto era muy importante."
+  },
+  {
+   "id": "a6a0bdba9f",
+   "es": "Ana asked me if I had time tomorrow.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Ana me preguntó si tenía tiempo mañana."
+  },
+  {
+   "id": "104c4acaf1",
+   "es": "According to the newspaper, the fire happened last night.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Según el periódico, el incendio ocurrió anoche."
+  },
+  {
+   "id": "922da2b837",
+   "es": "the news",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "las noticias"
+  },
+  {
+   "id": "19fba0e995",
+   "es": "news",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "las noticias"
+  },
+  {
+   "id": "5ec2ff350e",
+   "es": "I watch the news on TV every night.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Veo las noticias en la tele todas las noches."
+  },
+  {
+   "id": "f29c451167",
+   "es": "newspaper",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el periódico"
+  },
+  {
+   "id": "9ec747cc7a",
+   "es": "the newspaper",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el periódico"
+  },
+  {
+   "id": "9a51458454",
+   "es": "the paper",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el periódico"
+  },
+  {
+   "id": "8f5d8fac3b",
+   "es": "I read the newspaper every morning.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Leo el periódico todas las mañanas."
+  },
+  {
+   "id": "84393add8c",
+   "es": "article",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el artículo"
+  },
+  {
+   "id": "64dfcc749d",
+   "es": "the article",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el artículo"
+  },
+  {
+   "id": "d8c024c328",
+   "es": "I read a very good article about the storm.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Leí un artículo muy bueno sobre la tormenta."
+  },
+  {
+   "id": "563773f188",
+   "es": "journalist",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el periodista"
+  },
+  {
+   "id": "cd4d6a8d5d",
+   "es": "the journalist",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el periodista"
+  },
+  {
+   "id": "41d6d5322a",
+   "es": "reporter",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el periodista"
+  },
+  {
+   "id": "8055bbbed6",
+   "es": "The journalist talked to the witnesses of the fire.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La periodista habló con los testigos del incendio."
+  },
+  {
+   "id": "25b1ed9615",
+   "es": "headline",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el titular"
+  },
+  {
+   "id": "9f02eee12f",
+   "es": "the headline",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el titular"
+  },
+  {
+   "id": "d3486f107e",
+   "es": "Today’s headline is about the storm in Veracruz.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El titular de hoy habla de la tormenta en Veracruz."
+  },
+  {
+   "id": "fd0fbd4475",
+   "es": "explained that",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "explicó que"
+  },
+  {
+   "id": "68826ce821",
+   "es": "he explained that",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "explicó que"
+  },
+  {
+   "id": "585fdef492",
+   "es": "she explained that",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "explicó que"
+  },
+  {
+   "id": "4035decb42",
+   "es": "told (that)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "contó que"
+  },
+  {
+   "id": "1dc504b9ea",
+   "es": "said that",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "contó que"
+  },
+  {
+   "id": "855706f764",
+   "es": "told that",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "contó que"
+  },
+  {
+   "id": "e2446df7fa",
+   "es": "My sister told me that she had a new job.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi hermana me contó que tenía un trabajo nuevo."
+  },
+  {
+   "id": "6be7f4d36e",
+   "es": "asked me if",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "me preguntó si"
+  },
+  {
+   "id": "1cca0c21c0",
+   "es": "asked me whether",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me preguntó si"
+  },
+  {
+   "id": "b4afd9a410",
+   "es": "she asked me if",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me preguntó si"
+  },
+  {
+   "id": "62f70e7998",
+   "es": "asked me to",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "me pidió que"
+  },
+  {
+   "id": "c23a23f81b",
+   "es": "she asked me to",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me pidió que"
+  },
+  {
+   "id": "5e08dfd8f8",
+   "es": "he asked me to",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me pidió que"
+  },
+  {
+   "id": "6c35f12d31",
+   "es": "My mom asked me to call her tonight.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mi mamá me pidió que la llame esta noche."
+  },
+  {
+   "id": "2961a6d1c8",
+   "es": "according to",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "según"
+  },
+  {
+   "id": "2b3412ea38",
+   "es": "According to the newspaper, it’s going to rain tomorrow.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Según el periódico, mañana va a llover."
+  },
+  {
+   "id": "e6edaf6e75",
+   "es": "to happen",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ocurrir"
+  },
+  {
+   "id": "5cd8fa97db",
+   "es": "to occur",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ocurrir"
+  },
+  {
+   "id": "da51fb0c29",
+   "es": "What happened at the factory last night?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Qué ocurrió anoche en la fábrica?"
+  },
+  {
+   "id": "fbf4cf59da",
+   "es": "to announce",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "anunciar"
+  },
+  {
+   "id": "cc558705b3",
+   "es": "The government announced that there are no classes today.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "El gobierno anunció que hoy no hay clases."
+  },
+  {
+   "id": "dc9f28b12d",
+   "es": "fire",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "el incendio"
+  },
+  {
+   "id": "dc49a41fff",
+   "es": "the fire",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el incendio"
+  },
+  {
+   "id": "88a5c49d8c",
+   "es": "blaze",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el incendio"
+  },
+  {
+   "id": "f2823f7baa",
+   "es": "There was a fire in a factory downtown.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Hubo un incendio en una fábrica del centro."
+  },
+  {
+   "id": "9a105749cf",
+   "es": "storm",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "la tormenta"
+  },
+  {
+   "id": "148c8ce8ad",
+   "es": "the storm",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la tormenta"
+  },
+  {
+   "id": "545faae54a",
+   "es": "A very strong storm hit Veracruz last night.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Una tormenta muy fuerte llegó anoche a Veracruz."
+  },
+  {
+   "id": "ab5e9e376f",
+   "es": "government",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el gobierno"
+  },
+  {
+   "id": "5702673eda",
+   "es": "the government",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el gobierno"
+  },
+  {
+   "id": "7c4f860c51",
+   "es": "The city government wants more bicycles.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El gobierno de la ciudad quiere más bicicletas."
+  },
+  {
+   "id": "27b4dd42ff",
+   "es": "the witness",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el testigo"
+  },
+  {
+   "id": "163932516c",
+   "es": "A witness saw the fire from her house.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Una testigo vio el incendio desde su casa."
+  },
+  {
+   "id": "baea14a23a",
+   "es": "to report",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "informar"
+  },
+  {
+   "id": "f931c7cedd",
+   "es": "to inform",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "informar"
+  },
+  {
+   "id": "61818a9c56",
+   "es": "We will report more on the evening news.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vamos a informar más en las noticias de la noche."
+  },
+  {
+   "id": "8a08c59375",
+   "es": "Las noticias de hoy",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "776fc74ddb",
+   "es": "Understand headlines and talk about the news and the media you use.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3271519140",
+   "es": "In Spanish, news is plural: las noticias son buenas (the news is good). One piece of news is una noticia. A newspaper is el periódico (also el diario in many countries), and a headline is el titular. Periódico and artículo are stressed on the third syllable from the end, so they carry a written accent: pe-RIÓ-di-co, ar-TÍ-cu-lo. El incendio is a fire that destroys something (a house, a forest); for fire in general, Spanish says el fuego. La tormenta is a storm. El gobierno can be national or local: el gobierno de la ciudad. Headlines are short and often have no verb and no full stop: Tormenta en Veracruz.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2135e0a952",
+   "es": "You talk about las noticias, el periódico, los artículos and los titulares.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aa67de42d3",
+   "es": "You understand headlines about a storm, a fire or the government.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2821096783",
+   "es": "What does “el titular” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bbdfc20c8f",
+   "es": "Today’s news is very bad.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Las noticias de hoy son muy malas."
+  },
+  {
+   "id": "bb48e0d309",
+   "es": "Las noticias is plural in Spanish, so the verb is plural too: las noticias son malas. In English “news” takes a singular verb.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "son"
+  },
+  {
+   "id": "25e0a097d1",
+   "es": "The morning headlines in a news app.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u10-titulares"
+  },
+  {
+   "id": "91432fa96a",
+   "es": "Why is there no school in Veracruz today?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u10-titulares"
+  },
+  {
+   "id": "9feca4949a",
+   "es": "Because of a storm",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u10-titulares"
+  },
+  {
+   "id": "ff22cafe93",
+   "es": "Because of a fire",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5c7e36380",
+   "es": "Because it is very hot",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e325374b66",
+   "es": "Because of a football final",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "25ea15f766",
+   "es": "The headline says “Tormenta en Veracruz: hoy no hay clases en las escuelas”. The fire is in Monterrey and the heat in Mérida.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u10-titulares"
+  },
+  {
+   "id": "ceb644ee0d",
+   "es": "What does the government of Bogotá want?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u10-titulares"
+  },
+  {
+   "id": "6c8a54accd",
+   "es": "More bicycles in the city",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u10-titulares"
+  },
+  {
+   "id": "dfbd325330",
+   "es": "A new factory",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20f2079174",
+   "es": "More schools",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63ae92820d",
+   "es": "Fewer cars at night",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "39a888e031",
+   "es": "The headline says “El gobierno de Bogotá quiere más bicicletas en la ciudad”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u10-titulares"
+  },
+  {
+   "id": "b4e9c145db",
+   "es": "A fire that burns a building or a forest is el incendio (un incendio). La tormenta is a storm; it is feminine, so it would be “una tormenta”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "incendio"
+  },
+  {
+   "id": "bff17591fb",
+   "es": "I read an article about the storm.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Leí un artículo sobre la tormenta."
+  },
+  {
+   "id": "e23fc065b8",
+   "es": "Say where you get your news (e.g. on your phone: leo las noticias en el celular).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Dónde lees las noticias?"
+  },
+  {
+   "id": "e081f95788",
+   "es": "Según el gobierno…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "964491f2cf",
+   "es": "Say what happened and who reported or announced it, with según.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b179230cb1",
+   "es": "Según means “according to”. It goes before a noun or a subject pronoun: según el periódico, según el gobierno, según ella, según tú (not “según ti”). Ocurrir means to happen, like pasar, but it sounds a bit more formal and is very common in the news: ¿qué ocurrió? Anunciar (to announce) and informar (to report, to inform) are regular -ar verbs: el gobierno anunció…, nos informa Tomás. A journalist is el periodista or la periodista: words in -ista are the same for men and women, only the article changes. Remember that la radio (the medium) is feminine; in Mexico you will also hear el radio.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6479088f49",
+   "es": "According to the forecast, it’s going to rain until Thursday.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Según el pronóstico, va a llover hasta el jueves."
+  },
+  {
+   "id": "21a5a16605",
+   "es": "You say where information comes from with según.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9c96470a46",
+   "es": "You talk about what happened and who announced or reported it: ocurrir, anunciar, informar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b3db12960f",
+   "es": "What does “según” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a4262e1c9b",
+   "es": "about",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24308219a1",
+   "es": "According to the forecast, it’s going to rain tomorrow.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Según el pronóstico, mañana va a llover."
+  },
+  {
+   "id": "e76b73c1f5",
+   "es": "To say where information comes from, use según: según el pronóstico. Para mí gives your own opinion, and sobre means “about”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Según"
+  },
+  {
+   "id": "f14c579bca",
+   "es": "She’s a journalist and works on the radio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ella es periodista y trabaja en la radio."
+  },
+  {
+   "id": "5f1b3a258c",
+   "es": "El periodista / la periodista: words in -ista don’t change for women. After ser, professions go without un / una: es periodista.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "periodista"
+  },
+  {
+   "id": "4eee7a8c77",
+   "es": "Yesterday the government announced that there are no classes today.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ayer el gobierno anunció que no hay clases hoy."
+  },
+  {
+   "id": "da1770ca42",
+   "es": "Ayer asks for the preterite: anunció (it announced). Ocurrió means “happened” and does not take que + a sentence.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "anunció"
+  },
+  {
+   "id": "8c2ae5b230",
+   "es": "A radio news program: the presenter talks to a reporter in Veracruz.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u10-radio"
+  },
+  {
+   "id": "3e504f9f08",
+   "es": "What did the government announce?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u10-radio"
+  },
+  {
+   "id": "760564c5a2",
+   "es": "That there are no classes in the schools today",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u10-radio"
+  },
+  {
+   "id": "6c1795d2cc",
+   "es": "That the airport is closed for a week",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f86121bc2",
+   "es": "That everyone has to leave the city",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "51abbedb9c",
+   "es": "That the storm is over",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "507042a9bf",
+   "es": "Tomás says “El gobierno anunció que hoy no hay clases en las escuelas”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u10-radio"
+  },
+  {
+   "id": "78533251c2",
+   "es": "According to the forecast, how long will it rain?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u10-radio"
+  },
+  {
+   "id": "e4ca0f28be",
+   "es": "Until Thursday",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u10-radio"
+  },
+  {
+   "id": "04066e3ffb",
+   "es": "Until tonight",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7437876224",
+   "es": "Until tomorrow at ten",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8eecf0c82e",
+   "es": "All week",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e4e01bbbd1",
+   "es": "Tomás says “Según el pronóstico, va a llover hasta el jueves”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u10-radio"
+  },
+  {
+   "id": "0cb4234911",
+   "es": "According to the journalist, the storm is very strong.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Según el periodista, la tormenta es muy fuerte."
+  },
+  {
+   "id": "45cf6ad41d",
+   "es": "Answer with the radio news: a very strong storm arrived (llegó una tormenta).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué ocurrió anoche en Veracruz?"
+  },
+  {
+   "id": "fe1b6410ff",
+   "es": "Explicó que era…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "719b290551",
+   "es": "Report what someone said in the past, moving the verb back in time.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "69d00b57ba",
+   "es": "When you report something said in the past, the verb usually moves one step back, as in English: “Es la tormenta más fuerte del año” → explicó que era la tormenta más fuerte del año. Present → imperfect (es → era, tiene → tenía); va a → iba a (dijo que iba a llover); future → conditional (vendrá → vendría, the conditional ending -ía). If the news is still true today, people in Latin America often keep the present: me dijo que está enfermo. Contar means to tell (a story, news) and also to count: me contó que… El testigo is a witness; it does not change for women: la testigo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a3547f3cc0",
+   "es": "Her neighbor explained that it was the strongest storm of the year.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Su vecino explicó que era la tormenta más fuerte del año."
+  },
+  {
+   "id": "dcb2f7f5c4",
+   "es": "A witness said that the water reached her kitchen.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Una testigo contó que el agua llegó a su cocina."
+  },
+  {
+   "id": "8d4be55ea1",
+   "es": "You report what someone said with explicó que, contó que and dijo que.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4560e13199",
+   "es": "You move the verb back: es → era, va a → iba a, vendrá → vendría.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b1570bf1c4",
+   "es": "What does “el testigo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "91faeadb09",
+   "es": "In reported speech the present moves back to the imperfect: “es importante” → explicó que era importante. (If it is still true, you will also hear explicó que es importante.)",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "era"
+  },
+  {
+   "id": "0bc045d56f",
+   "es": "He explained that it was going to rain in the afternoon.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Explicó que iba a llover por la tarde."
+  },
+  {
+   "id": "2777d51ce2",
+   "es": "Va a llover becomes iba a llover in reported speech. Llover is impersonal (there is no subject, like “it rains”), so iba stays singular.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "iba"
+  },
+  {
+   "id": "0009ac0dd2",
+   "es": "“The client will come on Monday.” → She said the client would come on Monday.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "«El cliente vendrá el lunes». → Contó que el cliente vendría el lunes."
+  },
+  {
+   "id": "d252042554",
+   "es": "The future (vendrá) becomes the conditional (vendría, “would come”) in reported speech. Vine is “I came”, and vienes is “you come”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vendría"
+  },
+  {
+   "id": "0774556520",
+   "es": "A newspaper article the day after the storm.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u10-articulo"
+  },
+  {
+   "id": "14328ac2e2",
+   "es": "What did Rosa tell the newspaper?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u10-articulo"
+  },
+  {
+   "id": "6245b61ec0",
+   "es": "That the water reached her kitchen in ten minutes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u10-articulo"
+  },
+  {
+   "id": "42479b34f8",
+   "es": "That it was the strongest storm of the year",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "73db2d1b41",
+   "es": "That 300 houses have problems with water",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2654a7891",
+   "es": "That the schools were going to open on Monday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6e5cbf19b2",
+   "es": "The article says “Una testigo, Rosa, contó que el agua llegó a su cocina en diez minutos”. The strongest storm of the year is what her neighbor explained.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u10-articulo"
+  },
+  {
+   "id": "f898192f83",
+   "es": "That the storm was going to come back",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "536dd65638",
+   "es": "That families had to leave their houses",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17af426ce7",
+   "es": "That there was no sun in the city",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df686e5acc",
+   "es": "The article says “El gobierno anunció que las escuelas iban a abrir el lunes”: van a abrir → iban a abrir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u10-articulo"
+  },
+  {
+   "id": "d9efccfc37",
+   "es": "She explained that it was very important.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Explicó que era muy importante."
+  },
+  {
+   "id": "9d9ca9e3c6",
+   "es": "The witness said that the fire was very big.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "El testigo contó que el incendio era muy grande."
+  },
+  {
+   "id": "793ce05b9a",
+   "es": "Me preguntó si…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8e86198eb2",
+   "es": "Report questions with preguntó si / dónde and requests with pidió que.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "69d3e20f21",
+   "es": "To report a yes / no question, use preguntar + si (if): “¿Tienes tiempo?” → me preguntó si tenía tiempo. With a question word, keep the word and its accent: “¿Dónde vives?” → me preguntó dónde vivía. Preguntar is to ask a question; pedir is to ask for something or to ask someone to do something. Pedir que is followed by the subjunctive: me pide que llame (she asks me to call). After me pidió que, Latin Americans usually keep the present subjunctive if the request is still valid: me pidió que la llame mañana, me pidió que cierre las ventanas. In written Spanish you will also see me pidió que la llamara (imperfect subjunctive): just recognize it for now. Pedir changes e to i: pido, pides, pide, pidió.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "105d6a3651",
+   "es": "She asked me if I had time.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Me preguntó si tenía tiempo."
+  },
+  {
+   "id": "29647128b3",
+   "es": "You report questions with me preguntó si… and me preguntó dónde / cuándo…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2825c2bc07",
+   "es": "You report requests with me pidió que + subjunctive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b17235d4d9",
+   "es": "What does “me pidió que” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7381d1e217",
+   "es": "A question is reported with preguntar: me preguntó si… Pedir is for requests (me pidió que + subjunctive).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "preguntó"
+  },
+  {
+   "id": "452bad17f3",
+   "es": "My boss asked me to send her the file.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi jefa me pidió que le mande el archivo."
+  },
+  {
+   "id": "6ef461064b",
+   "es": "Pedir que + subjunctive: mande (from mandar: -ar verbs take -e). Mando and manda are indicative, and the infinitive mandar needs no que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mande"
+  },
+  {
+   "id": "9dbfa65db5",
+   "es": "He asked me where I lived.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me preguntó dónde vivía."
+  },
+  {
+   "id": "1ac3752c49",
+   "es": "A reported question with a question word keeps the word and its accent: “¿Dónde vives?” → me preguntó dónde vivía. Si is only for yes / no questions.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dónde"
+  },
+  {
+   "id": "904ba2b3bb",
+   "es": "A journalist talks to a woman who saw a fire in a factory in Monterrey.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u10-testigo"
+  },
+  {
+   "id": "9bcbdfa04f",
+   "es": "Sergio",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u10-testigo"
+  },
+  {
+   "id": "297dbf27a0",
+   "es": "Gloria",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u10-testigo"
+  },
+  {
+   "id": "975d64297b",
+   "es": "What did the firefighters ask Gloria?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u10-testigo"
+  },
+  {
+   "id": "fffc90b9fd",
+   "es": "If there were people in the factory",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u10-testigo"
+  },
+  {
+   "id": "2001af433e",
+   "es": "Where she lived",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16e158728f",
+   "es": "When the fire started",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7ace3df66",
+   "es": "If she could close the factory",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af6cd8f6f4",
+   "es": "Gloria says “Me preguntaron si había personas en la fábrica”: preguntar + si for a yes / no question.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u10-testigo"
+  },
+  {
+   "id": "800727c3b6",
+   "es": "What did a firefighter ask Gloria to do?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u10-testigo"
+  },
+  {
+   "id": "f0fdfd6331",
+   "es": "Close the windows and stay at home today",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u10-testigo"
+  },
+  {
+   "id": "f7ec9e1974",
+   "es": "Call the newspaper",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "90fca8c530",
+   "es": "Leave the neighborhood",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5379f41903",
+   "es": "Talk to the workers of the factory",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cdb66c803f",
+   "es": "Gloria says “Un bombero me pidió que cierre las ventanas y que no salga de casa hoy”: pedir que + subjunctive.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u10-testigo"
+  },
+  {
+   "id": "b87891103d",
+   "es": "Inés writes to her colleague Pablo, who missed a meeting.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u10-reunion"
+  },
+  {
+   "id": "c148d22950",
+   "es": "What did the boss ask Inés?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u10-reunion"
+  },
+  {
+   "id": "9a4d7ef625",
+   "es": "If Pablo could present the project on Monday",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u10-reunion"
+  },
+  {
+   "id": "d90086cd39",
+   "es": "If Inés could send the file to the client",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f146eae4a",
+   "es": "Where Pablo was",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "250e9a5124",
+   "es": "When the client was going to come",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "517299b552",
+   "es": "Inés writes “Me preguntó si tú podías presentar el proyecto el lunes”: the boss asked if Pablo could (¿puede…?), and Inés, writing to Pablo, reports it with tú: si podías.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u10-reunion"
+  },
+  {
+   "id": "c609b37966",
+   "es": "She asked me to call her tomorrow.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Me pidió que la llame mañana."
+  },
+  {
+   "id": "fc1c8b58b1",
+   "es": "Report Ana’s question (use «me preguntó si»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "«¿Tienes tiempo mañana?», te preguntó Ana. ¿Qué te preguntó?"
+  },
+  {
+   "id": "8250065824",
+   "es": "Te cuento la noticia",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "162b4334fd",
+   "es": "Tell a piece of news and pass on what different people said, asked and asked for.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7233fc9c05",
+   "es": "To pass on news, start with te cuento (let me tell you) or ¿sabes qué pasó?, then report each person with the right verb: dijo que, explicó que, contó que for statements; me preguntó si / dónde for questions; me pidió que + subjunctive for requests. Add según to say where the information comes from. A news story usually answers: ¿qué ocurrió?, ¿dónde?, ¿cuándo? and ¿qué dicen los testigos?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e40e36bf75",
+   "es": "Let me tell you what happened at today’s meeting.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Te cuento lo que pasó en la reunión de hoy."
+  },
+  {
+   "id": "443d1c85a7",
+   "es": "According to her, the deadline is Friday.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Según ella, la fecha límite es el viernes."
+  },
+  {
+   "id": "844ba705c2",
+   "es": "You tell a news story: what happened, where, when and what the witnesses said.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ca17a63942",
+   "es": "You pass on what people said, asked and asked you to do.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1ee5711c9d",
+   "es": "When is the client coming to the office?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u10-reunion"
+  },
+  {
+   "id": "1b5d1af935",
+   "es": "On Friday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "456a73bbce",
+   "es": "Tomorrow",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a3c6ee6ed1",
+   "es": "Inés writes “Contó que el cliente vendría a la oficina el lunes”: vendrá → vendría. Friday is the deadline.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u10-reunion"
+  },
+  {
+   "id": "fbfb59ecd7",
+   "es": "What did the boss ask Inés to do?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u10-reunion"
+  },
+  {
+   "id": "9746766ec4",
+   "es": "Send Pablo the file from the meeting",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u10-reunion"
+  },
+  {
+   "id": "da4fd9b6e4",
+   "es": "Present the project on Monday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7262343d4b",
+   "es": "Call the client",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bcb60e2a01",
+   "es": "Work alone all week",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "599553336b",
+   "es": "Inés writes “me pidió que te mande el archivo de la reunión: te lo mando esta noche”. Presenting the project is what the boss asked about Pablo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u10-reunion"
+  },
+  {
+   "id": "16ad5fc938",
+   "es": "Why was nobody in the factory?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u10-testigo"
+  },
+  {
+   "id": "0c3eedb907",
+   "es": "The fire was at six and everybody arrives at eight",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u10-testigo"
+  },
+  {
+   "id": "4c7f422832",
+   "es": "It was a Sunday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1533e0b678",
+   "es": "The firefighters closed it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4db699823",
+   "es": "The workers were on a trip",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b3d872c8b",
+   "es": "Gloria saw the smoke “a las seis de la mañana”, and a man from the factory “me contó que todos llegan a las ocho”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u10-testigo"
+  },
+  {
+   "id": "dc4ed09548",
+   "es": "When is the first flight from Veracruz?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u10-radio"
+  },
+  {
+   "id": "9055dc210d",
+   "es": "Tomorrow at ten, if it doesn’t rain much",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u10-radio"
+  },
+  {
+   "id": "45df1fe907",
+   "es": "Today at ten",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8084e4a181",
+   "es": "On Thursday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cae545eb77",
+   "es": "Tomás says “Hoy no hay vuelos. El primer vuelo sale mañana a las diez, si no llueve mucho”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u10-radio"
+  },
+  {
+   "id": "6b7550befb",
+   "es": "The government announced that the schools were going to open on Monday.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El gobierno anunció que las escuelas iban a abrir el lunes."
+  },
+  {
+   "id": "bda23c3971",
+   "es": "A reporting verb in the preterite: anunció que… And the verb after it moves back: van a abrir → iban a abrir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "anunció"
+  },
+  {
+   "id": "c5b44fa5b7",
+   "es": "The journalist asked me where I lived.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El periodista me preguntó dónde vivía."
+  },
+  {
+   "id": "838f3e6c75",
+   "es": "The journalist told me that the storm was going to arrive at night.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "El periodista me dijo que la tormenta iba a llegar en la noche."
+  },
+  {
+   "id": "5f3210d8bd",
+   "es": "Report what your friend said (va a → iba a).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu amigo te dijo: «Voy a llegar tarde». ¿Qué te dijo?"
+  },
+  {
+   "id": "41d6714d88",
+   "es": "What they told you",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "122243c04d",
+   "es": "Think of a recent conversation (real or invented) with a friend, a relative or someone at work. Report what the person told you, what they asked you and what they asked you to do. Move the verbs back in time (es → era, va a → iba a).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "728d1f1242",
+   "es": "You report what someone said (dijo que, explicó que, contó que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9ec83f4107",
+   "es": "You move a verb back in time (era, estaba, tenía, iba a, vendría…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "eaeb68d688",
+   "es": "You report a question (me preguntó si… / me preguntó dónde…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "6a0ada3a0e",
+   "es": "You report a request with pidió que + subjunctive (me pidió que la llame…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "eb1d10ec66",
+   "es": "I use dijo que, explicó que or contó que, and I move the verb back (es → era, va a → iba a).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5d942220b7",
+   "es": "I report a question with preguntó si (yes / no) or with dónde, cuándo… (with the accent).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "0e4aa79d42",
+   "es": "After pidió que I use the subjunctive (que la llame, que le mande…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.b1-u10-titulares": {
+   "setting": "The morning headlines in a news app.",
+   "lines": [
+    "Monterrey: gran incendio en una fábrica del centro",
+    "Tormenta en Veracruz: hoy no hay clases en las escuelas",
+    "El gobierno de Bogotá quiere más bicicletas en la ciudad",
+    "Fútbol: Monterrey llega a la final",
+    "Mérida: mañana va a hacer mucho calor"
+   ]
+  },
+  "es.stim.b1-u10-radio": {
+   "setting": "A radio news program: the presenter talks to a reporter in Veracruz.",
+   "lines": [
+    "Laura: Buenas tardes. Estas son las noticias del día. Una tormenta muy fuerte llegó anoche a Veracruz. Desde allá nos informa Tomás.",
+    "Tomás: Gracias, Laura. Sí, llueve desde anoche y hay agua en muchas calles del centro. Por suerte, todas las personas están bien.",
+    "Laura: ¿Y qué dice el gobierno del estado?",
+    "Tomás: El gobierno anunció que hoy no hay clases en las escuelas. Según el pronóstico, va a llover hasta el jueves.",
+    "Laura: ¿Y el aeropuerto?",
+    "Tomás: Hoy no hay vuelos. El primer vuelo sale mañana a las diez, si no llueve mucho.",
+    "Laura: Muchas gracias, Tomás. Vamos a informar más en las noticias de la noche."
+   ]
+  },
+  "es.stim.b1-u10-articulo": {
+   "setting": "A newspaper article the day after the storm.",
+   "lines": [
+    "La tormenta de Veracruz terminó ayer por la tarde.",
+    "Según el gobierno, más de 300 casas tienen problemas con el agua.",
+    "Una testigo, Rosa, contó que el agua llegó a su cocina en diez minutos.",
+    "Su vecino explicó que era la tormenta más fuerte del año.",
+    "El gobierno anunció que las escuelas iban a abrir el lunes.",
+    "Hoy ya hay sol en la ciudad."
+   ]
+  },
+  "es.stim.b1-u10-testigo": {
+   "setting": "A journalist talks to a woman who saw a fire in a factory in Monterrey.",
+   "lines": [
+    "Sergio: Buenos días, señora. Soy periodista. ¿Usted vio el incendio de la fábrica?",
+    "Gloria: Sí, vivo enfrente. A las seis de la mañana vi mucho humo y llamé a los bomberos.",
+    "Sergio: ¿Y qué le preguntaron los bomberos?",
+    "Gloria: Me preguntaron si había personas en la fábrica. Yo no sabía.",
+    "Sergio: ¿Y había alguien?",
+    "Gloria: No, por suerte. Un señor de la fábrica me contó que todos llegan a las ocho.",
+    "Sergio: ¿Y ahora qué tiene que hacer la gente del barrio?",
+    "Gloria: Un bombero me pidió que cierre las ventanas y que no salga de casa hoy.",
+    "Sergio: Muchas gracias por su tiempo, señora."
+   ]
+  },
+  "es.stim.b1-u10-reunion": {
+   "setting": "Inés writes to her colleague Pablo, who missed a meeting.",
+   "lines": [
+    "Hola, Pablo. Te cuento lo que pasó en la reunión de hoy.",
+    "La jefa explicó que el proyecto era muy importante para el cliente.",
+    "Contó que el cliente vendría a la oficina el lunes.",
+    "También dijo que íbamos a trabajar en equipo toda la semana.",
+    "Me preguntó si tú podías presentar el proyecto el lunes. Le dije que no sabía.",
+    "Y me pidió que te mande el archivo de la reunión: te lo mando esta noche.",
+    "Según ella, la fecha límite es el viernes. ¡Hablamos mañana!"
+   ]
+  }
+ }
+}

@@ -47,6 +47,8 @@ const ENGLISH = new RegExp(
 );
 /** Restos del inglés en el portugués (es-pt): como ENGLISH sin «for» («se for», «quando for»). */
 const ENGLISH_PT = new RegExp(ENGLISH.source.replace('|for|', '|'), 'iu');
+// Restos del inglés en el italiano: «in» es italiano.
+const ENGLISH_IT = new RegExp(ENGLISH.source.replace('|in|', '|'), 'iu');
 const SPANISH: Record<CourseKey, RegExp> = {
   fr: residueRe('ñ¿¡áíóú', 'significa|para|porque|está'),
   it: residueRe('ñ¿¡áíú', 'y|para|porque|está'),
@@ -57,6 +59,7 @@ const SPANISH: Record<CourseKey, RegExp> = {
   ja: residueRe('ñ¿¡áéíóú', 'y|para|porque|está|significa'),
   'es-fr': ENGLISH,
   'es-pt': ENGLISH_PT,
+  'es-it': ENGLISH_IT,
   // Restos del español en el portugués: español y portugués comparten muchas palabras; sólo signos y
   // palabras que no existen en portugués («y» queda fuera: es francesa, «il y a»).
   // Italiano para lusófonos: mismas palabras que fr-pt (el italiano tiene «una», no se busca).
@@ -93,16 +96,19 @@ const unquoted = (s: string) => s.replace(/\*[^*]*\*|“[^”]*”|«[^»]*»|"[
 const WHO: Record<string, string> = { 'un hombre': 'a man', 'una mujer': 'a woman' };
 const WHO_FR: Record<string, string> = { 'un hombre': 'un homme', 'una mujer': 'une femme' };
 const WHO_PT: Record<string, string> = { 'un hombre': 'um homem', 'una mujer': 'uma mulher' };
-export const targetNotes = (text: string, support: 'en' | 'fr' | 'pt' = 'en') =>
+const WHO_IT: Record<string, string> = { 'un hombre': 'un uomo', 'una mujer': 'una donna' };
+export const targetNotes = (text: string, support: 'en' | 'fr' | 'pt' | 'it' = 'en') =>
   text.replace(/\((?:lo|la) dice ([^)]+)\)/g, (_, who: string) =>
     support === 'fr'
       ? `(dit par ${WHO_FR[who] ?? who})`
       : support === 'pt'
         ? `(dito por ${WHO_PT[who] ?? who})`
-        : `(said by ${WHO[who] ?? who})`,
+        : support === 'it'
+          ? `(detto da ${WHO_IT[who] ?? who})`
+          : `(said by ${WHO[who] ?? who})`,
   );
 
-const withTargetNotes = (u: UnitDef, support: 'en' | 'fr' | 'pt'): UnitDef => {
+const withTargetNotes = (u: UnitDef, support: 'en' | 'fr' | 'pt' | 'it'): UnitDef => {
   const ex = (list: ExampleDef[]) =>
     list.map((e) => ({ ...e, target: targetNotes(e.target, support) }));
   return {

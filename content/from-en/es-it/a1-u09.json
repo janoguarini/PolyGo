@@ -1,0 +1,213 @@
+{
+  "unit": "a1-u09",
+  "strings": {
+    "77353383c0": "L’ora e i giorni",
+    "ebb6f53b7a": "Chiedi e di’ l’ora, di’ quando succede qualcosa, nomina i giorni della settimana e il fine settimana, e distingui oggi da domani.",
+    "9cf872bc76": "Sai chiedere e dire che ore sono, dire a che ora fai le cose e parlare dei giorni della settimana, di oggi e di domani.",
+    "d7c6fba232": "Es la una / son las dos · el lunes, los lunes",
+    "1d6963e350": "Per chiedere l’ora: ¿qué hora es? Rispondi es la una per l’una e son las + numero per tutte le altre ore: son las dos, son las diez, proprio come “è l’una” e “sono le due” in italiano (la e las si riferiscono a la hora). I minuti si aggiungono con y: y cuarto (e un quarto), y media (e mezza), y diez; si tolgono con menos: menos cuarto (meno un quarto). Per dire quando succede qualcosa si usa a: a la una, a las ocho, al mediodía (a + el = al); si chiede ¿a qué hora? Aggiungi de la mañana, de la tarde o de la noche per essere chiaro. I giorni della settimana sono maschili (anche el domingo, mentre in italiano “la domenica”) e si scrivono con la minuscola. Attenzione alla differenza con l’italiano: el lunes vuol dire “lunedì” (un giorno preciso), los lunes vuol dire “il lunedì”, cioè ogni settimana. Hoy è oggi e mañana è domani, ma la mañana è la mattina: mañana por la mañana è domani mattina. Intonazione: una domanda sì/no sale alla fine (¿Es la una?); una domanda che comincia con qué o a qué hora di solito scende (¿Qué hora es?).",
+    "28b114b877": "Che ore sono? — Sono le tre e mezza.",
+    "916aeb894a": "È l’una meno un quarto.",
+    "4887f84702": "Il sabato mi alzo tardi.",
+    "482bbb9128": "che ore sono?",
+    "132dfd2270": "Che ore sono? — Sono le due.",
+    "ee4337f11f": "l’ora",
+    "bd36fae3c1": "",
+    "e2f1cefdd7": "Sai che ore sono?",
+    "2858207e8a": "e mezza",
+    "ae889c856e": "Sono le otto e mezza.",
+    "b8f8180646": "e un quarto",
+    "ed3c35d0ab": "È l’una e un quarto.",
+    "30ab4c39cd": "meno un quarto",
+    "32ac5c413b": "Sono le dieci meno un quarto.",
+    "b198f3cd8e": "il mezzogiorno",
+    "13d8e677e4": "",
+    "47994f7deb": "Pranzo a mezzogiorno.",
+    "35af25f5a5": "la mezzanotte",
+    "87a02d8beb": "Vado a letto a mezzanotte.",
+    "6a00dfc1dc": "lunedì",
+    "623ba1c8d3": "Lunedì lavoro a casa.",
+    "7d8af1de12": "martedì",
+    "af548c9f2e": "Il martedì ho lezione.",
+    "c0a6cc829c": "mercoledì",
+    "24bbded221": "Oggi è mercoledì.",
+    "fc2662062f": "giovedì",
+    "473d20f188": "Il giovedì mangio con mia nonna.",
+    "e21f3f372a": "venerdì",
+    "f66f76684c": "Venerdì ceno con i miei genitori.",
+    "dbe35c7363": "sabato",
+    "606fb0501c": "Sabato mi alzo tardi.",
+    "873fef760e": "domenica",
+    "2884c7a5f5": "La domenica mangio con la mia famiglia.",
+    "1defeb57d3": "la settimana",
+    "a119fb07ff": "Lavoro cinque giorni alla settimana.",
+    "df77f2e66d": "il fine settimana",
+    "7dc445b833": "Nel fine settimana guardo film.",
+    "e0f4f767ac": "oggi",
+    "4404140b59": "Oggi è venerdì.",
+    "bafd151a86": "domani",
+    "786f30d93b": "Domani è sabato.",
+    "2c88348f81": "a che ora?",
+    "03d3aa3475": "",
+    "09800c05bf": "A che ora ceni?",
+    "08d07a783a": "¿Qué hora es?",
+    "79ce0f9c12": "Chiedi l’ora e dilla con l’ora esatta, e un quarto ed e mezza.",
+    "cd5c7cd619": "¿Qué hora es? serve a chiedere l’ora. Per l’una si dice es la una; per tutte le altre ore, son las + numero: son las dos, son las ocho. È come in italiano: “è l’una”, “sono le due”. La e las ci sono perché si riferiscono a la hora (l’ora). Aggiungi y cuarto per “e un quarto” e y media per “e mezza”: son las ocho y media. Per chiederlo in modo informale: ¿tienes la hora? (tener: yo tengo, tú tienes); a uno sconosciuto, con usted (il Lei): ¿tiene la hora? Attenzione a dos (due) e doce (dodici): in America Latina la c di doce si pronuncia come una s, “dose”.",
+    "b7c92000f3": "Che ore sono? — È l’una.",
+    "f50b7daedf": "Chiedi ¿qué hora es? e rispondi es la una o son las dos.",
+    "b4a2219b1b": "Aggiungi y cuarto e y media.",
+    "add3972e5e": "Che cosa significa “¿qué hora es?”?",
+    "8ff5007765": "La hora è l’ora. ¿Tienes la hora? (o, con usted, ¿tiene la hora?) è un modo comune di chiedere l’ora.",
+    "1e1b8263d9": "Sono le due e un quarto.",
+    "9855c61bd0": "Per tutte le ore tranne l’una si usa son las: son las dos. Solo l’una è singolare: es la una. Come in italiano.",
+    "4e9c272315": "È l’una e mezza.",
+    "e9eea24908": "L’una è singolare: es la una, es la una y media.",
+    "03e26726e4": "Sono le otto e un quarto.",
+    "98cf1ca9bd": "Di’ che sono le tre e mezza (inizia con “Son las”).",
+    "80bbef801f": "A las ocho",
+    "4fa2071709": "Di’ a che ora fai le cose, con meno un quarto, mezzogiorno e mezzanotte.",
+    "f760d86c1a": "Dopo la mezza si conta all’indietro con menos, come in italiano: son las nueve menos cuarto (le nove meno un quarto). Le dodici sono el mediodía (mezzogiorno) o la medianoche (mezzanotte). Per chiedere quando succede qualcosa: ¿a qué hora…? La risposta usa a: a la una, a las ocho, al mediodía (a + el diventa al). Aggiungi de la mañana, de la tarde o de la noche per essere chiaro: a las diez de la noche.",
+    "c14152fba3": "A che ora ti alzi? — Alle sette.",
+    "1a2e2c0da3": "Chiedi ¿a qué hora? e rispondi a la una o a las ocho.",
+    "8b5a920e32": "Usi menos cuarto, el mediodía e la medianoche.",
+    "caa7dc4994": "Che cosa significa “menos cuarto”?",
+    "9c9ed7efac": "Sono le nove meno un quarto.",
+    "a63bc62ab6": "“Meno un quarto” si dice menos cuarto, proprio come in italiano. Y cuarto sarebbe “e un quarto”.",
+    "391514b901": "Che cosa significa “el mediodía”?",
+    "2d51dcdf58": "Per chiedere quando succede qualcosa, lo spagnolo usa a: ¿a qué hora…?, come “a che ora…?”.",
+    "d5b9e508ce": "A + el diventa sempre al: a + el mediodía = al mediodía.",
+    "a57f6eaff1": "Di’ che ti alzi alle sette (inizia con “Me levanto”).",
+    "065485fb38": "Lunes, martes, miércoles",
+    "b910159cdc": "Nomina i giorni feriali e di’ in che giorno fai qualcosa.",
+    "4a32a76b0a": "I giorni della settimana sono maschili e si scrivono con la minuscola: lunes, martes, miércoles, jueves. Usa el per un giorno preciso (el lunes = lunedì, questo lunedì) e los per qualcosa che fai ogni settimana (los lunes = il lunedì, tutti i lunedì). Attenzione: in italiano “il lunedì” vuol dire ogni lunedì, ma in spagnolo el lunes è un lunedì solo; per l’abitudine serve il plurale los lunes. Questi giorni non cambiano al plurale: el martes, los martes. De lunes a jueves vuol dire da lunedì a giovedì. La semana è la settimana. Miércoles ha l’accento perché la sillaba tonica è mié.",
+    "4e9bb3ca8f": "Nomini i giorni da lunes a jueves.",
+    "46ccac27c2": "Dici el lunes per un giorno solo e los lunes per ogni settimana.",
+    "c1ae496bad": "Che cosa significa “lunes”?",
+    "c9e29cbe41": "Il lunedì prendo il caffè con mia nonna.",
+    "31da44578c": "Ogni lunedì è los lunes (in italiano “il lunedì”). El lunes sarebbe un lunedì solo. I giorni sono maschili, quindi mai la o las.",
+    "0c8a4b26e6": "Che cosa significa “la semana”?",
+    "edf3346849": "A la semana vuol dire “alla settimana”: cinco días a la semana.",
+    "065a0924a7": "Il giovedì lavoro a casa.",
+    "98d3d1e3c0": "Di’ che lavori da lunedì a giovedì (inizia con “Trabajo de”).",
+    "defedbd13a": "Ho lezione il martedì e il giovedì.",
+    "b3571d3da1": "El fin de semana",
+    "8836b39c95": "Parla del venerdì e del fine settimana e leggi un orario.",
+    "985af883a6": "Viernes è venerdì, e il fine settimana, el fin de semana, è sábado e domingo. In Spagna e in Argentina spesso si accorcia in el finde (informale). Sábado e domingo aggiungono una s al plurale: los sábados, los domingos. In molti paesi ispanici la domenica è il giorno della famiglia, spesso con un lungo pranzo.",
+    "e9e2ee8122": "Nomini viernes, sábado e domingo e dici el fin de semana.",
+    "49579837ba": "Capisci giorni e orari in un orario.",
+    "4a8ee14856": "Che cosa significa “viernes”?",
+    "c9df667340": "Domenica è domingo; la domenica (tutte le domeniche), los domingos.",
+    "f0622a6c7c": "L’orario di una scuola di inglese, sulla porta.",
+    "caddf36f02": "A che ora sono le lezioni il lunedì e il mercoledì?",
+    "f103d65a9f": "Alle dieci di mattina",
+    "f3b8f4bc0b": "Alle sette di sera",
+    "28aee4527a": "Alle undici",
+    "ae176663ef": "Alle due del pomeriggio",
+    "718fc52a73": "L’orario dice “Lunes y miércoles: a las diez de la mañana”.",
+    "0249aaad18": "C’è lezione il venerdì?",
+    "5e65f45767": "No, non c’è",
+    "32f2209870": "Sì, la mattina",
+    "0ae1187d36": "Sì, la sera",
+    "e82c14199b": "Solo nel fine settimana",
+    "4ab2f198d1": "Dice “Viernes: no hay clase”.",
+    "360fed1796": "Quando c’è la lezione del fine settimana?",
+    "cb7e3692b1": "Il sabato alle undici",
+    "309046158b": "La domenica alle undici",
+    "5b1bbf36d3": "Il sabato alle sette",
+    "4d71402ddf": "Nel fine settimana non c’è lezione",
+    "a1e3e26ac3": "Dice “Fin de semana: los sábados a las once”.",
+    "92d69c560c": "Nel fine settimana non lavoro.",
+    "a5649eebb7": "Il fine settimana è el fin de semana (in Spagna e in Argentina, in modo informale, el finde).",
+    "2024a1f7d4": "Di’ che nel fine settimana guardi film (inizia con “El fin de semana”).",
+    "2b9b49bf98": "Hoy y mañana",
+    "2c0a725ef3": "Di’ che giorno è oggi e domani, e segui una breve conversazione sugli orari.",
+    "3413bb2b87": "Hoy è oggi e mañana è domani. Non confondere mañana (domani) e la mañana (la mattina): mañana por la mañana è domani mattina. Ascolta la melodia delle domande: una domanda sì/no sale alla fine (¿Hoy trabajas?), mentre una domanda con qué o a qué hora di solito scende (¿A qué hora trabajas?).",
+    "207f2ed0ff": "Domani mattina lavoro.",
+    "6b51249202": "Dici hoy es… e mañana es…",
+    "44be6ddcbe": "Distingui mañana (domani) da la mañana (la mattina).",
+    "15df89ffa5": "Che cosa significa “hoy”?",
+    "bdb7ad57c6": "Che cosa significa “mañana”?",
+    "76f767e1d6": "Due studenti si incontrano per strada.",
+    "f536fb10ec": "Diego",
+    "cd61bf0cc6": "Che ore sono?",
+    "aad1072688": "Le dodici e mezza",
+    "e1e8a1f8c4": "Le due e mezza",
+    "2f36c13210": "L’una",
+    "175d8b6dd7": "Le dodici e un quarto",
+    "e948e40ab3": "Lucía risponde “Son las doce y media”.",
+    "ef45dfa8ec": "Quando ha lezione oggi Diego?",
+    "60ec57c235": "All’una",
+    "e590d31907": "A mezzogiorno",
+    "b81d3973a7": "Alle dodici e mezza",
+    "28867ddd89": "Oggi non ha lezione",
+    "b5e869da98": "Diego dice “Tengo clase a la una”.",
+    "433faaed7d": "Perché Diego domani non ha lezione?",
+    "59cb6af494": "Perché è sabato",
+    "4bd1d1fc6a": "Perché è domenica",
+    "38e425b497": "Perché la lezione è a mezzanotte",
+    "34d80d120c": "Perché è malato",
+    "5f04627ca7": "Diego dice “Mañana es sábado. ¡No tengo clase!”.",
+    "dda7046772": "Oggi è giovedì e domani è venerdì.",
+    "1fd2c8faf0": "Domani si dice mañana, senza articolo. La mañana vuol dire la mattina.",
+    "be388174d6": "Di’ che oggi è mercoledì (inizia con “Hoy es”)."
+  },
+  "accepted": {
+    "¿qué hora es?": [
+      "che ora è?",
+      "che ore sono"
+    ],
+    "la hora": [
+      "ora",
+      "l’orario"
+    ],
+    "y media": [
+      "e mezzo",
+      "e trenta"
+    ],
+    "y cuarto": [
+      "e quindici"
+    ],
+    "menos cuarto": [
+      "meno quindici"
+    ],
+    "el mediodía": [
+      "mezzogiorno"
+    ],
+    "la medianoche": [
+      "mezzanotte"
+    ],
+    "lunes": [
+      "il lunedì"
+    ],
+    "martes": [
+      "il martedì"
+    ],
+    "miércoles": [
+      "il mercoledì"
+    ],
+    "jueves": [
+      "il giovedì"
+    ],
+    "viernes": [
+      "il venerdì"
+    ],
+    "sábado": [
+      "il sabato"
+    ],
+    "domingo": [
+      "la domenica"
+    ],
+    "la semana": [
+      "settimana"
+    ],
+    "el fin de semana": [
+      "il weekend",
+      "fine settimana"
+    ],
+    "¿a qué hora?": [
+      "a che ora",
+      "quando?"
+    ]
+  },
+  "notes": "«e2f1cefdd7» (¿Tienes la hora?) se tradujo «Sai che ore sono?», que es lo natural en italiano («Hai l’ora?» casi no se usa). «at what time?»/«what time?», «the hour» y «midday» quedaron vacías (duplicadas). En la U9 la adaptación clave: en italiano «il lunedì» = todos los lunes, en español eso es «los lunes»; «el lunes» = «lunedì» (uno solo); se explicó así. El horario dice «a las siete de la tarde» y la opción inglesa es «At seven in the evening»: se tradujo «Alle sette di sera» (lo natural en italiano). «dos/doce: listen for the c» se adaptó a «la c de doce suena como s (seseo)». «The timetable of an English school» = «scuola di inglese» (interpretación: escuela donde se enseña inglés)."
+}

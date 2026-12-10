@@ -1,0 +1,1406 @@
+{
+ "unit": "a1-u14",
+ "level": "A1",
+ "titleTarget": "¿Cómo es?",
+ "strings": [
+  {
+   "id": "d31a2e54ce",
+   "es": "Describing people",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "¿Cómo es?"
+  },
+  {
+   "id": "f66f7a5daa",
+   "es": "Describe what people are like and what they look like with ser and tener, say how someone feels with estar, and make adjectives agree.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "35bfc9889e",
+   "es": "You can describe what a person is like and what they look like (height, hair, eyes), and say how you or someone else feels right now.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "87607badd2",
+   "es": "Ser or estar · adjectives agree",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "96bec0dc08",
+   "es": "To say what someone is like, use ser: es alto, es simpática, son divertidos. To say how someone is right now, a state that can change, use estar: estoy cansado, está contenta. Hair and eyes go with tener and the article: tiene el pelo largo, tengo los ojos verdes. Adjectives come after the noun and agree with the person: -o for a man, -a for a woman, and -s in the plural (alto, alta, altos, altas); joven is the same for both (plural jóvenes). Muy means very. Watch out for false friends: largo means long (not large) and simpático means friendly (not sympathetic). To ask a friend: ¿cómo eres? (what are you like?) and ¿cómo estás? (how are you right now?). Words: lindo (good-looking, cute) is heard all over Latin America (guapo is common too, especially in Spain and Mexico); moreno means dark-haired (in some countries also dark-skinned); delgado means thin (informally, many people say flaco).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "865c46fe17",
+   "es": "What is your sister like? — She is tall and very friendly.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Cómo es tu hermana? — Es alta y muy simpática."
+  },
+  {
+   "id": "3af27cdabb",
+   "es": "She has long hair and green eyes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tiene el pelo largo y los ojos verdes."
+  },
+  {
+   "id": "82179d5dff",
+   "es": "Today I’m tired, but happy.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Hoy estoy cansado, pero contento."
+  },
+  {
+   "id": "a0e795ae99",
+   "es": "what is he like?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "¿cómo es?"
+  },
+  {
+   "id": "b7be59f684",
+   "es": "what's she like?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "¿cómo es?"
+  },
+  {
+   "id": "6eed5a61ce",
+   "es": "what is she like?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "¿cómo es?"
+  },
+  {
+   "id": "528ec07f96",
+   "es": "what's he like?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "¿cómo es?"
+  },
+  {
+   "id": "cfe811c6d1",
+   "es": "What is your brother like?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Cómo es tu hermano?"
+  },
+  {
+   "id": "dd089927c5",
+   "es": "good-looking",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "lindo"
+  },
+  {
+   "id": "77049f6f88",
+   "es": "pretty",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lindo"
+  },
+  {
+   "id": "17550e2bb9",
+   "es": "cute",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lindo"
+  },
+  {
+   "id": "4623f30b92",
+   "es": "handsome",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lindo"
+  },
+  {
+   "id": "fdaa843885",
+   "es": "Your dog is very cute.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Tu perro es muy lindo."
+  },
+  {
+   "id": "dbba921ce2",
+   "es": "young",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "joven"
+  },
+  {
+   "id": "706fb29488",
+   "es": "My teacher is very young.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi profesora es muy joven."
+  },
+  {
+   "id": "4c448a406d",
+   "es": "friendly",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "simpático"
+  },
+  {
+   "id": "e186022d09",
+   "es": "nice",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "simpático"
+  },
+  {
+   "id": "ff78ffcbba",
+   "es": "Martín is very friendly.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Martín es muy simpático."
+  },
+  {
+   "id": "645dfcb4d1",
+   "es": "serious",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "serio"
+  },
+  {
+   "id": "beb3bbdbd3",
+   "es": "My dad is a bit serious.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi papá es un poco serio."
+  },
+  {
+   "id": "b22d1d8fe5",
+   "es": "funny",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "divertido"
+  },
+  {
+   "id": "00c4285274",
+   "es": "fun",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "divertido"
+  },
+  {
+   "id": "3fe6691629",
+   "es": "My grandmother is very funny.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi abuela es muy divertida."
+  },
+  {
+   "id": "9807eb6ec7",
+   "es": "shy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tímido"
+  },
+  {
+   "id": "254b9704d4",
+   "es": "Sofía is shy.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sofía es tímida."
+  },
+  {
+   "id": "241daf2e75",
+   "es": "tall",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "alto"
+  },
+  {
+   "id": "bfb6339308",
+   "es": "My brother is tall.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi hermano es alto."
+  },
+  {
+   "id": "2fb73b345b",
+   "es": "short, not tall",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bajo"
+  },
+  {
+   "id": "bbd7decfff",
+   "es": "My mom is short.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi mamá es baja."
+  },
+  {
+   "id": "1a0dc227b5",
+   "es": "thin",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "delgado"
+  },
+  {
+   "id": "ebe4136fc8",
+   "es": "slim",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "delgado"
+  },
+  {
+   "id": "41c134ee0e",
+   "es": "Diego is tall and thin.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Diego es alto y delgado."
+  },
+  {
+   "id": "fe499decb3",
+   "es": "the hair",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el pelo"
+  },
+  {
+   "id": "4dc2159bba",
+   "es": "hair",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el pelo"
+  },
+  {
+   "id": "46a0d60340",
+   "es": "I have black hair.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tengo el pelo negro."
+  },
+  {
+   "id": "4001d1cc6a",
+   "es": "the eyes",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "los ojos"
+  },
+  {
+   "id": "d8fe183f5b",
+   "es": "eyes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "los ojos"
+  },
+  {
+   "id": "3177b49c3d",
+   "es": "I have brown eyes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tengo los ojos marrones."
+  },
+  {
+   "id": "f13fb31a54",
+   "es": "blond",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "rubio"
+  },
+  {
+   "id": "d8a2da5ecd",
+   "es": "fair-haired",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rubio"
+  },
+  {
+   "id": "7aa4f5c396",
+   "es": "blonde",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "rubio"
+  },
+  {
+   "id": "d51dfaf9f1",
+   "es": "Camila is blonde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Camila es rubia."
+  },
+  {
+   "id": "e6bd6e61ef",
+   "es": "dark-haired",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "moreno"
+  },
+  {
+   "id": "c8553175b1",
+   "es": "Tomás has dark hair.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tomás es moreno."
+  },
+  {
+   "id": "5b08764c02",
+   "es": "short, not long",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "corto"
+  },
+  {
+   "id": "8e639ecc79",
+   "es": "I have short hair.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tengo el pelo corto."
+  },
+  {
+   "id": "fc66f021c6",
+   "es": "long",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "largo"
+  },
+  {
+   "id": "3aaf45dd07",
+   "es": "Ana has long hair.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ana tiene el pelo largo."
+  },
+  {
+   "id": "4c6a4839f8",
+   "es": "very",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "muy"
+  },
+  {
+   "id": "608ab7c0a4",
+   "es": "My cat is very small.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi gato es muy chico."
+  },
+  {
+   "id": "1f099eac4a",
+   "es": "I am (right now)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "estoy"
+  },
+  {
+   "id": "6ca431c57d",
+   "es": "I’m tired today.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hoy estoy cansada."
+  },
+  {
+   "id": "c405760daf",
+   "es": "tired",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cansado"
+  },
+  {
+   "id": "eaf4448dea",
+   "es": "I’m very tired.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estoy muy cansado."
+  },
+  {
+   "id": "489f719cad",
+   "es": "happy",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "contento"
+  },
+  {
+   "id": "c6aa1595f7",
+   "es": "glad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "contento"
+  },
+  {
+   "id": "54b3a42943",
+   "es": "My mom is very happy.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi mamá está muy contenta."
+  },
+  {
+   "id": "0efd54bae6",
+   "es": "¿Cómo es?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b3469cd4d9",
+   "es": "Ask what someone is like and describe their personality.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1231cf0c0d",
+   "es": "To ask what someone is like, say ¿cómo es? The answer uses ser: es simpático, es divertida. The adjective comes after the verb and changes with the person: -o for a man, -a for a woman. Muy means very. Careful: simpático means friendly, not sympathetic.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ab81038933",
+   "es": "What is your brother like? — He is very friendly.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Cómo es tu hermano? — Es muy simpático."
+  },
+  {
+   "id": "a32cb7f53e",
+   "es": "My sister is funny.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi hermana es divertida."
+  },
+  {
+   "id": "0b0d86aaaa",
+   "es": "You ask what someone is like with ¿cómo es?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0ef732b3ca",
+   "es": "You describe personality with es + adjective, ending in -o or -a.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3cd538a8fa",
+   "es": "What does “simpático” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "54ef64dd93",
+   "es": "My sister is very friendly.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi hermana es muy simpática."
+  },
+  {
+   "id": "584bf37b24",
+   "es": "Hermana is a woman, so the adjective ends in -a: simpática. Simpático is for a man.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "simpática"
+  },
+  {
+   "id": "45d834c40e",
+   "es": "What does “¿cómo es?” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8cfa43df3d",
+   "es": "What is your dad like? — He is serious.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo es tu papá? — Es serio."
+  },
+  {
+   "id": "f650d00b6c",
+   "es": "To ask what someone is like, use ser: ¿cómo es? (to a friend: ¿cómo eres?). ¿Cómo está? asks how someone is right now.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es"
+  },
+  {
+   "id": "49fe9232fa",
+   "es": "My brother is very shy.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi hermano es muy tímido."
+  },
+  {
+   "id": "7b66f0031e",
+   "es": "My mom is very funny.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi mamá es muy divertida."
+  },
+  {
+   "id": "f06b4ac60f",
+   "es": "Say he is very friendly (use «Es muy…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo es tu hermano?"
+  },
+  {
+   "id": "c72e7dd58c",
+   "es": "Alto, bajo, delgado",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "87d9d5cd7a",
+   "es": "Describe what someone looks like: height, build and age.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0e5f55b1ca",
+   "es": "Appearance also goes with ser: es alto (tall), es bajo (short), es delgado (thin), es joven (young). Bajo is only for height; short hair is corto. In conversation you will also hear flaco for thin. Lindo means good-looking, pretty or cute, for people, animals and things; guapo (good-looking) is also common, especially for people. Joven is the same for men and women; the plural is jóvenes. The j in joven sounds like a strong h.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bf882d235b",
+   "es": "My dad is tall and thin.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi papá es alto y delgado."
+  },
+  {
+   "id": "fed41a102c",
+   "es": "My grandparents are short.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mis abuelos son bajos."
+  },
+  {
+   "id": "fa4c84dc67",
+   "es": "You describe height and build with alto, bajo and delgado.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f41eec1396",
+   "es": "You make adjectives plural with -s: altos, bajas, jóvenes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "73bbd0ca58",
+   "es": "What does “alto” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "642ef42b30",
+   "es": "My mom is not tall. She is short.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi mamá no es alta. Es baja."
+  },
+  {
+   "id": "7e19a2c6f9",
+   "es": "The opposite of alta is baja, with -a because mamá is a woman.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "baja"
+  },
+  {
+   "id": "c15b42a2bb",
+   "es": "What does “lindo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d38a106840",
+   "es": "My grandparents are not young.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mis abuelos no son jóvenes."
+  },
+  {
+   "id": "d71f828af4",
+   "es": "Abuelos is plural, so joven becomes jóvenes (with an accent). Altas and delgadas are feminine.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "jóvenes"
+  },
+  {
+   "id": "dd8c15334f",
+   "es": "My brother is tall and thin.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi hermano es alto y delgado."
+  },
+  {
+   "id": "b826ad7562",
+   "es": "Say he is short and young (use «Es…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo es tu papá?"
+  },
+  {
+   "id": "3427a51b4e",
+   "es": "El pelo y los ojos",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "05e39a50be",
+   "es": "Describe someone’s hair and eyes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3eb093dd7e",
+   "es": "For hair and eyes, Spanish uses tener with the article: tiene el pelo largo (she has long hair), tengo los ojos verdes (I have green eyes). The adjective goes after the noun. Careful: largo means long, not large (large is grande). Rubio is blond and moreno is dark-haired (in some countries moreno also describes dark skin). Listen to the difference: pero (but) has a quick tap like the tt in American butter, perro (dog) has a trilled rr, and pelo (hair) has an l.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "954ea14939",
+   "es": "I have dark hair, but my brother is blond.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Soy morena, pero mi hermano es rubio."
+  },
+  {
+   "id": "ad352b8504",
+   "es": "You describe hair and eyes with tener: tiene el pelo corto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b1e61781ad",
+   "es": "You know that largo means long and you can hear pero, perro and pelo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "387b89f9de",
+   "es": "What does “el pelo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1390bee8bf",
+   "es": "Pelo is masculine, so largo (not larga). Largo means long; grande means big.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "largo"
+  },
+  {
+   "id": "e1aeb6692b",
+   "es": "Pero has a single quick r, perro has a trilled rr and pelo has an l.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pero"
+  },
+  {
+   "id": "3e69ed3340",
+   "es": "I have green eyes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tengo los ojos verdes."
+  },
+  {
+   "id": "2d0bd14a73",
+   "es": "Ojos is masculine plural: los ojos. In Spanish you say “I have the eyes green”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "los"
+  },
+  {
+   "id": "c5e511af7c",
+   "es": "What does “rubio” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d7315ef6b4",
+   "es": "My sister has blue eyes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi hermana tiene los ojos azules."
+  },
+  {
+   "id": "4e0c031d5a",
+   "es": "He is dark-haired, but his brother is blond.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Él es moreno, pero su hermano es rubio."
+  },
+  {
+   "id": "b2448f5ee3",
+   "es": "Say you have short black hair (start with «Tengo el pelo…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo es tu pelo?"
+  },
+  {
+   "id": "ddf70eb6ed",
+   "es": "Estoy cansado",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1f5c99e706",
+   "es": "Say how you and others feel right now, and choose between ser and estar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "736f0f3ce0",
+   "es": "Ser describes what someone is like (es serio, es divertida). Estar describes how someone is right now, a state that can change: estoy cansado (I’m tired), está contenta (she’s happy). With tú: estás (¿cómo estás?); plural: estamos (we), están (they, ustedes). So Martín es serio means he is a serious person, but hoy está contento means he is happy today.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fb2bebf056",
+   "es": "I’m very tired today.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Hoy estoy muy cansada."
+  },
+  {
+   "id": "1eb3cd59c9",
+   "es": "Martín is a serious person, but today he’s happy.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Martín es serio, pero hoy está contento."
+  },
+  {
+   "id": "a949abd94b",
+   "es": "You say how you feel with estoy: estoy cansado, estoy contenta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "22596e1e8a",
+   "es": "You use ser for what someone is like and estar for how they are now.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d8419b85a6",
+   "es": "What does “cansado” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8451d945ed",
+   "es": "Being tired is a state that changes: estar (estoy). Soy is for what you are like.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "estoy"
+  },
+  {
+   "id": "addb35f0e1",
+   "es": "My brother is very friendly.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi hermano es muy simpático."
+  },
+  {
+   "id": "5d76b2679a",
+   "es": "Being friendly is part of who he is, so you use ser: es simpático.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es"
+  },
+  {
+   "id": "1211cafb5f",
+   "es": "How are you today? — I’m tired.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo estás hoy? — Estoy cansada."
+  },
+  {
+   "id": "676b57f413",
+   "es": "To ask a friend how they feel today, use estar with tú: ¿cómo estás? ¿Cómo eres? would ask what they are like.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "estás"
+  },
+  {
+   "id": "a03c16411e",
+   "es": "Sofía and Martín chat in a café about Martín’s sister.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u14-hermana"
+  },
+  {
+   "id": "26161880f7",
+   "es": "How does Martín feel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u14-hermana"
+  },
+  {
+   "id": "1ba8fc20d5",
+   "es": "Very tired, but happy",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u14-hermana"
+  },
+  {
+   "id": "3abade1c24",
+   "es": "Very happy and not tired",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c173da2c2a",
+   "es": "Serious",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b71b1c6ff5",
+   "es": "Shy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4605aeafdc",
+   "es": "Martín says “Estoy muy cansado, pero contento”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u14-hermana"
+  },
+  {
+   "id": "38a04977b3",
+   "es": "What is Martín’s sister like?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u14-hermana"
+  },
+  {
+   "id": "d5abf92bfc",
+   "es": "Very funny and friendly",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u14-hermana"
+  },
+  {
+   "id": "c524203ec7",
+   "es": "Very serious",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56e0fdf583",
+   "es": "Shy and serious",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f577ce8d5",
+   "es": "Sofía asks “¿Es seria?” and Martín answers “No, para nada. Es muy divertida y simpática”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u14-hermana"
+  },
+  {
+   "id": "ee445164b6",
+   "es": "We are very tired today.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Hoy estamos muy cansados."
+  },
+  {
+   "id": "62f9a58e35",
+   "es": "Say you are very happy (use «Estoy…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo estás hoy?"
+  },
+  {
+   "id": "996d2f9763",
+   "es": "¿Cómo es tu familia?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3c4d8324bf",
+   "es": "Understand and give short descriptions of people.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "17e43a0259",
+   "es": "Put it all together: ser for what people are like and what they look like, tener for hair and eyes, and estar for how they feel. Remember that adjectives agree with the person: mi hermana es alta y rubia, mis padres son simpáticos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5bd3b2d4c7",
+   "es": "My sister is tall and blonde.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi hermana es alta y rubia."
+  },
+  {
+   "id": "964b59e213",
+   "es": "My parents are very friendly.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mis padres son muy simpáticos."
+  },
+  {
+   "id": "811c024763",
+   "es": "You understand a short description of a person in a message.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "27c6873010",
+   "es": "You describe someone with ser, tener and estar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "944db8bf90",
+   "es": "Lucía sends a message to her friend Ana before they meet.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u14-mensaje"
+  },
+  {
+   "id": "7cdd710174",
+   "es": "What does Diego look like?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u14-mensaje"
+  },
+  {
+   "id": "c6451a5bd7",
+   "es": "Tall and dark-haired",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u14-mensaje"
+  },
+  {
+   "id": "929b3fe842",
+   "es": "Short and blond",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c9d7523940",
+   "es": "Tall and blond",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e870d170f",
+   "es": "Short and dark-haired",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "54cd3cfd30",
+   "es": "Lucía writes “Diego es alto y moreno”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u14-mensaje"
+  },
+  {
+   "id": "be3481a325",
+   "es": "What color are Diego’s eyes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u14-mensaje"
+  },
+  {
+   "id": "18f2855928",
+   "es": "Brown",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aab3eee8c1",
+   "es": "Lucía writes “Tiene el pelo corto y los ojos verdes”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u14-mensaje"
+  },
+  {
+   "id": "8a244686e7",
+   "es": "What is Diego like?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u14-mensaje"
+  },
+  {
+   "id": "0de73518b9",
+   "es": "Very friendly, but a little shy",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u14-mensaje"
+  },
+  {
+   "id": "a3b18b5190",
+   "es": "Funny and not at all shy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "937ce35103",
+   "es": "Tired and serious",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e8f24d495",
+   "es": "Lucía writes “Es muy simpático, pero un poco tímido”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u14-mensaje"
+  },
+  {
+   "id": "d042c82f67",
+   "es": "What is Martín’s sister’s hair like?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u14-hermana"
+  },
+  {
+   "id": "48d46f97ab",
+   "es": "Long and blond",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u14-hermana"
+  },
+  {
+   "id": "9708b5e576",
+   "es": "Long and dark",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27a1055741",
+   "es": "Short and dark",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4a441b74a0",
+   "es": "Martín says “Es alta y rubia. Tiene el pelo largo”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u14-hermana"
+  },
+  {
+   "id": "c7c64d5371",
+   "es": "My sisters are very funny.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mis hermanas son muy divertidas."
+  },
+  {
+   "id": "3228a97df1",
+   "es": "Hermanas is feminine plural, so the adjective ends in -as: divertidas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "divertidas"
+  },
+  {
+   "id": "402cc68235",
+   "es": "Valentina has long blond hair.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Valentina tiene el pelo largo y rubio."
+  },
+  {
+   "id": "1220c57fce",
+   "es": "Hair goes with tener: tiene el pelo largo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tiene"
+  },
+  {
+   "id": "29519534ce",
+   "es": "My grandmother is short and very friendly.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi abuela es baja y muy simpática."
+  },
+  {
+   "id": "1e0fa4efde",
+   "es": "Say she is tall and has long hair (use «Es alta y tiene…»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo es tu amiga?"
+  },
+  {
+   "id": "6d01168f44",
+   "es": "Describe someone",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "2131d34e88",
+   "es": "Describe a friend or someone in your family: what they look like and what they are like. Say how they are today with estar.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "6818041c1c",
+   "es": "You describe with es + adjective (es alto, es simpática…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "052d467f23",
+   "es": "You mention hair or eyes (tiene el pelo… / los ojos…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "39fd13085a",
+   "es": "I use ser for what someone is like and estar for how they are now.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "10ed58cac6",
+   "es": "Adjectives agree: alto, alta, altos.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u14-hermana": {
+   "setting": "Sofía and Martín chat in a café about Martín’s sister.",
+   "lines": [
+    "Sofía: ¿Cómo es tu hermana, Martín?",
+    "Martín: Es alta y rubia. Tiene el pelo largo.",
+    "Sofía: ¿Es seria?",
+    "Martín: No, para nada. Es muy divertida y simpática.",
+    "Sofía: ¿Y tú? ¿Cómo estás?",
+    "Martín: Estoy muy cansado, pero contento."
+   ]
+  },
+  "es.stim.a1-u14-mensaje": {
+   "setting": "Lucía sends a message to her friend Ana before they meet.",
+   "lines": [
+    "¡Hola, Ana!",
+    "Hoy voy a la facultad con mi hermano Diego.",
+    "Diego es alto y moreno.",
+    "Tiene el pelo corto y los ojos verdes.",
+    "Es muy simpático, pero un poco tímido.",
+    "Hasta luego, Lucía"
+   ]
+  }
+ }
+}

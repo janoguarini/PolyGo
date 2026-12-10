@@ -11,6 +11,7 @@ import {
 } from './en-support';
 import { bankSentence, WORD_RUSH_BANKS, WORD_RUSH_LANGUAGES, type WordRushLanguage } from './index';
 import { ES_WORD_RUSH_SUPPORT_FR } from './es-support';
+import { ES_WORD_RUSH_SUPPORT_IT } from './es-support-it';
 import { ES_WORD_RUSH_SUPPORT_PT } from './es-support-pt';
 
 const HAN = /\p{Script=Han}/u;
@@ -275,6 +276,12 @@ const ES_SUPPORT = {
     who: 'lusófonos (es-from-pt)',
     name: 'portugués',
   },
+  it: {
+    map: ES_WORD_RUSH_SUPPORT_IT,
+    file: 'es-support-it.ts',
+    who: 'italohablantes (es-from-it)',
+    name: 'italiano',
+  },
 } as const;
 
 /**
@@ -283,7 +290,7 @@ const ES_SUPPORT = {
  */
 export const esWordRushFrenchSql = () => esWordRushSupportSql('fr');
 
-/** Lo mismo con la consigna en otro idioma de apoyo del español (es-from-fr, es-from-pt). */
+/** Lo mismo con la consigna en otro idioma de apoyo del español (es-from-fr, es-from-pt, es-from-it). */
 export function esWordRushSupportSql(source: keyof typeof ES_SUPPORT): string {
   const { map, file, who, name } = ES_SUPPORT[source];
   const known = new Set(WORD_RUSH_BANKS.es.sentences.map((s) => s.id));

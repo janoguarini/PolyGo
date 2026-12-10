@@ -429,3 +429,34 @@ portugués de Brasil.
   (6feb921804) la opción correcta «La tarea de japonés en su casa.» no tiene verbo; varios diálogos
   hablan del español (スペイン語) y a un brasileño le quedaría mejor ポルトガル語; B1 U12 (a7a356679b)
   falta el 「？」 final.
+
+## 8. Cursos para italohablantes: español (es-from-it)
+
+Estado (2026-12-10): **listo en local**, oculto, nada aplicado en producción. El curso de español de
+siempre (apoyo en inglés) con la capa de apoyo en **italiano**: mismo mecanismo que es-fr y es-pt.
+
+- Clave `es-it` en `content/from-en/namespaces.ts`: destino `es`, espacio de ids `esi`, apoyo `it` (el
+  tipo `support` admite `'it'` en namespaces.ts y shared/languages.ts). Consignas en italiano
+  (`content/en-src/texts.ts`: «Traduci in spagnolo», «Rispondi in spagnolo»; los títulos son los de eit,
+  ahora `IT_PATH`). Restos de inglés: `ENGLISH_IT` (sin «in», que es italiano). Notas de quién habla:
+  «(detto da un uomo / una donna)».
+- Catálogo `content/from-en/catalog/es-it/` (7.649 textos, el de es-fr) y traducciones
+  `content/from-en/es-it/`, según `content/from-en/BRIEF_ES_IT.md` (tu/Lei/voi = tú/usted/ustedes;
+  ser/estar = «essere»; haber siempre en los compuestos y sin concordancia; *creo que* + indicativo;
+  *cuando* + subjuntivo; falsos amigos: salir/salire, largo/lungo, todavía/tuttavia, burro…).
+- Alta: `supabase/migrations/20270328120000_es_from_it_course.sql` (prefijo esi, posición 30; requiere
+  20270327120000). Carga: `20270328120100_es_from_it.sql` (41 unidades · 470 lecciones · 737 palabras
+  · 4.091 ejercicios, sin publicar). Publicación: `supabase/pending/20270328120200_publish_es_from_it.sql`.
+- Ranked: `content/ranked-bank/es/support-it.ts` (974 textos) y `content/word-rush/es-support-it.ts`
+  (132 frases); cargas en `supabase/pending/20270328120300_word_rush_es_it.sql` y
+  `20270328120400_ranked_bank_es_it.sql` (el banco entero; sólo cambian las filas del español).
+- App: `es-from-it` oculto en shared/courses.ts (`ITALIAN_NAMES`: `courseLanguageConfig` le da apoyo en
+  italiano); escritura en `content/from-en/generated/writing-es-it.ts` (39 tareas); nivelación `es-it`.
+- Pruebas: `content/__tests__/fromIt.test.ts`, `supabase/tests/fromEnContent.test.mjs`.
+- Para la revisión nativa (en `notes` de cada unidad): colores sueltos en masculino aunque una pregunta
+  hable de «la chiave» (a1-u05); profesiones femeninas en italiano «ingegnere/medico/avvocato» (a1-u13);
+  *enfrente de* = «davanti a» («di fronte a» aceptada); *el título* = «la laurea»; ejercicios con
+  «(usa ir a)», «(pretérito indefinido)» y «(pretérito perfecto)» donde el italiano llevaría a otro
+  tiempo; «Studio spagnolo da due anni» (b1-u02) admite también *desde hace*.
+- Visto en el catálogo (igual que es-fr y es-pt): a2-u11 4b6b011109 da «the girlfriend» como traducción
+  aceptada de *el novio*.

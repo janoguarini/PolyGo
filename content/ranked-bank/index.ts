@@ -46,6 +46,7 @@ import {
   type RankedBankLevel,
 } from './types';
 import { ES_BANK_FR } from './es/support-fr';
+import { ES_BANK_IT } from './es/support-it';
 import { ES_BANK_PT } from './es/support-pt';
 import { FR_BANK_EN } from './fr/support-en';
 import { FR_BANK_PT } from './fr/support-pt';
@@ -87,7 +88,7 @@ const ROW_SOURCES: Record<RankedBankLanguage, readonly string[]> = {
  */
 const EXTRA_SUPPORT: Record<RankedBankLanguage, Readonly<Record<string, BankSupport>>> = {
   en: {},
-  es: { fr: ES_BANK_FR, pt: ES_BANK_PT },
+  es: { fr: ES_BANK_FR, pt: ES_BANK_PT, it: ES_BANK_IT },
   fr: { en: FR_BANK_EN, pt: FR_BANK_PT },
   it: { en: IT_BANK_EN, fr: IT_BANK_FR, pt: IT_BANK_PT },
   pt: { en: PT_BANK_EN, fr: PT_BANK_FR },

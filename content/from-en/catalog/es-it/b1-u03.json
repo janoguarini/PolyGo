@@ -1,0 +1,1746 @@
+{
+ "unit": "b1-u03",
+ "level": "B1",
+ "titleTarget": "Anécdotas",
+ "strings": [
+  {
+   "id": "a48284d556",
+   "es": "Anecdotes",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Anécdotas"
+  },
+  {
+   "id": "b81367086e",
+   "es": "Tell an anecdote in order: set the scene with the imperfect, tell the events with the preterite, say what had already happened with había + participle, link the story with en ese momento, en cuanto, por fin and al final, and react to other people’s stories.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "45213cc66a",
+   "es": "You can tell a short anecdote in the right order, say what had already happened before something else, and react to someone else’s story (¡Qué susto!, ¡No me digas!).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "7313ebf096",
+   "es": "The pluperfect (había + participle) · telling a story · story connectors",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "41c1d0aedc",
+   "es": "The pluperfect tells what had already happened before another moment in the past. It is the imperfect of haber + a participle: había, habías, había, habíamos, habían + -ado (-ar verbs: olvidado) or -ido (-er / -ir verbs: salido). The irregular participles are the ones you know from the present perfect: hecho, visto, dicho, escrito, vuelto, puesto, abierto, roto. Ya often goes with it: cuando llegué, el tren ya había salido (it left before I arrived). Compare: cuando llegué, el tren salió (it left at that moment). Había is never separated from the participle, and object pronouns go before había: lo había dejado, me había equivocado. In a story, the imperfect sets the scene (estaba cansada, había mucha gente), the preterite moves the story forward (me dormí, volví) and the pluperfect goes back to something earlier. To order the events use primero, luego, de repente (suddenly), en ese momento (at that moment), en cuanto (as soon as: en cuanto llegué, llamé), por fin (at last, with relief after waiting) and al final (in the end, how things turned out). Several story verbs take a reflexive pronoun: darse cuenta de que (to realize: me di cuenta, se dio cuenta; dar has no accents in the preterite: di, dio), equivocarse (to make a mistake: me equivoqué, with c → qu before e) and reírse (to laugh: me reí, nos reímos; él / ella se rio, written without an accent since 2010, although you will often see rió).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "a7f3b81ca0",
+   "es": "When I got to the station, the train had already left.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Cuando llegué a la estación, el tren ya había salido."
+  },
+  {
+   "id": "b1ec7057d9",
+   "es": "I was on the subway and suddenly I realized I had forgotten my phone.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estaba en el metro y, de repente, me di cuenta de que había olvidado el celular."
+  },
+  {
+   "id": "0c3b4b9cbc",
+   "es": "In the end, we all laughed a lot.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Al final, todos nos reímos mucho."
+  },
+  {
+   "id": "4f6cad53cf",
+   "es": "anecdote",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la anécdota"
+  },
+  {
+   "id": "d187ee9750",
+   "es": "the anecdote",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la anécdota"
+  },
+  {
+   "id": "d5bd94242f",
+   "es": "My grandfather always tells anecdotes about his town.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi abuelo siempre cuenta anécdotas de su pueblo."
+  },
+  {
+   "id": "710a4dcef8",
+   "es": "to tell",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "contar"
+  },
+  {
+   "id": "4f2fc0f833",
+   "es": "to count",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "contar"
+  },
+  {
+   "id": "3f0b02215c",
+   "es": "Will you tell me what happened?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Me cuentas qué pasó?"
+  },
+  {
+   "id": "c478361e68",
+   "es": "story",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la historia"
+  },
+  {
+   "id": "e95030f3ea",
+   "es": "the story",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la historia"
+  },
+  {
+   "id": "259aa8ef98",
+   "es": "history",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la historia"
+  },
+  {
+   "id": "d8be010c9d",
+   "es": "It’s a very funny story.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Es una historia muy divertida."
+  },
+  {
+   "id": "ff29ae3311",
+   "es": "to forget",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "olvidar"
+  },
+  {
+   "id": "160b4f1d40",
+   "es": "I don’t want to forget this day.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No quiero olvidar este día."
+  },
+  {
+   "id": "637cb7adfb",
+   "es": "I had forgotten",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "había olvidado"
+  },
+  {
+   "id": "1916710832",
+   "es": "he had forgotten",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "había olvidado"
+  },
+  {
+   "id": "eb77e3eca0",
+   "es": "she had forgotten",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "había olvidado"
+  },
+  {
+   "id": "d8dfeda60f",
+   "es": "I had forgotten my keys at home.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Había olvidado las llaves en casa."
+  },
+  {
+   "id": "f0cf058988",
+   "es": "had left",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "había salido"
+  },
+  {
+   "id": "b182979d75",
+   "es": "had gone out",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "había salido"
+  },
+  {
+   "id": "9e1d6699eb",
+   "es": "When I arrived, the train had already left.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Cuando llegué, el tren ya había salido."
+  },
+  {
+   "id": "31af9f75e6",
+   "es": "to realize",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "darse cuenta"
+  },
+  {
+   "id": "e185db7d6b",
+   "es": "to notice",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "darse cuenta"
+  },
+  {
+   "id": "489127c7af",
+   "es": "I realized that it was very late.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Me di cuenta de que era muy tarde."
+  },
+  {
+   "id": "ac071d931a",
+   "es": "at that moment",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "en ese momento"
+  },
+  {
+   "id": "9d69540438",
+   "es": "At that moment, the police arrived.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "En ese momento, llegó la policía."
+  },
+  {
+   "id": "a4859c6798",
+   "es": "finally (at last)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "por fin"
+  },
+  {
+   "id": "4ea4a97a60",
+   "es": "at last",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "por fin"
+  },
+  {
+   "id": "205c3e16c6",
+   "es": "finally",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "por fin"
+  },
+  {
+   "id": "76640bea06",
+   "es": "The bus finally arrived!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "¡Por fin llegó el autobús!"
+  },
+  {
+   "id": "2540c4858f",
+   "es": "in the end",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "al final"
+  },
+  {
+   "id": "02cf6e16db",
+   "es": "In the end, everything turned out fine.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Al final, todo salió bien."
+  },
+  {
+   "id": "959be42f38",
+   "es": "as soon as",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "en cuanto"
+  },
+  {
+   "id": "e78bf48051",
+   "es": "As soon as I got home, I called my mom.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "En cuanto llegué a casa, llamé a mi mamá."
+  },
+  {
+   "id": "561b5bfaf0",
+   "es": "to make a mistake",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "equivocarse"
+  },
+  {
+   "id": "ab6bab0bee",
+   "es": "to be wrong",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "equivocarse"
+  },
+  {
+   "id": "a6202fd0ae",
+   "es": "Sorry, I got the wrong number.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Perdón, me equivoqué de número."
+  },
+  {
+   "id": "9629eabc7a",
+   "es": "scare, fright",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el susto"
+  },
+  {
+   "id": "ad4c527da5",
+   "es": "scare",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el susto"
+  },
+  {
+   "id": "4c3cc494be",
+   "es": "fright",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el susto"
+  },
+  {
+   "id": "2a77821988",
+   "es": "What a scare! I thought there was someone in the house.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¡Qué susto! Pensé que había alguien en la casa."
+  },
+  {
+   "id": "84087b3884",
+   "es": "to laugh",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "reírse"
+  },
+  {
+   "id": "1ba948944d",
+   "es": "We laughed a lot at the movie.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Nos reímos mucho con la película."
+  },
+  {
+   "id": "0832c0adf0",
+   "es": "surprise",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la sorpresa"
+  },
+  {
+   "id": "6afcf78901",
+   "es": "the surprise",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la sorpresa"
+  },
+  {
+   "id": "a6efef89ac",
+   "es": "The party was a surprise for my dad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La fiesta fue una sorpresa para mi papá."
+  },
+  {
+   "id": "8789bd4f9c",
+   "es": "it happened to me",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "me pasó"
+  },
+  {
+   "id": "ce15a140cd",
+   "es": "This happened to me last year in Lima.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Esto me pasó el año pasado en Lima."
+  },
+  {
+   "id": "f12e1aedc4",
+   "es": "embarrassed",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "avergonzado"
+  },
+  {
+   "id": "ab05a39629",
+   "es": "I was very embarrassed because I arrived late.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estaba muy avergonzada porque llegué tarde."
+  },
+  {
+   "id": "e037009a10",
+   "es": "¿Qué te pasó?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6721ee77fc",
+   "es": "Ask someone what happened, start telling a story and react to it.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "10c073ea9b",
+   "es": "An anécdota is a short, real story, usually funny or surprising; la historia is any story (and also history). Contar (to tell) changes o to ue: cuento, cuentas, cuenta, contamos, cuentan. To invite someone to tell you a story say ¿Me cuentas? or cuéntame (tell me), and to start one say te cuento… (let me tell you). Pasar works with me, te, le: ¿Qué te pasó? (What happened to you?), me pasó algo increíble. Remember the two past tenses of a story: the imperfect for the scene (era de noche, llovía) and the preterite for what happened (me pasó, vi). People react with ¡Qué…! + noun: ¡Qué susto! (What a scare!), ¡Qué sorpresa! (What a surprise!), ¡Qué historia!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "194b0c8a5e",
+   "es": "What happened to you? — Let me tell you: something very funny happened to me.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Qué te pasó? — Te cuento: me pasó algo muy divertido."
+  },
+  {
+   "id": "fcd1a28b29",
+   "es": "What a scare! And what did you do?",
+   "kinds": [
+    "example"
+   ],
+   "target": "¡Qué susto! ¿Y qué hiciste?"
+  },
+  {
+   "id": "d18ecbe51e",
+   "es": "You ask ¿Qué te pasó? and start a story with te cuento… or me pasó…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "63eb744201",
+   "es": "You react to a story with ¡Qué susto!, ¡Qué sorpresa! or ¡Qué historia!",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d720bf9979",
+   "es": "What does “la anécdota” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a2fa4cfad0",
+   "es": "joke",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "751f10faa0",
+   "es": "piece of news",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02c9744768",
+   "es": "advice",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3bf737a340",
+   "es": "What does “me pasó” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c786acd6b7",
+   "es": "I passed it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7d91b81ca",
+   "es": "I missed it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "be4131511c",
+   "es": "it hurt me",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a18f097364",
+   "es": "Hey, will you tell me what happened to you yesterday?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Oye, ¿me cuentas qué te pasó ayer?"
+  },
+  {
+   "id": "ed7c19faf9",
+   "es": "Contar changes o to ue in the present: cuento, cuentas, cuenta (but contamos). Te pasó shows we are talking to tú, so the verb is cuentas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cuentas"
+  },
+  {
+   "id": "d67fc04aff",
+   "es": "Something very funny happened to me at work yesterday.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ayer me pasó algo muy divertido en el trabajo."
+  },
+  {
+   "id": "0494282878",
+   "es": "Ayer marks a finished event, so we use the preterite: me pasó. The subject is algo (something), so the verb is in the él / ella form.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pasó"
+  },
+  {
+   "id": "121a54c439",
+   "es": "It was night and it was raining a lot when I got home.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Era de noche y llovía mucho cuando llegué a casa."
+  },
+  {
+   "id": "76f226ac07",
+   "es": "The weather and the time are the scene of the story, so they go in the imperfect: era de noche, llovía. What happens next goes in the preterite: llegué.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "llovía"
+  },
+  {
+   "id": "daf2e02961",
+   "es": "My grandfather always tells funny stories.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi abuelo siempre cuenta historias divertidas."
+  },
+  {
+   "id": "25d8e8d21c",
+   "es": "It was a very funny story.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Fue una historia muy divertida."
+  },
+  {
+   "id": "ee2a7dca17",
+   "es": "Say that something very funny happened to you (use «me pasó»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué te pasó? Estás muy contento."
+  },
+  {
+   "id": "c31b76975b",
+   "es": "Ya había salido",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "adb151782b",
+   "es": "Say what had already happened before another moment in the past.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b6ec820fd8",
+   "es": "To go back to something that happened before another past moment, use the pluperfect: había + participle. Había is the same word as in había mucha gente, and its h is silent: a-BÍ-a. The forms are había, habías, había, habíamos, habían, and the participle never changes: había olvidado, habían salido. The d of -ado / -ido is soft, almost like the th of this. Ya (already) usually goes before había: cuando llegué, el tren ya había salido. Darse cuenta de que means to realize: me di cuenta, te diste cuenta, se dio cuenta. Dar has no written accents in the preterite (di, dio).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d15b0eb56d",
+   "es": "I realized that I had forgotten my keys.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Me di cuenta de que había olvidado las llaves."
+  },
+  {
+   "id": "5811116754",
+   "es": "You say what had already happened with había + participle (había salido, había olvidado).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2ed54c3e36",
+   "es": "You say what you realized with me di cuenta de que…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9f64208ef8",
+   "es": "What does “había salido” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7c61367059",
+   "es": "has left",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb2c3497be",
+   "es": "was leaving",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7fad935be",
+   "es": "will leave",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "88e97f05e1",
+   "es": "Something that happened before another past moment (cuando llegué) takes the pluperfect: había + participle. Spanish uses haber, never tener, to build these tenses.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "había"
+  },
+  {
+   "id": "5147d9d11a",
+   "es": "Darse cuenta uses dar: me di cuenta (I), se dio cuenta (he / she). Dije is from decir and hice from hacer.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "di"
+  },
+  {
+   "id": "fa8a65116f",
+   "es": "Two coworkers in Lima, Patricia and Jorge, talk during a coffee break.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u3-susto"
+  },
+  {
+   "id": "4d8ca8e59c",
+   "es": "Patricia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u3-susto"
+  },
+  {
+   "id": "6411c27110",
+   "es": "Jorge",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u3-susto"
+  },
+  {
+   "id": "9f5a12f1c8",
+   "es": "Why was Patricia alone at home?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u3-susto"
+  },
+  {
+   "id": "33afe21545",
+   "es": "Her husband had gone out with some friends",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u3-susto"
+  },
+  {
+   "id": "dada19b0f6",
+   "es": "Her husband was working late",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "183fa2f4f0",
+   "es": "Her family was on a trip",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "40a851676b",
+   "es": "She had just moved to Lima",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8fed8e4e86",
+   "es": "Patricia says “mi esposo había salido con unos amigos”: había salido tells what had happened before the story started.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u3-susto"
+  },
+  {
+   "id": "be7da00244",
+   "es": "What made the noise in the kitchen?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u3-susto"
+  },
+  {
+   "id": "50d8ece1ec",
+   "es": "The neighbor’s cat",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u3-susto"
+  },
+  {
+   "id": "f8514eb7bb",
+   "es": "Her husband",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "728995cd20",
+   "es": "A thief",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "adfd45e208",
+   "es": "The TV",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a70508bff3",
+   "es": "Patricia says “me di cuenta de que era el gato del vecino”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u3-susto"
+  },
+  {
+   "id": "3c45050778",
+   "es": "I had forgotten my passport.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Había olvidado el pasaporte."
+  },
+  {
+   "id": "7493e90871",
+   "es": "Say that when you arrived, the train had already left (use «ya había salido»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Por qué no tomaste el tren de las ocho?"
+  },
+  {
+   "id": "75ba874f22",
+   "es": "En ese momento",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "51e3ad205e",
+   "es": "Put the events of a story in order with connectors.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a796cf726b",
+   "es": "Connectors make a story easy to follow. Primero, luego and después put events in order; de repente (suddenly) and en ese momento (at that moment) introduce the key event; en cuanto (as soon as) + a past verb says that one thing happened right after another: en cuanto llegué, llamé. Por fin (at last) shows relief after waiting or trying: ¡Por fin llegó el autobús! Al final (in the end) says how things turned out: al final, todo salió bien. With de, al final de means at the end of: al final de la línea, al final de la calle.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "469ca337b5",
+   "es": "You order a story with luego, de repente, en ese momento and en cuanto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b54e263745",
+   "es": "You say how it ended with por fin (at last) and al final (in the end).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "96529b01d2",
+   "es": "What does “por fin” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4f7336fe89",
+   "es": "The sentence has two verbs (llegué, llamé), so it needs a word that links them: en cuanto (as soon as). Por fin, al final and de repente go with a single event.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "En cuanto"
+  },
+  {
+   "id": "40ecbe8692",
+   "es": "I took the wrong train and arrived late, but in the end everything turned out fine.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tomé el tren equivocado y llegué tarde, pero al final todo salió bien."
+  },
+  {
+   "id": "016449b6cb",
+   "es": "Al final (in the end) tells how the story turned out. En cuanto and mientras need another verb after them.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "al final"
+  },
+  {
+   "id": "de0d1852c3",
+   "es": "Daniela arrives late to meet her friend Rodrigo in Mexico City and tells him what happened on the subway.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u3-metro"
+  },
+  {
+   "id": "0c33920453",
+   "es": "Daniela",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u3-metro"
+  },
+  {
+   "id": "5edf8cc566",
+   "es": "Why did Daniela miss her station?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u3-metro"
+  },
+  {
+   "id": "ef2c4cb2ff",
+   "es": "She fell asleep as soon as she sat down",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u3-metro"
+  },
+  {
+   "id": "403e6b62bf",
+   "es": "The train didn’t stop there",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5de0a30fec",
+   "es": "She was reading on her phone",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "31edf0200f",
+   "es": "She took the wrong line",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "106336fc68",
+   "es": "Daniela says “En cuanto me senté, me dormí”, and when she woke up “el tren ya había salido de mi estación”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u3-metro"
+  },
+  {
+   "id": "c78514dd4f",
+   "es": "What did Daniela realize on the train back?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u3-metro"
+  },
+  {
+   "id": "d5a46ef5d7",
+   "es": "She had left her phone on the seat",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u3-metro"
+  },
+  {
+   "id": "9060d4f122",
+   "es": "She had lost her wallet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "01c81e2c97",
+   "es": "She was on the wrong train again",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c93fb359e2",
+   "es": "She had no ticket",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b94a52d07c",
+   "es": "She says “En ese momento me di cuenta de que había olvidado el celular en el asiento”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u3-metro"
+  },
+  {
+   "id": "4a4223ab09",
+   "es": "At that moment I realized that it was very late.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "En ese momento me di cuenta de que era muy tarde."
+  },
+  {
+   "id": "b02aa1a2fb",
+   "es": "Say that as soon as you got home, you called your mom (use «en cuanto»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué hiciste en cuanto llegaste a casa?"
+  },
+  {
+   "id": "a0e72191f2",
+   "es": "Me equivoqué",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "350e37b1a6",
+   "es": "Talk about mistakes and embarrassing moments, and say who laughed.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "051baadfe8",
+   "es": "Equivocarse (to make a mistake, to be wrong) and reírse (to laugh) take a reflexive pronoun: me equivoqué, te equivocaste, se equivocó; me reí, te reíste, nos reímos. In the yo form, c becomes qu before e: equivoqué (like busqué). Equivocarse de + noun means to get the wrong one: me equivoqué de número, de autobús, de día. Reírse de means to laugh at or about something. The accent on the í of reí and reímos keeps the two vowels in separate syllables: re-Í-mos. Avergonzado (avergonzada for a woman) means embarrassed. Careful: embarazada means pregnant!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6ee0b46069",
+   "es": "I was very embarrassed, but in the end we laughed a lot.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estaba muy avergonzada, pero al final nos reímos mucho."
+  },
+  {
+   "id": "9e204af341",
+   "es": "You say you made a mistake with me equivoqué (de…).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "177a279fb0",
+   "es": "You say how you felt with avergonzado / avergonzada and who laughed with reírse.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7393d62424",
+   "es": "What does “avergonzado” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "376be72e38",
+   "es": "pregnant",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a96f19607",
+   "es": "angry",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60e6aa4ad2",
+   "es": "bored",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df6f30204f",
+   "es": "What does “equivocarse” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7d7294fc30",
+   "es": "to get lost",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "addb477db5",
+   "es": "to fall asleep",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "511e39b694",
+   "es": "to complain",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "8fcc867c0f",
+   "es": "With me (I), the preterite is equivoqué: c becomes qu before e. Equivocó is the él / ella form.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "equivoqué"
+  },
+  {
+   "id": "de2c1f3b68",
+   "es": "Nos goes with nosotros: nos reímos. Reí is “I laughed” (me reí) and reíste is “you laughed” (te reíste).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "reímos"
+  },
+  {
+   "id": "4a355726a4",
+   "es": "Valeria writes to her friend Camila the day after an embarrassing moment.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u3-mensaje"
+  },
+  {
+   "id": "3723ac3402",
+   "es": "Who did Valeria think the young man was?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u3-mensaje"
+  },
+  {
+   "id": "22cbcaa238",
+   "es": "Her neighbor Andrés",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u3-mensaje"
+  },
+  {
+   "id": "ad781dee5e",
+   "es": "A coworker",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "730a650b31",
+   "es": "A famous actor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5665629a2e",
+   "es": "Valeria writes “Pensé que era mi vecino Andrés”, and later “me di cuenta de que me había equivocado”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u3-mensaje"
+  },
+  {
+   "id": "e7651b4bed",
+   "es": "How did the story end?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u3-mensaje"
+  },
+  {
+   "id": "d0f4bc5db3",
+   "es": "They both laughed about it",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u3-mensaje"
+  },
+  {
+   "id": "c27e4a4d21",
+   "es": "Valeria left the café quickly",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa7b5db58a",
+   "es": "The young man got angry",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ec5ff3858",
+   "es": "Andrés arrived at the café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5f44ea83a",
+   "es": "She writes “él fue muy simpático y al final nos reímos mucho”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u3-mensaje"
+  },
+  {
+   "id": "a67f518a57",
+   "es": "In the end, we laughed a lot about the story.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Al final nos reímos mucho de la historia."
+  },
+  {
+   "id": "b9198a22ae",
+   "es": "I was very embarrassed.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Estaba muy avergonzado."
+  },
+  {
+   "id": "6e112af5b3",
+   "es": "Say that you took the wrong bus (use «me equivoqué de autobús»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Por qué llegaste tarde a la fiesta?"
+  },
+  {
+   "id": "80d8e38c56",
+   "es": "¡Qué historia!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5598d33b5f",
+   "es": "Tell a complete anecdote and react to someone else’s story.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "db28251bc5",
+   "es": "A good anecdote has a scene (imperfect: hacía calor, estaba cansada), a series of events (preterite: llegué, me di cuenta), something that had happened before (había olvidado…) and an ending (al final…). When you listen to a story, show interest: ¿Y qué pasó después?, ¿Y entonces?, ¡No me digas! (No way! / You don’t say!), ¡Qué susto!, ¡Qué sorpresa! or ¡Qué vergüenza! (How embarrassing!). Exclamations go up and down with a lot of energy; the follow-up questions rise at the end.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a35bc4d6c8",
+   "es": "No way! And what happened next?",
+   "kinds": [
+    "example"
+   ],
+   "target": "¡No me digas! ¿Y qué pasó después?"
+  },
+  {
+   "id": "6b6c8d1c5a",
+   "es": "How embarrassing! I made a mistake like that once too.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¡Qué vergüenza! Yo también me equivoqué una vez."
+  },
+  {
+   "id": "2442f209cf",
+   "es": "You tell a complete anecdote: scene, events, what had happened before and the ending.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5b5fa964da",
+   "es": "You react to someone’s story with ¡No me digas!, ¡Qué vergüenza! and ¿Y qué pasó después?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0a87e48640",
+   "es": "How did Daniela’s story end?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u3-metro"
+  },
+  {
+   "id": "2af2c22cb9",
+   "es": "A woman found her phone and gave it back to her",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u3-metro"
+  },
+  {
+   "id": "aee846713f",
+   "es": "Daniela bought a new phone",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f4ffd6017",
+   "es": "The police found the phone",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf7f8d7fb7",
+   "es": "Rodrigo went to look for the phone",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4a8022c432",
+   "es": "Daniela says “Al final, una señora lo encontró y me lo devolvió en la estación”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u3-metro"
+  },
+  {
+   "id": "2b037d3d88",
+   "es": "What does Patricia say at the end of her story?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u3-susto"
+  },
+  {
+   "id": "178614b1ec",
+   "es": "She had left the window open herself",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u3-susto"
+  },
+  {
+   "id": "53f03d7ffe",
+   "es": "Her husband had left the window open",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e28579ec4",
+   "es": "The cat was hers",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "222553717c",
+   "es": "She had called the police",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "54b06954e3",
+   "es": "Patricia explains that the cat came in through the window: “¡Yo la había dejado abierta!”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u3-susto"
+  },
+  {
+   "id": "78522e4e0b",
+   "es": "Mariana tells a family story on social media.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u3-boda"
+  },
+  {
+   "id": "b078ef9a70",
+   "es": "What had Mariana’s brother forgotten?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u3-boda"
+  },
+  {
+   "id": "dba6aae58a",
+   "es": "The rings, at the hotel",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u3-boda"
+  },
+  {
+   "id": "3c19aeffa0",
+   "es": "His suit, at home",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e082a585f0",
+   "es": "The car keys",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3c987994be",
+   "es": "The flowers, at the church",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dca2a940d7",
+   "es": "Mariana writes “mi hermano se dio cuenta de que había olvidado los anillos en el hotel”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u3-boda"
+  },
+  {
+   "id": "3dddbdeb2e",
+   "es": "When did her brother come back with the rings?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u3-boda"
+  },
+  {
+   "id": "443a2e5754",
+   "es": "An hour later",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u3-boda"
+  },
+  {
+   "id": "a9ef35d9cf",
+   "es": "Ten minutes later",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "66363f3b4a",
+   "es": "The next day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3bca13af0",
+   "es": "He never came back",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f970632c9e",
+   "es": "She writes “por fin, volvió con los anillos una hora después”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u3-boda"
+  },
+  {
+   "id": "9555069b9c",
+   "es": "What does the family do with this story now?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u3-boda"
+  },
+  {
+   "id": "5fd36eb135",
+   "es": "They tell it at every family party and laugh",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u3-boda"
+  },
+  {
+   "id": "8dc0ed9099",
+   "es": "They never talk about it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "acc9df3090",
+   "es": "Her brother doesn’t want to hear it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3de3996076",
+   "es": "They think it was a terrible day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c39e5e0dcb",
+   "es": "Mariana writes “en cada fiesta de la familia, contamos la historia de los anillos y nos reímos mucho”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u3-boda"
+  },
+  {
+   "id": "c66846fd92",
+   "es": "When we got to the church, my brother realized he had forgotten the rings.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cuando llegamos a la iglesia, mi hermano se dio cuenta de que había olvidado los anillos."
+  },
+  {
+   "id": "ba6a7dd8b5",
+   "es": "The subject is mi hermano (he), so había, not habían. The forgetting happened before he realized it, so it goes in the pluperfect.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "había"
+  },
+  {
+   "id": "da32d34a42",
+   "es": "What a scare!",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "¡Qué susto!"
+  },
+  {
+   "id": "c7b60bf760",
+   "es": "What a surprise!",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "¡Qué sorpresa!"
+  },
+  {
+   "id": "35efa412dc",
+   "es": "How embarrassing!",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "¡Qué vergüenza!"
+  },
+  {
+   "id": "4f90990995",
+   "es": "No way!",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "¡No me digas!"
+  },
+  {
+   "id": "5b5309f115",
+   "es": "Say that in the end you all laughed a lot (use «al final» and «reírse»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Y qué pasó al final?"
+  },
+  {
+   "id": "1e2c908ee4",
+   "es": "A funny anecdote",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "663c575af2",
+   "es": "Tell a funny or surprising anecdote (real or invented): set the scene with the imperfect, tell the events with the preterite, say what had already happened with había + participle and link the story with connectors. End with how it turned out.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "0985b26a9b",
+   "es": "You use the pluperfect: había + participle (había olvidado, ya había salido…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "980435de4c",
+   "es": "You use a story connector (en ese momento, en cuanto, por fin, al final, de repente…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9606a77e42",
+   "es": "You use a story verb with a pronoun (me di cuenta, me equivoqué, nos reímos…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "59701966a4",
+   "es": "The scene goes in the imperfect (era, estaba) and the events in the preterite (llegué, dije).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "24ecf9b7ca",
+   "es": "I use había + participle for something that had happened before (había olvidado).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "44b2358a83",
+   "es": "I link the story with connectors (en cuanto, entonces, al final).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.b1-u3-susto": {
+   "setting": "Two coworkers in Lima, Patricia and Jorge, talk during a coffee break.",
+   "lines": [
+    "Patricia: Jorge, ¿te cuento lo que me pasó anoche?",
+    "Jorge: Claro, cuéntame.",
+    "Patricia: Estaba sola en casa porque mi esposo había salido con unos amigos. Yo estaba mirando una serie en la sala.",
+    "Jorge: ¿Y qué pasó?",
+    "Patricia: De repente, escuché un ruido muy fuerte en la cocina. Tuve mucho miedo.",
+    "Jorge: ¡Qué susto! ¿Y qué hiciste?",
+    "Patricia: Primero llamé a mi esposo. Luego fui a la cocina despacio y me di cuenta de que era el gato del vecino.",
+    "Jorge: ¿El gato? ¿Y cómo entró?",
+    "Patricia: Por la ventana. ¡Yo la había dejado abierta!"
+   ]
+  },
+  "es.stim.b1-u3-metro": {
+   "setting": "Daniela arrives late to meet her friend Rodrigo in Mexico City and tells him what happened on the subway.",
+   "lines": [
+    "Rodrigo: ¡Por fin llegaste, Daniela! ¿Qué te pasó?",
+    "Daniela: Te cuento, Rodrigo. Esta mañana había mucha gente en el metro y yo estaba muy cansada.",
+    "Rodrigo: ¿Y entonces?",
+    "Daniela: En cuanto me senté, me dormí. Cuando me desperté, el tren ya había salido de mi estación y yo estaba en Universidad, ¡al final de la línea!",
+    "Rodrigo: ¡Qué susto! ¿Y qué hiciste?",
+    "Daniela: Tomé otro tren para volver. En ese momento me di cuenta de que había olvidado el celular en el asiento.",
+    "Rodrigo: ¡No! ¿Y lo perdiste?",
+    "Daniela: No. Al final, una señora lo encontró y me lo devolvió en la estación. ¡Qué sorpresa!"
+   ]
+  },
+  "es.stim.b1-u3-mensaje": {
+   "setting": "Valeria writes to her friend Camila the day after an embarrassing moment.",
+   "lines": [
+    "¡Hola, Camila! No vas a creer lo que me pasó ayer.",
+    "Estaba en un café de Guadalajara y vi a un chico alto con una camisa azul.",
+    "Pensé que era mi vecino Andrés, entonces le di un beso y le dije: «¡Hola! ¿Qué haces aquí?».",
+    "El chico me miró muy serio: ¡no era Andrés!",
+    "En ese momento me di cuenta de que me había equivocado y me sentí muy avergonzada.",
+    "Por suerte, él fue muy simpático y al final nos reímos mucho.",
+    "¡Qué historia! Te cuento más el sábado."
+   ]
+  },
+  "es.stim.b1-u3-boda": {
+   "setting": "Mariana tells a family story on social media.",
+   "lines": [
+    "El sábado pasado fue la boda de mi hermana en Mérida.",
+    "Hacía mucho calor, pero todo era perfecto.",
+    "Cuando llegamos a la iglesia, mi hermano se dio cuenta de que había olvidado los anillos en el hotel.",
+    "En ese momento, mi hermana casi lloró y nadie sabía qué hacer.",
+    "Mi hermano tomó un taxi y, por fin, volvió con los anillos una hora después.",
+    "Al final, la boda empezó tarde, pero fue una noche inolvidable.",
+    "Ahora, en cada fiesta de la familia, contamos la historia de los anillos y nos reímos mucho."
+   ]
+  }
+ }
+}

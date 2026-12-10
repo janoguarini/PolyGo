@@ -139,6 +139,7 @@ const SOURCES: Partial<Record<CourseKey, () => TargetSource>> = {
   'zh-pt': () => SOURCES.zh!(),
   'de-pt': () => SOURCES.de!(),
   'ja-pt': () => SOURCES.ja!(),
+  'es-it': () => SOURCES['es-fr']!(),
 };
 
 const cache = new Map<CourseKey, TargetSource>();

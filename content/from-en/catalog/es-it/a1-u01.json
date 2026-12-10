@@ -1,0 +1,1504 @@
+{
+ "unit": "a1-u01",
+ "level": "A1",
+ "titleTarget": "¡Hola!",
+ "strings": [
+  {
+   "id": "26b740e07e",
+   "es": "Greetings and introductions",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "¡Hola!"
+  },
+  {
+   "id": "878d3c2deb",
+   "es": "Say hello and goodbye at any time of day, say thank you and please, ask how someone is with tú or usted, and say your name.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "5c5cb745c3",
+   "es": "You can greet people and say goodbye depending on the time and the person, ask how someone is, introduce yourself and say your name.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "58a48915c0",
+   "es": "Tú and usted · me llamo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b308309ba2",
+   "es": "Spanish has two ways of saying “you” to one person. Tú is informal: for friends, family, children and people your age (¿cómo estás?, ¿y tú?). Usted is formal: for strangers, older people, in a shop or at work (¿cómo está?, ¿y usted?), often together with señor or señora. With usted the verb loses the final s: estás → está. This course teaches the neutral Spanish of Latin America, understood everywhere. To say your name: me llamo + name. Spanish vowels are short and always sound the same (a, e, i, o, u), and the letter h is never pronounced: hola, hasta luego.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "04b490bf5c",
+   "es": "Hi! How are you? — Fine, and you?",
+   "kinds": [
+    "example"
+   ],
+   "target": "¡Hola! ¿Cómo estás? — Bien, ¿y tú?"
+  },
+  {
+   "id": "741ac643b9",
+   "es": "Good morning, madam. How are you?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Buenos días, señora. ¿Cómo está?"
+  },
+  {
+   "id": "f03916a6b5",
+   "es": "My name is Ana. Nice to meet you.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me llamo Ana. Mucho gusto."
+  },
+  {
+   "id": "2cf24dba5f",
+   "es": "hello",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "hola"
+  },
+  {
+   "id": "8f43434664",
+   "es": "hi",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "hola"
+  },
+  {
+   "id": "63b5ca9ddd",
+   "es": "Hi, Martín!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "¡Hola, Martín!"
+  },
+  {
+   "id": "cdf71dea7d",
+   "es": "good morning",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "buenos días"
+  },
+  {
+   "id": "2a97eb7125",
+   "es": "Good morning, madam.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Buenos días, señora."
+  },
+  {
+   "id": "f01e727e7b",
+   "es": "good afternoon",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "buenas tardes"
+  },
+  {
+   "id": "ac30d465df",
+   "es": "Good afternoon, sir.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Buenas tardes, señor."
+  },
+  {
+   "id": "1b2393b1cd",
+   "es": "good evening",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "buenas noches"
+  },
+  {
+   "id": "f0c8f18600",
+   "es": "good night",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "buenas noches"
+  },
+  {
+   "id": "e3196c4bee",
+   "es": "Good evening, madam.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Buenas noches, señora."
+  },
+  {
+   "id": "82e35a63ce",
+   "es": "goodbye",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "adiós"
+  },
+  {
+   "id": "b49f425a7e",
+   "es": "bye",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "adiós"
+  },
+  {
+   "id": "4cfbda6ade",
+   "es": "Goodbye, Sofía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Adiós, Sofía."
+  },
+  {
+   "id": "21d30fe6e9",
+   "es": "see you later",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "hasta luego"
+  },
+  {
+   "id": "de441f41b5",
+   "es": "Thank you, Juan. See you later!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gracias, Juan. ¡Hasta luego!"
+  },
+  {
+   "id": "844347e54f",
+   "es": "thank you",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "gracias"
+  },
+  {
+   "id": "a6a2729cbf",
+   "es": "thanks",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "gracias"
+  },
+  {
+   "id": "15e4bec60e",
+   "es": "Thank you very much, sir!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¡Muchas gracias, señor!"
+  },
+  {
+   "id": "4933f13127",
+   "es": "you're welcome",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "de nada"
+  },
+  {
+   "id": "a7a121b928",
+   "es": "Thank you! — You’re welcome.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¡Gracias! — De nada."
+  },
+  {
+   "id": "56ccc4dcfc",
+   "es": "please",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "por favor"
+  },
+  {
+   "id": "2fa98e4d3b",
+   "es": "Yes, please.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Sí, por favor."
+  },
+  {
+   "id": "8a798890fe",
+   "es": "yes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sí"
+  },
+  {
+   "id": "c962129508",
+   "es": "Yes, thank you.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sí, gracias."
+  },
+  {
+   "id": "9390298f3f",
+   "es": "no",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "no"
+  },
+  {
+   "id": "428c7f109e",
+   "es": "No, thank you.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "No, gracias."
+  },
+  {
+   "id": "f0b380c58d",
+   "es": "how are you?",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "¿cómo estás?"
+  },
+  {
+   "id": "651ca5e5aa",
+   "es": "how are you doing?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "¿cómo estás?"
+  },
+  {
+   "id": "04f7e5dcb9",
+   "es": "Hi, Camila! How are you?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¡Hola, Camila! ¿Cómo estás?"
+  },
+  {
+   "id": "d14a58bae8",
+   "es": "fine",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bien"
+  },
+  {
+   "id": "a7722b765d",
+   "es": "well",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bien"
+  },
+  {
+   "id": "770e607624",
+   "es": "good",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bien"
+  },
+  {
+   "id": "0a95dbc7b1",
+   "es": "How are you? — I’m fine.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Cómo estás? — Estoy bien."
+  },
+  {
+   "id": "27c9d86368",
+   "es": "and you?, informal",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "¿y tú?"
+  },
+  {
+   "id": "f3efb80cc0",
+   "es": "Very well, and you?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Muy bien, ¿y tú?"
+  },
+  {
+   "id": "076d9dd3a9",
+   "es": "and you?, formal",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "¿y usted?"
+  },
+  {
+   "id": "4a99b6c698",
+   "es": "Fine, thank you. And you?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Bien, gracias. ¿Y usted?"
+  },
+  {
+   "id": "72a29c03d8",
+   "es": "my name is",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "me llamo"
+  },
+  {
+   "id": "78ba56c617",
+   "es": "I'm called",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me llamo"
+  },
+  {
+   "id": "be791f1d03",
+   "es": "Hi, my name is Diego.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hola, me llamo Diego."
+  },
+  {
+   "id": "f8f5a98a54",
+   "es": "what's your name?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "¿cómo te llamas?"
+  },
+  {
+   "id": "98257ced99",
+   "es": "what is your name?",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "¿cómo te llamas?"
+  },
+  {
+   "id": "52c9c3927e",
+   "es": "Hi! What’s your name?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¡Hola! ¿Cómo te llamas?"
+  },
+  {
+   "id": "0eaa523b08",
+   "es": "nice to meet you",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mucho gusto"
+  },
+  {
+   "id": "3573c15b3f",
+   "es": "pleased to meet you",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mucho gusto"
+  },
+  {
+   "id": "3d9aac5457",
+   "es": "My name is Valentina. — Nice to meet you!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me llamo Valentina. — ¡Mucho gusto!"
+  },
+  {
+   "id": "30390115b0",
+   "es": "sir",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "señor"
+  },
+  {
+   "id": "1a24b7688c",
+   "es": "Mr.",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "señor"
+  },
+  {
+   "id": "3edf9735de",
+   "es": "mister",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "señor"
+  },
+  {
+   "id": "c4561ba81a",
+   "es": "Thank you, sir.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gracias, señor."
+  },
+  {
+   "id": "765cc52b3d",
+   "es": "madam",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "señora"
+  },
+  {
+   "id": "26b341ee55",
+   "es": "Mrs.",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "señora"
+  },
+  {
+   "id": "5356f36424",
+   "es": "ma'am",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "señora"
+  },
+  {
+   "id": "eed74b8c32",
+   "es": "Good afternoon, madam.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Buenas tardes, señora."
+  },
+  {
+   "id": "a52e5bcf1e",
+   "es": "Hola, buenos días, adiós",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7499e3f661",
+   "es": "Say hello and goodbye depending on the time of day.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b4e7a76614",
+   "es": "Hola works at any time of day. To be more polite, use the time of day: buenos días in the morning, buenas tardes in the afternoon and buenas noches in the evening, both when you arrive and when you leave. To say goodbye: adiós, or the friendly hasta luego (see you later), which people use all the time, even if they won’t see you again that day. With a stranger, add señor or señora. The h in hola and hasta is silent.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ecc91f7f0e",
+   "es": "Goodbye, Martín. See you later!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Adiós, Martín. ¡Hasta luego!"
+  },
+  {
+   "id": "b80195ba60",
+   "es": "You greet with hola, buenos días, buenas tardes or buenas noches.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "50b7c4ffca",
+   "es": "You say goodbye with adiós or hasta luego.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "138fc646f4",
+   "es": "What does “hola” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "262729db1a",
+   "es": "What does “adiós” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "22d5031a4b",
+   "es": "Match each word with its meaning",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "647bb986fc",
+   "es": "Listen and choose what you hear",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "39a4169208",
+   "es": "Complete the sentence",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "173a6eb4ab",
+   "es": "Hola is the everyday greeting, at any time of day. Adiós means goodbye. The h is never pronounced.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Hola"
+  },
+  {
+   "id": "bcb20e9e15",
+   "es": "Good morning, sir.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Buenos días, señor."
+  },
+  {
+   "id": "8375ac138b",
+   "es": "Señor is sir and señora is madam. The ñ sounds like the ny in canyon.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "señor"
+  },
+  {
+   "id": "0d3b1d73ed",
+   "es": "What does “hasta luego” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6950286001",
+   "es": "Translate into Spanish",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "db570eeef5",
+   "es": "Good evening, sir.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Buenas noches, señor."
+  },
+  {
+   "id": "515dfd65db",
+   "es": "Gracias, por favor",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0d20122ce4",
+   "es": "Say thank you, please, yes and no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b54056e29a",
+   "es": "Gracias is thank you and the answer is de nada (you’re welcome). Por favor is please. Sí (with an accent) is yes; no is no. Every vowel is pronounced, short and clear: gra-cias, fa-vor.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ac78373a94",
+   "es": "Thank you, madam. — You’re welcome.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Gracias, señora. — De nada."
+  },
+  {
+   "id": "0f7176cae0",
+   "es": "You say thank you with gracias and answer de nada.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "37b79a49d0",
+   "es": "You ask politely with por favor.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e70983eca4",
+   "es": "What does “gracias” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a12b2396c3",
+   "es": "The answer to gracias is de nada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nada"
+  },
+  {
+   "id": "9134629d52",
+   "es": "What does “por favor” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6ff566f835",
+   "es": "No is no. Sí, gracias would be yes, thank you.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "No"
+  },
+  {
+   "id": "94c0b9d879",
+   "es": "What does “sí” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "49713512dd",
+   "es": "No, thank you, madam.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "No, gracias, señora."
+  },
+  {
+   "id": "4967d44d91",
+   "es": "¿Cómo estás?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b6cbcd7057",
+   "es": "Ask how someone is with tú or usted, and answer.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4bd3e6399f",
+   "es": "With a friend (tú): ¿cómo estás? and, to ask back, ¿y tú? With someone you treat formally (usted), the verb loses its final s: ¿cómo está? and ¿y usted? A typical answer: bien or muy bien, gracias. Use tú with friends, family and people your age, and usted with strangers, older people and in shops. Spanish usually leaves out tú (¿cómo estás?, not ¿cómo estás tú?), but you say it in ¿y tú?, where it carries the meaning. Tú has an accent; tu without one means your.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a59ddcce4e",
+   "es": "How are you? — Fine, and you?",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Cómo estás? — Bien, ¿y tú?"
+  },
+  {
+   "id": "82808355a2",
+   "es": "Very well, thank you. And you?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Muy bien, gracias. ¿Y usted?"
+  },
+  {
+   "id": "69776fcb36",
+   "es": "You ask a friend ¿cómo estás? and ¿y tú?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9e6b36f573",
+   "es": "You use ¿cómo está? and ¿y usted? with señor and señora.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b8f69fdb77",
+   "es": "What does “bien” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "417c31a5ad",
+   "es": "Fine, thanks. And you? (to a friend)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Bien, gracias. ¿Y tú?"
+  },
+  {
+   "id": "fc77abdd62",
+   "es": "With a friend you use tú (with an accent). ¿Y usted? is for someone you treat formally.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tú"
+  },
+  {
+   "id": "81e9b447b8",
+   "es": "Very well, thank you. And you, sir?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Muy bien, gracias. ¿Y usted, señor?"
+  },
+  {
+   "id": "2d664061e5",
+   "es": "With señor or señora you use usted, the formal you.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "usted"
+  },
+  {
+   "id": "f3b1f99b02",
+   "es": "Listen and answer",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e46eeb7277",
+   "es": "A customer walks into a small corner shop in the morning.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u1-kiosco"
+  },
+  {
+   "id": "e8ca90528f",
+   "es": "Lucía",
+   "kinds": [
+    "context.speaker",
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u1-kiosco"
+  },
+  {
+   "id": "cb80be76d7",
+   "es": "Juan",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.a1-u1-kiosco"
+  },
+  {
+   "id": "79beb671e7",
+   "es": "How is Lucía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u1-kiosco"
+  },
+  {
+   "id": "12e837ffde",
+   "es": "Very well",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u1-kiosco"
+  },
+  {
+   "id": "6a8ee72f50",
+   "es": "Not very well",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3c4ce44c14",
+   "es": "Tired",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8b34218ce",
+   "es": "She doesn’t say",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45f2dc4e18",
+   "es": "Lucía answers “Muy bien, gracias”: very well, thank you.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u1-kiosco"
+  },
+  {
+   "id": "1b35c5d413",
+   "es": "Why does Lucía say “¿Y usted?” and not “¿Y tú?”?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u1-kiosco"
+  },
+  {
+   "id": "7ac26a48f6",
+   "es": "She is speaking formally to the shopkeeper",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u1-kiosco"
+  },
+  {
+   "id": "a107a780e8",
+   "es": "She is talking to a close friend",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "418ffaa8bb",
+   "es": "She is asking his name",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a76d0b393d",
+   "es": "She is saying goodbye",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb132e09fb",
+   "es": "She calls him señor and uses usted, the formal you, as people do in a shop.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u1-kiosco"
+  },
+  {
+   "id": "daba037a34",
+   "es": "Answer in Spanish",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5f07627153",
+   "es": "A friend asks you. Say you are fine and ask back (e.g. «Bien, ¿y tú?»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo estás?"
+  },
+  {
+   "id": "22c0a21725",
+   "es": "How are you? — Fine, thanks.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "¿Cómo estás? — Bien, gracias."
+  },
+  {
+   "id": "bf28f51db9",
+   "es": "Me llamo…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7818747df1",
+   "es": "Say your name and ask someone else’s.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ca60670947",
+   "es": "To say your name: me llamo + name (literally “I call myself”). To ask a friend: ¿cómo te llamas? — the same verb, now ending in -as for tú: yo me llamo, tú te llamas. When you meet someone, say mucho gusto. The ll of llamo sounds like the y in yes: YA-mo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a5c1e4aa07",
+   "es": "My name is Sofía.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Me llamo Sofía."
+  },
+  {
+   "id": "de46c66fd5",
+   "es": "What’s your name? — My name is Martín.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Cómo te llamas? — Me llamo Martín."
+  },
+  {
+   "id": "d44b663093",
+   "es": "You introduce yourself with me llamo and ask ¿cómo te llamas?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f8ec2dab59",
+   "es": "You answer an introduction with mucho gusto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "97ee07754c",
+   "es": "What does “me llamo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2f0cdd81ec",
+   "es": "Put the words in order",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f1308ce0cf",
+   "es": "What’s your name?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo te llamas?"
+  },
+  {
+   "id": "273a7ac69d",
+   "es": "With tú the verb ends in -as: ¿cómo te llamas? To answer, you say me llamo…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "llamas"
+  },
+  {
+   "id": "7f5a18bb68",
+   "es": "What does “mucho gusto” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "aae7cb5ddc",
+   "es": "Two young people meet at a friend’s party.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u1-fiesta"
+  },
+  {
+   "id": "6311e2faf0",
+   "es": "Martín",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.a1-u1-fiesta"
+  },
+  {
+   "id": "f654d76bf1",
+   "es": "Sofía",
+   "kinds": [
+    "context.speaker",
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u1-fiesta"
+  },
+  {
+   "id": "102a1567d5",
+   "es": "What is the woman’s name?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u1-fiesta"
+  },
+  {
+   "id": "80d1615453",
+   "es": "Camila",
+   "kinds": [
+    "exercise.option",
+    "context.speaker"
+   ]
+  },
+  {
+   "id": "c09213cf20",
+   "es": "Valentina",
+   "kinds": [
+    "exercise.option",
+    "context.speaker"
+   ]
+  },
+  {
+   "id": "63e15e1015",
+   "es": "She says “Me llamo Sofía”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u1-fiesta"
+  },
+  {
+   "id": "77946b83d2",
+   "es": "What does Martín say when he hears her name?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u1-fiesta"
+  },
+  {
+   "id": "8cdf17980b",
+   "es": "That it’s nice to meet her",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u1-fiesta"
+  },
+  {
+   "id": "c015ad6dda",
+   "es": "Goodbye",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "268bc1833e",
+   "es": "Thank you",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15a421e4cf",
+   "es": "Good evening",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2cc428aeb7",
+   "es": "Martín says “¡Mucho gusto, Sofía!”: nice to meet you.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u1-fiesta"
+  },
+  {
+   "id": "ef59b91027",
+   "es": "How do Martín and Sofía speak to each other?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u1-fiesta"
+  },
+  {
+   "id": "71b2c6778c",
+   "es": "Informally, with tú",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u1-fiesta"
+  },
+  {
+   "id": "b7635e7221",
+   "es": "Formally, with usted",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "436bf15eee",
+   "es": "With señor and señora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2fa21407c",
+   "es": "We can’t tell",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a913f495dd",
+   "es": "They ask “¿Cómo te llamas?” and “¿Y tú?”: the informal tú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u1-fiesta"
+  },
+  {
+   "id": "e088c79ecd",
+   "es": "Hi! My name is Ana. What’s your name?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "¡Hola! Me llamo Ana. ¿Cómo te llamas?"
+  },
+  {
+   "id": "47600e12df",
+   "es": "Answer with the name Diego (start with «Me llamo»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo te llamas?"
+  },
+  {
+   "id": "ad500b0c49",
+   "es": "Hola, ¿cómo estás?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "78ebaa3de3",
+   "es": "Understand short greetings in a conversation and a message.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "dd70202342",
+   "es": "In much of Latin America, friends and family greet each other with one kiss on the cheek (between women, and between a man and a woman); men usually shake hands or hug. In Spain it is two kisses. A short chat between friends: ¡Hola! ¿Cómo estás? — Bien, ¿y tú? In a message, you can close with adiós or hasta luego.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f4a9b85038",
+   "es": "Hi, Tomás! How are you?",
+   "kinds": [
+    "example"
+   ],
+   "target": "¡Hola, Tomás! ¿Cómo estás?"
+  },
+  {
+   "id": "47c2ebbc3d",
+   "es": "Thanks a lot! See you later.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¡Muchas gracias! Hasta luego."
+  },
+  {
+   "id": "a4434ce35e",
+   "es": "You understand a greeting, a thank-you and a goodbye in a message.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "293a2b3201",
+   "es": "You choose tú or usted depending on the person.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2527232528",
+   "es": "Read and answer",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "402ce67f73",
+   "es": "A text message from Camila to her friend Tomás.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u1-mensaje"
+  },
+  {
+   "id": "c661f43bdb",
+   "es": "What does Camila do in her message?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u1-mensaje"
+  },
+  {
+   "id": "7ba0bb5348",
+   "es": "She thanks Tomás",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u1-mensaje"
+  },
+  {
+   "id": "1c731de884",
+   "es": "She introduces herself",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "69148cba80",
+   "es": "She asks Tomás his name",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4b93c5afa",
+   "es": "She says good night",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6a47573034",
+   "es": "Camila writes “¡Muchas gracias!”: thanks a lot.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u1-mensaje"
+  },
+  {
+   "id": "cada7ae9b6",
+   "es": "How does Camila end her message?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u1-mensaje"
+  },
+  {
+   "id": "6821ba8c08",
+   "es": "She says see you later",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u1-mensaje"
+  },
+  {
+   "id": "c619f44899",
+   "es": "She says good morning",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8821b2add1",
+   "es": "She says please",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3487c52c62",
+   "es": "She says you’re welcome",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "618d822d68",
+   "es": "Before her name she writes “Hasta luego”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u1-mensaje"
+  },
+  {
+   "id": "9125da80cd",
+   "es": "When does this conversation take place?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u1-kiosco"
+  },
+  {
+   "id": "df0278ab1e",
+   "es": "In the morning",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u1-kiosco"
+  },
+  {
+   "id": "728a792ed3",
+   "es": "In the afternoon",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27e3f9dd4a",
+   "es": "In the evening",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00dd2949d3",
+   "es": "They greet each other with “Buenos días”, the morning greeting.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u1-kiosco"
+  },
+  {
+   "id": "60dd9aa9bd",
+   "es": "Good evening, sir. How are you?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Buenas noches, señor. ¿Cómo está?"
+  },
+  {
+   "id": "3129ae9810",
+   "es": "With usted (señor, señora) the verb has no final s: ¿cómo está? With tú: ¿cómo estás?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "está"
+  },
+  {
+   "id": "60f361a19b",
+   "es": "What does “¿y usted?” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2f343d2f7a",
+   "es": "Good afternoon, madam. How are you?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Buenas tardes, señora. ¿Cómo está?"
+  },
+  {
+   "id": "2bef603fca",
+   "es": "Answer politely (you’re welcome).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¡Muchas gracias!"
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u1-kiosco": {
+   "setting": "A customer walks into a small corner shop in the morning.",
+   "lines": [
+    "Lucía: ¡Buenos días, señor!",
+    "Juan: Buenos días, señora. ¿Cómo está?",
+    "Lucía: Muy bien, gracias. ¿Y usted?",
+    "Juan: Bien, gracias."
+   ]
+  },
+  "es.stim.a1-u1-fiesta": {
+   "setting": "Two young people meet at a friend’s party.",
+   "lines": [
+    "Martín: ¡Hola! Me llamo Martín. ¿Cómo te llamas?",
+    "Sofía: Hola, Martín. Me llamo Sofía.",
+    "Martín: ¡Mucho gusto, Sofía! ¿Cómo estás?",
+    "Sofía: Muy bien. ¿Y tú?",
+    "Martín: Bien, bien."
+   ]
+  },
+  "es.stim.a1-u1-mensaje": {
+   "setting": "A text message from Camila to her friend Tomás.",
+   "lines": [
+    "¡Hola, Tomás!",
+    "¿Cómo estás?",
+    "¡Muchas gracias!",
+    "Hasta luego.",
+    "Camila"
+   ]
+  }
+ }
+}

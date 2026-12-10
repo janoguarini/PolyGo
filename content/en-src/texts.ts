@@ -39,9 +39,9 @@ const guillemets = (t: string) => `« ${t} »`;
 /**
  * Otros cursos localizados con consignas generadas propias (content/from-en/namespaces.ts
  * OTHER_LOCALIZED): esf = español, itf = italiano, ptf = portugués, zhf = chino, jaf = japonés y
- * def = alemán para francófonos; esp = español, frp = francés , itp = italiano, zhp = chino, dep = alemán y jpt = japonés para lusófonos.
+ * def = alemán para francófonos; esp = español, frp = francés , itp = italiano, zhp = chino, dep = alemán y jpt = japonés para lusófonos; esi = español para italohablantes.
  */
-type Namespace = EnSrcNamespace | 'esf' | 'itf' | 'ptf' | 'zhf' | 'jaf' | 'def' | 'esp' | 'frp' | 'itp' | 'zhp' | 'dep' | 'jpt';
+type Namespace = EnSrcNamespace | 'esf' | 'itf' | 'ptf' | 'zhf' | 'jaf' | 'def' | 'esp' | 'frp' | 'itp' | 'zhp' | 'dep' | 'jpt' | 'esi';
 
 const PROMPTS: Record<Namespace, PromptTexts> = {
   ept: {
@@ -214,6 +214,18 @@ const PROMPTS: Record<Namespace, PromptTexts> = {
     match: 'Una cada palavra ao seu significado',
     answer: 'Responda em japonês',
   },
+  // Español para italohablantes: italiano, como las consignas de eit.
+  esi: {
+    image: 'Che cosa mostra l’immagine?',
+    meaning: (w) => `Che cosa significa ${curly(w)}?`,
+    translate: 'Traduci in spagnolo',
+    complete: 'Scrivi la parola completa',
+    fill: 'Completa la frase',
+    order: 'Metti le parole in ordine',
+    listen: 'Ascolta e scegli quello che senti',
+    match: 'Abbina ogni parola al suo significato',
+    answer: 'Rispondi in spagnolo',
+  },
 };
 
 /** Títulos de las lecciones generadas en francés (inglés y español para francófonos). */
@@ -240,18 +252,21 @@ const PT_PATH: PathTexts = {
   finalObjective: (title) => `Mostrar tudo o que você aprendeu em ${curly(title)}.`,
 };
 
+/** Títulos de las lecciones generadas en italiano (inglés y español para italohablantes). */
+const IT_PATH: PathTexts = {
+  review: (n) => `Ripasso ${n}`,
+  reviewObjective: (titles) => `Consolidare ${titles.map(curly).join(' e ')}.`,
+  listening: 'Pratica di ascolto',
+  listeningObjective: 'Riconoscere a orecchio le parole e le frasi dell’unità.',
+  words: 'Parole dell’unità',
+  wordsObjective: 'Fissare il vocabolario dell’unità: riconoscerlo e scriverlo.',
+  final: 'Ripasso finale',
+  finalObjective: (title) => `Dimostrare tutto quello che hai imparato in ${curly(title)}.`,
+};
+
 const PATH: Record<Namespace, PathTexts> = {
   ept: PT_PATH,
-  eit: {
-    review: (n) => `Ripasso ${n}`,
-    reviewObjective: (titles) => `Consolidare ${titles.map(curly).join(' e ')}.`,
-    listening: 'Pratica di ascolto',
-    listeningObjective: 'Riconoscere a orecchio le parole e le frasi dell’unità.',
-    words: 'Parole dell’unità',
-    wordsObjective: 'Fissare il vocabolario dell’unità: riconoscerlo e scriverlo.',
-    final: 'Ripasso finale',
-    finalObjective: (title) => `Dimostrare tutto quello che hai imparato in ${curly(title)}.`,
-  },
+  eit: IT_PATH,
   efr: FR_PATH,
   esf: FR_PATH,
   itf: FR_PATH,
@@ -265,6 +280,7 @@ const PATH: Record<Namespace, PathTexts> = {
   zhp: PT_PATH,
   dep: PT_PATH,
   jpt: PT_PATH,
+  esi: IT_PATH,
 };
 
 const isNamespace = (language: string): language is Namespace => language in PROMPTS;

@@ -1,0 +1,1388 @@
+{
+ "unit": "a2-u02",
+ "level": "A2",
+ "titleTarget": "Viajes",
+ "strings": [
+  {
+   "id": "d2b98fb537",
+   "es": "Travel",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Viajes"
+  },
+  {
+   "id": "c964f1d316",
+   "es": "Tell the story of a trip with the past of estar, tener, venir, salir, llegar, volver and quedarse, say how long ago something happened (hace dos años) and whether you arrived late or on time.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "489a3d9b9a",
+   "es": "You can tell someone about a trip: where you were, when you left, arrived and came back, where you stayed, how long ago it was and what went wrong.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "e5e6a80f73",
+   "es": "Irregular pasts for travel · hace + time",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "7fb6c01623",
+   "es": "Estar, tener and venir have irregular pasts with a new stem and no written accent: estar → estuve, estuviste, estuvo; tener → tuve, tuviste, tuvo; venir → vine, viniste, vino (yes, vino is also wine). Salir and volver are regular -ir and -er verbs: salí, saliste, salió; volví, volviste, volvió. Llegar is regular, but its yo form is spelled llegué: the u keeps the g hard, as in English get. Quedarse (to stay) keeps its pronoun: me quedé, te quedaste, se quedó, nos quedamos. To say how long ago something happened, use hace + time: hace dos años (two years ago), hace una semana. Llegar tarde is to arrive late and llegar a tiempo, on time. Remember a + el = al and de + el = del: llegué al aeropuerto, salí del hotel.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "c723c467e3",
+   "es": "I was in Cusco two years ago.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estuve en Cusco hace dos años."
+  },
+  {
+   "id": "931bc1173d",
+   "es": "I got to the airport on time.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Llegué al aeropuerto a tiempo."
+  },
+  {
+   "id": "b79a51388f",
+   "es": "When did you come to Mexico? — I came two years ago.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Cuándo viniste a México? — Vine hace dos años."
+  },
+  {
+   "id": "7af6ee578f",
+   "es": "I was (somewhere)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "estuve"
+  },
+  {
+   "id": "8e197409e6",
+   "es": "Last summer I was in Cartagena.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "El verano pasado estuve en Cartagena."
+  },
+  {
+   "id": "7c375f70a2",
+   "es": "I had",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tuve"
+  },
+  {
+   "id": "47e25acb3e",
+   "es": "Yesterday I had a lot of work.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ayer tuve mucho trabajo."
+  },
+  {
+   "id": "0affeec217",
+   "es": "I came",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vine"
+  },
+  {
+   "id": "db47b148f2",
+   "es": "I came to Bogotá two years ago.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Vine a Bogotá hace dos años."
+  },
+  {
+   "id": "e057fc65fa",
+   "es": "I left",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "salí"
+  },
+  {
+   "id": "1e905172a7",
+   "es": "I went out",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "salí"
+  },
+  {
+   "id": "ae451a792e",
+   "es": "I left the hotel at eight.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Salí del hotel a las ocho."
+  },
+  {
+   "id": "ecc9ac50fd",
+   "es": "I arrived",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "llegué"
+  },
+  {
+   "id": "6da6bf6cf2",
+   "es": "I got there",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "llegué"
+  },
+  {
+   "id": "b6bc78f5b2",
+   "es": "I came back",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "volví"
+  },
+  {
+   "id": "a1009a4ecb",
+   "es": "I returned",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "volví"
+  },
+  {
+   "id": "ef0bd35e3a",
+   "es": "I came back from Cusco on Sunday.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Volví de Cusco el domingo."
+  },
+  {
+   "id": "2db8d85bee",
+   "es": "I stayed",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "me quedé"
+  },
+  {
+   "id": "137800a780",
+   "es": "I stayed three nights at a hotel.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me quedé tres noches en un hotel."
+  },
+  {
+   "id": "005a7caeb0",
+   "es": "two years ago",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "hace dos años"
+  },
+  {
+   "id": "cff3de7354",
+   "es": "I went to Madrid two years ago.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Fui a Madrid hace dos años."
+  },
+  {
+   "id": "6be2a9c02b",
+   "es": "the airport",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el aeropuerto"
+  },
+  {
+   "id": "c6ed72b082",
+   "es": "The airport is far from the city.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El aeropuerto está lejos de la ciudad."
+  },
+  {
+   "id": "8574b5fc4d",
+   "es": "the suitcase",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la maleta"
+  },
+  {
+   "id": "6888207e53",
+   "es": "Where is my suitcase?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "¿Dónde está mi maleta?"
+  },
+  {
+   "id": "b112f77380",
+   "es": "the passport",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el pasaporte"
+  },
+  {
+   "id": "29e1b73c34",
+   "es": "My passport is in the backpack.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi pasaporte está en la mochila."
+  },
+  {
+   "id": "f60ed5c4a2",
+   "es": "the hotel",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el hotel"
+  },
+  {
+   "id": "7d26051138",
+   "es": "The hotel is near the beach.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El hotel está cerca de la playa."
+  },
+  {
+   "id": "962586c02e",
+   "es": "the stay",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "la estadía"
+  },
+  {
+   "id": "8bf09e7945",
+   "es": "The stay at the hotel was really nice.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "La estadía en el hotel fue muy linda."
+  },
+  {
+   "id": "a6278590a4",
+   "es": "abroad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el extranjero"
+  },
+  {
+   "id": "e30af06862",
+   "es": "This year I’m going to travel abroad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Este año voy a viajar al extranjero."
+  },
+  {
+   "id": "099cbba09b",
+   "es": "the flight",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el vuelo"
+  },
+  {
+   "id": "af894fe1d1",
+   "es": "The flight left on time.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "El vuelo salió a tiempo."
+  },
+  {
+   "id": "089001a356",
+   "es": "late",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "tarde"
+  },
+  {
+   "id": "e08ba0995c",
+   "es": "The train arrived late.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "El tren llegó tarde."
+  },
+  {
+   "id": "16f9e90945",
+   "es": "on time",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a tiempo"
+  },
+  {
+   "id": "fbbfe99cc2",
+   "es": "Today I got to work on time.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hoy llegué a tiempo al trabajo."
+  },
+  {
+   "id": "6c6ae3a3c7",
+   "es": "Estuve, tuve",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ec1f211c40",
+   "es": "Say where you were and what you had, using the past of estar and tener.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ec1352e840",
+   "es": "Estar and tener have irregular pasts with a u in the stem and no written accent: estar → estuve, estuviste, estuvo; tener → tuve, tuviste, tuvo. Use estuve to say where you were for a while: estuve en Lima. To say what something was like, fue (from ser) is the usual choice: la estadía fue muy linda. La estadía (the stay) is the usual word in Latin America; in Spain you will hear la estancia. El extranjero means abroad: viajar al extranjero, estuve en el extranjero.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6dc6dc1dd3",
+   "es": "I was in Lima for a week.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estuve una semana en Lima."
+  },
+  {
+   "id": "2f955f7850",
+   "es": "You say where you were with estuve and what you had with tuve.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "685ca81c4e",
+   "es": "You ask a friend ¿estuviste…? and ¿tuviste…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "88aad28590",
+   "es": "What does “estuve” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4d6b863369",
+   "es": "Estuve is I was (estar). Estuvo is he or she was; estoy is the present: I am.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "estuve"
+  },
+  {
+   "id": "79ddfeabe6",
+   "es": "Tuve is the past of tengo: I had. Tuvo is he or she had.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tuve"
+  },
+  {
+   "id": "7034e22717",
+   "es": "And you, have you ever been abroad?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Y tú, ¿estuviste en el extranjero?"
+  },
+  {
+   "id": "08f73b6223",
+   "es": "With tú: estuviste. In Latin America the simple past is used where English says have you ever been.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "estuviste"
+  },
+  {
+   "id": "9418ad3381",
+   "es": "What does “el extranjero” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3a197a580c",
+   "es": "Last year I was in Bogotá.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "El año pasado estuve en Bogotá."
+  },
+  {
+   "id": "c38ecdc479",
+   "es": "Say yes, you had a good trip (start with «Sí, tuve»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Tuviste un buen viaje?"
+  },
+  {
+   "id": "2136a0d281",
+   "es": "Salí, llegué, volví",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "eaefb6e2c4",
+   "es": "Say when you left, arrived and came back, and whether you were late or on time.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3074888ad3",
+   "es": "Salir and volver are regular: salí, saliste, salió; volví, volviste, volvió. Llegar is regular too, but its yo form is spelled llegué: the u is silent and keeps the g hard, like the g in get. Without it, ge would sound like the strong h of the j in viaje. Salir de, llegar a: salí de Lima, llegué a Cusco (de + el = del, a + el = al). Llegar tarde means to arrive late; llegar a tiempo, on time.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fd3124728d",
+   "es": "I left the hotel at six.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Salí del hotel a las seis."
+  },
+  {
+   "id": "2c5a57745c",
+   "es": "The flight arrived on time.",
+   "kinds": [
+    "example"
+   ],
+   "target": "El vuelo llegó a tiempo."
+  },
+  {
+   "id": "c84bb1f013",
+   "es": "You say salí, llegué and volví, and write llegué with gu.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c65a8e22d1",
+   "es": "You say whether something arrived tarde or a tiempo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "579c892a13",
+   "es": "What does “llegué” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3aa7511160",
+   "es": "On Monday I got to the office late.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El lunes llegué tarde a la oficina."
+  },
+  {
+   "id": "20b70359eb",
+   "es": "El lunes is a finished day, so you need the past: llegué, written with gu to keep the hard g sound.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "llegué"
+  },
+  {
+   "id": "acbe1f9795",
+   "es": "The flight didn’t arrive late: it arrived on time.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El vuelo no llegó tarde: llegó a tiempo."
+  },
+  {
+   "id": "bab0149036",
+   "es": "On time is a tiempo. Llegar tarde is the opposite: to arrive late.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tiempo"
+  },
+  {
+   "id": "47c17f4521",
+   "es": "What does “a tiempo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f408830bcc",
+   "es": "early",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2cfd0b710d",
+   "es": "at noon",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b48a51f98",
+   "es": "What time did you leave the airport? (to a friend)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿A qué hora saliste del aeropuerto?"
+  },
+  {
+   "id": "fdaaf17a03",
+   "es": "With tú: saliste. Salir de means to leave a place; you arrive a un lugar (llegaste al aeropuerto).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "saliste"
+  },
+  {
+   "id": "234084fca6",
+   "es": "The flight arrived late.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "El vuelo llegó tarde."
+  },
+  {
+   "id": "32a96186ef",
+   "es": "I left the airport at ten.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Salí del aeropuerto a las diez."
+  },
+  {
+   "id": "52c59f982c",
+   "es": "Vine hace dos años",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9fb8eb4fef",
+   "es": "Say how long ago something happened and talk about luggage and documents.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6a1b569257",
+   "es": "Venir is irregular: vine, viniste, vino (careful: vino is also wine!). Quedarse (to stay) is regular and keeps its pronoun: me quedé, te quedaste, se quedó. To say how long ago, put hace before the time: hace dos años (two years ago), hace tres días, hace una semana. A suitcase is la maleta (in Argentina and Uruguay you will also hear la valija).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "43fc6f0560",
+   "es": "I stayed in Cusco for a week.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me quedé una semana en Cusco."
+  },
+  {
+   "id": "6015d35c6f",
+   "es": "You say how long ago something happened with hace + time.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "384305fde2",
+   "es": "You use vine and me quedé to talk about a trip.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c30a5ebcd3",
+   "es": "What does “me quedé” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "af38e8e2f4",
+   "es": "I came to Mexico two years ago.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vine a México hace dos años."
+  },
+  {
+   "id": "5a657465fe",
+   "es": "Vine is I came. Vino is he or she came (and also wine); viene is the present: he comes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Vine"
+  },
+  {
+   "id": "19c91dc038",
+   "es": "I stayed three nights at the hotel.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me quedé tres noches en el hotel."
+  },
+  {
+   "id": "dd364cd17d",
+   "es": "Me goes with quedé (yo). With tú it is te quedaste; with nosotros, nos quedamos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quedé"
+  },
+  {
+   "id": "84345542b6",
+   "es": "What does “hace dos años” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "120e97a548",
+   "es": "two years old",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f3fb8b5b5d",
+   "es": "in two years",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "604a4a3764",
+   "es": "every two years",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8be3c50a2d",
+   "es": "Have you got the passport? — Yes, it’s in my backpack.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Tienes el pasaporte? — Sí, está en mi mochila."
+  },
+  {
+   "id": "eb568d3e17",
+   "es": "El pasaporte is the passport. You can’t carry an airport or a hotel in your backpack!",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pasaporte"
+  },
+  {
+   "id": "3b2d93d778",
+   "es": "I went to Córdoba two years ago.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Fui a Córdoba hace dos años."
+  },
+  {
+   "id": "17f1a13202",
+   "es": "I stayed at a hotel near the beach.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Me quedé en un hotel cerca de la playa."
+  },
+  {
+   "id": "3aa0b4c7fe",
+   "es": "Mi primer viaje al extranjero",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3cb8fc9f27",
+   "es": "Understand a postcard about a trip and talk about problems on a journey.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "47d2e0fd4d",
+   "es": "In a postcard or a message about a trip, you say when you arrived, where you stayed and what happened: llegué el lunes, me quedé en un hotel, tuve un problema. Querida or querido (dear) opens a note to someone close, and un beso (a kiss) is the usual way to sign off. Pronunciation: the j, and the g before e or i, sound like a strong h (viaje, Argentina), but gue in llegué is a hard g.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c385a5504e",
+   "es": "I arrived in Madrid on Monday.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Llegué a Madrid el lunes."
+  },
+  {
+   "id": "34ac768989",
+   "es": "I had a problem with my suitcase.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Tuve un problema con mi maleta."
+  },
+  {
+   "id": "885d0c5f2e",
+   "es": "You understand a postcard about arrivals, hotels and problems.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6c81e69d1c",
+   "es": "You use llegó, salió and tuve to say what happened on a journey.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "01c963ff66",
+   "es": "A postcard from Tomás to his grandmother in Bogotá.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u2-postal"
+  },
+  {
+   "id": "d0b2fabe47",
+   "es": "Why is this trip special for Tomás?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u2-postal"
+  },
+  {
+   "id": "430addd256",
+   "es": "It’s his first trip abroad",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u2-postal"
+  },
+  {
+   "id": "10042fcc7f",
+   "es": "It’s his first flight",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d77f0a9ede",
+   "es": "He is travelling with his grandmother",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43e84862a8",
+   "es": "It’s his first stay at a hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "12d3dfa059",
+   "es": "He writes “Este es mi primer viaje al extranjero”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u2-postal"
+  },
+  {
+   "id": "1f01f4d54b",
+   "es": "What happened to his suitcase?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u2-postal"
+  },
+  {
+   "id": "260e6e149e",
+   "es": "It arrived two days later",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u2-postal"
+  },
+  {
+   "id": "ed5ba1cf24",
+   "es": "It arrived on time",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e2483c139",
+   "es": "He left it at the hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "edbdc25d33",
+   "es": "He never found it",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e6fd94e958",
+   "es": "The flight left on time, “pero mi maleta llegó dos días después”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u2-postal"
+  },
+  {
+   "id": "9fe26a0108",
+   "es": "Where was his passport in the end?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u2-postal"
+  },
+  {
+   "id": "6bd383b611",
+   "es": "In his backpack",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u2-postal"
+  },
+  {
+   "id": "f74eb7b4b4",
+   "es": "At the airport",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce341aa0c3",
+   "es": "In his suitcase",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e2679c8d5",
+   "es": "At the hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef032677bc",
+   "es": "He couldn’t find it, but then: “Después lo encontré en la mochila”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u2-postal"
+  },
+  {
+   "id": "42b7b67d55",
+   "es": "My suitcase arrived two days later.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi maleta llegó dos días después."
+  },
+  {
+   "id": "e39d1dee74",
+   "es": "La maleta is it, so you need the él / ella form: llegó. Llegué is I arrived.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "llegó"
+  },
+  {
+   "id": "6aac48bd4d",
+   "es": "Last year I was abroad for the first time.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El año pasado estuve en el extranjero por primera vez."
+  },
+  {
+   "id": "e748352a34",
+   "es": "Estar en un lugar → estuve en el extranjero (I was abroad).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "estuve"
+  },
+  {
+   "id": "5d6075b9df",
+   "es": "Say you arrived two years ago (start with «Llegué»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuándo llegaste a Bogotá?"
+  },
+  {
+   "id": "1cfd7a9952",
+   "es": "I came back from abroad on Sunday.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Volví del extranjero el domingo."
+  },
+  {
+   "id": "d34da3ccb8",
+   "es": "¿Cómo fue el viaje?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "97a1fb7e80",
+   "es": "Understand a friend telling you about a trip and tell the story of your own.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ca80936c14",
+   "es": "To ask a friend about a trip: ¿Cómo fue el viaje?, ¿Dónde estuviste?, ¿Cuánto tiempo te quedaste? For a group, use the nosotros forms; for -ar and -ir verbs they look like the present (salimos, nos quedamos), and the time words tell you it is the past. Seasons depend on the hemisphere: July is summer in Mexico and Spain, but winter in Chile and Argentina, where Bariloche, in Patagonia, is famous for its lakes, mountains and snow.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cb43857890",
+   "es": "How was the trip? — Really nice.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Cómo fue el viaje? — Muy lindo."
+  },
+  {
+   "id": "6dec5ce5f6",
+   "es": "We left on Saturday and came back last night.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Salimos el sábado y volvimos anoche."
+  },
+  {
+   "id": "785cec1861",
+   "es": "You follow a conversation about a trip told in the past.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "44c9e96a0b",
+   "es": "You tell a trip in order: when you left, where you stayed and when you came back.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4de245db75",
+   "es": "Camila runs into her friend Diego after his holiday.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a2-u2-vacaciones"
+  },
+  {
+   "id": "75589f8fd2",
+   "es": "Where was Diego all week?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u2-vacaciones"
+  },
+  {
+   "id": "37f588f269",
+   "es": "In Bariloche with his family",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u2-vacaciones"
+  },
+  {
+   "id": "90f8e3dfd5",
+   "es": "In Bariloche with some friends",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd0342c524",
+   "es": "In Cusco with his family",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ab5f597a4",
+   "es": "At home in Buenos Aires",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb73f1868c",
+   "es": "Diego says “Estuve en Bariloche con mi familia”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u2-vacaciones"
+  },
+  {
+   "id": "a0d6352a86",
+   "es": "What went wrong on the trip?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u2-vacaciones"
+  },
+  {
+   "id": "7af3a553fc",
+   "es": "The flight arrived late",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u2-vacaciones"
+  },
+  {
+   "id": "75f3f4642e",
+   "es": "The flight arrived early",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "87ef20e105",
+   "es": "They lost a suitcase",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5c1f024bf",
+   "es": "The hotel was far from the lake",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f55226cd71",
+   "es": "Diego says “El vuelo llegó tarde, pero la estadía fue muy linda”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u2-vacaciones"
+  },
+  {
+   "id": "8a242aea16",
+   "es": "Where did Diego and his family stay?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u2-vacaciones"
+  },
+  {
+   "id": "9d66fb9f2a",
+   "es": "In a hotel near the lake",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u2-vacaciones"
+  },
+  {
+   "id": "6f31a8a3b1",
+   "es": "In a hotel near the airport",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c2789f99da",
+   "es": "In an apartment near the lake",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ca8a223dcc",
+   "es": "At Camila’s house",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f1c9cc15d",
+   "es": "He says “Nos quedamos en un hotel cerca del lago”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u2-vacaciones"
+  },
+  {
+   "id": "b415c72f7b",
+   "es": "When was Camila in Bariloche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a2-u2-vacaciones"
+  },
+  {
+   "id": "1136994a31",
+   "es": "Two years ago",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a2-u2-vacaciones"
+  },
+  {
+   "id": "84c2e09d33",
+   "es": "Last week",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5822754796",
+   "es": "Last year",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "664af9c020",
+   "es": "She has never been there",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c3705f842",
+   "es": "Camila says “Yo fui a Bariloche hace dos años”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a2-u2-vacaciones"
+  },
+  {
+   "id": "6e27161fe3",
+   "es": "How long did you stay in Bariloche?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuánto tiempo te quedaste en Bariloche?"
+  },
+  {
+   "id": "e7e986e7d2",
+   "es": "Te goes with the tú form: te quedaste. Me quedé is I stayed.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quedaste"
+  },
+  {
+   "id": "54a8551421",
+   "es": "What does “la estadía” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "57d2dfcabf",
+   "es": "Say the flight arrived late but the stay was really nice (start with «El vuelo»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cómo fue el viaje?"
+  },
+  {
+   "id": "bff4365086",
+   "es": "Two years ago I was in Bariloche and I stayed for a week.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Hace dos años estuve en Bariloche y me quedé una semana."
+  },
+  {
+   "id": "64d709abc0",
+   "es": "A trip",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "490b65e362",
+   "es": "Write about a trip you took: where you went, when you left and arrived, how long you stayed and when you came back.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "03e9cddce9",
+   "es": "Cusco",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "Cusco"
+  },
+  {
+   "id": "aaf2d054d5",
+   "es": "Lima",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "Lima"
+  },
+  {
+   "id": "2ce0ac2a7a",
+   "es": "You use the simple past (fui, llegué, me quedé, volví…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "cb40d81da5",
+   "es": "You say when it was (hace dos años, el año pasado, en julio…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ed09bb00d2",
+   "es": "I tell the events in the simple past.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "4d5c6215a9",
+   "es": "I use hace + time to say how long ago: hace dos años.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a2-u2-postal": {
+   "setting": "A postcard from Tomás to his grandmother in Bogotá.",
+   "lines": [
+    "Querida abuela:",
+    "Este es mi primer viaje al extranjero. Llegué a Madrid el lunes.",
+    "El vuelo salió a tiempo, pero mi maleta llegó dos días después.",
+    "Me quedé en un hotel chico y muy lindo.",
+    "Ayer tuve un problema: ¡no encontré mi pasaporte! Después lo encontré en la mochila.",
+    "Vuelvo a Bogotá el domingo.",
+    "Un beso, Tomás"
+   ]
+  },
+  "es.stim.a2-u2-vacaciones": {
+   "setting": "Camila runs into her friend Diego after his holiday.",
+   "lines": [
+    "Camila: ¡Diego! ¿Dónde estuviste toda la semana?",
+    "Diego: Estuve en Bariloche con mi familia. Salimos el sábado y volvimos anoche.",
+    "Camila: ¡Qué lindo! ¿Y cómo fue el viaje?",
+    "Diego: El vuelo llegó tarde, pero la estadía fue muy linda. Nos quedamos en un hotel cerca del lago.",
+    "Camila: Yo fui a Bariloche hace dos años. ¡En invierno hace mucho frío!",
+    "Diego: ¡Sí! Tuve frío todos los días."
+   ]
+  }
+ }
+}

@@ -1,0 +1,1453 @@
+{
+ "unit": "a1-u13",
+ "level": "A1",
+ "titleTarget": "Trabajo y estudios",
+ "strings": [
+  {
+   "id": "3b40c4488b",
+   "es": "Work and studies",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Trabajo y estudios"
+  },
+  {
+   "id": "cab588654a",
+   "es": "Ask what someone does and say your job (soy médica, with no article), talk about where you work or study, use somos, son, tenemos and tienen, and say when you start and finish.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "371bbb2820",
+   "es": "You can ask someone what they do, say your job and where you work or study, talk about other people’s jobs and say what time you start and finish.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "c15f74d8b4",
+   "es": "Ser + profession · somos, son · tenemos, tienen",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "80f07ffc98",
+   "es": "After ser, a profession goes without an article: soy médica, él es profesor (English says “a doctor”; Spanish doesn’t say soy una médica). Most professions have a masculine and a feminine form: médico / médica, enfermero / enfermera, profesor / profesora, vendedor / vendedora. To ask a friend (tú): ¿a qué te dedicas?; to ask someone you call usted: ¿a qué se dedica? The plural of ser is nosotros somos and ellos / ellas / ustedes son; of tener, tenemos and tienen. In Latin America ustedes is the only plural “you”, for friends and strangers alike. Empezar (to start) changes e to ie when the stress falls on it: yo empiezo, tú empiezas, él / ella / usted empieza, ellos empiezan (but nosotros empezamos). Terminar and estudiar are regular: termino, terminas; estudio, estudias.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "4cf657a8d6",
+   "es": "I’m a doctor. He’s a teacher.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Soy médica. Él es profesor."
+  },
+  {
+   "id": "015f99e3a4",
+   "es": "We are engineers. They are lawyers.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Somos ingenieros. Ellos son abogados."
+  },
+  {
+   "id": "1e61885bc9",
+   "es": "I start at nine and finish at six.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Empiezo a las nueve y termino a las seis."
+  },
+  {
+   "id": "b8fac54e11",
+   "es": "the job",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "el trabajo"
+  },
+  {
+   "id": "00e13ed7af",
+   "es": "work",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el trabajo"
+  },
+  {
+   "id": "8e31d83a81",
+   "es": "My job is near my house.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi trabajo está cerca de mi casa."
+  },
+  {
+   "id": "072b22cedf",
+   "es": "what do you do for a living?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "¿a qué te dedicas?"
+  },
+  {
+   "id": "ab9e574dc2",
+   "es": "what do you do?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "¿a qué te dedicas?"
+  },
+  {
+   "id": "7bc0f91487",
+   "es": "What do you do? — I’m a teacher.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿A qué te dedicas? — Soy profesora."
+  },
+  {
+   "id": "5a4ceaeabb",
+   "es": "the doctor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el médico"
+  },
+  {
+   "id": "f7ee20f8c5",
+   "es": "My mom is a doctor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi mamá es médica."
+  },
+  {
+   "id": "ae9f2304ec",
+   "es": "the nurse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el enfermero"
+  },
+  {
+   "id": "a037df89a1",
+   "es": "My brother is a nurse.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi hermano es enfermero."
+  },
+  {
+   "id": "fa911d479b",
+   "es": "the waiter",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el mesero"
+  },
+  {
+   "id": "a1d8ac1b88",
+   "es": "the waitress",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el mesero"
+  },
+  {
+   "id": "f3b661c2c7",
+   "es": "Waiter, a coffee, please!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "¡Mesero, un café, por favor!"
+  },
+  {
+   "id": "f73ceba73b",
+   "es": "the shop assistant",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el vendedor"
+  },
+  {
+   "id": "28501144a7",
+   "es": "the salesperson",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el vendedor"
+  },
+  {
+   "id": "eb855ba8fd",
+   "es": "My dad is a shop assistant.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi papá es vendedor."
+  },
+  {
+   "id": "30319afe0b",
+   "es": "the teacher",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el profesor"
+  },
+  {
+   "id": "f61e047339",
+   "es": "The teacher is Italian.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La profesora es italiana."
+  },
+  {
+   "id": "793e345ccd",
+   "es": "the engineer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el ingeniero"
+  },
+  {
+   "id": "2a6e5d7ccc",
+   "es": "My wife is an engineer.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi esposa es ingeniera."
+  },
+  {
+   "id": "1db002599b",
+   "es": "the lawyer",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "el abogado"
+  },
+  {
+   "id": "555aa49a5c",
+   "es": "He’s a lawyer.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Él es abogado."
+  },
+  {
+   "id": "132f9dc88a",
+   "es": "the office",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la oficina"
+  },
+  {
+   "id": "c9397652ec",
+   "es": "I work in an office.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Trabajo en una oficina."
+  },
+  {
+   "id": "18d83a26c9",
+   "es": "the hospital",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el hospital"
+  },
+  {
+   "id": "33c0bfa08d",
+   "es": "The nurse works at the hospital.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La enfermera trabaja en el hospital."
+  },
+  {
+   "id": "9a73c051f7",
+   "es": "the school",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "la escuela"
+  },
+  {
+   "id": "3ad4378834",
+   "es": "My son goes to school.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mi hijo va a la escuela."
+  },
+  {
+   "id": "776af94016",
+   "es": "college",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la facultad"
+  },
+  {
+   "id": "adba6c0ec8",
+   "es": "university",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la facultad"
+  },
+  {
+   "id": "6a1023eb41",
+   "es": "the faculty",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la facultad"
+  },
+  {
+   "id": "c8b897af89",
+   "es": "I study at university.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Estudio en la facultad."
+  },
+  {
+   "id": "91e9a9bbb3",
+   "es": "we are",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "somos"
+  },
+  {
+   "id": "817f1f1b1d",
+   "es": "We are students.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Somos estudiantes."
+  },
+  {
+   "id": "4f616d6e36",
+   "es": "they are",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ellos son"
+  },
+  {
+   "id": "928f551af7",
+   "es": "They are my parents.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ellos son mis padres."
+  },
+  {
+   "id": "311eecafbf",
+   "es": "we have",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tenemos"
+  },
+  {
+   "id": "2156dfc2c2",
+   "es": "We have two children.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tenemos dos hijos."
+  },
+  {
+   "id": "754aaf346d",
+   "es": "they have",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tienen"
+  },
+  {
+   "id": "2ba04ff256",
+   "es": "you all have",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tienen"
+  },
+  {
+   "id": "8585619263",
+   "es": "They have a dog.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ellos tienen un perro."
+  },
+  {
+   "id": "eda968c160",
+   "es": "I start",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "empiezo"
+  },
+  {
+   "id": "4c8c189854",
+   "es": "I begin",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "empiezo"
+  },
+  {
+   "id": "f02b4a8e35",
+   "es": "I start at nine.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Empiezo a las nueve."
+  },
+  {
+   "id": "5159865602",
+   "es": "I finish",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "termino"
+  },
+  {
+   "id": "a70b2aaa2d",
+   "es": "I finish at five.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Termino a las cinco."
+  },
+  {
+   "id": "545d0f3a76",
+   "es": "I study",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "estudio"
+  },
+  {
+   "id": "b044fab41b",
+   "es": "I study English.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estudio inglés."
+  },
+  {
+   "id": "eafb1ede64",
+   "es": "¿A qué te dedicas?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8bcf8fd9bd",
+   "es": "Ask what someone does and say your job.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a924b5a5bd",
+   "es": "To ask a friend what they do: ¿a qué te dedicas? (literally “what do you dedicate yourself to?”). With usted, for someone older or in a formal situation: ¿a qué se dedica? Answer with soy + profession and no article: soy médico, soy profesora. English says “I’m a doctor”, but in Spanish un or una is wrong here. El trabajo is your job or work. The j in trabajo sounds like a strong English h, from the back of the throat.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "386b977b23",
+   "es": "What do you do? — I’m a lawyer.",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿A qué te dedicas? — Soy abogado."
+  },
+  {
+   "id": "55978d72a6",
+   "es": "My dad is a doctor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi papá es médico."
+  },
+  {
+   "id": "c7304f85ef",
+   "es": "You ask ¿a qué te dedicas? (usted: ¿a qué se dedica?) and answer soy + profession.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f087bb3e63",
+   "es": "You don’t use un or una before a profession after ser.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "05e14f2a2f",
+   "es": "What does “el trabajo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "de505d3d66",
+   "es": "What does “¿a qué te dedicas?” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5001b56fe3",
+   "es": "where do you live?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b60c97b5bd",
+   "es": "I’m a doctor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Soy médico."
+  },
+  {
+   "id": "99b5b9b703",
+   "es": "After ser, the profession goes without an article: soy médico (not soy un médico).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "médico"
+  },
+  {
+   "id": "e11eda9a21",
+   "es": "My mom is a teacher.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi mamá es profesora."
+  },
+  {
+   "id": "682e2758a6",
+   "es": "Profesor becomes profesora for a woman, and there is no article after es: mi mamá es profesora.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "profesora"
+  },
+  {
+   "id": "ddecc7d47d",
+   "es": "Two people meet at a party and talk about their jobs.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "5a00ad20b8",
+   "es": "What does Tomás do?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "854bd3cd42",
+   "es": "He’s a teacher",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "389419475f",
+   "es": "He’s a lawyer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fecb3f094a",
+   "es": "He’s a doctor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "50e8797a72",
+   "es": "He’s a student",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4cd84090e",
+   "es": "Camila asks “¿A qué te dedicas?” and Tomás answers “Soy profesor”. Then he asks her back with “¿Y tú?”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "178fc7747b",
+   "es": "What do Camila and her dad have in common?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "cb7b545b09",
+   "es": "They are both lawyers",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "2e67ca29b6",
+   "es": "They are both teachers",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0689e3922",
+   "es": "They work together",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "40ba60bc9a",
+   "es": "They are both doctors",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "942ce52a75",
+   "es": "Camila says “Soy abogada, como mi papá”: I’m a lawyer, like my dad.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "8032f86604",
+   "es": "I’m a lawyer.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Soy abogado."
+  },
+  {
+   "id": "a4e6a5a132",
+   "es": "Answer that you are a doctor (e.g. «Soy médico.» or «Soy médica.»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿A qué te dedicas?"
+  },
+  {
+   "id": "d85f23d0e7",
+   "es": "Enfermero, enfermera",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5a42b57c5a",
+   "es": "Say jobs in the masculine and the feminine.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "05139b77fa",
+   "es": "Most jobs change -o to -a for a woman: enfermero / enfermera, ingeniero / ingeniera, mesero / mesera. Jobs ending in -or add -a: vendedor / vendedora, profesor / profesora. El mesero (waiter) is the usual word in Mexico and much of Latin America; you will also hear el camarero in Spain and el mozo in Argentina. In ingeniero, the g before e sounds like the Spanish j, a strong h.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c2d88f3b9b",
+   "es": "My sister is a nurse.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi hermana es enfermera."
+  },
+  {
+   "id": "0108dd9479",
+   "es": "You change -o to -a, or add -a after -or, for a woman’s job.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "15b9c32d24",
+   "es": "You call the waiter el mesero (la mesera for a woman).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1e21e608a7",
+   "es": "What does “el mesero” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0961cffc33",
+   "es": "Lucía is an engineer.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lucía es ingeniera."
+  },
+  {
+   "id": "01f6f9d211",
+   "es": "Lucía is a woman, so ingeniera, with no article after es.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ingeniera"
+  },
+  {
+   "id": "2a681da99d",
+   "es": "Juan is a shop assistant in a shop.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Juan es vendedor en un negocio."
+  },
+  {
+   "id": "122c85bf76",
+   "es": "Juan is a man: vendedor (vendedora is for a woman), with no article after es.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vendedor"
+  },
+  {
+   "id": "ae85423890",
+   "es": "What does “el ingeniero” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "58f7dce153",
+   "es": "My wife is a nurse.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi esposa es enfermera."
+  },
+  {
+   "id": "7386fa310c",
+   "es": "Answer that she is a nurse (e.g. «Es enfermera.»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿A qué se dedica tu hermana?"
+  },
+  {
+   "id": "26b38d8f8c",
+   "es": "En la oficina, en el hospital",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "846618adfb",
+   "es": "Say where you work or study.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "20ad2fb5a7",
+   "es": "Trabajo en + place: trabajo en una oficina, en un hospital. Estudio means I study (tú estudias, you study). La escuela is school (for children). A university is made of facultades (schools or faculties: medicine, law…), so students often say estudio en la facultad for “I study at university”. English says “at school” or “at university”; Spanish uses en. To ask a friend where they work: ¿dónde trabajas?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "076b817bac",
+   "es": "You say where you work with trabajo en…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e60d034b2a",
+   "es": "You say where you study with estudio en…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d0e4091015",
+   "es": "What does “la oficina” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "970920d26b",
+   "es": "The doctor works at the hospital.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La médica trabaja en el hospital."
+  },
+  {
+   "id": "d1395e2e0d",
+   "es": "The article el tells you the word is masculine: el hospital. Escuela, oficina and facultad go with la.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "hospital"
+  },
+  {
+   "id": "0bd68afcad",
+   "es": "What does “estudio” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b5d347d214",
+   "es": "School is la escuela. Hospital, trabajo and negocio go with el.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "escuela"
+  },
+  {
+   "id": "9f08f4bb85",
+   "es": "The teacher works at a school.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "El profesor trabaja en una escuela."
+  },
+  {
+   "id": "0f38f89356",
+   "es": "Answer that you work in an office (e.g. «Trabajo en una oficina.»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Dónde trabajas?"
+  },
+  {
+   "id": "5da2664af7",
+   "es": "Somos, tenemos",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "da34801e7c",
+   "es": "Talk about two or more people with somos, son, tenemos and tienen.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c351905eb0",
+   "es": "Ser in the plural: nosotros somos (we are), ellos / ellas son (they are). Tener: tenemos (we have), tienen (they have). Ustedes (you, plural) uses the same forms as ellos: ustedes son, ustedes tienen. In Latin America ustedes is the only plural “you”, for friends and strangers alike (in Spain, friends use vosotros, which you don’t need here). Compare the singular: yo soy, tú eres; yo tengo, tú tienes. Jobs go plural too: somos médicos, son profesoras.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3f6c91abf5",
+   "es": "They are engineers. They have two children.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ellos son ingenieros. Tienen dos hijos."
+  },
+  {
+   "id": "224b7cdfb5",
+   "es": "You say we are and they are with somos and son.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f0456c7a5b",
+   "es": "You say we have and they have with tenemos and tienen.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7ccd6e8d4c",
+   "es": "What does “somos” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "40670a0351",
+   "es": "We are Italian.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nosotros somos italianos."
+  },
+  {
+   "id": "ee5f873593",
+   "es": "With nosotros: somos. Son is for ellos or ustedes, soy for yo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "somos"
+  },
+  {
+   "id": "67e852606f",
+   "es": "They have a dog and a cat.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ellos tienen un perro y un gato."
+  },
+  {
+   "id": "94605b4bd6",
+   "es": "With ellos: tienen. Tenemos is for nosotros and tiene for él or ella.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tienen"
+  },
+  {
+   "id": "b14eb7a923",
+   "es": "You’re students, aren’t you?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ustedes son estudiantes, ¿no?"
+  },
+  {
+   "id": "dad8fd2fc5",
+   "es": "Ustedes uses the same verb form as ellos: ustedes son. Eres is for tú, one person.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "son"
+  },
+  {
+   "id": "f9b1033e93",
+   "es": "Ana asks Martín about his family.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u13-familia"
+  },
+  {
+   "id": "dd111abe71",
+   "es": "What do Martín’s parents do?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u13-familia"
+  },
+  {
+   "id": "dbd93e5196",
+   "es": "They are lawyers",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u13-familia"
+  },
+  {
+   "id": "30145eea69",
+   "es": "They are doctors",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "580209814c",
+   "es": "They are teachers",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e26bb96c55",
+   "es": "They are students",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eacdbb0d0b",
+   "es": "Ana asks if they are doctors and Martín says “No, son abogados”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u13-familia"
+  },
+  {
+   "id": "7e8bc9d433",
+   "es": "Where is his parents’ office?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u13-familia"
+  },
+  {
+   "id": "8959e06e2e",
+   "es": "Next to the school",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5abb78b4f1",
+   "es": "At the university",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e02a5482ba",
+   "es": "Martín says “Tienen una oficina en Bogotá”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u13-familia"
+  },
+  {
+   "id": "ef30244ca3",
+   "es": "They are doctors.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ellos son médicos."
+  },
+  {
+   "id": "4b79335b54",
+   "es": "Answer that you have two children (e.g. «Tenemos dos hijos.»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuántos hijos tienen ustedes?"
+  },
+  {
+   "id": "fea6a13ca0",
+   "es": "Empiezo a las nueve",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fa1a9e9195",
+   "es": "Say what time you start and finish, and understand people talking about their work.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "75626958d0",
+   "es": "Empezar (to start) changes e to ie: yo empiezo, tú empiezas, él / ella / usted empieza. The same ie appears in every form where the stress falls on the stem (only nosotros empezamos keeps the e). Terminar (to finish) and estudiar (to study) are regular: termino, terminas, termina; estudio, estudias, estudia. With a time, use a las: empiezo a las nueve, termino a las cinco.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5f6ff77ee6",
+   "es": "What time do you start?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "¿A qué hora empiezas?"
+  },
+  {
+   "id": "0c7596e506",
+   "es": "You say when you start and finish with empiezo and termino, and ask ¿a qué hora empiezas?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6332c6c4e8",
+   "es": "You understand a short text about someone’s job and studies.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4fe3efaea7",
+   "es": "What does “empiezo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e239d5a4cc",
+   "es": "With tú: empiezas, with the same e → ie change as empiezo. Empiezo is for yo and empieza for él, ella or usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "empiezas"
+  },
+  {
+   "id": "c8005a1eda",
+   "es": "Valentina describes her work day.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.a1-u13-valentina"
+  },
+  {
+   "id": "9b9a16b033",
+   "es": "What is Valentina’s job?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u13-valentina"
+  },
+  {
+   "id": "e1a6148c51",
+   "es": "She’s a nurse",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u13-valentina"
+  },
+  {
+   "id": "ed44b3744c",
+   "es": "She’s a doctor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "debef8c286",
+   "es": "She’s a teacher",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "784416bc30",
+   "es": "She’s an engineer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "801059d68c",
+   "es": "She writes “soy enfermera” and “Trabajo en un hospital”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u13-valentina"
+  },
+  {
+   "id": "ac8e61beb8",
+   "es": "What time does Valentina finish work?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u13-valentina"
+  },
+  {
+   "id": "9f58d35641",
+   "es": "At three in the afternoon",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u13-valentina"
+  },
+  {
+   "id": "bc61a8dc2f",
+   "es": "At seven in the morning",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a87b6e69a",
+   "es": "At five in the afternoon",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7890e0591d",
+   "es": "At three in the morning",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ef8cc0714",
+   "es": "She writes “termino a las tres de la tarde”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u13-valentina"
+  },
+  {
+   "id": "179d71cfe8",
+   "es": "What does she do after work?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u13-valentina"
+  },
+  {
+   "id": "e71ce39cdf",
+   "es": "She studies English at university",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u13-valentina"
+  },
+  {
+   "id": "e154bb366c",
+   "es": "She teaches English at a school",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24312b608d",
+   "es": "She goes back to the hospital",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "64a0addb1a",
+   "es": "She goes out with friends",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f5e3f0708",
+   "es": "She writes “Después estudio inglés en la facultad”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u13-valentina"
+  },
+  {
+   "id": "54c13144b8",
+   "es": "Where does Martín study?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.a1-u13-familia"
+  },
+  {
+   "id": "76f9acb923",
+   "es": "At school",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.a1-u13-familia"
+  },
+  {
+   "id": "3238fcb069",
+   "es": "At university",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2763fa283f",
+   "es": "In an office",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "71d76861cf",
+   "es": "He doesn’t study",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "948422fee9",
+   "es": "He says “Mi hermana estudia en la facultad y yo, en la escuela”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.a1-u13-familia"
+  },
+  {
+   "id": "ad3f6cc304",
+   "es": "I finish at six in the evening.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Yo termino a las seis de la tarde."
+  },
+  {
+   "id": "f8c07f9f23",
+   "es": "With yo: termino. Terminas is for tú and termina for él, ella or usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "termino"
+  },
+  {
+   "id": "bf5546fead",
+   "es": "I start at nine and I finish at five.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Empiezo a las nueve y termino a las cinco."
+  },
+  {
+   "id": "db155dc64f",
+   "es": "Answer that you are a waiter in a café (e.g. «Soy mesero y trabajo en un café.»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿A qué te dedicas y dónde trabajas?"
+  },
+  {
+   "id": "8cfe6cf468",
+   "es": "Your job",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "c0a7356f99",
+   "es": "Say what you do (job or studies), where, and when you start and finish. Add someone from your family.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "23769072b7",
+   "es": "You say a job without an article (soy profesor, es médica…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "180fa0b1d5",
+   "es": "You say where you work or study (trabajo en… / estudio en…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "6f9a804df0",
+   "es": "I say my job without un or una: soy profesora.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "6ea1005d44",
+   "es": "I use the feminine form when it applies: médica, ingeniera.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.a1-u13-fiesta": {
+   "setting": "Two people meet at a party and talk about their jobs.",
+   "lines": [
+    "Camila: Hola, me llamo Camila. ¿A qué te dedicas?",
+    "Tomás: Soy profesor. ¿Y tú?",
+    "Camila: Soy abogada, como mi papá.",
+    "Tomás: ¡Mi mamá es abogada también!"
+   ]
+  },
+  "es.stim.a1-u13-familia": {
+   "setting": "Ana asks Martín about his family.",
+   "lines": [
+    "Ana: Martín, ¿tus padres son médicos?",
+    "Martín: No, son abogados. Tienen una oficina en Bogotá.",
+    "Ana: ¿Y tus hermanos?",
+    "Martín: Somos estudiantes. Mi hermana estudia en la facultad y yo, en la escuela."
+   ]
+  },
+  "es.stim.a1-u13-valentina": {
+   "setting": "Valentina describes her work day.",
+   "lines": [
+    "Me llamo Valentina y soy enfermera.",
+    "Trabajo en un hospital en Lima.",
+    "Empiezo a las siete de la mañana y termino a las tres de la tarde.",
+    "Después estudio inglés en la facultad.",
+    "¡Me encanta mi trabajo!"
+   ]
+  }
+ }
+}

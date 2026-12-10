@@ -111,6 +111,7 @@ const SOURCES: Record<string, CourseSource> = {
         'zh-pt',
         'de-pt',
         'ja-pt',
+        'es-it',
       ] as const
     ).map((key) => {
       const course = fromEnCourse(key);

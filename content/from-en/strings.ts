@@ -15,7 +15,7 @@ import { targetSource, type SourceUnit } from './sources';
 
 export interface CatalogString {
   id: string;
-  /** El texto de apoyo del curso de origen: español (desde inglés) o inglés (es-fr, es-pt). */
+  /** El texto de apoyo del curso de origen: español (desde inglés) o inglés (es-fr, es-pt, es-it). */
   es: string;
   kinds: SupportKind[];
   /** El texto en el idioma de destino que acompaña (o el id del estímulo, en comprensión). */

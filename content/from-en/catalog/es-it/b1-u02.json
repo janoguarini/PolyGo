@@ -1,0 +1,1730 @@
+{
+ "unit": "b1-u02",
+ "level": "B1",
+ "titleTarget": "Hábitos y pasatiempos",
+ "strings": [
+  {
+   "id": "e1436c1845",
+   "es": "Habits and hobbies",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Hábitos y pasatiempos"
+  },
+  {
+   "id": "c2a9e31155",
+   "es": "Talk about your habits and hobbies: say what you usually do with suelo, how long you have been doing something with llevo + -ando / -iendo, what you are still doing with sigo, and what you stopped, started or did again with dejé de, empecé a and volví a.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "85315d1564",
+   "es": "You can talk about your habits and hobbies, say how long you have been doing something, and say what you stopped doing, started doing or did again.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "04dc5fa720",
+   "es": "Soler · llevar + gerund · seguir + gerund · dejar de, volver a, empezar a",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b161d30b33",
+   "es": "Spanish uses verb + infinitive or verb + gerund combinations (periphrases) to talk about habits and changes. Soler + infinitive means “to usually do”: suelo correr por la mañana. It changes o to ue: suelo, sueles, suele, solemos, suelen. Llevar + time + gerund says how long you have been doing something that still continues: llevo dos años estudiando español (I have been studying Spanish for two years). The same idea can be said with the present + desde hace (estudio español desde hace dos años) or hace… que (hace dos años que estudio español): English uses “have been -ing”, but Spanish uses the present. The gerund ends in -ando for -ar verbs (pintar → pintando) and -iendo for -er / -ir verbs (correr → corriendo, vivir → viviendo). Seguir + gerund means “to still be doing”: sigo viviendo en Monterrey (I still live in Monterrey); seguir changes e to i and its yo form is sigo: sigo, sigues, sigue. Three verbs + a preposition + infinitive describe changes: dejar de (to stop): dejé de tomar café; volver a (to do again): volví a nadar; empezar a (to start): empecé a pintar (z changes to c before e). Don’t confuse volver a + infinitive (again) with volver a + a place (to go back to): volví a Oaxaca. Reflexive verbs keep their pronoun: me relajo, te aburres, me inscribí; with an infinitive it is attached: para relajarme, quiero inscribirme.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "91243fbf8c",
+   "es": "I usually run in the morning.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Suelo correr por la mañana."
+  },
+  {
+   "id": "17ed07b5c9",
+   "es": "I’ve been studying Spanish for two years.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Llevo dos años estudiando español."
+  },
+  {
+   "id": "40acbcaf8b",
+   "es": "I stopped drinking coffee and started running again.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Dejé de tomar café y volví a correr."
+  },
+  {
+   "id": "0834a044f5",
+   "es": "hobby",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "el pasatiempo"
+  },
+  {
+   "id": "853dcf4db0",
+   "es": "pastime",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el pasatiempo"
+  },
+  {
+   "id": "2fab60ac48",
+   "es": "the hobby",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el pasatiempo"
+  },
+  {
+   "id": "6f19e19d86",
+   "es": "What’s your hobby? — I love cooking.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "¿Cuál es tu pasatiempo? — Me encanta cocinar."
+  },
+  {
+   "id": "86bb58a275",
+   "es": "I usually",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "suelo"
+  },
+  {
+   "id": "35377c9676",
+   "es": "I tend to",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "suelo"
+  },
+  {
+   "id": "3b2548747c",
+   "es": "I have been (+ -ing, with time)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "llevo"
+  },
+  {
+   "id": "4b16e743cb",
+   "es": "I'm still (+ -ing)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sigo"
+  },
+  {
+   "id": "ef6b3db011",
+   "es": "I keep (+ -ing)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sigo"
+  },
+  {
+   "id": "01486bc8ee",
+   "es": "I still live in Monterrey.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Sigo viviendo en Monterrey."
+  },
+  {
+   "id": "51f28747b3",
+   "es": "I stopped (doing)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dejé de"
+  },
+  {
+   "id": "8d9771705e",
+   "es": "I quit",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dejé de"
+  },
+  {
+   "id": "60ec7ad513",
+   "es": "I stopped drinking coffee last year.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Dejé de tomar café el año pasado."
+  },
+  {
+   "id": "c9d61e9786",
+   "es": "I … again",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "volví a"
+  },
+  {
+   "id": "e086f03b23",
+   "es": "I did … again",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "volví a"
+  },
+  {
+   "id": "f2d7e1364a",
+   "es": "I started swimming again after five years.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Volví a nadar después de cinco años."
+  },
+  {
+   "id": "f6b584256e",
+   "es": "I started (to)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "empecé a"
+  },
+  {
+   "id": "60c1cea50b",
+   "es": "I began (to)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "empecé a"
+  },
+  {
+   "id": "48b74b7564",
+   "es": "I started painting in January.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Empecé a pintar en enero."
+  },
+  {
+   "id": "af510eb31a",
+   "es": "to train",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "entrenar"
+  },
+  {
+   "id": "6e6f3e66e7",
+   "es": "to work out",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "entrenar"
+  },
+  {
+   "id": "b3bc2ae8e1",
+   "es": "I like training in the morning.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me gusta entrenar por la mañana."
+  },
+  {
+   "id": "e326cff641",
+   "es": "gym",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "el gimnasio"
+  },
+  {
+   "id": "af9b87cbfe",
+   "es": "the gym",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el gimnasio"
+  },
+  {
+   "id": "0bd204d810",
+   "es": "I go to the gym after work.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voy al gimnasio después del trabajo."
+  },
+  {
+   "id": "a3d78ca02f",
+   "es": "to run",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "correr"
+  },
+  {
+   "id": "e06955cf1a",
+   "es": "I like running in the park.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me gusta correr en el parque."
+  },
+  {
+   "id": "7277bb9188",
+   "es": "to swim",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "nadar"
+  },
+  {
+   "id": "690d90bc12",
+   "es": "I love swimming in the sea.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me encanta nadar en el mar."
+  },
+  {
+   "id": "7fbc1e6438",
+   "es": "to paint",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "pintar"
+  },
+  {
+   "id": "57f49d501a",
+   "es": "On Sundays I like painting.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Los domingos me gusta pintar."
+  },
+  {
+   "id": "793fb82fcf",
+   "es": "habit, custom",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "la costumbre"
+  },
+  {
+   "id": "09aee23b1f",
+   "es": "habit",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la costumbre"
+  },
+  {
+   "id": "6cdfd271da",
+   "es": "custom",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la costumbre"
+  },
+  {
+   "id": "9ad878c7f3",
+   "es": "I have the habit of reading before going to sleep.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Tengo la costumbre de leer antes de dormir."
+  },
+  {
+   "id": "5161f5e4aa",
+   "es": "to get bored",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "aburrirse"
+  },
+  {
+   "id": "3afde70894",
+   "es": "to be bored",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aburrirse"
+  },
+  {
+   "id": "80b48c2cf4",
+   "es": "Children get bored on long trips.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Los niños se aburren en los viajes largos."
+  },
+  {
+   "id": "0e3405837f",
+   "es": "to relax",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "relajarse"
+  },
+  {
+   "id": "4519a63c04",
+   "es": "To relax, I listen to music.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Para relajarme, escucho música."
+  },
+  {
+   "id": "ca8b22d0db",
+   "es": "team",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "el equipo"
+  },
+  {
+   "id": "a595c41792",
+   "es": "the team",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "el equipo"
+  },
+  {
+   "id": "1cd94354df",
+   "es": "I play in a football team.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Juego en un equipo de fútbol."
+  },
+  {
+   "id": "a7dd798ae9",
+   "es": "to sign up",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "inscribirse"
+  },
+  {
+   "id": "b13f6206de",
+   "es": "to enroll",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "inscribirse"
+  },
+  {
+   "id": "54e149a7a6",
+   "es": "to enrol",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "inscribirse"
+  },
+  {
+   "id": "9883594544",
+   "es": "to register",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "inscribirse"
+  },
+  {
+   "id": "c527a93a5c",
+   "es": "I want to sign up for a painting class.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quiero inscribirme en una clase de pintura."
+  },
+  {
+   "id": "233e0bff54",
+   "es": "Suelo…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "047b625505",
+   "es": "Talk about your habits and hobbies with soler + infinitive.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1790cc76ae",
+   "es": "Soler + infinitive means “to usually do something”. It changes o to ue: (yo) suelo, (tú) sueles, (él / ella / usted) suele, (nosotros) solemos, (ellos / ustedes) suelen. The next verb is always an infinitive: suelo ir, suelo correr. It means about the same as generalmente or normalmente + present (generalmente voy al gimnasio); both are very common. Careful: el suelo is also a noun (the floor), but in suelo correr it is the verb. El pasatiempo (hobby) comes from pasar + tiempo, “to pass time”. La costumbre is a habit or a custom: tengo la costumbre de leer (I’m in the habit of reading).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "50e7726e66",
+   "es": "I usually go to the gym in the morning.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Suelo ir al gimnasio por la mañana."
+  },
+  {
+   "id": "1fa36da34e",
+   "es": "What do you usually do at weekends?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "¿Qué sueles hacer los fines de semana?"
+  },
+  {
+   "id": "c96e21ce46",
+   "es": "You talk about what you usually do with suelo, sueles, suele + infinitive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "defbb6bc55",
+   "es": "You talk about your hobbies (el pasatiempo) and habits (la costumbre).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3e6e77b552",
+   "es": "What does “suelo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f68219803e",
+   "es": "What does “el pasatiempo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3552e656b7",
+   "es": "the past",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65d9879673",
+   "es": "the timetable",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8206a4509c",
+   "es": "Soler changes o to ue: suelo, sueles, suele, solemos, suelen. With tú it is sueles.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sueles"
+  },
+  {
+   "id": "4e279731a8",
+   "es": "I usually go to the gym after work.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Suelo ir al gimnasio después del trabajo."
+  },
+  {
+   "id": "f601adf3ad",
+   "es": "After soler, the verb is always an infinitive: suelo ir, not suelo voy.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ir"
+  },
+  {
+   "id": "51bf2187ba",
+   "es": "Tener la costumbre de + infinitive: to be in the habit of doing something. Costumbre is feminine: la costumbre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "costumbre"
+  },
+  {
+   "id": "4094d46e67",
+   "es": "My favorite hobby is running in the park.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi pasatiempo favorito es correr en el parque."
+  },
+  {
+   "id": "677d9dbb80",
+   "es": "Say what you usually do (Suelo + infinitive).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué sueles hacer los domingos?"
+  },
+  {
+   "id": "e7575aab27",
+   "es": "Llevo dos años…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "167cccce97",
+   "es": "Say how long you have been doing something with llevar + time + gerund and desde hace.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9a66325ec1",
+   "es": "For something that started in the past and is still going on, English uses “have been -ing”, but Spanish uses the present. There are three common ways: llevo dos años nadando, nado desde hace dos años, and hace dos años que nado. Llevar is regular: llevo, llevas, lleva, llevamos, llevan; to ask, say ¿Cuánto tiempo llevas + gerund? The gerund ends in -ando for -ar verbs (entrenar → entrenando, nadar → nadando) and -iendo for -er / -ir verbs (correr → corriendo, vivir → viviendo). For something you haven’t done for a long time, use hace… que no: hace años que no nado. El equipo is a team (it can also mean equipment).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a1acffc78c",
+   "es": "I’ve been training at this gym for three months.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Llevo tres meses entrenando en este gimnasio."
+  },
+  {
+   "id": "5331076e03",
+   "es": "I’ve been playing in a football team for two years.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Juego en un equipo de fútbol desde hace dos años."
+  },
+  {
+   "id": "57931bd0e0",
+   "es": "You say how long you have been doing something with llevo + time + gerund (llevo dos años nadando).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d9aa9d83de",
+   "es": "You also use desde hace and hace… que with the present: nado desde hace un año.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b8ea26b4a9",
+   "es": "What does “llevo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8bd8bc45d9",
+   "es": "I want to",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ab4128dfa3",
+   "es": "What does “el equipo” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cdb59355f3",
+   "es": "player",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4945a70fa7",
+   "es": "match",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e0f167bc84",
+   "es": "coach",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e9903ea6b6",
+   "es": "Llevar + time + gerund: llevo tres meses entrenando. The gerund of -ar verbs ends in -ando.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "entrenando"
+  },
+  {
+   "id": "868a86e4d8",
+   "es": "How long have you been swimming?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuánto tiempo llevas nadando?"
+  },
+  {
+   "id": "503d2ccf63",
+   "es": "With tú, the form is llevas. ¿Cuánto tiempo llevas + gerund? is the usual way to ask how long someone has been doing something.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "llevas"
+  },
+  {
+   "id": "d242d790b1",
+   "es": "Desde hace + time goes with the present for something that is still true: juego desde hace dos años. Por and durante can’t go before hace, and hasta hace dos años means “until two years ago”, which doesn’t fit a present verb.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "desde"
+  },
+  {
+   "id": "c1a82c339c",
+   "es": "Javier meets his friend Mónica at a gym in Monterrey.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u2-gimnasio"
+  },
+  {
+   "id": "0e1e847b6d",
+   "es": "Javier",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u2-gimnasio"
+  },
+  {
+   "id": "fa1e355fec",
+   "es": "Mónica",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u2-gimnasio"
+  },
+  {
+   "id": "4af6d78399",
+   "es": "How long has Mónica been training at the gym?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u2-gimnasio"
+  },
+  {
+   "id": "af4a0bf77c",
+   "es": "For three months",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u2-gimnasio"
+  },
+  {
+   "id": "db593a2883",
+   "es": "For three years",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "709ecf691a",
+   "es": "For three weeks",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b8856063d7",
+   "es": "Since last Monday",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cf827afc29",
+   "es": "Mónica says “llevo tres meses entrenando aquí”: llevar + time + gerund.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u2-gimnasio"
+  },
+  {
+   "id": "fd0416ed3a",
+   "es": "Why doesn’t Javier run in the park these days?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u2-gimnasio"
+  },
+  {
+   "id": "1d41bc41fe",
+   "es": "Because it’s too hot",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u2-gimnasio"
+  },
+  {
+   "id": "857873b43c",
+   "es": "Because he hurt his leg",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f649ae0b6",
+   "es": "Because the park is closed",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb274597fd",
+   "es": "Because he prefers swimming",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e3a0e492b",
+   "es": "Javier says “Yo suelo correr en el parque, pero con este calor es imposible”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u2-gimnasio"
+  },
+  {
+   "id": "2653487e44",
+   "es": "Answer with «Llevo + time + estudiando».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Cuánto tiempo llevas estudiando español?"
+  },
+  {
+   "id": "035dcf9495",
+   "es": "Sigo…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b9641e3d23",
+   "es": "Say what you are still doing with seguir + gerund, and talk about relaxing and getting bored.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4688c0c857",
+   "es": "Seguir + gerund means “to still be doing something” or “to keep doing it”: sigo viviendo en Monterrey (I still live in Monterrey). Seguir changes e to i and its yo form is sigo: sigo, sigues, sigue, seguimos, siguen. You can say the same with todavía + present: todavía vivo en Monterrey. The opposite is ya no (no longer): ya no pinto. Relajarse (to relax) and aburrirse (to get bored) are reflexive: the pronoun changes with the person (me relajo, te relajas, se relaja; me aburro, te aburres, se aburren). With an infinitive, the pronoun is attached to the end: para relajarme (to relax).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7a0d14e48b",
+   "es": "When I paint, I relax and I never get bored.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Cuando pinto, me relajo y nunca me aburro."
+  },
+  {
+   "id": "7fd85ed18c",
+   "es": "You say what you are still doing with sigo, sigues, sigue + gerund.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "57f34cb505",
+   "es": "You talk about relaxing and getting bored with relajarse and aburrirse (me relajo, me aburro).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b9792ca8b2",
+   "es": "I still live in Monterrey, with my parents.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sigo viviendo en Monterrey, con mis padres."
+  },
+  {
+   "id": "499de318af",
+   "es": "Seguir + gerund means still doing something: sigo viviendo = I still live. The yo form is sigo; sigue is él / ella.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Sigo"
+  },
+  {
+   "id": "bd834cea38",
+   "es": "When I paint, I relax a lot.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cuando pinto, me relajo mucho."
+  },
+  {
+   "id": "86b7d3cdac",
+   "es": "Relajarse is reflexive: me relajo, te relajas, se relaja. Me goes with the yo form relajo. Me aburre would mean “it bores me”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "relajo"
+  },
+  {
+   "id": "050055837a",
+   "es": "Los niños is ellos, so the form is se aburren. Me aburro is yo and te aburres is tú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aburren"
+  },
+  {
+   "id": "ce59b708d3",
+   "es": "What does Mónica invite Javier to do?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u2-gimnasio"
+  },
+  {
+   "id": "d7cc45a0fc",
+   "es": "To come with her on Saturday and maybe join a swimming team",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u2-gimnasio"
+  },
+  {
+   "id": "da957f107f",
+   "es": "To run in the park before work",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27a85b4729",
+   "es": "To train with her on Monday morning",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2bd51ffc8f",
+   "es": "To play football with her team",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "684743d9d9",
+   "es": "Mónica says “ven conmigo el sábado. También hay un equipo de natación que entrena dos veces por semana”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u2-gimnasio"
+  },
+  {
+   "id": "41275122db",
+   "es": "Natalia interviews Julián, a runner from Bogotá, for a sports podcast.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u2-corredor"
+  },
+  {
+   "id": "10d1e10ca1",
+   "es": "Natalia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u2-corredor"
+  },
+  {
+   "id": "0f5bfb8acf",
+   "es": "Julián",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "es.stim.b1-u2-corredor"
+  },
+  {
+   "id": "f38cf19081",
+   "es": "How often does Julián train?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u2-corredor"
+  },
+  {
+   "id": "f1233e4fc1",
+   "es": "Six days a week",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u2-corredor"
+  },
+  {
+   "id": "26db6e9327",
+   "es": "Twice a week",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9867575192",
+   "es": "Only at weekends",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "828aa92d70",
+   "es": "Julián says “Sigo entrenando seis días por semana”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u2-corredor"
+  },
+  {
+   "id": "9b8ef2f929",
+   "es": "Why doesn’t Julián get bored?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u2-corredor"
+  },
+  {
+   "id": "b3acd8bed8",
+   "es": "Because running is his way of relaxing",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u2-corredor"
+  },
+  {
+   "id": "2992b044bb",
+   "es": "Because he always runs with friends",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "691f890846",
+   "es": "Because he listens to music",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1af0fcaa0f",
+   "es": "Because he runs in a different city every week",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7aff7c8b99",
+   "es": "He answers “¿No te aburres?” with “Nunca. Correr es mi forma de relajarme”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u2-corredor"
+  },
+  {
+   "id": "a2a3785b2f",
+   "es": "Say what you do to relax (Para relajarme, …).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué haces para relajarte?"
+  },
+  {
+   "id": "6392610a3d",
+   "es": "Dejé de…, volví a…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9557e90e6b",
+   "es": "Say what you stopped doing and what you started doing again.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8c8f9904b2",
+   "es": "Dejar de + infinitive means to stop doing something: dejé de tomar café (I stopped drinking coffee). Without de, dejar means to leave or to let. Volver a + infinitive means to do something again: volví a nadar (I swam again, I went back to swimming). Don’t confuse it with volver a + a place, which means to go back: volví a Oaxaca. In the preterite both verbs are regular: dejé, dejaste, dejó; volví, volviste, volvió (the o → ue change is only in the present: vuelvo). To say you don’t do something any more, use ya no + present: ya no corro.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "aae4fc2eec",
+   "es": "I stopped running because of an injury, but last month I started training again.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Dejé de correr por una lesión, pero el mes pasado volví a entrenar."
+  },
+  {
+   "id": "3e40169a9d",
+   "es": "When did you stop painting?",
+   "kinds": [
+    "example"
+   ],
+   "target": "¿Cuándo dejaste de pintar?"
+  },
+  {
+   "id": "3e67712f12",
+   "es": "You say what you stopped doing with dejé de + infinitive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2a0c675509",
+   "es": "You say what you did again with volví a + infinitive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5e80e776e7",
+   "es": "What does “dejé de” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9a5e0622e0",
+   "es": "I kept on",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e6cb578077",
+   "es": "I tried to",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f869162d6",
+   "es": "Dejar de + infinitive = to stop doing something. Without de, dejar means to leave or to let.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "de"
+  },
+  {
+   "id": "0b5945ed58",
+   "es": "After five years, I started swimming again.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Después de cinco años, volví a nadar."
+  },
+  {
+   "id": "c39e886aa2",
+   "es": "Volver a + infinitive means to do something again: volví a nadar. Volver de would mean to come back from a place.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "a"
+  },
+  {
+   "id": "6301a70482",
+   "es": "My brother stopped playing in the team in 2020.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi hermano dejó de jugar en el equipo en 2020."
+  },
+  {
+   "id": "d15af2d7e5",
+   "es": "Mi hermano is él, and 2020 is a finished time, so the preterite is dejó. Dejé is the yo form.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dejó"
+  },
+  {
+   "id": "ab5136f820",
+   "es": "What is Julián’s next dream?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u2-corredor"
+  },
+  {
+   "id": "600a4690ee",
+   "es": "To run the New York marathon",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u2-corredor"
+  },
+  {
+   "id": "3dcc9360fe",
+   "es": "To run up Monserrate every day",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "531471bf30",
+   "es": "To stop running",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a887f13536",
+   "es": "To train other runners",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "92860af6be",
+   "es": "He says “Correr el maratón de Nueva York. ¡Llevo dos años soñando con eso!”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u2-corredor"
+  },
+  {
+   "id": "f84a4054c4",
+   "es": "An ad for a cultural center in Puebla.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u2-centro"
+  },
+  {
+   "id": "ddac50cf45",
+   "es": "When are the painting classes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u2-centro"
+  },
+  {
+   "id": "90b030ee54",
+   "es": "On Tuesdays and Thursdays, from 6 to 8 p.m.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u2-centro"
+  },
+  {
+   "id": "35dfea6ec7",
+   "es": "On Mondays, Wednesdays and Fridays",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2bf5f4fd5b",
+   "es": "On Sundays at 7 a.m.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e42048f7e2",
+   "es": "Every day before 15 January",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8902e5bf21",
+   "es": "The ad says “Clases de pintura para adultos: martes y jueves, de 6 a 8 de la tarde”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u2-centro"
+  },
+  {
+   "id": "5bdb1a6aa2",
+   "es": "What does the ad say to people who stopped doing sport?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u2-centro"
+  },
+  {
+   "id": "b0d5447b7c",
+   "es": "That it’s never too late to come back",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u2-centro"
+  },
+  {
+   "id": "1deffd3a85",
+   "es": "That they have to pay more",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3b3379410d",
+   "es": "That they can only join the children’s classes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ffd9511eab",
+   "es": "That they need a doctor’s note",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "746f8e8219",
+   "es": "It says “Si dejaste de hacer deporte hace tiempo, ¡nunca es tarde para volver!”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u2-centro"
+  },
+  {
+   "id": "3033c4ae7d",
+   "es": "Say what you stopped doing (Dejé de + infinitive).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué dejaste de hacer este año?"
+  },
+  {
+   "id": "1197e26fba",
+   "es": "Empecé a…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "24f4a5ce7b",
+   "es": "Tell how you started a new hobby and sign up for an activity.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7ff132f14c",
+   "es": "Empezar a + infinitive means to start doing something: empecé a pintar en enero. In the yo form of the preterite, z changes to c before e: empecé (but empezaste, empezó). In the present it changes e to ie: empiezo, empiezas. Inscribirse en means to sign up for: me inscribí en un equipo, quiero inscribirme en una clase. Now put the whole unit together: suelo + infinitive for habits, llevo + time + gerund for how long, sigo + gerund for what continues, and dejé de, volví a and empecé a for the changes in your life.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5d23c3eeae",
+   "es": "I started painting in January and I don’t get bored on Sundays any more.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Empecé a pintar en enero y ya no me aburro los domingos."
+  },
+  {
+   "id": "aebb73c442",
+   "es": "I signed up for a volleyball team.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me inscribí en un equipo de vóleibol."
+  },
+  {
+   "id": "ddee802827",
+   "es": "You say when you started something with empecé a + infinitive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7e9e70c226",
+   "es": "You sign up for a class or a team with inscribirse en (me inscribí en…).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b4373d5107",
+   "es": "What does “empecé a” mean?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a023c96f4f",
+   "es": "Empezar a + infinitive. In the yo form of the preterite, z changes to c before e: empecé. Empezó is él / ella and empiezo is the present. Dejé needs de: dejé de pintar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Empecé"
+  },
+  {
+   "id": "d6caa2747d",
+   "es": "I want to sign up for a swimming class.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quiero inscribirme en una clase de natación."
+  },
+  {
+   "id": "fd6d2440ab",
+   "es": "Inscribirse is reflexive. After quiero, the pronoun matches yo and is attached to the infinitive: quiero inscribirme.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "inscribirme"
+  },
+  {
+   "id": "7a34bde9ec",
+   "es": "How can you sign up at the cultural center?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u2-centro"
+  },
+  {
+   "id": "6a0ea574d9",
+   "es": "At the reception, before 15 January",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u2-centro"
+  },
+  {
+   "id": "d4a0d73d64",
+   "es": "Online, at any time",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "145e97657c",
+   "es": "By phone, after the first class",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15f774ea5f",
+   "es": "At the swimming pool",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5c5c81f6a",
+   "es": "The ad says “La primera clase es gratis. Inscríbete en la recepción antes del 15 de enero”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u2-centro"
+  },
+  {
+   "id": "380109e61f",
+   "es": "People answer a question in an online forum about hobbies.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "es.stim.b1-u2-foro"
+  },
+  {
+   "id": "39444117e2",
+   "es": "What did Gabriel start doing again?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u2-foro"
+  },
+  {
+   "id": "3c080b85b1",
+   "es": "Painting",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b699f8089e",
+   "es": "Playing volleyball",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9faeedd59b",
+   "es": "Watching series",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4f7302aaa",
+   "es": "Gabriel writes “Yo volví a tocar la guitarra después de diez años”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u2-foro"
+  },
+  {
+   "id": "1ad4eeddb0",
+   "es": "What did Renata stop doing?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u2-foro"
+  },
+  {
+   "id": "4ba7d16725",
+   "es": "Watching series until late",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u2-foro"
+  },
+  {
+   "id": "1468968f21",
+   "es": "Going out at weekends",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c23978efcd",
+   "es": "Painting on Sundays",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f574b5f16f",
+   "es": "Renata writes “Dejé de ver series hasta tarde y me inscribí en un equipo de vóleibol”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u2-foro"
+  },
+  {
+   "id": "93baf87ddf",
+   "es": "How does painting make Ximena feel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "es.stim.b1-u2-foro"
+  },
+  {
+   "id": "248bfbafec",
+   "es": "Very relaxed",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "es.stim.b1-u2-foro"
+  },
+  {
+   "id": "c91f19091f",
+   "es": "Bored on Sundays",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d9bf93e021",
+   "es": "Nervous",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2fa5232e84",
+   "es": "Ximena writes “Empecé a pintar en enero. Ahora pinto todos los domingos y me relajo mucho”.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "es.stim.b1-u2-foro"
+  },
+  {
+   "id": "41aaf5a6e6",
+   "es": "I started painting two years ago, and I’m still painting.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Empecé a pintar hace dos años y sigo pintando."
+  },
+  {
+   "id": "18bda5ce29",
+   "es": "Answer with «Empecé a + infinitive».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "¿Qué pasatiempo empezaste este año?"
+  },
+  {
+   "id": "f96c20de48",
+   "es": "My hobby",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "53808700dd",
+   "es": "Write about one of your hobbies (real or invented): what it is, how long you have been doing it (llevo + time + gerund), what you usually do (suelo + infinitive), and something you stopped, started or did again (dejé de, empecé a, volví a).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "4e2412e1f3",
+   "es": "You say how long with llevo + time + gerund (llevo dos años pintando…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5bfbb82189",
+   "es": "You say what you usually do with suelo + infinitive (suelo entrenar…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8fc6c65adf",
+   "es": "You use desde hace or hace… que (pinto desde hace un año…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4593162272",
+   "es": "I use llevo + time + gerund (llevo cuatro años nadando) for something I still do.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "435c8cd51f",
+   "es": "I use suelo + infinitive for my habits, and desde hace with the present.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "794e36a8b8",
+   "es": "I use the preterite for changes: dejé de, volví a, empecé a.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "es.stim.b1-u2-gimnasio": {
+   "setting": "Javier meets his friend Mónica at a gym in Monterrey.",
+   "lines": [
+    "Javier: ¡Mónica! ¿Tú también vienes a este gimnasio?",
+    "Mónica: Sí, llevo tres meses entrenando aquí. Suelo venir los lunes y los jueves, antes del trabajo.",
+    "Javier: ¡Qué bien! Yo suelo correr en el parque, pero con este calor es imposible.",
+    "Mónica: Te entiendo. Por eso yo nado en la piscina del gimnasio. ¿Sabes nadar?",
+    "Javier: Sí, pero hace años que no nado.",
+    "Mónica: Entonces ven conmigo el sábado. También hay un equipo de natación que entrena dos veces por semana.",
+    "Javier: ¿Un equipo? Llevo mucho tiempo sin hacer deporte…",
+    "Mónica: ¡Por eso! Hacer deporte es la mejor costumbre que puedes tener."
+   ]
+  },
+  "es.stim.b1-u2-corredor": {
+   "setting": "Natalia interviews Julián, a runner from Bogotá, for a sports podcast.",
+   "lines": [
+    "Natalia: Julián, ¿cuánto tiempo llevas corriendo?",
+    "Julián: Corro desde hace quince años, desde la universidad.",
+    "Natalia: ¿Y sigues entrenando todos los días?",
+    "Julián: Sigo entrenando seis días por semana. Suelo salir a las cinco de la mañana, cuando la ciudad está tranquila.",
+    "Natalia: ¡Qué temprano! ¿No te aburres?",
+    "Julián: Nunca. Correr es mi forma de relajarme. Cuando subo a Monserrate, me siento libre.",
+    "Natalia: ¿Y cuál es tu próximo sueño?",
+    "Julián: Correr el maratón de Nueva York. ¡Llevo dos años soñando con eso!"
+   ]
+  },
+  "es.stim.b1-u2-centro": {
+   "setting": "An ad for a cultural center in Puebla.",
+   "lines": [
+    "¿Te aburres los fines de semana? ¡Encuentra tu nuevo pasatiempo!",
+    "Clases de pintura para adultos: martes y jueves, de 6 a 8 de la tarde.",
+    "Natación para niños y adultos en nuestra piscina: lunes, miércoles y viernes.",
+    "Equipo de corredores: salimos a correr juntos los domingos a las 7 de la mañana.",
+    "Si dejaste de hacer deporte hace tiempo, ¡nunca es tarde para volver!",
+    "La primera clase es gratis. Inscríbete en la recepción antes del 15 de enero."
+   ]
+  },
+  "es.stim.b1-u2-foro": {
+   "setting": "People answer a question in an online forum about hobbies.",
+   "lines": [
+    "Ximena (Guadalajara): Empecé a pintar en enero.",
+    "Ahora pinto todos los domingos y me relajo mucho.",
+    "Gabriel (Lima): Yo volví a tocar la guitarra después de diez años, ¡y me sigue gustando como antes!",
+    "Renata (Santiago): Dejé de ver series hasta tarde y me inscribí en un equipo de vóleibol.",
+    "Llevo seis meses jugando y ya no me aburro los fines de semana.",
+    "Héctor (Monterrey): Yo todavía no tengo pasatiempo. ¿Alguna idea?"
+   ]
+  }
+ }
+}

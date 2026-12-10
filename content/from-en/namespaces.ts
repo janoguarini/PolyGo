@@ -68,6 +68,8 @@ export const OTHER_LOCALIZED = {
   'zh-pt': { target: 'zh', namespace: 'zhp', support: 'pt', targetName: 'chinês' },
   'de-pt': { target: 'de', namespace: 'dep', support: 'pt', targetName: 'alemão' },
   'ja-pt': { target: 'ja', namespace: 'jpt', support: 'pt', targetName: 'japonês' },
+  // Español para italohablantes: el español de siempre (apoyo en inglés) con el apoyo en italiano.
+  'es-it': { target: 'es', namespace: 'esi', support: 'it', targetName: 'spagnolo' },
 } as const;
 
 type OtherKey = keyof typeof OTHER_LOCALIZED;
@@ -82,7 +84,7 @@ export interface CourseSpec {
   /** Espacio de ids del curso (fre, esf…). */
   namespace: string;
   /** Idioma de la capa de apoyo localizada. */
-  support: 'en' | 'fr' | 'pt';
+  support: 'en' | 'fr' | 'pt' | 'it';
   /** fr-from-en, es-from-fr. */
   code: string;
 }
