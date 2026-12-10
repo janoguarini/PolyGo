@@ -113,6 +113,7 @@ const SOURCES: Record<string, CourseSource> = {
         'ja-pt',
         'es-it',
         'fr-it',
+        'ja-it',
         'de-it',
         'zh-it',
         'pt-it',

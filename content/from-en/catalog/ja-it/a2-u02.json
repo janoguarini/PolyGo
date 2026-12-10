@@ -1,0 +1,1272 @@
+{
+ "unit": "a2-u02",
+ "level": "A2",
+ "titleTarget": "ここで しゃしんを とっても いいですか",
+ "strings": [
+  {
+   "id": "48dc2b8d77",
+   "es": "Permisos y reglas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "ここで しゃしんを とっても いいですか"
+  },
+  {
+   "id": "07eebc6840",
+   "es": "Pedir permiso con て も いい です か, responder con どうぞ o だめ です y entender las prohibiciones con て は いけません en museos, bibliotecas y estacionamientos.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "9b6d3c6d87",
+   "es": "Puedes pedir permiso para hacer algo (sacar una foto, sentarte, entrar), responder si se puede o no, y entender las reglas de un lugar.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "c47bed3023",
+   "es": "て も いい です か · て は いけません · だめ",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "256f26e651",
+   "es": "Para pedir permiso, usa la forma て + も いい です か: しゃしん を とって も いい です か？ (¿puedo sacar una foto?). Literalmente es «¿está bien aunque saque una foto?». Para responder que sí: はい、 どうぞ o はい、 いい です よ. Para prohibir algo, usa la forma て + は いけません: たばこ を すって は いけません (no se puede fumar). Ese は se lee «wa». Es una regla fuerte, típica de carteles y avisos; en una respuesta corta se dice いいえ、 だめ です (no, no se puede). Repaso de la forma て: すいます → すって, すわります → すわって, たちます → たって, けします → けして, つけます → つけて, とめます → とめて.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "7b3258710c",
+   "es": "¿Puedo sacar fotos aquí?",
+   "kinds": [
+    "example"
+   ],
+   "target": "ここ で しゃしん を とって も いい です か？"
+  },
+  {
+   "id": "c569bbf970",
+   "es": "En el museo de arte no se puede fumar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "びじゅつかん で たばこ を すって は いけません。"
+  },
+  {
+   "id": "95d40bba82",
+   "es": "No, no se puede.",
+   "kinds": [
+    "example"
+   ],
+   "target": "いいえ、 だめ です。"
+  },
+  {
+   "id": "7caabcdefa",
+   "es": "fumar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "すいます"
+  },
+  {
+   "id": "5920117522",
+   "es": "Aquí no se puede fumar.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "ここ で たばこ を すって は いけません。"
+  },
+  {
+   "id": "ff24436dc6",
+   "es": "entrar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "はいります"
+  },
+  {
+   "id": "669f4f7886",
+   "es": "¿Puedo entrar al cuarto?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "へや に はいって も いい です か？"
+  },
+  {
+   "id": "706f2912c9",
+   "es": "sentarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "すわります"
+  },
+  {
+   "id": "f57fded8a6",
+   "es": "¿Puedo sentarme aquí?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ここ に すわって も いい です か？"
+  },
+  {
+   "id": "de3d9daf9a",
+   "es": "ponerse de pie",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "たちます"
+  },
+  {
+   "id": "1763ab798e",
+   "es": "pararse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "たちます"
+  },
+  {
+   "id": "7e9074de29",
+   "es": "Ponte de pie un momento, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちょっと たって ください。"
+  },
+  {
+   "id": "ef1e75a0fd",
+   "es": "estacionar; parar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "とめます"
+  },
+  {
+   "id": "866d1cceac",
+   "es": "estacionar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "とめます"
+  },
+  {
+   "id": "d1fbff4734",
+   "es": "parar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "とめます"
+  },
+  {
+   "id": "76b50ee108",
+   "es": "Aquí no se puede estacionar el auto.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "ここ に くるま を とめて は いけません。"
+  },
+  {
+   "id": "b060b9ddfb",
+   "es": "cigarrillo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "たばこ"
+  },
+  {
+   "id": "33bb8a33ae",
+   "es": "tabaco",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "たばこ"
+  },
+  {
+   "id": "1a3875bb4e",
+   "es": "Mi papá no fuma.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちち は たばこ を すいません。"
+  },
+  {
+   "id": "cf619e64b9",
+   "es": "no se puede, prohibido",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "だめ"
+  },
+  {
+   "id": "1d91025c5d",
+   "es": "prohibido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "だめ"
+  },
+  {
+   "id": "a024e605d5",
+   "es": "Aquí no se permiten fotos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ここ で しゃしん は だめ です。"
+  },
+  {
+   "id": "0399764ae5",
+   "es": "museo de arte",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "びじゅつかん"
+  },
+  {
+   "id": "3adec85c04",
+   "es": "museo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "びじゅつかん"
+  },
+  {
+   "id": "8ab380f2e2",
+   "es": "Ayer fui al museo de arte.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "きのう びじゅつかん に 行きました。"
+  },
+  {
+   "id": "8d6341258d",
+   "es": "biblioteca",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "としょかん"
+  },
+  {
+   "id": "c57da0a40d",
+   "es": "Estoy leyendo un libro en la biblioteca.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "としょかん で 本 を よんで います。"
+  },
+  {
+   "id": "52cb837cdd",
+   "es": "diccionario",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "じしょ"
+  },
+  {
+   "id": "6c8a71bbec",
+   "es": "¿Puedo usar el diccionario?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "じしょ を つかって も いい です か？"
+  },
+  {
+   "id": "3171fd7f52",
+   "es": "voz",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "こえ"
+  },
+  {
+   "id": "3ac5fc9ae9",
+   "es": "No se debe hablar en voz alta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "大きい こえ で はなして は いけません。"
+  },
+  {
+   "id": "156e2d1374",
+   "es": "luz (eléctrica)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "でんき"
+  },
+  {
+   "id": "c6ce5f7961",
+   "es": "luz",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "でんき"
+  },
+  {
+   "id": "b95ca8ea42",
+   "es": "Apaga la luz del cuarto, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "へや の でんき を けして ください。"
+  },
+  {
+   "id": "0fade892ba",
+   "es": "encender (la luz)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "つけます"
+  },
+  {
+   "id": "84f9c8a246",
+   "es": "encender",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "つけます"
+  },
+  {
+   "id": "934a0de506",
+   "es": "prender",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "つけます"
+  },
+  {
+   "id": "a9e011ed7f",
+   "es": "¿Puedo encender la luz?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "でんき を つけて も いい です か？"
+  },
+  {
+   "id": "7988683f33",
+   "es": "apagar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "けします"
+  },
+  {
+   "id": "a6c6facfa8",
+   "es": "Apaga la luz, por favor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "でんき を けして ください。"
+  },
+  {
+   "id": "31611efa58",
+   "es": "no se debe",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "いけません"
+  },
+  {
+   "id": "a66229bf56",
+   "es": "no hay que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いけません"
+  },
+  {
+   "id": "540dbc4a8b",
+   "es": "Aquí no se debe comer.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ここ で 食べて は いけません。"
+  },
+  {
+   "id": "31fbde84e9",
+   "es": "estacionamiento",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ちゅうしゃじょう"
+  },
+  {
+   "id": "50406560d4",
+   "es": "parqueadero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちゅうしゃじょう"
+  },
+  {
+   "id": "c30aaaa113",
+   "es": "aparcamiento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちゅうしゃじょう"
+  },
+  {
+   "id": "b15cd1bbdc",
+   "es": "El estacionamiento está al lado de la estación.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "ちゅうしゃじょう は えき の となり に あります。"
+  },
+  {
+   "id": "860ba3d327",
+   "es": "すわって も いい です か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7cc7894457",
+   "es": "Pedir permiso con て も いい です か y responder que sí.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7988788cd4",
+   "es": "Para pedir permiso, pon el verbo en forma て y agrega も いい です か: すわります → すわって も いい です か？ (¿puedo sentarme?). Para decir que sí: はい、 どうぞ (sí, adelante) o はい、 いい です よ. すわります y はいります son del grupo 1 con り: すわって, はいって.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c85572202d",
+   "es": "Sí, adelante.",
+   "kinds": [
+    "example"
+   ],
+   "target": "はい、 どうぞ。"
+  },
+  {
+   "id": "3c803e22cf",
+   "es": "Puedes pedir permiso con て も いい です か: すわって も いい です か？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "15aa5f7b08",
+   "es": "Puedes dar permiso con はい、 どうぞ o はい、 いい です よ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c05ac52762",
+   "es": "¿Qué significa «すわります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "631cdbe7d1",
+   "es": "¿Qué significa «じしょ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1defda269e",
+   "es": "Para pedir permiso va la forma て: すわります tiene り antes de ます → すわって も いい です か.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "すわって"
+  },
+  {
+   "id": "21f8d02560",
+   "es": "El permiso se pide con て + も いい です か.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "も"
+  },
+  {
+   "id": "6258a638f1",
+   "es": "¿Puedo entrar a la biblioteca?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "としょかん に はいって も いい です か"
+  },
+  {
+   "id": "4abe56f45c",
+   "es": "¿Puedo entrar?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "はいって も いい です か？"
+  },
+  {
+   "id": "86920544c3",
+   "es": "¿Puedo usar este diccionario? (Responde que sí, que adelante.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "この じしょ を つかって も いい です か？"
+  },
+  {
+   "id": "76ae4ac946",
+   "es": "すって は いけません",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3a281bddc8",
+   "es": "Entender y decir prohibiciones con て は いけません.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "29792d74ce",
+   "es": "Para decir que algo está prohibido, usa la forma て + は いけません: たばこ を すって は いけません (no se puede fumar). Ese は es la partícula de siempre y se lee «wa». Es una regla fuerte, como la de un cartel. すいます (fumar) tiene い antes de ます: すって.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1254de588a",
+   "es": "En el museo de arte no se pueden sacar fotos.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "びじゅつかん で しゃしん を とって は いけません。"
+  },
+  {
+   "id": "60f2ca9a0a",
+   "es": "Puedes decir que algo está prohibido con て は いけません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "205a0df4c7",
+   "es": "Puedes responder a un pedido de permiso con いいえ、 〜て は いけません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a6fbc1a64f",
+   "es": "¿Qué significa «たばこ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "331422e6ee",
+   "es": "¿Qué significa «びじゅつかん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7d8e6e1cb7",
+   "es": "Antes de は いけません va la forma て: すいます (い antes de ます) → すって.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "すって"
+  },
+  {
+   "id": "f54ade18ef",
+   "es": "La prohibición es て + は いけません; て + も いい es el permiso.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "は"
+  },
+  {
+   "id": "5b90d90c9a",
+   "es": "Ana visita un museo de arte en Japón y habla con la señora Yamada, que trabaja ahí.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u2-bijutsukan"
+  },
+  {
+   "id": "1e1fb5a639",
+   "es": "¿Puede Ana sacar fotos en el museo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u2-bijutsukan"
+  },
+  {
+   "id": "09797b331e",
+   "es": "No, adentro del museo no se puede.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u2-bijutsukan"
+  },
+  {
+   "id": "da148e2f60",
+   "es": "Sí, en todo el museo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b75e90cb34",
+   "es": "Sí, pero sin hablar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ea81f058a",
+   "es": "Sólo si está sentada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b439870df",
+   "es": "La señora Yamada dice «びじゅつかん の なか で しゃしん を とって は いけません».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u2-bijutsukan"
+  },
+  {
+   "id": "b6b44944d9",
+   "es": "¿Qué le permite hacer la señora Yamada?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u2-bijutsukan"
+  },
+  {
+   "id": "10733f0afb",
+   "es": "Sentarse en la silla.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u2-bijutsukan"
+  },
+  {
+   "id": "ac1df2ee19",
+   "es": "Sacar una foto.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "52aa467bca",
+   "es": "Fumar afuera.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9180edd388",
+   "es": "Entrar a otra sala.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7358fd70a",
+   "es": "Ana pregunta «この いす に すわって も いい です か？» y la respuesta es «はい、 どうぞ».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u2-bijutsukan"
+  },
+  {
+   "id": "5bdc6263ea",
+   "es": "¿Se pueden sacar fotos en el museo de arte? (Responde que no, que no se debe.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "びじゅつかん で しゃしん を とって も いい です か？"
+  },
+  {
+   "id": "2f6cf62cce",
+   "es": "でんき を けして ください",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "bfbc314c50",
+   "es": "Pedir que enciendan o apaguen la luz y negar un permiso con だめ.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e27f390af2",
+   "es": "でんき es la luz eléctrica: でんき を つけます (encender) y でんき を けします (apagar). つけます es del grupo 2 (つけて) y けします del grupo 1 con し (けして). Para negar un permiso de forma corta: いいえ、 だめ です (no, no se puede). だめ es más directo que いけません.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "945e8979aa",
+   "es": "Puedes pedir que enciendan o apaguen la luz: でんき を つけて / けして ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "44ea56783f",
+   "es": "Puedes negar un permiso con いいえ、 だめ です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "286abf39ff",
+   "es": "¿Qué significa «けします»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0635eb51a7",
+   "es": "けします tiene し antes de ます: la forma て es けして.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "けして"
+  },
+  {
+   "id": "8623cb6b08",
+   "es": "つけます es del grupo 2: se quita ます y se agrega て → つけて.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "つけて"
+  },
+  {
+   "id": "64d6fe7bad",
+   "es": "¿Qué significa «だめ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "22f62c060f",
+   "es": "Aquí no se permiten cigarrillos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ここ で たばこ は だめ です。"
+  },
+  {
+   "id": "a32544dcc4",
+   "es": "だめ です = no se puede, está prohibido.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "だめ"
+  },
+  {
+   "id": "f8bd671e5a",
+   "es": "¿Puedo encender la luz del cuarto?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "へや の でんき を つけて も いい です か"
+  },
+  {
+   "id": "11671386e0",
+   "es": "Ponte de pie, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "たって ください。"
+  },
+  {
+   "id": "19e59f72e2",
+   "es": "¿Puedo abrir la ventana? (Responde que no, con だめ.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "まど を あけて も いい です か？"
+  },
+  {
+   "id": "c6ec6c05bf",
+   "es": "としょかん で は しずかに",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2cc6cfd373",
+   "es": "Entender las reglas de una biblioteca: qué se puede y qué no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3662c5015c",
+   "es": "Los avisos de los lugares mezclan las dos formas: て も いい です (se puede) y て は いけません (no se puede). Para «en este lugar», el japonés dice で は: としょかん で は (en la biblioteca). しずか es un adjetivo -na; delante de un verbo va con に: しずかに して ください (guarda silencio, por favor).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d022cc34ab",
+   "es": "En la biblioteca, guarda silencio, por favor.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "としょかん で は しずかに して ください。"
+  },
+  {
+   "id": "aad5180f37",
+   "es": "Los diccionarios se pueden usar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "じしょ は つかって も いい です。"
+  },
+  {
+   "id": "f8fd08653b",
+   "es": "Puedes entender un aviso con て も いい です y て は いけません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b3a78a4756",
+   "es": "Puedes pedir silencio con しずかに して ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "694e167ce6",
+   "es": "¿Qué significa «としょかん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a5d53b595f",
+   "es": "¿Qué significa «こえ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9697377b49",
+   "es": "Un adjetivo -na delante de un verbo va con に: しずかに して ください.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "しずかに"
+  },
+  {
+   "id": "822b2caf8e",
+   "es": "Un aviso en la puerta de una biblioteca.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u2-toshokan"
+  },
+  {
+   "id": "8c5bf84b9d",
+   "es": "¿Qué se puede hacer en la biblioteca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u2-toshokan"
+  },
+  {
+   "id": "90eada60d7",
+   "es": "Usar los diccionarios.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u2-toshokan"
+  },
+  {
+   "id": "8b1e47cc4c",
+   "es": "Fumar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d531fcb1e2",
+   "es": "Hablar en voz alta.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a106bfaf10",
+   "es": "Quedarse después de las 8.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b84f42790",
+   "es": "El aviso dice «じしょ は つかって も いい です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u2-toshokan"
+  },
+  {
+   "id": "57c85042ad",
+   "es": "¿A qué hora apagan la luz?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u2-toshokan"
+  },
+  {
+   "id": "f69c088e87",
+   "es": "A las 8 de la noche.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u2-toshokan"
+  },
+  {
+   "id": "a8c82bfd2d",
+   "es": "A las 8 de la mañana.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e9db38f13f",
+   "es": "A las 9 de la noche.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98d468c7f7",
+   "es": "No la apagan.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b11aebda39",
+   "es": "La última línea dice «よる 8時 に でんき を けします»: a las 8 de la noche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u2-toshokan"
+  },
+  {
+   "id": "1facc34a03",
+   "es": "no se puede fumar",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "すって は いけません"
+  },
+  {
+   "id": "5491330324",
+   "es": "¿puedo entrar?",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "はいって も いい です か"
+  },
+  {
+   "id": "9ace290b0e",
+   "es": "siéntate, por favor",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "すわって ください"
+  },
+  {
+   "id": "7f3eb10c87",
+   "es": "apaga la luz, por favor",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "でんき を けして ください"
+  },
+  {
+   "id": "fd346f6cf4",
+   "es": "En la biblioteca no se debe hablar en voz alta.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "としょかん で 大きい こえ で はなして は いけません"
+  },
+  {
+   "id": "014e146a3d",
+   "es": "En la biblioteca no se puede comer.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "としょかん で 食べて は いけません。"
+  },
+  {
+   "id": "f692318e6c",
+   "es": "¿Puedo usar el diccionario en la biblioteca? (Responde que sí, que puedes usarlo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "としょかん で じしょ を つかって も いい です か？"
+  },
+  {
+   "id": "de364c558b",
+   "es": "くるま を とめて も いい です か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7a4bc6e672",
+   "es": "Preguntar dónde se puede estacionar y seguir las reglas de una casa japonesa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "84ef058b8d",
+   "es": "とめます es estacionar (un auto, una bicicleta) y también parar. Es del grupo 2: とめて. El lugar donde se estaciona es ちゅうしゃじょう. En una casa japonesa te van a pedir que te saques los zapatos en la entrada: くつ を ぬいで ください (ぬいで = sácate).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5db601a935",
+   "es": "¿Puedo estacionar el auto aquí?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "ここ に くるま を とめて も いい です か？"
+  },
+  {
+   "id": "83f07b0160",
+   "es": "Sácate los zapatos aquí, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "ここ で くつ を ぬいで ください。"
+  },
+  {
+   "id": "73619e7b0d",
+   "es": "Puedes preguntar si se puede estacionar: くるま を とめて も いい です か？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "21a2febd38",
+   "es": "Puedes entender las reglas de una casa: くつ を ぬいで ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "05b9eea3eb",
+   "es": "¿Qué significa «ちゅうしゃじょう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8f4ced34b0",
+   "es": "¿Qué significa «とめます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "055ba922f3",
+   "es": "とめます es del grupo 2: とめて は いけません.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "とめて"
+  },
+  {
+   "id": "21bc048db2",
+   "es": "Luis llega en auto a una calle de Tokio y le pregunta algo a la señora Sato.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a2-u2-chuushajou"
+  },
+  {
+   "id": "80ec84910c",
+   "es": "ルイス",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a2-u2-chuushajou"
+  },
+  {
+   "id": "1bc5915ea7",
+   "es": "¿Puede Luis estacionar el auto donde está?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u2-chuushajou"
+  },
+  {
+   "id": "62e388f702",
+   "es": "No, ahí no se puede.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a2-u2-chuushajou"
+  },
+  {
+   "id": "ab58b8b84c",
+   "es": "Sí, sin problema.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4893443a26",
+   "es": "Sí, pero sólo un momento.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0b9c5d730",
+   "es": "La señora Sato responde «いいえ、 ここ は だめ です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u2-chuushajou"
+  },
+  {
+   "id": "98fa39f01c",
+   "es": "¿Dónde está el estacionamiento?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a2-u2-chuushajou"
+  },
+  {
+   "id": "0dc920ea22",
+   "es": "Delante de la biblioteca.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c398d56f1",
+   "es": "Detrás del museo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33dc1b945f",
+   "es": "Al lado del banco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c652b4646",
+   "es": "Dice «えき の となり に あります よ»: al lado de la estación.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a2-u2-chuushajou"
+  },
+  {
+   "id": "52d58ac117",
+   "es": "¿Puedo estacionar el auto aquí? (Responde que no, que no se debe.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ここ に くるま を とめて も いい です か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a2-u2-bijutsukan": {
+   "setting": "Ana visita un museo de arte en Japón y habla con la señora Yamada, que trabaja ahí.",
+   "lines": [
+    "アナ: すみません、 ここ で しゃしん を とって も いい です か？",
+    "山田: いいえ、 びじゅつかん の なか で しゃしん を とって は いけません。",
+    "アナ: そう です か。 じゃあ、 この いす に すわって も いい です か？",
+    "山田: はい、 どうぞ。"
+   ]
+  },
+  "ja.stim.a2-u2-toshokan": {
+   "setting": "Un aviso en la puerta de una biblioteca.",
+   "lines": [
+    "としょかん の なか で は しずかに して ください。",
+    "大きい こえ で はなして は いけません。",
+    "たばこ を すって は いけません。",
+    "じしょ は つかって も いい です。",
+    "よる 8時 に でんき を けします。"
+   ]
+  },
+  "ja.stim.a2-u2-chuushajou": {
+   "setting": "Luis llega en auto a una calle de Tokio y le pregunta algo a la señora Sato.",
+   "lines": [
+    "ルイス: すみません、 ここ に くるま を とめて も いい です か？",
+    "佐藤: いいえ、 ここ は だめ です。",
+    "ルイス: ちゅうしゃじょう は どこ です か？",
+    "佐藤: えき の となり に あります よ。",
+    "ルイス: ありがとう ございます。"
+   ]
+  }
+ }
+}

@@ -233,6 +233,19 @@ const COURSES = [
     word: ['dei-danke', /grazie/i],
     publish: '20270401120200_publish_de_from_it.sql',
   },
+  // Japonés para italohablantes (20270402120000_ja_from_it_course.sql).
+  {
+    code: 'ja-from-it',
+    target: 'ja',
+    source: 'it',
+    prefix: 'jai',
+    levels: [['A1', 16], ['A2', 12], ['B1', 12]],
+    lessons: 460,
+    words: 648,
+    exercises: 3938,
+    word: ['jai-arigatou-gozaimasu', /grazie/i],
+    publish: '20270402120200_publish_ja_from_it.sql',
+  },
   // Italiano para francófonos (20270315120000_it_from_fr_course.sql).
   {
     code: 'it-from-fr',

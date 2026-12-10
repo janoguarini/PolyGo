@@ -1,0 +1,1410 @@
+{
+ "unit": "b1-u12",
+ "level": "B1",
+ "titleTarget": "しょうしょう おまちください",
+ "strings": [
+  {
+   "id": "aee89f3cba",
+   "es": "Hablar con cortesía",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "しょうしょう おまちください"
+  },
+  {
+   "id": "ca37c1ead4",
+   "es": "Keigo básico para tiendas, hoteles y oficinas: verbos honoríficos para lo que hace el otro, humildes para lo que haces tú, お〜ください y las fórmulas de atención al cliente.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "9212bcf3b8",
+   "es": "Puedes entender el keigo de tiendas, hoteles y oficinas, hablar con humildad de ti mismo y con respeto de la otra persona, y presentarte en una recepción.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "4725a17c0d",
+   "es": "そんけいご (honorífico) · けんじょうご (humilde) · お〜ください",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "37dea543a6",
+   "es": "El keigo cambia el verbo según a quién se eleva. Para lo que hace el otro (cliente, profesor, alguien de afuera), verbos honoríficos: いらっしゃいます (estar, ir, venir), めしあがります (comer, beber), ごらん に なります (ver), おっしゃいます (decir). Para lo que haces tú, humildes: まいります (ir, venir), もうします (llamarse, decir), いたします (hacer), おります (estar), うかがいます (visitar, preguntar). Frente a alguien de afuera, la gente de tu empresa o de tu familia va con humildes y sin さん: 田中 は いま 会議 を して おります. Para pedir algo con mucha cortesía: お + raíz + ください (おまち ください).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "23984f2244",
+   "es": "El profesor está ahora en la biblioteca.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "先生 は いま としょかん に いらっしゃいます。"
+  },
+  {
+   "id": "e5786cb855",
+   "es": "Mucho gusto. Me llamo María.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "はじめまして。 マリア と もうします。"
+  },
+  {
+   "id": "fe5cef130a",
+   "es": "Espere un momento, por favor.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "しょうしょう おまち ください。"
+  },
+  {
+   "id": "aa08ddb087",
+   "es": "estar, ir, venir (honorífico)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "いらっしゃいます"
+  },
+  {
+   "id": "3fa14c3509",
+   "es": "comer, beber (honorífico)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "めしあがります"
+  },
+  {
+   "id": "613f8ce345",
+   "es": "¿Qué va a tomar, señor?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "おきゃくさま、 なに を めしあがります か？"
+  },
+  {
+   "id": "fc4f1cfc41",
+   "es": "ver (honorífico, ごらん に なります)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ごらん"
+  },
+  {
+   "id": "59242b2b16",
+   "es": "Mire esto, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "こちら を ごらん ください。"
+  },
+  {
+   "id": "c3094079f9",
+   "es": "decir (honorífico)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "おっしゃいます"
+  },
+  {
+   "id": "c04416fa0b",
+   "es": "El profesor lo dijo así.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "先生 が そう おっしゃいました。"
+  },
+  {
+   "id": "8592c31545",
+   "es": "ir, venir (humilde)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "まいります"
+  },
+  {
+   "id": "a768affdf2",
+   "es": "Mañana voy a las 10.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あした 10時 に まいります。"
+  },
+  {
+   "id": "c271d5c95a",
+   "es": "llamarse, decir (humilde)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "もうします"
+  },
+  {
+   "id": "a87ca6c934",
+   "es": "hacer (humilde)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "いたします"
+  },
+  {
+   "id": "6e0db918a1",
+   "es": "Yo lo guío.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "わたし が あんない いたします。"
+  },
+  {
+   "id": "fa15d0cc46",
+   "es": "estar (humilde)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "おります"
+  },
+  {
+   "id": "15cbc74807",
+   "es": "Mi padre está ahora en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ちち は いま いえ に おります。"
+  },
+  {
+   "id": "1b5c32b205",
+   "es": "visitar, preguntar (humilde)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "うかがいます"
+  },
+  {
+   "id": "cd1eda34c6",
+   "es": "Lo visito mañana a las 3.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "あした の 3時 に うかがいます。"
+  },
+  {
+   "id": "4a9b126dd0",
+   "es": "descortesía; con permiso (しつれい します)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "しつれい"
+  },
+  {
+   "id": "e3d90e7140",
+   "es": "descortesía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "しつれい"
+  },
+  {
+   "id": "9b08116976",
+   "es": "Disculpe, fue una descortesía de mi parte.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "すみません、 しつれい しました。"
+  },
+  {
+   "id": "cfdc97058a",
+   "es": "lenguaje honorífico",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "けいご"
+  },
+  {
+   "id": "ef817d0bf1",
+   "es": "keigo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "けいご"
+  },
+  {
+   "id": "2da3ffc357",
+   "es": "En el trabajo se usa el lenguaje honorífico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しごと で は けいご を つかいます。"
+  },
+  {
+   "id": "58132246fd",
+   "es": "entendido (muy formal)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かしこまりました"
+  },
+  {
+   "id": "12533825f7",
+   "es": "como usted diga",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かしこまりました"
+  },
+  {
+   "id": "58ff30cb29",
+   "es": "Sí, entendido.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "はい、 かしこまりました。"
+  },
+  {
+   "id": "805119e7bf",
+   "es": "un momento",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "しょうしょう"
+  },
+  {
+   "id": "97dccbc44c",
+   "es": "cortés, cuidadoso",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ていねい"
+  },
+  {
+   "id": "6664626421",
+   "es": "cortés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ていねい"
+  },
+  {
+   "id": "5aa67a97d2",
+   "es": "educado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ていねい"
+  },
+  {
+   "id": "ecbafc5495",
+   "es": "Los empleados de esta tienda son muy corteses.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "この みせ の てんいん は とても ていねい です。"
+  },
+  {
+   "id": "b8c911b018",
+   "es": "recepción",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "うけつけ"
+  },
+  {
+   "id": "11143c6c1f",
+   "es": "La recepción está en el primer piso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "うけつけ は 1かい に あります。"
+  },
+  {
+   "id": "eec6162092",
+   "es": "cliente (muy formal)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "おきゃくさま"
+  },
+  {
+   "id": "49f978c656",
+   "es": "huésped",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "おきゃくさま"
+  },
+  {
+   "id": "631af66a21",
+   "es": "Por aquí, por favor (a un cliente).",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "おきゃくさま、 こちら へ どうぞ。"
+  },
+  {
+   "id": "439179f349",
+   "es": "しょうしょう おまち ください",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b563c09c10",
+   "es": "Entender el lenguaje cortés de una tienda o un restaurante.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2ee071f779",
+   "es": "けいご es el lenguaje honorífico: con él se muestra respeto al cliente, a un profesor o a alguien de afuera. En las tiendas, el cliente es おきゃくさま (más respetuoso que おきゃくさん) y para pedir algo con mucha cortesía se usa お + raíz + ください: まちます → おまち ください. しょうしょう es «un momento» en registro formal (como ちょっと, pero cortés). ていねい es «cortés, cuidadoso».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bddd1b5f6d",
+   "es": "Señor, espere un momento, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "おきゃくさま、 しょうしょう おまち ください。"
+  },
+  {
+   "id": "3c1a622ff0",
+   "es": "Puedes entender a un empleado que te pide esperar con しょうしょう おまち ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c5e12250ab",
+   "es": "Puedes decir que alguien habla con cortesía y qué es el keigo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f444e4a29f",
+   "es": "¿Qué significa «けいご»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d160cf7714",
+   "es": "dialecto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1cfd06c7d5",
+   "es": "palabra difícil",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db59ac89c7",
+   "es": "saludo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2eaee5345b",
+   "es": "¿Qué significa «しょうしょう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a97bae0918",
+   "es": "muchas veces",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24810fcd4a",
+   "es": "Espere un momento, por favor (muy cortés).",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "しょうしょう おまち ください。"
+  },
+  {
+   "id": "bef2e62eeb",
+   "es": "Pedido muy cortés: お + raíz + ください. まちます → おまち ください.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "おまち"
+  },
+  {
+   "id": "f9b4bda7f1",
+   "es": "¿Qué significa «おきゃくさま»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d0506b1a8a",
+   "es": "María llega con una amiga a un restaurante lleno.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u12-mise"
+  },
+  {
+   "id": "bb7105206f",
+   "es": "¿Cuántas personas son en el grupo de María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u12-mise"
+  },
+  {
+   "id": "b3bc6fa50b",
+   "es": "Una.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad7ac85311",
+   "es": "El empleado pregunta «なんめいさま です か？» y María responde «ふたり です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u12-mise"
+  },
+  {
+   "id": "88d104b26f",
+   "es": "¿Cuánto tienen que esperar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u12-mise"
+  },
+  {
+   "id": "87b7e7468d",
+   "es": "Unos 10 minutos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u12-mise"
+  },
+  {
+   "id": "426d8be8d1",
+   "es": "Nada: pasan enseguida.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23f64eedc7",
+   "es": "Unos 2 minutos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d2f3704dc4",
+   "es": "El empleado dice «しょうしょう おまち ください。 10分 ほど です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u12-mise"
+  },
+  {
+   "id": "f8b30146c8",
+   "es": "¿Qué lenguaje usan los empleados con los clientes? (Responde: usan keigo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "みせ の ひと は おきゃくさま に どんな ことば を つかいます か？"
+  },
+  {
+   "id": "a2c6e99f09",
+   "es": "いらっしゃいます・めしあがります",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6c25e77ae5",
+   "es": "Hablar con respeto de lo que hace otra persona con verbos honoríficos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "204fb99336",
+   "es": "Los verbos honoríficos (そんけいご) elevan lo que hace el otro: います / 行きます / 来ます → いらっしゃいます; 食べます / 飲みます → めしあがります; 見ます → ごらん に なります; いいます → おっしゃいます. Nunca se usan para uno mismo. Para pedir: ごらん ください (mire, por favor), めしあがって ください (sírvase, por favor).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ade3cb2fd0",
+   "es": "Puedes hablar con respeto de lo que hace un cliente o un profesor.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "be87377622",
+   "es": "Puedes pedir a alguien que mire algo con ごらん ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eef8c40f22",
+   "es": "ver (honorífico)",
+   "kinds": [
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "ごらん に なります"
+  },
+  {
+   "id": "a779e93dfd",
+   "es": "¿Dónde está ahora el profesor?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "先生 は いま どちら に いらっしゃいます か？"
+  },
+  {
+   "id": "f021d0cbb7",
+   "es": "Para el lugar donde está alguien a quien respetas: いらっしゃいます (honorífico de います).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "いらっしゃいます"
+  },
+  {
+   "id": "14da3864d8",
+   "es": "Señor, mire esto, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おきゃくさま、 こちら を ごらん ください。"
+  },
+  {
+   "id": "9eeb1aab8d",
+   "es": "ごらん ください es el pedido honorífico de 見ます: «mire, por favor».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ごらん"
+  },
+  {
+   "id": "82b9ca70e3",
+   "es": "¿Qué significa «めしあがります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d637d3053f",
+   "es": "¿Qué significa «おっしゃいます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1233782fe4",
+   "es": "El profesor dijo: «Mañana no hay clases».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "先生 が 「あした は やすみ です」 と おっしゃいました。"
+  },
+  {
+   "id": "a7a356679b",
+   "es": "¿Qué va a tomar el cliente?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おきゃくさま は なに を めしあがります か"
+  },
+  {
+   "id": "f05e9e5f0a",
+   "es": "Mire esto, por favor (muy cortés).",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "こちら を ごらん ください。"
+  },
+  {
+   "id": "68f83e0d55",
+   "es": "¿Dónde está ahora el profesor? (Responde con respeto: está en la biblioteca.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "先生 は いま どちら に いらっしゃいます か？"
+  },
+  {
+   "id": "555ea80a10",
+   "es": "まいります・もうします",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f39ffe617b",
+   "es": "Hablar con humildad de lo que haces tú con verbos humildes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2496482268",
+   "es": "Los verbos humildes (けんじょうご) rebajan lo que haces tú y así elevan al otro: 行きます / 来ます → まいります; いいます → もうします (マリア と もうします, me llamo María); します → いたします; います → おります. Frente a alguien de afuera también se usan para tu familia o tu empresa: ちち は いま いえ に おります.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "45c400bcff",
+   "es": "Puedes presentarte con もうします.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "43611c4fc5",
+   "es": "Puedes decir con humildad que vas, que haces algo o que estás.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0105237ec9",
+   "es": "Mucho gusto. Me llamo López.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "はじめまして。 ロペス と もうします。"
+  },
+  {
+   "id": "e7b403817d",
+   "es": "Para tu propio nombre, humilde: X と もうします. おっしゃいます es para lo que dice otro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "もうします"
+  },
+  {
+   "id": "cfaa0b3c6d",
+   "es": "(A alguien de afuera) Mi padre está ahora en casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ちち は いま いえ に おります。"
+  },
+  {
+   "id": "3f948c8fd0",
+   "es": "Frente a alguien de afuera, a tu familia no se la eleva: おります (humilde de います), no いらっしゃいます.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "おります"
+  },
+  {
+   "id": "f9435cc108",
+   "es": "Yo lo guío (con humildad).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし が あんない いたします。"
+  },
+  {
+   "id": "a8fafbbd7b",
+   "es": "いたします es el humilde de します: あんない いたします.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "いたします"
+  },
+  {
+   "id": "c7d4d01a3f",
+   "es": "¿Qué significa «いたします»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0fb2a8fb90",
+   "es": "El señor López llega a un hotel de Kioto donde tiene una reserva.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u12-hoteru"
+  },
+  {
+   "id": "df34211f2e",
+   "es": "スタッフ",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.b1-u12-hoteru"
+  },
+  {
+   "id": "81bed4aad2",
+   "es": "ロペス",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.b1-u12-hoteru"
+  },
+  {
+   "id": "543de19e4d",
+   "es": "¿En qué piso está la habitación del señor López?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u12-hoteru"
+  },
+  {
+   "id": "5ab5d8c961",
+   "es": "En el quinto.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u12-hoteru"
+  },
+  {
+   "id": "8841a26e1b",
+   "es": "En el primero.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a8f7029a9e",
+   "es": "En el segundo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfdabb9eab",
+   "es": "En el décimo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9e44ce0266",
+   "es": "La empleada dice «おへや は 5かい で ございます».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u12-hoteru"
+  },
+  {
+   "id": "4f6318eed5",
+   "es": "¿Dónde puede desayunar el señor López?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u12-hoteru"
+  },
+  {
+   "id": "dc8a73516c",
+   "es": "En el restaurante del primer piso.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u12-hoteru"
+  },
+  {
+   "id": "580f78b25a",
+   "es": "En su habitación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d9a14068f",
+   "es": "En una cafetería fuera del hotel.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77606e9cfb",
+   "es": "En el restaurante del quinto piso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a9cfac365d",
+   "es": "La empleada dice «あさごはん は 1かい の レストラン で めしあがれます» (honorífico de 食べられます).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u12-hoteru"
+  },
+  {
+   "id": "ed5316c5d4",
+   "es": "Mucho gusto. Me llamo María (con humildad).",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "はじめまして。 マリア と もうします。"
+  },
+  {
+   "id": "a8aa03e5d7",
+   "es": "¿A qué hora viene usted mañana? (Responde con humildad: voy a las 3.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あした なんじ に いらっしゃいます か？"
+  },
+  {
+   "id": "8c1762ec67",
+   "es": "うけつけ で",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "56d0c05bf1",
+   "es": "Presentarte en la recepción de una empresa y entender cómo te responden.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "895c3bcbd1",
+   "es": "うけつけ es la recepción. Al entrar o al irte se dice しつれい します (con permiso); si hiciste algo descortés, しつれい しました. うかがいます es el humilde de «visitar» y de «preguntar»: あした うかがいます (lo visito mañana). Ojo: la recepcionista habla de su compañero 田中 sin さん y con humildes (田中 は いま 会議 を して おります), porque es de su empresa y tú eres de afuera.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "21a991b286",
+   "es": "Con permiso. Me llamo Yamamoto.",
+   "kinds": [
+    "example"
+   ],
+   "target": "しつれい します。 わたくし、 山本 と もうします。"
+  },
+  {
+   "id": "b5507fd7d9",
+   "es": "Puedes presentarte en una recepción y decir con quién tienes cita.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5b14058759",
+   "es": "Puedes entender por qué la recepcionista no usa さん con sus compañeros.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "69b340cb64",
+   "es": "¿Qué significa «うけつけ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "665a57769f",
+   "es": "sala de reuniones",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0720e2d0d3",
+   "es": "salida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3408e8ee38",
+   "es": "oficina del jefe",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "94e226aef3",
+   "es": "Por hoy me retiro, con permiso.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "きょう は これ で しつれい します。"
+  },
+  {
+   "id": "9eb4bdf83e",
+   "es": "¿Qué significa «うかがいます»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "acab6d1b11",
+   "es": "(A un cliente) Lo siento, Tanaka está ahora en una reunión.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "もうしわけ ありません。 田中 は いま 会議 を して おります。"
+  },
+  {
+   "id": "ee2cf75495",
+   "es": "Frente a un cliente, a un compañero de tu empresa no se lo eleva: 田中 (sin さん) … して おります.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "おります"
+  },
+  {
+   "id": "bef9ead53c",
+   "es": "El señor Yamamoto, de otra empresa, llega a la recepción de una oficina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u12-kaisha"
+  },
+  {
+   "id": "d4a77643b5",
+   "es": "山本",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.b1-u12-kaisha"
+  },
+  {
+   "id": "89ff6eda0d",
+   "es": "うけつけ",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.b1-u12-kaisha"
+  },
+  {
+   "id": "777903bbe6",
+   "es": "¿A qué viene el señor Yamamoto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u12-kaisha"
+  },
+  {
+   "id": "829372d362",
+   "es": "Tiene una cita a las 3 con el señor Tanaka.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u12-kaisha"
+  },
+  {
+   "id": "ab7787181e",
+   "es": "Viene a buscar trabajo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ccfbd685dc",
+   "es": "Viene a dejar unos documentos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "977ae174e3",
+   "es": "Tiene una reunión a las 10.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "350e666c5b",
+   "es": "Yamamoto dice «3時 に 田中 さま に うかがう やくそく を して おります».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u12-kaisha"
+  },
+  {
+   "id": "ffc58e348a",
+   "es": "¿Por qué tiene que esperar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u12-kaisha"
+  },
+  {
+   "id": "3ada1d8bd1",
+   "es": "Porque Tanaka está en una reunión y llega en unos 10 minutos.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u12-kaisha"
+  },
+  {
+   "id": "64ddc223bf",
+   "es": "Porque Tanaka no está en la empresa hoy.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dae2eeb182",
+   "es": "Porque llegó una hora antes.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9db6d9b8d6",
+   "es": "Porque la recepción está cerrada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ecd0166d45",
+   "es": "La recepcionista dice «田中 は いま 会議 を して おります» y «10分 ほど で まいります».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u12-kaisha"
+  },
+  {
+   "id": "6a72ed5064",
+   "es": "¿Por qué la recepcionista dice «田中» sin «さん» y usa おります?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u12-kaisha"
+  },
+  {
+   "id": "e154a3296a",
+   "es": "Porque Tanaka es de su propia empresa y ella le habla a alguien de afuera.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u12-kaisha"
+  },
+  {
+   "id": "b25348d775",
+   "es": "Porque Tanaka es muy joven.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "48e9c0e713",
+   "es": "Porque está enojada con Tanaka.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "94087ce491",
+   "es": "Porque Yamamoto es su amigo.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4aaa78fb04",
+   "es": "Frente a alguien de otra empresa, a los compañeros propios no se los eleva: 田中 は … して おります. A Yamamoto, en cambio, le dice 山本 さま.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u12-kaisha"
+  },
+  {
+   "id": "99e3df5613",
+   "es": "Con permiso.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "しつれい します。"
+  },
+  {
+   "id": "8d8fccb61d",
+   "es": "¿Dónde está la recepción? (Responde: está en el primer piso.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "うけつけ は どこ です か？"
+  },
+  {
+   "id": "5bbca21646",
+   "es": "かしこまりました",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d26a339c5d",
+   "es": "Responder como un empleado y elegir entre honorífico y humilde.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "89c5e7ee74",
+   "es": "かしこまりました es «entendido, como usted diga»: lo dice el empleado al cliente y es más formal que わかりました. Para elegir el verbo, pregúntate quién hace la acción: si es el otro (cliente, profesor), honorífico: おきゃくさま が いらっしゃいました; si eres tú o alguien de tu grupo, humilde: メキシコ から まいりました.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "34ea038e6f",
+   "es": "Llegó el cliente.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "おきゃくさま が いらっしゃいました。"
+  },
+  {
+   "id": "428d624206",
+   "es": "Puedes responder a un pedido con かしこまりました.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "10ca5c8e1b",
+   "es": "Puedes elegir entre un verbo honorífico y uno humilde según quién hace la acción.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f03b009ae1",
+   "es": "¿Qué significa «かしこまりました»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "20ea2214e0",
+   "es": "Dos cafés, por favor. — Sí, como usted diga.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "コーヒー を ふたつ おねがいします。 — はい、 かしこまりました。"
+  },
+  {
+   "id": "b25f6edf7f",
+   "es": "Quien llega es el cliente: honorífico, いらっしゃいました. まいりました es para uno mismo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "いらっしゃいました"
+  },
+  {
+   "id": "757b448df7",
+   "es": "Vengo de México (con humildad).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は メキシコ から まいりました。"
+  },
+  {
+   "id": "a4c47abcee",
+   "es": "Lo haces tú: humilde, まいりました. いらっしゃいました es sólo para el otro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "まいりました"
+  },
+  {
+   "id": "32760b5145",
+   "es": "Un aviso para los huéspedes en el ascensor de un hotel.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.b1-u12-oshirase"
+  },
+  {
+   "id": "3a95d05b64",
+   "es": "¿Qué pasa mañana en el hotel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u12-oshirase"
+  },
+  {
+   "id": "6995db0db9",
+   "es": "El restaurante del primer piso está cerrado.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u12-oshirase"
+  },
+  {
+   "id": "8e778f0775",
+   "es": "La recepción está cerrada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f905d8612",
+   "es": "El desayuno es gratis.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "67a634c3bc",
+   "es": "La cafetería del segundo piso está cerrada.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "414aa8c2d5",
+   "es": "El aviso dice «あした は、 1かい の レストラン が やすみ に なります».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u12-oshirase"
+  },
+  {
+   "id": "3292105030",
+   "es": "¿Dónde pueden desayunar mañana los huéspedes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.b1-u12-oshirase"
+  },
+  {
+   "id": "6dd25aa663",
+   "es": "En la cafetería del segundo piso.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.b1-u12-oshirase"
+  },
+  {
+   "id": "288c4e8db5",
+   "es": "En la recepción.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7b1443883f",
+   "es": "El aviso dice «あさごはん は 2かい の カフェ で めしあがって ください».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.b1-u12-oshirase"
+  },
+  {
+   "id": "5a744c43a2",
+   "es": "Sí, entendido (muy formal).",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "はい、 かしこまりました。"
+  },
+  {
+   "id": "25ada2803c",
+   "es": "¿Su nombre? (Responde con humildad: me llamo Carlos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おなまえ は？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.b1-u12-mise": {
+   "setting": "María llega con una amiga a un restaurante lleno.",
+   "lines": [
+    "てんいん: いらっしゃいませ。 なんめいさま です か？",
+    "マリア: ふたり です。",
+    "てんいん: しょうしょう おまち ください。 10分 ほど です。",
+    "マリア: はい、 まちます。",
+    "てんいん: おきゃくさま、 おまたせ しました。 こちら へ どうぞ。",
+    "マリア: ありがとう ございます。"
+   ]
+  },
+  "ja.stim.b1-u12-hoteru": {
+   "setting": "El señor López llega a un hotel de Kioto donde tiene una reserva.",
+   "lines": [
+    "スタッフ: いらっしゃいませ。 ごよやく の おきゃくさま です か？",
+    "ロペス: はい。 ロペス と もうします。",
+    "スタッフ: ロペス さま です ね。 しょうしょう おまち ください。",
+    "スタッフ: おまたせ いたしました。 おへや は 5かい で ございます。",
+    "スタッフ: あさごはん は 1かい の レストラン で めしあがれます。",
+    "ロペス: わかりました。 ありがとう ございます。"
+   ]
+  },
+  "ja.stim.b1-u12-kaisha": {
+   "setting": "El señor Yamamoto, de otra empresa, llega a la recepción de una oficina.",
+   "lines": [
+    "山本: しつれい します。 わたくし、 山本 と もうします。",
+    "山本: 3時 に 田中 さま に うかがう やくそく を して おります。",
+    "うけつけ: 山本 さま で ございます ね。 しょうしょう おまち ください。",
+    "うけつけ: もうしわけ ありません。 田中 は いま 会議 を して おります。",
+    "うけつけ: 10分 ほど で まいります ので、 こちら で おまち ください。",
+    "山本: はい、 ありがとう ございます。"
+   ]
+  },
+  "ja.stim.b1-u12-oshirase": {
+   "setting": "Un aviso para los huéspedes en el ascensor de un hotel.",
+   "lines": [
+    "いつも ありがとう ございます。",
+    "あした は、 1かい の レストラン が やすみ に なります。",
+    "ごめいわく を おかけ して、 もうしわけ ありません。",
+    "あさごはん は 2かい の カフェ で めしあがって ください。",
+    "わからない こと が あったら、 うけつけ で ていねいに ごあんない いたします。"
+   ]
+  }
+ }
+}

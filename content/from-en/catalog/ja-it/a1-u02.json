@@ -1,0 +1,1044 @@
+{
+ "unit": "a1-u02",
+ "level": "A1",
+ "titleTarget": "どこから？",
+ "strings": [
+  {
+   "id": "a8b7b46860",
+   "es": "Países, idiomas y profesiones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "どこから？"
+  },
+  {
+   "id": "38f28a595d",
+   "es": "De dónde eres (X から です), preguntas con か, じゃ ありません, も, 〜人 y 〜語, y profesiones.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "00663ff45a",
+   "es": "Puedes decir y preguntar de dónde es alguien, su nacionalidad y a qué se dedica, y negar o decir «también».",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "07ccfcc52d",
+   "es": "X は Y じゃ ありません · か · も",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "4d900534e9",
+   "es": "Para preguntar, agrega か al final de la frase: 学生 です か («¿eres estudiante?»); el orden de las palabras no cambia. Para negar, です se cambia por じゃ ありません: 学生 じゃ ありません. Para decir «también», も reemplaza a は: わたし も 学生 です. El origen va con から («desde»): メキシコ から です. Con un país + 人 (jin) dices la nacionalidad (日本人, メキシコ人) y con + 語 (go), el idioma (日本語, スペイン語).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "ba45639110",
+   "es": "¿De dónde es María?",
+   "kinds": [
+    "example",
+    "context.question"
+   ],
+   "target": "マリア さん は どこ から です か。"
+  },
+  {
+   "id": "356fbca8ed",
+   "es": "No soy estudiante.",
+   "kinds": [
+    "example"
+   ],
+   "target": "わたし は 学生 じゃ ありません。"
+  },
+  {
+   "id": "e2ac1684bc",
+   "es": "El señor Tanaka también es japonés.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "田中 さん も 日本人 です。"
+  },
+  {
+   "id": "b69d7b129c",
+   "es": "Japón",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "日本"
+  },
+  {
+   "id": "d35b563be1",
+   "es": "Soy de Japón.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "わたし は 日本 から です。"
+  },
+  {
+   "id": "42d1d3fcb4",
+   "es": "japonés, japonesa (persona)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "日本人"
+  },
+  {
+   "id": "93aa42c054",
+   "es": "El señor Tanaka es japonés.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "田中 さん は 日本人 です。"
+  },
+  {
+   "id": "5f00fce1d4",
+   "es": "japonés (idioma)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "日本語"
+  },
+  {
+   "id": "86da898c9a",
+   "es": "¿Es español? —No, es japonés.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "スペイン語 です か。— いいえ、日本語 です。"
+  },
+  {
+   "id": "3ca739f22f",
+   "es": "español (idioma)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "スペイン語"
+  },
+  {
+   "id": "6ea1f9b501",
+   "es": "castellano",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "スペイン語"
+  },
+  {
+   "id": "10c68c2822",
+   "es": "No es inglés. Es español.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "えいご じゃ ありません。スペイン語 です。"
+  },
+  {
+   "id": "6f7fbf5319",
+   "es": "México",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "メキシコ"
+  },
+  {
+   "id": "0700198eaa",
+   "es": "María es de México.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "マリア さん は メキシコ から です。"
+  },
+  {
+   "id": "ea0b937ea3",
+   "es": "Argentina",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "アルゼンチン"
+  },
+  {
+   "id": "906ffd9c9e",
+   "es": "Carlos es de Argentina.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "カルロス さん は アルゼンチン から です。"
+  },
+  {
+   "id": "cd8781997b",
+   "es": "dónde",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "どこ"
+  },
+  {
+   "id": "dea9e84f01",
+   "es": "¿De qué país eres?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "おくに は どこ です か。"
+  },
+  {
+   "id": "610765e99c",
+   "es": "de, desde",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "から"
+  },
+  {
+   "id": "c7a56da3a5",
+   "es": "¿De dónde es Luis?",
+   "kinds": [
+    "word.example",
+    "context.question"
+   ],
+   "target": "ルイス さん は どこ から です か。"
+  },
+  {
+   "id": "b45513fe30",
+   "es": "estudiante",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "学生"
+  },
+  {
+   "id": "86871caec2",
+   "es": "Soy estudiante.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし は 学生 です。"
+  },
+  {
+   "id": "e35d2b72fa",
+   "es": "profesor, profesora",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "先生"
+  },
+  {
+   "id": "233e1cded6",
+   "es": "maestro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "先生"
+  },
+  {
+   "id": "51bb2cc5e8",
+   "es": "maestra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "先生"
+  },
+  {
+   "id": "3e53da81e7",
+   "es": "El señor Nakamura es profesor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "中村 さん は 先生 です。"
+  },
+  {
+   "id": "b49d7a56d4",
+   "es": "empleado de empresa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かいしゃいん"
+  },
+  {
+   "id": "683936cc31",
+   "es": "empleada de empresa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かいしゃいん"
+  },
+  {
+   "id": "c5c9346a60",
+   "es": "oficinista",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "かいしゃいん"
+  },
+  {
+   "id": "d0a1b57692",
+   "es": "El señor Tanaka es empleado de una empresa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "田中 さん は かいしゃいん です。"
+  },
+  {
+   "id": "9030c4df6a",
+   "es": "qué",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "なん"
+  },
+  {
+   "id": "eafb1ede64",
+   "es": "¿A qué te dedicas?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "おしごと は なん です か。"
+  },
+  {
+   "id": "42be001b9e",
+   "es": "partícula de pregunta",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "か"
+  },
+  {
+   "id": "387fad957e",
+   "es": "¿Eres estudiante?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "学生 です か。"
+  },
+  {
+   "id": "20af4511c7",
+   "es": "también",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "も"
+  },
+  {
+   "id": "d58875585e",
+   "es": "Yo también soy estudiante.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "わたし も 学生 です。"
+  },
+  {
+   "id": "54021c1b28",
+   "es": "no es, no soy",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "じゃ ありません"
+  },
+  {
+   "id": "0466aa5cc1",
+   "es": "No soy profesor.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "わたし は 先生 じゃ ありません。"
+  },
+  {
+   "id": "f2513ec51b",
+   "es": "así",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "そう"
+  },
+  {
+   "id": "23cd86542c",
+   "es": "así es",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "そう"
+  },
+  {
+   "id": "0b170344d6",
+   "es": "¿Ah, sí?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "そう です か。"
+  },
+  {
+   "id": "eed984eae0",
+   "es": "どこ から です か",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "62c974be1a",
+   "es": "Decir y preguntar de dónde es alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8ce9be8948",
+   "es": "X から です = «soy de X» (から es «desde»). Para preguntar se agrega か al final: どこ から です か («¿de dónde eres?»). En japonés no hace falta el signo de pregunta: か ya lo indica. Los países extranjeros se escriben en katakana, la escritura de las palabras de afuera: メキシコ, アルゼンチン, ペルー, コロンビア, チリ, スペイン. Japón es 日本 (Nihon). Otra pregunta cortés: おくに は どこ です か («¿de qué país eres?»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2de60a0be5",
+   "es": "¿De dónde eres? —Soy de México.",
+   "kinds": [
+    "example"
+   ],
+   "target": "どこ から です か。— メキシコ から です。"
+  },
+  {
+   "id": "857a9c276f",
+   "es": "Puedes decir de dónde eres con X から です.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4023f7c9f8",
+   "es": "Puedes preguntar con か al final y con どこ («dónde»).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6c38349359",
+   "es": "¿Qué significa «どこ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e3ef13bfcf",
+   "es": "から marca el origen: «desde Argentina».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "から"
+  },
+  {
+   "id": "16a59dbf92",
+   "es": "おくに es «tu país», con お de cortesía; どこ es «dónde».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "どこ"
+  },
+  {
+   "id": "9cb5061c74",
+   "es": "Soy de México.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "メキシコ から です。"
+  },
+  {
+   "id": "2f7a86aad2",
+   "es": "¿De dónde eres? (Responde que eres de Argentina.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "どこ から です か。"
+  },
+  {
+   "id": "46668532fc",
+   "es": "学生 です: profesiones y も",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b35e241c6a",
+   "es": "Decir a qué te dedicas y usar «también».",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "26cf2dc3b5",
+   "es": "学生 (gakusei) es estudiante; かいしゃいん, empleado de una empresa; 先生 (sensei), profesor. 先生 es también un título de respeto: se usa para otros (中村 先生), no para hablar de uno mismo. Para preguntar la profesión con cortesía: おしごと は なん です か («¿a qué te dedicas?»; なん es «qué»). Para decir «también», も reemplaza a は: わたし も 学生 です.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "969c76c8fe",
+   "es": "¿A qué te dedicas? —Soy estudiante.",
+   "kinds": [
+    "example"
+   ],
+   "target": "おしごと は なん です か。— 学生 です。"
+  },
+  {
+   "id": "41f854f307",
+   "es": "Yo también soy empleado de una empresa.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "わたし も かいしゃいん です。"
+  },
+  {
+   "id": "aae6e13679",
+   "es": "Puedes decir y preguntar a qué se dedica alguien.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fcc5944577",
+   "es": "Puedes decir «también» con も en lugar de は.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "82dba6153a",
+   "es": "¿Qué significa «学生»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c7c7e257f0",
+   "es": "¿Qué significa «かいしゃいん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "82a552eef5",
+   "es": "Kenta es estudiante. Sakura también es estudiante.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "けんた さん は 学生 です。さくら さん も 学生 です。"
+  },
+  {
+   "id": "d2eac29f19",
+   "es": "も reemplaza a は y significa «también».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "も"
+  },
+  {
+   "id": "ad7e4c5edd",
+   "es": "なん es «qué»: «¿qué es tu trabajo?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "なん"
+  },
+  {
+   "id": "a2d11773c7",
+   "es": "¿El señor Tanaka es profesor?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "田中 さん は 先生 です か"
+  },
+  {
+   "id": "8a345c87b0",
+   "es": "¿A qué te dedicas? (Responde que eres estudiante.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おしごと は なん です か。"
+  },
+  {
+   "id": "ecf7564932",
+   "es": "じゃ ありません",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "374eb7f436",
+   "es": "Negar y reaccionar con そう です か.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ade74c8f7f",
+   "es": "Para negar, です se cambia por じゃ ありません: 学生 じゃ ありません («no soy estudiante»). Para responder que no, también se dice いいえ、そう じゃ ありません («no, no es así»). そう です か, con la entonación que baja, es el «¿ah, sí?» o «ya veo» que muestra que escuchas; en japonés se usa todo el tiempo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fd4abb7381",
+   "es": "No, no soy estudiante.",
+   "kinds": [
+    "example"
+   ],
+   "target": "いいえ、学生 じゃ ありません。"
+  },
+  {
+   "id": "52f35cb615",
+   "es": "Soy de México. —¿Ah, sí?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "メキシコ から です。— そう です か。"
+  },
+  {
+   "id": "3b3ff3e093",
+   "es": "Puedes negar con じゃ ありません.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fdda655ee2",
+   "es": "Puedes reaccionar con そう です か cuando alguien te cuenta algo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "54a2a4bead",
+   "es": "¿Qué significa «じゃ ありません»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6e92ca4356",
+   "es": "¿Qué significa «そう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "398969f0c6",
+   "es": "そう です か = «¿ah, sí?»; そう です = «así es».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "そう"
+  },
+  {
+   "id": "a943415237",
+   "es": "La negación de です es じゃ ありません.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "じゃ ありません"
+  },
+  {
+   "id": "1a9e66c5f1",
+   "es": "En una reunión, el señor Tanaka conversa con María.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u2-party"
+  },
+  {
+   "id": "0c15ae5808",
+   "es": "De México.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u2-party"
+  },
+  {
+   "id": "a2f5c5333e",
+   "es": "De Argentina.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc38d755b5",
+   "es": "De Japón.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8304b2c84a",
+   "es": "De España.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0801b68d0c",
+   "es": "María responde «メキシコ から です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u2-party"
+  },
+  {
+   "id": "efe2d11845",
+   "es": "¿A qué se dedica María?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u2-party"
+  },
+  {
+   "id": "3acfd2be2c",
+   "es": "Es empleada de una empresa.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u2-party"
+  },
+  {
+   "id": "8627ba1c93",
+   "es": "Es estudiante.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e72a4f76d8",
+   "es": "Es profesora.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ffb3af0a00",
+   "es": "Dice «学生 じゃ ありません。かいしゃいん です»: no es estudiante, trabaja en una empresa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u2-party"
+  },
+  {
+   "id": "68d4533570",
+   "es": "No soy empleado de una empresa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし は かいしゃいん じゃ ありません"
+  },
+  {
+   "id": "c718b7036f",
+   "es": "Carlos no es estudiante.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "カルロス さん は 学生 じゃ ありません。"
+  },
+  {
+   "id": "04da11fe44",
+   "es": "¿María es profesora? (Responde que no, que es empleada de una empresa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "マリア さん は 先生 です か。"
+  },
+  {
+   "id": "71a2fe491f",
+   "es": "日本人 y 日本語",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d39b68b9c2",
+   "es": "Decir nacionalidades e idiomas con 〜人 y 〜語.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3436c29f26",
+   "es": "País + 人 (jin, «persona») = nacionalidad: 日本人 (japonés, japonesa), メキシコ人, アルゼンチン人, スペイン人. País + 語 (go, «idioma») = idioma: 日本語 (japonés), スペイン語 (español). El inglés es えいご. Como en japonés no hay masculino ni femenino, 日本人 sirve para un hombre y para una mujer.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8efb635b39",
+   "es": "Puedes decir la nacionalidad con país + 人.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "80f95082db",
+   "es": "Puedes nombrar idiomas con país + 語.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "24767bd5ae",
+   "es": "¿Qué significa «日本語»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3f9464f888",
+   "es": "¿Qué significa «日本人»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "eee4573dba",
+   "es": "Para una persona: 日本 + 人.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "日本人"
+  },
+  {
+   "id": "798f7107c8",
+   "es": "¿Es español? —No, es japonés. (Hablan de una canción.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "スペイン語 です か。— いいえ、日本語 です。"
+  },
+  {
+   "id": "b5d684c777",
+   "es": "Para el idioma: 日本 + 語.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "日本語"
+  },
+  {
+   "id": "b4abc262e2",
+   "es": "Luis se presenta en el grupo de su clase de japonés.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u2-jikoshoukai"
+  },
+  {
+   "id": "02ca699b44",
+   "es": "Escribe «アルゼンチン人 です»: es argentino.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u2-jikoshoukai"
+  },
+  {
+   "id": "55006d63d8",
+   "es": "¿Quién es Nakamura?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u2-jikoshoukai"
+  },
+  {
+   "id": "77fc2d257c",
+   "es": "El profesor de la clase; es japonés.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u2-jikoshoukai"
+  },
+  {
+   "id": "230a9eb0ab",
+   "es": "Un estudiante argentino.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7cad83558",
+   "es": "Un compañero mexicano.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24c2fdf677",
+   "es": "Un empleado de empresa.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "234fb27609",
+   "es": "Luis escribe «先生 は 中村 さん です» y «中村 さん は 日本人 です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u2-jikoshoukai"
+  },
+  {
+   "id": "f812b904e9",
+   "es": "Sofía es mexicana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "ソフィア さん は メキシコ人 です。"
+  },
+  {
+   "id": "a7f39a905a",
+   "es": "Me presento",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "bfd1f2965f",
+   "es": "Presentarse con nombre, país y profesión.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fc08f4c232",
+   "es": "Una presentación completa junta todo: はじめまして, el nombre, de dónde eres, a qué te dedicas y よろしく おねがいします. Cada frase termina en です y no hace falta repetir わたし は: ya se entiende de quién hablas. Para preguntar, か al final.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b2f0c9f80a",
+   "es": "Mucho gusto. Soy Carlos. Soy de Argentina.",
+   "kinds": [
+    "example"
+   ],
+   "target": "はじめまして。カルロス です。アルゼンチン から です。"
+  },
+  {
+   "id": "5fe86a66ba",
+   "es": "¿Ana también es española?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "アナ さん も スペイン人 です か。"
+  },
+  {
+   "id": "464b9fc76e",
+   "es": "Puedes presentarte con tu nombre, tu país y tu profesión.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6e467974b4",
+   "es": "Puedes hacer preguntas sobre otra persona con か.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5831a84cd0",
+   "es": "¿Qué significa «も»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0eef84a898",
+   "es": "¿Qué significa «なん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "915bc21b59",
+   "es": "¿María es estudiante?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "マリア さん は 学生 です か。"
+  },
+  {
+   "id": "c45e993589",
+   "es": "か al final convierte la frase en pregunta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "か"
+  },
+  {
+   "id": "82f79694a6",
+   "es": "Mucho gusto. Soy Carlos. Soy de Argentina. Soy estudiante.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "はじめまして。カルロス です。アルゼンチン から です。学生 です。"
+  },
+  {
+   "id": "fdf97a3390",
+   "es": "¿De qué país eres? (Responde que eres de México.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "おくに は どこ です か。"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u2-party": {
+   "setting": "En una reunión, el señor Tanaka conversa con María.",
+   "lines": [
+    "田中: マリア さん は どこ から です か。",
+    "マリア: メキシコ から です。",
+    "田中: そう です か。学生 です か。",
+    "マリア: いいえ、学生 じゃ ありません。かいしゃいん です。"
+   ]
+  },
+  "ja.stim.a1-u2-jikoshoukai": {
+   "setting": "Luis se presenta en el grupo de su clase de japonés.",
+   "lines": [
+    "はじめまして。",
+    "わたし は ルイス です。",
+    "アルゼンチン人 です。",
+    "学生 です。",
+    "先生 は 中村 さん です。",
+    "中村 さん は 日本人 です。",
+    "よろしく おねがいします。"
+   ]
+  }
+ }
+}

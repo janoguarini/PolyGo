@@ -569,3 +569,31 @@ que de-from-en, de-from-fr y de-from-pt) con la capa de apoyo traducida del **es
   en de-fr); A2 U9 a79673a3d9 «(Responde que el autobús.)» y el alemán sólo trae la pregunta; A2 U13
   el grupo de opciones de 85891c4cd7 no tiene context.question; B1 U9 59ffd47c4b «para ahorrar» lleva
   a um … zu y la respuesta es «damit ich Strom spare» (se agregó «(con damit)»).
+
+### Japonés para italohablantes (ja-from-it)
+
+Estado (2026-12-10): **listo en local**, oculto. El japonés de siempre (desde español, el mismo origen
+que ja-from-en, ja-from-fr y ja-from-pt) con la capa de apoyo traducida del **español** al italiano.
+
+- Clave `ja-it`, espacio de ids `jai`; consignas en italiano («Traduci in giapponese», «Rispondi in
+  giapponese»); se acepta romaji en las respuestas, como en los otros cursos de japonés.
+- Catálogo `content/from-en/catalog/ja-it/` (6.616 textos) y traducciones `content/from-en/ja-it/`,
+  según `content/from-en/BRIEF_JA_IT.md` (vocales casi iguales a las italianas; romaji frente a la
+  ortografía italiana: *chi* = «ci», *ji* = «gi», *shi* = «sci», *ki* = «chi»; consonantes dobles
+  como las doppie; sujeto omitido como en italiano; こ / そ / あ con el toscano «questo / codesto /
+  quello»).
+- Alta: `supabase/migrations/20270402120000_ja_from_it_course.sql` (prefijo jai, posición 35; requiere
+  20270401120000). Carga: `20270402120100_ja_from_it.sql` (40 unidades · 460 lecciones · 648 palabras ·
+  3.938 ejercicios, sin publicar). Publicación: `supabase/pending/20270402120200_publish_ja_from_it.sql`.
+- Ranked: el japonés no tiene banco avanzado propio. Sin tareas de escritura (como los otros japoneses).
+- App: `ja-from-it` oculto en shared/courses.ts (posición 35); nivelación `ja-it`.
+- Para la revisión nativa: それ = «codesto (vicino a te)» con pista «(vicino a te)» en las frases a
+  traducir (el italiano corriente usa «quello» para それ y あれ); 日本人 / 日本語 = «giapponese
+  (persona)» / «giapponese (lingua)»; pisos: 1かい = «piano terra», 2かい = «primo piano»; のぼります =
+  «scalare (una montagna)» frente a のります «salire (su un mezzo)»; コンビニ = «minimarket» (acepta
+  «konbini»); se quitó «influenza» como aceptada de 風邪 (es «raffreddore»).
+- Visto en el japonés desde español (en producción, sin tocar), además de lo ya anotado en ja-from-pt:
+  A2 U1 6feb921804 la opción correcta «La tarea de japonés en su casa.» no tiene verbo; A2 U5 el
+  contexto dice «mochila» y el japonés かばん; varias frases sin «。» final (A2 U5–U8, B1 U12
+  a7a356679b sin «？»); B1 U6 809880bf98 cita un título «どろぼう に ちゅうい！» que el estímulo no
+  trae; B1 U1 4ca2c23c03 しょうがっこう の 学生 contra la regla de せいと.

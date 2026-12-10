@@ -1,0 +1,209 @@
+{
+  "unit": "a1-u08",
+  "strings": {
+    "2636a36e90": "Luoghi: c’è e si trova",
+    "b7bb4c793e": "あります (cose) e います (persone e animali), luogo に X が あります, うえ / した / なか / となり e ここ / そこ / あそこ.",
+    "3a4c1ef1db": "Sai dire che cosa c’è in un luogo, chiedere e dire dove si trova una cosa, una persona o un animale, e indicare qui, lì e laggiù.",
+    "b4ba4d61a3": "Luogo に X が あります / います",
+    "9583fde68d": "Il giapponese ha due verbi per “c’è” e “si trova”: あります per le cose e います per persone e animali (ねこ が います). Per dire che cosa c’è in un luogo: luogo + に + cosa + が + あります (へや に つくえ が あります). Per dire dove si trova qualcosa che già conosciamo: cosa + は + luogo + に + あります (本 は つくえ の うえ に あります), o più breve, cosa は luogo です. La posizione si costruisce con の: つくえ の うえ (sopra la scrivania), いす の した (sotto la sedia), かばん の なか (dentro la borsa), えき の となり (accanto alla stazione). ここ è qui, そこ lì e あそこ laggiù, come これ, それ e あれ.",
+    "8248978196": "Nella stanza c’è una scrivania.",
+    "33f04478bb": "Il gatto è sotto la sedia.",
+    "8bdb97afb2": "La stazione è laggiù.",
+    "52bdde9a19": "esserci, trovarsi (cose)",
+    "b3813027ed": "la casa",
+    "362c118bee": "",
+    "1abf5647bc": "A casa c’è un gatto.",
+    "dd3ad34654": "la stanza, la camera",
+    "0a57fe1b79": "",
+    "d4b60f9ed3": "Nella stanza c’è una sedia.",
+    "a36b12f40f": "la scrivania",
+    "38e0303d42": "",
+    "426cf19aa5": "il banco",
+    "72b821dac7": "Sopra la scrivania c’è un libro.",
+    "80d7e5aa33": "la sedia",
+    "da2a5a0a65": "Sotto la sedia c’è una borsa.",
+    "04badc2c20": "sopra, su",
+    "9ffea9273d": "in cima",
+    "26174b7495": "Il cellulare è sopra la scrivania.",
+    "4108afd7ac": "sotto",
+    "fbaa940588": "dentro",
+    "ef2fe91ca2": "",
+    "f87df3c30d": "Dentro la borsa c’è un libro.",
+    "00957bfab2": "accanto",
+    "f0615fa1a9": "Accanto alla stazione c’è un minimarket.",
+    "d8f4401053": "la stazione",
+    "b6f87cafe2": "stazione ferroviaria",
+    "5ea6c8e8cf": "Dov’è la stazione?",
+    "56e5fa72ae": "la scuola",
+    "36eff028d6": "",
+    "b60880fd86": "A scuola ci sono degli insegnanti.",
+    "c08472b92b": "il minimarket",
+    "8ebc71c37c": "konbini",
+    "4b7f9fd08f": "negozio aperto 24 ore",
+    "958bedde52": "Laggiù c’è un minimarket.",
+    "d4e8973e04": "il gatto",
+    "c9abd7e075": "gatta",
+    "286414e5e2": "Nella stanza c’è un gatto.",
+    "8fc9c94f02": "il cane",
+    "9b1d129eaa": "",
+    "1fa24d1abf": "A casa di Tanaka c’è un cane.",
+    "1ccb361834": "qui",
+    "dfcddc5a26": "qua",
+    "0c09d07485": "Qui c’è un ombrello.",
+    "d7a38df7d0": "lì",
+    "1138a5de0d": "Gli occhiali sono lì.",
+    "528b1a5483": "laggiù",
+    "011d4c0b7e": "là",
+    "d6c67b6149": "へや に つくえ が あります",
+    "5e15a40fad": "Dire che cosa c’è in un luogo.",
+    "5f9d9a789d": "Per dire che c’è una cosa in un luogo: luogo + に + cosa + が + あります. へや に つくえ が あります (nella stanza c’è una scrivania). Il negativo è ありません. あります è solo per le cose (e le piante); per persone e animali si usa います, come nell’unità 5. In italiano “c’è” va bene per tutto; in giapponese no!",
+    "709f5c9d4e": "Nella stanza ci sono una scrivania e una sedia.",
+    "37cbfe4327": "In questa stanza non ci sono sedie.",
+    "b10e6e19c9": "Sai dire che cosa c’è in un luogo con に … が あります.",
+    "2142be6a4d": "Sai che あります è per le cose e います per gli esseri viventi.",
+    "7b7e537452": "Che cosa significa “あります”?",
+    "d705fee027": "Una cosa: あります. Persone e animali: います.",
+    "21f9c5a8d6": "In casa c’è un orologio.",
+    "655f0a32be": "Il luogo dove c’è qualcosa va con に.",
+    "c485cc6087": "In casa c’è una scrivania.",
+    "01871f8c63": "C’è una sedia nella stanza? (Rispondi di no.)",
+    "801d09d3df": "ねこ が います",
+    "58d838af0c": "Distinguere あります (cose) da います (persone e animali).",
+    "483d5796f0": "Per persone e animali si usa います: いえ に いぬ が います (a casa c’è un cane). Un gatto o un cane è vivo, quindi va con います; un libro o una sedia, con あります. Il negativo di います è いません.",
+    "447f19ab77": "Sai dire che c’è una persona o un animale con います.",
+    "045062841d": "Scegli tra あります e います a seconda che sia una cosa o un essere vivente.",
+    "cebae8ed97": "Un animale è vivo: います.",
+    "736b39e858": "Le persone vanno con います.",
+    "82dcfb8515": "Che cosa significa “がっこう”?",
+    "b4b1142ca1": "A casa mia c’è un cane.",
+    "17fc88ce32": "Nella stanza non ci sono sedie.",
+    "87cdf53ca6": "うえ、した、なか、となり",
+    "e6aba687c7": "Dire dove si trova qualcosa: sopra, sotto, dentro e accanto.",
+    "e4325d4094": "La posizione si costruisce con の: cosa + の + うえ (sopra), した (sotto), なか (dentro) o となり (accanto), e poi に: つくえ の うえ に 本 が あります. Per dire dove si trova qualcosa che già conosciamo, la cosa va con は: 本 は つくえ の うえ に あります (il libro è sopra la scrivania). Nota l’ordine: in giapponese si dice “scrivania の sopra”, al contrario dell’italiano.",
+    "7e58b45e98": "Dentro la borsa c’è una penna.",
+    "489adbfff4": "Sai dire dove si trova qualcosa con の うえ, の した, の なか e の となり.",
+    "f3bb7c1d19": "Sai chiedere dove si trova qualcosa con は どこ です か？",
+    "0867328065": "Che cosa significa “うえ”?",
+    "7deb130cd7": "Yui cerca il suo cellulare in casa e chiede a suo fratello Haruto.",
+    "12b8034b63": "ゆい",
+    "75e4842263": "はると",
+    "181e7a1ea4": "Dov’è il cellulare di Yui?",
+    "9a8a7101d4": "Sotto la sedia.",
+    "5386f547df": "Sopra la scrivania.",
+    "e2dfa905ed": "Dentro la borsa.",
+    "959dd6026a": "Sopra la sedia.",
+    "05b1078ff6": "Haruto dice “いす の した に あります”.",
+    "68008073b7": "Che cosa c’è accanto al cellulare?",
+    "f1ec9eeacb": "Il gatto.",
+    "68226fa997": "Il cane.",
+    "f7ad8b01d5": "Un libro.",
+    "e2b7b97fd6": "La scrivania.",
+    "176dfc99da": "Haruto aggiunge “ねこ の となり です”: il cellulare è accanto al gatto.",
+    "ec4a210f6d": "Il luogo dove si trova qualcosa va con に.",
+    "1f43e956b1": "Il libro è dentro la borsa.",
+    "47ff5e749d": "Il cane è accanto alla sedia.",
+    "e25f7725be": "ここ、そこ、あそこ",
+    "26ce7f1c8a": "Indicare luoghi e chiedere dove si trova qualcosa per strada.",
+    "99ac3fb978": "ここ è “qui” (vicino a chi parla), そこ “lì” (vicino a chi ascolta) e あそこ “laggiù” (lontano da tutti e due): la stessa logica di これ, それ e あれ. È un po’ come il toscano “questo / codesto / quello”. Per chiedere dov’è un luogo: えき は どこ です か？ e si risponde あそこ です. Un コンビニ è un minimarket: in Giappone sono dappertutto e sono aperti 24 ore su 24.",
+    "2b8b664d15": "Sai indicare luoghi con ここ, そこ e あそこ.",
+    "f740a6f303": "Sai chiedere e dire dove si trova la stazione o un negozio.",
+    "311f5564d2": "Che cosa significa “あそこ”?",
+    "1186c392f7": "Scusi, dov’è la stazione?",
+    "1963e5d0ad": "Per chiedere “dove”: どこ.",
+    "0d2032028d": "Il minimarket è accanto alla stazione.",
+    "76c68e73a3": "Laggiù c’è una scuola.",
+    "b275f034c6": "Dov’è il minimarket? (Rispondi che è laggiù.)",
+    "8011b843d6": "わたし の いえ",
+    "0522fd3ce3": "Descrivere la tua casa e la tua stanza.",
+    "626eab7cba": "Per descrivere la tua casa metti insieme tutto: dove si trova (わたし の いえ は えき の となり です), che cosa c’è in ogni posto (へや に つくえ が あります) e chi ci vive (いぬ が います). Ricorda: あります per le cose, います per persone e animali.",
+    "3fd2706f4b": "Casa mia è accanto alla stazione.",
+    "0e99000d14": "Sai descrivere la tua casa e la tua stanza.",
+    "da2d8297b1": "Sai capire una breve descrizione di un luogo.",
+    "386843c434": "Kenta descrive la sua casa e la sua stanza.",
+    "64e34c7145": "Dove si trova la casa di Kenta?",
+    "e28133b92b": "Accanto alla scuola.",
+    "8a5254c11d": "Accanto alla stazione.",
+    "a938f0fc07": "Dentro la scuola.",
+    "4096f9dd93": "Laggiù, lontano dalla scuola.",
+    "1dc46d9946": "Il testo dice “わたし の いえ は がっこう の となり です”.",
+    "35bb9a2bfa": "Che animale c’è a casa di Kenta?",
+    "39b5f65566": "Un cane.",
+    "fdb3267d11": "Un gatto.",
+    "bf271b2516": "Un cane e un gatto.",
+    "35b4763106": "Nessuno.",
+    "63ff3afbb8": "Scrive “いえ に いぬ が います。ねこ は いません”.",
+    "0ec08873e8": "In casa non ci sono gatti.",
+    "b4c78d85ad": "Un animale: います; il negativo è いません.",
+    "e6790300b8": "Che cosa significa “となり”?",
+    "8581c26535": "Nella mia stanza c’è una sedia.",
+    "1992bbb7d0": "La stazione è accanto alla scuola.",
+    "0ab3aa63b0": "C’è un gatto a casa tua?"
+  },
+  "accepted": {
+    "あります": [
+      "c’è",
+      "esserci",
+      "trovarsi",
+      "ci sono"
+    ],
+    "いえ": [
+      "casa"
+    ],
+    "へや": [
+      "stanza",
+      "camera"
+    ],
+    "つくえ": [
+      "scrivania",
+      "banco"
+    ],
+    "いす": [
+      "sedia"
+    ],
+    "うえ": [
+      "sopra",
+      "su"
+    ],
+    "した": [
+      "sotto"
+    ],
+    "なか": [
+      "dentro"
+    ],
+    "となり": [
+      "accanto",
+      "di fianco"
+    ],
+    "えき": [
+      "stazione"
+    ],
+    "がっこう": [
+      "scuola"
+    ],
+    "コンビニ": [
+      "minimarket",
+      "konbini",
+      "negozio aperto 24 ore su 24"
+    ],
+    "ねこ": [
+      "gatto",
+      "gatta"
+    ],
+    "いぬ": [
+      "cane"
+    ],
+    "ここ": [
+      "qui",
+      "qua"
+    ],
+    "そこ": [
+      "lì"
+    ],
+    "あそこ": [
+      "laggiù",
+      "là",
+      "lì in fondo"
+    ]
+  },
+  "notes": "Fuente: が / は inconsistente en negativos (この へや に いす が ありません, いえ に ねこ が いません; lo natural sería は) — traducido fielmente, como en las otras localizaciones. «hogar», «pieza», «mesa de estudio», «adentro», «colegio» y «perra» quedaron vacíos (sin equivalente italiano distinto o con matiz no deseado: «cagna»). そこ = «lì», あそこ = «laggiù» (con «là» aceptado) para que las opciones no choquen. Se mencionó ligeramente el toscano «codesto». «tienda de conveniencia» = «minimarket» (con «konbini» aceptado)."
+}

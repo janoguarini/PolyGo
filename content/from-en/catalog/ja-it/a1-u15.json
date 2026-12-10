@@ -1,0 +1,1133 @@
+{
+ "unit": "a1-u15",
+ "level": "A1",
+ "titleTarget": "えきは どこですか",
+ "strings": [
+  {
+   "id": "de70f2963d",
+   "es": "Direcciones en la ciudad",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "えきは どこですか"
+  },
+  {
+   "id": "a68e6ee544",
+   "es": "Pedir y dar indicaciones: まっすぐ 行って ください, みぎ に まがって ください, まえ y うしろ, かど y しんごう, lugares de la ciudad, ちかく, とおい y どうやって.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "8579918f61",
+   "es": "Puedes preguntar dónde está un lugar, entender y dar indicaciones simples (seguir derecho, doblar en una esquina), decir si algo queda cerca o lejos y preguntar cómo llegar.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "141c5930f8",
+   "es": "Forma て + ください · を まがります · どうやって",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d6f12c24e2",
+   "es": "Para pedir algo con amabilidad, el verbo va en forma て + ください: 行きます → 行って ください (vaya, ve), まがります → まがって ください (doble, dobla). ください va separado. El lugar donde doblas lleva を y la dirección, に: かど を みぎ に まがって ください. まえ (delante) y うしろ (detrás) van con の: えき の まえ. ちかく (cerca) también: えき の ちかく. Para preguntar cómo llegar: どうやって 行きます か？ Y las distancias se dicen en minutos a pie: あるいて 5分.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "71cff2fb0a",
+   "es": "Sigue derecho, por favor.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "まっすぐ 行って ください。"
+  },
+  {
+   "id": "397d992b09",
+   "es": "Dobla a la derecha en la esquina, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "かど を みぎ に まがって ください。"
+  },
+  {
+   "id": "5c1588c982",
+   "es": "¿Cómo llego hasta la estación?",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "えき まで どうやって 行きます か？"
+  },
+  {
+   "id": "1d59f535cb",
+   "es": "derecha",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "みぎ"
+  },
+  {
+   "id": "c8cda09fed",
+   "es": "Dobla a la derecha, por favor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "みぎ に まがって ください。"
+  },
+  {
+   "id": "fc58cf9386",
+   "es": "izquierda",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ひだり"
+  },
+  {
+   "id": "579f96a3fe",
+   "es": "El banco está a la izquierda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ぎんこう は ひだり に あります。"
+  },
+  {
+   "id": "e055b07642",
+   "es": "derecho, recto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "まっすぐ"
+  },
+  {
+   "id": "e0775a2513",
+   "es": "todo recto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まっすぐ"
+  },
+  {
+   "id": "bf11f5652f",
+   "es": "derecho",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まっすぐ"
+  },
+  {
+   "id": "0708255935",
+   "es": "doblar (una esquina)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "まがります"
+  },
+  {
+   "id": "e9cc78545c",
+   "es": "girar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まがります"
+  },
+  {
+   "id": "a2a2509347",
+   "es": "doblar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まがります"
+  },
+  {
+   "id": "d1b2fb3c14",
+   "es": "Dobla en aquella esquina, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あの かど を まがって ください。"
+  },
+  {
+   "id": "2e2793f16d",
+   "es": "cerca",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ちかく"
+  },
+  {
+   "id": "0ede4cbb2a",
+   "es": "cerca de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ちかく"
+  },
+  {
+   "id": "70fd091f21",
+   "es": "Cerca de la estación hay un parque.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "えき の ちかく に こうえん が あります。"
+  },
+  {
+   "id": "bbd6749e09",
+   "es": "lejos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "とおい"
+  },
+  {
+   "id": "7636e8dafd",
+   "es": "lejano",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "とおい"
+  },
+  {
+   "id": "6e777fb27d",
+   "es": "La escuela queda un poco lejos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "がっこう は ちょっと とおい です。"
+  },
+  {
+   "id": "8afe3c83de",
+   "es": "hospital",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "びょういん"
+  },
+  {
+   "id": "93c19d3ed8",
+   "es": "¿Dónde está el hospital?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "びょういん は どこ です か？"
+  },
+  {
+   "id": "74e724c91d",
+   "es": "banco",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ぎんこう"
+  },
+  {
+   "id": "1fddd02889",
+   "es": "El banco está al lado del correo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "ぎんこう は ゆうびんきょく の となり です。"
+  },
+  {
+   "id": "418ca70260",
+   "es": "correo (oficina)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ゆうびんきょく"
+  },
+  {
+   "id": "94ce265884",
+   "es": "oficina de correos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ゆうびんきょく"
+  },
+  {
+   "id": "c8f385ccb2",
+   "es": "El correo está delante de la estación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "ゆうびんきょく は えき の まえ に あります。"
+  },
+  {
+   "id": "e2a4e102d1",
+   "es": "parque",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "こうえん"
+  },
+  {
+   "id": "1ed701c8f6",
+   "es": "Este parque es lindo, ¿no?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "この こうえん は きれい です ね。"
+  },
+  {
+   "id": "6ebac15514",
+   "es": "restaurante",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "レストラン"
+  },
+  {
+   "id": "20a249fb9b",
+   "es": "Ese restaurante es rico, te lo digo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あの レストラン は おいしい です よ。"
+  },
+  {
+   "id": "3d1c2933ac",
+   "es": "esquina",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "かど"
+  },
+  {
+   "id": "000409b848",
+   "es": "Dobla a la derecha en la próxima esquina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "つぎ の かど を みぎ に まがって ください。"
+  },
+  {
+   "id": "368476a929",
+   "es": "semáforo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "しんごう"
+  },
+  {
+   "id": "50dcbd140b",
+   "es": "En el semáforo dobla a la izquierda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "しんごう を ひだり に まがって ください。"
+  },
+  {
+   "id": "cd124100c2",
+   "es": "¿cómo? (de qué manera)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "どうやって"
+  },
+  {
+   "id": "cdf956ad40",
+   "es": "¿de qué manera?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "どうやって"
+  },
+  {
+   "id": "6a63fd77f3",
+   "es": "delante",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "まえ"
+  },
+  {
+   "id": "023086d88b",
+   "es": "delante de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まえ"
+  },
+  {
+   "id": "449f270d8f",
+   "es": "enfrente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "まえ"
+  },
+  {
+   "id": "d5b2201626",
+   "es": "Delante de la estación hay una tienda de conveniencia.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "えき の まえ に コンビニ が あります。"
+  },
+  {
+   "id": "9ff236377f",
+   "es": "detrás",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "うしろ"
+  },
+  {
+   "id": "7a52a291d9",
+   "es": "detrás de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うしろ"
+  },
+  {
+   "id": "f6ddf4aafe",
+   "es": "atrás",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うしろ"
+  },
+  {
+   "id": "6db866c0de",
+   "es": "Detrás de la escuela hay un parque.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "がっこう の うしろ に こうえん が あります。"
+  },
+  {
+   "id": "8475fa810e",
+   "es": "みぎ、ひだり、まっすぐ",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9b486e8f61",
+   "es": "Dar indicaciones simples con la forma て + ください.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "33dfa7456a",
+   "es": "みぎ es derecha, ひだり izquierda y まっすぐ, derecho. Para pedir algo con amabilidad, el verbo va en forma て + ください: 行きます → 行って ください, まがります (doblar) → まがって ください. La dirección lleva に: みぎ に まがって ください. Para unir dos indicaciones, la primera queda en forma て: まっすぐ 行って、 みぎ に まがって ください.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b09293ec76",
+   "es": "Puedes decir derecha, izquierda y derecho: みぎ, ひだり, まっすぐ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "52df3cbf00",
+   "es": "Puedes pedir algo con amabilidad con la forma て + ください.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "939421970f",
+   "es": "¿Qué significa «みぎ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "425015c9b9",
+   "es": "¿Qué significa «ひだり»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d58c943c9a",
+   "es": "Delante de ください va la forma て: 行きます → 行って.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "行って"
+  },
+  {
+   "id": "cd09a6eb73",
+   "es": "Dobla a la izquierda, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ひだり に まがって ください。"
+  },
+  {
+   "id": "609c32c94c",
+   "es": "まがります → まがって ください (り → って).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "まがって"
+  },
+  {
+   "id": "4bde1a1281",
+   "es": "Sigue derecho y dobla a la derecha, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "まっすぐ 行って みぎ に まがって ください"
+  },
+  {
+   "id": "187acd5e4d",
+   "es": "Disculpe, ¿dónde está la estación? (Responde: «Sigue derecho, por favor».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すみません、 えき は どこ です か？"
+  },
+  {
+   "id": "34671b044a",
+   "es": "かど、しんごう、まえ、うしろ",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "83a51b314f",
+   "es": "Ubicar cosas delante o detrás y doblar en una esquina o un semáforo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "72322adcd1",
+   "es": "まえ (delante) y うしろ (detrás) van con の, como うえ o となり: えき の まえ に コンビニ が あります. かど es la esquina y しんごう, el semáforo. El lugar donde doblas lleva を: かど を みぎ に まがって ください. Para la próxima esquina se dice つぎ の かど.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fbc9176d66",
+   "es": "Dobla a la izquierda en el próximo semáforo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "つぎ の しんごう を ひだり に まがって ください。"
+  },
+  {
+   "id": "1993118696",
+   "es": "Puedes ubicar algo delante (まえ) o detrás (うしろ) de otra cosa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2a473a74a1",
+   "es": "Puedes indicar dónde doblar con かど を o しんごう を.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9b517c9316",
+   "es": "¿Qué significa «まえ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d0edb87d2a",
+   "es": "¿Qué significa «しんごう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ed0d1f8470",
+   "es": "Detrás de la casa hay un auto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いえ の うしろ に くるま が あります。"
+  },
+  {
+   "id": "9af301097c",
+   "es": "Dobla a la derecha en aquella esquina, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "あの かど を みぎ に まがって ください"
+  },
+  {
+   "id": "bf0150817d",
+   "es": "Dobla a la izquierda en la esquina, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "かど を ひだり に まがって ください。"
+  },
+  {
+   "id": "be8e6d397b",
+   "es": "¿Dónde está la tienda de conveniencia? (Responde que está delante de la estación.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "コンビニ は どこ です か？"
+  },
+  {
+   "id": "2f76d1e83e",
+   "es": "ぎんこう、びょういん、こうえん",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "289f945803",
+   "es": "Nombrar lugares de la ciudad y decir dónde están.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2236370e94",
+   "es": "Lugares de la ciudad: ぎんこう (banco), びょういん (hospital), ゆうびんきょく (correo), こうえん (parque) y レストラン (restaurante, en katakana porque viene del francés). Para ubicarlos: X は Y の となり です o X は Y の まえ に あります. Para preguntar: すみません、 X は どこ です か？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0a948b4f94",
+   "es": "Disculpe, ¿dónde está el hospital?",
+   "kinds": [
+    "example"
+   ],
+   "target": "すみません、 びょういん は どこ です か？"
+  },
+  {
+   "id": "c63237c0fa",
+   "es": "Puedes nombrar el banco, el hospital, el correo, el parque y el restaurante.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "256ca43b28",
+   "es": "Puedes decir dónde está un lugar con の となり, の まえ y の うしろ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8b60d8ab6f",
+   "es": "¿Qué significa «びょういん»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ff13403a3c",
+   "es": "¿Qué significa «ゆうびんきょく»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "31bcc8e9f8",
+   "es": "Delante del parque hay un restaurante. El sushi es rico, te lo digo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "こうえん の まえ に レストラン が あります。 すし が おいしい です よ。"
+  },
+  {
+   "id": "f8025befb1",
+   "es": "El banco está al lado del hospital.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ぎんこう は びょういん の となり です。"
+  },
+  {
+   "id": "28a227dd28",
+   "es": "Para ubicar: X の となり, X の まえ, X の うしろ.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "の"
+  },
+  {
+   "id": "e237f1b745",
+   "es": "El correo está delante del banco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ゆうびんきょく は ぎんこう の まえ に あります"
+  },
+  {
+   "id": "042726f9c5",
+   "es": "El hospital está al lado del parque.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "びょういん は こうえん の となり です。"
+  },
+  {
+   "id": "5702784fa2",
+   "es": "Disculpe, ¿dónde está el correo? (Responde que está detrás del hospital.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すみません、 ゆうびんきょく は どこ です か？"
+  },
+  {
+   "id": "df39693acd",
+   "es": "ちかく、とおい、どうやって",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1227b54de4",
+   "es": "Decir si algo queda cerca o lejos y preguntar cómo llegar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6a0e2cdbe8",
+   "es": "ちかく (cerca) se usa como まえ: えき の ちかく に, この ちかく に (por aquí cerca). とおい (lejos) es un adjetivo -i: とおい です, とおくない です. Para preguntar cómo llegar: どうやって 行きます か？ Se responde con el medio de transporte + で (バス で) o con あるいて (a pie). En Japón la distancia se dice en minutos a pie: あるいて 10分.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6354430335",
+   "es": "¿Hay un banco por aquí cerca?",
+   "kinds": [
+    "example"
+   ],
+   "target": "この ちかく に ぎんこう が あります か？"
+  },
+  {
+   "id": "fa565571dd",
+   "es": "¿Cómo vas a la escuela?",
+   "kinds": [
+    "example"
+   ],
+   "target": "がっこう へ どうやって 行きます か？"
+  },
+  {
+   "id": "8b6a447e8f",
+   "es": "Puedes decir si un lugar queda cerca (ちかく) o lejos (とおい).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "02e01e737e",
+   "es": "Puedes preguntar cómo llegar con どうやって.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a861710510",
+   "es": "¿Qué significa «とおい»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "60937ae0f1",
+   "es": "¿Qué significa «どうやって»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bee615b0f5",
+   "es": "¿Está lejos la estación? No, está a 5 minutos a pie.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "えき は とおい です か？ いいえ、 あるいて 5分 です。"
+  },
+  {
+   "id": "cb8a1a6740",
+   "es": "¿Cómo vas a la escuela? Voy en autobús.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "がっこう へ どうやって 行きます か？ バス で 行きます。"
+  },
+  {
+   "id": "3d068f556f",
+   "es": "Sakura le explica a un amigo cómo llegar al restaurante de la fiesta.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u15-message"
+  },
+  {
+   "id": "e3db988867",
+   "es": "¿Dónde está el restaurante?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u15-message"
+  },
+  {
+   "id": "ba49f84388",
+   "es": "Delante del parque, cerca de la estación.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u15-message"
+  },
+  {
+   "id": "a29088797f",
+   "es": "Detrás del banco.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81002ca9d1",
+   "es": "Al lado del hospital.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "04892f50db",
+   "es": "Dentro de la estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc2526d2e2",
+   "es": "Sakura escribe «えき の ちかく の レストラン» y «レストラン は こうえん の まえ です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u15-message"
+  },
+  {
+   "id": "a799af9717",
+   "es": "¿Dónde hay que doblar y hacia dónde?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u15-message"
+  },
+  {
+   "id": "fb447a9da5",
+   "es": "En el banco de la esquina, a la izquierda.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u15-message"
+  },
+  {
+   "id": "156be4910c",
+   "es": "En el semáforo, a la derecha.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3133611e53",
+   "es": "En el parque, a la izquierda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "694c82c9eb",
+   "es": "No hay que doblar.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a84878bb64",
+   "es": "Dice «かど に ぎんこう が あります» y «ぎんこう を ひだり に まがって ください».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u15-message"
+  },
+  {
+   "id": "04c988341c",
+   "es": "¿Cómo vas a la estación?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "えき へ どうやって 行きます か？"
+  },
+  {
+   "id": "cb6a07feb2",
+   "es": "¿Está lejos el banco? (Responde que no está lejos: está a diez minutos a pie.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "ぎんこう は とおい です か？"
+  },
+  {
+   "id": "25e684a539",
+   "es": "すみません、ぎんこう は どこ ですか",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5f354558cd",
+   "es": "Pedir y dar indicaciones completas en la calle.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "66a875f74c",
+   "es": "Para pedir ayuda en la calle, empieza con すみません (disculpe) y pregunta X は どこ です か？ Las indicaciones se encadenan con la forma て: まっすぐ 行って、 しんごう を みぎ に まがって ください. Al final, agradece con ありがとう ございます.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8668a98550",
+   "es": "Disculpe, ¿dónde está el banco?",
+   "kinds": [
+    "example"
+   ],
+   "target": "すみません、 ぎんこう は どこ です か？"
+  },
+  {
+   "id": "1e7157131e",
+   "es": "Sigue derecho y dobla a la derecha en el semáforo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "まっすぐ 行って、 しんごう を みぎ に まがって ください。"
+  },
+  {
+   "id": "e899c654bc",
+   "es": "Puedes pedir indicaciones con すみません y どこ です か.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4b900efc84",
+   "es": "Puedes dar una indicación completa encadenando verbos en forma て.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "103f40290b",
+   "es": "Carlos, de turista en Japón, le pregunta a la señora Suzuki cómo llegar al banco.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u15-michi"
+  },
+  {
+   "id": "26d9fe3bfd",
+   "es": "¿Qué tiene que hacer Carlos en el próximo semáforo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u15-michi"
+  },
+  {
+   "id": "f38379a988",
+   "es": "Doblar a la derecha.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u15-michi"
+  },
+  {
+   "id": "aeb8b632d5",
+   "es": "Doblar a la izquierda.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7f00b316c",
+   "es": "Seguir derecho.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "810f27ef93",
+   "es": "Volver.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ae08c0d638",
+   "es": "La señora Suzuki dice «つぎ の しんごう を みぎ に まがって ください».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u15-michi"
+  },
+  {
+   "id": "aba58493cb",
+   "es": "¿Dónde está el banco y qué tan lejos queda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u15-michi"
+  },
+  {
+   "id": "576441122b",
+   "es": "Al lado del correo, a 5 minutos a pie.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u15-michi"
+  },
+  {
+   "id": "303448121a",
+   "es": "Delante del hospital, a 10 minutos a pie.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "218085ad08",
+   "es": "Al lado del correo, muy lejos.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44163bfe2e",
+   "es": "Detrás de la estación, en autobús.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "319b4dcbd8",
+   "es": "Dice «ゆうびんきょく の となり に あります» y «あるいて 5分 です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u15-michi"
+  },
+  {
+   "id": "6c1aedc438",
+   "es": "En el semáforo dobla a la derecha.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "しんごう を みぎ に まがって ください。"
+  },
+  {
+   "id": "28f6c81a6d",
+   "es": "Con まがります, el lugar donde doblas lleva を: しんごう を.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "を"
+  },
+  {
+   "id": "83a2842823",
+   "es": "¿Qué significa «まっすぐ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f173515e4c",
+   "es": "Sigue derecho y dobla a la izquierda en el semáforo, por favor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "まっすぐ 行って、 しんごう を ひだり に まがって ください。"
+  },
+  {
+   "id": "5b0d2a6ddb",
+   "es": "Disculpe, ¿dónde está el restaurante? (Responde: «Sigue derecho, por favor. Está delante del banco».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すみません、 レストラン は どこ です か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u15-message": {
+   "setting": "Sakura le explica a un amigo cómo llegar al restaurante de la fiesta.",
+   "lines": [
+    "あした の パーティー は えき の ちかく の レストラン です。",
+    "えき から まっすぐ 来て ください。",
+    "かど に ぎんこう が あります。",
+    "ぎんこう を ひだり に まがって ください。",
+    "レストラン は こうえん の まえ です。",
+    "あるいて 10分 です よ。"
+   ]
+  },
+  "ja.stim.a1-u15-michi": {
+   "setting": "Carlos, de turista en Japón, le pregunta a la señora Suzuki cómo llegar al banco.",
+   "lines": [
+    "カルロス: すみません、 ぎんこう は どこ です か？",
+    "鈴木: ぎんこう です か。 まっすぐ 行って ください。",
+    "鈴木: つぎ の しんごう を みぎ に まがって ください。",
+    "鈴木: ぎんこう は ゆうびんきょく の となり に あります よ。",
+    "カルロス: とおい です か？",
+    "鈴木: いいえ、 あるいて 5分 です。",
+    "カルロス: ありがとう ございます。"
+   ]
+  }
+ }
+}

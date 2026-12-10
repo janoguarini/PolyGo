@@ -72,6 +72,8 @@ export const OTHER_LOCALIZED = {
   'es-it': { target: 'es', namespace: 'esi', support: 'it', targetName: 'spagnolo' },
   // Francés para italohablantes: el francés desde español (apoyo en español) con el apoyo en italiano.
   'fr-it': { target: 'fr', namespace: 'fri', support: 'it', targetName: 'francese' },
+  // Japonés para italohablantes: el curso desde español con el apoyo en italiano.
+  'ja-it': { target: 'ja', namespace: 'jai', support: 'it', targetName: 'giapponese' },
   // Alemán para italohablantes: el curso desde español con el apoyo en italiano.
   'de-it': { target: 'de', namespace: 'dei', support: 'it', targetName: 'tedesco' },
   // Chino para italohablantes: el curso desde español con el apoyo en italiano.

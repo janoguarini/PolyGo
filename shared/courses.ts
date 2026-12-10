@@ -336,6 +336,16 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'hidden',
     levels: ['A1', 'A2', 'B1'],
   },
+  /** Japonés para italohablantes (docs/FROM_EN.md §8; prefijo jai). Oculto hasta la próxima versión. */
+  {
+    code: 'ja-from-it',
+    target: 'ja',
+    source: 'it',
+    isDefault: false,
+    position: 35,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
@@ -385,6 +395,7 @@ const ITALIAN_NAMES: Record<string, string> = {
   pt: 'portoghese',
   zh: 'cinese',
   de: 'tedesco',
+  ja: 'giapponese',
 };
 
 /**

@@ -1,0 +1,1123 @@
+{
+ "unit": "a1-u08",
+ "level": "A1",
+ "titleTarget": "どこに ありますか",
+ "strings": [
+  {
+   "id": "2636a36e90",
+   "es": "Lugares: hay y está",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "どこに ありますか"
+  },
+  {
+   "id": "b7bb4c793e",
+   "es": "あります (cosas) e います (personas y animales), lugar に X が あります, うえ / した / なか / となり y ここ / そこ / あそこ.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "3a4c1ef1db",
+   "es": "Puedes decir qué hay en un lugar, preguntar y decir dónde está una cosa, una persona o un animal, y señalar aquí, ahí y allá.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b4ba4d61a3",
+   "es": "Lugar に X が あります / います",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "9583fde68d",
+   "es": "El japonés tiene dos verbos para «hay» y «estar»: あります para cosas e います para personas y animales (ねこ が います). Para decir qué hay en un lugar: lugar + に + cosa + が + あります (へや に つくえ が あります). Para decir dónde está algo que ya conocemos: cosa + は + lugar + に + あります (本 は つくえ の うえ に あります), o más corto, cosa は lugar です. La posición se arma con の: つくえ の うえ (sobre el escritorio), いす の した (debajo de la silla), かばん の なか (dentro del bolso), えき の となり (al lado de la estación). ここ es aquí, そこ ahí y あそこ allá, como これ, それ y あれ.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "8248978196",
+   "es": "En el cuarto hay un escritorio.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "へや に つくえ が あります。"
+  },
+  {
+   "id": "33f04478bb",
+   "es": "El gato está debajo de la silla.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "ねこ は いす の した に います。"
+  },
+  {
+   "id": "8bdb97afb2",
+   "es": "La estación está allá.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "えき は あそこ です。"
+  },
+  {
+   "id": "52bdde9a19",
+   "es": "hay, estar (cosas)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あります"
+  },
+  {
+   "id": "b3813027ed",
+   "es": "casa",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "いえ"
+  },
+  {
+   "id": "362c118bee",
+   "es": "hogar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いえ"
+  },
+  {
+   "id": "1abf5647bc",
+   "es": "En casa hay un gato.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "いえ に ねこ が います。"
+  },
+  {
+   "id": "dd3ad34654",
+   "es": "cuarto, habitación",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "へや"
+  },
+  {
+   "id": "0a57fe1b79",
+   "es": "pieza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "へや"
+  },
+  {
+   "id": "d4b60f9ed3",
+   "es": "En el cuarto hay una silla.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "へや に いす が あります。"
+  },
+  {
+   "id": "a36b12f40f",
+   "es": "escritorio",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "つくえ"
+  },
+  {
+   "id": "38e0303d42",
+   "es": "mesa de estudio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "つくえ"
+  },
+  {
+   "id": "426cf19aa5",
+   "es": "pupitre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "つくえ"
+  },
+  {
+   "id": "72b821dac7",
+   "es": "Sobre el escritorio hay un libro.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "つくえ の うえ に 本 が あります。"
+  },
+  {
+   "id": "80d7e5aa33",
+   "es": "silla",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "いす"
+  },
+  {
+   "id": "da2a5a0a65",
+   "es": "Debajo de la silla hay un bolso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "いす の した に かばん が あります。"
+  },
+  {
+   "id": "04badc2c20",
+   "es": "arriba, sobre",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "うえ"
+  },
+  {
+   "id": "9ffea9273d",
+   "es": "encima",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "うえ"
+  },
+  {
+   "id": "26174b7495",
+   "es": "El celular está sobre el escritorio.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "けいたい は つくえ の うえ に あります。"
+  },
+  {
+   "id": "4108afd7ac",
+   "es": "abajo, debajo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "した"
+  },
+  {
+   "id": "fbaa940588",
+   "es": "dentro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "なか"
+  },
+  {
+   "id": "ef2fe91ca2",
+   "es": "adentro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "なか"
+  },
+  {
+   "id": "f87df3c30d",
+   "es": "Dentro del bolso hay un libro.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "かばん の なか に 本 が あります。"
+  },
+  {
+   "id": "00957bfab2",
+   "es": "al lado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "となり"
+  },
+  {
+   "id": "f0615fa1a9",
+   "es": "Al lado de la estación hay una tienda de conveniencia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "えき の となり に コンビニ が あります。"
+  },
+  {
+   "id": "d8f4401053",
+   "es": "estación",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "えき"
+  },
+  {
+   "id": "b6f87cafe2",
+   "es": "estación de tren",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "えき"
+  },
+  {
+   "id": "5ea6c8e8cf",
+   "es": "¿Dónde está la estación?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "えき は どこ です か？"
+  },
+  {
+   "id": "56e5fa72ae",
+   "es": "escuela",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "がっこう"
+  },
+  {
+   "id": "36eff028d6",
+   "es": "colegio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "がっこう"
+  },
+  {
+   "id": "b60880fd86",
+   "es": "En la escuela hay profesores.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "がっこう に 先生 が います。"
+  },
+  {
+   "id": "c08472b92b",
+   "es": "tienda de conveniencia",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "コンビニ"
+  },
+  {
+   "id": "8ebc71c37c",
+   "es": "minimercado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "コンビニ"
+  },
+  {
+   "id": "4b7f9fd08f",
+   "es": "tienda 24 horas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "コンビニ"
+  },
+  {
+   "id": "958bedde52",
+   "es": "Allá hay una tienda de conveniencia.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "あそこ に コンビニ が あります。"
+  },
+  {
+   "id": "d4e8973e04",
+   "es": "gato",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ねこ"
+  },
+  {
+   "id": "c9abd7e075",
+   "es": "gata",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ねこ"
+  },
+  {
+   "id": "286414e5e2",
+   "es": "En el cuarto hay un gato.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "へや に ねこ が います。"
+  },
+  {
+   "id": "8fc9c94f02",
+   "es": "perro",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "いぬ"
+  },
+  {
+   "id": "9b1d129eaa",
+   "es": "perra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "いぬ"
+  },
+  {
+   "id": "1fa24d1abf",
+   "es": "En la casa de Tanaka hay un perro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "田中 さん の いえ に いぬ が います。"
+  },
+  {
+   "id": "1ccb361834",
+   "es": "aquí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ここ"
+  },
+  {
+   "id": "dfcddc5a26",
+   "es": "acá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ここ"
+  },
+  {
+   "id": "0c09d07485",
+   "es": "Aquí hay un paraguas.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "ここ に かさ が あります。"
+  },
+  {
+   "id": "d7a38df7d0",
+   "es": "ahí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "そこ"
+  },
+  {
+   "id": "1138a5de0d",
+   "es": "Los anteojos están ahí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "めがね は そこ に あります。"
+  },
+  {
+   "id": "528b1a5483",
+   "es": "allá",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "あそこ"
+  },
+  {
+   "id": "011d4c0b7e",
+   "es": "allí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "あそこ"
+  },
+  {
+   "id": "d6c67b6149",
+   "es": "へや に つくえ が あります",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5e15a40fad",
+   "es": "Decir qué cosas hay en un lugar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5f9d9a789d",
+   "es": "Para decir que hay una cosa en un lugar: lugar + に + cosa + が + あります. へや に つくえ が あります (en el cuarto hay un escritorio). El negativo es ありません. あります es sólo para cosas (y plantas); para personas y animales se usa います, como en la unidad 5.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "709f5c9d4e",
+   "es": "En el cuarto hay un escritorio y una silla.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "へや に つくえ と いす が あります。"
+  },
+  {
+   "id": "37cbfe4327",
+   "es": "En este cuarto no hay sillas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "この へや に いす が ありません。"
+  },
+  {
+   "id": "b10e6e19c9",
+   "es": "Puedes decir qué hay en un lugar con に … が あります.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2142be6a4d",
+   "es": "Sabes que あります es para cosas e います, para seres vivos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7b7e537452",
+   "es": "¿Qué significa «あります»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d705fee027",
+   "es": "Una cosa: あります. Personas y animales: います.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "あります"
+  },
+  {
+   "id": "21f9c5a8d6",
+   "es": "En la casa hay un reloj.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いえ に とけい が あります。"
+  },
+  {
+   "id": "655f0a32be",
+   "es": "El lugar donde hay algo va con に.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "c485cc6087",
+   "es": "En la casa hay un escritorio.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "いえ に つくえ が あります。"
+  },
+  {
+   "id": "01871f8c63",
+   "es": "¿Hay una silla en el cuarto? (Responde que no.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "へや に いす が あります か？"
+  },
+  {
+   "id": "801d09d3df",
+   "es": "ねこ が います",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "58d838af0c",
+   "es": "Distinguir あります (cosas) de います (personas y animales).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "483d5796f0",
+   "es": "Para personas y animales se usa います: いえ に いぬ が います (en casa hay un perro). Un gato o un perro está vivo, así que va con います; un libro o una silla, con あります. El negativo de います es いません.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "447f19ab77",
+   "es": "Puedes decir que hay una persona o un animal con います.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "045062841d",
+   "es": "Eliges entre あります y います según sea una cosa o un ser vivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cebae8ed97",
+   "es": "Un animal está vivo: います.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "います"
+  },
+  {
+   "id": "736b39e858",
+   "es": "Las personas van con います.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "います"
+  },
+  {
+   "id": "82dcfb8515",
+   "es": "¿Qué significa «がっこう»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b4b1142ca1",
+   "es": "En mi casa hay un perro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "いえ に いぬ が います。"
+  },
+  {
+   "id": "17fc88ce32",
+   "es": "En el cuarto no hay sillas.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "へや に いす が ありません。"
+  },
+  {
+   "id": "87cdf53ca6",
+   "es": "うえ、した、なか、となり",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e6aba687c7",
+   "es": "Decir dónde está algo: sobre, debajo, dentro y al lado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e4325d4094",
+   "es": "La posición se arma con の: cosa + の + うえ (sobre), した (debajo), なか (dentro) o となり (al lado), y después に: つくえ の うえ に 本 が あります. Para decir dónde está algo que ya conocemos, la cosa va con は: 本 は つくえ の うえ に あります (el libro está sobre el escritorio).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7e58b45e98",
+   "es": "Dentro del bolso hay un bolígrafo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "かばん の なか に ペン が あります。"
+  },
+  {
+   "id": "489adbfff4",
+   "es": "Puedes decir dónde está algo con の うえ, の した, の なか y の となり.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f3bb7c1d19",
+   "es": "Puedes preguntar dónde está algo con は どこ です か？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0867328065",
+   "es": "¿Qué significa «うえ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7deb130cd7",
+   "es": "Yui busca su celular en casa y le pregunta a su hermano Haruto.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u8-keitai"
+  },
+  {
+   "id": "12b8034b63",
+   "es": "ゆい",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a1-u8-keitai"
+  },
+  {
+   "id": "75e4842263",
+   "es": "はると",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "ja.stim.a1-u8-keitai"
+  },
+  {
+   "id": "181e7a1ea4",
+   "es": "¿Dónde está el celular de Yui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u8-keitai"
+  },
+  {
+   "id": "9a8a7101d4",
+   "es": "Debajo de la silla.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u8-keitai"
+  },
+  {
+   "id": "5386f547df",
+   "es": "Sobre el escritorio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2dfa905ed",
+   "es": "Dentro del bolso.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "959dd6026a",
+   "es": "Sobre la silla.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "05b1078ff6",
+   "es": "Haruto dice «いす の した に あります».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u8-keitai"
+  },
+  {
+   "id": "68008073b7",
+   "es": "¿Qué hay al lado del celular?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u8-keitai"
+  },
+  {
+   "id": "f1ec9eeacb",
+   "es": "El gato.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u8-keitai"
+  },
+  {
+   "id": "68226fa997",
+   "es": "El perro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7ad8b01d5",
+   "es": "Un libro.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2b7b97fd6",
+   "es": "El escritorio.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "176dfc99da",
+   "es": "Haruto agrega «ねこ の となり です»: el celular está al lado del gato.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u8-keitai"
+  },
+  {
+   "id": "ec4a210f6d",
+   "es": "El lugar donde está algo va con に.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "に"
+  },
+  {
+   "id": "1f43e956b1",
+   "es": "El libro está dentro del bolso.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "本 は かばん の なか に あります"
+  },
+  {
+   "id": "47ff5e749d",
+   "es": "El perro está al lado de la silla.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "いぬ は いす の となり に います。"
+  },
+  {
+   "id": "e25f7725be",
+   "es": "ここ、そこ、あそこ",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "26ce7f1c8a",
+   "es": "Señalar lugares y preguntar dónde está algo en la calle.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "99ac3fb978",
+   "es": "ここ es «aquí» (cerca de quien habla), そこ «ahí» (cerca de quien escucha) y あそこ «allá» (lejos de los dos): la misma lógica que これ, それ y あれ. Para preguntar dónde está un lugar: えき は どこ です か？ y se responde あそこ です. Una コンビニ es una tienda de conveniencia: en Japón están en todas partes y abren las 24 horas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2b8b664d15",
+   "es": "Puedes señalar lugares con ここ, そこ y あそこ.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f740a6f303",
+   "es": "Puedes preguntar y decir dónde está la estación o una tienda.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "311f5564d2",
+   "es": "¿Qué significa «あそこ»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1186c392f7",
+   "es": "Disculpe, ¿dónde está la estación?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "すみません、えき は どこ です か？"
+  },
+  {
+   "id": "1963e5d0ad",
+   "es": "Para preguntar dónde: どこ.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "どこ"
+  },
+  {
+   "id": "0d2032028d",
+   "es": "La tienda de conveniencia está al lado de la estación.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "コンビニ は えき の となり です"
+  },
+  {
+   "id": "76c68e73a3",
+   "es": "Allá hay una escuela.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "あそこ に がっこう が あります。"
+  },
+  {
+   "id": "b275f034c6",
+   "es": "¿Dónde está la tienda de conveniencia? (Responde que está allá.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "コンビニ は どこ です か？"
+  },
+  {
+   "id": "8011b843d6",
+   "es": "わたし の いえ",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0522fd3ce3",
+   "es": "Describir tu casa y tu cuarto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "626eab7cba",
+   "es": "Para describir tu casa combina todo: dónde está (わたし の いえ は えき の となり です), qué hay en cada lugar (へや に つくえ が あります) y quién vive ahí (いぬ が います). Recuerda: あります para cosas, います para personas y animales.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3fd2706f4b",
+   "es": "Mi casa está al lado de la estación.",
+   "kinds": [
+    "example"
+   ],
+   "target": "わたし の いえ は えき の となり です。"
+  },
+  {
+   "id": "0e99000d14",
+   "es": "Puedes describir tu casa y tu cuarto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "da2d8297b1",
+   "es": "Puedes entender una descripción corta de un lugar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "386843c434",
+   "es": "Kenta describe su casa y su cuarto.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "ja.stim.a1-u8-ie"
+  },
+  {
+   "id": "64e34c7145",
+   "es": "¿Dónde está la casa de Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u8-ie"
+  },
+  {
+   "id": "e28133b92b",
+   "es": "Al lado de la escuela.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u8-ie"
+  },
+  {
+   "id": "8a5254c11d",
+   "es": "Al lado de la estación.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a938f0fc07",
+   "es": "Dentro de la escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4096f9dd93",
+   "es": "Allá, lejos de la escuela.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1dc46d9946",
+   "es": "El texto dice «わたし の いえ は がっこう の となり です».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u8-ie"
+  },
+  {
+   "id": "35bb9a2bfa",
+   "es": "¿Qué animal hay en la casa de Kenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "ja.stim.a1-u8-ie"
+  },
+  {
+   "id": "39b5f65566",
+   "es": "Un perro.",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ja.stim.a1-u8-ie"
+  },
+  {
+   "id": "fdb3267d11",
+   "es": "Un gato.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf271b2516",
+   "es": "Un perro y un gato.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35b4763106",
+   "es": "Ninguno.",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63ff3afbb8",
+   "es": "Escribe «いえ に いぬ が います。ねこ は いません».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ja.stim.a1-u8-ie"
+  },
+  {
+   "id": "0ec08873e8",
+   "es": "En casa no hay gatos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "いえ に ねこ が いません。"
+  },
+  {
+   "id": "b4c78d85ad",
+   "es": "Un animal: います; el negativo es いません.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "いません"
+  },
+  {
+   "id": "e6790300b8",
+   "es": "¿Qué significa «となり»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8581c26535",
+   "es": "En mi cuarto hay una silla.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "わたし の へや に いす が あります"
+  },
+  {
+   "id": "1992bbb7d0",
+   "es": "La estación está al lado de la escuela.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "えき は がっこう の となり です。"
+  },
+  {
+   "id": "0ab3aa63b0",
+   "es": "¿Hay un gato en tu casa?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "いえ に ねこ が います か？"
+  }
+ ],
+ "stimuli": {
+  "ja.stim.a1-u8-keitai": {
+   "setting": "Yui busca su celular en casa y le pregunta a su hermano Haruto.",
+   "lines": [
+    "ゆい: はると、わたし の けいたい は どこ です か？",
+    "はると: つくえ の うえ です か？",
+    "ゆい: いいえ、つくえ の うえ に ありません。",
+    "はると: いす の した に あります。ねこ の となり です。",
+    "ゆい: ありがとう！"
+   ]
+  },
+  "ja.stim.a1-u8-ie": {
+   "setting": "Kenta describe su casa y su cuarto.",
+   "lines": [
+    "わたし の いえ は がっこう の となり です。",
+    "わたし の へや に つくえ と いす が あります。",
+    "つくえ の うえ に 本 と けいたい が あります。",
+    "いえ に いぬ が います。ねこ は いません。"
+   ]
+  }
+ }
+}
