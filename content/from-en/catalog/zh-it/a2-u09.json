@@ -1,0 +1,1177 @@
+{
+ "unit": "a2-u09",
+ "level": "A2",
+ "titleTarget": "手机和电脑 Technology",
+ "strings": [
+  {
+   "id": "37930ae887",
+   "es": "Tecnología y comunicación",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "手机和电脑 Technology"
+  },
+  {
+   "id": "4829dd7501",
+   "es": "Mensajes, fotos y videos, internet y contraseñas, cargar el celular y el primer 把.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "caec8f144d",
+   "es": "Puedes mandar mensajes, fotos y correos, pedir la contraseña del wifi, decir con qué haces algo (用) y usar 把 para decir qué haces con una cosa.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "c259d1ba40",
+   "es": "发给 + persona · 用 + cosa + verbo · 把",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "8e417dc6f7",
+   "es": "Quien recibe va después del verbo con 给 (发给你) o antes con 给 (给你发). 用 + cosa + verbo dice con qué: 我用手机上网. Con 把 la cosa va antes del verbo cuando haces algo con ella: 把照片发给我. Después del verbo siempre va algo más (给我, 了…).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "0f54bceb3a",
+   "es": "Te lo mando en un rato.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我一会儿发给你。"
+  },
+  {
+   "id": "59576e1b04",
+   "es": "Saco fotos con el celular.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我用手机拍照片。"
+  },
+  {
+   "id": "69d6264ca3",
+   "es": "Dame el celular, por favor.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "请把手机给我。"
+  },
+  {
+   "id": "287aff41e1",
+   "es": "mandar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "发"
+  },
+  {
+   "id": "4ed33f9103",
+   "es": "enviar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "发"
+  },
+  {
+   "id": "5db3a62806",
+   "es": "mensaje",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "消息"
+  },
+  {
+   "id": "76cc2fd27f",
+   "es": "noticia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "消息"
+  },
+  {
+   "id": "08f235f32e",
+   "es": "Te mando un mensaje.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我给你发消息。"
+  },
+  {
+   "id": "519f377a0a",
+   "es": "número (de teléfono)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "号码"
+  },
+  {
+   "id": "84871a760b",
+   "es": "número",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "号码"
+  },
+  {
+   "id": "70b1f54e03",
+   "es": "¿Cuál es tu número de celular?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "你的手机号码是多少？"
+  },
+  {
+   "id": "6187eb884a",
+   "es": "foto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "照片"
+  },
+  {
+   "id": "08e81d4e64",
+   "es": "fotografía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "照片"
+  },
+  {
+   "id": "0c1253be1e",
+   "es": "Saqué muchas fotos.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我拍了很多照片。"
+  },
+  {
+   "id": "d7788e0c2e",
+   "es": "sacar (fotos)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "拍"
+  },
+  {
+   "id": "c70f109c31",
+   "es": "fotografiar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "拍"
+  },
+  {
+   "id": "438cbd7926",
+   "es": "filmar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "拍"
+  },
+  {
+   "id": "0cab1c9617",
+   "es": "video",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "视频"
+  },
+  {
+   "id": "126388bf4d",
+   "es": "¡Mira este video!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "你看这个视频！"
+  },
+  {
+   "id": "f3ffeb2819",
+   "es": "descargar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "下载"
+  },
+  {
+   "id": "502f70bb67",
+   "es": "bajar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "下载"
+  },
+  {
+   "id": "f2d8b8ef3b",
+   "es": "Descargué un video.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我下载了一个视频。"
+  },
+  {
+   "id": "dfbd794f67",
+   "es": "conectarse a internet",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "上网"
+  },
+  {
+   "id": "215e8f2de6",
+   "es": "navegar por internet",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "上网"
+  },
+  {
+   "id": "6e0d875835",
+   "es": "usar internet",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "上网"
+  },
+  {
+   "id": "4a03102009",
+   "es": "¿Aquí hay internet?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "这儿可以上网吗？"
+  },
+  {
+   "id": "edf9cf9071",
+   "es": "contraseña",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "密码"
+  },
+  {
+   "id": "6d5074b4bf",
+   "es": "clave",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "密码"
+  },
+  {
+   "id": "bfa3173852",
+   "es": "¿Cuál es la contraseña?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "密码是什么？"
+  },
+  {
+   "id": "5689e8f69a",
+   "es": "cargar (la batería)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "充电"
+  },
+  {
+   "id": "eebfcb74f1",
+   "es": "cargar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "充电"
+  },
+  {
+   "id": "a78764d549",
+   "es": "Quiero cargar el celular.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我想给手机充电。"
+  },
+  {
+   "id": "11b62529c7",
+   "es": "usar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "用"
+  },
+  {
+   "id": "9a42bf8b06",
+   "es": "Me conecto a internet con el celular.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我用手机上网。"
+  },
+  {
+   "id": "801278d00a",
+   "es": "prender (abrir)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "开"
+  },
+  {
+   "id": "5d47f96d43",
+   "es": "abrir",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "开"
+  },
+  {
+   "id": "84f9c8a246",
+   "es": "encender",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "开"
+  },
+  {
+   "id": "934a0de506",
+   "es": "prender",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "开"
+  },
+  {
+   "id": "428f845712",
+   "es": "Prendo la computadora y me conecto.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我开电脑上网。"
+  },
+  {
+   "id": "a0cafec6b6",
+   "es": "apagar (cerrar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "关"
+  },
+  {
+   "id": "65cb34a1d0",
+   "es": "cerrar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "关"
+  },
+  {
+   "id": "7988683f33",
+   "es": "apagar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "关"
+  },
+  {
+   "id": "912f05af33",
+   "es": "Por la noche apago el celular.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "晚上我关手机。"
+  },
+  {
+   "id": "5db1fd52d3",
+   "es": "correo electrónico",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "电子邮件"
+  },
+  {
+   "id": "31eb60d41c",
+   "es": "correo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "电子邮件"
+  },
+  {
+   "id": "82244417f9",
+   "es": "email",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "电子邮件"
+  },
+  {
+   "id": "00d8d3f117",
+   "es": "mail",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "电子邮件"
+  },
+  {
+   "id": "77c0845170",
+   "es": "Le mandé un correo a la gerente.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我给经理发了一个电子邮件。"
+  },
+  {
+   "id": "8cebbbdb42",
+   "es": "partícula 把 (objeto antes del verbo)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "把"
+  },
+  {
+   "id": "f7fb19d418",
+   "es": "partícula 把",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "把"
+  },
+  {
+   "id": "fd351bc95e",
+   "es": "发消息",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7fac1da534",
+   "es": "Mandar mensajes y pedir un número.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1d9ae559ff",
+   "es": "发 es mandar (un mensaje, una foto). Quien recibe va con 给, antes del verbo (给你发消息) o después (发给你). 号码 es el número de teléfono: 你的手机号码是多少？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0321480d3d",
+   "es": "Por la noche te mando un mensaje.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我晚上给你发消息。"
+  },
+  {
+   "id": "ca790aa62d",
+   "es": "Mandas mensajes con 发 y 给.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f7a4a88ead",
+   "es": "Pides un número con 号码是多少？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c68db47bba",
+   "es": "¿Qué significa «消息»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d90c2149d6",
+   "es": "¿Qué significa «号码»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a476810011",
+   "es": "Le mandé un mensaje a mamá.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我给妈妈发了一个消息。"
+  },
+  {
+   "id": "99f71bad8f",
+   "es": "¿Me mandaste un mensaje? (Responde que sí, que ya te lo mandaste.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你给我发消息了吗？"
+  },
+  {
+   "id": "d840f1aa52",
+   "es": "照片和视频",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "28d0e90de8",
+   "es": "Hablar de fotos y videos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1de9385636",
+   "es": "照片 es la foto y 拍, sacar fotos o filmar: 拍照片. 视频 es un video y 下载, descargar. Las fotos se cuentan con 张: 一张照片.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "65ce9f4b4b",
+   "es": "Sacas fotos con 拍.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "11e3ac69fa",
+   "es": "Hablas de videos y descargas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "316799c23f",
+   "es": "¿Qué significa «照片»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "00bfefa3b8",
+   "es": "¿Qué significa «下载»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d079a9b5ee",
+   "es": "En la Gran Muralla saqué muchas fotos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我在长城拍了很多照片。"
+  },
+  {
+   "id": "679dab5da7",
+   "es": "Mira este video: ¡es muy divertido!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你看看这个视频，很好玩！"
+  },
+  {
+   "id": "9f68cbf744",
+   "es": "¿Sacaste fotos? (Responde que sí, muchas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你拍照片了吗？"
+  },
+  {
+   "id": "82c68cd2e9",
+   "es": "上网和充电",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1f3b358e2d",
+   "es": "Pedir internet, la contraseña y un lugar para cargar el celular.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "55da928dd9",
+   "es": "上网 es conectarse a internet; 密码, la contraseña (también la del wifi); 充电, cargar la batería. 用 es usar, y 用 + cosa + verbo dice con qué haces algo: 我用手机上网.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d4c9f5a480",
+   "es": "Pides el wifi y la contraseña.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b366690a2f",
+   "es": "Dices con qué haces algo con 用.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8b2b0bd9ca",
+   "es": "¿Qué significa «密码»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "eacc8eeadd",
+   "es": "¿Qué significa «充电»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5e3f915fe1",
+   "es": "用 + cosa + verbo: con qué haces algo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "用"
+  },
+  {
+   "id": "a7dcf0d152",
+   "es": "Mi celular se quedó sin batería: lo quiero cargar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我的手机没电了，我想充电。"
+  },
+  {
+   "id": "72714f3500",
+   "es": "Anna entra a un café.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u9-mima"
+  },
+  {
+   "id": "1af6e373b9",
+   "es": "¿Cuál es la contraseña del wifi?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u9-mima"
+  },
+  {
+   "id": "2926a2731f",
+   "es": "8888",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u9-mima"
+  },
+  {
+   "id": "ad5f9478d6",
+   "es": "8000",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "03ac674216",
+   "es": "1234",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "445ae88b70",
+   "es": "No tienen wifi",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "afb1ebeb57",
+   "es": "El mesero dice: «密码是八八八八». El 8 es un número de buena suerte en China.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u9-mima"
+  },
+  {
+   "id": "fa5af8631a",
+   "es": "¿Qué más pregunta Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u9-mima"
+  },
+  {
+   "id": "bb0d8b3ff8",
+   "es": "Si puede cargar el celular",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u9-mima"
+  },
+  {
+   "id": "42865b3519",
+   "es": "Si puede pagar con tarjeta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c13e7e090",
+   "es": "Si tienen té",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "833db5dfa4",
+   "es": "Si puede sacar fotos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7294053198",
+   "es": "Anna pregunta: «我可以在这儿给手机充电吗？».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u9-mima"
+  },
+  {
+   "id": "6c2eadc572",
+   "es": "¿Con qué te conectas a internet? (Responde que con el celular.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你用什么上网？"
+  },
+  {
+   "id": "7f1037bf77",
+   "es": "开和关",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a41833412b",
+   "es": "Prender, apagar y escribir correos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "23af11a49b",
+   "es": "开 es abrir o prender y 关, cerrar o apagar: 开电脑, 关手机. 电子邮件 es el correo electrónico.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c8394425ac",
+   "es": "Prendes y apagas con 开 y 关.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "be3cfb2669",
+   "es": "Mandas un 电子邮件.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ff8bd51453",
+   "es": "¿Qué significa «关»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "21be00a6db",
+   "es": "¿Qué significa «电子邮件»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f83497cebb",
+   "es": "¿Prendiste la computadora? (Responde que todavía no.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你开电脑了吗？"
+  },
+  {
+   "id": "b76fd94f93",
+   "es": "Apaga el celular.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "nǐ guān shǒujī ba"
+  },
+  {
+   "id": "4fded4628d",
+   "es": "把照片发给我",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "32bdc933cd",
+   "es": "Decir qué haces con una cosa usando 把.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cfaa5b2692",
+   "es": "Con 把 la cosa va antes del verbo, cuando haces algo con ella (la mandas, la das, la apagas): 把照片发给我 (mándame la foto). Estructura: 把 + cosa + verbo + algo más (给我, 了…). El verbo nunca queda solo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3f08fa730d",
+   "es": "Te mandé las fotos.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我把照片发给你了。"
+  },
+  {
+   "id": "2ac378c5b7",
+   "es": "Usas 把 + cosa + verbo + algo más.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "45506011c5",
+   "es": "Entiendes mensajes y pedidos sobre tecnología.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9563490e33",
+   "es": "把 + cosa + verbo: la cosa va antes del verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "把"
+  },
+  {
+   "id": "925d866d9b",
+   "es": "Apagué la computadora.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我把电脑关了。"
+  },
+  {
+   "id": "19db59bac6",
+   "es": "Con 把 el verbo no va solo: lleva 了, 给…, un resultado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "了"
+  },
+  {
+   "id": "de0d1829af",
+   "es": "La mamá de Wang Ming le pide ayuda con el celular.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u9-shouji"
+  },
+  {
+   "id": "45f1364f08",
+   "es": "妈妈",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.a2-u9-shouji"
+  },
+  {
+   "id": "866fe66937",
+   "es": "¿Qué quiere hacer la mamá de Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u9-shouji"
+  },
+  {
+   "id": "03963b7ce3",
+   "es": "Mandarle una foto a la hermana de Wang Ming",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u9-shouji"
+  },
+  {
+   "id": "c853021b5d",
+   "es": "Sacar una foto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f720023d62",
+   "es": "Llamar a la hermana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18eda1fb57",
+   "es": "Comprar un celular nuevo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7e876d3a4f",
+   "es": "La mamá dice: «我想把这张照片发给你姐姐».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u9-shouji"
+  },
+  {
+   "id": "ba1a5a6de8",
+   "es": "¿Qué le dice la mamá a Wang Ming al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u9-shouji"
+  },
+  {
+   "id": "2c755378ef",
+   "es": "Que le explicó muy bien",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u9-shouji"
+  },
+  {
+   "id": "d179928f78",
+   "es": "Que no entendió",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ec806930c",
+   "es": "Que el celular es muy caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "210068a0ce",
+   "es": "Que mande él la foto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "48a3486391",
+   "es": "La mamá dice: «你教得很好».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u9-shouji"
+  },
+  {
+   "id": "687da96113",
+   "es": "Li Hua le escribe a Zhang Li desde la computadora.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u9-meidian"
+  },
+  {
+   "id": "3f7569be2d",
+   "es": "¿Por qué Li Hua no puede llamar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u9-meidian"
+  },
+  {
+   "id": "6383105d38",
+   "es": "Su celular se quedó sin batería",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u9-meidian"
+  },
+  {
+   "id": "d876f24d25",
+   "es": "No tiene el número",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d3a0ccbcc",
+   "es": "No tiene internet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "477638aabe",
+   "es": "Está en una reunión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5ee9bb02f9",
+   "es": "Li Hua escribe: «我的手机没电了，不能打电话».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u9-meidian"
+  },
+  {
+   "id": "8d578fc2e8",
+   "es": "¿Adónde mandó Li Hua las fotos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u9-meidian"
+  },
+  {
+   "id": "1319ae7b52",
+   "es": "Al correo electrónico de Zhang Li",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u9-meidian"
+  },
+  {
+   "id": "3c8aee0e3d",
+   "es": "A su celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd3453dec9",
+   "es": "A la gerente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a763f7440",
+   "es": "Li Hua escribe: «我把今天拍的照片发到你的电子邮件了».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u9-meidian"
+  },
+  {
+   "id": "7693cf1805",
+   "es": "¿Y las fotos? (Responde que ya se las mandaste.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "照片呢？"
+  },
+  {
+   "id": "297796423b",
+   "es": "Pásame el libro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "bǎ shū gěi wǒ"
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a2-u9-mima": {
+   "setting": "Anna entra a un café.",
+   "lines": [
+    "安娜: 服务员，这儿可以上网吗？",
+    "服务员: 可以。密码是八八八八。",
+    "安娜: 谢谢。我可以在这儿给手机充电吗？",
+    "服务员: 可以，在那儿。"
+   ]
+  },
+  "zh.stim.a2-u9-shouji": {
+   "setting": "La mamá de Wang Ming le pide ayuda con el celular.",
+   "lines": [
+    "妈妈: 王明，你能帮我吗？我不会用这个手机。",
+    "王明: 好。你想做什么？",
+    "妈妈: 我想把这张照片发给你姐姐。",
+    "王明: 你看，这样发。好了！",
+    "妈妈: 谢谢！你教得很好。"
+   ]
+  },
+  "zh.stim.a2-u9-meidian": {
+   "setting": "Li Hua le escribe a Zhang Li desde la computadora.",
+   "lines": [
+    "我的手机没电了，不能打电话。",
+    "我把今天拍的照片发到你的电子邮件了。",
+    "晚上我上网给你发消息。"
+   ]
+  }
+ }
+}

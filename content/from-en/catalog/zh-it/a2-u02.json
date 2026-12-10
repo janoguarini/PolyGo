@@ -1,0 +1,1279 @@
+{
+ "unit": "a2-u02",
+ "level": "A2",
+ "titleTarget": "旅游 Travel",
+ "strings": [
+  {
+   "id": "ffcfa00d2d",
+   "es": "Viajes y experiencias",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "旅游 Travel"
+  },
+  {
+   "id": "bffbde0ce7",
+   "es": "Contar experiencias con 过, cuántas veces, de dónde a dónde y cómo viajaste.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "3acc3d761e",
+   "es": "Puedes contar lugares donde estuviste (过) y cuántas veces, decir de dónde a dónde y cuánto tardaste, y preguntar cómo y cuándo llegó alguien (是…的).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "3a7763d742",
+   "es": "过 · 次 · 从…到… · 是…的",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "3e620f0932",
+   "es": "Verbo + 过 cuenta una experiencia (alguna vez) y se niega con 没: 没去过. Cuántas veces: 去过两次. De A a B: 从 A 到 B. Para algo que ya pasó, 是 + cómo / cuándo / con quién + verbo + 的: 我是坐飞机来的.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "d97bb16b7e",
+   "es": "Fui dos veces a la Gran Muralla.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我去过长城两次。"
+  },
+  {
+   "id": "d9f469d0bf",
+   "es": "De Pekín a Shanghái son cinco horas en tren.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "从北京到上海坐火车五个小时。"
+  },
+  {
+   "id": "f04c385cc1",
+   "es": "Vine en avión.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我是坐飞机来的。"
+  },
+  {
+   "id": "4e579b4dcb",
+   "es": "partícula de experiencia (过)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "过"
+  },
+  {
+   "id": "41916e3b9d",
+   "es": "partícula 过",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "过"
+  },
+  {
+   "id": "545e7b58eb",
+   "es": "Estuve en China.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我去过中国。"
+  },
+  {
+   "id": "77be241a27",
+   "es": "vez",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "次"
+  },
+  {
+   "id": "d4c028ac38",
+   "es": "veces",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "次"
+  },
+  {
+   "id": "d6e051ff50",
+   "es": "Fui dos veces a Pekín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我去过北京两次。"
+  },
+  {
+   "id": "4701db51ef",
+   "es": "viajar (de paseo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "旅游"
+  },
+  {
+   "id": "bc824c1106",
+   "es": "hacer turismo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "旅游"
+  },
+  {
+   "id": "2279e634f5",
+   "es": "viajar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "旅游"
+  },
+  {
+   "id": "a4867c2a4f",
+   "es": "Quiero ir de viaje a China.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "我想去中国旅游。"
+  },
+  {
+   "id": "683dadf076",
+   "es": "el extranjero (otro país)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "外国"
+  },
+  {
+   "id": "05c3d3474b",
+   "es": "extranjero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "外国"
+  },
+  {
+   "id": "8254f82352",
+   "es": "otro país",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "外国"
+  },
+  {
+   "id": "f06a289dac",
+   "es": "Nunca fui al extranjero.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我没去过外国。"
+  },
+  {
+   "id": "0066aae015",
+   "es": "lugar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "地方"
+  },
+  {
+   "id": "87060a3155",
+   "es": "sitio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "地方"
+  },
+  {
+   "id": "021aa8fa48",
+   "es": "Este lugar es muy lindo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这个地方很漂亮。"
+  },
+  {
+   "id": "52790fcc82",
+   "es": "la Gran Muralla",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "长城"
+  },
+  {
+   "id": "888954fabd",
+   "es": "Gran Muralla",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "长城"
+  },
+  {
+   "id": "44690ee0b1",
+   "es": "la Muralla China",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "长城"
+  },
+  {
+   "id": "97d08c3e3d",
+   "es": "Estuve en la Gran Muralla.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我去过长城。"
+  },
+  {
+   "id": "1e06e6dac2",
+   "es": "desde",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "从"
+  },
+  {
+   "id": "959a45d44e",
+   "es": "de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "从"
+  },
+  {
+   "id": "fb3231b1ef",
+   "es": "De aquí a la escuela es cerca.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "从这儿到学校很近。"
+  },
+  {
+   "id": "fe522eef81",
+   "es": "hasta (llegar a)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "到"
+  },
+  {
+   "id": "843981aea1",
+   "es": "llegar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "到"
+  },
+  {
+   "id": "b513bb817e",
+   "es": "hasta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "到"
+  },
+  {
+   "id": "2340fb6ed3",
+   "es": "El avión llega a las tres de la tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "飞机下午三点到。"
+  },
+  {
+   "id": "53a527384a",
+   "es": "Voy a Shanghái en tren.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我坐火车去上海。"
+  },
+  {
+   "id": "14ed83ef75",
+   "es": "hora (de duración)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "小时"
+  },
+  {
+   "id": "a3d475370d",
+   "es": "horas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "小时"
+  },
+  {
+   "id": "0867026f89",
+   "es": "Son cinco horas en tren.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "坐火车五个小时。"
+  },
+  {
+   "id": "9ca38e6539",
+   "es": "Shanghái",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "上海"
+  },
+  {
+   "id": "217bba5a0d",
+   "es": "Shanghái es muy grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "上海很大。"
+  },
+  {
+   "id": "a191b1334e",
+   "es": "aeropuerto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "机场"
+  },
+  {
+   "id": "12b14a85e2",
+   "es": "Fui al aeropuerto en metro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我是坐地铁去机场的。"
+  },
+  {
+   "id": "bf90404bfc",
+   "es": "pasaporte",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "护照"
+  },
+  {
+   "id": "d781df6797",
+   "es": "¿Y tu pasaporte?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "你的护照呢？"
+  },
+  {
+   "id": "4ed130c30d",
+   "es": "equipaje",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "行李"
+  },
+  {
+   "id": "572266cc64",
+   "es": "valija",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "行李"
+  },
+  {
+   "id": "f8d4774c04",
+   "es": "maleta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "行李"
+  },
+  {
+   "id": "c60a6fc9e1",
+   "es": "Tengo dos maletas.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我有两件行李。"
+  },
+  {
+   "id": "2860a0d319",
+   "es": "boleto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "票"
+  },
+  {
+   "id": "72fced00a1",
+   "es": "pasaje",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "票"
+  },
+  {
+   "id": "f8de98b7b0",
+   "es": "entrada",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "票"
+  },
+  {
+   "id": "ecc57f0503",
+   "es": "billete",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "票"
+  },
+  {
+   "id": "736fcb5c73",
+   "es": "Compré dos boletos de tren.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我买了两张火车票。"
+  },
+  {
+   "id": "e0b14c5579",
+   "es": "你去过…吗？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5742ce92de",
+   "es": "Contar experiencias con 过.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b90020a352",
+   "es": "过 después del verbo cuenta una experiencia, algo que hiciste alguna vez: 我去过中国. Se niega con 没 (no con 不): 我没去过. Para preguntar: 你去过…吗？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3a94fd5d5e",
+   "es": "Estuve en China (alguna vez).",
+   "kinds": [
+    "example"
+   ],
+   "target": "我去过中国。"
+  },
+  {
+   "id": "68b45527dd",
+   "es": "¿Probaste alguna vez jiaozi? — Nunca.",
+   "kinds": [
+    "example"
+   ],
+   "target": "你吃过饺子吗？——没吃过。"
+  },
+  {
+   "id": "337577fb11",
+   "es": "Cuentas experiencias con 过.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3aaae764bb",
+   "es": "Dices que nunca hiciste algo con 没…过.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4a14c2cf6b",
+   "es": "¿Qué significa «外国»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3838ff1476",
+   "es": "ciudad",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "fd498c18ab",
+   "es": "calle",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6eeb37f013",
+   "es": "¿Qué significa «地方»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6895c10b19",
+   "es": "Probé jiaozi alguna vez: son muy ricos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我吃过饺子，很好吃！"
+  },
+  {
+   "id": "9d993419d9",
+   "es": "过 después del verbo cuenta una experiencia: alguna vez lo hiciste.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "过"
+  },
+  {
+   "id": "ea2f7cabc3",
+   "es": "La experiencia se niega con 没: 没去过 (nunca «不去过»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "没"
+  },
+  {
+   "id": "c0db851b35",
+   "es": "¿Qué lugares conoces?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你去过什么地方？"
+  },
+  {
+   "id": "52b691930e",
+   "es": "¿Fuiste alguna vez al extranjero? (Responde que nunca.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你去过外国吗？"
+  },
+  {
+   "id": "848c595f8d",
+   "es": "Estuve en Pekín (alguna vez).",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ qù guo Běijīng"
+  },
+  {
+   "id": "1298788800",
+   "es": "去过两次",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "16e74d76f6",
+   "es": "Decir cuántas veces hiciste algo y hablar de viajes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b35362d374",
+   "es": "Cuántas veces: verbo + 过 + número + 次: 我去过两次. Si hay un lugar, va antes de las veces: 我去过长城两次. 旅游 es viajar de paseo, hacer turismo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5a895111cc",
+   "es": "Dices cuántas veces con 次.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8555f9cf34",
+   "es": "Hablas de viajes con 旅游.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7ff240d515",
+   "es": "¿Qué significa «次»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0161b71915",
+   "es": "¿Qué significa «旅游»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4dfc50ad2d",
+   "es": "Fui tres veces a Pekín.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我去过北京三次。"
+  },
+  {
+   "id": "0fe126c218",
+   "es": "Anna y Li Hua hablan de la Gran Muralla.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u2-changcheng"
+  },
+  {
+   "id": "f0303b53ca",
+   "es": "¿Cuántas veces fue Li Hua a la Gran Muralla?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u2-changcheng"
+  },
+  {
+   "id": "658116fe1a",
+   "es": "Una",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "12fcd0c7b7",
+   "es": "Nunca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c1fa99b2b",
+   "es": "Tres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f62a62a823",
+   "es": "Li Hua dice: «去过，去过两次».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u2-changcheng"
+  },
+  {
+   "id": "0470192247",
+   "es": "¿Qué dice Li Hua de la Gran Muralla?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u2-changcheng"
+  },
+  {
+   "id": "9b7384f8cf",
+   "es": "Que es muy linda, pero hay mucha gente",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u2-changcheng"
+  },
+  {
+   "id": "fd4f0b2a3a",
+   "es": "Que es fea y hay mucha gente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "68dd63535e",
+   "es": "Que es linda y no hay nadie",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c021ef8f05",
+   "es": "Que queda muy lejos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "773ecee419",
+   "es": "Li Hua dice: «长城很漂亮，可是人很多！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u2-changcheng"
+  },
+  {
+   "id": "9916b2eb34",
+   "es": "¿Fuiste a la Gran Muralla? (Responde que sí, una vez.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你去过长城吗？"
+  },
+  {
+   "id": "a3522b6c2b",
+   "es": "从北京到上海",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "40a39b8ceb",
+   "es": "Decir de dónde a dónde y cuánto tiempo lleva.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a5b3597e24",
+   "es": "从 A 到 B es «de A a B»: 从北京到上海. 到 solo es «llegar»: 飞机三点到. La duración se cuenta con 个小时: 五个小时 (cinco horas).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f850f20dc9",
+   "es": "¿A qué hora llega el avión?",
+   "kinds": [
+    "example"
+   ],
+   "target": "飞机几点到？"
+  },
+  {
+   "id": "fac5e20e07",
+   "es": "Dices un recorrido con 从…到….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "37236c1ae3",
+   "es": "Dices cuántas horas dura con 个小时.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "49bc66c51c",
+   "es": "¿Qué significa «从»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "856f719325",
+   "es": "¿Qué significa «小时»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3fd63e2583",
+   "es": "De casa a la escuela es muy cerca.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "从家到学校很近。"
+  },
+  {
+   "id": "0a5431331d",
+   "es": "点 es la hora del reloj (三点); para cuánto dura, 个小时.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "小时"
+  },
+  {
+   "id": "75f2f06bdd",
+   "es": "Anna le manda una postal a su mamá.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u2-shanghai"
+  },
+  {
+   "id": "83f7edd7cf",
+   "es": "¿Cómo viajó Anna a Shanghái y cuánto tardó?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u2-shanghai"
+  },
+  {
+   "id": "9b81998239",
+   "es": "En tren, cinco horas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u2-shanghai"
+  },
+  {
+   "id": "cbd18d8f66",
+   "es": "En avión, dos horas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f6f596097e",
+   "es": "En tren, dos horas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b6ef78a49",
+   "es": "En avión, cinco horas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0075720832",
+   "es": "Anna escribe: «我是坐火车来的，从北京到上海五个小时».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u2-shanghai"
+  },
+  {
+   "id": "ce146fa5e8",
+   "es": "¿Cuántas horas son de Pekín a Shanghái en avión? (Responde: dos horas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "从北京到上海坐飞机几个小时？"
+  },
+  {
+   "id": "c0e72322d0",
+   "es": "是…的",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5d21985d04",
+   "es": "Preguntar y decir cómo, cuándo y con quién pasó algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1a51019488",
+   "es": "Si ya sabemos que algo pasó y queremos el detalle (cómo, cuándo, con quién), se usa 是 + detalle + verbo + 的: 你是怎么来的？——我是坐飞机来的. 你是什么时候到的？——我是昨天到的. El 是 se puede omitir; el 的, no.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9e4caaade7",
+   "es": "¿Cuándo llegaste? — Llegué ayer.",
+   "kinds": [
+    "example"
+   ],
+   "target": "你是什么时候到的？——我是昨天到的。"
+  },
+  {
+   "id": "06ff0a4be5",
+   "es": "Preguntas detalles de algo pasado con 是…的.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "12833ba634",
+   "es": "Respondes cómo y cuándo llegaste.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b32a78f97d",
+   "es": "¿Qué significa «机场»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "85dabdad5d",
+   "es": "¿Cómo viniste?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你是怎么来的？"
+  },
+  {
+   "id": "e9c17922d2",
+   "es": "En 是…的 la pregunta también termina en 的: 你是怎么来的？",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "的"
+  },
+  {
+   "id": "87618f243c",
+   "es": "Llegué ayer.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我是昨天到的。"
+  },
+  {
+   "id": "5675a30dc2",
+   "es": "是…的 resalta el dato (cuándo): 我是昨天到的.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "是"
+  },
+  {
+   "id": "8a92adf253",
+   "es": "Vine en taxi desde el aeropuerto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我是从机场坐出租车来的。"
+  },
+  {
+   "id": "e84b7b3406",
+   "es": "A: ¿Con quién viniste? B: Vine con un amigo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A：你是跟谁来的？ B：我是跟朋友来的。"
+  },
+  {
+   "id": "a09e623b8f",
+   "es": "¿Cómo fuiste al aeropuerto? (Responde que en metro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你是怎么去机场的？"
+  },
+  {
+   "id": "41df5511ba",
+   "es": "Llegué el año pasado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ shì qùnián dào de"
+  },
+  {
+   "id": "d9f3ae379c",
+   "es": "在机场",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "90041de0db",
+   "es": "Resolver el aeropuerto: pasaporte, equipaje y boletos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b8be0f7c78",
+   "es": "护照 es el pasaporte y 行李, el equipaje (se cuenta con 件: 两件行李). 票 es el boleto o la entrada, y se cuenta con 张: 两张票.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "51b6506972",
+   "es": "Te arreglas en el aeropuerto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9250fd8a8e",
+   "es": "Cuentas boletos con 张 y equipaje con 件.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eab0a1a253",
+   "es": "¿Qué significa «护照»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1f765d06a7",
+   "es": "¿Qué significa «行李»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8f25d78510",
+   "es": "Los boletos y los papeles se cuentan con 张.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "张"
+  },
+  {
+   "id": "3addabaab0",
+   "es": "Zhang Li hace el check-in en el aeropuerto.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u2-jichang"
+  },
+  {
+   "id": "cf80aba698",
+   "es": "服务员",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.a2-u2-jichang"
+  },
+  {
+   "id": "1b3acac85c",
+   "es": "¿Cuánto equipaje lleva Zhang Li?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u2-jichang"
+  },
+  {
+   "id": "ac471c28f1",
+   "es": "Una maleta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u2-jichang"
+  },
+  {
+   "id": "142544a293",
+   "es": "Dos maletas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ce87afdce",
+   "es": "Tres maletas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "22106c9dde",
+   "es": "A «你有几件行李？» Zhang Li responde «一件».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u2-jichang"
+  },
+  {
+   "id": "4335d4a314",
+   "es": "¿A qué hora llega el avión a Shanghái?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u2-jichang"
+  },
+  {
+   "id": "39c835149e",
+   "es": "A las tres de la tarde",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u2-jichang"
+  },
+  {
+   "id": "9608abefe1",
+   "es": "A las tres de la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "801f63bf59",
+   "es": "A las dos de la tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "735414a96d",
+   "es": "A las cinco de la tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c0a1f5a01",
+   "es": "El empleado dice: «下午三点到».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u2-jichang"
+  },
+  {
+   "id": "01a5adbe8f",
+   "es": "¿Qué cuenta Anna de Shanghái?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u2-shanghai"
+  },
+  {
+   "id": "d8623361dd",
+   "es": "Que es grande, con mucha gente y buenos restaurantes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u2-shanghai"
+  },
+  {
+   "id": "de4490bdbf",
+   "es": "Que es chica y tranquila",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "58b8333a93",
+   "es": "Que es grande, pero los restaurantes son malos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2446d24921",
+   "es": "Que hace mucho frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "374a83ca33",
+   "es": "Anna escribe: «上海很大，人很多，饭馆也很好！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u2-shanghai"
+  },
+  {
+   "id": "62fe7e49a7",
+   "es": "¿Cuántas maletas tienes? (Responde: dos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你有几件行李？"
+  },
+  {
+   "id": "2bfa177ecc",
+   "es": "Un viaje",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "472fc60d79",
+   "es": "Cuenta un viaje (real o inventado): adónde fuiste, cuántas veces, cómo viajaste y qué te falta conocer. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "c29b0ac6fc",
+   "es": "Cuentas una experiencia con 过",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e0bdadef15",
+   "es": "Dices cómo viajaste con 是坐…的",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3fc3e93583",
+   "es": "Uso 过 para experiencias y 次 para las veces.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "02660dbcaf",
+   "es": "Uso 是…的 para cómo viajé.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a2-u2-changcheng": {
+   "setting": "Anna y Li Hua hablan de la Gran Muralla.",
+   "lines": [
+    "安娜: 李华，你去过长城吗？",
+    "李华: 去过，去过两次。你呢？",
+    "安娜: 我还没去过。我想明年去。",
+    "李华: 长城很漂亮，可是人很多！"
+   ]
+  },
+  "zh.stim.a2-u2-shanghai": {
+   "setting": "Anna le manda una postal a su mamá.",
+   "lines": [
+    "妈妈，你好！",
+    "我现在在上海。我是坐火车来的，从北京到上海五个小时。",
+    "上海很大，人很多，饭馆也很好！",
+    "我明天回北京。"
+   ]
+  },
+  "zh.stim.a2-u2-jichang": {
+   "setting": "Zhang Li hace el check-in en el aeropuerto.",
+   "lines": [
+    "服务员: 你好！你的护照呢？",
+    "张丽: 在这儿。",
+    "服务员: 你有几件行李？",
+    "张丽: 一件。飞机几点到上海？",
+    "服务员: 下午三点到。"
+   ]
+  }
+ }
+}

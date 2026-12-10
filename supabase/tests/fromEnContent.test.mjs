@@ -207,6 +207,19 @@ const COURSES = [
     word: ['pti-obrigado', /grazie/i],
     publish: '20270330120200_publish_pt_from_it.sql',
   },
+  // Chino para italohablantes (20270331120000_zh_from_it_course.sql).
+  {
+    code: 'zh-from-it',
+    target: 'zh',
+    source: 'it',
+    prefix: 'zhi',
+    levels: [['A1', 16], ['A2', 12], ['B1', 12]],
+    lessons: 460,
+    words: 641,
+    exercises: 3825,
+    word: ['zhi-xie-xie', /grazie/i],
+    publish: '20270331120200_publish_zh_from_it.sql',
+  },
   // Italiano para francófonos (20270315120000_it_from_fr_course.sql).
   {
     code: 'it-from-fr',

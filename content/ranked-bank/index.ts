@@ -54,6 +54,7 @@ import { FR_BANK_PT } from './fr/support-pt';
 import { IT_BANK_EN } from './it/support-en';
 import { IT_BANK_FR } from './it/support-fr';
 import { IT_BANK_PT } from './it/support-pt';
+import { ZH_BANK_IT } from './zh/support-it';
 import { ZH_BANK_PT } from './zh/support-pt';
 import { PT_BANK_EN } from './pt/support-en';
 import { PT_BANK_IT } from './pt/support-it';
@@ -94,7 +95,7 @@ const EXTRA_SUPPORT: Record<RankedBankLanguage, Readonly<Record<string, BankSupp
   fr: { en: FR_BANK_EN, pt: FR_BANK_PT, it: FR_BANK_IT },
   it: { en: IT_BANK_EN, fr: IT_BANK_FR, pt: IT_BANK_PT },
   pt: { en: PT_BANK_EN, fr: PT_BANK_FR, it: PT_BANK_IT },
-  zh: { en: ZH_BANK_EN, fr: ZH_BANK_FR, pt: ZH_BANK_PT },
+  zh: { en: ZH_BANK_EN, fr: ZH_BANK_FR, pt: ZH_BANK_PT, it: ZH_BANK_IT },
 };
 
 /** Idiomas de apoyo de los cursos de cada idioma: los de las columnas y después los de support-*.ts. */

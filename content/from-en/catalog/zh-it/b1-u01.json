@@ -1,0 +1,1555 @@
+{
+ "unit": "b1-u01",
+ "level": "B1",
+ "titleTarget": "经历 Experiences",
+ "strings": [
+  {
+   "id": "4f37915cec",
+   "es": "Experiencias de vida",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "经历 Experiences"
+  },
+  {
+   "id": "9345420cff",
+   "es": "Cuenta experiencias con 曾经…过 y 从来没…过, distingue 过 (experiencia) de 了 (hecho con fecha) y habla de tus sueños.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "28f23cd175",
+   "es": "Puedes hablar de tus experiencias de vida, preguntar si alguien alguna vez hizo algo y contar cuándo pasó y qué impresión te dejó.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "fb4d25ffec",
+   "es": "曾经…过 · 从来没…过 · 过 frente a 了 · 第一次",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "64a8a29c8f",
+   "es": "Verbo + 过 (A2) cuenta una experiencia: algo que hiciste alguna vez, sin decir cuándo. En B1 se refuerza con 曾经 antes del verbo (曾经去过, un poco más formal) y se niega con fuerza con 从来没(有)…过 (nunca jamás): 我从来没吃过火锅. 还没…过 es «todavía no». En cuanto dices cuándo pasó (去年, 2019年, 昨天), cuentas un hecho concreto con 了 o con 是…的: 我去年去了西安 / 我是去年去的. 第一次 (la primera vez) va antes del verbo: 我第一次来中国. Cuántas veces: verbo + 过 + número + 次 (去过两次).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "6f49c9b648",
+   "es": "Alguna vez trabajé dos años en Shanghái.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我曾经在上海工作过两年。"
+  },
+  {
+   "id": "113f862fcc",
+   "es": "Nunca fui a Yunnan.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我从来没去过云南。"
+  },
+  {
+   "id": "3e0dff9205",
+   "es": "Estuve en Xi’an; fui el año pasado.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我去过西安，我是去年去的。"
+  },
+  {
+   "id": "0a19a261d9",
+   "es": "experiencia (vivida)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "经历"
+  },
+  {
+   "id": "75cc467e8b",
+   "es": "vivencia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "经历"
+  },
+  {
+   "id": "dcc90ea0e0",
+   "es": "Su experiencia es muy interesante.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他的经历很有意思。"
+  },
+  {
+   "id": "8dc0c24de7",
+   "es": "alguna vez (antes)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "曾经"
+  },
+  {
+   "id": "8420e9b03c",
+   "es": "alguna vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "曾经"
+  },
+  {
+   "id": "a3a5991a64",
+   "es": "en otro tiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "曾经"
+  },
+  {
+   "id": "2dc106cb74",
+   "es": "Alguna vez trabajé en Shanghái.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我曾经在上海工作过。"
+  },
+  {
+   "id": "907397d9dc",
+   "es": "nunca (从来没…过)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "从来"
+  },
+  {
+   "id": "f2ca158b12",
+   "es": "nunca",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "从来"
+  },
+  {
+   "id": "2f59632456",
+   "es": "jamás",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "从来"
+  },
+  {
+   "id": "415753ba94",
+   "es": "Nunca comí hot pot.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我从来没吃过火锅。"
+  },
+  {
+   "id": "af1b41f507",
+   "es": "la primera vez",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "第一次"
+  },
+  {
+   "id": "27dec2a8ad",
+   "es": "primera vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "第一次"
+  },
+  {
+   "id": "2596acd5ff",
+   "es": "por primera vez",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "第一次"
+  },
+  {
+   "id": "38131c5284",
+   "es": "Es la primera vez que vengo a China.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "这是我第一次来中国。"
+  },
+  {
+   "id": "0a83cc5770",
+   "es": "inolvidable",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "难忘"
+  },
+  {
+   "id": "ac8be95ae1",
+   "es": "Ese viaje fue inolvidable.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "那次旅游非常难忘。"
+  },
+  {
+   "id": "a0017acfdc",
+   "es": "oportunidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "机会"
+  },
+  {
+   "id": "993fe0ff0e",
+   "es": "ocasión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "机会"
+  },
+  {
+   "id": "6f0de7d862",
+   "es": "Si tengo la oportunidad, quiero ir a Yunnan.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "如果有机会，我想去云南。"
+  },
+  {
+   "id": "a91069f2d2",
+   "es": "sueño (meta)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "梦想"
+  },
+  {
+   "id": "2ffbe0e5c9",
+   "es": "sueño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "梦想"
+  },
+  {
+   "id": "053a719775",
+   "es": "Mi sueño es estudiar en China.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我的梦想是去中国留学。"
+  },
+  {
+   "id": "82692c806f",
+   "es": "cumplir, hacer realidad",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "实现"
+  },
+  {
+   "id": "90278cd99a",
+   "es": "cumplir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "实现"
+  },
+  {
+   "id": "b12e3f64d5",
+   "es": "hacer realidad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "实现"
+  },
+  {
+   "id": "b03c150fe6",
+   "es": "realizar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "实现"
+  },
+  {
+   "id": "46da2d37d2",
+   "es": "El año pasado cumplí mi sueño.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "去年我实现了我的梦想。"
+  },
+  {
+   "id": "a2a464516e",
+   "es": "¿Cuántos países conoces?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "你去过几个国家？"
+  },
+  {
+   "id": "ff5d0c0f9b",
+   "es": "Shanghái es una ciudad muy grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "上海是一个很大的城市。"
+  },
+  {
+   "id": "f9445fe1f8",
+   "es": "cultura",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "文化"
+  },
+  {
+   "id": "4343999056",
+   "es": "Me gusta mucho la cultura china.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我很喜欢中国文化。"
+  },
+  {
+   "id": "54c19e883d",
+   "es": "impresión",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "印象"
+  },
+  {
+   "id": "eb3d88b139",
+   "es": "Xi’an me dejó una muy buena impresión.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "西安给我的印象很好。"
+  },
+  {
+   "id": "d7b5e6171a",
+   "es": "especial, especialmente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "特别"
+  },
+  {
+   "id": "1b87b10867",
+   "es": "especial",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "特别"
+  },
+  {
+   "id": "6f7d223cec",
+   "es": "especialmente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "特别"
+  },
+  {
+   "id": "15635b874a",
+   "es": "El hot pot de Chengdú es especialmente rico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "成都的火锅特别好吃。"
+  },
+  {
+   "id": "cb9c245f6c",
+   "es": "mundo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "世界"
+  },
+  {
+   "id": "0440878cba",
+   "es": "En el mundo hay muchos países.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "世界上有很多国家。"
+  },
+  {
+   "id": "bcc6d03443",
+   "es": "estudiar en el extranjero",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "留学"
+  },
+  {
+   "id": "e97bfe5c45",
+   "es": "estudiar afuera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "留学"
+  },
+  {
+   "id": "4c641f3649",
+   "es": "Estudió un año en España.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "她在西班牙留学过一年。"
+  },
+  {
+   "id": "da0118e0f1",
+   "es": "intentar, probar algo nuevo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "尝试"
+  },
+  {
+   "id": "66487b6df6",
+   "es": "Me gusta probar cosas nuevas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我喜欢尝试新的东西。"
+  },
+  {
+   "id": "a7cdf5d058",
+   "es": "panda",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "熊猫"
+  },
+  {
+   "id": "b5076e41e6",
+   "es": "Los pandas de Chengdú son muy famosos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "成都的熊猫很有名。"
+  },
+  {
+   "id": "c9646a0890",
+   "es": "la Ciudad Prohibida",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "故宫"
+  },
+  {
+   "id": "d2235ab836",
+   "es": "Ciudad Prohibida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "故宫"
+  },
+  {
+   "id": "a3be1e23b5",
+   "es": "el Palacio Imperial",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "故宫"
+  },
+  {
+   "id": "edf8b1da76",
+   "es": "La Ciudad Prohibida está en Pekín.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "故宫在北京。"
+  },
+  {
+   "id": "a0a2a89316",
+   "es": "你曾经…过吗？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7aa0bdce94",
+   "es": "Preguntar y contar experiencias con 曾经…过.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0c653a4151",
+   "es": "过 después del verbo ya lo conoces: cuenta una experiencia, algo que hiciste alguna vez. En B1 puedes reforzarlo con 曾经 antes del verbo: 我曾经在北京工作过 (alguna vez trabajé en Pekín). 曾经 suena un poco más formal; en la conversación muchas veces basta con 过. La negación sigue siendo 没…过. 经历 es la experiencia vivida, lo que te pasó; 国家 es país, 城市 ciudad y 世界 mundo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "489f4f1873",
+   "es": "Alguna vez trabajé en Pekín.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我曾经在北京工作过。"
+  },
+  {
+   "id": "8f429f6709",
+   "es": "Cuentas experiencias con 曾经 + verbo + 过.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1206d20f19",
+   "es": "Preguntas cuántos países o ciudades conoce alguien.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8e1454f5d4",
+   "es": "¿Qué significa «经历»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f20a99715e",
+   "es": "曾经 + verbo + 过 cuenta algo que hiciste alguna vez. 马上 es «enseguida», 正在 «estar haciendo» y 一起 «juntos».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "曾经"
+  },
+  {
+   "id": "dc1aca9133",
+   "es": "¿Cuántos países conoces? — Conozco cinco países.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你去过几个国家？——我去过五个国家。"
+  },
+  {
+   "id": "86d5a98050",
+   "es": "La respuesta habla de 国家 (países): la pregunta usa la misma palabra.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "国家"
+  },
+  {
+   "id": "75d834f36d",
+   "es": "Alguna vez vi pandas en Chengdú.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我曾经在成都看过熊猫。"
+  },
+  {
+   "id": "5ee96057bc",
+   "es": "Estuve en muchas ciudades de China.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ qù guo Zhōngguó hěn duō chéngshì"
+  },
+  {
+   "id": "441bd5176b",
+   "es": "Responde con la cantidad de países que conoces (por ejemplo, tres).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你去过几个国家？"
+  },
+  {
+   "id": "2ca8248124",
+   "es": "从来没…过",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "284f2dcd8d",
+   "es": "Decir que nunca hiciste algo y contar la primera vez.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "728eba18b5",
+   "es": "从来没(有) + verbo + 过 es «nunca jamás, en toda mi vida»: es más fuerte que 没…过. 我从来没吃过火锅. 第一次 (la primera vez) va antes del verbo: 这是我第一次来中国. Fíjate en el pinyin: en 第一次, 一 se lee con primer tono (dì yī cì). 尝试 es probar algo nuevo, intentar. 特别 es especial, y delante de un adjetivo «especialmente»: 特别好吃.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "208c9994da",
+   "es": "Nunca fui a la Ciudad Prohibida.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "我从来没去过故宫。"
+  },
+  {
+   "id": "3aa33fafa3",
+   "es": "Dices que nunca hiciste algo con 从来没…过.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8909766e27",
+   "es": "Cuentas la primera vez con 第一次 + verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "822ee717c8",
+   "es": "¿Qué significa «从来»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bb3f85c01d",
+   "es": "Con 过 la negación es 没: 从来没吃过. 从来不 habla de una costumbre, no de una experiencia.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "没"
+  },
+  {
+   "id": "ecb9de29aa",
+   "es": "第一次 + verbo: la primera vez que haces algo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "第一次"
+  },
+  {
+   "id": "77df7a1059",
+   "es": "Quiero probar muchas cosas nuevas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我想尝试很多新东西。"
+  },
+  {
+   "id": "6465b1934d",
+   "es": "En una fiesta en Chengdú, Liu Yang conversa con Mark, un estudiante extranjero.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u1-chengdu"
+  },
+  {
+   "id": "d392145823",
+   "es": "刘洋",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.b1-u1-chengdu"
+  },
+  {
+   "id": "51ee22dc0b",
+   "es": "马克",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.b1-u1-chengdu"
+  },
+  {
+   "id": "a3c3e9e26c",
+   "es": "¿Es la primera vez que Mark viene a Chengdú?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u1-chengdu"
+  },
+  {
+   "id": "f525b150b4",
+   "es": "No, ya vino dos veces",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u1-chengdu"
+  },
+  {
+   "id": "82431d0d06",
+   "es": "Sí, llegó esta semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "712d671d0d",
+   "es": "Sí, vino con su universidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c124d497d9",
+   "es": "No, vive en Chengdú",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cbc783060b",
+   "es": "Mark responde 不是，我来过两次: ya vino dos veces; la primera fue en 2019 con sus compañeros.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u1-chengdu"
+  },
+  {
+   "id": "f7654bf49c",
+   "es": "¿Qué le propone Liu Yang a Mark?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u1-chengdu"
+  },
+  {
+   "id": "62cd0f88f2",
+   "es": "Ir juntos a ver los pandas el fin de semana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u1-chengdu"
+  },
+  {
+   "id": "091129c6d2",
+   "es": "Comer hot pot esta noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f2a00ae2a",
+   "es": "Visitar su universidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8984d3418f",
+   "es": "Ir a Pekín en tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d32a064060",
+   "es": "Liu Yang dice 成都的熊猫很有名。我们周末一起去吧！",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u1-chengdu"
+  },
+  {
+   "id": "83300b0a77",
+   "es": "Responde que nunca los comiste (从来没…过).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你吃过饺子吗？"
+  },
+  {
+   "id": "6877f1b46c",
+   "es": "过 y 了",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d835e170cd",
+   "es": "Distinguir la experiencia (过) del hecho con fecha (了, 是…的) y dar tu impresión.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fd0fc2afde",
+   "es": "过 cuenta una experiencia sin fecha: 我去过西安. Cuando dices cuándo pasó, cuentas un hecho concreto con 了 o, para dar el detalle, con 是…的: 我是去年去的. Con 从来没 y 还没 siempre va 过, nunca 了. 印象 es la impresión que algo te deja: 西安给我的印象很好. 难忘 es inolvidable, 文化 cultura y 留学 estudiar en el extranjero.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "daa5d95986",
+   "es": "Usas 过 para la experiencia y 了 o 是…的 cuando dices cuándo pasó.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eeabfcde9e",
+   "es": "Cuentas qué impresión te dejó un lugar con 印象 y 难忘.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2be70bbfce",
+   "es": "¿Qué significa «难忘»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "92478fd6a4",
+   "es": "Me fui a estudiar a España el año pasado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我是去年去西班牙留学的。"
+  },
+  {
+   "id": "2d5d280562",
+   "es": "Para dar el detalle de algo que ya pasó (cuándo), se usa 是…的: 我是去年去的.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "的"
+  },
+  {
+   "id": "023abb53e3",
+   "es": "A给我的印象很好: A me dejó una buena impresión.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "印象"
+  },
+  {
+   "id": "a8d3711ec4",
+   "es": "Anna le escribe a Zhang Li durante un viaje a Xi’an.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u1-xian"
+  },
+  {
+   "id": "bcc100ab88",
+   "es": "¿Qué le pareció Xi’an a Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u1-xian"
+  },
+  {
+   "id": "ff025e11a3",
+   "es": "Le dejó una muy buena impresión",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u1-xian"
+  },
+  {
+   "id": "6d823f6451",
+   "es": "No le gustó porque había mucha gente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2d71ba221",
+   "es": "Le pareció una ciudad muy nueva",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b21dfcddf",
+   "es": "Todavía no la conoce",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a4dc63172",
+   "es": "Anna escribe 西安给我的印象很好，这儿的文化和历史都很有意思.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u1-xian"
+  },
+  {
+   "id": "dce7dabf86",
+   "es": "Zhao Jing cumple treinta años y escribe una publicación sobre su vida.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u1-sanshi"
+  },
+  {
+   "id": "bfef0f13bd",
+   "es": "¿Dónde estudió Zhao Jing en el extranjero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u1-sanshi"
+  },
+  {
+   "id": "d498a1f015",
+   "es": "En España, durante un año",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u1-sanshi"
+  },
+  {
+   "id": "a7fc6aa4da",
+   "es": "En Japón, durante dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16b17914fb",
+   "es": "En Pekín, durante un año",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4cbd945b7e",
+   "es": "Nunca estudió en el extranjero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "063964c17b",
+   "es": "Zhao Jing escribe 我在西班牙留学过一年. En Pekín trabajó (工作过两年).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u1-sanshi"
+  },
+  {
+   "id": "0a709f8f19",
+   "es": "Responde que sí, que te gusta mucho.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你喜欢中国文化吗？"
+  },
+  {
+   "id": "89dc1a6a47",
+   "es": "梦想和机会",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f6fc17a96a",
+   "es": "Hablar de tus sueños y de las oportunidades que quieres aprovechar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2537af2f9e",
+   "es": "梦想 es un sueño en el sentido de meta de vida: 我的梦想是去世界很多国家旅游. Para cumplirlo se usa 实现: 实现梦想. 机会 es oportunidad; con 有 dices que se presenta: 如果有机会，我想去云南. Fíjate que 梦想 no es el sueño de cuando duermes.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "712980e36e",
+   "es": "Mi sueño es viajar por muchos países del mundo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我的梦想是去世界很多国家旅游。"
+  },
+  {
+   "id": "1244f1858d",
+   "es": "Cuentas tu sueño con 我的梦想是….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "80b99625ba",
+   "es": "Dices qué harías si tienes la oportunidad con 如果有机会.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7e03fe53be",
+   "es": "¿Qué significa «机会»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "82f56dc520",
+   "es": "El año pasado cumplí mi sueño: ¡fui a China!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "去年我实现了我的梦想：我去了中国！"
+  },
+  {
+   "id": "c948c87735",
+   "es": "Un sueño se cumple con 实现: 实现梦想.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "实现"
+  },
+  {
+   "id": "5f4c1ac241",
+   "es": "Si tengo la oportunidad, quiero ir a conocer Yunnan.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "如果有机会，我想去云南看看。"
+  },
+  {
+   "id": "62b10a8573",
+   "es": "有机会 es «tener la oportunidad».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "机会"
+  },
+  {
+   "id": "b7f09d0e37",
+   "es": "En un programa de radio, Liu Yang entrevista a Lin Xiaoyu, una viajera.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u1-diantai"
+  },
+  {
+   "id": "5d96f95e10",
+   "es": "林小雨",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.b1-u1-diantai"
+  },
+  {
+   "id": "ca9930cf6e",
+   "es": "¿Cuántos países conoce Lin Xiaoyu?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u1-diantai"
+  },
+  {
+   "id": "dc2b43d08d",
+   "es": "Más de veinte",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u1-diantai"
+  },
+  {
+   "id": "34daa5342e",
+   "es": "Exactamente diez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b789bfd84d",
+   "es": "Sólo China y Japón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2897ecf42e",
+   "es": "Unos cinco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f312453831",
+   "es": "Ella dice 我去过二十多个国家: más de veinte países, y también muchas ciudades de China.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u1-diantai"
+  },
+  {
+   "id": "e5ea4b6ce2",
+   "es": "¿Qué comió por primera vez en Chengdú?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u1-diantai"
+  },
+  {
+   "id": "08837359ca",
+   "es": "Hot pot, muy picante pero rico",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u1-diantai"
+  },
+  {
+   "id": "2d9c24ba5d",
+   "es": "Jiaozi muy dulces",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9895872b3d",
+   "es": "Pescado sin picante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7a5e4e0a64",
+   "es": "Nada: nunca fue a Chengdú",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f93eecf612",
+   "es": "Ella cuenta 在成都我第一次吃了火锅，非常辣，可是很好吃.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u1-diantai"
+  },
+  {
+   "id": "1ba739659d",
+   "es": "¿Qué no aprendió nunca Zhao Jing?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u1-sanshi"
+  },
+  {
+   "id": "ff4685f9d5",
+   "es": "A manejar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u1-sanshi"
+  },
+  {
+   "id": "90c8a7ca83",
+   "es": "A hablar español",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d7e53a739",
+   "es": "A cocinar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "615f8efb89",
+   "es": "A trabajar en Pekín",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a5d763769e",
+   "es": "Zhao Jing escribe 我从来没学过开车: nunca aprendió a manejar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u1-sanshi"
+  },
+  {
+   "id": "434b06c1f5",
+   "es": "Cuenta tu sueño con 我的梦想是 + verbo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你的梦想是什么？"
+  },
+  {
+   "id": "38dddaeeaa",
+   "es": "我最难忘的经历",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "75c03c220c",
+   "es": "Contar una experiencia completa: qué hiciste, cuándo fue y qué te pareció.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d4a74b561b",
+   "es": "Para contar una experiencia en orden: primero la experiencia con 过 o 曾经…过, después el detalle con 是…的 o 了 (cuándo, con quién), y al final la impresión (难忘, 印象, 特别). Así suena natural: 我曾经去过云南。我是去年去的。那次经历非常难忘.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9cb352c93d",
+   "es": "Alguna vez fui a Yunnan. Fui el año pasado.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我曾经去过云南。我是去年去的。"
+  },
+  {
+   "id": "969519841f",
+   "es": "Esa experiencia fue inolvidable; tengo muchas ganas de volver.",
+   "kinds": [
+    "example"
+   ],
+   "target": "那次经历非常难忘，我很想再去一次。"
+  },
+  {
+   "id": "36b0335933",
+   "es": "Cuentas una experiencia en orden: 过, 是…的 y tu impresión.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a4210d61f6",
+   "es": "Usas 第一次 y 难忘 para dar color al relato.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e8e4125df1",
+   "es": "Alguna vez fui a Yunnan; esa experiencia fue inolvidable.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我曾经去过云南，那次经历非常难忘。"
+  },
+  {
+   "id": "1c01caafb3",
+   "es": "曾经 va antes del verbo con 过. 刚才 (hace un rato) pide 了, no 过.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "曾经"
+  },
+  {
+   "id": "554afff40c",
+   "es": "Voy a cumplir mi sueño, sí o sí.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我一定要实现我的梦想。"
+  },
+  {
+   "id": "cc47bf2c6b",
+   "es": "¿Qué lugar no conoce todavía Lin Xiaoyu?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u1-diantai"
+  },
+  {
+   "id": "ff0764f844",
+   "es": "Yunnan, y piensa ir el año que viene",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u1-diantai"
+  },
+  {
+   "id": "0e2d80632a",
+   "es": "Xi’an",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "413f123e85",
+   "es": "Chengdú",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b69d7b129c",
+   "es": "Japón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77953149e2",
+   "es": "Ella dice 我还没去过云南。那是我的梦想，我明年一定去.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u1-diantai"
+  },
+  {
+   "id": "875307c513",
+   "es": "¿Qué le pregunta Anna a Zhang Li?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u1-xian"
+  },
+  {
+   "id": "4fa6adc265",
+   "es": "Si ella también estuvo en Xi’an el año pasado y qué lugar le gustó más",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u1-xian"
+  },
+  {
+   "id": "3236b24309",
+   "es": "Cuándo va a viajar a Xi’an",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f1d75ecc2",
+   "es": "Si alguna vez vio pandas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d9772408a4",
+   "es": "Dónde puede comer hot pot",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc3725917f",
+   "es": "Anna escribe 你去年也来过西安，是不是？你最喜欢什么地方？",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u1-xian"
+  },
+  {
+   "id": "a966fa0106",
+   "es": "¿Qué le pareció el hot pot a Mark la primera vez?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u1-chengdu"
+  },
+  {
+   "id": "c1b563aaa9",
+   "es": "Demasiado picante, aunque ahora le encanta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u1-chengdu"
+  },
+  {
+   "id": "0ac10fe479",
+   "es": "Muy dulce",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f5e06bcf7",
+   "es": "Muy caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "712ae5bb20",
+   "es": "No lo probó nunca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8103abbf88",
+   "es": "Mark dice 我第一次吃的时候，觉得太辣了。可是现在我特别喜欢.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u1-chengdu"
+  },
+  {
+   "id": "af64014d29",
+   "es": "Es la primera vez que como hot pot.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "zhè shì wǒ dì yī cì chī huǒguō"
+  },
+  {
+   "id": "0ae61c74ce",
+   "es": "Cuenta tu experiencia más inolvidable en una oración (por ejemplo, ver pandas en China).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你最难忘的经历是什么？"
+  },
+  {
+   "id": "73af4a711d",
+   "es": "Una experiencia inolvidable",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "4b74a4f38c",
+   "es": "Cuenta una experiencia inolvidable (real o inventada): qué hiciste alguna vez (曾经…过 o 从来没…过), cuándo fue (了 o 是…的) y qué impresión te dejó. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "71e2f13a38",
+   "es": "Cuentas una experiencia con 过 (曾经…过 o 从来没…过)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0265ca5683",
+   "es": "Dices cuándo fue (去年, 是…的, 的时候…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "63f70a593c",
+   "es": "Das tu impresión (难忘, 印象, 特别)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "bae1892f8d",
+   "es": "Cuento la experiencia con 过 (曾经…过 o 从来没…过).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "a9e6aaa388",
+   "es": "Digo cuándo fue con 了 o 是…的.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "bcf92d2dfb",
+   "es": "Cuento qué impresión me dejó (难忘, 印象, 特别).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.b1-u1-chengdu": {
+   "setting": "En una fiesta en Chengdú, Liu Yang conversa con Mark, un estudiante extranjero.",
+   "lines": [
+    "刘洋: 马克，你是第一次来成都吗？",
+    "马克: 不是，我来过两次。第一次是2019年，跟大学同学一起来的。",
+    "刘洋: 你吃过火锅吗？",
+    "马克: 吃过！我第一次吃的时候，觉得太辣了。可是现在我特别喜欢。",
+    "刘洋: 那你看过熊猫吗？",
+    "马克: 还没看过。我一直很想去看熊猫。",
+    "刘洋: 成都的熊猫很有名。我们周末一起去吧！",
+    "马克: 太好了！"
+   ]
+  },
+  "zh.stim.b1-u1-xian": {
+   "setting": "Anna le escribe a Zhang Li durante un viaje a Xi’an.",
+   "lines": [
+    "张丽，你好！",
+    "我现在在西安。这次旅游非常难忘。",
+    "昨天我去看了兵马俑，人特别多。",
+    "西安给我的印象很好，这儿的文化和历史都很有意思。",
+    "你去年也来过西安，是不是？你最喜欢什么地方？",
+    "下个星期我回北京。"
+   ]
+  },
+  "zh.stim.b1-u1-sanshi": {
+   "setting": "Zhao Jing cumple treinta años y escribe una publicación sobre su vida.",
+   "lines": [
+    "我下个月就三十岁了！我想说说我的经历。",
+    "我去过十五个国家，最喜欢日本。",
+    "我在西班牙留学过一年。",
+    "我曾经在北京工作过两年。",
+    "我从来没学过开车。",
+    "我还没去过故宫，可是明年一定去！",
+    "你们呢？你们有什么特别的经历？"
+   ]
+  },
+  "zh.stim.b1-u1-diantai": {
+   "setting": "En un programa de radio, Liu Yang entrevista a Lin Xiaoyu, una viajera.",
+   "lines": [
+    "刘洋: 今天我们请来了林小雨。小雨，你去过多少个国家？",
+    "林小雨: 我去过二十多个国家，也去过中国很多城市。",
+    "刘洋: 你最难忘的经历是什么？",
+    "林小雨: 在西安看兵马俑。我从来没看过那么特别的地方。",
+    "刘洋: 你曾经吃过什么特别的东西吗？",
+    "林小雨: 在成都我第一次吃了火锅，非常辣，可是很好吃！",
+    "刘洋: 还有什么地方你没去过？",
+    "林小雨: 我还没去过云南。那是我的梦想，我明年一定去。"
+   ]
+  }
+ }
+}

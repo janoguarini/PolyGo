@@ -1,0 +1,1447 @@
+{
+ "unit": "b1-u09",
+ "level": "B1",
+ "titleTarget": "环境 Environment",
+ "strings": [
+  {
+   "id": "25f91afa42",
+   "es": "Medio ambiente y sociedad",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "环境 Environment"
+  },
+  {
+   "id": "832c016410",
+   "es": "Habla del medio ambiente y de la ciudad con 被, matiza con 虽然…但是 y suma argumentos con 不但…而且.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "56c3d12ce6",
+   "es": "Puedes hablar de problemas del medio ambiente y de la ciudad, explicar qué se hace para resolverlos y dar una opinión matizada.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b02f95b7b8",
+   "es": "被 · 虽然…但是 · 不但…而且 · 越来越",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "69da2a224b",
+   "es": "Con 被 la oración empieza por lo que sufre la acción: objeto + 被 + (quien lo hace) + verbo + algo más: 我的自行车被人偷了; sin agente: 空气被污染了. Como con 把, el verbo no va solo: lleva 了 o un complemento (被弄坏了, 被扔在公园里). 虽然 A，但是 / 可是 B es «aunque A, B»: en chino se usan los dos conectores juntos. 不但 A，而且 B es «no sólo A, sino también B». Para los cambios, 越来越 (A2): 环境越来越好.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "12461acedc",
+   "es": "Me robaron la bicicleta.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我的自行车被人偷了。"
+  },
+  {
+   "id": "d3b8dc9d48",
+   "es": "Aunque cansa un poco, es bueno para el medio ambiente.",
+   "kinds": [
+    "example"
+   ],
+   "target": "虽然有点儿累，但是对环境很好。"
+  },
+  {
+   "id": "5bedd8dd05",
+   "es": "Andar en bicicleta no sólo es práctico, sino que no contamina el aire.",
+   "kinds": [
+    "example"
+   ],
+   "target": "骑自行车不但方便，而且不污染空气。"
+  },
+  {
+   "id": "1f183d32df",
+   "es": "medio ambiente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "环境"
+  },
+  {
+   "id": "c71b8539a9",
+   "es": "ambiente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "环境"
+  },
+  {
+   "id": "49cbcb592e",
+   "es": "entorno",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "环境"
+  },
+  {
+   "id": "578ded5bd7",
+   "es": "Tenemos que proteger el medio ambiente.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我们要保护环境。"
+  },
+  {
+   "id": "9792626300",
+   "es": "proteger",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "保护"
+  },
+  {
+   "id": "63188461f3",
+   "es": "cuidar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "保护"
+  },
+  {
+   "id": "f15a1229dd",
+   "es": "protección",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "保护"
+  },
+  {
+   "id": "cfb2c1eeb6",
+   "es": "Todos deberíamos proteger el medio ambiente.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "大家都应该保护环境。"
+  },
+  {
+   "id": "62add335cc",
+   "es": "contaminación, contaminar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "污染"
+  },
+  {
+   "id": "38d70806cc",
+   "es": "contaminación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "污染"
+  },
+  {
+   "id": "aa2235f768",
+   "es": "contaminar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "污染"
+  },
+  {
+   "id": "4d013655b8",
+   "es": "El aire de la ciudad está contaminado.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "城市里的空气被污染了。"
+  },
+  {
+   "id": "801372e2c9",
+   "es": "basura",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "垃圾"
+  },
+  {
+   "id": "cf5b18b9fb",
+   "es": "residuos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "垃圾"
+  },
+  {
+   "id": "f66d9838e3",
+   "es": "No tires basura en el parque.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "别把垃圾扔在公园里。"
+  },
+  {
+   "id": "6f32f2d6c7",
+   "es": "reciclar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "回收"
+  },
+  {
+   "id": "e528daabc5",
+   "es": "reciclaje",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "回收"
+  },
+  {
+   "id": "d1a7c69b9b",
+   "es": "El plástico se puede reciclar.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "塑料可以回收。"
+  },
+  {
+   "id": "7ee2ca577f",
+   "es": "plástico",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "塑料"
+  },
+  {
+   "id": "1188db1ed7",
+   "es": "Se recicló mucho plástico.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "很多塑料被回收了。"
+  },
+  {
+   "id": "502916d963",
+   "es": "ahorrar (recursos)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "节约"
+  },
+  {
+   "id": "8b0552892e",
+   "es": "economizar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "节约"
+  },
+  {
+   "id": "452debc8ff",
+   "es": "Tenemos que ahorrar agua.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我们要节约用水。"
+  },
+  {
+   "id": "57839a69b0",
+   "es": "desperdiciar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "浪费"
+  },
+  {
+   "id": "c259ab5307",
+   "es": "desperdicio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "浪费"
+  },
+  {
+   "id": "ca29235b1e",
+   "es": "malgastar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "浪费"
+  },
+  {
+   "id": "67735458c0",
+   "es": "No desperdicies; hay que terminar la comida.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "别浪费，菜要吃完。"
+  },
+  {
+   "id": "72914aa9db",
+   "es": "aire",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "空气"
+  },
+  {
+   "id": "afe71f2e0c",
+   "es": "El aire de hoy está muy malo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "今天的空气很不好。"
+  },
+  {
+   "id": "83b5f381c8",
+   "es": "aunque",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "虽然"
+  },
+  {
+   "id": "d320086613",
+   "es": "a pesar de que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "虽然"
+  },
+  {
+   "id": "77a929781a",
+   "es": "Aunque cansa un poco, hace muy bien.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "虽然有点儿累，但是对身体很好。"
+  },
+  {
+   "id": "871125167b",
+   "es": "no sólo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "不但"
+  },
+  {
+   "id": "3fc8a397ac",
+   "es": "no solo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "不但"
+  },
+  {
+   "id": "03c02e59c5",
+   "es": "Andar en bicicleta no sólo es práctico, sino que no contamina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "骑自行车不但方便，而且不污染空气。"
+  },
+  {
+   "id": "1e6e01a127",
+   "es": "además, sino también",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "而且"
+  },
+  {
+   "id": "9f5f712fa8",
+   "es": "además",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "而且"
+  },
+  {
+   "id": "c88978ca7d",
+   "es": "sino también",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "而且"
+  },
+  {
+   "id": "618f7a2d49",
+   "es": "y además",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "而且"
+  },
+  {
+   "id": "043c47849b",
+   "es": "Esta ciudad es grande y además muy linda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这个城市很大，而且很漂亮。"
+  },
+  {
+   "id": "a7a42630ce",
+   "es": "árbol",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "树"
+  },
+  {
+   "id": "37c9d044e8",
+   "es": "árboles",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "树"
+  },
+  {
+   "id": "98566127d9",
+   "es": "Vamos a plantar árboles al parque.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我们去公园种树。"
+  },
+  {
+   "id": "1209d955ae",
+   "es": "sociedad",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "社会"
+  },
+  {
+   "id": "3e860f41a5",
+   "es": "social",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "社会"
+  },
+  {
+   "id": "90e07ab7d9",
+   "es": "Los problemas ambientales también son problemas sociales.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "环境问题也是社会问题。"
+  },
+  {
+   "id": "61f8dbbfa9",
+   "es": "voluntario",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "志愿者"
+  },
+  {
+   "id": "c5422fa1fe",
+   "es": "voluntaria",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "志愿者"
+  },
+  {
+   "id": "a432e04bca",
+   "es": "Quiero ser voluntario.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "我想做志愿者。"
+  },
+  {
+   "id": "6247a5ccc2",
+   "es": "smog",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "雾霾"
+  },
+  {
+   "id": "9ab5c2c9f9",
+   "es": "niebla contaminante",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "雾霾"
+  },
+  {
+   "id": "39f393408c",
+   "es": "esmog",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "雾霾"
+  },
+  {
+   "id": "f909f5024f",
+   "es": "Hoy hay smog.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "今天有雾霾。"
+  },
+  {
+   "id": "7d443d0e06",
+   "es": "bicicleta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "自行车"
+  },
+  {
+   "id": "478c75a815",
+   "es": "bici",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "自行车"
+  },
+  {
+   "id": "49a7174d41",
+   "es": "Voy en bicicleta al trabajo todos los días.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我每天骑自行车上班。"
+  },
+  {
+   "id": "7e411502a1",
+   "es": "环境问题",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8794deb0ad",
+   "es": "Nombrar problemas del medio ambiente en la ciudad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cff8726e14",
+   "es": "环境 es el medio ambiente (y también el entorno). 污染 es contaminación y también contaminar: 空气污染, 污染空气. 空气 es el aire; fíjate que en 空气 el carácter 空 se lee kōng, no kòng como en 有空. 雾霾 es el smog, frecuente en el invierno del norte de China. 自行车 es la bicicleta: 骑自行车 (andar en bicicleta).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "84713a9732",
+   "es": "El aire de esta ciudad es malo; a menudo hay smog.",
+   "kinds": [
+    "example"
+   ],
+   "target": "这个城市的空气不好，常常有雾霾。"
+  },
+  {
+   "id": "8416ab6969",
+   "es": "Hablas de la contaminación, el aire y el smog.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6c06f9b7f3",
+   "es": "Cuentas cómo te mueves por la ciudad (骑自行车).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9df097dd35",
+   "es": "¿Qué significa «环境»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "58181c3b4c",
+   "es": "Hoy hay smog; el aire está muy malo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "今天有雾霾，空气很不好。"
+  },
+  {
+   "id": "0d8b799833",
+   "es": "有雾霾: hay smog.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "雾霾"
+  },
+  {
+   "id": "30222dbcbb",
+   "es": "空气被污染了: el aire fue contaminado (está contaminado).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "污染"
+  },
+  {
+   "id": "e8e25ff62a",
+   "es": "En 空气, 空 se lee kōng (primer tono), no kòng como en 有空.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "kōngqì"
+  },
+  {
+   "id": "5b84c4d06b",
+   "es": "En esta ciudad a menudo hay smog.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这个城市常常有雾霾。"
+  },
+  {
+   "id": "983c877a27",
+   "es": "Responde cómo es el medio ambiente donde vives (por ejemplo, muy bueno).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你的城市环境怎么样？"
+  },
+  {
+   "id": "1d876965bd",
+   "es": "虽然…但是 · 不但…而且",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5d68685279",
+   "es": "Matizar una opinión y sumar argumentos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d81ef003ba",
+   "es": "虽然 A，但是 / 可是 B es «aunque A, B». A diferencia del español, en chino se usan los dos conectores juntos: 虽然有点儿累，但是对身体好. 不但 A，而且 B es «no sólo A, sino también B»: 不但方便，而且不污染空气. 社会 es la sociedad.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2927b04ba2",
+   "es": "Aunque andar en bicicleta cansa un poco, hace bien.",
+   "kinds": [
+    "example"
+   ],
+   "target": "虽然骑自行车有点儿累，但是对身体好。"
+  },
+  {
+   "id": "bdd49b291a",
+   "es": "Matizas con 虽然…但是.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d9f72ed494",
+   "es": "Sumas argumentos con 不但…而且.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "283096d3e2",
+   "es": "¿Qué significa «虽然»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0ff035f746",
+   "es": "虽然 va con 但是 o 可是: aunque…, (pero)….",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "但是"
+  },
+  {
+   "id": "bd5788be4a",
+   "es": "Andar en bicicleta no sólo es práctico, sino que tampoco contamina el aire.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "骑自行车不但方便，而且不污染空气。"
+  },
+  {
+   "id": "653f4a0906",
+   "es": "不但 va con 而且: no sólo…, sino también….",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "而且"
+  },
+  {
+   "id": "0453931ca1",
+   "es": "社会问题: problema social.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "社会"
+  },
+  {
+   "id": "7725a0eb78",
+   "es": "Wang Ming y Li Hua, vecinos, hablan de la contaminación.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u9-wumai"
+  },
+  {
+   "id": "773a2c9a4d",
+   "es": "¿Por qué Li Hua ya no quiere salir a correr?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u9-wumai"
+  },
+  {
+   "id": "e0f53926ca",
+   "es": "Porque el aire está contaminado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u9-wumai"
+  },
+  {
+   "id": "9bae537c47",
+   "es": "Porque llueve",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c937751b6",
+   "es": "Porque está cansado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c3d0468f3",
+   "es": "Porque le duele la cabeza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ddeea0d70",
+   "es": "Li Hua dice 空气被污染了，我不想出去跑步了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u9-wumai"
+  },
+  {
+   "id": "0504b74f57",
+   "es": "¿Cómo va Wang Ming al trabajo ahora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u9-wumai"
+  },
+  {
+   "id": "b96e59e839",
+   "es": "En bicicleta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u9-wumai"
+  },
+  {
+   "id": "946f7cc1d9",
+   "es": "En metro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a692174172",
+   "es": "Caminando",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79fa4fe818",
+   "es": "Wang Ming dice 我现在每天骑自行车上班.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u9-wumai"
+  },
+  {
+   "id": "bec2c67c95",
+   "es": "Aunque está lejos, voy en bicicleta.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "suīrán hěn yuǎn, dànshì wǒ qí zìxíngchē qù"
+  },
+  {
+   "id": "f4e7c48de4",
+   "es": "Responde con 不但…而且 (es práctico y hace bien).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "骑自行车怎么样？"
+  },
+  {
+   "id": "47cc8021ca",
+   "es": "被",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "dcc15ed4b3",
+   "es": "Contar qué le pasó a algo con 被: basura, reciclaje y robos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "14c122a9ef",
+   "es": "被 (A2) pone primero lo que sufre la acción: objeto + 被 + (quien lo hace) + verbo + algo más: 我的自行车被人偷了. Si no importa quién, se omite: 很多塑料被回收了. Como con 把, el verbo no va solo: lleva 了 o un complemento (被扔在公园里). 垃圾 es la basura, 回收 reciclar y 塑料 el plástico.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4cd0b08079",
+   "es": "Alguien tiró basura en el parque.",
+   "kinds": [
+    "example"
+   ],
+   "target": "垃圾被人扔在公园里。"
+  },
+  {
+   "id": "0e08f55746",
+   "es": "Cuentas qué le pasó a algo con 被.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fea2d26513",
+   "es": "Hablas de basura, plástico y reciclaje.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0018f56fe7",
+   "es": "¿Qué significa «垃圾»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b2a9df0484",
+   "es": "Lo que sufre la acción va primero y luego 被: 自行车被人偷了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "被"
+  },
+  {
+   "id": "3aeccac88e",
+   "es": "回收: reciclar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "回收"
+  },
+  {
+   "id": "50052ba194",
+   "es": "¿Qué significa «塑料»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d929bb706a",
+   "es": "Responde que sí, que todos los días.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你们家回收塑料吗？"
+  },
+  {
+   "id": "ddea31f7a9",
+   "es": "节约和浪费",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1274491d95",
+   "es": "Hablar de ahorrar recursos y de lo que cambia en la ciudad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4276875288",
+   "es": "节约 es ahorrar agua, luz o recursos (节约用水), y 浪费 desperdiciar. 保护 es proteger: 保护环境. Para contar cambios sirve 越来越: 环境越来越好, 人越来越多.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "50b374e23b",
+   "es": "Dices qué hay que ahorrar con 节约 y qué no desperdiciar con 浪费.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3623661a81",
+   "es": "Cuentas cambios con 越来越.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7feb01163a",
+   "es": "¿Qué significa «浪费»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4d851700a3",
+   "es": "节约用水: ahorrar agua.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "节约"
+  },
+  {
+   "id": "27fb88f6df",
+   "es": "保护环境: proteger el medio ambiente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "保护"
+  },
+  {
+   "id": "8daa874c03",
+   "es": "En un programa de radio, Liu Yang le pregunta a Zhao Jing por la separación de la basura en Shanghái.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u9-laji"
+  },
+  {
+   "id": "e9252ab0fc",
+   "es": "¿Qué tienen que hacer todos los días en Shanghái?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u9-laji"
+  },
+  {
+   "id": "53c449d5b4",
+   "es": "Separar la basura",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u9-laji"
+  },
+  {
+   "id": "52fbde757a",
+   "es": "Andar en bicicleta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a85c7fa90d",
+   "es": "Plantar árboles",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a8004547a4",
+   "es": "Comprar bolsas de plástico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b444773e16",
+   "es": "Liu Yang pregunta 上海人现在每天都要分垃圾，是吗？ y Zhao Jing responde 对.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u9-laji"
+  },
+  {
+   "id": "3d651ab436",
+   "es": "¿Qué opina Zhao Jing del sistema?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u9-laji"
+  },
+  {
+   "id": "695ec856c3",
+   "es": "Aunque cansa un poco, es bueno para el medio ambiente",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u9-laji"
+  },
+  {
+   "id": "37a3494b4a",
+   "es": "Que es inútil",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f0b50622f",
+   "es": "Que es demasiado caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c270357b07",
+   "es": "Que nadie lo respeta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a94b61be37",
+   "es": "Zhao Jing dice 虽然有点儿累，但是对环境很好.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u9-laji"
+  },
+  {
+   "id": "8b1194579c",
+   "es": "Un artículo sobre las bicicletas compartidas en China.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u9-zixingche"
+  },
+  {
+   "id": "d8680f7538",
+   "es": "¿Por qué se desperdician muchas bicicletas compartidas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u9-zixingche"
+  },
+  {
+   "id": "6815bdd98a",
+   "es": "Porque algunas personas las tiran y terminan rotas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u9-zixingche"
+  },
+  {
+   "id": "63ceec4282",
+   "es": "Porque nadie las usa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e611929112",
+   "es": "Porque son muy caras",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d6e9db7ea",
+   "es": "Porque no hay aplicación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7ecd44e24",
+   "es": "El artículo dice 有的人…把自行车扔在公园里 y 很多自行车被弄坏了，这样很浪费.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u9-zixingche"
+  },
+  {
+   "id": "621053ac35",
+   "es": "Cuenta algo que haces para ahorrar agua (por ejemplo, te bañas rápido: 洗澡洗得很快).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你怎么节约用水？"
+  },
+  {
+   "id": "57b1381b97",
+   "es": "志愿者",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8a21604137",
+   "es": "Proponer y contar acciones para cuidar el barrio.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6d73b3b304",
+   "es": "志愿者 es el voluntario (者 es «el que hace»). 种树 es plantar árboles (种 se lee zhòng). Para invitar: 我们一起去…吧, 欢迎参加！ Con 不但…而且 y 虽然…但是 puedes explicar por qué vale la pena.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f6cbe361f0",
+   "es": "Este sábado vamos a plantar árboles en el parque.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "这个星期六我们去公园种树。"
+  },
+  {
+   "id": "04be9f01f9",
+   "es": "Propones una actividad para el barrio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3e5f078e2b",
+   "es": "Hablas de ser voluntario.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f0672a8a0b",
+   "es": "¿Qué significa «志愿者»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5ab4be8146",
+   "es": "种树: plantar árboles.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "树"
+  },
+  {
+   "id": "9e3e751b2b",
+   "es": "Un cartel que busca voluntarios para plantar árboles.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u9-zhongshu"
+  },
+  {
+   "id": "b63a87622d",
+   "es": "¿Qué van a hacer los voluntarios?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u9-zhongshu"
+  },
+  {
+   "id": "4341c32d40",
+   "es": "Plantar árboles en el parque",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u9-zhongshu"
+  },
+  {
+   "id": "93a1c4941e",
+   "es": "Juntar basura en la calle",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96c7debbf6",
+   "es": "Reciclar plástico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b3fbf4a67",
+   "es": "Limpiar el río",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9e5b784308",
+   "es": "El cartel dice 这个星期六上午，我们去公园种树.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u9-zhongshu"
+  },
+  {
+   "id": "f66f8a5750",
+   "es": "¿Qué piden que no lleven?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u9-zhongshu"
+  },
+  {
+   "id": "e7b0b67d42",
+   "es": "Vasos de plástico",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u9-zhongshu"
+  },
+  {
+   "id": "49bec0d4d8",
+   "es": "El celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7c9c2463cb",
+   "es": "Bicicletas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d4ea9962f",
+   "es": "El cartel dice 请自己带水，别带塑料杯.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u9-zhongshu"
+  },
+  {
+   "id": "441878dae8",
+   "es": "¿Qué ventajas tienen las bicicletas compartidas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u9-zixingche"
+  },
+  {
+   "id": "2bde44d2f9",
+   "es": "Son prácticas y reducen la contaminación",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u9-zixingche"
+  },
+  {
+   "id": "103a46ca5f",
+   "es": "Son gratis y rápidas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d795bebf21",
+   "es": "No hace falta celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f10006ca34",
+   "es": "Se pueden dejar en cualquier lado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c68bca6d3",
+   "es": "El artículo dice 这样不但方便，而且可以减少污染.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u9-zixingche"
+  },
+  {
+   "id": "0b86dae4de",
+   "es": "Vamos juntos a plantar árboles al parque.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我们一起去公园种树吧。"
+  },
+  {
+   "id": "ff8c418919",
+   "es": "Responde que sí, que fuiste voluntario alguna vez (做过).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你做过志愿者吗？"
+  },
+  {
+   "id": "bfe56694cf",
+   "es": "Tu ciudad y el medio ambiente",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "ecef47141c",
+   "es": "Cuenta cómo es el medio ambiente en tu ciudad o tu barrio: qué problemas hay (被污染了…), qué hacen tú y tus vecinos, y qué opinas (虽然…但是, 不但…而且). Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "69abee458f",
+   "es": "Usas 被",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "31adfc9551",
+   "es": "Unes ideas con 虽然…但是 o 不但…而且",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "c57d9c3d19",
+   "es": "Cuento un problema del medio ambiente con 被.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "ef6c0f8da1",
+   "es": "Matizo con 虽然…但是 o sumo con 不但…而且.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "0baac1cae1",
+   "es": "Digo qué hago yo para cuidar el medio ambiente.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.b1-u9-wumai": {
+   "setting": "Wang Ming y Li Hua, vecinos, hablan de la contaminación.",
+   "lines": [
+    "王明: 今天的雾霾太大了，空气很不好。",
+    "李华: 对，空气被污染了，我不想出去跑步了。",
+    "王明: 城市里的人越来越多，问题也越来越多。",
+    "李华: 我觉得大家应该多骑自行车。",
+    "王明: 我同意。我现在每天骑自行车上班。",
+    "李华: 虽然骑自行车有点儿累，但是对身体好，也不污染空气。"
+   ]
+  },
+  "zh.stim.b1-u9-laji": {
+   "setting": "En un programa de radio, Liu Yang le pregunta a Zhao Jing por la separación de la basura en Shanghái.",
+   "lines": [
+    "刘洋: 赵静，上海人现在每天都要分垃圾，是吗？",
+    "赵静: 对。塑料可以回收，别的垃圾不能回收。",
+    "刘洋: 开始的时候，大家习惯吗？",
+    "赵静: 开始的时候不太习惯，可是现在大家都习惯了。",
+    "刘洋: 你觉得这个办法怎么样？",
+    "赵静: 虽然有点儿累，但是对环境很好。",
+    "刘洋: 现在上海的环境越来越好了吗？",
+    "赵静: 对。不但空气好了，而且大家也更喜欢保护环境了。"
+   ]
+  },
+  "zh.stim.b1-u9-zixingche": {
+   "setting": "Un artículo sobre las bicicletas compartidas en China.",
+   "lines": [
+    "在中国的很多城市，你可以用手机找到共享自行车。",
+    "打开软件，就可以骑走。",
+    "这样不但方便，而且可以减少污染。",
+    "可是有的人用完以后，把自行车扔在公园里。",
+    "很多自行车被弄坏了，这样很浪费。"
+   ]
+  },
+  "zh.stim.b1-u9-zhongshu": {
+   "setting": "Un cartel que busca voluntarios para plantar árboles.",
+   "lines": [
+    "保护环境，大家一起来！",
+    "这个星期六上午，我们去公园种树。",
+    "我们在找二十个志愿者。",
+    "请自己带水，别带塑料杯。",
+    "想参加的人，请在微信上报名。"
+   ]
+  }
+ }
+}

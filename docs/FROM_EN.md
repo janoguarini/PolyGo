@@ -516,3 +516,29 @@ mismo origen que pt-from-en y pt-from-fr) con la capa de apoyo traducida del **e
   `notes`); a1-u16 7c30a24516 «pasar» es distractor y a la vez respuesta aceptada de *passear*; a2-u04
   e3df42e7a7 «acostumbro» (presente) aceptado para *costumava*; a2-u01/a2-u02 nombran a «Márcio» y
   «Rodrigo» pero los textos no; b1-u08 e6cbed552a pide «ustedes» con «para a gente».
+
+### Chino para italohablantes (zh-from-it)
+
+Estado (2026-12-10): **listo en local**, oculto. El chino de siempre (desde español, el mismo origen
+que zh-from-en, zh-from-fr y zh-from-pt) con la capa de apoyo traducida del **español** al italiano.
+
+- Clave `zh-it`, espacio de ids `zhi`; consignas en italiano («Scrivi in pinyin», «Rispondi in
+  pinyin»); restos del español: signos y palabras (el pinyin lleva tildes, así que no se buscan).
+- Catálogo `content/from-en/catalog/zh-it/` (5.951 textos) y traducciones `content/from-en/zh-it/`,
+  según `content/from-en/BRIEF_ZH_IT.md` (tonos; pinyin comparado con sonidos italianos: *x* ≈ «sc»,
+  *q* ≈ «ci» con aire, *j* ≈ «gi», *c* = «z» de «pizza»; el pronombre sujeto siempre se dice; 是 no va
+  delante de adjetivos; «Lei» al inicio se evita o lleva «(lei)» cuando es 她).
+- Alta: `supabase/migrations/20270331120000_zh_from_it_course.sql` (prefijo zhi, posición 33; requiere
+  20270330120000). Carga: `20270331120100_zh_from_it.sql` (40 unidades · 460 lecciones · 641 palabras
+  · 3.825 ejercicios, sin publicar). Publicación: `supabase/pending/20270331120200_publish_zh_from_it.sql`.
+- Ranked: `content/ranked-bank/zh/support-it.ts` (1.203 textos); carga
+  `supabase/pending/20270331120300_ranked_bank_zh_it.sql` (el banco entero: reemplaza a 20270330120300).
+- App: `zh-from-it` oculto en shared/courses.ts (posición 33); escritura en
+  `content/from-en/generated/writing-zh-it.ts` (37 tareas); nivelación `zh-it`.
+- Para la revisión nativa: pisos (三楼 = «terzo piano», pero en Italia la planta baja no se cuenta: se
+  agregó una frase en a2-u04); 喂 = «pronto»; 碗 = «ciotola»; 为什么 / 因为 = «perché (domanda)» /
+  «perché (risposta)»; Li Hua tratado como hombre.
+- Visto en el chino desde español (en producción, sin tocar): a1-u03 01bcd38124 omite 今年; a2-u08
+  8a2dae1924 la consigna es una pregunta y la respuesta la frase completa; a2-u12 24c339f2bd «但是 más
+  fuerte que 可是» (es más bien registro); b1-u01 dce7dabf86 «cumple treinta» por 下个月就三十岁了;
+  b1-u06 a78e3c058d atribuye a Wang Ming una frase de Anna; b1-u07 81816d716b «a la una» por 一点多.

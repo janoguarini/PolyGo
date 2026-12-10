@@ -1,0 +1,825 @@
+{
+ "unit": "a1-u05",
+ "level": "A1",
+ "titleTarget": "这是什么？",
+ "strings": [
+  {
+   "id": "54a54a384f",
+   "es": "Objetos",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "这是什么？"
+  },
+  {
+   "id": "109d5d1376",
+   "es": "Preguntar qué es algo con 这 y 那, contar cosas con 本, 个 y 杯, y decir de quién es.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "47118e5f60",
+   "es": "Puedes preguntar qué es algo con 这 / 那 y 什么, contar cosas con el clasificador correcto (本, 个, 杯) y preguntar de quién es con 谁的.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "46e4743216",
+   "es": "这 / 那 y los clasificadores",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "4d2f684139",
+   "es": "这 (zhè) es «esto / este» y 那 (nà) «eso / ese». Entre un número (o 这 / 那) y la cosa va un clasificador: 本 para libros, 杯 para bebidas y 个 para casi todo lo demás. 一 cambia de tono: yì běn, yì bēi, pero yí ge.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "01ce2ba790",
+   "es": "¿Qué es esto?",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "这是什么？"
+  },
+  {
+   "id": "92691815f3",
+   "es": "Tengo tres libros.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我有三本书。"
+  },
+  {
+   "id": "7310f51fce",
+   "es": "un vaso de agua",
+   "kinds": [
+    "example"
+   ],
+   "target": "一杯水"
+  },
+  {
+   "id": "53ae28b28b",
+   "es": "yì bēi",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "一杯水"
+  },
+  {
+   "id": "9462bd58da",
+   "es": "este / esto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "这"
+  },
+  {
+   "id": "be39af6105",
+   "es": "esto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "这"
+  },
+  {
+   "id": "b3aa33b34e",
+   "es": "este",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "这"
+  },
+  {
+   "id": "2d98c0c559",
+   "es": "esta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "这"
+  },
+  {
+   "id": "b298634cc5",
+   "es": "ese / eso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "那"
+  },
+  {
+   "id": "f45140f001",
+   "es": "eso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "那"
+  },
+  {
+   "id": "b7505a8df3",
+   "es": "ese",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "那"
+  },
+  {
+   "id": "fde99480a4",
+   "es": "esa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "那"
+  },
+  {
+   "id": "bab36672e7",
+   "es": "aquel",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "那"
+  },
+  {
+   "id": "4f08e56b9f",
+   "es": "Ese es mi libro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "那是我的书。"
+  },
+  {
+   "id": "4a1e8c16a9",
+   "es": "libro",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "书"
+  },
+  {
+   "id": "4b5b7eeebe",
+   "es": "Este es mi libro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这是我的书。"
+  },
+  {
+   "id": "3654cc25fa",
+   "es": "bolígrafo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "笔"
+  },
+  {
+   "id": "11f2d84bf4",
+   "es": "lapicera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "笔"
+  },
+  {
+   "id": "dc8beaca31",
+   "es": "birome",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "笔"
+  },
+  {
+   "id": "0d9f83bf96",
+   "es": "lápiz",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "笔"
+  },
+  {
+   "id": "f61fafe806",
+   "es": "Eso es un bolígrafo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "那是笔。"
+  },
+  {
+   "id": "c3ada42de2",
+   "es": "celular",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "手机"
+  },
+  {
+   "id": "c368f6c7b6",
+   "es": "teléfono",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "手机"
+  },
+  {
+   "id": "47b7f7507a",
+   "es": "Este es mi celular.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "这是我的手机。"
+  },
+  {
+   "id": "1cae840503",
+   "es": "bolso / mochila",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "包"
+  },
+  {
+   "id": "87d3b9ce32",
+   "es": "bolso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "包"
+  },
+  {
+   "id": "a4f6433a1b",
+   "es": "mochila",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "包"
+  },
+  {
+   "id": "c5fa8aba36",
+   "es": "cartera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "包"
+  },
+  {
+   "id": "f1b6e8de06",
+   "es": "Ese es mi bolso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "那是我的包。"
+  },
+  {
+   "id": "0c3f93b4c0",
+   "es": "computadora",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "电脑"
+  },
+  {
+   "id": "91f002035d",
+   "es": "Esta es mi computadora.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "这是我的电脑。"
+  },
+  {
+   "id": "eeaf0bb1f9",
+   "es": "cosa",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "东西"
+  },
+  {
+   "id": "fa8075da67",
+   "es": "¿Qué cosa es esa?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "那是什么东西？"
+  },
+  {
+   "id": "e85cf5438b",
+   "es": "clasificador de libros",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "本"
+  },
+  {
+   "id": "a7a1c38002",
+   "es": "vaso / taza",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "杯"
+  },
+  {
+   "id": "a0739df1d6",
+   "es": "vaso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "杯"
+  },
+  {
+   "id": "a619c02c7f",
+   "es": "taza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "杯"
+  },
+  {
+   "id": "9647f77ab7",
+   "es": "Tengo un vaso de agua.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我有一杯水。"
+  },
+  {
+   "id": "5f1da0912e",
+   "es": "agua",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "水"
+  },
+  {
+   "id": "fbc7949ffd",
+   "es": "quién",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "谁"
+  },
+  {
+   "id": "f7a529b6ab",
+   "es": "¿quién?",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "谁"
+  },
+  {
+   "id": "a4f0983479",
+   "es": "¿Quién es él?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "他是谁？"
+  },
+  {
+   "id": "b221e5ae94",
+   "es": "chino (idioma)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "中文"
+  },
+  {
+   "id": "cd7e4d47ce",
+   "es": "chino",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "中文"
+  },
+  {
+   "id": "ba0fa7879f",
+   "es": "idioma chino",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "中文"
+  },
+  {
+   "id": "c3fe2773df",
+   "es": "Este es un libro en chino.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这是中文书。"
+  },
+  {
+   "id": "a9e51f28b7",
+   "es": "这是什么？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9ca22505a4",
+   "es": "Preguntar qué es algo con 这 y 那.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "37f243441c",
+   "es": "这 (zhè) es «esto / este» y 那 (nà) «eso / ese». Para preguntar qué es algo: 这是什么？ Se responde con la misma estructura: 这是书 «esto es un libro». Ojo: 那 (nà, cuarto tono) no es 哪 (nǎ, «¿cuál?»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c81c2af67c",
+   "es": "Preguntas qué es algo con 这是什么？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6f99bdcf19",
+   "es": "Distingues 那 (nà) de 哪 (nǎ).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f65c8b5c8b",
+   "es": "¿Qué significa «这»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6e9fcad691",
+   "es": "那 (nà, cuarto tono) es «eso»; 哪 (nǎ, tercer tono) es «¿cuál?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nà"
+  },
+  {
+   "id": "823278cada",
+   "es": "Eso es un libro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "nà shì shū"
+  },
+  {
+   "id": "953be99a63",
+   "es": "手机、包、电脑",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0537b66853",
+   "es": "Nombrar las cosas que llevas encima.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "25459740b2",
+   "es": "东西 (dōngxi) significa «cosa»: 那是什么东西？ «¿qué cosa es esa?». Con 的 dices de quién es: 我的手机 «mi celular».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "90924b543b",
+   "es": "Nombras celular, bolso y computadora.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bd35bf9a75",
+   "es": "Preguntas qué cosa es algo con 什么东西.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a07dcbf2a2",
+   "es": "¿Qué significa «包»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0e66b1f591",
+   "es": "¿Qué significa «东西»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7f8275613a",
+   "es": "Mi celular",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ de shǒujī"
+  },
+  {
+   "id": "26e6cfc82f",
+   "es": "三本书",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1ad6477bae",
+   "es": "Contar cosas con 本 y 个.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cbdad03a9c",
+   "es": "Para contar cosas, entre el número y la palabra va un clasificador. Los libros usan 本 (běn): 三本书. Para casi todo lo demás sirve 个: 一个包. Con 这 y 那 también: 这本书 «este libro».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c596df978d",
+   "es": "Este libro es un libro en chino.",
+   "kinds": [
+    "example"
+   ],
+   "target": "这本书是中文书。"
+  },
+  {
+   "id": "a3b46b1a43",
+   "es": "Cuentas libros con 本.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e80aa6b14d",
+   "es": "Usas 个 para casi todo lo demás.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "30c0ce2366",
+   "es": "¿Qué significa «本»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6eacb26dc8",
+   "es": "Tengo dos libros.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我有两本书。"
+  },
+  {
+   "id": "04371f7e40",
+   "es": "Los libros se cuentan con 本: 两本书.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "本"
+  },
+  {
+   "id": "28be657acf",
+   "es": "Tengo un bolso.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我有一个包。"
+  },
+  {
+   "id": "d5d7f09a14",
+   "es": "Para un bolso alcanza el clasificador general 个.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "个"
+  },
+  {
+   "id": "4d13093d74",
+   "es": "¿Qué significa «中文»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7adcbaec84",
+   "es": "Tengo tres libros en chino.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我有三本中文书。"
+  },
+  {
+   "id": "9ff4106be6",
+   "es": "Este libro",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "zhè běn shū"
+  },
+  {
+   "id": "79fbbebc76",
+   "es": "一杯水",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1387c9ff0b",
+   "es": "Contar bebidas con 杯.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "66bbb7292a",
+   "es": "杯 (bēi) es «vaso / taza» y también sirve para contar bebidas: 一杯水 «un vaso de agua». Antes de 杯 (primer tono), 一 se dice yì: yì bēi.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f009558ae5",
+   "es": "¿Esta es tu agua?",
+   "kinds": [
+    "example"
+   ],
+   "target": "这是你的水吗？"
+  },
+  {
+   "id": "d3365e32cd",
+   "es": "Cuentas bebidas con 杯.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e11d935b60",
+   "es": "Dices 一杯 como yì bēi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "233c75c935",
+   "es": "¿Qué significa «杯»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "808820a532",
+   "es": "Tengo dos vasos de agua.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我有两杯水。"
+  },
+  {
+   "id": "fc6cf7991f",
+   "es": "Esta es mi agua.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这是我的水。"
+  },
+  {
+   "id": "c3e4ba2772",
+   "es": "Un vaso de agua",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "yì bēi shuǐ"
+  },
+  {
+   "id": "23aa57ce09",
+   "es": "一 antes de un primer tono se dice yì: yì bēi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "yì bēi shuǐ"
+  },
+  {
+   "id": "aeecb9217f",
+   "es": "谁的？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ec42154760",
+   "es": "Preguntar quién es alguien y de quién es algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f194527b00",
+   "es": "谁 (shéi, también se oye shuí) es «quién». 谁的 es «de quién»: 这是谁的手机？ Se responde poniendo al dueño con 的: 是我的 «es mío».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e78977a105",
+   "es": "¿De quién es este libro?",
+   "kinds": [
+    "example"
+   ],
+   "target": "这是谁的书？"
+  },
+  {
+   "id": "0ed311a909",
+   "es": "Es mío.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "是我的。"
+  },
+  {
+   "id": "6f92d5d0e6",
+   "es": "Preguntas quién es alguien con 谁.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "81890ba58a",
+   "es": "Preguntas de quién es algo con 谁的.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "51b9a4f88d",
+   "es": "¿Qué significa «谁»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "28dfe1b196",
+   "es": "¿De quién es esta computadora?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这是谁的电脑？"
+  },
+  {
+   "id": "4f4388c7b5",
+   "es": "¿De quién es ese bolso?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "那是谁的包？"
+  },
+  {
+   "id": "b3df7b695b",
+   "es": "¿De quién es este celular?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "zhè shì shéi de shǒujī"
+  }
+ ],
+ "stimuli": {}
+}

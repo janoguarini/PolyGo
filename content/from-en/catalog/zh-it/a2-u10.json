@@ -1,0 +1,1327 @@
+{
+ "unit": "a2-u10",
+ "level": "A2",
+ "titleTarget": "变化 Changes",
+ "strings": [
+  {
+   "id": "c8248ccea0",
+   "es": "Rutinas, cambios y relaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "变化 Changes"
+  },
+  {
+   "id": "dc7a6e887b",
+   "es": "Antes y ahora, cosas que cambian, la pareja y los vecinos, «cuando…» y «mientras…».",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "0f20d6e2fa",
+   "es": "Puedes contar cómo eran las cosas antes y cómo son ahora, decir qué cambia cada vez más, hablar de parejas, hijos y vecinos, y contar qué hacías de chico.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "f2a06a93ed",
+   "es": "以前…现在…了 · 越来越 · …的时候 · 一边…一边",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "66ceb55cfc",
+   "es": "以前 (antes) contrasta con 现在; 了 al final marca el cambio y 不…了 es «ya no». 越来越 + adjetivo es «cada vez más». …的时候 es «cuando…» y va al principio. 一边 A 一边 B es hacer dos cosas a la vez.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "4dad3f8700",
+   "es": "Antes no tomaba café; ahora sí.",
+   "kinds": [
+    "example"
+   ],
+   "target": "以前我不喝咖啡，现在喝了。"
+  },
+  {
+   "id": "1455cf5299",
+   "es": "Hace cada vez más frío.",
+   "kinds": [
+    "example"
+   ],
+   "target": "天气越来越冷了。"
+  },
+  {
+   "id": "d7e1e7ecd1",
+   "es": "Cocina mientras escucha música.",
+   "kinds": [
+    "example"
+   ],
+   "target": "她一边听音乐一边做饭。"
+  },
+  {
+   "id": "60a6c2661d",
+   "es": "antes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "以前"
+  },
+  {
+   "id": "cde57dbcb9",
+   "es": "Antes no tomaba café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "以前我不喝咖啡。"
+  },
+  {
+   "id": "8cf32e9045",
+   "es": "más adelante",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "以后"
+  },
+  {
+   "id": "b06b2843e7",
+   "es": "en el futuro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "以后"
+  },
+  {
+   "id": "d604176035",
+   "es": "Más adelante quiero ir a trabajar a China.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "以后我想去中国工作。"
+  },
+  {
+   "id": "9414d9d81d",
+   "es": "empezar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "开始"
+  },
+  {
+   "id": "96ef4ea0fe",
+   "es": "comenzar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "开始"
+  },
+  {
+   "id": "a4c2bf4110",
+   "es": "Empecé a trabajar.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我开始工作了。"
+  },
+  {
+   "id": "1776c608b3",
+   "es": "cada vez más",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "越来越"
+  },
+  {
+   "id": "f5aa61f17d",
+   "es": "Mi chino está cada vez mejor.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我的中文越来越好。"
+  },
+  {
+   "id": "a3492942c8",
+   "es": "volverse (cambiar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "变"
+  },
+  {
+   "id": "d60abaac8f",
+   "es": "volverse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "变"
+  },
+  {
+   "id": "5c0e3a0eb4",
+   "es": "transformarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "变"
+  },
+  {
+   "id": "2abd693fe5",
+   "es": "El clima cambió.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "天气变了。"
+  },
+  {
+   "id": "10fc0c1e52",
+   "es": "costumbre (acostumbrarse)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "习惯"
+  },
+  {
+   "id": "41930ce4d1",
+   "es": "costumbre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "习惯"
+  },
+  {
+   "id": "d69b696dc8",
+   "es": "hábito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "习惯"
+  },
+  {
+   "id": "a87de618cc",
+   "es": "acostumbrarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "习惯"
+  },
+  {
+   "id": "08110b5023",
+   "es": "¡Cambiaron tus costumbres!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "你的习惯变了！"
+  },
+  {
+   "id": "01b088193f",
+   "es": "novio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "男朋友"
+  },
+  {
+   "id": "0557e47a3f",
+   "es": "Mi hermana tiene novio.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我姐姐有男朋友。"
+  },
+  {
+   "id": "1c73c4125a",
+   "es": "novia",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "女朋友"
+  },
+  {
+   "id": "c7d7f51f30",
+   "es": "La novia de mi hermano es muy linda.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我哥哥的女朋友很漂亮。"
+  },
+  {
+   "id": "5c8b00e993",
+   "es": "casarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "结婚"
+  },
+  {
+   "id": "9f0175c4f1",
+   "es": "Se casaron el año pasado.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "他们去年结婚了。"
+  },
+  {
+   "id": "6fd2b1d8d6",
+   "es": "vecino",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "邻居"
+  },
+  {
+   "id": "babdf21f2f",
+   "es": "vecina",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "邻居"
+  },
+  {
+   "id": "bf9b431bcb",
+   "es": "vecinos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "邻居"
+  },
+  {
+   "id": "9c61ed177c",
+   "es": "Mi vecino es médico.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我的邻居是医生。"
+  },
+  {
+   "id": "97729b5f4e",
+   "es": "hijo/a (chico)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "孩子"
+  },
+  {
+   "id": "2634562768",
+   "es": "hijo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "孩子"
+  },
+  {
+   "id": "3863120baa",
+   "es": "hija",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "孩子"
+  },
+  {
+   "id": "d6108ffef0",
+   "es": "niño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "孩子"
+  },
+  {
+   "id": "b142d3098f",
+   "es": "niña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "孩子"
+  },
+  {
+   "id": "dd7351f8c7",
+   "es": "Tienen dos hijos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他们有两个孩子。"
+  },
+  {
+   "id": "977a5d6fec",
+   "es": "joven",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "年轻"
+  },
+  {
+   "id": "42cb22b9e5",
+   "es": "jóvenes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "年轻"
+  },
+  {
+   "id": "06bdd9c924",
+   "es": "De joven era profesora.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "她年轻的时候是老师。"
+  },
+  {
+   "id": "25d2cb3c06",
+   "es": "mayor (viejo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "老"
+  },
+  {
+   "id": "dd51a825d0",
+   "es": "mayor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "老"
+  },
+  {
+   "id": "713937843f",
+   "es": "anciano",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "老"
+  },
+  {
+   "id": "68e6374bc9",
+   "es": "Mi abuela ya es grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我奶奶老了。"
+  },
+  {
+   "id": "1a0729f2a6",
+   "es": "cuando",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "的时候"
+  },
+  {
+   "id": "df38029288",
+   "es": "cuando…",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "的时候"
+  },
+  {
+   "id": "17fb6fcc2a",
+   "es": "en la época en que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "的时候"
+  },
+  {
+   "id": "118f6ead9f",
+   "es": "De chico me gustaba mucho cantar.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我小的时候很喜欢唱歌。"
+  },
+  {
+   "id": "60494dc2fd",
+   "es": "mientras (a la vez)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "一边"
+  },
+  {
+   "id": "bd831b0636",
+   "es": "mientras",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "一边"
+  },
+  {
+   "id": "2885e69b7d",
+   "es": "al mismo tiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "一边"
+  },
+  {
+   "id": "2766d1c109",
+   "es": "Como mientras miro la tele.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我一边吃饭一边看电视。"
+  },
+  {
+   "id": "cdd8437449",
+   "es": "以前和现在",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "86177c1622",
+   "es": "Contar cómo era antes y qué cambió.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8e2bfb175f",
+   "es": "以前 es «antes» y contrasta con 现在: 以前我不喝咖啡，现在喝了. 了 al final marca el cambio y 不…了 es «ya no»: 我不吃肉了. 变 es cambiar, volverse otra cosa; 习惯 es la costumbre y también acostumbrarse.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "43bc249a5a",
+   "es": "Ya no como carne.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我不吃肉了。"
+  },
+  {
+   "id": "4b2191abea",
+   "es": "Contrastas 以前 y 现在.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "110dd217da",
+   "es": "Dices «ya no» con 不…了.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0589ff5750",
+   "es": "¿Qué significa «以前»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "84928d4ee9",
+   "es": "¿Qué significa «习惯»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "26ce006516",
+   "es": "regla",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b026f7446",
+   "es": "cambio de casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "607bd7bdee",
+   "es": "不…了 es «ya no»: antes sí, ahora no.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "了"
+  },
+  {
+   "id": "f377d85471",
+   "es": "Todavía no me acostumbro a levantarme temprano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我还不习惯早起床。"
+  },
+  {
+   "id": "cf36e8479f",
+   "es": "El clima cambió: hace mucho frío.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "天气变了，很冷。"
+  },
+  {
+   "id": "2ae11758dd",
+   "es": "¿Antes tomabas café? (Responde que antes no, pero ahora sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你以前喝咖啡吗？"
+  },
+  {
+   "id": "31c63a14c0",
+   "es": "越来越",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "95e974ed63",
+   "es": "Decir qué cambia cada vez más y qué empezaste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "38bde38a21",
+   "es": "越来越 + adjetivo es «cada vez más…»: 天气越来越冷. 开始 + verbo es «empezar a»: 我开始学游泳了. 以后 es «más adelante, en el futuro»: 以后我想去中国.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3055dcd191",
+   "es": "La semana pasada empecé a aprender a nadar.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我上个星期开始学游泳。"
+  },
+  {
+   "id": "620d064db9",
+   "es": "Dices «cada vez más» con 越来越.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6980fb6513",
+   "es": "Cuentas qué empezaste con 开始.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f84a605030",
+   "es": "¿Qué significa «越来越»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "41e1cfd000",
+   "es": "¿Qué significa «开始»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a1afbd7e6b",
+   "es": "¡Tu chino está cada vez mejor!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你的中文越来越好了！"
+  },
+  {
+   "id": "8b66905f14",
+   "es": "¿Cómo va tu chino? (Responde que cada vez mejor.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你的中文怎么样？"
+  },
+  {
+   "id": "aaa8eb65a5",
+   "es": "男朋友和女朋友",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "00b271036b",
+   "es": "Hablar de parejas, casamientos y vecinos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "55ad9800d6",
+   "es": "男朋友 es el novio y 女朋友, la novia (男 hombre, 女 mujer). 结婚 es casarse; no lleva objeto: se dice 跟…结婚 (casarse con…). 邻居 es el vecino.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7f39257c81",
+   "es": "El mes que viene se casa con su novio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "她下个月跟男朋友结婚。"
+  },
+  {
+   "id": "f16b339232",
+   "es": "Nombras novio, novia y vecinos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b40363dad3",
+   "es": "Dices con quién se casa alguien con 跟…结婚.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0c42628620",
+   "es": "¿Qué significa «邻居»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "73fa87f442",
+   "es": "¿Qué significa «结婚»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "38a0da3071",
+   "es": "divorciarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3fa20de09e",
+   "es": "enamorarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cc1f13257d",
+   "es": "Con 了 la acción ya pasó: 去年, no 明年 ni 以后.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "去年"
+  },
+  {
+   "id": "2525a7cffa",
+   "es": "¿Tu hermana se casó? (Responde que todavía no.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你姐姐结婚了吗？"
+  },
+  {
+   "id": "1fffb94094",
+   "es": "小的时候",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "509fe95255",
+   "es": "Contar cómo eras de chico y hablar de la edad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "25505ee146",
+   "es": "…的时候 es «cuando…» y va al principio: 我小的时候 (cuando era chico), 吃饭的时候 (cuando como). 年轻 es joven y 老, mayor o viejo (personas): 我奶奶老了. 孩子 es el hijo o el chico.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e5d3bf6d30",
+   "es": "Mi abuela, de joven, era profesora.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我奶奶年轻的时候是老师。"
+  },
+  {
+   "id": "d93e05162d",
+   "es": "Dices «cuando…» con …的时候.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "714fa7d053",
+   "es": "Hablas de jóvenes, mayores e hijos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "67c9b62272",
+   "es": "¿Qué significa «年轻»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "de50dc4fa9",
+   "es": "¿Qué significa «孩子»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "88858da322",
+   "es": "Cuando comes, no mires el celular.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "吃饭的时候，别看手机。"
+  },
+  {
+   "id": "75bf7686a9",
+   "es": "…的时候 es «cuando…» y va al principio de la oración.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "的时候"
+  },
+  {
+   "id": "0afba88495",
+   "es": "Mi abuela tiene ochenta años: ya es grande.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我奶奶八十岁了，她很老了。"
+  },
+  {
+   "id": "4d6ca92797",
+   "es": "Wang Ming cuenta una noticia de su familia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u10-jiehun"
+  },
+  {
+   "id": "92bfdccebf",
+   "es": "¿Quién se casa el mes que viene?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u10-jiehun"
+  },
+  {
+   "id": "59208a70f2",
+   "es": "La hermana mayor de Wang Ming",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u10-jiehun"
+  },
+  {
+   "id": "2e10ee3469",
+   "es": "La vecina de Wang Ming",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "be33b8d55e",
+   "es": "El hermano de Wang Ming",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d96d63da7c",
+   "es": "Wang Ming escribe: «我姐姐下个月结婚！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u10-jiehun"
+  },
+  {
+   "id": "bb344cda21",
+   "es": "¿Desde cuándo se conocen los novios?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u10-jiehun"
+  },
+  {
+   "id": "fa75a9f108",
+   "es": "Desde chicos: él es vecino de la familia",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u10-jiehun"
+  },
+  {
+   "id": "7e47569cbc",
+   "es": "Desde el año pasado: son compañeros de trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a9515d99b3",
+   "es": "Desde la universidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd95a77c44",
+   "es": "Se conocieron por internet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9929033761",
+   "es": "Wang Ming escribe: «她的男朋友是我们的邻居。他们是小的时候认识的».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u10-jiehun"
+  },
+  {
+   "id": "8c24e9e907",
+   "es": "¿Qué te gustaba hacer de chico? (Responde que te gustaba nadar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你小的时候喜欢做什么？"
+  },
+  {
+   "id": "e9194e43e4",
+   "es": "De chico era muy alto.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ xiǎo de shíhou hěn gāo"
+  },
+  {
+   "id": "9ae7e873fe",
+   "es": "一边…一边",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f3f3747859",
+   "es": "Decir qué haces a la vez y entender relatos de cambios.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a935e8066b",
+   "es": "一边 A 一边 B es hacer dos cosas a la vez: 我一边吃饭一边看电视 (como mientras miro la tele).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "391ebde791",
+   "es": "¡No mires el celular mientras caminas!",
+   "kinds": [
+    "example"
+   ],
+   "target": "别一边走路一边看手机！"
+  },
+  {
+   "id": "9597c31bd1",
+   "es": "Cuentas dos acciones a la vez con 一边…一边.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dd8b049ee5",
+   "es": "Entiendes relatos de cambios y de familia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a975709852",
+   "es": "¿Qué significa «一边»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2e5e4fcb83",
+   "es": "Zhang Li nota un cambio en Li Hua.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u10-kafei"
+  },
+  {
+   "id": "f0bec13303",
+   "es": "¿Qué cambió en Li Hua?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u10-kafei"
+  },
+  {
+   "id": "c6345e44d3",
+   "es": "Antes no tomaba café y ahora toma todos los días",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u10-kafei"
+  },
+  {
+   "id": "7aafae0f87",
+   "es": "Antes tomaba café y ahora no",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "087e7c28ae",
+   "es": "Ahora toma té",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1b9ecfb72",
+   "es": "Nada: siempre tomó café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "04a2d486f0",
+   "es": "Li Hua dice: «以前不喝，现在每天都喝了».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u10-kafei"
+  },
+  {
+   "id": "60d138d0f2",
+   "es": "¿Por qué, según Li Hua?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u10-kafei"
+  },
+  {
+   "id": "27f8299232",
+   "es": "Porque tiene cada vez más trabajo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u10-kafei"
+  },
+  {
+   "id": "bc0fca9903",
+   "es": "Porque le gusta el sabor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55235a35cb",
+   "es": "Porque su novia toma café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b607be735",
+   "es": "Porque duerme mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e23ed7589",
+   "es": "Li Hua dice: «工作越来越忙了».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u10-kafei"
+  },
+  {
+   "id": "ac2eefe950",
+   "es": "Anna le pregunta a Wang Ming por su abuela.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u10-nainai"
+  },
+  {
+   "id": "263290c594",
+   "es": "¿Qué hacía la abuela de Wang Ming de joven?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u10-nainai"
+  },
+  {
+   "id": "998bd93c1e",
+   "es": "Era profesora",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u10-nainai"
+  },
+  {
+   "id": "991fef5073",
+   "es": "Era médica",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4ac7c2313",
+   "es": "Era cocinera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "882edd6588",
+   "es": "Era enfermera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1cb6bf8f5b",
+   "es": "Wang Ming dice: «她年轻的时候是老师».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u10-nainai"
+  },
+  {
+   "id": "99821c1acf",
+   "es": "¿Cuántos años tiene la abuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u10-nainai"
+  },
+  {
+   "id": "2d2a4b7d22",
+   "es": "Ochenta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u10-nainai"
+  },
+  {
+   "id": "121c6a50b6",
+   "es": "Dieciocho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1cd7aba610",
+   "es": "Sesenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb60befbf5",
+   "es": "Noventa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "157b5b4d75",
+   "es": "Wang Ming dice: «八十岁了».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u10-nainai"
+  },
+  {
+   "id": "b7658f2762",
+   "es": "¿Qué hace ahora la abuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u10-nainai"
+  },
+  {
+   "id": "2dc0ab2f27",
+   "es": "Ya no trabaja; cocina mientras escucha música",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u10-nainai"
+  },
+  {
+   "id": "6c99872300",
+   "es": "Sigue dando clases",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c28f7669e0",
+   "es": "Trabaja y cocina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2ed5a5b2c6",
+   "es": "Mira la tele todo el día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4584fb1b34",
+   "es": "Wang Ming dice: «不工作了。她每天一边听音乐一边做饭».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u10-nainai"
+  },
+  {
+   "id": "d7c0436ca6",
+   "es": "¿Miras la tele cuando comes? (Responde que sí: comes mientras miras la tele.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你吃饭的时候看电视吗？"
+  },
+  {
+   "id": "e7b7d1d1e3",
+   "es": "No mires el celular mientras caminas.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "bié yìbiān zǒulù yìbiān kàn shǒujī"
+  },
+  {
+   "id": "f218f60767",
+   "es": "Antes y ahora",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "cd6edc1c89",
+   "es": "Cuenta cómo eras antes (o de chico) y qué cambió. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "bc2aa73603",
+   "es": "Hablas del pasado (以前 / …的时候)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4ce151685c",
+   "es": "Cuentas un cambio (了 / 越来越)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "94e0b3c507",
+   "es": "Contrasto 以前 con 现在.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "2872a1e90c",
+   "es": "Marco el cambio con 了.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a2-u10-jiehun": {
+   "setting": "Wang Ming cuenta una noticia de su familia.",
+   "lines": [
+    "我姐姐下个月结婚！",
+    "她的男朋友是我们的邻居。",
+    "他们是小的时候认识的。",
+    "我们都很高兴！"
+   ]
+  },
+  "zh.stim.a2-u10-kafei": {
+   "setting": "Zhang Li nota un cambio en Li Hua.",
+   "lines": [
+    "张丽: 李华，你以前喝咖啡吗？",
+    "李华: 以前不喝，现在每天都喝了。",
+    "张丽: 你的习惯变了！",
+    "李华: 是的，工作越来越忙了。"
+   ]
+  },
+  "zh.stim.a2-u10-nainai": {
+   "setting": "Anna le pregunta a Wang Ming por su abuela.",
+   "lines": [
+    "安娜: 王明，你奶奶多大了？",
+    "王明: 八十岁了。她年轻的时候是老师。",
+    "安娜: 她现在还工作吗？",
+    "王明: 不工作了。她每天一边听音乐一边做饭。"
+   ]
+  }
+ }
+}

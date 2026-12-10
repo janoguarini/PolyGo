@@ -1,0 +1,1491 @@
+{
+ "unit": "b1-u08",
+ "level": "B1",
+ "titleTarget": "科技 Technology",
+ "strings": [
+  {
+   "id": "31e2204db9",
+   "es": "Habla de apps y aparatos con complementos de resultado (修好, 找到, 学会) y de dirección (拿出来, 发过去), pide ayuda técnica y habla de las redes sociales.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "72dfd1a00f",
+   "es": "Puedes describir apps y aparatos, explicar un problema técnico y pedir ayuda, y hablar de cómo usas WeChat y las redes sociales.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "15d7bf2d37",
+   "es": "Complementos de resultado · complementos de dirección · 把",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "1351f4b9a9",
+   "es": "El complemento de resultado dice cómo termina la acción: verbo + resultado. 修好 (arreglar y que quede bien), 找到 (buscar y encontrar), 打开 (abrir, prender), 学会 (aprender a hacer algo), 弄坏 (romper; 弄 es «hacer, manipular»), 看见 / 听见 (ver, oír: darse cuenta). Se niega con 没: 没找到. El complemento de dirección compuesto es verbo + 进 / 出 / 上 / 下 / 回 / 过 + 来 o 去: 来 si el movimiento viene hacia quien habla, 去 si se aleja. 拿出来 (sacar), 放进去 (meter), 走过来 (acercarse), 发过去 (mandar para allá). Con 把 todo se vuelve más claro: 请把手机拿出来, 我把文件保存在电脑里了.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "c335d001f8",
+   "es": "Ya arreglaron mi celular.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我的手机修好了。"
+  },
+  {
+   "id": "14eb31f2c0",
+   "es": "Saquen el celular, por favor.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "请把手机拿出来。"
+  },
+  {
+   "id": "37644ad85d",
+   "es": "Guardé el archivo en la computadora.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我把文件保存在电脑里了。"
+  },
+  {
+   "id": "6c159d5e38",
+   "es": "hacer, manipular (弄坏: romper)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "弄"
+  },
+  {
+   "id": "aa92f2a1c7",
+   "es": "manipular",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "弄"
+  },
+  {
+   "id": "d32c96824f",
+   "es": "¿No habrás roto la computadora?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "你是不是把电脑弄坏了？"
+  },
+  {
+   "id": "d44be5a4fa",
+   "es": "encontrar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "找到"
+  },
+  {
+   "id": "71542ad64f",
+   "es": "hallar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "找到"
+  },
+  {
+   "id": "bfa674e8fe",
+   "es": "Encontré mi llave.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我找到我的钥匙了。"
+  },
+  {
+   "id": "aee59cb59c",
+   "es": "Prende la computadora, por favor.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "请把电脑打开。"
+  },
+  {
+   "id": "79260ee920",
+   "es": "ver (darse cuenta)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "看见"
+  },
+  {
+   "id": "67f8407eeb",
+   "es": "Miré, pero no lo vi.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我看了，可是没看见他。"
+  },
+  {
+   "id": "09dd2596c3",
+   "es": "Oí que alguien decía mi nombre.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我听见有人叫我的名字。"
+  },
+  {
+   "id": "b5eda599d2",
+   "es": "aprender (a hacer)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "学会"
+  },
+  {
+   "id": "bb4eb4cc81",
+   "es": "aprender",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "学会"
+  },
+  {
+   "id": "eb2710a881",
+   "es": "Aprendí a manejar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我学会了开车。"
+  },
+  {
+   "id": "b224257fdb",
+   "es": "programa, app",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "软件"
+  },
+  {
+   "id": "a1192b1ada",
+   "es": "programa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "软件"
+  },
+  {
+   "id": "a172cedcae",
+   "es": "app",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "软件"
+  },
+  {
+   "id": "bfcf335131",
+   "es": "aplicación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "软件"
+  },
+  {
+   "id": "3613a099a5",
+   "es": "Esta app es muy práctica.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这个软件很好用。"
+  },
+  {
+   "id": "74b14b3288",
+   "es": "pantalla",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "屏幕"
+  },
+  {
+   "id": "a1de0a9317",
+   "es": "En la pantalla no hay nada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "屏幕上什么都没有。"
+  },
+  {
+   "id": "8351291b00",
+   "es": "batería",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "电池"
+  },
+  {
+   "id": "a60cac8f15",
+   "es": "pila",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "电池"
+  },
+  {
+   "id": "a82c42465c",
+   "es": "El celular se quedó sin batería.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "手机的电池没电了。"
+  },
+  {
+   "id": "3a17ddede6",
+   "es": "red, internet",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "网络"
+  },
+  {
+   "id": "b1f51a511f",
+   "es": "red",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "网络"
+  },
+  {
+   "id": "3b0fe0d342",
+   "es": "internet",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "网络"
+  },
+  {
+   "id": "debdc6fdb6",
+   "es": "wifi",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "网络"
+  },
+  {
+   "id": "8c644d8409",
+   "es": "Aquí no hay internet.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这儿没有网络。"
+  },
+  {
+   "id": "42c311b38a",
+   "es": "señal",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "信号"
+  },
+  {
+   "id": "b0df7eb475",
+   "es": "Aquí no hay señal.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这儿没有信号。"
+  },
+  {
+   "id": "b8adb7b67d",
+   "es": "chatear, charlar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "聊天"
+  },
+  {
+   "id": "86120c4386",
+   "es": "chatear",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "聊天"
+  },
+  {
+   "id": "739b81aa9c",
+   "es": "charlar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "聊天"
+  },
+  {
+   "id": "187dafa2aa",
+   "es": "conversar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "聊天"
+  },
+  {
+   "id": "ab168a94e9",
+   "es": "Estoy chateando con amigos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我在跟朋友聊天。"
+  },
+  {
+   "id": "b583907ae9",
+   "es": "WeChat",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "微信"
+  },
+  {
+   "id": "193dc58d6b",
+   "es": "¿Tienes WeChat?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "你有微信吗？"
+  },
+  {
+   "id": "3cf69c7307",
+   "es": "redes sociales",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "社交媒体"
+  },
+  {
+   "id": "7b175f2a46",
+   "es": "redes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "社交媒体"
+  },
+  {
+   "id": "3d05de781e",
+   "es": "Pasa tres horas por día en redes sociales.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他每天看社交媒体看三个小时。"
+  },
+  {
+   "id": "3b12bcee5c",
+   "es": "borrar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "删除"
+  },
+  {
+   "id": "9146d32959",
+   "es": "eliminar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "删除"
+  },
+  {
+   "id": "d04a7e7b0d",
+   "es": "Borré esa foto.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "我把那张照片删除了。"
+  },
+  {
+   "id": "2fcad64bb1",
+   "es": "guardar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "保存"
+  },
+  {
+   "id": "346a2fcfeb",
+   "es": "guardar un archivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "保存"
+  },
+  {
+   "id": "f438da7b6c",
+   "es": "Guarda el archivo en la computadora, por favor.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "请把文件保存在电脑里。"
+  },
+  {
+   "id": "902ee7f27e",
+   "es": "enlace",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "链接"
+  },
+  {
+   "id": "b1b1bdb480",
+   "es": "link",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "链接"
+  },
+  {
+   "id": "efe254d172",
+   "es": "vínculo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "链接"
+  },
+  {
+   "id": "8e313b09bc",
+   "es": "Ya te mandé el enlace.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我把链接发给你了。"
+  },
+  {
+   "id": "7d8a58351e",
+   "es": "(salir) hacia afuera (complemento)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "出来"
+  },
+  {
+   "id": "c1e8f5fcf8",
+   "es": "hacia afuera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "出来"
+  },
+  {
+   "id": "755d647179",
+   "es": "修好了吗？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "43b72b4510",
+   "es": "Decir cómo terminó una acción: arreglado, encontrado, aprendido.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b09120648d",
+   "es": "El complemento de resultado (lo viste en A2: 做完, 听懂, 写错) dice cómo termina la acción: verbo + resultado. 修好 (arreglar y que quede bien), 找到 (buscar y encontrar), 打开 (abrir, prender), 学会 (aprender a hacer algo), 弄坏 (romper: 弄 es «hacer, manipular» en general). Se niega con 没: 没找到, 没修好.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ff65950476",
+   "es": "Busqué una hora y todavía no lo encontré.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我找了一个小时，还没找到。"
+  },
+  {
+   "id": "b0195519af",
+   "es": "Dices cómo terminó una acción con verbo + resultado (修好, 找到).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b42109e27d",
+   "es": "Niegas el resultado con 没: 没找到.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7e17a3462c",
+   "es": "¿Qué significa «找到»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5096257a6e",
+   "es": "hacer, manipular",
+   "kinds": [
+    "exercise.option",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "b3bdd3a46a",
+   "es": "Busqué una hora y por fin lo encontré.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我找了一个小时，终于找到了。"
+  },
+  {
+   "id": "0626d6fd03",
+   "es": "找到: buscar y encontrar. El resultado 到 dice que lo lograste.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "到"
+  },
+  {
+   "id": "4788ee14a4",
+   "es": "Ya aprendí a manejar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我学会了开车。"
+  },
+  {
+   "id": "79778d936a",
+   "es": "学会: aprender a hacer algo (ya lo sabes hacer).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "会"
+  },
+  {
+   "id": "2a08556449",
+   "es": "弄坏: romper (sin decir cómo). 弄 es un verbo comodín: hacer, manipular.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "弄"
+  },
+  {
+   "id": "cf598fbd32",
+   "es": "No encontré mi celular.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ méi zhǎodào wǒ de shǒujī"
+  },
+  {
+   "id": "1a6067841b",
+   "es": "Responde que sí, que ya aprendiste.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你学会开车了吗？"
+  },
+  {
+   "id": "8a8e990892",
+   "es": "看见 · 听见",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "422503677c",
+   "es": "Distinguir mirar de ver y escuchar de oír; hablar de la pantalla, la batería y la señal.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4f1eeb99f0",
+   "es": "看 es mirar y 看见 ver (darte cuenta con los ojos); 听 es escuchar y 听见 oír. Con el complemento potencial: 看不见 (no se ve), 听不见 (no se oye). 屏幕 es la pantalla, 电池 la batería y 信号 la señal del celular.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "631b118a85",
+   "es": "Aquí no hay señal; no oigo lo que dices.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "这儿没有信号，我听不见你说什么。"
+  },
+  {
+   "id": "21d6d14616",
+   "es": "Distingues 看 / 看见 y 听 / 听见.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "93ae7e2b0c",
+   "es": "Explicas problemas de pantalla, batería y señal.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2d34f5c154",
+   "es": "¿Qué significa «信号»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e195098a8d",
+   "es": "看 es mirar; 看见 es ver. 没看见: no lo vi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "见"
+  },
+  {
+   "id": "7acdbec456",
+   "es": "Sin señal (信号) no se oye bien una llamada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "信号"
+  },
+  {
+   "id": "28a1acb177",
+   "es": "¿Qué significa «屏幕»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6067e3b84a",
+   "es": "No te oigo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ tīng bu jiàn nǐ"
+  },
+  {
+   "id": "bf7c247907",
+   "es": "Responde que no lo viste.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你看见我的手机了吗？"
+  },
+  {
+   "id": "d89ceb6e5e",
+   "es": "拿出来 · 发过去",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "20f5aaae60",
+   "es": "Decir hacia dónde va algo con los complementos de dirección.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d6ae943c2d",
+   "es": "Complemento de dirección compuesto: verbo + 进 / 出 / 上 / 下 / 回 / 过 + 来 o 去. 来 si el movimiento viene hacia quien habla, 去 si se aleja: 拿出来 (sacar), 放进去 (meter), 走过来 (acercarse), 发过去 (mandar para allá). Con 把: 把手机拿出来. 来 y 去 suenan átonos (ná chulai). 软件 es la app o programa, 网络 la red o internet y 链接 el enlace.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1f74f6b73b",
+   "es": "Mete la llave.",
+   "kinds": [
+    "example"
+   ],
+   "target": "把钥匙放进去吧。"
+  },
+  {
+   "id": "22b53da70c",
+   "es": "Usas verbo + 出来 / 进去 / 过来 / 过去.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d8a87641b6",
+   "es": "Hablas de apps, internet y enlaces.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b79f15ca9f",
+   "es": "¿Qué significa «软件»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "55f392ce77",
+   "es": "拿出来: sacar (hacia afuera y hacia quien habla).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "出来"
+  },
+  {
+   "id": "92180c18aa",
+   "es": "Ya te mandé el enlace; fíjate.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我把链接发过去了，你看看。"
+  },
+  {
+   "id": "3fceaba833",
+   "es": "发过去: mandar para allá (hacia la otra persona).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "过去"
+  },
+  {
+   "id": "5333bd5293",
+   "es": "Aquí no hay internet; no puedo abrir el enlace.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这儿没有网络，我打不开链接。"
+  },
+  {
+   "id": "ecf4ecf010",
+   "es": "Para abrir un enlace hace falta 网络 (internet).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "网络"
+  },
+  {
+   "id": "8b3b8e3401",
+   "es": "Mark llama a su amigo Liu Yang porque su computadora no funciona.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u8-diannao"
+  },
+  {
+   "id": "91a15d7e89",
+   "es": "¿Qué problema tiene la computadora de Mark?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u8-diannao"
+  },
+  {
+   "id": "c361badf6e",
+   "es": "No se ve nada en la pantalla",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u8-diannao"
+  },
+  {
+   "id": "a12e06761d",
+   "es": "No tiene batería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9d042ecbf3",
+   "es": "No se oye nada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e7fc859ece",
+   "es": "Mark dice 屏幕上什么都看不见, y que la batería sí tiene carga (电池有电).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u8-diannao"
+  },
+  {
+   "id": "39de7da16d",
+   "es": "¿Qué cree Liu Yang que causó el problema?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u8-diannao"
+  },
+  {
+   "id": "07c9616786",
+   "es": "Una app nueva que Mark descargó",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u8-diannao"
+  },
+  {
+   "id": "c92a0d38c1",
+   "es": "Que Mark la golpeó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "567e78c8eb",
+   "es": "Que la batería está vieja",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "353967e1fe",
+   "es": "Que no hay señal",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "07d6476228",
+   "es": "Mark cuenta 我就下载了一个新软件, y Liu Yang responde 可能是那个软件的问题.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u8-diannao"
+  },
+  {
+   "id": "d8da7c2f39",
+   "es": "Te mando el enlace.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ bǎ liànjiē fā gěi nǐ"
+  },
+  {
+   "id": "66222f0d1e",
+   "es": "Responde que no, que no hay internet (没有网络).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你的手机能上网吗？"
+  },
+  {
+   "id": "2c085265d7",
+   "es": "微信和社交媒体",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c6bce73a88",
+   "es": "Hablar de cómo usas WeChat y las redes sociales.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8b9d4ba928",
+   "es": "En China casi todos usan 微信 (WeChat) para chatear, pagar y mandar fotos. 聊天 es charlar o chatear: 跟朋友聊天, 在微信上聊天. 社交媒体 son las redes sociales. Para contar cuánto tiempo pasas en algo: 看社交媒体看三个小时 (el verbo se repite, como en U2).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "191a06b2de",
+   "es": "Estoy chateando con amigos por WeChat.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我在跟朋友用微信聊天。"
+  },
+  {
+   "id": "1fc09be325",
+   "es": "¿Cuántas horas por día pasas en redes sociales?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "你每天看社交媒体看几个小时？"
+  },
+  {
+   "id": "046693e99c",
+   "es": "Cuentas con quién chateas y por dónde (用微信聊天).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6a20a09785",
+   "es": "Dices cuánto tiempo pasas en redes sociales.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a8f3446e36",
+   "es": "¿Qué significa «聊天»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "45595839e2",
+   "es": "用微信聊天: chatear por WeChat.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "微信"
+  },
+  {
+   "id": "492b405ba1",
+   "es": "看社交媒体: mirar las redes sociales.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "社交媒体"
+  },
+  {
+   "id": "f0e9e40c84",
+   "es": "Una reseña de una app para aprender chino.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u8-ruanjian"
+  },
+  {
+   "id": "924c6b7614",
+   "es": "¿Desde hace cuánto usa la app quien escribe la reseña?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u8-ruanjian"
+  },
+  {
+   "id": "b7d0fe5c22",
+   "es": "Desde hace medio año",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u8-ruanjian"
+  },
+  {
+   "id": "74bee35362",
+   "es": "Desde hace diez minutos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da0763915a",
+   "es": "Recién empezó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d50562124b",
+   "es": "La reseña empieza con 我用这个软件学中文学了半年了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u8-ruanjian"
+  },
+  {
+   "id": "6f1650c3c9",
+   "es": "¿Cuál es el problema de la app?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u8-ruanjian"
+  },
+  {
+   "id": "8d4d94dae3",
+   "es": "No funciona sin internet",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u8-ruanjian"
+  },
+  {
+   "id": "fbb2d5803d",
+   "es": "Es muy cara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f6375377b",
+   "es": "Sólo tiene videos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47d58d0daa",
+   "es": "No tiene amigos chinos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d83588bce",
+   "es": "La reseña dice 可是没有网络的时候，不能用.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u8-ruanjian"
+  },
+  {
+   "id": "79aa8459a5",
+   "es": "Chateo con mis amigos por WeChat.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ yòng Wēixìn gēn péngyou liáotiān"
+  },
+  {
+   "id": "190a4acff5",
+   "es": "Responde que sí, una hora por día (每天一个小时).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你每天看社交媒体吗？"
+  },
+  {
+   "id": "3897cb4b37",
+   "es": "删除和保存",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1073052454",
+   "es": "Explicar qué hiciste con tus archivos y seguir instrucciones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "046eddd0d8",
+   "es": "删除 es borrar y 保存 guardar (un archivo, una foto). Con 把 dices qué hiciste con cada cosa: 我把那张照片删除了, 请把文件保存在电脑里. Recuerda el orden: 把 + objeto + verbo + resultado o lugar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b49e14d123",
+   "es": "Dices qué borraste o guardaste con 把.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5e058cd8e9",
+   "es": "Entiendes instrucciones para usar una app.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f07eee1179",
+   "es": "¿Qué significa «删除»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "27437122cf",
+   "es": "保存在 + lugar: guardar algo en un lugar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "保存"
+  },
+  {
+   "id": "6468c52bde",
+   "es": "Lin Xiaoyu y su hermano menor discuten sobre el celular.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u8-weixin"
+  },
+  {
+   "id": "cf0af76ceb",
+   "es": "弟弟",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.b1-u8-weixin"
+  },
+  {
+   "id": "4e6149c84f",
+   "es": "¿Qué hace el hermano de Xiaoyu mientras comen?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u8-weixin"
+  },
+  {
+   "id": "d4cd408c13",
+   "es": "Chatea con amigos por WeChat",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u8-weixin"
+  },
+  {
+   "id": "8a3b117bd1",
+   "es": "Mira una película",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f27916228c",
+   "es": "Hace la tarea",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53b178ba6f",
+   "es": "Juega con la computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2119086cb",
+   "es": "Él dice 我在跟朋友用微信聊天.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u8-weixin"
+  },
+  {
+   "id": "358bdb205d",
+   "es": "¿Qué le propone Xiaoyu al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u8-weixin"
+  },
+  {
+   "id": "7c55d3e611",
+   "es": "Que chatee después de estudiar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u8-weixin"
+  },
+  {
+   "id": "5a065da114",
+   "es": "Que borre WeChat",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "12f0fca523",
+   "es": "Que le preste el celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0bff06fb71",
+   "es": "Que no estudie hoy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47cd92bab0",
+   "es": "Xiaoyu le dice 那你学习以后再聊天吧.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u8-weixin"
+  },
+  {
+   "id": "0dc72eea58",
+   "es": "Instrucciones para hacer una videollamada por WeChat en la computadora.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u8-shipin"
+  },
+  {
+   "id": "c9fd2ac309",
+   "es": "¿Qué hay que hacer primero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u8-shipin"
+  },
+  {
+   "id": "0c9a2c3dc1",
+   "es": "Prender la computadora y ver si hay señal de internet",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u8-shipin"
+  },
+  {
+   "id": "9e54b2fc29",
+   "es": "Buscar el nombre del amigo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f43b294d81",
+   "es": "Apagar la computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cdbefed7d1",
+   "es": "El primer paso es 先把电脑打开，看看网络有没有信号.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u8-shipin"
+  },
+  {
+   "id": "091c8500f0",
+   "es": "¿Dónde quedan las fotos que sacas en la videollamada?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u8-shipin"
+  },
+  {
+   "id": "a99956bbdb",
+   "es": "Se guardan en la computadora",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u8-shipin"
+  },
+  {
+   "id": "52f73e3e1b",
+   "es": "Se borran solas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ee577a27b",
+   "es": "Se mandan al amigo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "312c6e02ba",
+   "es": "Quedan en el celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2467a7b141",
+   "es": "El último paso dice 照片会保存在电脑里.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u8-shipin"
+  },
+  {
+   "id": "88e111b417",
+   "es": "Responde que sí, que ya la guardaste.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你把照片保存了吗？"
+  },
+  {
+   "id": "70e4417f40",
+   "es": "Recomienda una app",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "f44442343f",
+   "es": "Recomienda una app que uses: para qué sirve, cómo se usa, qué aprendiste o conseguiste con ella (学会, 找到…) y qué problema tiene. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "0a20d2eadd",
+   "es": "Hablas de la app (软件)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9767796706",
+   "es": "Usas un complemento de resultado (学会, 找到, 打开, 修好…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "36b1a942b6",
+   "es": "Digo qué app es y para qué la uso.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "cf5b8bfe0d",
+   "es": "Uso un complemento de resultado (学会, 找到, 打开).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "741590299e",
+   "es": "Termino con una recomendación.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "bdc3ffcdda",
+   "es": "La tecnología en tu vida",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "60a0ba728f",
+   "es": "Cuenta cómo usas la tecnología en un día normal (celular, computadora, WeChat, redes sociales) y qué opinas: ¿te ayuda o la usas demasiado? Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "92ed44b2e1",
+   "es": "Pista: usa palabras de tecnología (手机, 微信, 软件, 网络)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9ac1fe3d46",
+   "es": "Pista: da tu opinión (我觉得, 但是)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b1c8148a96",
+   "es": "Cuento cómo uso la tecnología durante el día.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "11f8d83391",
+   "es": "Doy mi opinión con 我觉得.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "7fec6b8691",
+   "es": "Digo una ventaja y un problema.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.b1-u8-diannao": {
+   "setting": "Mark llama a su amigo Liu Yang porque su computadora no funciona.",
+   "lines": [
+    "马克: 喂，刘洋，我的电脑坏了，屏幕上什么都看不见！",
+    "刘洋: 你别担心。你先把电脑打开，看看电池有没有电。",
+    "马克: 电池有电，可是屏幕上还是什么都没有。",
+    "刘洋: 你是不是把电脑弄坏了？",
+    "马克: 没有！我就下载了一个新软件。",
+    "刘洋: 可能是那个软件的问题。你把电脑拿过来，我帮你修好。",
+    "马克: 太好了，谢谢你！"
+   ]
+  },
+  "zh.stim.b1-u8-ruanjian": {
+   "setting": "Una reseña de una app para aprender chino.",
+   "lines": [
+    "我用这个软件学中文学了半年了。",
+    "这个软件很好用，每天学十分钟就可以。",
+    "我学会了很多新的字。",
+    "你可以跟中国朋友聊天，也可以看很多视频。",
+    "可是没有网络的时候，不能用。",
+    "我已经把链接发给我的朋友了。"
+   ]
+  },
+  "zh.stim.b1-u8-weixin": {
+   "setting": "Lin Xiaoyu y su hermano menor discuten sobre el celular.",
+   "lines": [
+    "林小雨: 你怎么一直看手机？吃饭的时候别看了！",
+    "弟弟: 我在跟朋友用微信聊天。",
+    "林小雨: 你每天看社交媒体看几个小时？",
+    "弟弟: 三四个小时吧。",
+    "林小雨: 太多了！你都没有时间学习了。",
+    "弟弟: 可是我的朋友都在微信上。不聊天，我就什么都不知道。",
+    "林小雨: 那你学习以后再聊天吧。"
+   ]
+  },
+  "zh.stim.b1-u8-shipin": {
+   "setting": "Instrucciones para hacer una videollamada por WeChat en la computadora.",
+   "lines": [
+    "一、先把电脑打开，看看网络有没有信号。",
+    "二、打开微信，找到你朋友的名字。",
+    "三、点一下“视频聊天”。",
+    "四、要是看不见朋友，你可以把电脑关了，再打开。",
+    "五、聊天的时候可以拍照片，照片会保存在电脑里。"
+   ]
+  }
+ }
+}

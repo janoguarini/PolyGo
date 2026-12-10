@@ -62,6 +62,7 @@ const SPANISH: Record<CourseKey, RegExp> = {
   'es-it': ENGLISH_IT,
   // Restos del español en el italiano: sólo signos, tildes que el italiano no usa y palabras que no son italianas.
   'pt-it': residueRe('ñ¿¡', 'qué|cómo|unos|unas|ella|ellos|nosotros|ahora|aquí|esto|eso|tienes|quiero|muy|también'),
+  'zh-it': residueRe('ñ¿¡', 'qué|cómo|unos|unas|ella|ellos|nosotros|ahora|aquí|esto|eso|tienes|quiero|muy|también'),
   'fr-it': residueRe('ñ¿¡áíóú', 'qué|cómo|unos|unas|ella|ellos|nosotros|ahora|aquí|esto|eso|tienes|quiero|muy|porque|está|también'),
   // Restos del español en el portugués: español y portugués comparten muchas palabras; sólo signos y
   // palabras que no existen en portugués («y» queda fuera: es francesa, «il y a»).

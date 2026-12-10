@@ -1,0 +1,888 @@
+{
+ "unit": "a1-u11",
+ "level": "A1",
+ "titleTarget": "喜欢",
+ "strings": [
+  {
+   "id": "51e93a8f92",
+   "es": "Gustos y habilidades",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "喜欢"
+  },
+  {
+   "id": "f731c3f5d3",
+   "es": "Decir lo que te gusta con 喜欢, lo que sabes hacer con 会, lo que puedes con 能 y cómo estás con 很 + adjetivo.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "fc7074e607",
+   "es": "Puedes decir 我喜欢… / 我不喜欢…, contar lo que sabes hacer (我会游泳), decir si puedes (我今天不能去) y describir con 很 + adjetivo (我很忙).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "66c0c2e46c",
+   "es": "喜欢 + cosa o verbo · 会 y 能 · 很 + adjetivo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "977944a109",
+   "es": "喜欢 (xǐhuan) es «gustar» y funciona como un verbo común: 我喜欢猫 («me gustan los gatos», literalmente «yo gusto gatos»); también va con otro verbo: 我喜欢看电影. 会 (huì) es «saber hacer algo aprendido» (我会游泳) y 能 (néng) es «poder» en ese momento (我今天不能去). Los adjetivos van con 很 y sin 是: 我很忙.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "82b1691881",
+   "es": "Me gusta escuchar música.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我喜欢听音乐。"
+  },
+  {
+   "id": "c5be1cb972",
+   "es": "¿Sabes hablar chino?",
+   "kinds": [
+    "example"
+   ],
+   "target": "你会说中文吗？"
+  },
+  {
+   "id": "d2fbc4f789",
+   "es": "Hoy estoy muy cansado/a.",
+   "kinds": [
+    "example"
+   ],
+   "target": "今天我很累。"
+  },
+  {
+   "id": "a2a5023c57",
+   "es": "gustar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "喜欢"
+  },
+  {
+   "id": "7bf1380633",
+   "es": "me gusta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "喜欢"
+  },
+  {
+   "id": "f0a88e36a8",
+   "es": "Me gustan los gatos.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "我喜欢猫。"
+  },
+  {
+   "id": "3ba5486a28",
+   "es": "escuchar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "听"
+  },
+  {
+   "id": "867a81954c",
+   "es": "oír",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "听"
+  },
+  {
+   "id": "88752b6636",
+   "es": "música",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "音乐"
+  },
+  {
+   "id": "5367db38d0",
+   "es": "película",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "电影"
+  },
+  {
+   "id": "1694f83179",
+   "es": "cine",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "电影"
+  },
+  {
+   "id": "6edeee4e21",
+   "es": "¿Te gusta ver películas?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "你喜欢看电影吗？"
+  },
+  {
+   "id": "3f5c5d6ba9",
+   "es": "nadar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "游泳"
+  },
+  {
+   "id": "e6dccda867",
+   "es": "Sé nadar.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我会游泳。"
+  },
+  {
+   "id": "c8f1fc284c",
+   "es": "cantar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "唱歌"
+  },
+  {
+   "id": "6b03ba2e8f",
+   "es": "No me gusta cantar.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我不喜欢唱歌。"
+  },
+  {
+   "id": "52e9833dc9",
+   "es": "bailar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "跳舞"
+  },
+  {
+   "id": "ad9c3100fe",
+   "es": "¿Sabes bailar?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "你会跳舞吗？"
+  },
+  {
+   "id": "a17d3f9d73",
+   "es": "jugar al fútbol",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "踢足球"
+  },
+  {
+   "id": "444c467962",
+   "es": "Me gusta jugar al fútbol.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我喜欢踢足球。"
+  },
+  {
+   "id": "1bc4661484",
+   "es": "manejar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "开车"
+  },
+  {
+   "id": "577d624bbe",
+   "es": "conducir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "开车"
+  },
+  {
+   "id": "1524f1c1c6",
+   "es": "No sé manejar.",
+   "kinds": [
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我不会开车。"
+  },
+  {
+   "id": "fa22ea6458",
+   "es": "saber (hacer algo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "会"
+  },
+  {
+   "id": "e4c3c15369",
+   "es": "saber",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "会"
+  },
+  {
+   "id": "8c2128df69",
+   "es": "poder",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "能"
+  },
+  {
+   "id": "e098df51c1",
+   "es": "¿Mañana puedes venir?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "明天你能来吗？"
+  },
+  {
+   "id": "d178403131",
+   "es": "ocupado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "忙"
+  },
+  {
+   "id": "f4a10d57a1",
+   "es": "ocupada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "忙"
+  },
+  {
+   "id": "47e613ffcc",
+   "es": "Hoy estoy muy ocupado/a.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我今天很忙。"
+  },
+  {
+   "id": "2dff4688ec",
+   "es": "cansado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "累"
+  },
+  {
+   "id": "6f35ac9efa",
+   "es": "cansada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "累"
+  },
+  {
+   "id": "a912ef8dbd",
+   "es": "Estoy muy cansado/a.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我很累。"
+  },
+  {
+   "id": "0e02f47425",
+   "es": "contento",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "高兴"
+  },
+  {
+   "id": "56c7511a7f",
+   "es": "contenta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "高兴"
+  },
+  {
+   "id": "9f1bd57ca8",
+   "es": "feliz",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "高兴"
+  },
+  {
+   "id": "737bbbf41c",
+   "es": "Estoy muy contento/a.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我很高兴。"
+  },
+  {
+   "id": "955cd2727e",
+   "es": "lindo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "漂亮"
+  },
+  {
+   "id": "6bab3007f5",
+   "es": "linda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "漂亮"
+  },
+  {
+   "id": "0e19bd1726",
+   "es": "bonito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "漂亮"
+  },
+  {
+   "id": "d3ef6182c9",
+   "es": "bonita",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "漂亮"
+  },
+  {
+   "id": "4cf9bb1510",
+   "es": "Ella es muy linda.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "她很漂亮。"
+  },
+  {
+   "id": "f79a2f035b",
+   "es": "Esta habitación es muy grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这个房间很大。"
+  },
+  {
+   "id": "5a7e7a8a9b",
+   "es": "chico",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "小"
+  },
+  {
+   "id": "057bb44c9d",
+   "es": "chica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "小"
+  },
+  {
+   "id": "8d34b7b6ce",
+   "es": "pequeño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "小"
+  },
+  {
+   "id": "91b00b35a1",
+   "es": "pequeña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "小"
+  },
+  {
+   "id": "1af9dc6344",
+   "es": "Mi habitación es muy chica.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我的房间很小。"
+  },
+  {
+   "id": "1da26ce490",
+   "es": "muchísimo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "非常"
+  },
+  {
+   "id": "b5caa1ecc1",
+   "es": "sumamente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "非常"
+  },
+  {
+   "id": "f24c45f401",
+   "es": "Me encanta jugar al fútbol.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我非常喜欢踢足球。"
+  },
+  {
+   "id": "46fe9aacfa",
+   "es": "我喜欢…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "89ad552c2a",
+   "es": "Decir lo que te gusta y lo que no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e18e192ce4",
+   "es": "喜欢 (xǐhuan) es «gustar», pero se usa como un verbo común: 我喜欢猫 es «me gustan los gatos» (literalmente «yo gusto gatos»). Para negar, 不 va antes: 我不喜欢…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5539ed9f9b",
+   "es": "No me gusta la leche.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我不喜欢牛奶。"
+  },
+  {
+   "id": "54fb28107d",
+   "es": "Dices lo que te gusta con 喜欢.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fd9345ec25",
+   "es": "Niegas con 不喜欢.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "83760afebe",
+   "es": "¿Qué significa «喜欢»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0eeff5f7bd",
+   "es": "No me gusta el té.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我不喜欢茶。"
+  },
+  {
+   "id": "55961f0275",
+   "es": "喜欢 se niega con 不.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "不"
+  },
+  {
+   "id": "3a5c84d4e1",
+   "es": "唱歌和跳舞",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "73dec83cef",
+   "es": "Hablar de pasatiempos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "aad8a721fc",
+   "es": "Muchas actividades son verbo + cosa: 唱歌 «cantar» (cantar canciones), 跳舞 «bailar», 踢足球 «jugar al fútbol» (patear la pelota). Van después de 喜欢: 我喜欢跳舞.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5dc321931b",
+   "es": "Me gusta bailar.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "我喜欢跳舞。"
+  },
+  {
+   "id": "9498fc23e2",
+   "es": "A él le encanta jugar al fútbol.",
+   "kinds": [
+    "example"
+   ],
+   "target": "他非常喜欢踢足球。"
+  },
+  {
+   "id": "22fc24c17d",
+   "es": "Nombras pasatiempos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "02e073c80b",
+   "es": "Dices que algo te encanta con 非常喜欢.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c38959771c",
+   "es": "¿Qué significa «非常»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "edd6bafefa",
+   "es": "我会游泳",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3e361df09e",
+   "es": "Decir lo que sabes hacer.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "97c30b9beb",
+   "es": "会 (huì) es «saber hacer» algo que se aprende: nadar, manejar, un idioma. Va antes del verbo: 我会游泳. Se niega con 不, que antes del cuarto tono de 会 se dice bú: 我不会开车 (wǒ bú huì kāichē).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "85398021c5",
+   "es": "Dices lo que sabes hacer con 会.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1b0bb7b354",
+   "es": "Dices lo que no sabes con 不会.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "20d6472b26",
+   "es": "¿Qué significa «会»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f7bbf8951a",
+   "es": "Para algo aprendido, como nadar, se usa 会.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "会"
+  },
+  {
+   "id": "ed9c641edf",
+   "es": "不 va antes de 会 y se pronuncia bú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "我不会开车。"
+  },
+  {
+   "id": "13e64d4e2d",
+   "es": "不 antes de un cuarto tono (会) se dice bú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wǒ bú huì kāichē"
+  },
+  {
+   "id": "52b686b8be",
+   "es": "你能来吗？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a149c9288b",
+   "es": "Decir si puedes hacer algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "116deaca4e",
+   "es": "能 (néng) es «poder»: si es posible en ese momento. 我今天不能去 «hoy no puedo ir». Compara: 我会游泳 (sé nadar) y 今天我不能游泳 (hoy no puedo nadar).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "960391dd2b",
+   "es": "Hoy no puedo ir.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "今天我不能去。"
+  },
+  {
+   "id": "257b9f6663",
+   "es": "Preguntas si alguien puede con 能…吗？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dcb05f0f05",
+   "es": "Distingues 会 (saber) y 能 (poder).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9c4124cb5b",
+   "es": "¿Qué significa «能»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "df4ad3bb40",
+   "es": "Poder en este momento: 能. Saber hacer: 会.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "能"
+  },
+  {
+   "id": "93440ada39",
+   "es": "Sé hablar chino.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我会说中文。"
+  },
+  {
+   "id": "d3ef756f3a",
+   "es": "Un idioma se aprende: 会.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "会"
+  },
+  {
+   "id": "88c7e4cf8d",
+   "es": "¿Puedes venir mañana?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你明天能来吗？"
+  },
+  {
+   "id": "960aa0208a",
+   "es": "我很忙",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "33b6dec877",
+   "es": "Decir cómo estás y describir cosas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cf979a3a30",
+   "es": "Los adjetivos van con 很 y sin 是: 我很忙 «estoy (muy) ocupado/a», 这个房间很大 «esta habitación es grande». 很 casi no suma «muy»: es lo normal. Para «muchísimo», 非常: 我非常累.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b231f40d1e",
+   "es": "Hoy estoy ocupado/a.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我今天很忙。"
+  },
+  {
+   "id": "4e7bb84c19",
+   "es": "Mi habitación es chica.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我的房间很小。"
+  },
+  {
+   "id": "472feadc6d",
+   "es": "Dices cómo estás con 很 + adjetivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "130197b1fc",
+   "es": "Describes cosas como grandes o chicas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cf0cd408dd",
+   "es": "¿Qué significa «忙»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e3ec54ffa3",
+   "es": "Con adjetivos va 很, no 是.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "很"
+  },
+  {
+   "id": "3da1c217de",
+   "es": "Estoy muy cansado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ hěn lèi"
+  },
+  {
+   "id": "ed15cb8efe",
+   "es": "Hoy estoy ocupado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "jīntiān wǒ hěn máng"
+  },
+  {
+   "id": "fcd1f79275",
+   "es": "Lo que te gusta",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "97dc6ee1da",
+   "es": "Cuenta qué te gusta hacer y qué sabes hacer (y qué no). Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "64abe132cb",
+   "es": "Dices qué te gusta (喜欢)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7a88466dda",
+   "es": "Dices qué sabes hacer (会)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "fb2da48bc1",
+   "es": "Uso 喜欢 + verbo o cosa.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "117e098d61",
+   "es": "Uso 会 / 不会 para lo que sé hacer.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

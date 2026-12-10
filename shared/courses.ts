@@ -316,6 +316,16 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'hidden',
     levels: ['A1', 'A2', 'B1'],
   },
+  /** Chino para italohablantes (docs/FROM_EN.md §8; prefijo zhi). Oculto hasta la próxima versión. */
+  {
+    code: 'zh-from-it',
+    target: 'zh',
+    source: 'it',
+    isDefault: false,
+    position: 33,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
@@ -363,6 +373,7 @@ const ITALIAN_NAMES: Record<string, string> = {
   es: 'spagnolo',
   fr: 'francese',
   pt: 'portoghese',
+  zh: 'cinese',
 };
 
 /**

@@ -1,0 +1,1526 @@
+{
+ "unit": "b1-u05",
+ "level": "B1",
+ "titleTarget": "工作和学习 Work and studies",
+ "strings": [
+  {
+   "id": "0c00df4188",
+   "es": "Postúlate a un puesto, preséntate en una entrevista, organiza el trabajo con 把 (把报告写完) y escribe un correo formal.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "bf115ea13f",
+   "es": "Puedes postularte a un puesto, presentarte en una entrevista, decir qué hiciste con las cosas en el trabajo (把…) y escribir un correo formal.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "16507bcf8c",
+   "es": "把 + objeto + verbo + resultado · el correo formal",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "a7cc5d78e1",
+   "es": "Con 把 el objeto va antes del verbo para decir qué haces con él y cómo termina: sujeto + 把 + objeto + verbo + algo más. El verbo nunca va solo: lleva un resultado (写完, 做好), un destinatario (发给经理) o un lugar (放在桌子上). 请把报告写完 (termina el informe, por favor). En el trabajo se usa 您 con el jefe, los clientes y los desconocidos. Un correo formal empieza con 尊敬的 + nombre o cargo (尊敬的张经理：), saluda con 您好！, presenta el tema con 关于…, pide con 请您… y se despide con 谢谢您 (y en papel, con la fórmula 此致敬礼).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "e4e1dedca6",
+   "es": "Termina de escribir el informe, por favor.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "请把报告写完。"
+  },
+  {
+   "id": "41a41bcad0",
+   "es": "Le mandé el documento al gerente.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我把文件发给经理了。"
+  },
+  {
+   "id": "b8289493ba",
+   "es": "Estimada gerente Zhang: ¡Buenos días!",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "尊敬的张经理：您好！"
+  },
+  {
+   "id": "bf63ce7550",
+   "es": "solicitar, postularse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "申请"
+  },
+  {
+   "id": "4e3345f81f",
+   "es": "solicitar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "申请"
+  },
+  {
+   "id": "44970d8564",
+   "es": "postularse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "申请"
+  },
+  {
+   "id": "0ec5e6d078",
+   "es": "aplicar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "申请"
+  },
+  {
+   "id": "c26b2ae22d",
+   "es": "Quiero postularme a este trabajo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我想申请这个工作。"
+  },
+  {
+   "id": "9cda370a19",
+   "es": "entrevista de trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "面试"
+  },
+  {
+   "id": "6e80bb3110",
+   "es": "entrevista",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "面试"
+  },
+  {
+   "id": "6be1b15eeb",
+   "es": "Mañana por la mañana tengo una entrevista de trabajo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "明天上午我去面试。"
+  },
+  {
+   "id": "4011c04ed9",
+   "es": "experiencia (práctica)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "经验"
+  },
+  {
+   "id": "4ecef0e4a4",
+   "es": "experiencia laboral",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "经验"
+  },
+  {
+   "id": "421d7e0d9c",
+   "es": "Tengo dos años de experiencia laboral.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我有两年工作经验。"
+  },
+  {
+   "id": "e0f4ce44bc",
+   "es": "currículum",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "简历"
+  },
+  {
+   "id": "0f5fed1791",
+   "es": "CV",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "简历"
+  },
+  {
+   "id": "d54eb7dce1",
+   "es": "curriculum",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "简历"
+  },
+  {
+   "id": "6e6a8efdeb",
+   "es": "Envíennos su currículum, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "请把简历发给我们。"
+  },
+  {
+   "id": "beb3653fa5",
+   "es": "encargarse de",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "负责"
+  },
+  {
+   "id": "13438c2b67",
+   "es": "ser responsable de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "负责"
+  },
+  {
+   "id": "2e2bd1fdf2",
+   "es": "estar a cargo de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "负责"
+  },
+  {
+   "id": "7a81266f64",
+   "es": "Me encargo de escribir los informes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我负责写报告。"
+  },
+  {
+   "id": "b7543b3bcc",
+   "es": "sueldo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "工资"
+  },
+  {
+   "id": "cec2dbf1d3",
+   "es": "salario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "工资"
+  },
+  {
+   "id": "2105816406",
+   "es": "Este trabajo tiene un sueldo alto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这个工作工资很高。"
+  },
+  {
+   "id": "dd8ca4bb0a",
+   "es": "informe",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "报告"
+  },
+  {
+   "id": "203046813a",
+   "es": "reporte",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "报告"
+  },
+  {
+   "id": "7c0f372e2d",
+   "es": "documento, archivo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "文件"
+  },
+  {
+   "id": "edc5f2cc3c",
+   "es": "documento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "文件"
+  },
+  {
+   "id": "247a8174ec",
+   "es": "archivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "文件"
+  },
+  {
+   "id": "09cd21c6d2",
+   "es": "jefe, dueño",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "老板"
+  },
+  {
+   "id": "8eb0d859f5",
+   "es": "dueño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "老板"
+  },
+  {
+   "id": "8c40b4869f",
+   "es": "patrón",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "老板"
+  },
+  {
+   "id": "73493c6b9a",
+   "es": "Nuestro jefe es muy buena persona.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我们老板人很好。"
+  },
+  {
+   "id": "8ccf5974fa",
+   "es": "estimado, respetar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "尊敬"
+  },
+  {
+   "id": "9cf2e615ce",
+   "es": "estimado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "尊敬"
+  },
+  {
+   "id": "209a9791f8",
+   "es": "respetar",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "尊敬"
+  },
+  {
+   "id": "a0ff2b9a5d",
+   "es": "sobre, acerca de",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "关于"
+  },
+  {
+   "id": "fc4c70f22d",
+   "es": "acerca de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "关于"
+  },
+  {
+   "id": "cf61d75028",
+   "es": "con respecto a",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "关于"
+  },
+  {
+   "id": "ced1759aa3",
+   "es": "Sobre este tema, quería ponerme en contacto con usted.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "关于这个问题，我想跟您联系。"
+  },
+  {
+   "id": "3ec09d8af0",
+   "es": "hacer horas extra",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "加班"
+  },
+  {
+   "id": "98c726dc79",
+   "es": "horas extra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "加班"
+  },
+  {
+   "id": "d2270eff68",
+   "es": "trabajar horas extra",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "加班"
+  },
+  {
+   "id": "78d6d05353",
+   "es": "En nuestra empresa a menudo hacemos horas extra.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我们公司常常加班。"
+  },
+  {
+   "id": "f52848f8c0",
+   "es": "renunciar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "辞职"
+  },
+  {
+   "id": "610f945dce",
+   "es": "dimitir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "辞职"
+  },
+  {
+   "id": "ca8768eb22",
+   "es": "renunciar al trabajo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "辞职"
+  },
+  {
+   "id": "f6462d9c43",
+   "es": "Renunció el mes pasado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他上个月辞职了。"
+  },
+  {
+   "id": "84451ad1d3",
+   "es": "carrera, especialidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "专业"
+  },
+  {
+   "id": "9e334420f8",
+   "es": "carrera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "专业"
+  },
+  {
+   "id": "436a0b6e94",
+   "es": "especialidad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "专业"
+  },
+  {
+   "id": "24afe47d0b",
+   "es": "profesional",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "专业"
+  },
+  {
+   "id": "1240525cdf",
+   "es": "Mi carrera es Lengua Española.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我的专业是西班牙语。"
+  },
+  {
+   "id": "8c78915c42",
+   "es": "beca",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "奖学金"
+  },
+  {
+   "id": "35bbadd076",
+   "es": "Quiero solicitar una beca.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我想申请奖学金。"
+  },
+  {
+   "id": "a60b85d409",
+   "es": "cliente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "客户"
+  },
+  {
+   "id": "61274b52db",
+   "es": "clientes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "客户"
+  },
+  {
+   "id": "722b1099e8",
+   "es": "Tengo muchos clientes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我的客户很多。"
+  },
+  {
+   "id": "a0b0bdd2d4",
+   "es": "contactar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "联系"
+  },
+  {
+   "id": "af31609ed4",
+   "es": "ponerse en contacto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "联系"
+  },
+  {
+   "id": "f122838054",
+   "es": "comunicarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "联系"
+  },
+  {
+   "id": "e2064ada03",
+   "es": "contacto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "联系"
+  },
+  {
+   "id": "02c63bd665",
+   "es": "Si hay algún problema, comuníquese conmigo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "如果有问题，请跟我联系。"
+  },
+  {
+   "id": "492e7654a6",
+   "es": "organizar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "安排"
+  },
+  {
+   "id": "9bc9ebae70",
+   "es": "organización",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "安排"
+  },
+  {
+   "id": "22215ee1e2",
+   "es": "Así organicé el trabajo de la semana que viene.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "下个星期的工作我是这样安排的。"
+  },
+  {
+   "id": "7f10e292be",
+   "es": "申请工作",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1d94360a52",
+   "es": "Postularte a un puesto y hablar de tu carrera y tu experiencia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5050d6b669",
+   "es": "申请 es solicitar o postularse: 申请工作, 申请奖学金. 简历 es el currículum. 经验 es la experiencia práctica, la de trabajo (工作经验), distinta de 经历, que es algo que viviste. 专业 es la carrera o especialidad: 你的专业是什么？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "38efec3383",
+   "es": "Dices a qué te postulas con 申请.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ec3a01a5ab",
+   "es": "Hablas de tu carrera (专业) y tu experiencia (经验).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e79ad3793a",
+   "es": "¿Qué significa «经验»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "daf0bd28e6",
+   "es": "经验 es la experiencia práctica; 经历 (U1) es una experiencia vivida.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "经验"
+  },
+  {
+   "id": "061151a1b8",
+   "es": "申请 + lo que pides: 申请工作.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "申请"
+  },
+  {
+   "id": "cd896c520b",
+   "es": "工作经验: experiencia laboral.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "经验"
+  },
+  {
+   "id": "00bb6e8841",
+   "es": "Tengo tres años de experiencia laboral.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ yǒu sān nián gōngzuò jīngyàn"
+  },
+  {
+   "id": "62e6afaa52",
+   "es": "Di qué estudias o estudiaste (por ejemplo, inglés).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你的专业是什么？"
+  },
+  {
+   "id": "205f3859ab",
+   "es": "面试",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "449a9a521a",
+   "es": "Hablar de una entrevista, del sueldo y de las condiciones del trabajo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fa13aee17b",
+   "es": "面试 es la entrevista de trabajo: 我去面试. En el trabajo se usa 您 con el jefe, los clientes y los desconocidos. 老板 es el jefe o el dueño de un negocio (más coloquial que 经理, gerente). 工资 es el sueldo, 加班 hacer horas extra y 辞职 renunciar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bf066e44cf",
+   "es": "Hablas de la entrevista, el sueldo y el jefe.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "882337b088",
+   "es": "Cuentas que alguien renunció o hace horas extra.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cba13ec1f2",
+   "es": "¿Qué significa «面试»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b4c24481fa",
+   "es": "去面试: ir a una entrevista de trabajo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "面试"
+  },
+  {
+   "id": "a5fdfc3ca6",
+   "es": "Este trabajo tiene un sueldo alto, pero a menudo hay que hacer horas extra.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这个工作工资很高，可是常常加班。"
+  },
+  {
+   "id": "2072e92e4d",
+   "es": "工资很高: el sueldo es alto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "工资"
+  },
+  {
+   "id": "322d0fad08",
+   "es": "¿Qué significa «老板»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0d8642dc65",
+   "es": "¿Por qué renunciaste?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "nǐ wèishénme cízhí"
+  },
+  {
+   "id": "dfa6888b94",
+   "es": "Responde que no te gusta hacer horas extra.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你喜欢加班吗？"
+  },
+  {
+   "id": "4b054e03c1",
+   "es": "把报告写完",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "401dea4516",
+   "es": "Decir qué haces con las cosas en el trabajo con 把.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5eb832b0db",
+   "es": "Con 把 (lo viste en A2) pones el objeto antes del verbo para decir qué haces con él y cómo termina: 把 + objeto + verbo + resultado o destino. 把报告写完 (terminar de escribir el informe), 把文件发给经理 (mandarle el documento al gerente), 把简历放在桌子上 (dejar el currículum sobre la mesa). El verbo nunca va solo: lleva 完, 好, 给…, 在…. 负责 es encargarse de algo y 安排 organizar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8e4a80cfb6",
+   "es": "Usas 把 + objeto + verbo + 完 / 给 / 在.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "12704e5631",
+   "es": "Dices de qué te encargas con 负责.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "533599c59c",
+   "es": "把 + objeto + verbo + resultado: 把报告写完.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "把"
+  },
+  {
+   "id": "767d163d80",
+   "es": "发给 + persona: mandarle algo a alguien.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "给"
+  },
+  {
+   "id": "1e24cff80e",
+   "es": "Deja el currículum sobre la mesa, por favor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "请把简历放在桌子上。"
+  },
+  {
+   "id": "f54e49470c",
+   "es": "放在 + lugar: dejar algo en un lugar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "在"
+  },
+  {
+   "id": "ce602caf0f",
+   "es": "Un aviso de trabajo de una agencia de viajes de Cantón.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u5-zhaopin"
+  },
+  {
+   "id": "157bc11847",
+   "es": "¿A quién busca la agencia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u5-zhaopin"
+  },
+  {
+   "id": "07c56384df",
+   "es": "A alguien que estudió español, habla inglés y tiene dos años de experiencia",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u5-zhaopin"
+  },
+  {
+   "id": "3670d4ca8f",
+   "es": "A un estudiante sin experiencia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "80867a1400",
+   "es": "A un guía que hable japonés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e5fdd1ecf7",
+   "es": "A alguien para trabajar los fines de semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7ac9a276ec",
+   "es": "El aviso dice 你的专业是西班牙语，也会说英语 y 你有两年工作经验.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u5-zhaopin"
+  },
+  {
+   "id": "b0f66264d0",
+   "es": "¿Qué hay que hacer para postularse?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u5-zhaopin"
+  },
+  {
+   "id": "421baeaf9f",
+   "es": "Mandar el currículum",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u5-zhaopin"
+  },
+  {
+   "id": "3eda8fc9cc",
+   "es": "Llamar por teléfono al jefe",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a0c0b434b",
+   "es": "Ir a la oficina el lunes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b9b17185b",
+   "es": "Escribir un informe",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4eb5feb1f",
+   "es": "El aviso termina con 想申请的人，请把简历发给我们.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u5-zhaopin"
+  },
+  {
+   "id": "411dee7f5e",
+   "es": "Di de qué te encargas en el trabajo (por ejemplo, de escribir los informes).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你负责什么工作？"
+  },
+  {
+   "id": "d58eaceee1",
+   "es": "正式的邮件",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b288ceacac",
+   "es": "Escribir y entender un correo formal.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "31d3237fdb",
+   "es": "Un correo formal empieza con 尊敬的 + nombre o cargo (尊敬的张经理：), saluda con 您好！, presenta el tema con 关于… (sobre…), pide con 请您… y se despide con 谢谢您. En papel se cierra con la fórmula 此致敬礼 (saludos cordiales). 联系 es contactar (跟…联系) y 客户 el cliente de una empresa.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "de1ad23a89",
+   "es": "Sobre este tema, comuníquese conmigo, por favor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "关于这个问题，请您跟我联系。"
+  },
+  {
+   "id": "4c0008cfca",
+   "es": "Empiezas un correo formal con 尊敬的… y 您好.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "874aa08b77",
+   "es": "Presentas el tema con 关于 y pides contacto con 请您跟我联系.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7cc160faf0",
+   "es": "¿Qué significa «关于»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4e00c62889",
+   "es": "尊敬的 + cargo o nombre abre un correo formal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "尊敬"
+  },
+  {
+   "id": "fcd581c3e6",
+   "es": "跟 + persona + 联系: ponerse en contacto con alguien.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "联系"
+  },
+  {
+   "id": "933ea8f29c",
+   "es": "Zhao Jing tiene una entrevista de trabajo con el gerente de la agencia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u5-mianshi"
+  },
+  {
+   "id": "11171aa2f0",
+   "es": "¿Por qué quiere Zhao Jing ese trabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u5-mianshi"
+  },
+  {
+   "id": "dccfe5945d",
+   "es": "Estudió español y le interesa el turismo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u5-mianshi"
+  },
+  {
+   "id": "e98e47ef63",
+   "es": "Porque el sueldo es alto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "245c67f047",
+   "es": "Porque vive cerca de la oficina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96b4daaf65",
+   "es": "Porque no tiene trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9e9f763519",
+   "es": "Ella responde 我的专业是西班牙语，我对旅游也很感兴趣.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u5-mianshi"
+  },
+  {
+   "id": "111c3306bb",
+   "es": "¿De qué se encargaba en su trabajo anterior?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u5-mianshi"
+  },
+  {
+   "id": "b9215e33f7",
+   "es": "De contactar a los clientes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u5-mianshi"
+  },
+  {
+   "id": "81808697b3",
+   "es": "De escribir informes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0cfd79206",
+   "es": "De organizar viajes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27702e8a9d",
+   "es": "De enseñar inglés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "925bed307b",
+   "es": "Ella dice 我在一家公司工作过两年，负责跟客户联系.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u5-mianshi"
+  },
+  {
+   "id": "d9f4aa24fa",
+   "es": "Por favor, comuníquese conmigo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "qǐng nín gēn wǒ liánxì"
+  },
+  {
+   "id": "f78410f385",
+   "es": "Responde que tienes muchos clientes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你的客户多吗？"
+  },
+  {
+   "id": "55c861c3aa",
+   "es": "Organizar la semana de trabajo y hablar de becas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "735e32ae2f",
+   "es": "En la oficina y en la universidad se combinan 把 y el registro formal: 请大家把报告写完, 我已经把简历发给学校了. 奖学金 es la beca: 申请奖学金. 安排 es organizar: 我是这样安排的 (lo organicé así).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4eaedfb632",
+   "es": "Ya le mandé el currículum a la universidad.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我已经把简历发给学校了。"
+  },
+  {
+   "id": "92370e2a47",
+   "es": "Quiero solicitar una beca para estudiar en China.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我想申请奖学金，去中国留学。"
+  },
+  {
+   "id": "fac243b596",
+   "es": "Entiendes un correo que organiza la semana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8094b25b7d",
+   "es": "Hablas de solicitar una beca.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d513598b22",
+   "es": "¿Qué significa «奖学金»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b878d38209",
+   "es": "Para estudiar se solicita una beca: 申请奖学金.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "奖学金"
+  },
+  {
+   "id": "0051fda4f1",
+   "es": "La gerente Zhang le escribe a su equipo sobre la semana que viene.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u5-anpai"
+  },
+  {
+   "id": "882c81d592",
+   "es": "¿Qué tiene que hacer el equipo antes del viernes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u5-anpai"
+  },
+  {
+   "id": "30a34c89f3",
+   "es": "Mandarle los documentos a la gerente",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u5-anpai"
+  },
+  {
+   "id": "f52fb004d3",
+   "es": "Terminar los informes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5d874f4fac",
+   "es": "Ir a Cantón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53446542e1",
+   "es": "Llamar a los clientes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "809efb3f1e",
+   "es": "El correo dice 星期五以前，请把文件发给我. Los informes son para la reunión del lunes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u5-anpai"
+  },
+  {
+   "id": "660abe74eb",
+   "es": "¿Qué va a hacer Wang Ming el miércoles?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u5-anpai"
+  },
+  {
+   "id": "3a6e2774d9",
+   "es": "Ir a Cantón a reunirse con clientes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u5-anpai"
+  },
+  {
+   "id": "11f39bf178",
+   "es": "Escribir el informe",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9531ea25c1",
+   "es": "Hacer una entrevista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d9a066c20",
+   "es": "Organizar la reunión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb47765f76",
+   "es": "El correo dice 星期三王明去广州，跟客户见面.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u5-anpai"
+  },
+  {
+   "id": "019dd78d9d",
+   "es": "Mark y Lin Xiaoyu, dos estudiantes, hablan de una beca.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u5-jiangxuejin"
+  },
+  {
+   "id": "fe2c990514",
+   "es": "¿Quién se encarga de la beca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u5-jiangxuejin"
+  },
+  {
+   "id": "e92024aef7",
+   "es": "El profesor Chen",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u5-jiangxuejin"
+  },
+  {
+   "id": "e3409ed27e",
+   "es": "Lin Xiaoyu",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "83c297efdc",
+   "es": "El gerente de una empresa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7cda0ca2c",
+   "es": "Mark",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f270d4198",
+   "es": "Xiaoyu dice 你可以跟陈老师联系，他负责这个奖学金.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u5-jiangxuejin"
+  },
+  {
+   "id": "539e0b48cf",
+   "es": "¿Qué cambiaría para Mark si consigue la beca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u5-jiangxuejin"
+  },
+  {
+   "id": "b1837f3e49",
+   "es": "Ya no tendría que trabajar en la cafetería",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u5-jiangxuejin"
+  },
+  {
+   "id": "16f4ce4877",
+   "es": "Podría mudarse a Cantón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4cd7580a31",
+   "es": "Tendría que hacer horas extra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e0f42522c6",
+   "es": "Dejaría de estudiar chino",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5a85ed32cd",
+   "es": "Mark dice 如果有奖学金，我就不用在咖啡馆工作了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u5-jiangxuejin"
+  },
+  {
+   "id": "0eb03f3c7b",
+   "es": "Gracias por darme esta oportunidad.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "xièxie nín gěi wǒ zhège jīhuì"
+  },
+  {
+   "id": "90bacccc3f",
+   "es": "Responde que sí, que ya la solicitaste.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你申请奖学金了吗？"
+  },
+  {
+   "id": "71dfdb89ad",
+   "es": "Un correo formal para postularte a un puesto",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "4210c21ac6",
+   "es": "Escribe un correo formal para postularte a un puesto: saluda (尊敬的…, 您好), di a qué te postulas, cuenta tu carrera y tu experiencia, di qué enviaste (把…发给您) y despídete. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "a6b9331d2f",
+   "es": "Empiezas con 尊敬的…",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "27d6058a7a",
+   "es": "Dices a qué te postulas (申请)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "53622da4c2",
+   "es": "Usas 把 (把简历发给…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7a671e01f8",
+   "es": "Tratas de 您 a quien lee",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a3b9a21f75",
+   "es": "Empiezo con 尊敬的… y 您好.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3d9fbf5135",
+   "es": "Digo a qué me postulo y cuento mi carrera y mi experiencia.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "cae0fb66ab",
+   "es": "Uso 把 y trato de 您; termino con 谢谢您.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.b1-u5-zhaopin": {
+   "setting": "Un aviso de trabajo de una agencia de viajes de Cantón.",
+   "lines": [
+    "广州一家旅游公司在找新同事。",
+    "你的专业是西班牙语，也会说英语。",
+    "你有两年工作经验。",
+    "你要负责公司的西班牙语文件。",
+    "工资很好，周末不加班。",
+    "想申请的人，请把简历发给我们。"
+   ]
+  },
+  "zh.stim.b1-u5-mianshi": {
+   "setting": "Zhao Jing tiene una entrevista de trabajo con el gerente de la agencia.",
+   "lines": [
+    "经理: 赵静，你好。请坐。",
+    "赵静: 您好！谢谢您给我这个面试的机会。",
+    "经理: 你为什么想申请这个工作？",
+    "赵静: 我的专业是西班牙语，我对旅游也很感兴趣。",
+    "经理: 你有工作经验吗？",
+    "赵静: 有。我在一家公司工作过两年，负责跟客户联系。",
+    "经理: 我们有的时候要加班，你可以吗？",
+    "赵静: 没问题。"
+   ]
+  },
+  "zh.stim.b1-u5-anpai": {
+   "setting": "La gerente Zhang le escribe a su equipo sobre la semana que viene.",
+   "lines": [
+    "大家好！",
+    "关于下个星期的工作，我是这样安排的：",
+    "星期一上午九点开会，请大家把报告写完。",
+    "星期三王明去广州，跟客户见面。",
+    "星期五以前，请把文件发给我。",
+    "这个星期大家可能要加班，谢谢大家！"
+   ]
+  },
+  "zh.stim.b1-u5-jiangxuejin": {
+   "setting": "Mark y Lin Xiaoyu, dos estudiantes, hablan de una beca.",
+   "lines": [
+    "马克: 小雨，你申请奖学金了吗？",
+    "林小雨: 申请了。我昨天把简历发给学校了。",
+    "马克: 我也想申请，可是我不知道怎么写。",
+    "林小雨: 你可以跟陈老师联系，他负责这个奖学金。",
+    "马克: 如果有奖学金，我就不用在咖啡馆工作了。",
+    "林小雨: 对！你一定要试试。"
+   ]
+  }
+ }
+}

@@ -15,6 +15,7 @@ import { ZH_FROM_PT_WRITING_TASKS } from './from-en/generated/writing-zh-pt';
 import { DE_FROM_PT_WRITING_TASKS } from './from-en/generated/writing-de-pt';
 import { ES_FROM_IT_WRITING_TASKS } from './from-en/generated/writing-es-it';
 import { FR_FROM_IT_WRITING_TASKS } from './from-en/generated/writing-fr-it';
+import { ZH_FROM_IT_WRITING_TASKS } from './from-en/generated/writing-zh-it';
 import { PT_FROM_IT_WRITING_TASKS } from './from-en/generated/writing-pt-it';
 import { IT_FROM_FR_WRITING_TASKS } from './from-en/generated/writing-it-fr';
 import { DE_FROM_FR_WRITING_TASKS } from './from-en/generated/writing-de-fr';
@@ -81,6 +82,7 @@ export const WRITING_TASKS: readonly WritingTaskDef[] = [
   ...DE_FROM_PT_WRITING_TASKS,
   ...ES_FROM_IT_WRITING_TASKS,
   ...FR_FROM_IT_WRITING_TASKS,
+  ...ZH_FROM_IT_WRITING_TASKS,
   ...PT_FROM_IT_WRITING_TASKS,
   ...IT_FROM_FR_WRITING_TASKS,
   ...PT_FROM_FR_WRITING_TASKS,

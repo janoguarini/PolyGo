@@ -1,0 +1,774 @@
+{
+ "unit": "a1-u08",
+ "level": "A1",
+ "titleTarget": "每天",
+ "strings": [
+  {
+   "id": "3da90a7818",
+   "es": "Todos los días",
+   "kinds": [
+    "unit.title",
+    "exercise.option"
+   ],
+   "target": "每天"
+  },
+  {
+   "id": "2d60929381",
+   "es": "Contar tu rutina: levantarte, desayunar, trabajar o estudiar, con la palabra de tiempo antes del verbo.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "2723bffde4",
+   "es": "Puedes contar qué haces en un día normal (起床, 工作, 学习, 睡觉) y cuándo (每天, 早上, 晚上), con el tiempo antes del verbo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "36cce938f9",
+   "es": "Tiempo antes del verbo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "55589cf993",
+   "es": "En chino la palabra de tiempo va antes del verbo, nunca al final: 我每天学习中文 («yo todos los días estudio chino»). También puede ir al principio de la oración: 早上我喝咖啡. El verbo no cambia nunca.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "83a479a92d",
+   "es": "Estudio chino todos los días.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我每天学习中文。"
+  },
+  {
+   "id": "519036b2fd",
+   "es": "Por la mañana tomo café.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "早上我喝咖啡。"
+  },
+  {
+   "id": "5bc54bcf9e",
+   "es": "Por la noche miro la tele.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我晚上看电视。"
+  },
+  {
+   "id": "6df536c8f6",
+   "es": "todos los días",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "每天"
+  },
+  {
+   "id": "75622e7e4d",
+   "es": "cada día",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "每天"
+  },
+  {
+   "id": "208b49bfd4",
+   "es": "por la mañana",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "早上"
+  },
+  {
+   "id": "b9c28a8ef5",
+   "es": "a la mañana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "早上"
+  },
+  {
+   "id": "f78732d7da",
+   "es": "por la tarde",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "下午"
+  },
+  {
+   "id": "3a2e9466be",
+   "es": "a la tarde",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "下午"
+  },
+  {
+   "id": "9dfe5c0fe5",
+   "es": "Por la tarde trabajo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我下午工作。"
+  },
+  {
+   "id": "17e8703178",
+   "es": "por la noche",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "晚上"
+  },
+  {
+   "id": "ff7ac10e3e",
+   "es": "a la noche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "晚上"
+  },
+  {
+   "id": "c30a1ee17f",
+   "es": "levantarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "起床"
+  },
+  {
+   "id": "4eead89044",
+   "es": "Me levanto por la mañana.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "我早上起床。"
+  },
+  {
+   "id": "4948388a01",
+   "es": "desayuno",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "早饭"
+  },
+  {
+   "id": "92c85df9f9",
+   "es": "Desayuno.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我吃早饭。"
+  },
+  {
+   "id": "b0a4d86b9c",
+   "es": "trabajar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "工作"
+  },
+  {
+   "id": "96c39f73a9",
+   "es": "trabajo",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "工作"
+  },
+  {
+   "id": "48284f3c1f",
+   "es": "Él trabaja en casa.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "他在家工作。"
+  },
+  {
+   "id": "efaed1fbd9",
+   "es": "estudiar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "学习"
+  },
+  {
+   "id": "f3f41833b8",
+   "es": "mirar / leer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "看"
+  },
+  {
+   "id": "d57ff0a999",
+   "es": "mirar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "看"
+  },
+  {
+   "id": "cf542ada13",
+   "es": "ver",
+   "kinds": [
+    "word.accepted",
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "看"
+  },
+  {
+   "id": "f13f8e16a9",
+   "es": "leer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "看"
+  },
+  {
+   "id": "172def95a4",
+   "es": "Por la noche leo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我晚上看书。"
+  },
+  {
+   "id": "156cbdc95b",
+   "es": "tele",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "电视"
+  },
+  {
+   "id": "9a767c45d4",
+   "es": "televisión",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "电视"
+  },
+  {
+   "id": "2d6e0ba075",
+   "es": "hablar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "说"
+  },
+  {
+   "id": "2cd0f4308f",
+   "es": "decir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "说"
+  },
+  {
+   "id": "340a7aadd2",
+   "es": "¿Hablas chino?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "你说中文吗？"
+  },
+  {
+   "id": "7057dc0f3b",
+   "es": "cocinar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "做饭"
+  },
+  {
+   "id": "a77b05bdbc",
+   "es": "Mamá cocina seguido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "妈妈常常做饭。"
+  },
+  {
+   "id": "931bd8c8cc",
+   "es": "dormir",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "睡觉"
+  },
+  {
+   "id": "82b9388299",
+   "es": "Por la noche duermo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我晚上睡觉。"
+  },
+  {
+   "id": "d1b6e00f8d",
+   "es": "en casa",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "在家"
+  },
+  {
+   "id": "e73c8c4f3a",
+   "es": "después",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "word.accepted"
+   ],
+   "target": "然后"
+  },
+  {
+   "id": "5ac675ba63",
+   "es": "luego",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "然后"
+  },
+  {
+   "id": "a09cfc13a7",
+   "es": "Me levanto y después desayuno.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我起床，然后吃早饭。"
+  },
+  {
+   "id": "5ded7256bd",
+   "es": "seguido (a menudo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "常常"
+  },
+  {
+   "id": "505511e9c3",
+   "es": "a menudo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "常常"
+  },
+  {
+   "id": "1fc9374e66",
+   "es": "seguido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "常常"
+  },
+  {
+   "id": "443c700936",
+   "es": "frecuentemente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "常常"
+  },
+  {
+   "id": "97548b2e28",
+   "es": "Cocino seguido.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我常常做饭。"
+  },
+  {
+   "id": "c6fe2eb2c9",
+   "es": "早上",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6748ff21ad",
+   "es": "Contar cómo empieza tu día.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4ff9e1215b",
+   "es": "起床 (qǐchuáng) es «levantarse». 早饭 (zǎofàn) es «desayuno»: 吃早饭 es «desayunar». 早上 (zǎoshang) «por la mañana» va antes del verbo: 我早上起床.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "771b2b6458",
+   "es": "Por la mañana desayuno.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "早上我吃早饭。"
+  },
+  {
+   "id": "73e6242765",
+   "es": "Dices que te levantas con 起床.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cc29e444a9",
+   "es": "Pones el tiempo antes del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fc10ebda00",
+   "es": "¿Qué significa «早上»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c258437ca5",
+   "es": "¿Qué significa «早饭»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4d6d73822b",
+   "es": "El tiempo va antes del verbo: 我早上吃早饭.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "我早上吃早饭。"
+  },
+  {
+   "id": "4dec0b5788",
+   "es": "工作和学习",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "72d40126f3",
+   "es": "Decir si trabajas o estudias.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "dd205122ac",
+   "es": "工作 (gōngzuò) es «trabajar» y también «trabajo». 学习 (xuéxí) es «estudiar»: 学 es el mismo de 学生 (estudiante). 在家 (zài jiā) es «en casa» y va antes del verbo: 我在家工作.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "eab2ec69ed",
+   "es": "Estudio chino.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我学习中文。"
+  },
+  {
+   "id": "3ad50a18be",
+   "es": "Dices si trabajas o estudias.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "486c15c9f8",
+   "es": "Dices dónde con 在家 antes del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c976ad7997",
+   "es": "¿Qué significa «学习»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "efaa0cd1de",
+   "es": "Trabajo en casa.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我在家工作。"
+  },
+  {
+   "id": "15a1652a19",
+   "es": "El lugar con 在 va antes del verbo: 我在家工作.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "我在家工作。"
+  },
+  {
+   "id": "0d27502e84",
+   "es": "看和说",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ab315104a7",
+   "es": "Decir qué miras, lees y hablas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e0c0dee7e8",
+   "es": "看 (kàn) es «mirar»: 看电视 «mirar la tele». Con un libro es «leer»: 看书. 说 (shuō) es «hablar, decir»: 说中文 «hablar chino».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "91a60042a4",
+   "es": "Usas 看 para mirar la tele y leer un libro.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "31bde516f4",
+   "es": "Dices qué idioma hablas con 说.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4d4dc4c715",
+   "es": "¿Qué significa «看»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "932a75dbeb",
+   "es": "¿Qué significa «说»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "931d4b6fae",
+   "es": "下午和晚上",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "111d33232b",
+   "es": "Ubicar lo que haces en la tarde y en la noche.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "82312b8f46",
+   "es": "下午 (xiàwǔ) es «por la tarde» y 晚上 (wǎnshang) «por la noche». 做饭 (zuò fàn) es «cocinar» y 睡觉 (shuìjiào) «dormir». Todos van con el tiempo adelante: 我晚上做饭.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7399e3a77f",
+   "es": "Por la noche cocino.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "我晚上做饭。"
+  },
+  {
+   "id": "83bf9c6fd2",
+   "es": "Dices qué haces por la tarde y por la noche.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6fea017116",
+   "es": "Dices que cocinas y que duermes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ccd078fa01",
+   "es": "¿Qué significa «下午»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7831f7e5cf",
+   "es": "Por la tarde estudio.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ xiàwǔ xuéxí"
+  },
+  {
+   "id": "eea1694c23",
+   "es": "每天",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fcad55689e",
+   "es": "Contar tu rutina en orden.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e146992bc9",
+   "es": "每天 (měitiān) es «todos los días»; 常常 (chángcháng) «seguido»; 然后 (ránhòu) «después». 每天 y 常常 van antes del verbo: 我每天学习, 我常常做饭.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d5a671363c",
+   "es": "Cuentas tu rutina con 每天 y 然后.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1cee8043a0",
+   "es": "Pones 常常 antes del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5404346047",
+   "es": "¿Qué significa «每天»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7177ab7e2e",
+   "es": "¿Qué significa «然后»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c3cc18ab86",
+   "es": "每天 va antes del verbo, no al final.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "我每天学习中文。"
+  },
+  {
+   "id": "14c4bd1118",
+   "es": "Tu día",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "3a733c18f9",
+   "es": "Cuenta qué haces todos los días, por la mañana, por la tarde y por la noche. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "1a31072288",
+   "es": "Dices qué haces por la mañana (早上)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "761e8e7e79",
+   "es": "Ordenas con 然后",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "a12770caa8",
+   "es": "El momento del día va antes del verbo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "10d15366ee",
+   "es": "Uso 然后 para decir qué hago después.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

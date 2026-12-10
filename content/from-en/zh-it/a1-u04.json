@@ -1,0 +1,143 @@
+{
+  "unit": "a1-u04",
+  "strings": {
+    "90a8f76cc1": "La famiglia",
+    "81daff47c2": "Nominare la tua famiglia, dire quanti fratelli hai e di chi è qualcosa.",
+    "0a43bca35d": "Sai nominare la tua famiglia, dire quanti fratelli e sorelle hai (o che non ne hai) e indicare di chi è qualcosa con 的.",
+    "4ccae72fd5": "有 / 没有 e il classificatore 个",
+    "fb60d4bb44": "有 è “avere” e si nega con 没: 没有 (mai 不有). Per contare le persone, tra il numero e la parola va un classificatore: 两个哥哥. In italiano si dice solo “due fratelli”; in cinese il classificatore serve sempre. 个 è il più comune.",
+    "4f4ab3ad4c": "Ho due fratelli maggiori.",
+    "81791282a8": "Non ho sorelle minori.",
+    "b058a80c06": "famiglia / casa",
+    "d368c2ac7f": "famiglia",
+    "b3813027ed": "casa",
+    "24ee3c4794": "Nella mia famiglia siamo in quattro.",
+    "d193df4aee": "papà",
+    "26709765e7": "padre",
+    "ff53d9df69": "Mio papà è insegnante.",
+    "d99468a541": "madre",
+    "efa04f1aa9": "La mia mamma sta bene.",
+    "fbca9e883d": "fratello maggiore",
+    "6e060ae23e": "Lui è mio fratello maggiore.",
+    "8a6fff92da": "sorella maggiore",
+    "014f8f68ee": "Ho una sorella maggiore.",
+    "dc115ce4c2": "fratello minore",
+    "9df541eadf": "Mio fratello minore ha otto anni.",
+    "07b703cea4": "sorella minore",
+    "1e8b4a94a3": "È mia sorella minore (lei).",
+    "dcbf611fa5": "avere",
+    "fbda56f6ef": "non avere",
+    "6cf445d10d": "classificatore (persone e cose)",
+    "d2ab9dc65c": "classificatore",
+    "c9ea410900": "due sorelle maggiori",
+    "dff24396cd": "di (possesso)",
+    "717ce6a67f": "il mio amico",
+    "9159402996": "noi",
+    "a3db55ab78": "",
+    "e14fdbf57c": "Siamo amici.",
+    "868a925d82": "爸爸妈妈",
+    "3a998247a4": "Nominare il tuo papà e la tua mamma.",
+    "97570920d5": "爸爸 (bàba) e 妈妈 (māma) sono papà e mamma; la seconda sillaba è neutra. Con la famiglia stretta si dice 我妈妈 “la mia mamma”, senza niente in mezzo (e senza articolo: in cinese non esiste). 家 è “famiglia” o “casa”.",
+    "5057007417": "Nomini il tuo papà e la tua mamma.",
+    "d141ba5f8b": "Dici “la mia mamma” con 我妈妈.",
+    "22054ddd44": "Che cosa significa “爸爸”?",
+    "f4cbb245df": "Che cosa significa “妈妈”?",
+    "5d47b0a35d": "妈 è primo tono (mā); la seconda sillaba è neutra.",
+    "d76a410409": "Mia mamma è insegnante.",
+    "014d7fe5e3": "La mia mamma",
+    "fe4cc6cb53": "Papà",
+    "e72b22a402": "哥哥、姐姐、弟弟、妹妹",
+    "e40e824e03": "Nominare i tuoi fratelli e sorelle in base all’età.",
+    "b7c3c493a4": "In cinese non c’è una parola sola per “fratello” o “sorella”: si dice sempre se è maggiore o minore. 哥哥 fratello maggiore, 姐姐 sorella maggiore, 弟弟 fratello minore, 妹妹 sorella minore.",
+    "b35c52d15f": "Nomini i tuoi fratelli e sorelle in base a chi è maggiore o minore.",
+    "218182e49f": "Presenti un fratello con 他是我….",
+    "0136f6118b": "Che cosa significa “哥哥”?",
+    "ebb1cf0147": "Che cosa significa “妹妹”?",
+    "98acdfe72f": "哥哥 è il fratello maggiore; 弟弟, quello minore.",
+    "fda209d7c6": "Fratello maggiore",
+    "154017a22b": "我有…",
+    "a9b0c3c460": "Dire quanti fratelli e sorelle hai con 有 e 个.",
+    "b52bfb4324": "有 (yǒu) è “avere”. Per contare le persone, tra il numero e la parola va 个: 两个哥哥 “due fratelli maggiori”. Qui “due” è 两. Prima di 个, 一 si dice yí: 一个 (yí ge).",
+    "3b161cbda4": "Ho un fratello minore.",
+    "2e29611012": "yí ge",
+    "d05aa41428": "Dici che hai qualcosa con 有.",
+    "e4a8bc9f21": "Conti le persone con numero + 个.",
+    "7c81518b3a": "Che cosa significa “有”?",
+    "203744c14f": "“Avere” è 有. 是 è “essere”.",
+    "9fd73a82dd": "Ho due sorelle maggiori.",
+    "353414bba4": "Tra il numero e la persona va il classificatore 个: 两个姐姐.",
+    "38008ff505": "Ho due sorelle minori.",
+    "b54d89acf2": "一 prima di 个 si dice yí: yí ge.",
+    "d70d5205a0": "“Due” prima di 个 è 两 (liǎng), non 二.",
+    "f127804b92": "没有",
+    "9b0f4de053": "Dire che non hai qualcosa e chiedere se qualcuno ce l’ha.",
+    "6298e6d266": "有 si nega sempre con 没: 没有 (méiyǒu). “不有” non esiste. Per chiedere: 你有姐姐吗？",
+    "ce2403ddd7": "Hai una sorella maggiore?",
+    "263045b40b": "Neghi 有 con 没有.",
+    "0d19251576": "Chiedi se qualcuno ha qualcosa con 有…吗？",
+    "52eca0fbd7": "Che cosa significa “没有”?",
+    "26a27987ec": "Non ho sorelle maggiori.",
+    "3464f47881": "有 si nega con 没: 没有. “不有” è un errore molto comune.",
+    "4312844b3d": "Non ho fratelli maggiori.",
+    "738119fced": "Hai un fratello minore?",
+    "39cbfc30c8": "Non ho fratelli minori.",
+    "d94b487ae3": "Con 有 la negazione è 没: 我没有弟弟.",
+    "a09d8f0034": "我的 e 我们家",
+    "899d497c6f": "Indicare di chi è qualcosa con 的 e contare la tua famiglia.",
+    "92f4750d0e": "的 (de) indica di chi è qualcosa: 我的朋友 “il mio amico”, 老师的家 “la casa dell’insegnante”. Il proprietario viene sempre prima, al contrario di “la casa di…”. Con la famiglia stretta di solito si omette: 我妈妈. 我们家 è “la nostra famiglia”.",
+    "3e556130e1": "Nella nostra famiglia siamo in quattro.",
+    "23b267b13c": "Indichi di chi è qualcosa con 的.",
+    "b48e1625d8": "Dici quanti siete in famiglia con 家有 … 个人.",
+    "e049fd50c3": "Che cosa significa “的”?",
+    "d5ee1f8585": "Che cosa significa “我们”?",
+    "ae2a1157f8": "的 unisce il proprietario a quello che ha: 我的朋友 “il mio amico”.",
+    "138b60989c": "Nella nostra famiglia siamo in cinque.",
+    "e56b8590e9": "Il mio amico",
+    "d2dab6d1df": "Si dice anche 四口人, con il classificatore 口 che si usa per la famiglia.",
+    "1beda43ddd": "La tua famiglia",
+    "4594d8f7dd": "Racconta com’è la tua famiglia: quanti siete, quali fratelli e sorelle hai e quali no. Puoi scrivere in caratteri cinesi o in pinyin con le parole separate (con i segni dei toni, con i numeri o senza toni).",
+    "06644df724": "Dici che cosa hai con 有 + numero + 个",
+    "5a9912294e": "Dici qualcosa che non hai (没有)",
+    "18f5685776": "Uso 个 dopo il numero.",
+    "cdf294967c": "Nego 有 con 没有 (mai 不有)."
+  },
+  "accepted": {
+    "家": [
+      "la famiglia",
+      "la casa"
+    ],
+    "爸爸": [
+      "babbo"
+    ],
+    "妈妈": [
+      "mamma"
+    ],
+    "哥哥": [
+      "fratello più grande"
+    ],
+    "姐姐": [
+      "sorella più grande"
+    ],
+    "弟弟": [
+      "fratello più piccolo",
+      "fratellino"
+    ],
+    "妹妹": [
+      "sorella più piccola",
+      "sorellina"
+    ],
+    "的": [
+      "di"
+    ],
+    "没有": [
+      "non ha",
+      "non ho"
+    ],
+    "有": [
+      "ha",
+      "ho",
+      "c’è"
+    ]
+  },
+  "notes": "a1-u04: «nosotras» queda vacío (en italiano «noi» sirve para ambos). 1e8b4a94a3 es exercise.source con 她 al inicio: para que no se lea como «Lei» formal se agregó «(lei, una donna)», como pide el brief. «hermanos» → «fratelli e sorelle» cuando el español abarca ambos géneros. Se agregó que en chino no hay artículo (我妈妈 = «la mia mamma») y que el poseedor va siempre antes."
+}

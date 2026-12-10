@@ -1,0 +1,1239 @@
+{
+ "unit": "a2-u01",
+ "level": "A2",
+ "titleTarget": "周末 The weekend",
+ "strings": [
+  {
+   "id": "bfbba2d9bd",
+   "es": "¿Qué hiciste el fin de semana?",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "周末 The weekend"
+  },
+  {
+   "id": "7449d851a9",
+   "es": "Contar el fin de semana con 了, decir qué ya hiciste y qué todavía no.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "76d2609beb",
+   "es": "Puedes contar qué hiciste el fin de semana, qué ya hiciste (已经…了) y qué todavía no (还没…呢).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "7b94f5210c",
+   "es": "了 · 已经…了 · 还没…呢",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ad4d8d1a79",
+   "es": "Verbo + 了 cuenta algo terminado; con un número, 了 va pegado al verbo (看了两个电影). 已经…了 es «ya». «Todavía no» es 还没 + verbo, con 呢 opcional al final y nunca con 了. 刚才 es «hace un rato».",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "b2efda6e99",
+   "es": "La semana pasada vi dos películas.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "上个星期我看了两个电影。"
+  },
+  {
+   "id": "97a1310903",
+   "es": "Ya comí.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "我已经吃饭了。"
+  },
+  {
+   "id": "1c7e82aa6d",
+   "es": "Todavía no hice la tarea.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我还没写作业呢。"
+  },
+  {
+   "id": "6663103a3e",
+   "es": "ya",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "已经"
+  },
+  {
+   "id": "3507791f4a",
+   "es": "todavía no",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "还没"
+  },
+  {
+   "id": "8545a59c5e",
+   "es": "aún no",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "还没"
+  },
+  {
+   "id": "532a469324",
+   "es": "hace un rato",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "刚才"
+  },
+  {
+   "id": "98103f9959",
+   "es": "recién",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "刚才"
+  },
+  {
+   "id": "c49654aa1a",
+   "es": "Comí hace un rato.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我刚才吃了。"
+  },
+  {
+   "id": "f223ae0eb6",
+   "es": "limpiar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "打扫"
+  },
+  {
+   "id": "8b0941c585",
+   "es": "Limpié el cuarto.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我打扫了房间。"
+  },
+  {
+   "id": "7974d88f85",
+   "es": "lavar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "洗"
+  },
+  {
+   "id": "8a3ac77461",
+   "es": "Lavé la ropa.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我洗了衣服。"
+  },
+  {
+   "id": "0d6f33a298",
+   "es": "escribir",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "写"
+  },
+  {
+   "id": "be918b56aa",
+   "es": "Hago la tarea.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我写作业。"
+  },
+  {
+   "id": "9c0b3b9d9d",
+   "es": "tarea (de la escuela)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "作业"
+  },
+  {
+   "id": "f84a0ac515",
+   "es": "tarea",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "作业"
+  },
+  {
+   "id": "fd74986ba7",
+   "es": "deberes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "作业"
+  },
+  {
+   "id": "2afc85ae1b",
+   "es": "descansar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "休息"
+  },
+  {
+   "id": "9e317251e0",
+   "es": "El domingo descanso en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "星期天我在家休息。"
+  },
+  {
+   "id": "cc5ab36046",
+   "es": "divertirse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "玩"
+  },
+  {
+   "id": "b9f58376bf",
+   "es": "jugar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "玩"
+  },
+  {
+   "id": "fbdcbe4c88",
+   "es": "pasarla bien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "玩"
+  },
+  {
+   "id": "33e44738b8",
+   "es": "El fin de semana la paso con amigos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "周末我跟朋友玩。"
+  },
+  {
+   "id": "545a5638c5",
+   "es": "pasear (por las tiendas)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "逛街"
+  },
+  {
+   "id": "4944c4e76c",
+   "es": "ir de compras",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "逛街"
+  },
+  {
+   "id": "1591ab4c33",
+   "es": "pasear",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "逛街"
+  },
+  {
+   "id": "9a083c9e73",
+   "es": "El sábado fui a pasear por las tiendas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "星期六我去逛街了。"
+  },
+  {
+   "id": "f4ed6ef0df",
+   "es": "ir a la montaña",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "爬山"
+  },
+  {
+   "id": "93e4007d8a",
+   "es": "subir una montaña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "爬山"
+  },
+  {
+   "id": "8c1f050331",
+   "es": "hacer senderismo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "爬山"
+  },
+  {
+   "id": "9997652d01",
+   "es": "Fui a la montaña con amigos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我跟朋友爬山了。"
+  },
+  {
+   "id": "95aca7e582",
+   "es": "verse (encontrarse)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "见面"
+  },
+  {
+   "id": "5abde01ff9",
+   "es": "verse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "见面"
+  },
+  {
+   "id": "4cf3de137d",
+   "es": "encontrarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "见面"
+  },
+  {
+   "id": "731b0689bc",
+   "es": "¡Veámonos mañana!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我们明天见面吧！"
+  },
+  {
+   "id": "fda91b664d",
+   "es": "volver",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "回"
+  },
+  {
+   "id": "121075ac6d",
+   "es": "regresar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "回"
+  },
+  {
+   "id": "7afa79ff0b",
+   "es": "Vuelvo tarde a casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我很晚回家。"
+  },
+  {
+   "id": "c4301ea823",
+   "es": "temprano",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "早"
+  },
+  {
+   "id": "364b00cba5",
+   "es": "Me levanto temprano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我很早起床。"
+  },
+  {
+   "id": "5471750512",
+   "es": "tarde (con retraso)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "晚"
+  },
+  {
+   "id": "dfc02909a3",
+   "es": "tarde",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "晚"
+  },
+  {
+   "id": "b45e773796",
+   "es": "la semana pasada",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "上个星期"
+  },
+  {
+   "id": "11b30ed799",
+   "es": "semana pasada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "上个星期"
+  },
+  {
+   "id": "c2d3ed2ecc",
+   "es": "La semana pasada estuve muy ocupado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "上个星期我很忙。"
+  },
+  {
+   "id": "dba29e1d00",
+   "es": "周末做什么了？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8a5d21a846",
+   "es": "Contar qué hiciste el fin de semana.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d4fe9917e1",
+   "es": "Para contar qué hiciste se pone 了 después del verbo o al final: 我休息了. Si el objeto lleva número, 了 va pegado al verbo: 我看了两个电影. 上个星期 es la semana pasada.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "07bb2ffab8",
+   "es": "¿Qué hiciste el fin de semana? — Descansé.",
+   "kinds": [
+    "example"
+   ],
+   "target": "周末你做什么了？——我休息了。"
+  },
+  {
+   "id": "f28b055bae",
+   "es": "Cuentas lo que hiciste con 了.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "33356688c5",
+   "es": "Nombras actividades del tiempo libre.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1590694554",
+   "es": "¿Qué significa «休息»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "23a01a06ed",
+   "es": "¿Qué significa «逛街»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f0d6c1bbb0",
+   "es": "Con un número, 了 va pegado al verbo: 看了两个电影.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "了"
+  },
+  {
+   "id": "1336a4ff6a",
+   "es": "¿Qué hiciste el fin de semana? (Responde que descansaste en casa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "周末你做什么了？"
+  },
+  {
+   "id": "f1e9bc4b6d",
+   "es": "La semana pasada fui a la montaña.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "shàng ge xīngqī wǒ qù páshān le"
+  },
+  {
+   "id": "624b4a8e23",
+   "es": "打扫和洗衣服",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0f04c764fd",
+   "es": "Contar tareas de la casa y de la escuela.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "08f09631a3",
+   "es": "打扫 es limpiar (la casa, el cuarto) y 洗, lavar: 洗衣服. «Hacer la tarea» se dice 写作业 (escribir la tarea). El pasado se niega con 没: 我没写作业.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "681c36fdad",
+   "es": "Ayer no hice la tarea.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我昨天没写作业。"
+  },
+  {
+   "id": "1a2c21ca8d",
+   "es": "Cuentas tareas de la casa con 打扫 y 洗.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4deb1769f8",
+   "es": "Dices «hacer la tarea» con 写作业.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "77bc30bbbf",
+   "es": "¿Qué significa «打扫»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fc0f952a6c",
+   "es": "¿Qué significa «作业»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "787d6ac1f7",
+   "es": "El domingo limpié el cuarto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "星期天我打扫了房间。"
+  },
+  {
+   "id": "b2751a55d6",
+   "es": "El pasado se niega con 没 y sin 了: 没写作业.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "没"
+  },
+  {
+   "id": "b9c41f2f19",
+   "es": "Limpié el cuarto y también lavé la ropa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我打扫了房间，也洗了衣服。"
+  },
+  {
+   "id": "9383108bd4",
+   "es": "¿Hiciste la tarea? (Responde que sí, que la escribiste.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你写作业了吗？"
+  },
+  {
+   "id": "c7fd7e5b47",
+   "es": "已经 y 还没",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "13df3edf8a",
+   "es": "Decir qué ya hiciste y qué todavía no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6da6facb22",
+   "es": "已经…了 es «ya»: 我已经吃饭了. «Todavía no» es 还没 + verbo, y se puede cerrar con 呢: 我还没写作业呢 (con 还没 nunca va 了). 刚才 es «hace un rato».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a66b57139a",
+   "es": "Dices «ya» con 已经…了.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "76c46acc2c",
+   "es": "Dices «todavía no» con 还没…呢.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eb108fd793",
+   "es": "¿Qué significa «已经»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8ccccf856c",
+   "es": "¿Qué significa «还没»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4d64f1235f",
+   "es": "A: ¿Comiste? B: Ya comí.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A：你吃饭了吗？ B：已经吃了。"
+  },
+  {
+   "id": "a0b851da65",
+   "es": "«Ya» es 已经…了; con 还没 o 没 no se usa 了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "已经"
+  },
+  {
+   "id": "2267c430ba",
+   "es": "还没… se puede cerrar con 呢, nunca con 了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "呢"
+  },
+  {
+   "id": "8fd3a5a99d",
+   "es": "Lavé la ropa hace un rato; ahora estoy cansado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我刚才洗了衣服，现在很累。"
+  },
+  {
+   "id": "244a72b7ee",
+   "es": "¿Comiste? (Responde que todavía no.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你吃饭了吗？"
+  },
+  {
+   "id": "75c57ce16b",
+   "es": "Ya limpié el cuarto.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ yǐjīng dǎsǎo le fángjiān"
+  },
+  {
+   "id": "612cda9a4a",
+   "es": "早、晚、回、见面",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ab40eb35a4",
+   "es": "Hablar de horarios y de encuentros.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "1b4bd7d488",
+   "es": "回 es volver: 回家. 早 es temprano y 晚, tarde: 我很晚回家. 见面 es verse con alguien y no lleva objeto: se dice 跟朋友见面, no «见面朋友».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2ee3b0d3c0",
+   "es": "Ayer volví tarde a casa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我昨天很晚回家。"
+  },
+  {
+   "id": "cda50e79cb",
+   "es": "Dices cuándo vuelves con 回家, 早 y 晚.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e0997f95d5",
+   "es": "Quedas para verte con 见面.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2be539da2d",
+   "es": "¿Qué significa «见面»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "05f7cc0b11",
+   "es": "¿Qué significa «早»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "199efcfaea",
+   "es": "Mañana me veo con un amigo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我明天跟朋友见面。"
+  },
+  {
+   "id": "b7292231f2",
+   "es": "见面 no lleva objeto: 跟朋友见面.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "见面"
+  },
+  {
+   "id": "0eb5d91730",
+   "es": "¿A qué hora vuelves a casa?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你几点回家？"
+  },
+  {
+   "id": "6bc80accea",
+   "es": "Veámonos el sábado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我们星期六见面吧。"
+  },
+  {
+   "id": "3ce0fe2d9a",
+   "es": "¿A qué hora volviste ayer a casa? (Responde que volviste muy tarde.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你昨天几点回家？"
+  },
+  {
+   "id": "4731ae02c3",
+   "es": "Mañana me levanto temprano.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "míngtiān wǒ hěn zǎo qǐchuáng"
+  },
+  {
+   "id": "a02f774b61",
+   "es": "好玩吗？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0dc9ddc30c",
+   "es": "Entender relatos y mensajes sobre lo que alguien hizo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c21a276b2a",
+   "es": "Repasa cómo se cuenta el pasado: verbo + 了, 没 + verbo, 已经…了 y 还没…呢. 好玩 es «divertido»: 爬山很好玩.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e31cfa6291",
+   "es": "¡Ir a la montaña es muy divertido!",
+   "kinds": [
+    "example"
+   ],
+   "target": "爬山很好玩！"
+  },
+  {
+   "id": "b97c912290",
+   "es": "La tarea todavía no la hice.",
+   "kinds": [
+    "example"
+   ],
+   "target": "作业还没写呢。"
+  },
+  {
+   "id": "4abc84468d",
+   "es": "Entiendes qué hizo alguien y qué le falta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a5752ab425",
+   "es": "Cuentas tu semana con 了 y 还没.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "432ea89150",
+   "es": "Dos compañeros de trabajo hablan el lunes.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u1-zhoumo"
+  },
+  {
+   "id": "028bcbd5c5",
+   "es": "¿Qué hizo Li Hua el sábado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u1-zhoumo"
+  },
+  {
+   "id": "2a92606498",
+   "es": "Fue a la montaña con amigos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u1-zhoumo"
+  },
+  {
+   "id": "62223dc13c",
+   "es": "Descansó en casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "616437c29b",
+   "es": "Fue de compras con amigos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e883b7eae",
+   "es": "Trabajó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c864821ef4",
+   "es": "Li Hua dice: «星期六我跟朋友爬山了».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u1-zhoumo"
+  },
+  {
+   "id": "d4048d0f70",
+   "es": "¿Qué le pareció a Li Hua?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u1-zhoumo"
+  },
+  {
+   "id": "1f79eb3bb5",
+   "es": "Cansador, pero muy divertido",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u1-zhoumo"
+  },
+  {
+   "id": "42396df615",
+   "es": "Fácil y divertido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5b1ab3f49",
+   "es": "Aburrido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "05c7f0534e",
+   "es": "Cansador y aburrido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "076ff70a01",
+   "es": "Li Hua dice: «很累，可是很好玩！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u1-zhoumo"
+  },
+  {
+   "id": "76cbde69ce",
+   "es": "Wang Ming le escribe a su mamá.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u1-huijia"
+  },
+  {
+   "id": "0e0fb5f991",
+   "es": "¿Qué ya hizo Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u1-huijia"
+  },
+  {
+   "id": "2d8c7f1947",
+   "es": "Volvió a casa, limpió el cuarto y lavó la ropa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u1-huijia"
+  },
+  {
+   "id": "45ce9c7aa4",
+   "es": "Hizo la tarea y lavó la ropa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5fed3fc0f4",
+   "es": "Sólo volvió a casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1cb913ed1f",
+   "es": "Limpió el cuarto e hizo la tarea",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e7fb75e7d3",
+   "es": "El mensaje dice: «我已经回家了。我打扫了房间，也洗了衣服».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u1-huijia"
+  },
+  {
+   "id": "c80773c676",
+   "es": "¿Qué le falta hacer a Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u1-huijia"
+  },
+  {
+   "id": "8cc6c71eab",
+   "es": "La tarea, que la hace por la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u1-huijia"
+  },
+  {
+   "id": "2f91018294",
+   "es": "Lavar la ropa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98d85ea422",
+   "es": "Limpiar el cuarto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1b36b15221",
+   "es": "El mensaje dice: «作业还没写呢，晚上写».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u1-huijia"
+  },
+  {
+   "id": "a10154ccae",
+   "es": "Anna llama a Wang Ming al mediodía.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a2-u1-chifan"
+  },
+  {
+   "id": "78755a8a34",
+   "es": "¿Comió Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u1-chifan"
+  },
+  {
+   "id": "37d6ea88c2",
+   "es": "Todavía no",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u1-chifan"
+  },
+  {
+   "id": "2027420fb2",
+   "es": "Sí, hace un rato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56fe958072",
+   "es": "Sí, con Anna",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5bedf0b021",
+   "es": "Sí, en casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09ea15c6ff",
+   "es": "Wang Ming dice: «还没吃呢».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u1-chifan"
+  },
+  {
+   "id": "de84d7da9c",
+   "es": "¿Qué propone Anna y qué problema tiene Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a2-u1-chifan"
+  },
+  {
+   "id": "032970ed37",
+   "es": "Verse por la noche, pero él vuelve tarde a casa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a2-u1-chifan"
+  },
+  {
+   "id": "b40df85ad6",
+   "es": "Comer juntos ahora, pero él ya comió",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "260fa5abe8",
+   "es": "Verse mañana, pero él trabaja",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dacdb1c136",
+   "es": "Ir a la montaña, pero está cansado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0886347cb",
+   "es": "Anna dice «我们晚上见面吧！» y Wang Ming, «我今天很晚回家».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a2-u1-chifan"
+  },
+  {
+   "id": "7c007359c3",
+   "es": "¿Qué hiciste la semana pasada? (Responde que fuiste a pasear por las tiendas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你上个星期做什么了？"
+  },
+  {
+   "id": "8987a95973",
+   "es": "Tu fin de semana",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "248be6f901",
+   "es": "Cuenta qué hiciste el fin de semana y qué todavía no hiciste. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "3e3cc92ead",
+   "es": "Cuentas lo que hiciste con 了",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f6ac7b6150",
+   "es": "Dices qué ya hiciste o qué todavía no (已经 / 还没)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f9aa87442a",
+   "es": "Escribes al menos 4 oraciones",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1352ff2782",
+   "es": "Uso 了 para lo que terminé.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "9397755902",
+   "es": "Con 还没 no uso 了.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a2-u1-zhoumo": {
+   "setting": "Dos compañeros de trabajo hablan el lunes.",
+   "lines": [
+    "张丽: 周末你做什么了？",
+    "李华: 星期六我跟朋友爬山了，星期天在家休息。",
+    "张丽: 爬山累吗？",
+    "李华: 很累，可是很好玩！"
+   ]
+  },
+  "zh.stim.a2-u1-huijia": {
+   "setting": "Wang Ming le escribe a su mamá.",
+   "lines": [
+    "妈妈，我已经回家了。",
+    "我打扫了房间，也洗了衣服。",
+    "作业还没写呢，晚上写。"
+   ]
+  },
+  "zh.stim.a2-u1-chifan": {
+   "setting": "Anna llama a Wang Ming al mediodía.",
+   "lines": [
+    "安娜: 王明，你吃饭了吗？",
+    "王明: 还没吃呢。你呢？",
+    "安娜: 我刚才吃了。我们晚上见面吧！",
+    "王明: 好，可是我今天很晚回家。"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1383 @@
+{
+ "unit": "a1-u13",
+ "level": "A1",
+ "titleTarget": "工作 Work and languages",
+ "strings": [
+  {
+   "id": "9f3f7b9e17",
+   "es": "Trabajo, estudios e idiomas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "工作 Work and languages"
+  },
+  {
+   "id": "3343f0a50a",
+   "es": "El plural con 们, 都, las profesiones, dónde trabajas y qué idiomas hablas.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "a6808ef6e7",
+   "es": "Puedes hablar de varias personas, decir de qué trabajas y dónde, y contar qué idiomas hablas.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "c3cdd21240",
+   "es": "们 · 都 · 在 + lugar + verbo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d4b592c4ff",
+   "es": "Con 们 los pronombres pasan a plural: 我们, 你们, 他们. 都 (todos) va antes del verbo. El lugar va con 在 antes del verbo: 我在医院工作 («yo en el hospital trabajo»). Las profesiones no cambian en femenino.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "4b0afeada0",
+   "es": "Todos somos estudiantes.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "我们都是学生。"
+  },
+  {
+   "id": "4ef2cb8d0d",
+   "es": "Trabajo en una empresa.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "我在公司工作。"
+  },
+  {
+   "id": "c82da2836b",
+   "es": "Hablo un poco de inglés.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我会说一点儿英语。"
+  },
+  {
+   "id": "b39f8a7e5d",
+   "es": "ustedes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "你们"
+  },
+  {
+   "id": "e75d456dde",
+   "es": "vosotros",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "你们"
+  },
+  {
+   "id": "0b8e536e85",
+   "es": "¡Hola a todos!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "你们好！"
+  },
+  {
+   "id": "0d2633608e",
+   "es": "ellos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "他们"
+  },
+  {
+   "id": "9e199ba84d",
+   "es": "Ellos son mis amigos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他们是我的朋友。"
+  },
+  {
+   "id": "3d9048130e",
+   "es": "todos (los dos)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "都"
+  },
+  {
+   "id": "c8f7ce2760",
+   "es": "todos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "都"
+  },
+  {
+   "id": "0b2c6b1938",
+   "es": "ambos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "都"
+  },
+  {
+   "id": "1764eae3c9",
+   "es": "los dos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "都"
+  },
+  {
+   "id": "9ab06b2072",
+   "es": "hacer",
+   "kinds": [
+    "word.translation",
+    "word.accepted"
+   ],
+   "target": "做"
+  },
+  {
+   "id": "f0b602ee78",
+   "es": "¿De qué trabajas?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "你做什么工作？"
+  },
+  {
+   "id": "44f298fd25",
+   "es": "médico",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "医生"
+  },
+  {
+   "id": "2a819e0c56",
+   "es": "médica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "医生"
+  },
+  {
+   "id": "72f4be89d6",
+   "es": "doctor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "医生"
+  },
+  {
+   "id": "2b2f4b3d52",
+   "es": "doctora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "医生"
+  },
+  {
+   "id": "24a8cf7e36",
+   "es": "Mi papá es médico.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我爸爸是医生。"
+  },
+  {
+   "id": "6126213620",
+   "es": "enfermero/a",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "护士"
+  },
+  {
+   "id": "e869472124",
+   "es": "enfermero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "护士"
+  },
+  {
+   "id": "9fe1954f4e",
+   "es": "enfermera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "护士"
+  },
+  {
+   "id": "f86a5a4951",
+   "es": "Mi mamá es enfermera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我妈妈是护士。"
+  },
+  {
+   "id": "4fad8ba129",
+   "es": "chofer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "司机"
+  },
+  {
+   "id": "0380db97ec",
+   "es": "conductor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "司机"
+  },
+  {
+   "id": "f248572361",
+   "es": "conductora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "司机"
+  },
+  {
+   "id": "1e9bcd4745",
+   "es": "chófer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "司机"
+  },
+  {
+   "id": "8e20671599",
+   "es": "Él es taxista.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他是出租车司机。"
+  },
+  {
+   "id": "88135d3ead",
+   "es": "mesero / mesera",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "服务员"
+  },
+  {
+   "id": "d1168ee263",
+   "es": "mozo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "服务员"
+  },
+  {
+   "id": "b4cdcebea5",
+   "es": "moza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "服务员"
+  },
+  {
+   "id": "35de1f4e97",
+   "es": "camarero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "服务员"
+  },
+  {
+   "id": "d69d2d470a",
+   "es": "camarera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "服务员"
+  },
+  {
+   "id": "115b9a0353",
+   "es": "mesero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "服务员"
+  },
+  {
+   "id": "67194d7f4f",
+   "es": "mesera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "服务员"
+  },
+  {
+   "id": "18b91eefe6",
+   "es": "mozo / moza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "服务员"
+  },
+  {
+   "id": "bfb21be64b",
+   "es": "Ella es mesera en un restaurante.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "她是饭馆的服务员。"
+  },
+  {
+   "id": "307ca7a624",
+   "es": "empresa",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "公司"
+  },
+  {
+   "id": "705ac92922",
+   "es": "compañía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "公司"
+  },
+  {
+   "id": "c3b73a718e",
+   "es": "firma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "公司"
+  },
+  {
+   "id": "0c8315151c",
+   "es": "universidad",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "大学"
+  },
+  {
+   "id": "a7540272f7",
+   "es": "facultad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "大学"
+  },
+  {
+   "id": "d1ccc7f1fd",
+   "es": "Mi hermana estudia en la universidad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我姐姐在大学学习。"
+  },
+  {
+   "id": "466df5cdd6",
+   "es": "compañero/a de clase",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "同学"
+  },
+  {
+   "id": "901557d80a",
+   "es": "compañero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "同学"
+  },
+  {
+   "id": "6ba12de395",
+   "es": "compañera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "同学"
+  },
+  {
+   "id": "09945b9e0c",
+   "es": "Él es mi compañero de clase.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "他是我的同学。"
+  },
+  {
+   "id": "1a0667cb94",
+   "es": "conocer (a alguien)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "认识"
+  },
+  {
+   "id": "9c7c55a835",
+   "es": "conocer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "认识"
+  },
+  {
+   "id": "256b83b91f",
+   "es": "¡Encantado de conocerte!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "认识你很高兴！"
+  },
+  {
+   "id": "995d014f19",
+   "es": "inglés",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "英语"
+  },
+  {
+   "id": "ff29e11a54",
+   "es": "Hablo inglés.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我会说英语。"
+  },
+  {
+   "id": "3ca739f22f",
+   "es": "español (idioma)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "西班牙语"
+  },
+  {
+   "id": "0c7ab686d8",
+   "es": "español",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "西班牙语"
+  },
+  {
+   "id": "6ea1f9b501",
+   "es": "castellano",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "西班牙语"
+  },
+  {
+   "id": "bd3750ae45",
+   "es": "Hablo español.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "我会说西班牙语。"
+  },
+  {
+   "id": "b87f0b5f9d",
+   "es": "un poco",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "一点儿"
+  },
+  {
+   "id": "1548605def",
+   "es": "un poquito",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "一点儿"
+  },
+  {
+   "id": "7b03b9fc2a",
+   "es": "Hablo un poco de chino.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我会说一点儿中文。"
+  },
+  {
+   "id": "3fe2640b82",
+   "es": "¿Dónde trabajas?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "你在哪里工作？"
+  },
+  {
+   "id": "8b2227ca48",
+   "es": "你们和他们",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "68481bc7a6",
+   "es": "Hablar de varias personas con 们 y 都.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "77db70b585",
+   "es": "们 hace el plural de los pronombres: 我们 (nosotros), 你们 (ustedes), 他们 (ellos). 都 significa «todos» o «los dos» y va antes del verbo: 我们都是学生.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "153d768831",
+   "es": "¿Ustedes son estudiantes?",
+   "kinds": [
+    "example"
+   ],
+   "target": "你们是学生吗？"
+  },
+  {
+   "id": "d6f793f862",
+   "es": "Todos ellos son profesores.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "他们都是老师。"
+  },
+  {
+   "id": "a7cab1856d",
+   "es": "Usas 我们, 你们 y 他们.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4b8d75d213",
+   "es": "Dices «todos» con 都, antes del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f37be8bafb",
+   "es": "¿Qué significa «你们»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "913483e390",
+   "es": "¿Qué significa «他们»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "12584a9b6d",
+   "es": "Todos somos argentinos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我们都是阿根廷人。"
+  },
+  {
+   "id": "b2aa8ce929",
+   "es": "都 va después de quiénes y antes del verbo: 我们都是…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "都"
+  },
+  {
+   "id": "8d7612d24f",
+   "es": "¿Ustedes son todos estudiantes?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你们都是学生吗？"
+  },
+  {
+   "id": "6cf44bcc36",
+   "es": "Responde en pinyin",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "68235753f5",
+   "es": "¿Ustedes son chinos? (Responde que no, que son argentinos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你们是中国人吗？"
+  },
+  {
+   "id": "3ef4eea6a8",
+   "es": "你做什么工作？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5a08bdbc10",
+   "es": "Preguntar y decir de qué trabaja alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ad9cafcf66",
+   "es": "做 es «hacer». Para preguntar el trabajo se dice 你做什么工作？ y se responde con 是 + profesión: 我是医生. Las profesiones no cambian en femenino: 医生 es médico y médica.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3df892d267",
+   "es": "¿De qué trabajas? — Soy enfermera.",
+   "kinds": [
+    "example"
+   ],
+   "target": "你做什么工作？——我是护士。"
+  },
+  {
+   "id": "c03c3252b5",
+   "es": "Mi papá es chofer.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我爸爸是司机。"
+  },
+  {
+   "id": "f9becaacf2",
+   "es": "Preguntas el trabajo con 你做什么工作？",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b72ec704b2",
+   "es": "Dices profesiones con 是: 我是医生.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "77374f31da",
+   "es": "¿Qué significa «医生»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c317ed88b5",
+   "es": "¿Qué significa «司机»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1c473f6cff",
+   "es": "La pregunta va donde iría la respuesta: 你做什么工作？ → 我是医生.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "什么"
+  },
+  {
+   "id": "ab3bdad763",
+   "es": "A: ¿De qué trabajas? B: Soy mesero.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A：你做什么工作？ B：我是服务员。"
+  },
+  {
+   "id": "96c7e37c82",
+   "es": "La profesión va con 是: 我是服务员.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "是"
+  },
+  {
+   "id": "222dfbf809",
+   "es": "¿De qué trabajas? (Responde que eres estudiante.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你做什么工作？"
+  },
+  {
+   "id": "189a571241",
+   "es": "在哪里工作？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "69b71c4ac9",
+   "es": "Decir dónde trabaja o estudia alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bd932000ba",
+   "es": "El lugar va con 在 y antes del verbo: 我在医院工作 («yo en el hospital trabajo»). 哪里 es «dónde», igual que 哪儿 (más común en el norte de China): 你在哪里工作？",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7012b0f994",
+   "es": "¿Dónde trabajas? — En la universidad.",
+   "kinds": [
+    "example"
+   ],
+   "target": "你在哪里工作？——我在大学工作。"
+  },
+  {
+   "id": "571e2200ba",
+   "es": "Dices dónde trabajas con 在 + lugar + 工作.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4ead1869c7",
+   "es": "Preguntas «dónde» con 哪里.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e803878c5d",
+   "es": "¿Qué significa «公司»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2326717bd3",
+   "es": "¿Qué significa «大学»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "51041ca08a",
+   "es": "¿Qué significa «哪里»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5391f0dbdc",
+   "es": "Mi hermana trabaja en un hospital.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我姐姐在医院工作。"
+  },
+  {
+   "id": "2100ed4d67",
+   "es": "El lugar va con 在 y antes del verbo: 在医院工作.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "在"
+  },
+  {
+   "id": "e897724792",
+   "es": "Primero 在 + lugar, después el verbo: 在哪里工作.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "你在哪里工作？"
+  },
+  {
+   "id": "8803490a39",
+   "es": "¿Dónde trabajas? (Responde que en una empresa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你在哪里工作？"
+  },
+  {
+   "id": "98e79077de",
+   "es": "Trabajo en una universidad.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ zài dàxué gōngzuò"
+  },
+  {
+   "id": "517c09487c",
+   "es": "你会说英语吗？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "28f773d80a",
+   "es": "Decir qué idiomas hablas y cuánto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bf2e9427b2",
+   "es": "会 + 说 + idioma es «saber hablar un idioma». 语 significa «idioma»: 英语 (inglés), 西班牙语 (español). 一点儿 (un poco) va antes del idioma: 我会说一点儿中文.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9af7f0f828",
+   "es": "¿Hablas inglés? — Sí, un poco.",
+   "kinds": [
+    "example"
+   ],
+   "target": "你会说英语吗？——会，我会说一点儿。"
+  },
+  {
+   "id": "07947d2ff1",
+   "es": "Dices qué idiomas hablas con 会说.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0aefa66c3d",
+   "es": "Matizas con 一点儿 (un poco).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7bc117fb41",
+   "es": "¿Qué significa «英语»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f055f3d34f",
+   "es": "¿Qué significa «西班牙语»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0b9bbcde40",
+   "es": "西班牙 es España; con 语 (idioma) es el español.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "西班牙语"
+  },
+  {
+   "id": "0da7746daf",
+   "es": "一点儿 (un poco) va antes de lo que se sabe poco: 一点儿中文.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "一点儿"
+  },
+  {
+   "id": "41dd6ef4d2",
+   "es": "Todos ellos hablan español.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "他们都会说西班牙语。"
+  },
+  {
+   "id": "9e4a27efbc",
+   "es": "Lee y responde",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "58fbe21ff8",
+   "es": "Una profesora se presenta en el grupo de la clase.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a1-u13-laoshi"
+  },
+  {
+   "id": "d15544d04d",
+   "es": "¿Qué idiomas habla Zhang Li?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u13-laoshi"
+  },
+  {
+   "id": "2492625acf",
+   "es": "Inglés y un poco de español",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u13-laoshi"
+  },
+  {
+   "id": "8b1051450a",
+   "es": "Sólo chino",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93df7c31db",
+   "es": "Español muy bien y nada de inglés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76ab5c0457",
+   "es": "Inglés y un poco de francés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a97717ff9b",
+   "es": "Zhang Li escribe: «我会说英语，也会说一点儿西班牙语».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u13-laoshi"
+  },
+  {
+   "id": "77521069a3",
+   "es": "¿Sabes hablar inglés? (Responde que sí, un poco.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你会说英语吗？"
+  },
+  {
+   "id": "2f4c8cbba8",
+   "es": "认识你很高兴",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d06fd5b58e",
+   "es": "Presentarte y entender una presentación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "158514895d",
+   "es": "认识 es «conocer» a una persona. Al presentarte se dice 认识你很高兴 («conocerte me pone contento»). 同学 es el compañero o la compañera de clase.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3c3ca3b547",
+   "es": "Te presentas con 认识你很高兴.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cdf024665f",
+   "es": "Entiendes de qué trabaja alguien en una charla.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "04d3e8e91f",
+   "es": "¿Qué significa «认识»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0530245201",
+   "es": "Ella es mi compañera de clase; las dos somos universitarias.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "她是我的同学，我们都是大学生。"
+  },
+  {
+   "id": "94473c714f",
+   "es": "Escucha y responde",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "72a1284b21",
+   "es": "Dos personas se conocen en una fiesta en Pekín.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "f3cf3500e9",
+   "es": "安娜",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "ba9d5fb7d4",
+   "es": "李华",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "00e28d08e4",
+   "es": "¿De qué trabaja Li Hua?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "e01a6a0b6f",
+   "es": "Es médico y trabaja en un hospital",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "c579e87549",
+   "es": "Es estudiante en Pekín",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "48415de41e",
+   "es": "Es profesor de chino",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09b03950d7",
+   "es": "Es chofer de taxi",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f1c03c7596",
+   "es": "Li Hua dice: «我是医生，在医院工作».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "bb1858c1ef",
+   "es": "¿Qué hace Anna en Pekín?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "fb150bb157",
+   "es": "Estudia chino",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "f01c307fc0",
+   "es": "Trabaja en un hospital",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3866972490",
+   "es": "Enseña inglés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d620cac081",
+   "es": "Trabaja en una empresa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb33c910bd",
+   "es": "Anna dice: «我是学生，在北京学习中文».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u13-fiesta"
+  },
+  {
+   "id": "f327f6b172",
+   "es": "El profesor Chen le pregunta a Wang Ming por su familia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a1-u13-baba-mama"
+  },
+  {
+   "id": "5a26dad142",
+   "es": "陈老师",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.a1-u13-baba-mama"
+  },
+  {
+   "id": "ca806ab6c4",
+   "es": "王明",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.a1-u13-baba-mama"
+  },
+  {
+   "id": "db72ff092b",
+   "es": "¿De qué trabajan los padres de Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u13-baba-mama"
+  },
+  {
+   "id": "df15a09750",
+   "es": "El papá es chofer y la mamá es enfermera",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u13-baba-mama"
+  },
+  {
+   "id": "0ea7595bc1",
+   "es": "El papá es médico y la mamá es profesora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f8fb1dff82",
+   "es": "Los dos son enfermeros",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7bf116563",
+   "es": "Los dos son choferes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a8b6970350",
+   "es": "Wang Ming dice: «我爸爸是司机，我妈妈是护士».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u13-baba-mama"
+  },
+  {
+   "id": "2967a49e68",
+   "es": "¿Cuándo trabajan los padres de Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u13-baba-mama"
+  },
+  {
+   "id": "2936288a2e",
+   "es": "Sólo el fin de semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e763473bcf",
+   "es": "Sólo por la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea3f0b651b",
+   "es": "No trabajan",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8eba4ea601",
+   "es": "Wang Ming dice: «他们每天都工作».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u13-baba-mama"
+  },
+  {
+   "id": "1924425175",
+   "es": "¿Quiénes son? (Responde que son tus compañeros de clase.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "他们是谁？"
+  },
+  {
+   "id": "c4f35aa27f",
+   "es": "Encantado de conocerte.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "rènshi nǐ hěn gāoxìng"
+  },
+  {
+   "id": "d6db56e34e",
+   "es": "Trabajo e idiomas",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "9269715e1c",
+   "es": "Cuenta qué haces tú (o alguien de tu familia), dónde y qué idiomas hablas. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "da811d5ba5",
+   "es": "Dices de qué trabaja o estudia alguien (是…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ad4bcb9714",
+   "es": "Dices dónde con 在 + lugar + 工作 / 学习",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1a198f4116",
+   "es": "Dices qué idiomas hablas (会说)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "43b4cca5c4",
+   "es": "El lugar va con 在 antes del verbo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "475ad08e1c",
+   "es": "Uso 会说 + idioma.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a1-u13-laoshi": {
+   "setting": "Una profesora se presenta en el grupo de la clase.",
+   "lines": [
+    "大家好！我叫张丽，是大学老师。",
+    "我会说英语，也会说一点儿西班牙语。",
+    "我的学生都很好。"
+   ]
+  },
+  "zh.stim.a1-u13-fiesta": {
+   "setting": "Dos personas se conocen en una fiesta en Pekín.",
+   "lines": [
+    "安娜: 你好！我叫安娜。你做什么工作？",
+    "李华: 我是医生，在医院工作。你呢？",
+    "安娜: 我是学生，在北京学习中文。",
+    "李华: 你的中文很好！"
+   ]
+  },
+  "zh.stim.a1-u13-baba-mama": {
+   "setting": "El profesor Chen le pregunta a Wang Ming por su familia.",
+   "lines": [
+    "陈老师: 王明，你爸爸妈妈做什么工作？",
+    "王明: 我爸爸是司机，我妈妈是护士。",
+    "陈老师: 他们忙吗？",
+    "王明: 很忙。他们每天都工作。"
+   ]
+  }
+ }
+}

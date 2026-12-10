@@ -5,6 +5,7 @@ import { ALL_COURSES, COURSES, courseLanguageConfig } from '../../shared/courses
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { ES_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-es-it';
 import { FR_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-fr-it';
+import { ZH_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-zh-it';
 import { PT_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-pt-it';
 import { contentLanguage, courseSpec, type CourseKey } from '../from-en/namespaces';
 import { targetSource } from '../from-en/sources';
@@ -45,6 +46,13 @@ const CASES: {
     name: 'portoghese',
     migration: '20270330120100_pt_from_it.sql',
     writing: PT_FROM_IT_WRITING_TASKS,
+  },
+  {
+    key: 'zh-it',
+    units: 40,
+    name: 'cinese',
+    migration: '20270331120100_zh_from_it.sql',
+    writing: ZH_FROM_IT_WRITING_TASKS,
   },
 ];
 

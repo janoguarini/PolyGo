@@ -1,0 +1,678 @@
+{
+ "unit": "a1-u07",
+ "level": "A1",
+ "titleTarget": "吃饭",
+ "strings": [
+  {
+   "id": "b3ed26df7c",
+   "es": "Comer y beber",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "吃饭"
+  },
+  {
+   "id": "cb70c97a66",
+   "es": "Comer y beber con 吃 y 喝, pedir con 要, decir qué tienes ganas de comer con 想.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "38eac34503",
+   "es": "Puedes decir qué comes y tomas, pedir con 要 (y rechazar con 不要), decir qué tienes ganas de comer con 想 y que algo está rico.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "908685142a",
+   "es": "要 y 想 + verbo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "640b960b3e",
+   "es": "要 (yào) es «querer» para pedir algo concreto: 我要一杯茶. 想 (xiǎng) + verbo es «tener ganas de»: 我想吃饺子. Los dos se niegan con 不 (不要, 不想). El verbo no cambia nunca.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "392eb42bd3",
+   "es": "Quiero un café.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "我要一杯咖啡。"
+  },
+  {
+   "id": "9e15a617ce",
+   "es": "Tengo ganas de comer fideos.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我想吃面条。"
+  },
+  {
+   "id": "f5c757994d",
+   "es": "No quiero leche.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我不要牛奶。"
+  },
+  {
+   "id": "e629b62503",
+   "es": "bú yào",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "我不要牛奶。"
+  },
+  {
+   "id": "868507cb69",
+   "es": "comer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "吃"
+  },
+  {
+   "id": "55febabc17",
+   "es": "Como arroz.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我吃米饭。"
+  },
+  {
+   "id": "da3b67e06b",
+   "es": "beber",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "喝"
+  },
+  {
+   "id": "43a4caf12a",
+   "es": "tomar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "喝"
+  },
+  {
+   "id": "08ee5a2a65",
+   "es": "Tomo agua.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我喝水。"
+  },
+  {
+   "id": "754f3bf197",
+   "es": "querer (pedir)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "要"
+  },
+  {
+   "id": "a22b096455",
+   "es": "querer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "要"
+  },
+  {
+   "id": "16442e8138",
+   "es": "pedir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "要"
+  },
+  {
+   "id": "a3a9c8bed2",
+   "es": "tener ganas de",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "想"
+  },
+  {
+   "id": "49efefa1bc",
+   "es": "Tengo ganas de tomar té.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我想喝茶。"
+  },
+  {
+   "id": "7e6e466f7e",
+   "es": "té",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "茶"
+  },
+  {
+   "id": "93c35f79a9",
+   "es": "Tomo té.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我喝茶。"
+  },
+  {
+   "id": "850f7dc439",
+   "es": "café",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair",
+    "word.accepted"
+   ],
+   "target": "咖啡"
+  },
+  {
+   "id": "25e4131c13",
+   "es": "leche",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "牛奶"
+  },
+  {
+   "id": "b4441a9b8b",
+   "es": "arroz",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "米饭"
+  },
+  {
+   "id": "a427c12804",
+   "es": "fideos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "面条"
+  },
+  {
+   "id": "5a1f3fc53f",
+   "es": "jiaozi (empanaditas chinas)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "饺子"
+  },
+  {
+   "id": "dbc35848ac",
+   "es": "jiaozi",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "饺子"
+  },
+  {
+   "id": "00e18b0941",
+   "es": "empanaditas chinas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "饺子"
+  },
+  {
+   "id": "06f1054521",
+   "es": "ravioles chinos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "饺子"
+  },
+  {
+   "id": "3f59b48027",
+   "es": "dumplings",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "饺子"
+  },
+  {
+   "id": "dae43767f8",
+   "es": "Tengo ganas de comer jiaozi.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我想吃饺子。"
+  },
+  {
+   "id": "5795b07249",
+   "es": "manzana",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "苹果"
+  },
+  {
+   "id": "dc4a1f117a",
+   "es": "Tengo ganas de comer una manzana.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我想吃苹果。"
+  },
+  {
+   "id": "890bb914fd",
+   "es": "tener hambre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "饿"
+  },
+  {
+   "id": "1bdecbe9fa",
+   "es": "hambriento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "饿"
+  },
+  {
+   "id": "71813657b5",
+   "es": "Tengo hambre.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我很饿。"
+  },
+  {
+   "id": "d943fae5ad",
+   "es": "rico (de comer)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "好吃"
+  },
+  {
+   "id": "1d281b3306",
+   "es": "rico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "好吃"
+  },
+  {
+   "id": "cfbbedae74",
+   "es": "sabroso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "好吃"
+  },
+  {
+   "id": "962d06d3e3",
+   "es": "Los jiaozi son muy ricos.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "饺子很好吃。"
+  },
+  {
+   "id": "3466269d7e",
+   "es": "吃和喝",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "20cade521b",
+   "es": "Decir qué comes y qué tomas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e34dfbfc14",
+   "es": "吃 (chī) es «comer» y 喝 (hē) «beber / tomar». El orden es como en español: 我吃米饭 «como arroz». El verbo no cambia con la persona ni con el tiempo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7322177c3e",
+   "es": "¿Tomas agua?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "你喝水吗？"
+  },
+  {
+   "id": "cdb283f225",
+   "es": "Dices qué comes con 吃 y qué tomas con 喝.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4c826c2518",
+   "es": "Preguntas con 吗 al final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "540f5a1610",
+   "es": "¿Qué significa «吃»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bd3c118590",
+   "es": "¿Qué significa «喝»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a6d5441bd4",
+   "es": "茶、咖啡、牛奶",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b98319fa82",
+   "es": "Nombrar bebidas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5fa5009108",
+   "es": "Bebidas: 茶 (chá) té, 咖啡 (kāfēi) café y 牛奶 (niúnǎi) leche (literalmente «leche de vaca»). Se cuentan con 杯: 一杯茶.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8fff16bf19",
+   "es": "un café (una taza)",
+   "kinds": [
+    "example"
+   ],
+   "target": "一杯咖啡"
+  },
+  {
+   "id": "d801a702fd",
+   "es": "Nombras té, café y leche.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0a8a717852",
+   "es": "¿Qué significa «牛奶»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "73473dcc12",
+   "es": "Café",
+   "kinds": [
+    "exercise.source",
+    "exercise.option"
+   ],
+   "target": "kāfēi"
+  },
+  {
+   "id": "d20737e350",
+   "es": "Tomo leche.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ hē niúnǎi"
+  },
+  {
+   "id": "92c0e8f7bf",
+   "es": "我要…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5cee378478",
+   "es": "Pedir algo con 要 y rechazarlo con 不要.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6a57ffc748",
+   "es": "要 (yào) es «querer» para pedir algo concreto: 我要一杯茶 «quiero un té». Es lo más común en un restaurante o una tienda. Para decir que no: 不要; como 要 es cuarto tono, 不 se dice bú.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "12a76ad841",
+   "es": "Pides con 要.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a334a3c2dd",
+   "es": "Rechazas con 不要 (bú yào).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "966eef9d96",
+   "es": "¿Qué significa «要»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b0cfe7483c",
+   "es": "Quiero un té.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "我要一杯茶。"
+  },
+  {
+   "id": "beaaf97dbf",
+   "es": "Quiero dos cafés.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我要两杯咖啡。"
+  },
+  {
+   "id": "af1beaddbe",
+   "es": "No quiero café.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我不要咖啡。"
+  },
+  {
+   "id": "6b15fc4041",
+   "es": "要 se niega con 不: 不要. 没 va con 有.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "不"
+  },
+  {
+   "id": "4c70c60022",
+   "es": "不 antes de un cuarto tono se dice bú: bú yào.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wǒ bú yào niúnǎi"
+  },
+  {
+   "id": "6f16fbbc08",
+   "es": "我想…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cd32e7733c",
+   "es": "Decir qué tienes ganas de comer y que tienes hambre.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "07cf99000c",
+   "es": "想 (xiǎng) + verbo es «tener ganas de»: 我想吃饺子 «tengo ganas de comer jiaozi». 饿 (è) es «tener hambre» y funciona como un adjetivo: va con 很 y sin 是: 我很饿.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "183a067be1",
+   "es": "Dices qué tienes ganas de comer con 想.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "62081370e7",
+   "es": "Dices que tienes hambre con 我很饿.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d9f4c06cfd",
+   "es": "¿Qué significa «想»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d9dd086c01",
+   "es": "¿Qué significa «饿»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3e0a2d0b52",
+   "es": "饿 funciona como un adjetivo: va con 很 y sin 是.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "wǒ hěn è"
+  },
+  {
+   "id": "6cd8481a5e",
+   "es": "好吃！",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "0a15864640",
+   "es": "Decir que algo está rico.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bb7ea09d82",
+   "es": "好吃 (hǎochī) es «rico» para la comida: 好 + 吃. Para la bebida se dice 好喝. Como todo adjetivo, va con 很: 饺子很好吃.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ba96d3f8dc",
+   "es": "¿Las manzanas son ricas?",
+   "kinds": [
+    "example"
+   ],
+   "target": "苹果好吃吗？"
+  },
+  {
+   "id": "da0f62fd63",
+   "es": "Dices que algo está rico con 好吃.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dfcd9ff524",
+   "es": "Usas 好喝 para las bebidas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "955259e6c7",
+   "es": "¿Qué significa «好吃»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0b79f46a04",
+   "es": "Esta manzana es muy rica.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这个苹果很好吃。"
+  },
+  {
+   "id": "8d56f14bef",
+   "es": "¿Tienes ganas de comer una manzana?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你想吃苹果吗？"
+  }
+ ],
+ "stimuli": {}
+}

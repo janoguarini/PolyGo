@@ -1,0 +1,1330 @@
+{
+ "unit": "a1-u14",
+ "level": "A1",
+ "titleTarget": "颜色 Colors and descriptions",
+ "strings": [
+  {
+   "id": "b79b000a74",
+   "es": "Descripciones, colores y comparaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "颜色 Colors and descriptions"
+  },
+  {
+   "id": "362c436794",
+   "es": "Colores, cosas nuevas y viejas, cómo es una persona, 比 y 跟…一样.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "07bbecc145",
+   "es": "Puedes describir cosas y personas (colores, tamaño, estatura, pelo), quejarte con 有点儿 y comparar con 比 y 跟…一样.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "6d3b9191df",
+   "es": "Adjetivo + 的 · 有点儿 · 比 · 跟…一样",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "e5e7cfb7a3",
+   "es": "Con 的 un color o un adjetivo funciona como sustantivo: 红色的 (el rojo, uno rojo). 有点儿 + adjetivo es «medio…» con queja: 有点儿贵. Para comparar: A 比 B + adjetivo, sin 很 (我比你高). Para decir que son iguales: A 跟 B 一样 (+ adjetivo).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "6152520c57",
+   "es": "Quiero el rojo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "我要红色的。"
+  },
+  {
+   "id": "68e3ccf19d",
+   "es": "Soy más alto que mi hermano.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我比我哥哥高。"
+  },
+  {
+   "id": "e27c22ae68",
+   "es": "Soy tan alto como tú.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我跟你一样高。"
+  },
+  {
+   "id": "74284d9dcb",
+   "es": "color",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "颜色"
+  },
+  {
+   "id": "651a57c06c",
+   "es": "¿Qué color te gusta?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "你喜欢什么颜色？"
+  },
+  {
+   "id": "49bfb8998b",
+   "es": "rojo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "红色"
+  },
+  {
+   "id": "eed788074d",
+   "es": "Me gusta el rojo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我喜欢红色。"
+  },
+  {
+   "id": "d599668f93",
+   "es": "blanco",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "白色"
+  },
+  {
+   "id": "b6dc2e141d",
+   "es": "Mi celular es blanco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我的手机是白色的。"
+  },
+  {
+   "id": "f59e28f8bb",
+   "es": "negro",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "黑色"
+  },
+  {
+   "id": "7946db2ee9",
+   "es": "Su bolso es negro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "他的包是黑色的。"
+  },
+  {
+   "id": "a4bd1d3a69",
+   "es": "azul",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "蓝色"
+  },
+  {
+   "id": "0531b78108",
+   "es": "Me gusta el azul.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我喜欢蓝色。"
+  },
+  {
+   "id": "238b4429a6",
+   "es": "nuevo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "新"
+  },
+  {
+   "id": "dda7c10869",
+   "es": "nueva",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "新"
+  },
+  {
+   "id": "0b8d7c8270",
+   "es": "Este es mi celular nuevo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这是我的新手机。"
+  },
+  {
+   "id": "63f93df8f8",
+   "es": "viejo (cosas)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "旧"
+  },
+  {
+   "id": "b3d59a6fe4",
+   "es": "viejo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "旧"
+  },
+  {
+   "id": "29124d08ab",
+   "es": "vieja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "旧"
+  },
+  {
+   "id": "bae7972764",
+   "es": "usado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "旧"
+  },
+  {
+   "id": "0c3d77e65a",
+   "es": "Mi computadora es muy vieja.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我的电脑很旧。"
+  },
+  {
+   "id": "2a0a132ef2",
+   "es": "largo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "长"
+  },
+  {
+   "id": "c76a68c504",
+   "es": "larga",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "长"
+  },
+  {
+   "id": "c99d62775a",
+   "es": "Ella tiene el pelo largo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "她头发很长。"
+  },
+  {
+   "id": "462d0ccb2d",
+   "es": "corto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "短"
+  },
+  {
+   "id": "cec396807d",
+   "es": "corta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "短"
+  },
+  {
+   "id": "a13b7f6f97",
+   "es": "Tengo el pelo corto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我头发很短。"
+  },
+  {
+   "id": "175d374a1e",
+   "es": "alto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "高"
+  },
+  {
+   "id": "478cc1059b",
+   "es": "alta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "高"
+  },
+  {
+   "id": "35635948bd",
+   "es": "Mi hermano mayor es alto.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我哥哥很高。"
+  },
+  {
+   "id": "45b85eaa77",
+   "es": "bajo (de estatura)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "矮"
+  },
+  {
+   "id": "d6f7133401",
+   "es": "bajo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "矮"
+  },
+  {
+   "id": "4666d539e3",
+   "es": "baja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "矮"
+  },
+  {
+   "id": "e5fcf97b56",
+   "es": "Mi hermana menor es baja.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我妹妹很矮。"
+  },
+  {
+   "id": "b37b4ab01e",
+   "es": "medio (un poco, de más)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "有点儿"
+  },
+  {
+   "id": "3f0d209ebb",
+   "es": "medio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "有点儿"
+  },
+  {
+   "id": "ffbc21ccad",
+   "es": "un poco de más",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "有点儿"
+  },
+  {
+   "id": "2f63f1edd8",
+   "es": "algo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "有点儿"
+  },
+  {
+   "id": "c0c6c05c56",
+   "es": "Esta ropa es medio cara.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这件衣服有点儿贵。"
+  },
+  {
+   "id": "d908281107",
+   "es": "más que (comparación)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "比"
+  },
+  {
+   "id": "27d1521a42",
+   "es": "más que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "比"
+  },
+  {
+   "id": "c57b7501cd",
+   "es": "que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "比"
+  },
+  {
+   "id": "1d05063fcc",
+   "es": "Soy más alto que tú.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我比你高。"
+  },
+  {
+   "id": "af5d4bb635",
+   "es": "igual",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "一样"
+  },
+  {
+   "id": "f990ba1585",
+   "es": "lo mismo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "一样"
+  },
+  {
+   "id": "a99771ee90",
+   "es": "iguales",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "一样"
+  },
+  {
+   "id": "acddabafd0",
+   "es": "Mi bolso es igual al tuyo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我的包跟你的一样。"
+  },
+  {
+   "id": "1143da2bc5",
+   "es": "con",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "跟"
+  },
+  {
+   "id": "a1fce43638",
+   "es": "y",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "跟"
+  },
+  {
+   "id": "3b1249b0a8",
+   "es": "Voy al súper con un amigo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "我跟朋友去超市。"
+  },
+  {
+   "id": "9cbd508282",
+   "es": "pelo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "头发"
+  },
+  {
+   "id": "f082e74f7a",
+   "es": "cabello",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "头发"
+  },
+  {
+   "id": "0ca83fe188",
+   "es": "ojos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "眼睛"
+  },
+  {
+   "id": "3c52384d87",
+   "es": "ojo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "眼睛"
+  },
+  {
+   "id": "cb8727ce5a",
+   "es": "Ella tiene los ojos grandes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "她眼睛很大。"
+  },
+  {
+   "id": "070a8016fc",
+   "es": "颜色",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "295cf99bb2",
+   "es": "Nombrar colores y decir de qué color es algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d150610df5",
+   "es": "Los colores terminan en 色 (color): 红色, 白色, 黑色, 蓝色. Para decir el color de algo: 是 + color + 的. Con 的 el color funciona como sustantivo: 我要红色的 (quiero el rojo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c11ca45339",
+   "es": "Mi celular es negro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我的手机是黑色的。"
+  },
+  {
+   "id": "6182752400",
+   "es": "Nombras cuatro colores.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "164d1de83e",
+   "es": "Dices de qué color es algo con 是…的.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9767e48d97",
+   "es": "¿Qué significa «颜色»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9f87b397ba",
+   "es": "Con 的 el color funciona como sustantivo: 红色的 = el rojo, uno rojo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "的"
+  },
+  {
+   "id": "14c36a3d95",
+   "es": "¿De qué color es tu bolso? (Responde que es negro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你的包是什么颜色的？"
+  },
+  {
+   "id": "fe24410416",
+   "es": "新、旧、长、短",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a1ed38a67b",
+   "es": "Describir cosas y quejarte con 有点儿.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6ff8c895b0",
+   "es": "新 (nuevo) y 旧 (viejo, usado: sólo para cosas). 长 (largo) y 短 (corto). 有点儿 + adjetivo es «medio…» y suena a queja: 有点儿长 (medio largo, más de lo que quiero).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "735a1cc9c9",
+   "es": "Mi celular es muy viejo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我的手机很旧。"
+  },
+  {
+   "id": "358c3afd60",
+   "es": "Esta ropa es medio larga.",
+   "kinds": [
+    "example"
+   ],
+   "target": "这件衣服有点儿长。"
+  },
+  {
+   "id": "2dd07db14a",
+   "es": "Describes cosas con 新, 旧, 长 y 短.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "761f752208",
+   "es": "Te quejas con 有点儿 + adjetivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "51da5a0655",
+   "es": "¿Qué significa «新»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "332edad3b9",
+   "es": "¿Qué significa «短»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "77d6a3c544",
+   "es": "Mi computadora es muy vieja; quiero comprar una nueva.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我的电脑很旧，我想买新的。"
+  },
+  {
+   "id": "c90f00f9f2",
+   "es": "Estos zapatos son medio caros; no los compro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这双鞋有点儿贵，我不买。"
+  },
+  {
+   "id": "054fb96d4e",
+   "es": "有点儿 va antes del adjetivo y marca algo que no gusta: 有点儿贵.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "有点儿"
+  },
+  {
+   "id": "5418636a25",
+   "es": "Mi celular es medio viejo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我的手机有点儿旧。"
+  },
+  {
+   "id": "0e611fcea1",
+   "es": "¿Qué tal esta ropa? (Responde que es medio larga.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这件衣服怎么样？"
+  },
+  {
+   "id": "9818d0792b",
+   "es": "Mi computadora es nueva.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ de diànnǎo shì xīn de"
+  },
+  {
+   "id": "145a850877",
+   "es": "高和矮",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7bf44d96c3",
+   "es": "Describir cómo es una persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6ea016e6db",
+   "es": "高 (alto) y 矮 (bajo, de estatura). Para el pelo y los ojos se dice persona + 头发 / 眼睛 + adjetivo: 她头发很长 («ella, el pelo muy largo»). 长 es para cosas largas como el pelo; para la estatura se usa 高.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9e22cdce81",
+   "es": "Tiene el pelo largo y los ojos grandes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "她头发很长，眼睛很大。"
+  },
+  {
+   "id": "ed2a84dc29",
+   "es": "Dices si alguien es alto o bajo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d89b74b886",
+   "es": "Describes el pelo y los ojos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5f7bbe365b",
+   "es": "¿Qué significa «矮»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bd89026d7a",
+   "es": "¿Qué significa «头发»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "92c812e3a7",
+   "es": "Mi papá es muy alto; yo soy bajo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我爸爸很高，我很矮。"
+  },
+  {
+   "id": "a2ceed732f",
+   "es": "Para la estatura se usa 高; 长 (largo) es para cosas como el pelo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "高"
+  },
+  {
+   "id": "b183148f1e",
+   "es": "Mi hermana menor tiene el pelo corto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我妹妹头发很短。"
+  },
+  {
+   "id": "443dd71905",
+   "es": "¿Tu hermano mayor es alto? (Responde que no, que es bajo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你哥哥高吗？"
+  },
+  {
+   "id": "ab158a8483",
+   "es": "比",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b1ce504803",
+   "es": "Comparar dos cosas o personas con 比.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5fbc271dc5",
+   "es": "Para comparar: A + 比 + B + adjetivo. 我比你高 es «soy más alto que tú». Con 比 el adjetivo va solo: 我比你很高 está mal.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "23fecdc5e2",
+   "es": "Soy más alto que mi hermano mayor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我比我哥哥高。"
+  },
+  {
+   "id": "2b1911130d",
+   "es": "El blanco es más barato que el rojo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "白色的比红色的便宜。"
+  },
+  {
+   "id": "1d1dbc280a",
+   "es": "Comparas con A 比 B + adjetivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c31a217604",
+   "es": "No usas 很 en una comparación con 比.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "41e82aaef2",
+   "es": "¿Qué significa «比»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e91f3b3044",
+   "es": "Esta ropa es más cara que aquella.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这件衣服比那件贵。"
+  },
+  {
+   "id": "9fa17f4909",
+   "es": "Mi hermano mayor es más alto que yo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我哥哥比我高。"
+  },
+  {
+   "id": "9e6ed635e2",
+   "es": "Con 比 el adjetivo va solo, sin 很 ni 非常: 比我高.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "高"
+  },
+  {
+   "id": "3ccf976fd3",
+   "es": "Dos amigas eligen ropa en una tienda.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a1-u14-tienda"
+  },
+  {
+   "id": "3ace98661c",
+   "es": "张丽",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.a1-u14-tienda"
+  },
+  {
+   "id": "c257cbfc6d",
+   "es": "¿Qué opina Anna de la ropa roja?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u14-tienda"
+  },
+  {
+   "id": "df48d3ffc2",
+   "es": "Es linda, pero medio cara",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u14-tienda"
+  },
+  {
+   "id": "94a277c719",
+   "es": "Es fea y barata",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97f11f7028",
+   "es": "Es linda y barata",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e84a05ae40",
+   "es": "Es medio larga",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3bddb159ec",
+   "es": "Anna dice: «很漂亮，可是有点儿贵».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u14-tienda"
+  },
+  {
+   "id": "f3e2b2f40f",
+   "es": "¿Qué compra Anna y por qué?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u14-tienda"
+  },
+  {
+   "id": "f737c81659",
+   "es": "La blanca, porque es más barata",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u14-tienda"
+  },
+  {
+   "id": "9784b98f0f",
+   "es": "La roja, porque es más linda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b8d456cd9",
+   "es": "La blanca, porque es más linda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76f57eea4e",
+   "es": "No compra nada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "030ed477c4",
+   "es": "Anna dice: «白色的比红色的便宜。我买白色的！».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u14-tienda"
+  },
+  {
+   "id": "88b75bfb43",
+   "es": "¿Eres más alto que tu hermano menor? (Responde que sí.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你比你弟弟高吗？"
+  },
+  {
+   "id": "1afa2ac701",
+   "es": "Mi hermana menor es más baja que yo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ mèimei bǐ wǒ ǎi"
+  },
+  {
+   "id": "184c24a4cf",
+   "es": "跟…一样",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c2dbc72055",
+   "es": "Decir que dos cosas son iguales y entender una descripción.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "676e1b5949",
+   "es": "A 跟 B 一样 es «A es igual a B». Con un adjetivo: 我跟你一样高 (soy tan alto como tú). 跟 también es «con»: 我跟朋友去超市.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e5bc1de5af",
+   "es": "Soy tan alto como mi hermano mayor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "我跟我哥哥一样高。"
+  },
+  {
+   "id": "54481bd690",
+   "es": "Dices que algo es igual con 跟…一样.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "04f09f0404",
+   "es": "Entiendes cómo describen a una persona.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cad86c070e",
+   "es": "¿Qué significa «一样»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a0de4a0090",
+   "es": "Mi celular es igual al tuyo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我的手机跟你的一样。"
+  },
+  {
+   "id": "f296e993c1",
+   "es": "Li Hua le pregunta a Wang Ming por su hermana mayor.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a1-u14-jiejie"
+  },
+  {
+   "id": "306ae4f234",
+   "es": "¿Quién es más alto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u14-jiejie"
+  },
+  {
+   "id": "e36bad526a",
+   "es": "Wang Ming",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u14-jiejie"
+  },
+  {
+   "id": "5a860b3cc4",
+   "es": "La hermana de Wang Ming",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2171bf9576",
+   "es": "Miden lo mismo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "47045ea538",
+   "es": "No lo dice",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76c294b072",
+   "es": "Wang Ming dice de su hermana: «她比我矮».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u14-jiejie"
+  },
+  {
+   "id": "51eb901c21",
+   "es": "¿Qué tienen igual Wang Ming y su hermana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u14-jiejie"
+  },
+  {
+   "id": "af0f786b82",
+   "es": "Los ojos grandes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u14-jiejie"
+  },
+  {
+   "id": "725db998a5",
+   "es": "El pelo largo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "975b1e89e2",
+   "es": "La estatura",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5b39c4596d",
+   "es": "El pelo corto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3492e6eb91",
+   "es": "Wang Ming dice: «一样，我们的眼睛都很大».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u14-jiejie"
+  },
+  {
+   "id": "3dc04f17a6",
+   "es": "Wang Ming le avisa a Anna que su hermano la va a buscar.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.a1-u14-gege"
+  },
+  {
+   "id": "9b3d79e161",
+   "es": "¿Cómo es el hermano de Wang Ming?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u14-gege"
+  },
+  {
+   "id": "ee303af1bd",
+   "es": "Alto y con el pelo corto",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u14-gege"
+  },
+  {
+   "id": "66dd9dd2e1",
+   "es": "Bajo y con el pelo largo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "419c9cdf3d",
+   "es": "Alto y con el pelo largo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "acc260ef99",
+   "es": "Bajo y con el pelo corto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "905cf99789",
+   "es": "El mensaje dice: «他很高，头发很短».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u14-gege"
+  },
+  {
+   "id": "d39583c941",
+   "es": "¿Cómo es el bolso del hermano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.a1-u14-gege"
+  },
+  {
+   "id": "524091af1d",
+   "es": "Negro y grande",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.a1-u14-gege"
+  },
+  {
+   "id": "baf43865c5",
+   "es": "Blanco y chico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8bad67949c",
+   "es": "Rojo y grande",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0f5b0f9ea",
+   "es": "Azul y nuevo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d3e1bc0c7",
+   "es": "El mensaje dice: «他的包是黑色的，很大».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.a1-u14-gege"
+  },
+  {
+   "id": "b0460d79d6",
+   "es": "¿Tu celular es igual al mío? (Responde que sí, que es igual.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你的手机跟我的一样吗？"
+  },
+  {
+   "id": "2aa1253c67",
+   "es": "Soy tan alto como mi papá.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ gēn wǒ bàba yíyàng gāo"
+  },
+  {
+   "id": "8dd9bbe25c",
+   "es": "Describe a alguien",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "8c3584fb17",
+   "es": "Describe a una persona que conozcas y compárala contigo. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "7966e3d878",
+   "es": "Describes el pelo o los ojos",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "acc28570b9",
+   "es": "Comparas con 比",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "05aa9913e1",
+   "es": "Con 比 no uso 很.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "41300a46bf",
+   "es": "Describo con 很 + adjetivo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.a1-u14-tienda": {
+   "setting": "Dos amigas eligen ropa en una tienda.",
+   "lines": [
+    "张丽: 你看，这件红色的衣服怎么样？",
+    "安娜: 很漂亮，可是有点儿贵。",
+    "张丽: 那件白色的呢？",
+    "安娜: 白色的比红色的便宜。我买白色的！"
+   ]
+  },
+  "zh.stim.a1-u14-jiejie": {
+   "setting": "Li Hua le pregunta a Wang Ming por su hermana mayor.",
+   "lines": [
+    "李华: 王明，你姐姐比你高吗？",
+    "王明: 不，她比我矮。可是她的头发比我的长！",
+    "李华: 你们的眼睛一样吗？",
+    "王明: 一样，我们的眼睛都很大。"
+   ]
+  },
+  "zh.stim.a1-u14-gege": {
+   "setting": "Wang Ming le avisa a Anna que su hermano la va a buscar.",
+   "lines": [
+    "安娜，我哥哥今天去你们学校。",
+    "他很高，头发很短。",
+    "他的包是黑色的，很大。",
+    "他跟我一样，不会说英语！"
+   ]
+  }
+ }
+}

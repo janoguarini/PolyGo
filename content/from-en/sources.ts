@@ -142,6 +142,7 @@ const SOURCES: Partial<Record<CourseKey, () => TargetSource>> = {
   'es-it': () => SOURCES['es-fr']!(),
   // Francés para italohablantes: el mismo origen que el francés para angloparlantes.
   'fr-it': () => SOURCES.fr!(),
+  'zh-it': () => SOURCES.zh!(),
   'pt-it': () => SOURCES.pt!(),
 };
 

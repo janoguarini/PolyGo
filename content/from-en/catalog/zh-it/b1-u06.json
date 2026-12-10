@@ -1,0 +1,1572 @@
+{
+ "unit": "b1-u06",
+ "level": "B1",
+ "titleTarget": "旅行 Travel and culture",
+ "strings": [
+  {
+   "id": "8177900fb9",
+   "es": "Viajes y cultura",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "旅行 Travel and culture"
+  },
+  {
+   "id": "4da93adf73",
+   "es": "Di si puedes o no hacer algo con el complemento potencial (听不懂, 买不到, 来不及), recomienda con 建议 y 最好 y respeta las costumbres locales.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "441505f6b3",
+   "es": "Puedes recomendar lugares y costumbres a un visitante, resolver un problema con los boletos o un retraso y comportarte con cortesía en China.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "ccf8dbbdb7",
+   "es": "Complemento potencial (听得懂 / 买不到) · 建议 · 最好",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "fe5f1a06cb",
+   "es": "El complemento potencial dice si algo se puede lograr: verbo + 得 + resultado (sí) o verbo + 不 + resultado (no): 听得懂 / 听不懂 (entender o no al escuchar), 看得懂 / 看不懂 (al leer), 找不到 (no poder encontrar), 买不到 (no conseguir comprar), 来得及 / 来不及 (llegar o no a tiempo). En estas formas 得 y 不 suenan átonos (tīng bu dǒng). Es distinto de 不 + verbo, que es no querer o no hacer: 我不听 (no escucho). Para recomendar: 我建议你 + verbo (te sugiero…) o 你最好 + verbo (lo mejor es que…).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "a3f1b6af3d",
+   "es": "No hables tan rápido, que no te entiendo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "你别说得太快，我听不懂。"
+  },
+  {
+   "id": "8939baab71",
+   "es": "Los boletos de hoy se agotaron; ya no se consiguen.",
+   "kinds": [
+    "example"
+   ],
+   "target": "今天的票都卖完了，买不到了。"
+  },
+  {
+   "id": "6c4c1cc93d",
+   "es": "Lo mejor es que vayas un poco temprano.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "你最好早一点儿去。"
+  },
+  {
+   "id": "8215575ec8",
+   "es": "paisaje",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "风景"
+  },
+  {
+   "id": "0878a6778b",
+   "es": "El paisaje de Guilin es especialmente lindo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "桂林的风景特别漂亮。"
+  },
+  {
+   "id": "ac47c1bd0a",
+   "es": "Nuestro hotel está al lado del museo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我们的酒店在博物馆旁边。"
+  },
+  {
+   "id": "ca277f4f88",
+   "es": "guía turístico",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "导游"
+  },
+  {
+   "id": "1461e7d9cb",
+   "es": "guía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "导游"
+  },
+  {
+   "id": "8ed3550bf9",
+   "es": "Contratamos a un guía local.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "我们请了一个当地的导游。"
+  },
+  {
+   "id": "99aa83763e",
+   "es": "sugerir, sugerencia",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "建议"
+  },
+  {
+   "id": "ccc6e6fd55",
+   "es": "sugerir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "建议"
+  },
+  {
+   "id": "2dbe31d5f2",
+   "es": "sugerencia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "建议"
+  },
+  {
+   "id": "f14df87490",
+   "es": "recomendar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "建议"
+  },
+  {
+   "id": "55bbc228e0",
+   "es": "consejo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "建议"
+  },
+  {
+   "id": "7064bee668",
+   "es": "Te sugiero ir en tren de alta velocidad.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我建议你坐高铁去。"
+  },
+  {
+   "id": "190956b60b",
+   "es": "es mejor (que)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "最好"
+  },
+  {
+   "id": "f452d6732d",
+   "es": "lo mejor es",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "最好"
+  },
+  {
+   "id": "a922247821",
+   "es": "mejor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "最好"
+  },
+  {
+   "id": "16c0fd5ada",
+   "es": "no llegar a tiempo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "来不及"
+  },
+  {
+   "id": "0288378137",
+   "es": "no dar tiempo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "来不及"
+  },
+  {
+   "id": "57fafc6386",
+   "es": "ser demasiado tarde",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "来不及"
+  },
+  {
+   "id": "fa55a4100e",
+   "es": "¡Vámonos rápido, que no llegamos!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "快走吧，来不及了！"
+  },
+  {
+   "id": "e759968ca9",
+   "es": "visa",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "签证"
+  },
+  {
+   "id": "a987464dfc",
+   "es": "Antes de ir a China tienes que pedir la visa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "去中国以前，你要申请签证。"
+  },
+  {
+   "id": "2942d25725",
+   "es": "lugar turístico",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "景点"
+  },
+  {
+   "id": "0994d97edd",
+   "es": "atracción turística",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "景点"
+  },
+  {
+   "id": "6d77597826",
+   "es": "En este lugar turístico hay mucha gente.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "这个景点人很多。"
+  },
+  {
+   "id": "5c4f75755c",
+   "es": "boleto de entrada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "门票"
+  },
+  {
+   "id": "1406942915",
+   "es": "ticket",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "门票"
+  },
+  {
+   "id": "c2bf8359e7",
+   "es": "¿Cuánto cuesta la entrada del museo?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "博物馆的门票多少钱？"
+  },
+  {
+   "id": "e3f3f9f2b2",
+   "es": "tren de alta velocidad",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "高铁"
+  },
+  {
+   "id": "68a702229b",
+   "es": "tren bala",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "高铁"
+  },
+  {
+   "id": "6755712580",
+   "es": "De Pekín a Shanghái en tren de alta velocidad es muy rápido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "从北京到上海坐高铁很快。"
+  },
+  {
+   "id": "3adec85c04",
+   "es": "museo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "博物馆"
+  },
+  {
+   "id": "46dcb09c19",
+   "es": "Quiero ir al museo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "我想去博物馆。"
+  },
+  {
+   "id": "df9f6b185f",
+   "es": "retrasar, posponer",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "推迟"
+  },
+  {
+   "id": "521c55ac83",
+   "es": "retrasar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "推迟"
+  },
+  {
+   "id": "29570484e6",
+   "es": "posponer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "推迟"
+  },
+  {
+   "id": "f05ebdc87e",
+   "es": "aplazar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "推迟"
+  },
+  {
+   "id": "43eee1998b",
+   "es": "El tren se retrasó una hora.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "高铁推迟了一个小时。"
+  },
+  {
+   "id": "3f1b1d5978",
+   "es": "cancelar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "取消"
+  },
+  {
+   "id": "221624c5b8",
+   "es": "anular",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "取消"
+  },
+  {
+   "id": "e72d53dafd",
+   "es": "Llovió y algunos trenes se cancelaron.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "下雨了，有的高铁取消了。"
+  },
+  {
+   "id": "3dbd34a5dc",
+   "es": "costumbre (local)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "习俗"
+  },
+  {
+   "id": "4a596c3e9a",
+   "es": "costumbres",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "习俗"
+  },
+  {
+   "id": "c75fe6954a",
+   "es": "Cada lugar tiene sus costumbres.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "每个地方都有自己的习俗。"
+  },
+  {
+   "id": "4b31abae11",
+   "es": "cortesía, educado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "礼貌"
+  },
+  {
+   "id": "24e1ea20cf",
+   "es": "cortesía",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "礼貌"
+  },
+  {
+   "id": "8a0f13b0ef",
+   "es": "educación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "礼貌"
+  },
+  {
+   "id": "5aa67a97d2",
+   "es": "educado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "礼貌"
+  },
+  {
+   "id": "eadd20718f",
+   "es": "No dejes los palillos en el arroz; es de mala educación.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "别把筷子放在米饭里，不礼貌。"
+  },
+  {
+   "id": "2738e1f7f1",
+   "es": "mapa",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "地图"
+  },
+  {
+   "id": "01e7e7ad56",
+   "es": "No entiendo este mapa.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "我看不懂这个地图。"
+  },
+  {
+   "id": "8b6945b076",
+   "es": "local, del lugar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "当地"
+  },
+  {
+   "id": "25bf8e1a23",
+   "es": "local",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "当地"
+  },
+  {
+   "id": "de50873b4e",
+   "es": "Lo mejor es contratar a un guía local.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "你最好请一个当地的导游。"
+  },
+  {
+   "id": "bfbaad2c02",
+   "es": "hacer fila",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "排队"
+  },
+  {
+   "id": "adb856ea58",
+   "es": "hacer cola",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "排队"
+  },
+  {
+   "id": "7789abbe2f",
+   "es": "Para comprar la entrada hay que hacer fila.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "买门票的时候要排队。"
+  },
+  {
+   "id": "9ce7eb693b",
+   "es": "tomar, llevar (en la mano)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "拿"
+  },
+  {
+   "id": "de1f454e62",
+   "es": "agarrar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "拿"
+  },
+  {
+   "id": "eb755e0530",
+   "es": "llevar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "拿"
+  },
+  {
+   "id": "f0eeb2f442",
+   "es": "Toma el mapa y vamos.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "你拿着地图，我们走吧。"
+  },
+  {
+   "id": "3faf3e188e",
+   "es": "去哪儿玩？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "05077ef63e",
+   "es": "Hablar de lugares turísticos, entradas y guías.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a135c99f16",
+   "es": "风景 es el paisaje: 桂林的风景很漂亮. 景点 es un lugar turístico, y para entrar a muchos hace falta 门票 (la entrada). 博物馆 es el museo y 导游 el guía turístico: 请一个导游 (contratar a un guía).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6c72060221",
+   "es": "Hablas de paisajes y lugares turísticos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f32d1a8896",
+   "es": "Preguntas por la entrada y el guía.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "35b56c6a5d",
+   "es": "¿Qué significa «风景»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "33c5ccc849",
+   "es": "Lo que es lindo en Guilin es el paisaje: 风景.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "风景"
+  },
+  {
+   "id": "913b090899",
+   "es": "Lo que se paga para entrar es 门票.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "门票"
+  },
+  {
+   "id": "745873dc81",
+   "es": "La entrada de este lugar turístico es muy cara.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这个景点的门票很贵。"
+  },
+  {
+   "id": "e038dda4aa",
+   "es": "听得懂吗？",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6d5eb796c1",
+   "es": "Decir si puedes o no entender, leer o encontrar algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b2783eaa52",
+   "es": "El complemento potencial dice si algo se puede lograr: verbo + 得 + resultado (sí) o verbo + 不 + resultado (no). 听得懂 / 听不懂 (entender o no al escuchar), 看得懂 / 看不懂 (al leer), 找不到 (no poder encontrar). 得 y 不 suenan átonos: tīng bu dǒng. 地图 es mapa, 当地 local (当地人: la gente del lugar) y 拿 tomar o llevar en la mano.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "324cf845d4",
+   "es": "Dices que no entiendes con 听不懂 o 看不懂.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a7d6595cde",
+   "es": "Dices que no encuentras algo con 找不到.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "687a0bfb66",
+   "es": "¿Qué significa «地图»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2027738b65",
+   "es": "La gente del lugar habla demasiado rápido; no le entiendo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "当地人说得太快，我听不懂。"
+  },
+  {
+   "id": "ea33771b0c",
+   "es": "No poder entender es 听不懂. 听得懂 sería sí entender, y 没 no va dentro de esta estructura.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "不"
+  },
+  {
+   "id": "c7d7f815bb",
+   "es": "Este mapa lo entiendo bien, no hay problema.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "这个地图我看得懂，没问题。"
+  },
+  {
+   "id": "a9d896d85f",
+   "es": "看得懂: puedo entenderlo al leer.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "得"
+  },
+  {
+   "id": "cdaa69dcf5",
+   "es": "拿着: llevar algo en la mano.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "拿"
+  },
+  {
+   "id": "4f0ad10b37",
+   "es": "En Pekín, Mark le pregunta el camino a una persona del lugar.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u6-ditu"
+  },
+  {
+   "id": "7b24126381",
+   "es": "当地人",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "zh.stim.b1-u6-ditu"
+  },
+  {
+   "id": "e7ef423f26",
+   "es": "¿Por qué Mark le pide ayuda a una persona del lugar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u6-ditu"
+  },
+  {
+   "id": "88d80d5e3a",
+   "es": "Porque no entiende el mapa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u6-ditu"
+  },
+  {
+   "id": "8ea83dd24d",
+   "es": "Porque perdió el pasaporte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dac20dc246",
+   "es": "Porque no habla nada de chino",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15b446c3b0",
+   "es": "Porque llegó tarde al tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7b6c95aea4",
+   "es": "Mark dice 故宫怎么走？我看不懂这个地图.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u6-ditu"
+  },
+  {
+   "id": "ff49d30043",
+   "es": "¿Cómo se llega a la Ciudad Prohibida?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u6-ditu"
+  },
+  {
+   "id": "8aba84e144",
+   "es": "Derecho y después a la izquierda; son diez minutos caminando",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u6-ditu"
+  },
+  {
+   "id": "ec171b7013",
+   "es": "En metro, son treinta minutos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45ed3fa3ca",
+   "es": "A la derecha; está muy lejos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d26a7c97f",
+   "es": "Hay que tomar un taxi",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5332fc979f",
+   "es": "La persona dice 你一直走，然后往左走 y 不远，走路十分钟.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u6-ditu"
+  },
+  {
+   "id": "adcdedb938",
+   "es": "No encuentro el museo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ zhǎo bu dào bówùguǎn"
+  },
+  {
+   "id": "ca661c79ef",
+   "es": "Responde que no, que no lo entiendes (听不懂).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你听得懂当地人说的中文吗？"
+  },
+  {
+   "id": "67e050f26c",
+   "es": "买不到票",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1fac5e48c2",
+   "es": "Resolver problemas en la estación: boletos agotados, retrasos y cancelaciones.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fe56c927fd",
+   "es": "高铁 es el tren de alta velocidad. 买不到票 es que no se consiguen boletos. 来不及 es no llegar a tiempo (lo contrario, 来得及). 推迟 es retrasar o posponer, 取消 cancelar y 排队 hacer fila, algo que en China se hace en estaciones, museos y tiendas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "07dde31761",
+   "es": "Dices que no se consiguen boletos con 买不到.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6efdc4de1e",
+   "es": "Hablas de retrasos y cancelaciones con 推迟 y 取消.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e48c2c7bf5",
+   "es": "¿Qué significa «来不及»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5e00bea37b",
+   "es": "Los boletos de tren de hoy se agotaron; ya no se consiguen.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "今天的高铁票都卖完了，买不到了。"
+  },
+  {
+   "id": "0f720c42fe",
+   "es": "买不到: no se puede conseguir comprando.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "买"
+  },
+  {
+   "id": "230202450c",
+   "es": "Por la lluvia, el avión se retrasó dos horas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "因为下雨，飞机推迟了两个小时。"
+  },
+  {
+   "id": "7bd1a15cbe",
+   "es": "推迟了两个小时: se retrasó dos horas. Algo cancelado (取消) no lleva duración.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "推迟"
+  },
+  {
+   "id": "a11e9d93b7",
+   "es": "Mark quiere comprar boletos del tren de alta velocidad en la estación.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u6-gaotie"
+  },
+  {
+   "id": "2f96729090",
+   "es": "¿Por qué Mark no puede comprar boletos para hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u6-gaotie"
+  },
+  {
+   "id": "8d9f2eb4f8",
+   "es": "Porque se agotaron",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u6-gaotie"
+  },
+  {
+   "id": "eb812f1c12",
+   "es": "Porque son demasiado caros",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e72bf2bffa",
+   "es": "Porque no tiene el pasaporte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6680fbca12",
+   "es": "Porque la estación está cerrada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e273f55456",
+   "es": "El empleado dice 今天的票都卖完了，买不到了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u6-gaotie"
+  },
+  {
+   "id": "771c5e1cc9",
+   "es": "¿Qué pasó con algunos trenes por la lluvia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u6-gaotie"
+  },
+  {
+   "id": "d847dfc4ae",
+   "es": "Algunos se retrasaron y otros se cancelaron",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u6-gaotie"
+  },
+  {
+   "id": "6208ffd2af",
+   "es": "Salieron todos antes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "532c31afe3",
+   "es": "Funcionaron normalmente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dce0a1b13f",
+   "es": "Los cambiaron por autobuses",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6918af2a2a",
+   "es": "El empleado explica 有的高铁推迟了，有的取消了.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u6-gaotie"
+  },
+  {
+   "id": "66e59f7ab5",
+   "es": "Responde que no, que ya no llegan a tiempo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "还来得及吗？"
+  },
+  {
+   "id": "d6b431306f",
+   "es": "我建议你…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cd5c24f5f6",
+   "es": "Recomendar qué hacer en un viaje.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "173d11fa79",
+   "es": "Para recomendar: 我建议你 + verbo (te sugiero que…) o 你最好 + verbo (lo mejor es que…): 你最好早一点儿去. 建议 también es la sugerencia: 你有什么建议？ 酒店 es hotel (palabra más moderna que 宾馆) y 签证 la visa: 申请签证.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "6e11573008",
+   "es": "En verano hay mucha gente; lo mejor es que vayas temprano.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "夏天人很多，你最好早一点儿去。"
+  },
+  {
+   "id": "a93b3455af",
+   "es": "Recomiendas con 我建议你….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "970a16bc4c",
+   "es": "Dices qué es mejor hacer con 你最好….",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f14b78e64b",
+   "es": "¿Qué significa «建议»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8e3f9a7d6d",
+   "es": "Te sugiero ir en tren de alta velocidad; es muy rápido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "我建议你坐高铁去，很快。"
+  },
+  {
+   "id": "eb49de5581",
+   "es": "我建议你 + verbo: te sugiero que…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "建议"
+  },
+  {
+   "id": "f9d8f0fc5b",
+   "es": "你最好 + verbo: lo mejor es que…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "最好"
+  },
+  {
+   "id": "d5de810d88",
+   "es": "Antes de ir a China, tienes que pedir la visa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "去中国以前，你要申请签证。"
+  },
+  {
+   "id": "d3195c973a",
+   "es": "申请签证: pedir la visa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "签证"
+  },
+  {
+   "id": "1ba41cd91b",
+   "es": "Consejos de una guía de viajes para quien visita Guilin.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u6-guilin"
+  },
+  {
+   "id": "843f03bcf8",
+   "es": "¿Qué recomienda la guía para el verano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u6-guilin"
+  },
+  {
+   "id": "36433e129b",
+   "es": "Ir temprano porque hay mucha gente",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u6-guilin"
+  },
+  {
+   "id": "e6e9ce3870",
+   "es": "No ir en verano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "173a141a66",
+   "es": "Llevar ropa de abrigo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "046154c373",
+   "es": "Ir sin guía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7586644fa",
+   "es": "La guía dice 夏天人很多，你最好早一点儿去.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u6-guilin"
+  },
+  {
+   "id": "e6485dc4c3",
+   "es": "¿Dónde se pueden comprar las entradas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u6-guilin"
+  },
+  {
+   "id": "99d7ca5cc6",
+   "es": "En internet",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u6-guilin"
+  },
+  {
+   "id": "68f5ade1c3",
+   "es": "Sólo en el hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "edeb9877b7",
+   "es": "Al guía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "172c4a0f41",
+   "es": "En la estación de tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0720d41ed2",
+   "es": "La guía escribe 景点的门票可以在网上买.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u6-guilin"
+  },
+  {
+   "id": "1e3206ddd7",
+   "es": "Te sugiero contratar a un guía local.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "wǒ jiànyì nǐ qǐng yí ge dāngdì de dǎoyóu"
+  },
+  {
+   "id": "ab790d98c2",
+   "es": "Da un consejo con 你最好… (por ejemplo, ir en tren de alta velocidad).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "你有什么建议？"
+  },
+  {
+   "id": "df84671349",
+   "es": "习俗和礼貌",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ceebd14abb",
+   "es": "Conocer costumbres de China y comportarte con cortesía.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4d5c2f41b2",
+   "es": "习俗 son las costumbres de un lugar y 礼貌 la cortesía (很有礼貌: muy educado; 不礼貌: de mala educación). En China no se dejan los palillos clavados en el arroz, se hace fila (排队), muchas veces paga quien invita y no se regala un reloj (送钟 suena como acompañar a alguien en su muerte). De viaje, 你最好… respetar las costumbres locales (当地的习俗).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "911548603d",
+   "es": "Hablas de costumbres con 习俗 y de cortesía con 礼貌.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "671c2cab38",
+   "es": "Das consejos para no ofender a nadie en un viaje.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bf9bd18a10",
+   "es": "¿Qué significa «礼貌»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5f0854ca49",
+   "es": "不礼貌: de mala educación.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "礼貌"
+  },
+  {
+   "id": "12f51be2b1",
+   "es": "习俗: las costumbres de un lugar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "习俗"
+  },
+  {
+   "id": "fb2492c5df",
+   "es": "Anna le pregunta a Wang Ming por las costumbres de la mesa en China.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u6-xisu"
+  },
+  {
+   "id": "38d432171c",
+   "es": "¿Qué no hay que hacer con los palillos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u6-xisu"
+  },
+  {
+   "id": "bd3c15bc8e",
+   "es": "Dejarlos clavados en el arroz",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u6-xisu"
+  },
+  {
+   "id": "ba2f0a2a99",
+   "es": "Usarlos para comer pescado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "959f01c2b6",
+   "es": "Compartirlos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4988be74c",
+   "es": "Usarlos con la mano izquierda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09e2d9b6da",
+   "es": "Wang Ming dice 别把筷子放在米饭里，很不礼貌.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u6-xisu"
+  },
+  {
+   "id": "aac1c00683",
+   "es": "¿Quién suele pagar la cuenta en China?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u6-xisu"
+  },
+  {
+   "id": "4c502e4ba9",
+   "es": "La persona que invita",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u6-xisu"
+  },
+  {
+   "id": "23d166ac3a",
+   "es": "Cada uno paga lo suyo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "569353360d",
+   "es": "El más joven",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "70d0940cce",
+   "es": "El que comió más",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a78e3c058d",
+   "es": "Wang Ming explica 常常是请你吃饭的人买单; en España, en cambio, 大家常常自己付自己的.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u6-xisu"
+  },
+  {
+   "id": "20da777adc",
+   "es": "Una publicación con cinco cosas que no conviene hacer de viaje en China.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "zh.stim.b1-u6-wujian"
+  },
+  {
+   "id": "8a11cc31f3",
+   "es": "¿Qué conviene hacer antes de sacarle una foto a la gente del lugar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "zh.stim.b1-u6-wujian"
+  },
+  {
+   "id": "93c428702b",
+   "es": "Preguntarles",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "zh.stim.b1-u6-wujian"
+  },
+  {
+   "id": "f88535d433",
+   "es": "Pagarles",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aaf2c6d21c",
+   "es": "Hacer fila",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4949479a7a",
+   "es": "Llamar a un guía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6982caec7",
+   "es": "La publicación dice 拍照片以前，最好问一下当地人.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "zh.stim.b1-u6-wujian"
+  },
+  {
+   "id": "38aaff7c99",
+   "es": "Hay que hacer fila.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "yào páiduì"
+  },
+  {
+   "id": "ee14c776db",
+   "es": "Responde con una frase de cortesía: «gracias» (谢谢您).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "别人请你吃饭，你应该说什么？"
+  },
+  {
+   "id": "821192cb97",
+   "es": "Consejos para un visitante",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "d6751181b9",
+   "es": "Da consejos a alguien que va a visitar tu ciudad o un lugar de China: qué ver, cómo moverse, qué problemas puede tener (买不到, 来不及…) y qué costumbres respetar. Puedes escribir en caracteres o en pinyin separado por palabras (con marcas, con números o sin tonos).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "0398cb0360",
+   "es": "Das consejos (建议 o 最好)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ad594cdd4e",
+   "es": "Usas un complemento potencial (买不到, 听不懂, 来不及…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b12ab97011",
+   "es": "Doy consejos con 我建议你 o 你最好.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3ab59a21fe",
+   "es": "Aviso de un problema con 买不到, 听不懂 o 来不及.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "589477654a",
+   "es": "Cuento una costumbre que hay que respetar.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "zh.stim.b1-u6-ditu": {
+   "setting": "En Pekín, Mark le pregunta el camino a una persona del lugar.",
+   "lines": [
+    "马克: 请问，故宫怎么走？我看不懂这个地图。",
+    "当地人: 你会说中文吗？",
+    "马克: 会一点儿。你别说得太快，我听得懂。",
+    "当地人: 好。你一直走，然后往左走。",
+    "马克: 远吗？",
+    "当地人: 不远，走路十分钟。",
+    "马克: 谢谢您！"
+   ]
+  },
+  "zh.stim.b1-u6-gaotie": {
+   "setting": "Mark quiere comprar boletos del tren de alta velocidad en la estación.",
+   "lines": [
+    "马克: 你好，我要两张去上海的高铁票。",
+    "服务员: 对不起，今天的票都卖完了，买不到了。",
+    "马克: 糟糕！明天早上的呢？",
+    "服务员: 明天早上八点的还有。可是今天下雨，有的高铁推迟了，有的取消了。",
+    "马克: 我们的朋友今天晚上在上海等我们。",
+    "服务员: 那你们可以坐飞机。坐高铁已经来不及了。",
+    "马克: 好，谢谢您！"
+   ]
+  },
+  "zh.stim.b1-u6-guilin": {
+   "setting": "Consejos de una guía de viajes para quien visita Guilin.",
+   "lines": [
+    "桂林的风景特别漂亮，每年都有很多人来旅游。",
+    "我建议你请一个当地的导游。",
+    "景点的门票可以在网上买。",
+    "夏天人很多，你最好早一点儿去。",
+    "别忘了带地图和雨伞，桂林常常下雨。"
+   ]
+  },
+  "zh.stim.b1-u6-xisu": {
+   "setting": "Anna le pregunta a Wang Ming por las costumbres de la mesa en China.",
+   "lines": [
+    "安娜: 王明，在中国吃饭，有什么习俗？",
+    "王明: 有很多。别把筷子放在米饭里，很不礼貌。",
+    "安娜: 还有呢？",
+    "王明: 大家常常一起点菜，一起吃。",
+    "安娜: 谁买单？",
+    "王明: 常常是请你吃饭的人买单。",
+    "安娜: 在西班牙，大家常常自己付自己的。",
+    "王明: 文化不一样，习俗也不一样。"
+   ]
+  },
+  "zh.stim.b1-u6-wujian": {
+   "setting": "Una publicación con cinco cosas que no conviene hacer de viaje en China.",
+   "lines": [
+    "一、别在博物馆里打电话。",
+    "二、坐高铁、买门票的时候，要排队。",
+    "三、别把筷子放在米饭里。",
+    "四、拍照片以前，最好问一下当地人。",
+    "五、别送别人钟。"
+   ]
+  }
+ }
+}
