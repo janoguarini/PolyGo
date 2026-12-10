@@ -1,0 +1,1708 @@
+{
+ "unit": "a2-u06",
+ "level": "A2",
+ "titleTarget": "Planos e convites",
+ "strings": [
+  {
+   "id": "7b24fb06bb",
+   "es": "Planes e invitaciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Planos e convites"
+  },
+  {
+   "id": "95dd9364bf",
+   "es": "El futuro próximo (vou + verbo), invitar, aceptar y rechazar como en Brasil (topa?, bora!, que pena, combinado) y el churrasco.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "54b7261201",
+   "es": "Puedes contar tus planes, invitar a alguien, aceptar o rechazar una invitación con cortesía y arreglar día y hora.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "502391b93e",
+   "es": "Futuro próximo: ir + infinitivo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b7aa513bd8",
+   "es": "Para planes se usa ir + infinitivo, sin «a» en el medio: eu vou viajar, você vai sair?, nós vamos jantar, eles vão chegar tarde. Es la forma normal del futuro en el portugués hablado de Brasil.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "b85c3f7cda",
+   "es": "El sábado voy a hacer un asado.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "No sábado eu vou fazer um churrasco."
+  },
+  {
+   "id": "1499a30545",
+   "es": "¿Ustedes van a salir hoy?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vocês vão sair hoje?"
+  },
+  {
+   "id": "925a7c1825",
+   "es": "Vamos a cenar afuera.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A gente vai jantar fora."
+  },
+  {
+   "id": "69caf76dc9",
+   "es": "invitación",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "convite"
+  },
+  {
+   "id": "268adbd57b",
+   "es": "¡Gracias por la invitación!",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Obrigado pelo convite!"
+  },
+  {
+   "id": "770eae3bd2",
+   "es": "invitar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "convidar"
+  },
+  {
+   "id": "2d46120f24",
+   "es": "Te quiero invitar a la fiesta.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Eu quero convidar você para a festa."
+  },
+  {
+   "id": "c5f08a0ea6",
+   "es": "¿te apuntas? / ¿te sumas?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "topa?"
+  },
+  {
+   "id": "46d31af1ca",
+   "es": "¿te sumás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "topa?"
+  },
+  {
+   "id": "d2ef9300a7",
+   "es": "¿te prendés?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "topa?"
+  },
+  {
+   "id": "6a99404e0f",
+   "es": "¿te animás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "topa?"
+  },
+  {
+   "id": "9666bece97",
+   "es": "¿te prendés? / ¿te sumás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "topa?"
+  },
+  {
+   "id": "c7dcea10d7",
+   "es": "¿te sumas?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "topa?"
+  },
+  {
+   "id": "dc78df98aa",
+   "es": "¿te apuntas?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "topa?"
+  },
+  {
+   "id": "e30607636d",
+   "es": "¿te animas?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "topa?"
+  },
+  {
+   "id": "132be8cdf1",
+   "es": "Vamos a la playa mañana. ¿Te apuntas?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vamos à praia amanhã. Topa?"
+  },
+  {
+   "id": "5d8c8815cb",
+   "es": "¡vamos! / ¡de acuerdo!",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "bora!"
+  },
+  {
+   "id": "2b94e557f3",
+   "es": "¡dale!",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bora!"
+  },
+  {
+   "id": "c3fcc1b24f",
+   "es": "¡dale! / ¡vamos!",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bora!"
+  },
+  {
+   "id": "acbb7213cf",
+   "es": "¿Cine hoy? ¡De acuerdo!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Cinema hoje? Bora!"
+  },
+  {
+   "id": "b531f671ba",
+   "es": "trato hecho / quedamos así",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "combinado"
+  },
+  {
+   "id": "413c3a2d5d",
+   "es": "trato hecho",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "combinado"
+  },
+  {
+   "id": "0db65f6485",
+   "es": "quedamos así",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "combinado"
+  },
+  {
+   "id": "120e3393d6",
+   "es": "¿Sábado a las ocho? ¡Quedamos así!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Sábado às oito? Combinado!"
+  },
+  {
+   "id": "38e32b6821",
+   "es": "qué lástima",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "que pena"
+  },
+  {
+   "id": "6bba268e0b",
+   "es": "qué pena",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "que pena"
+  },
+  {
+   "id": "57362f43d6",
+   "es": "una lástima",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "que pena"
+  },
+  {
+   "id": "4d1c0df389",
+   "es": "Qué lástima, no puedo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Que pena, eu não posso."
+  },
+  {
+   "id": "6b66b0561c",
+   "es": "no puedo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "não posso"
+  },
+  {
+   "id": "d78f5353d6",
+   "es": "semana que viene",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "semana que vem"
+  },
+  {
+   "id": "f4b2612b54",
+   "es": "la próxima semana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "semana que vem"
+  },
+  {
+   "id": "2041f091a1",
+   "es": "La semana que viene me voy de viaje.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Na semana que vem eu vou viajar."
+  },
+  {
+   "id": "b31398dd83",
+   "es": "La fiesta es el sábado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A festa é no sábado."
+  },
+  {
+   "id": "85d4bd67e1",
+   "es": "arreglar (un encuentro) / quedar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "marcar"
+  },
+  {
+   "id": "df348514de",
+   "es": "arreglar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "marcar"
+  },
+  {
+   "id": "5ba749804c",
+   "es": "quedar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "marcar"
+  },
+  {
+   "id": "66f5047f0e",
+   "es": "acordar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "marcar"
+  },
+  {
+   "id": "003a548eab",
+   "es": "¿Arreglamos para tomar un café?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vamos marcar um café?"
+  },
+  {
+   "id": "d178403131",
+   "es": "ocupado",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ocupado"
+  },
+  {
+   "id": "f4a10d57a1",
+   "es": "ocupada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ocupado"
+  },
+  {
+   "id": "5ed944afd6",
+   "es": "Hoy estoy muy ocupado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hoje eu estou muito ocupado."
+  },
+  {
+   "id": "2c12525769",
+   "es": "seguro / claro que sí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "com certeza"
+  },
+  {
+   "id": "b7bc7e4756",
+   "es": "seguro",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "com certeza"
+  },
+  {
+   "id": "3c6ada7f1a",
+   "es": "claro que sí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "com certeza"
+  },
+  {
+   "id": "0cbb220710",
+   "es": "por supuesto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "com certeza"
+  },
+  {
+   "id": "ce2c68aafe",
+   "es": "¿Vienes? — ¡Seguro!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Você vem? — Com certeza!"
+  },
+  {
+   "id": "f2f9d9aa45",
+   "es": "con ganas de",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a fim de"
+  },
+  {
+   "id": "a3a9c8bed2",
+   "es": "tener ganas de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a fim de"
+  },
+  {
+   "id": "40da29befb",
+   "es": "con ganas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a fim de"
+  },
+  {
+   "id": "17a10eeb3f",
+   "es": "Tengo ganas de salir hoy.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Estou a fim de sair hoje."
+  },
+  {
+   "id": "facfe5ea74",
+   "es": "pasado mañana",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "depois de amanhã"
+  },
+  {
+   "id": "ed3f6092d7",
+   "es": "Pasado mañana es feriado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Depois de amanhã é feriado."
+  },
+  {
+   "id": "4aaa50c067",
+   "es": "asado",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "churrasco"
+  },
+  {
+   "id": "780b9fa07d",
+   "es": "El domingo hay asado en la casa de Marcos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Domingo tem churrasco na casa do Marcos."
+  },
+  {
+   "id": "8151d8f38e",
+   "es": "otro día",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "outro dia"
+  },
+  {
+   "id": "fbe284e169",
+   "es": "Hoy no puedo. ¡Queda para otro día!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Hoje não dá. Fica para outro dia!"
+  },
+  {
+   "id": "0728da7347",
+   "es": "Vou viajar",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6f59d50342",
+   "es": "Contar tus planes con ir + infinitivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a5c49eb116",
+   "es": "El futuro de todos los días es ir + infinitivo, sin «a»: eu vou viajar («voy a viajar»), ele vai sair, nós vamos jantar, eles vão chegar. Semana que vem es «la semana que viene».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a8b996a52c",
+   "es": "La semana que viene voy a viajar.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Na semana que vem eu vou viajar."
+  },
+  {
+   "id": "b90e60f562",
+   "es": "Hoy vamos a cenar afuera.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A gente vai jantar fora hoje."
+  },
+  {
+   "id": "b5f8a3c65a",
+   "es": "Cuentas planes con vou + verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4c6f5c2b9a",
+   "es": "Ubicas el plan: semana que vem, depois de amanhã.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7b3e9db25c",
+   "es": "¿Qué significa «semana que vem»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "24e4ff2be1",
+   "es": "toda la semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "866c7c5625",
+   "es": "¿Qué significa «depois de amanhã»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b413a4cb1a",
+   "es": "anteayer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6dcc35b08d",
+   "es": "después del almuerzo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c3fff4f03d",
+   "es": "mañana por la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b102926ed",
+   "es": "Mañana voy a visitar a mi abuela.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Amanhã eu vou visitar a minha avó."
+  },
+  {
+   "id": "bd129a5a27",
+   "es": "Ir + infinitivo, sin «a»: vou visitar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "visitar"
+  },
+  {
+   "id": "890f2e04c5",
+   "es": "¿Ustedes van a salir hoy por la noche?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vocês vão sair hoje à noite?"
+  },
+  {
+   "id": "0c576928ce",
+   "es": "Pasado mañana vamos a cenar afuera.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Depois de amanhã nós vamos jantar fora."
+  },
+  {
+   "id": "1072053560",
+   "es": "¿Qué vas a hacer el fin de semana? (Responde que vas a estudiar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você vai fazer no fim de semana? (estudar)"
+  },
+  {
+   "id": "3676df1ad7",
+   "es": "Topa?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "565d11dd80",
+   "es": "Invitar a alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "15a66c9bc1",
+   "es": "Para invitar: você quer…?, vamos…? o, entre amigos, topa? («¿te apuntas?»). Convidar es «invitar» y o convite, «la invitación». El churrasco es el asado brasileño.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "aa62a556b1",
+   "es": "El sábado hago un asado. ¿Te apuntas?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vou fazer um churrasco no sábado. Topa?"
+  },
+  {
+   "id": "83f768a8a1",
+   "es": "Te quiero invitar a mi fiesta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu quero convidar você para a minha festa."
+  },
+  {
+   "id": "6cc31b2972",
+   "es": "Invitas con topa? o você quer…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7ccd678e73",
+   "es": "Nombras planes: festa, churrasco.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0896842c1c",
+   "es": "¿Qué significa «convite»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "23494af990",
+   "es": "convite (banquete)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81ef29211f",
+   "es": "¿Qué significa «topa?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "367b2ff712",
+   "es": "¿te gusta?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7988cd91df",
+   "es": "¿tocas?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d308142c1",
+   "es": "¿te encuentras?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91b934f762",
+   "es": "Marcos llama a una amiga para invitarla.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u6-ligacao"
+  },
+  {
+   "id": "d93bf87c85",
+   "es": "Marcos",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u6-ligacao"
+  },
+  {
+   "id": "209b552bda",
+   "es": "Bia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u6-ligacao"
+  },
+  {
+   "id": "c5b203af5e",
+   "es": "¿A qué invita Marcos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u6-ligacao"
+  },
+  {
+   "id": "3b039d9d1c",
+   "es": "A un asado en su casa el sábado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u6-ligacao"
+  },
+  {
+   "id": "6b7a0abf75",
+   "es": "A una fiesta de cumpleaños",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c22411e6c",
+   "es": "Al cine el sábado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "770cbd7178",
+   "es": "A un viaje con sus padres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00bed670de",
+   "es": "Marcos dice: «No sábado eu vou fazer um churrasco lá em casa. Topa?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u6-ligacao"
+  },
+  {
+   "id": "57a57f6f61",
+   "es": "Una invitación en un grupo de amigos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u6-convite"
+  },
+  {
+   "id": "1098af3673",
+   "es": "¿Qué organiza Larissa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u6-convite"
+  },
+  {
+   "id": "b789a4b0fa",
+   "es": "Una fiesta de cumpleaños en su apartamento",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u6-convite"
+  },
+  {
+   "id": "de2af75f15",
+   "es": "Un asado en el parque",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11c99d494c",
+   "es": "Una cena en un restaurante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0fd57795a0",
+   "es": "Escribe: «sábado que vem é o meu aniversário! Vou fazer uma festa no meu apartamento».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u6-convite"
+  },
+  {
+   "id": "e580cadb76",
+   "es": "¿Qué tiene que llevar cada invitado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u6-convite"
+  },
+  {
+   "id": "2f5ae01022",
+   "es": "Una bebida",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u6-convite"
+  },
+  {
+   "id": "56dd40554f",
+   "es": "Comida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ccb1b1ebe9",
+   "es": "Un regalo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fdabc59a9b",
+   "es": "Dice: «Cada um traz uma bebida e eu vou fazer a comida».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u6-convite"
+  },
+  {
+   "id": "a626ea2fb2",
+   "es": "amanhã",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Convide um amigo para a praia. (amanhã)"
+  },
+  {
+   "id": "45153a6f57",
+   "es": "Invita a un amigo a la playa mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Convide um amigo para a praia. (amanhã)"
+  },
+  {
+   "id": "9855648b8f",
+   "es": "Bora! Com certeza!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3e1e88adf2",
+   "es": "Aceptar una invitación y cerrar el plan.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "20d0797541",
+   "es": "Para aceptar: com certeza! («¡seguro!»), bora! (de vamos embora, muy informal: «¡vamos!») o eu topo! Para cerrar día y hora: combinado! («¡quedamos así!»). Marcar es «arreglar un encuentro»: vamos marcar um café?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bc1dae356d",
+   "es": "¿Asado el sábado? ¡De acuerdo!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Churrasco no sábado? Bora!"
+  },
+  {
+   "id": "ac77e34383",
+   "es": "Aceptas: com certeza, bora, eu topo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c5cbbf79bb",
+   "es": "Cierras el plan: combinado, vamos marcar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bf489ce7f1",
+   "es": "¿Qué significa «combinado»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "44c1905900",
+   "es": "combinado (mezcla)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75cee5b221",
+   "es": "invitado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe5712890c",
+   "es": "¿Qué significa «com certeza»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "20657a0c3d",
+   "es": "con cuidado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7689da0297",
+   "es": "tal vez",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "c4b3f00913",
+   "es": "no sé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df3aa620a2",
+   "es": "¿Arreglamos un café para la semana que viene?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vamos marcar um café na semana que vem?"
+  },
+  {
+   "id": "b71abb28c0",
+   "es": "Las respuestas de los amigos en el grupo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u6-respostas"
+  },
+  {
+   "id": "2bc78d2e14",
+   "es": "¿Qué va a llevar Theo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u6-respostas"
+  },
+  {
+   "id": "6fa921e74d",
+   "es": "Guaraná",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u6-respostas"
+  },
+  {
+   "id": "634fe0ec8a",
+   "es": "Nada, no va",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e4d2283e9",
+   "es": "Theo responde: «Com certeza! Eu levo o guaraná».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u6-respostas"
+  },
+  {
+   "id": "5f86cfcfb8",
+   "es": "¿Qué dice Manu?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u6-respostas"
+  },
+  {
+   "id": "d923de6586",
+   "es": "Que va, pero va a llegar un poco tarde",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u6-respostas"
+  },
+  {
+   "id": "e8ba6bb24d",
+   "es": "Que no puede ir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "35ad149846",
+   "es": "Que va a llegar temprano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81eb67015a",
+   "es": "Que va a llevar la comida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da18e1ab4c",
+   "es": "Manu escribe: «Bora! Vou chegar um pouco tarde, depois do trabalho».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u6-respostas"
+  },
+  {
+   "id": "beb224807b",
+   "es": "Asado el domingo a las dos. ¿Vienes? (Acepta con entusiasmo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Churrasco no domingo, às duas. Você vem?"
+  },
+  {
+   "id": "ad3744eb9f",
+   "es": "Que pena, não posso",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1462442be9",
+   "es": "Rechazar una invitación con cortesía.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "41ecb6460c",
+   "es": "Para decir que no, con cortesía: que pena, não posso («qué lástima, no puedo») y una razón con vou + verbo: vou trabalhar. Se cierra con fica para outro dia («queda para otro día»). Ocupado es igual que en español.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a33804eb65",
+   "es": "Qué lástima, no puedo. Voy a trabajar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Que pena, não posso. Vou trabalhar."
+  },
+  {
+   "id": "33bdbf83c3",
+   "es": "Hoy estoy ocupado. ¿Lo dejamos para otro día?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Hoje estou ocupado. Fica para outro dia?"
+  },
+  {
+   "id": "fa9511d5f4",
+   "es": "Rechazas con que pena, não posso.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7d73b8b7d0",
+   "es": "Propones otro día: fica para outro dia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0216513881",
+   "es": "¿Qué significa «que pena»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "365ef21189",
+   "es": "qué vergüenza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7303c5b74f",
+   "es": "qué miedo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c9fea0606",
+   "es": "qué bueno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "349f71632f",
+   "es": "Que pena es «qué lástima».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "que pena"
+  },
+  {
+   "id": "16afce9152",
+   "es": "Qué lástima, hoy no puedo. Voy a trabajar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Que pena, hoje eu não posso. Vou trabalhar."
+  },
+  {
+   "id": "339a56c37b",
+   "es": "Estoy muy ocupada esta semana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estou muito ocupada esta semana."
+  },
+  {
+   "id": "041084b325",
+   "es": "Lo dice una mujer: ocupada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ocupada"
+  },
+  {
+   "id": "d63d4ec5e3",
+   "es": "¿Por qué Bia no puede ir el sábado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u6-ligacao"
+  },
+  {
+   "id": "ab2597945e",
+   "es": "Porque va a viajar con sus padres",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u6-ligacao"
+  },
+  {
+   "id": "f8d5dccfbc",
+   "es": "Porque tiene que trabajar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "491f59c3cc",
+   "es": "Porque no le gusta el asado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ffbf1b1865",
+   "es": "Porque está enferma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7107e6ced",
+   "es": "Bia dice: «Que pena, no sábado eu não posso. Vou viajar com os meus pais».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u6-ligacao"
+  },
+  {
+   "id": "2d734432cc",
+   "es": "¿Qué arreglan al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u6-ligacao"
+  },
+  {
+   "id": "92aca6efe1",
+   "es": "Ir al cine el domingo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u6-ligacao"
+  },
+  {
+   "id": "d93e1a1603",
+   "es": "Hacer el asado el domingo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff00d40a41",
+   "es": "Viajar juntos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d402e66464",
+   "es": "Marcos propone el cine el domingo y Bia dice: «No domingo eu topo! Combinado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u6-ligacao"
+  },
+  {
+   "id": "42f375daf0",
+   "es": "¿Qué dice Caio de la fiesta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u6-respostas"
+  },
+  {
+   "id": "49e18bc116",
+   "es": "No puede ir porque va a estar en Curitiba",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u6-respostas"
+  },
+  {
+   "id": "40e90e7ead",
+   "es": "Va a llegar tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b77a2b6d12",
+   "es": "Va a llevar guaraná",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef13d063c9",
+   "es": "Va a ir con su novia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af8ebf5647",
+   "es": "Caio escribe: «Que pena, não vou poder ir. Vou estar em Curitiba».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u6-respostas"
+  },
+  {
+   "id": "ddff8335ff",
+   "es": "¿Vamos al cine hoy? (Rechaza: qué lástima, no puedes, vas a estudiar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vamos ao cinema hoje?"
+  },
+  {
+   "id": "336f210b57",
+   "es": "Qué lástima, hoy no puedo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Que pena, hoje eu não posso."
+  },
+  {
+   "id": "6b57ac437e",
+   "es": "Estou a fim de…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "524834e6e0",
+   "es": "Decir que tienes ganas de algo y combinar todo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3dfe29dc41",
+   "es": "A fim de es «con ganas de»: estou a fim de sair («tengo ganas de salir»); não estou a fim es una forma informal de decir que no. Con la invitación, la respuesta y el día, el plan está completo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e65e3df1c2",
+   "es": "Tengo ganas de comer una pizza.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estou a fim de comer uma pizza."
+  },
+  {
+   "id": "3bdd7f3b3b",
+   "es": "¿Tienes ganas de salir hoy?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Você está a fim de sair hoje?"
+  },
+  {
+   "id": "f19f3c8efc",
+   "es": "Dices que tienes ganas: estou a fim de…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9f8bcf584d",
+   "es": "Armas un plan completo con día, hora y lugar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "61b521c627",
+   "es": "¿Qué significa «a fim de»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dc5bf2cbc4",
+   "es": "a fin de mes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "534610057c",
+   "es": "al final de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a22b00e31c",
+   "es": "antes de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c86911aff0",
+   "es": "Hoy tengo ganas de quedarme en casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoje eu estou a fim de ficar em casa."
+  },
+  {
+   "id": "da3eeb423d",
+   "es": "Un mensaje de voz de una compañera de trabajo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u6-recado"
+  },
+  {
+   "id": "b33a55596a",
+   "es": "Vanessa",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u6-recado"
+  },
+  {
+   "id": "b9f147356b",
+   "es": "¿Qué le propone Vanessa a Gabi?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u6-recado"
+  },
+  {
+   "id": "24cecfef20",
+   "es": "Almorzar juntas pasado mañana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u6-recado"
+  },
+  {
+   "id": "06e54ec047",
+   "es": "Cenar juntas mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "514f75d3dc",
+   "es": "Ir a una fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "db832a1fbb",
+   "es": "Trabajar juntas el sábado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "163fd71cb0",
+   "es": "Vanessa dice: «Você está a fim de almoçar comigo depois de amanhã?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u6-recado"
+  },
+  {
+   "id": "e3db988867",
+   "es": "¿Dónde está el restaurante?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u6-recado"
+  },
+  {
+   "id": "11a0d8a828",
+   "es": "Cerca de la oficina",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u6-recado"
+  },
+  {
+   "id": "b1eee0955e",
+   "es": "Cerca de la casa de Gabi",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7bf748285a",
+   "es": "En el centro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f65d7a5545",
+   "es": "Lejos de la oficina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1cdb7f2bda",
+   "es": "Dice: «Tem um restaurante novo perto do escritório».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u6-recado"
+  },
+  {
+   "id": "6b1be1f4a3",
+   "es": "¿Tienes ganas de cenar afuera? (Acepta y propón el sábado.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você está a fim de jantar fora?"
+  },
+  {
+   "id": "cad55f33ff",
+   "es": "Tengo ganas de comer un asado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Estou a fim de comer um churrasco."
+  },
+  {
+   "id": "f7f77be9e3",
+   "es": "Invitar y responder",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "cf2a17c21e",
+   "es": "Escribe dos mensajes: uno para invitar a un amigo (qué, cuándo, dónde) y la respuesta de tu amigo (acepta o rechaza con cortesía).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "19170d41e6",
+   "es": "Cuentas el plan con vou / vamos + verbo",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "485705fbb2",
+   "es": "Invitas (topa?, você quer…?, vamos…?)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "61e66a5950",
+   "es": "Respondes (com certeza, bora, que pena, combinado…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "97e9faa631",
+   "es": "Digo qué, cuándo y dónde.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "09b5eeb433",
+   "es": "Respondo con cortesía.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "61dbd35615",
+   "es": "Texto libre: organizar un viaje",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "a3a5109382",
+   "es": "Escríbele a un amigo para organizar un viaje juntos: adónde van a ir, cómo, dónde se van a quedar y qué van a hacer. No hay respuesta correcta: compara con el modelo y revisa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "9ed1f572cd",
+   "es": "Pista: usa vou / vamos + verbo",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "6be0349305",
+   "es": "Pista: di dónde se quedan (pousada, hotel…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0e8a563438",
+   "es": "Pista: unas 50 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1f4a2a7389",
+   "es": "Propongo el destino, el transporte y el alojamiento.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "7c39a4e431",
+   "es": "Uso vou / vamos + verbo para los planes.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5015cf4fd9",
+   "es": "Termino con una pregunta para mi amigo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a2-u6-ligacao": {
+   "setting": "Marcos llama a una amiga para invitarla.",
+   "lines": [
+    "Marcos: Oi, Bia! No sábado eu vou fazer um churrasco lá em casa. Topa?",
+    "Bia: Que pena, no sábado eu não posso. Vou viajar com os meus pais.",
+    "Marcos: Poxa! E no domingo? A gente pode ir ao cinema.",
+    "Bia: No domingo eu topo! Combinado."
+   ]
+  },
+  "pt.stim.a2-u6-convite": {
+   "setting": "Una invitación en un grupo de amigos.",
+   "lines": [
+    "Gente, sábado que vem é o meu aniversário! 🎉",
+    "Vou fazer uma festa no meu apartamento, a partir das oito.",
+    "Cada um traz uma bebida e eu vou fazer a comida.",
+    "Quem vem? Respondam até quinta, por favor!"
+   ]
+  },
+  "pt.stim.a2-u6-respostas": {
+   "setting": "Las respuestas de los amigos en el grupo.",
+   "lines": [
+    "Theo: Com certeza! Eu levo o guaraná.",
+    "Manu: Bora! Vou chegar um pouco tarde, depois do trabalho.",
+    "Caio: Que pena, não vou poder ir. Vou estar em Curitiba. Fica para outro dia!"
+   ]
+  },
+  "pt.stim.a2-u6-recado": {
+   "setting": "Un mensaje de voz de una compañera de trabajo.",
+   "lines": [
+    "Vanessa: Oi, Gabi, é a Vanessa. Você está a fim de almoçar comigo depois de amanhã? Tem um restaurante novo perto do escritório. Me liga!"
+   ]
+  }
+ }
+}

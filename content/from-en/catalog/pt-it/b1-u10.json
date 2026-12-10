@@ -1,0 +1,1777 @@
+{
+ "unit": "b1-u10",
+ "level": "B1",
+ "titleTarget": "Notícias e mídia",
+ "strings": [
+  {
+   "id": "e0f9c7fc95",
+   "es": "Noticias y medios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Notícias e mídia"
+  },
+  {
+   "id": "f1f7e2289f",
+   "es": "Entender titulares y noticias, citar la fuente (segundo, de acordo com) y contar lo que otra persona dijo, preguntó o pidió con el discurso indireto (disse que, perguntou se, pediu para).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "dd0088b8ad",
+   "es": "Puedes contar una noticia, transmitir lo que dijo o preguntó otra persona y hablar de los medios que consultas.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "201f8c3383",
+   "es": "Discurso indireto · perguntou se · pediu para",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "c3178418f3",
+   "es": "Para contar lo que alguien dijo se usa disse que, explicou que o contou que, y el tiempo verbal retrocede como en español: «Estou cansado» → ele disse que estava cansado; «A loja vai abrir em maio» → ela disse que a loja ia abrir em maio; «É fácil» → disse que era fácil. Las preguntas de sí o no se cuentan con perguntou se («preguntó si»); las otras, con la misma palabra interrogativa (perguntou onde, perguntou quem). Para un pedido, en el habla de Brasil se dice pediu para + infinitivo, que lleva su propio sujeto (pediu para eu ligar = «me pidió que llamara»; pediu para a gente mandar). En textos formales verás pediu que + subjuntivo (pediu que as pessoas não saíssem): basta reconocerlo. Para citar la fuente: segundo os bombeiros, de acordo com a previsão («según…»).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "8dc13d7d99",
+   "es": "Dijo que la tienda iba a abrir en mayo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ela disse que a loja ia abrir em maio."
+  },
+  {
+   "id": "69864c1b00",
+   "es": "Caio preguntó si alguien iba a trabajar allá.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O Caio perguntou se alguém ia trabalhar lá."
+  },
+  {
+   "id": "01ccd13155",
+   "es": "Nos pidió que mandáramos los informes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ela pediu para a gente mandar os relatórios."
+  },
+  {
+   "id": "28d5188968",
+   "es": "las noticias",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "as notícias"
+  },
+  {
+   "id": "42aca9796b",
+   "es": "Leo las noticias en el celular todos los días.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eu leio as notícias no celular todo dia."
+  },
+  {
+   "id": "d39bce70e2",
+   "es": "el periódico, el noticiero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "o jornal"
+  },
+  {
+   "id": "c0a464bb09",
+   "es": "el periódico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o jornal"
+  },
+  {
+   "id": "2a5c3633d4",
+   "es": "el diario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o jornal"
+  },
+  {
+   "id": "51c5fb58e8",
+   "es": "el noticiero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o jornal"
+  },
+  {
+   "id": "37300709f9",
+   "es": "Vi la noticia en el periódico.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Vi a notícia no jornal."
+  },
+  {
+   "id": "b83192569e",
+   "es": "el titular",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "a manchete"
+  },
+  {
+   "id": "5bddf761a6",
+   "es": "El titular del periódico es sobre la tormenta.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A manchete do jornal é sobre a tempestade."
+  },
+  {
+   "id": "29fded64f9",
+   "es": "la tormenta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "a tempestade"
+  },
+  {
+   "id": "3c3dcf689d",
+   "es": "la tempestad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a tempestade"
+  },
+  {
+   "id": "f212119c72",
+   "es": "La tormenta dejó a cincuenta familias fuera de su casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A tempestade deixou cinquenta famílias fora de casa."
+  },
+  {
+   "id": "612133086f",
+   "es": "el incendio",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "o incêndio"
+  },
+  {
+   "id": "aa04f9e755",
+   "es": "Los bomberos apagaron el incendio en la tienda.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Os bombeiros apagaram o incêndio na loja."
+  },
+  {
+   "id": "05af7f7384",
+   "es": "el gobierno",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o governo"
+  },
+  {
+   "id": "9fc06212c2",
+   "es": "El gobierno anuncia becas para mil estudiantes.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O governo anuncia bolsas para mil estudantes."
+  },
+  {
+   "id": "bee37b9559",
+   "es": "según",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "segundo"
+  },
+  {
+   "id": "74e843951a",
+   "es": "Según los bomberos, nadie resultó herido.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Segundo os bombeiros, ninguém ficou ferido."
+  },
+  {
+   "id": "846146d30e",
+   "es": "de acuerdo con",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "de acordo com"
+  },
+  {
+   "id": "72b1e199ae",
+   "es": "De acuerdo con el pronóstico, va a llover mañana.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "De acordo com a previsão, vai chover amanhã."
+  },
+  {
+   "id": "20718dabaf",
+   "es": "ocurrir",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ocorrer"
+  },
+  {
+   "id": "1b0e8907e3",
+   "es": "suceder",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ocorrer"
+  },
+  {
+   "id": "1f9d983eb1",
+   "es": "El incendio ocurrió de madrugada.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O incêndio ocorreu de madrugada."
+  },
+  {
+   "id": "9d8b067fa4",
+   "es": "explicó que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "explicou que"
+  },
+  {
+   "id": "cba7158efd",
+   "es": "Explicó que la tienda iba a abrir en mayo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ela explicou que a loja ia abrir em maio."
+  },
+  {
+   "id": "8cb5ea5398",
+   "es": "contó que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "contou que"
+  },
+  {
+   "id": "c1b878fd59",
+   "es": "La jefa contó que la empresa va a abrir una tienda nueva.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A chefe contou que a empresa vai abrir uma loja nova."
+  },
+  {
+   "id": "cd9a0e5d6e",
+   "es": "preguntó si",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "perguntou se"
+  },
+  {
+   "id": "c745942b6a",
+   "es": "pidió que",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "pediu para"
+  },
+  {
+   "id": "2132f2e088",
+   "es": "Mi mamá me pidió que llamara más temprano.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "A minha mãe pediu para eu ligar mais cedo."
+  },
+  {
+   "id": "b91dfb427d",
+   "es": "el periodista",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "o jornalista"
+  },
+  {
+   "id": "fd110737c5",
+   "es": "El periodista está haciendo un reportaje sobre el incendio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O jornalista está fazendo uma reportagem sobre o incêndio."
+  },
+  {
+   "id": "3a14e24d11",
+   "es": "el reportaje",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a reportagem"
+  },
+  {
+   "id": "25779d477a",
+   "es": "Vi un reportaje sobre la tormenta en la tele.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vi uma reportagem sobre a tempestade na TV."
+  },
+  {
+   "id": "54a64c885e",
+   "es": "el artículo, la nota",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a matéria"
+  },
+  {
+   "id": "a94a5ae8ca",
+   "es": "el artículo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a matéria"
+  },
+  {
+   "id": "0e7f39452e",
+   "es": "la nota",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a matéria"
+  },
+  {
+   "id": "6abb04e3a4",
+   "es": "El periodista está escribiendo un artículo sobre el incendio.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O jornalista está escrevendo uma matéria sobre o incêndio."
+  },
+  {
+   "id": "bb06b97e6c",
+   "es": "el testigo, la testigo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "a testemunha"
+  },
+  {
+   "id": "ee1834970e",
+   "es": "el testigo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a testemunha"
+  },
+  {
+   "id": "ba716b77f6",
+   "es": "la testigo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a testemunha"
+  },
+  {
+   "id": "364acf6a74",
+   "es": "El testigo dijo que la tienda estaba cerrada.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A testemunha disse que a loja estava fechada."
+  },
+  {
+   "id": "108ba3678b",
+   "es": "As manchetes do dia",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7413b9bd55",
+   "es": "Entender los titulares del día y hablar de dónde lees o ves las noticias.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ae013d028c",
+   "es": "Falso amigo: o jornal es «el periódico» y también «el noticiero» de la tele (o jornal da noite); no tiene nada que ver con el jornal (sueldo por día). A manchete es «el titular». Los titulares van en presente y sin artículos, como en español: tempestade deixa famílias fora de casa. Ojo: apagar o incêndio sí es «apagar» un fuego (para un aparato se dice desligar).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "38813c40e1",
+   "es": "Entiendes titulares: tempestade, incêndio, governo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2ad50a5f8a",
+   "es": "Sabes que o jornal es el periódico o el noticiero.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "65655c5514",
+   "es": "¿Qué significa «o jornal»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a1883de264",
+   "es": "el sueldo por día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "582d590c9a",
+   "es": "la jornada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7cb009fca",
+   "es": "¿Qué significa «a manchete»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3d8393f8d6",
+   "es": "la mancha",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24b03de968",
+   "es": "el mantel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "530d4fe87a",
+   "es": "la manta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb8ab7162f",
+   "es": "Lo que se lee cada día en el celular son as notícias («las noticias»). Las tormentas (tempestades) y los gobiernos (governos) no se leen.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "notícias"
+  },
+  {
+   "id": "5bff71f647",
+   "es": "Los titulares del día en un sitio de noticias.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u10-manchetes"
+  },
+  {
+   "id": "c0186ee643",
+   "es": "¿Por qué hay cincuenta familias fuera de su casa en Recife?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u10-manchetes"
+  },
+  {
+   "id": "a6afa55d1c",
+   "es": "Por una tormenta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u10-manchetes"
+  },
+  {
+   "id": "8ba0ce5107",
+   "es": "Por un incendio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa168242fe",
+   "es": "Por un partido de fútbol",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a460467ec",
+   "es": "Por una fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ff36f84e4",
+   "es": "El titular dice «Recife: tempestade deixa cinquenta famílias fora de casa». A tempestade es «la tormenta».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u10-manchetes"
+  },
+  {
+   "id": "13c0f35080",
+   "es": "¿Qué pasó en Manaus?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u10-manchetes"
+  },
+  {
+   "id": "2e25532f08",
+   "es": "Un incendio destruyó una tienda del centro de madrugada, sin heridos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u10-manchetes"
+  },
+  {
+   "id": "ca6cb869aa",
+   "es": "Una tormenta dejó familias sin casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61df54cc19",
+   "es": "Un incendio dejó muchos heridos en una escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "da96a2346a",
+   "es": "El gobierno cerró una tienda del centro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "49da0e3e9c",
+   "es": "El titular dice «incêndio destrói loja no centro de madrugada; ninguém ficou ferido».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u10-manchetes"
+  },
+  {
+   "id": "927bbe28bc",
+   "es": "¿Qué anuncia el gobierno?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u10-manchetes"
+  },
+  {
+   "id": "0d74da5e93",
+   "es": "Becas para mil estudiantes de escuelas públicas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u10-manchetes"
+  },
+  {
+   "id": "596a046484",
+   "es": "Nuevas escuelas en el Sur",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "125930ea93",
+   "es": "Una fiesta en Campina Grande",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2826b34885",
+   "es": "Ayuda para las familias de Recife",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f7d5843e5d",
+   "es": "El titular dice «Governo anuncia bolsas para mil estudantes de escolas públicas». A bolsa es «la beca».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u10-manchetes"
+  },
+  {
+   "id": "636cbe4eff",
+   "es": "Los bomberos apagan un fuego: o incêndio. Con el fuego, apagar sí es «apagar». O governo y o jornal no se apagan.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "incêndio"
+  },
+  {
+   "id": "711aab47b8",
+   "es": "no celular",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Onde você lê as notícias? (no celular)"
+  },
+  {
+   "id": "235ff46c15",
+   "es": "¿Dónde lees las noticias? (Responde que lees las noticias en el celular.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Onde você lê as notícias? (no celular)"
+  },
+  {
+   "id": "f1803c360d",
+   "es": "Segundo os bombeiros",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2b0b0f9b62",
+   "es": "Entender una noticia de radio y decir de dónde viene la información.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "066d0e7c87",
+   "es": "Segundo tiene dos sentidos: «segundo» (o segundo dia) y «según» para citar la fuente (segundo os bombeiros, segundo o jornal). De acordo com es «de acuerdo con» y también sirve para citar (de acordo com a previsão do tempo); ojo: de acordo, solo, es «de acuerdo, está bien». Ocorrer es «ocurrir»: es más formal que acontecer y aparece mucho en las noticias (o incêndio ocorreu de madrugada).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c8999e1b81",
+   "es": "Citas la fuente con segundo y de acordo com.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "19c98c847e",
+   "es": "Entiendes una noticia de radio: qué ocurrió, a quién afectó, qué piden.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d1cf326414",
+   "es": "¿Qué significa «segundo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5ad0454388",
+   "es": "siguiente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "46e1eb7b63",
+   "es": "Para decir de dónde viene la información se usa segundo («según»). Sobre es «sobre, acerca de» y depois («después») necesita de: depois de.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Segundo"
+  },
+  {
+   "id": "a1c775db74",
+   "es": "¿Qué significa «ocorrer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "97eb4d52a0",
+   "es": "ocupar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4533eba61a",
+   "es": "correr",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "450d000473",
+   "es": "recorrer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "01fbe60ad1",
+   "es": "Hace falta el pasado (perfeito) de ele: ocorreu («ocurrió»), como aconteceu. Ocorrer es el infinitivo y ocorrido, el participio (necesitaría ter: tinha ocorrido).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ocorreu"
+  },
+  {
+   "id": "a7fdd171b1",
+   "es": "Una noticia de radio: Rafael, en el estudio, habla con la reportera Lívia, que está en Recife.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u10-radio"
+  },
+  {
+   "id": "030e22707c",
+   "es": "¿Qué dicen los bomberos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u10-radio"
+  },
+  {
+   "id": "1b0490cceb",
+   "es": "Que nadie resultó herido, pero cincuenta familias tuvieron que salir de su casa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u10-radio"
+  },
+  {
+   "id": "8ead1a6002",
+   "es": "Que hay muchos heridos en el centro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "98cde8ae96",
+   "es": "Que la lluvia ya terminó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79d79b9c57",
+   "es": "Que las calles están secas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3cb3cb0ecf",
+   "es": "Lívia dice «Segundo os bombeiros, ninguém ficou ferido, mas cinquenta famílias tiveram que sair de casa».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u10-radio"
+  },
+  {
+   "id": "a69d208867",
+   "es": "¿Dónde van a quedarse las familias?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u10-radio"
+  },
+  {
+   "id": "1346764431",
+   "es": "En una escuela hasta el domingo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u10-radio"
+  },
+  {
+   "id": "2d4a495538",
+   "es": "En un hotel hasta el lunes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dceaa232df",
+   "es": "En casa de familiares",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf8567ff6d",
+   "es": "En un club del centro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1138db17b",
+   "es": "Lívia cuenta «A prefeitura disse que elas vão ficar numa escola até domingo». Numa = em + uma.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u10-radio"
+  },
+  {
+   "id": "52fdf99268",
+   "es": "¿Qué pidió la alcaldía?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u10-radio"
+  },
+  {
+   "id": "14dfb83a77",
+   "es": "Que la gente no salga de su casa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u10-radio"
+  },
+  {
+   "id": "5bb8547995",
+   "es": "Que la gente ayude a las familias",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ad01acefc9",
+   "es": "Que la gente llame a los bomberos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3a6ce68a06",
+   "es": "Que la gente vaya a la escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d33c72487f",
+   "es": "Lívia dice «De acordo com a previsão do tempo, sim. Por isso, a prefeitura pediu para as pessoas não saírem de casa». Saírem es el infinitivo pessoal de sair.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u10-radio"
+  },
+  {
+   "id": "010d45a73a",
+   "es": "Según el periódico, nadie resultó herido.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Segundo o jornal, ninguém ficou ferido."
+  },
+  {
+   "id": "93940eb8e8",
+   "es": "segundo a previsão, sim",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Vai chover amanhã? (segundo a previsão, sim)"
+  },
+  {
+   "id": "4404b190c3",
+   "es": "¿Va a llover mañana? (Responde que sí, que según el pronóstico va a llover mañana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vai chover amanhã? (segundo a previsão, sim)"
+  },
+  {
+   "id": "518fffa901",
+   "es": "Ela disse que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2a20b515f1",
+   "es": "Contar lo que otra persona dijo o preguntó con el discurso indireto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "494a4e62af",
+   "es": "Para contar lo que alguien dijo se usa disse que, explicou que o contou que, y el verbo retrocede un tiempo, igual que en español: «Estou cansado» → ele disse que estava cansado; «A loja vai abrir em maio» → ela explicou que a loja ia abrir em maio; «É fácil» → disse que era fácil. Una pregunta de sí o no se cuenta con perguntou se («preguntó si»): O Caio perguntou se alguém ia trabalhar lá. Ojo: se sin tilde es «si»; sim es «sí».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "81df10cdef",
+   "es": "Cuentas lo que alguien dijo: disse que, explicou que, contou que + estava, ia, era.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "92fb2f1c29",
+   "es": "Cuentas una pregunta: perguntou se…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cd4016c01e",
+   "es": "¿Qué significa «explicou que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a2475a0608",
+   "es": "exigió que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b24178fc4d",
+   "es": "esperó que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5fcafa2cec",
+   "es": "olvidó que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4ee4bcf83c",
+   "es": "Él dijo: «Estoy cansado». Dijo que estaba cansado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ele disse: «Estou cansado.» Ele disse que estava cansado."
+  },
+  {
+   "id": "e6cbf17123",
+   "es": "En el discurso indireto el presente retrocede al imperfeito, como en español: estou → estava («estaba»). Estou repite la frase original sin cambiarla y esteja es subjuntivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "estava"
+  },
+  {
+   "id": "5f53070f5b",
+   "es": "Una pregunta de sí o no se cuenta con perguntou se («preguntó si»). Que se usa para lo que alguien dice (disse que) y sim es «sí», la respuesta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "se"
+  },
+  {
+   "id": "a6af13e3a0",
+   "es": "¿Qué significa «perguntou se»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c413c84032",
+   "es": "respondió que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "504b0b0593",
+   "es": "preguntó quién",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3230f4c21f",
+   "es": "La jefa dijo: «La tienda va a abrir en mayo». Dijo que la tienda iba a abrir en mayo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A chefe disse: «A loja vai abrir em maio.» Ela disse que a loja ia abrir em maio."
+  },
+  {
+   "id": "bfa6d05112",
+   "es": "Vai + infinitivo retrocede a ia + infinitivo, como «va a» → «iba a» en español: ia abrir. Vou es la forma de eu y foi abrir sería «fue a abrir».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ia"
+  },
+  {
+   "id": "8d9b38e420",
+   "es": "Bia les manda a sus compañeros un resumen de la reunión de trabajo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u10-recado"
+  },
+  {
+   "id": "ed89a7bb67",
+   "es": "¿Cuándo va a abrir la tienda nueva?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u10-recado"
+  },
+  {
+   "id": "93067ba69b",
+   "es": "En mayo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u10-recado"
+  },
+  {
+   "id": "4a0394e3f0",
+   "es": "En marzo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "580fa22d69",
+   "es": "El viernes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d8d78214c3",
+   "es": "Todavía no se sabe",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5cc32cbbad",
+   "es": "Bia escribe «Ela explicou que a loja ia abrir em março, mas agora só vai abrir em maio».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u10-recado"
+  },
+  {
+   "id": "64ed97bd4f",
+   "es": "¿Qué preguntó Caio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u10-recado"
+  },
+  {
+   "id": "2a74401a5e",
+   "es": "Si alguien del equipo iba a trabajar en la tienda nueva",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u10-recado"
+  },
+  {
+   "id": "ad1171840d",
+   "es": "Cuándo iba a abrir la tienda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b89f4593e8",
+   "es": "Quién quería hacer el curso de inglés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f1155c2f61",
+   "es": "Dónde iba a ser la reunión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "57678e2d60",
+   "es": "Bia escribe «O Caio perguntou se alguém da equipe ia trabalhar lá, e ela respondeu que ainda não sabia». Lá es la tienda de Fortaleza.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u10-recado"
+  },
+  {
+   "id": "c994f67194",
+   "es": "Ella me contó que va a viajar a Salvador.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ela me contou que vai viajar para Salvador."
+  },
+  {
+   "id": "c00170fe33",
+   "es": "se você vai à festa",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que a sua amiga perguntou? (se você vai à festa)"
+  },
+  {
+   "id": "06f7ee6827",
+   "es": "¿Qué te preguntó tu amiga? (Responde que te preguntó si vas a la fiesta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que a sua amiga perguntou? (se você vai à festa)"
+  },
+  {
+   "id": "027e75e7bc",
+   "es": "Uma testemunha viu tudo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ba5b4bad7d",
+   "es": "Entender una entrevista de un periodista con una testigo y contar lo que alguien pidió.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c449890380",
+   "es": "A testemunha es «el testigo» o «la testigo»: la palabra es siempre femenina, también para un hombre (ele é uma testemunha). A matéria es un artículo o una nota de periódico (y también una asignatura de la escuela); a reportagem es un reportaje más largo. Para contar un pedido, en el habla de Brasil se dice pediu para + infinitivo: a minha mãe pediu para eu ligar («me pidió que llamara»). En lo formal verás pediu que + subjuntivo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "95884e83e3",
+   "es": "Sabes que a testemunha es siempre femenina y que a matéria es un artículo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7dc72f5504",
+   "es": "Cuentas un pedido con pediu para + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7cc0b0599f",
+   "es": "¿Qué significa «a testemunha»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "47a6657405",
+   "es": "el testamento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3eb2be79d",
+   "es": "la tetera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "756cb4d8f7",
+   "es": "el estudiante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "009dc1019d",
+   "es": "¿Qué significa «o jornalista»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e545da19e5",
+   "es": "el jornalero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5c32b0517",
+   "es": "el lector",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "053604827a",
+   "es": "el cartero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "34ae7cd5b1",
+   "es": "Con el infinitivo (eu ligar) se dice pediu para. Pediu que necesitaría subjuntivo (pediu que eu ligasse) y se es para preguntas (perguntou se).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "para"
+  },
+  {
+   "id": "9e9892f7b4",
+   "es": "Un periodista escribe a matéria («el artículo»). A testemunha es la persona que vio algo y a tempestade, una tormenta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "matéria"
+  },
+  {
+   "id": "8ae44acd9a",
+   "es": "En Belém, un periodista habla con doña Neusa, que vio un incendio en su calle.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u10-testemunha"
+  },
+  {
+   "id": "325d8eea60",
+   "es": "Paulo",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u10-testemunha"
+  },
+  {
+   "id": "34d28ebb63",
+   "es": "Neusa",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u10-testemunha"
+  },
+  {
+   "id": "bc1f4adfcc",
+   "es": "¿Dónde estaba Neusa cuando vio el humo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u10-testemunha"
+  },
+  {
+   "id": "f8aea49edb",
+   "es": "En la panadería",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u10-testemunha"
+  },
+  {
+   "id": "66bf99d6b8",
+   "es": "En la tienda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a127f47bf6",
+   "es": "En el trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb9bd4e058",
+   "es": "Neusa dice «Eu estava na padaria quando vi a fumaça saindo da loja». A fumaça es «el humo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u10-testemunha"
+  },
+  {
+   "id": "95bb4ac1ba",
+   "es": "¿Qué dijo el dueño de la tienda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u10-testemunha"
+  },
+  {
+   "id": "10014d9a2f",
+   "es": "Que la tienda estaba cerrada y que no había nadie adentro",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u10-testemunha"
+  },
+  {
+   "id": "73645f130f",
+   "es": "Que la tienda estaba abierta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e079877d6f",
+   "es": "Que él llamó a los bomberos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45d2cda29a",
+   "es": "Que no sabía nada del incendio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e161972f07",
+   "es": "Neusa cuenta «Ele disse que a loja estava fechada e que não tinha ninguém lá dentro». Estava y tinha: el tiempo retrocede en el discurso indireto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u10-testemunha"
+  },
+  {
+   "id": "9ee2ea543f",
+   "es": "¿Qué prefiere Neusa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u10-testemunha"
+  },
+  {
+   "id": "330f5c9f2d",
+   "es": "Que el periodista no escriba su nombre en el artículo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u10-testemunha"
+  },
+  {
+   "id": "33f817f23d",
+   "es": "Hablar en la televisión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bc10b6bb6a",
+   "es": "Que el periodista la llame mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20a3fb4e77",
+   "es": "Escribir ella misma el artículo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "798d1dedf1",
+   "es": "Paulo pregunta «Posso escrever o seu nome na matéria?» y Neusa responde «Prefiro que não. Pode escrever só que uma testemunha viu tudo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u10-testemunha"
+  },
+  {
+   "id": "b3e9da6bec",
+   "es": "Ella me pidió que comprara pan.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ela pediu para eu comprar pão."
+  },
+  {
+   "id": "85986225cc",
+   "es": "a fumaça saindo da loja",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que a testemunha viu? (a fumaça saindo da loja)"
+  },
+  {
+   "id": "e9ee614cc9",
+   "es": "¿Qué vio la testigo? (Responde que vio el humo que salía de la tienda.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que a testemunha viu? (a fumaça saindo da loja)"
+  },
+  {
+   "id": "b3266bf7e1",
+   "es": "Conta tudo!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fe44f52183",
+   "es": "Resumir una noticia o una reunión: lo que dijeron, preguntaron y pidieron, citando la fuente.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8761281b6a",
+   "es": "Para resumir una reunión o una noticia, junta lo de la unidad: la fuente (segundo, de acordo com), lo que dijeron (disse que, explicou que, contou que + estava, ia, era), las preguntas (perguntou se, perguntou quem) y los pedidos (pediu para a gente + infinitivo). Recuerda los falsos amigos: o jornal (periódico, noticiero), a matéria (artículo), a testemunha (siempre femenina).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8cd1918e5d",
+   "es": "Nos pidió que mandáramos los informes antes del viernes.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ela pediu para a gente mandar os relatórios até sexta."
+  },
+  {
+   "id": "cf208f0661",
+   "es": "Según el periódico, el gobierno va a ayudar a las familias.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Segundo o jornal, o governo vai ajudar as famílias."
+  },
+  {
+   "id": "6b8acc011f",
+   "es": "Resumes lo que dijeron, preguntaron y pidieron en una reunión.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bee03c8a7c",
+   "es": "Citas la fuente de una noticia con segundo o de acordo com.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5b1372e4cd",
+   "es": "¿Qué les pidió la jefa a los del equipo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u10-recado"
+  },
+  {
+   "id": "d689955ba6",
+   "es": "Que manden los informes antes del viernes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u10-recado"
+  },
+  {
+   "id": "51ff956f12",
+   "es": "Que vayan a trabajar a Fortaleza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5408847d2e",
+   "es": "Que hagan el curso de inglés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "675605e6ff",
+   "es": "Que abran la tienda en marzo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9a472e8544",
+   "es": "Bia escribe «Ela também pediu para a gente mandar os relatórios até sexta». Pediu para a gente mandar = «nos pidió que mandáramos».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u10-recado"
+  },
+  {
+   "id": "ac4382ecab",
+   "es": "Después de pediu para va el infinitivo, con su propio sujeto: para a gente mandar. Manda y mandou son formas conjugadas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mandar"
+  },
+  {
+   "id": "ef4b11de77",
+   "es": "Él dijo: «Voy a hacer el reportaje». Dijo que iba a hacer el reportaje.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ele disse: «Vou fazer a reportagem.» Ele disse que ia fazer a reportagem."
+  },
+  {
+   "id": "1152a12737",
+   "es": "Vou fazer pasa a ia fazer («iba a hacer») en el discurso indireto. Vou repite la frase de eu sin cambiarla y foi fazer sería «fue a hacer».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ia"
+  },
+  {
+   "id": "db4ad96a3b",
+   "es": "Bia contó: «La jefa es muy simpática». Bia contó que la jefa era muy simpática.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A Bia contou: «A chefe é muito simpática.» A Bia contou que a chefe era muito simpática."
+  },
+  {
+   "id": "9b78880a04",
+   "es": "É retrocede a era en el discurso indireto, como «es» → «era» en español. Sou es la forma de eu y ser, el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "era"
+  },
+  {
+   "id": "ec77d79942",
+   "es": "¿Qué significa «contou que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d1825519ee",
+   "es": "cantó que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7191c668f",
+   "es": "contestó que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "49c16538bc",
+   "es": "calló que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6d8418fa7b",
+   "es": "El periodista preguntó si la tienda estaba cerrada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O jornalista perguntou se a loja estava fechada."
+  },
+  {
+   "id": "7fd383b37b",
+   "es": "mandar o relatório até sexta",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que a sua chefe pediu? (mandar o relatório até sexta)"
+  },
+  {
+   "id": "37f9071869",
+   "es": "¿Qué te pidió tu jefa? (Responde que te pidió que mandes el informe antes del viernes; usa «pediu para eu».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que a sua chefe pediu? (mandar o relatório até sexta)"
+  },
+  {
+   "id": "ba84f33762",
+   "es": "Lo que te dijeron",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "7484b0e409",
+   "es": "Un amigo no fue a una reunión o a una clase. Escríbele un mensaje y cuéntale lo que dijo, preguntó y pidió la persona que la dirigió (real o inventada). Usa el discurso indireto: disse que / explicou que (con el tiempo que retrocede: era, estava, ia), perguntou se y pediu para + infinitivo.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "35bc36d804",
+   "es": "Cuentas lo que alguien dijo (disse que, explicou que, contou que)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "90cd2082c3",
+   "es": "Cuentas una pregunta (perguntou se…, perguntou quem…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "95d46eba7e",
+   "es": "Cuentas un pedido (pediu para…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "5ca495f5f8",
+   "es": "Después de disse que / explicou que, el tiempo retrocede: é → era, vai → ia, está → estava.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3dee656b10",
+   "es": "Para una pregunta de sí o no uso perguntou se (se sin tilde = «si»).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "d466398776",
+   "es": "Cuento un pedido con pediu para + infinitivo (pediu para a gente ler).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.b1-u10-manchetes": {
+   "setting": "Los titulares del día en un sitio de noticias.",
+   "lines": [
+    "Recife: tempestade deixa cinquenta famílias fora de casa.",
+    "Manaus: incêndio destrói loja no centro de madrugada; ninguém ficou ferido.",
+    "Governo anuncia bolsas para mil estudantes de escolas públicas.",
+    "Futebol: o Bahia ganha do Grêmio por 2 a 1 em Salvador.",
+    "A Festa Junina de Campina Grande começa nesta sexta-feira.",
+    "Previsão do tempo: sol em São Paulo e chuva no Sul."
+   ]
+  },
+  "pt.stim.b1-u10-radio": {
+   "setting": "Una noticia de radio: Rafael, en el estudio, habla con la reportera Lívia, que está en Recife.",
+   "lines": [
+    "Rafael: Boa noite. Uma tempestade muito forte caiu hoje à tarde sobre Recife. Lívia, o que ocorreu na cidade?",
+    "Lívia: Boa noite, Rafael. Choveu durante três horas e muitas ruas ficaram cheias de água.",
+    "Rafael: Alguém ficou ferido?",
+    "Lívia: Segundo os bombeiros, ninguém ficou ferido, mas cinquenta famílias tiveram que sair de casa.",
+    "Rafael: E onde essas famílias vão dormir?",
+    "Lívia: A prefeitura disse que elas vão ficar numa escola até domingo.",
+    "Rafael: E amanhã? Vai continuar chovendo?",
+    "Lívia: De acordo com a previsão do tempo, sim. Por isso, a prefeitura pediu para as pessoas não saírem de casa."
+   ]
+  },
+  "pt.stim.b1-u10-recado": {
+   "setting": "Bia les manda a sus compañeros un resumen de la reunión de trabajo.",
+   "lines": [
+    "Oi, gente! Um resumo da reunião de hoje para quem não foi.",
+    "A chefe contou que a empresa vai abrir uma loja nova em Fortaleza.",
+    "Ela explicou que a loja ia abrir em março, mas agora só vai abrir em maio.",
+    "O Caio perguntou se alguém da equipe ia trabalhar lá, e ela respondeu que ainda não sabia.",
+    "Ela também pediu para a gente mandar os relatórios até sexta.",
+    "Ah, e perguntou quem queria fazer o curso de inglês. Eu já disse que quero!",
+    "Beijos, Bia"
+   ]
+  },
+  "pt.stim.b1-u10-testemunha": {
+   "setting": "En Belém, un periodista habla con doña Neusa, que vio un incendio en su calle.",
+   "lines": [
+    "Paulo: Boa tarde, senhora. Sou jornalista e estou fazendo uma reportagem sobre o incêndio. A senhora viu o que aconteceu?",
+    "Neusa: Vi, sim. Eu estava na padaria quando vi a fumaça saindo da loja.",
+    "Paulo: Que horas eram?",
+    "Neusa: Eram umas seis da manhã. Liguei para os bombeiros na hora.",
+    "Paulo: E o dono da loja já falou com a senhora?",
+    "Neusa: Falou. Ele disse que a loja estava fechada e que não tinha ninguém lá dentro.",
+    "Paulo: Posso escrever o seu nome na matéria?",
+    "Neusa: Prefiro que não. Pode escrever só que uma testemunha viu tudo."
+   ]
+  }
+ }
+}

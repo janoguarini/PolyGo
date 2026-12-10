@@ -1,0 +1,1731 @@
+{
+ "unit": "b1-u12",
+ "level": "B1",
+ "titleTarget": "Problemas e soluções",
+ "strings": [
+  {
+   "id": "40cb2b2d28",
+   "es": "Problemas y soluciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Problemas e soluções"
+  },
+  {
+   "id": "b17fedbd10",
+   "es": "Explica un problema (o defeito, danificado, o barulho), reclama por escrito con registro formal y negocia una solución con conectores (já que, portanto, apesar de, embora, mesmo que) y probabilidad (talvez, provavelmente, pode ser que).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "33080088f9",
+   "es": "Puedes explicar un problema, presentar una reclamación formal y negociar una solución.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "8a53136f28",
+   "es": "Já que, portanto, apesar de · embora / mesmo que / talvez + subjuntivo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "7f15648ef7",
+   "es": "Causa: já que (ya que), casi siempre al principio: já que você está aqui… Consecuencia: portanto (por lo tanto), propio de lo escrito y lo formal; en el habla se dice então o por isso. Concesión: apesar de (a pesar de) + sustantivo o infinitivo, con contracción: apesar do preço, apesar da chuva. Embora es «aunque», pero siempre lleva subjuntivo, incluso cuando el español usa indicativo para un hecho real: embora seja caro = aunque es caro. Mesmo que + subjuntivo es «aun si / aunque sea»: mesmo que chova, eu vou. Probabilidad: talvez + subjuntivo cuando va antes del verbo (talvez seja = tal vez sea), provavelmente con indicativo (provavelmente é) y pode ser que + subjuntivo (pode ser que chova). Falsos amigos: ir embora es «irse» (eu vou embora), y o prejuízo es «la pérdida» (prejuicio es preconceito). En una reclamación formal: Prezados senhores, venho por meio deste e-mail…, solicito o reembolso…, Atenciosamente.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "7c2a4e7762",
+   "es": "Aunque es caro, el hotel es muy bueno.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Embora seja caro, o hotel é muito bom."
+  },
+  {
+   "id": "50e6633ddc",
+   "es": "Ya que no pude dormir, llegué tarde al trabajo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Já que eu não consegui dormir, cheguei atrasado ao trabalho."
+  },
+  {
+   "id": "528b436832",
+   "es": "Tal vez la falla sea de fábrica.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Talvez o defeito seja da fábrica."
+  },
+  {
+   "id": "83b5f381c8",
+   "es": "aunque",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "embora"
+  },
+  {
+   "id": "e8198312c2",
+   "es": "si bien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "embora"
+  },
+  {
+   "id": "2b26fc86ef",
+   "es": "ya que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "já que"
+  },
+  {
+   "id": "5db4206ea0",
+   "es": "puesto que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "já que"
+  },
+  {
+   "id": "44e93e449c",
+   "es": "dado que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "já que"
+  },
+  {
+   "id": "39d18780e0",
+   "es": "Ya que estás aquí, almorcemos juntos.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Já que você está aqui, vamos almoçar juntos."
+  },
+  {
+   "id": "54c2112bcd",
+   "es": "por consiguiente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "portanto"
+  },
+  {
+   "id": "260defec01",
+   "es": "No dormí bien. Por lo tanto, estoy cansado hoy.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eu não dormi bem. Portanto, estou cansado hoje."
+  },
+  {
+   "id": "1c389cb155",
+   "es": "a pesar de",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "apesar de"
+  },
+  {
+   "id": "e1b2295a94",
+   "es": "A pesar de la lluvia, fuimos a la playa.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Apesar da chuva, a gente foi à praia."
+  },
+  {
+   "id": "cf0c75b406",
+   "es": "aun si",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mesmo que"
+  },
+  {
+   "id": "c9dde664cf",
+   "es": "incluso si",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mesmo que"
+  },
+  {
+   "id": "1beed90bb0",
+   "es": "aun cuando",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mesmo que"
+  },
+  {
+   "id": "b142e80ae7",
+   "es": "Voy a la playa aun si llueve.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Vou à praia mesmo que chova."
+  },
+  {
+   "id": "bca1c5906f",
+   "es": "quizás",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "talvez"
+  },
+  {
+   "id": "b140b42f6c",
+   "es": "quizá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "talvez"
+  },
+  {
+   "id": "e9588514ac",
+   "es": "probablemente",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "provavelmente"
+  },
+  {
+   "id": "3a02ae3e8b",
+   "es": "Probablemente es mi hermano.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Provavelmente é o meu irmão."
+  },
+  {
+   "id": "07c882fb27",
+   "es": "puede ser que",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "pode ser que"
+  },
+  {
+   "id": "acdebb7de2",
+   "es": "Puede ser que llueva mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Pode ser que chova amanhã."
+  },
+  {
+   "id": "db51583e0f",
+   "es": "La mejor solución es hablar con los vecinos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A melhor solução é conversar com os vizinhos."
+  },
+  {
+   "id": "6fc06b0c49",
+   "es": "el reembolso",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "o reembolso"
+  },
+  {
+   "id": "ca94d20e54",
+   "es": "la devolución del dinero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o reembolso"
+  },
+  {
+   "id": "1bb54bb352",
+   "es": "Quiero el reembolso, por favor.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Eu quero o reembolso, por favor."
+  },
+  {
+   "id": "706250bc2b",
+   "es": "la garantía",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "a garantia"
+  },
+  {
+   "id": "067dcabd36",
+   "es": "La máquina todavía está en garantía.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A máquina ainda está na garantia."
+  },
+  {
+   "id": "ddbc2243ce",
+   "es": "el técnico",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o técnico"
+  },
+  {
+   "id": "e96fa73b47",
+   "es": "El técnico viene mañana a arreglar la máquina.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O técnico vem amanhã para consertar a máquina."
+  },
+  {
+   "id": "4d6fb6eae3",
+   "es": "dañado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "danificado"
+  },
+  {
+   "id": "0382f1cd5a",
+   "es": "estropeado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "danificado"
+  },
+  {
+   "id": "207657a9aa",
+   "es": "averiado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "danificado"
+  },
+  {
+   "id": "8b9dc900c3",
+   "es": "Mi celular llegó dañado.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "O meu celular chegou danificado."
+  },
+  {
+   "id": "5b83462c3c",
+   "es": "el defecto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "o defeito"
+  },
+  {
+   "id": "0cf3c7b102",
+   "es": "la falla",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o defeito"
+  },
+  {
+   "id": "7686ae02ba",
+   "es": "la avería",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o defeito"
+  },
+  {
+   "id": "f97f5cce15",
+   "es": "¿Cuál es la falla de la máquina?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Qual é o defeito da máquina?"
+  },
+  {
+   "id": "cc30e3b1e1",
+   "es": "el servicio al cliente",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "o atendimento ao cliente"
+  },
+  {
+   "id": "b2e5911bab",
+   "es": "la atención al cliente",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o atendimento ao cliente"
+  },
+  {
+   "id": "ba0a45d50b",
+   "es": "Llamé al servicio al cliente.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu liguei para o atendimento ao cliente."
+  },
+  {
+   "id": "624fe71c9a",
+   "es": "la pérdida",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "o prejuízo"
+  },
+  {
+   "id": "dcdad04a17",
+   "es": "el perjuicio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o prejuízo"
+  },
+  {
+   "id": "2cb55f6a7e",
+   "es": "La empresa tuvo una pérdida de diez mil reales.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "A empresa teve um prejuízo de dez mil reais."
+  },
+  {
+   "id": "01c3842e4d",
+   "es": "Hay mucho ruido en la calle: no puedo dormir.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Tem muito barulho na rua: não consigo dormir."
+  },
+  {
+   "id": "d1ae7377f1",
+   "es": "Chegou com defeito",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "57c56bc778",
+   "es": "Explicar qué problema tiene un producto: o defeito, danificado, a garantia, o técnico.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "82c175cf8b",
+   "es": "O defeito es la falla de un aparato (qual é o defeito? = ¿qué falla tiene?); danificado es «dañado» y concuerda con el nombre: a máquina chegou danificada, o celular chegou danificado. Si el producto todavía está cubierto, está na garantia (en garantía), y o técnico viene a consertar (arreglar) el aparato. Fíjate: en portugués se dice estar na garantia, con artículo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4e22c2fb12",
+   "es": "Explicas qué falla tiene algo: o defeito, chegou danificado.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "04a77720be",
+   "es": "Dices que algo está na garantia y que o técnico vem consertar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f4ae48cd8a",
+   "es": "¿Qué significa «o defeito»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1a78d8ca90",
+   "es": "el deseo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "474594ca46",
+   "es": "el efecto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19b66e3216",
+   "es": "la deuda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "095144b121",
+   "es": "La máquina llegó dañada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A máquina chegou danificada."
+  },
+  {
+   "id": "c960b8015e",
+   "es": "Danificado concuerda con a máquina, que es femenina: danificada. Danificado es la forma masculina (o celular chegou danificado) y garantia es un sustantivo («garantía»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "danificada"
+  },
+  {
+   "id": "e8e861cb3e",
+   "es": "¿Qué significa «danificado»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1bcd6a84b4",
+   "es": "dañino",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44d7c9fbfd",
+   "es": "arreglado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8df26889a",
+   "es": "Quien viene a arreglar es una persona: o técnico. O defeito es la falla y garantia es femenina (a garantia), así que no va con o.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "técnico"
+  },
+  {
+   "id": "386732203e",
+   "es": "Marta llama al servicio al cliente de una tienda porque su lavadora nueva llegó dañada.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u12-lavadora"
+  },
+  {
+   "id": "5c53f9c51a",
+   "es": "Sérgio",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u12-lavadora"
+  },
+  {
+   "id": "11bc99e52d",
+   "es": "¿Qué problema tiene la lavadora de Marta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u12-lavadora"
+  },
+  {
+   "id": "3458f6ebfc",
+   "es": "La puerta está rota y no enciende",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u12-lavadora"
+  },
+  {
+   "id": "90a1f4b167",
+   "es": "Hace mucho ruido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "979bddf12b",
+   "es": "Pierde agua",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe6607e3b2",
+   "es": "Es de otro color",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0cc9c4574e",
+   "es": "Marta explica: «A porta está quebrada e ela não liga».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u12-lavadora"
+  },
+  {
+   "id": "2530aae3c9",
+   "es": "¿Qué día va a ir el técnico a la casa de Marta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u12-lavadora"
+  },
+  {
+   "id": "63d2779423",
+   "es": "Mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0145bed11b",
+   "es": "Hoy por la tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e159fa79f",
+   "es": "Sérgio ofrece «amanhã», pero Marta trabaja y pregunta: «Pode ser na sexta?». Sérgio responde: «Pode, sim».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u12-lavadora"
+  },
+  {
+   "id": "3fc8cca0c3",
+   "es": "¿Qué falla tiene tu computadora? (Responde que la pantalla no funciona.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual é o defeito do seu computador?"
+  },
+  {
+   "id": "2975f38b06",
+   "es": "Atendimento ao cliente",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "426d5ebf25",
+   "es": "Pedir una solución: o atendimento ao cliente, o reembolso, a solução, o prejuízo, o barulho.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "db7ec0574d",
+   "es": "O atendimento ao cliente es el servicio al cliente (eu liguei para o atendimento ao cliente). O reembolso es la devolución del dinero: eu quero o reembolso. A solução es femenina, como en español. Dos falsos amigos: o prejuízo es «la pérdida» (de dinero, por ejemplo), no «el prejuicio», que en portugués es o preconceito; y o barulho es «el ruido» (muito barulho).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ba7ca60809",
+   "es": "Pides una solución o el reembolso al atendimento ao cliente.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5a8f7cadd2",
+   "es": "Sabes que o prejuízo es una pérdida y o barulho es el ruido.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cc2ebadb60",
+   "es": "¿Qué significa «o prejuízo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8fb672dfa2",
+   "es": "el prejuicio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9fd526c16e",
+   "es": "el precio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e34f70852e",
+   "es": "el juicio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef12d7f757",
+   "es": "Perder dinero es ter um prejuízo (tener una pérdida). O reembolso es el dinero que te devuelven y o barulho es el ruido.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "prejuízo"
+  },
+  {
+   "id": "1abe5609a9",
+   "es": "¿Qué significa «o barulho»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5fb2a0c544",
+   "es": "la música",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75f55a51c4",
+   "es": "el bar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e9d3d275c",
+   "es": "Lo que no te deja dormir es o barulho (el ruido). O prejuízo es una pérdida y o reembolso, la devolución del dinero.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "barulho"
+  },
+  {
+   "id": "cbea457bc5",
+   "es": "Helena y Tiago, vecinos de un edificio de Porto Alegre, buscan una solución al ruido.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u12-vizinhos"
+  },
+  {
+   "id": "be991096d3",
+   "es": "Helena",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u12-vizinhos"
+  },
+  {
+   "id": "543507d2bc",
+   "es": "¿Por qué Helena habla con Tiago?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u12-vizinhos"
+  },
+  {
+   "id": "c923ab5b54",
+   "es": "Por la música fuerte de su apartamento por la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u12-vizinhos"
+  },
+  {
+   "id": "e80e7d6ab1",
+   "es": "Porque Tiago estaciona en su lugar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5bfa6d1835",
+   "es": "Por el ruido de una obra",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e5f2947d9f",
+   "es": "Porque Tiago no la saluda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17352a2ea8",
+   "es": "Helena dice: «a gente precisa conversar sobre o barulho… A música do seu apartamento. Toda noite vai até uma da manhã».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u12-vizinhos"
+  },
+  {
+   "id": "572ca1e9e4",
+   "es": "¿Qué solución propone Tiago?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u12-vizinhos"
+  },
+  {
+   "id": "84026631e2",
+   "es": "Que su hermano use auriculares después de las diez",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u12-vizinhos"
+  },
+  {
+   "id": "0cbd156ae5",
+   "es": "Que su hermano se mude",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea65098233",
+   "es": "Que Helena cambie de habitación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c11c978c3",
+   "es": "Poner la música solo los fines de semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "192c4c0103",
+   "es": "Tiago dice: «Depois das dez, ele vai usar fone de ouvido».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u12-vizinhos"
+  },
+  {
+   "id": "0c1453cd53",
+   "es": "¿Qué pasa si el técnico no puede arreglar la lavadora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u12-lavadora"
+  },
+  {
+   "id": "9f1eac4be1",
+   "es": "Marta recibe el reembolso",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u12-lavadora"
+  },
+  {
+   "id": "89d9975f3e",
+   "es": "Marta paga el arreglo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f5d4b5a4e",
+   "es": "La tienda cambia solo la puerta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c49206a2a",
+   "es": "Marta pierde la garantía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e7dee2251f",
+   "es": "Sérgio dice: «se o técnico não conseguir consertar, a senhora recebe o reembolso».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u12-lavadora"
+  },
+  {
+   "id": "f51792b019",
+   "es": "Quiero hablar con el servicio al cliente.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Eu quero falar com o atendimento ao cliente."
+  },
+  {
+   "id": "3b9eead77d",
+   "es": "¿Cuál es la mejor solución para el ruido? (Responde que la mejor solución es hablar con los vecinos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual é a melhor solução para o barulho?"
+  },
+  {
+   "id": "ac5e2c9395",
+   "es": "Já que, portanto, apesar de",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "bed738563d",
+   "es": "Explicar causas, consecuencias y contrastes con já que, portanto y apesar de.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "988cda4cf1",
+   "es": "Já que (ya que) presenta la causa, casi siempre al principio: já que você está aqui, vamos almoçar. Portanto (por lo tanto) presenta la consecuencia y es propio de lo escrito y formal; en el habla se dice então o por isso. Apesar de (a pesar de) va con un sustantivo o un infinitivo y se contrae con el artículo: apesar do preço, apesar da chuva, apesar dos problemas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "627f2ebd31",
+   "es": "Das la causa con já que y la consecuencia con portanto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1bec34bc1e",
+   "es": "Contrastas con apesar do / da + sustantivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c70fb51aff",
+   "es": "¿Qué significa «portanto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e98bc86c88",
+   "es": "sin embargo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4632327b30",
+   "es": "mientras tanto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c049200853",
+   "es": "Estar aquí es la causa: já que (ya que). Apesar de es «a pesar de» (contraste) y portanto es «por lo tanto», que va con la consecuencia, no con la causa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Já que"
+  },
+  {
+   "id": "486f90cd37",
+   "es": "¿Qué significa «apesar de»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c5138d1add",
+   "es": "a causa de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "187b0e497c",
+   "es": "además de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fc082fd149",
+   "es": "después de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "671f4aaa17",
+   "es": "A pesar del precio alto, la habitación no estaba limpia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Apesar do preço alto, o quarto não estava limpo."
+  },
+  {
+   "id": "098f14a84a",
+   "es": "Apesar de + o preço se contrae: apesar do preço (a pesar del precio). Da es para femeninos (apesar da chuva), y de sin artículo no va antes de o preço.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "do"
+  },
+  {
+   "id": "42bb145df4",
+   "es": "Estar cansado es la consecuencia: portanto (por lo tanto). Já que introduce una causa y apesar de, un contraste; ninguno de los dos va solo antes de una coma.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Portanto"
+  },
+  {
+   "id": "8601fe059d",
+   "es": "Rodrigo le escribe a una pousada de Paraty después de un fin de semana malo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u12-pousada"
+  },
+  {
+   "id": "0fba8952bd",
+   "es": "¿Por qué Rodrigo llegó tarde al trabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u12-pousada"
+  },
+  {
+   "id": "9c37553ca2",
+   "es": "Porque no pudo dormir por el ruido de una fiesta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u12-pousada"
+  },
+  {
+   "id": "f5291eb67e",
+   "es": "Porque la pousada estaba lejos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7d1bac712",
+   "es": "Porque tuvo que esperar en la recepción",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f502f439f5",
+   "es": "Rodrigo escribe: «teve muito barulho de uma festa até as duas da manhã… Já que eu não consegui dormir, cheguei atrasado ao trabalho».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u12-pousada"
+  },
+  {
+   "id": "830b1f4d1c",
+   "es": "¿Qué pide Rodrigo al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u12-pousada"
+  },
+  {
+   "id": "d96451dd61",
+   "es": "El reembolso de una noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u12-pousada"
+  },
+  {
+   "id": "bb9d838552",
+   "es": "Otra habitación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0595b4548",
+   "es": "Una noche gratis en otra fecha",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7832c2cd9a",
+   "es": "Hablar con el dueño",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2308adbc37",
+   "es": "Rodrigo termina: «Portanto, solicito o reembolso de uma diária». A diária es el precio de una noche.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u12-pousada"
+  },
+  {
+   "id": "b52fefa61a",
+   "es": "A pesar del ruido, dormí bien.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Apesar do barulho, eu dormi bem."
+  },
+  {
+   "id": "201ccb4d90",
+   "es": "¿Por qué no fuiste a la fiesta? (Responde con já que: como estabas enfermo, te quedaste en casa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Por que você não foi à festa?"
+  },
+  {
+   "id": "ffd6e44884",
+   "es": "Embora seja caro…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3d1b1e4203",
+   "es": "Hacer concesiones con embora y mesmo que + subjuntivo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "49da1ebcd4",
+   "es": "Embora es «aunque», pero siempre lleva subjuntivo, incluso cuando el español usa indicativo para un hecho real: embora seja caro, o hotel é bom = aunque es caro, el hotel es bueno. Nunca digas embora é. Mesmo que + subjuntivo es «aun si» o «aunque» con algo que todavía no pasó: vou à praia mesmo que chova. Falso amigo: ir embora no tiene nada que ver: es «irse» (já vou embora = ya me voy).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0efb944a19",
+   "es": "Usas embora + subjuntivo (embora seja) donde el español dice «aunque es».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "db99c58393",
+   "es": "Usas mesmo que + subjuntivo para «aun si»: mesmo que chova.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ddffe99534",
+   "es": "¿Qué significa «embora»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1d49fc0933",
+   "es": "afuera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e7cb0125fd",
+   "es": "Aunque el hotel es caro, nos gustó mucho.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Embora o hotel seja caro, a gente gostou muito."
+  },
+  {
+   "id": "c3a819347d",
+   "es": "Embora siempre pide subjuntivo: embora seja caro, aunque en español digas «aunque es caro». É y foi son indicativo y no van después de embora.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "seja"
+  },
+  {
+   "id": "d13a4dbd7a",
+   "es": "¿Qué significa «mesmo que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ae08721ecb",
+   "es": "lo mismo que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0952bf03dc",
+   "es": "igual que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e9ade0cc9",
+   "es": "Aunque sea caro, lo voy a comprar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mesmo que seja caro, eu vou comprar."
+  },
+  {
+   "id": "3586f3e654",
+   "es": "Mesmo que siempre pide subjuntivo: mesmo que seja caro (aunque sea caro). É y foi son indicativo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "seja"
+  },
+  {
+   "id": "69fc05f255",
+   "es": "Una tienda le responde a Juliana, que reclamó por un ventilador que llegó dañado.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u12-loja"
+  },
+  {
+   "id": "225401d454",
+   "es": "¿Qué decide la tienda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u12-loja"
+  },
+  {
+   "id": "920ce51eaa",
+   "es": "Devolverle todo el dinero a Juliana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u12-loja"
+  },
+  {
+   "id": "3aa98e6b3e",
+   "es": "Mandar un técnico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d0851bd3a",
+   "es": "Cambiar el ventilador por otro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7e04ad2d29",
+   "es": "Nada, porque ya no hay garantía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e7c594d9ab",
+   "es": "La tienda escribe: «Embora o ventilador não esteja mais na garantia, vamos fazer o reembolso total».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u12-loja"
+  },
+  {
+   "id": "9b2698f2c1",
+   "es": "¿Por qué la tienda no quiere que Juliana pierda dinero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u12-loja"
+  },
+  {
+   "id": "c2e1cf6b92",
+   "es": "Porque tal vez la falla sea de fábrica",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u12-loja"
+  },
+  {
+   "id": "83d07137e6",
+   "es": "Porque el ventilador está en garantía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6492f9716f",
+   "es": "Porque el ventilador era barato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24db938d52",
+   "es": "Porque Juliana compra mucho en la tienda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df25ced44e",
+   "es": "La tienda escribe: «Talvez o defeito seja da fábrica, e a senhora não deve ter prejuízo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u12-loja"
+  },
+  {
+   "id": "82df5fcd4b",
+   "es": "Voy a comprar el celular aunque sea caro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu vou comprar o celular mesmo que seja caro."
+  },
+  {
+   "id": "20f0414477",
+   "es": "¿Vas a ir a la playa mañana? (Responde que sí, que vas aun si llueve: usa mesmo que.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você vai à praia amanhã?"
+  },
+  {
+   "id": "d331623666",
+   "es": "Talvez, provavelmente",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ce09f323e5",
+   "es": "Decir qué es probable con talvez, provavelmente y pode ser que, y resolver un problema con todo lo de la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "94dc9b7575",
+   "es": "Talvez (tal vez) lleva subjuntivo cuando va antes del verbo: talvez seja (tal vez sea), talvez o técnico venha amanhã. Provavelmente (probablemente) va con indicativo: provavelmente é o meu irmão. Pode ser que (puede ser que) siempre lleva subjuntivo, como en español: pode ser que chova. Con estas tres expresiones explicas qué crees que pasó o va a pasar sin estar seguro.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "da9ff56dbd",
+   "es": "Dices qué es probable: talvez + subjuntivo, provavelmente + indicativo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ae2711af92",
+   "es": "Usas pode ser que + subjuntivo para algo posible: pode ser que chova.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8c3fa60f5d",
+   "es": "¿Qué significa «provavelmente»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c3b5c2cd1d",
+   "es": "rápidamente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af80915a6a",
+   "es": "realmente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24a2dcf684",
+   "es": "Talvez antes del verbo pide subjuntivo: talvez seja (tal vez sea), como en español. É y foi son indicativo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "seja"
+  },
+  {
+   "id": "405da0abdd",
+   "es": "Probablemente es mi hermano: le gusta la música fuerte.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Provavelmente é o meu irmão: ele gosta de música alta."
+  },
+  {
+   "id": "cf3a6a50df",
+   "es": "Provavelmente (probablemente) va con indicativo: provavelmente é. Embora y mesmo que son de concesión («aunque», «aun si») y además pedirían subjuntivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Provavelmente"
+  },
+  {
+   "id": "6741a31e15",
+   "es": "Según Tiago, ¿quién pone la música?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u12-vizinhos"
+  },
+  {
+   "id": "5078d292db",
+   "es": "Probablemente su hermano",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u12-vizinhos"
+  },
+  {
+   "id": "4e563b8a80",
+   "es": "Él mismo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "59e5018278",
+   "es": "Una vecina del edificio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc8c55f0a6",
+   "es": "Unos amigos de visita",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "036df87ebc",
+   "es": "Tiago dice: «Provavelmente é o meu irmão. Ele mora comigo agora e gosta de música alta».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u12-vizinhos"
+  },
+  {
+   "id": "9dcc0616ec",
+   "es": "¿Qué hizo la recepción cuando Rodrigo se quejó?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u12-pousada"
+  },
+  {
+   "id": "3a06b578e1",
+   "es": "Le cambió la habitación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c9ead1caac",
+   "es": "Le devolvió el dinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "01735d50cc",
+   "es": "Paró la fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "99958b79db",
+   "es": "Rodrigo escribe: «Eu reclamei na recepção, mas ninguém fez nada».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u12-pousada"
+  },
+  {
+   "id": "529ac73b7e",
+   "es": "¿Cuándo va a tener Juliana el dinero en su cuenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u12-loja"
+  },
+  {
+   "id": "eeab4d2cef",
+   "es": "En un máximo de cinco días",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u12-loja"
+  },
+  {
+   "id": "f0dc30c55b",
+   "es": "En un mes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "68e810e0d4",
+   "es": "Cuando devuelva el ventilador",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7c0ef8b50",
+   "es": "La tienda escribe: «O dinheiro vai estar na sua conta em até cinco dias».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u12-loja"
+  },
+  {
+   "id": "f6d7324c38",
+   "es": "Tal vez el técnico venga mañana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Talvez o técnico venha amanhã."
+  },
+  {
+   "id": "49df2f967b",
+   "es": "¿Vas a viajar en las vacaciones? (Responde con pode ser que: puede ser que viajes a Bahía.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você vai viajar nas férias?"
+  },
+  {
+   "id": "442ae4387f",
+   "es": "Una reclamación formal",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "9fd64697a1",
+   "es": "Escribe un correo formal de reclamo a una tienda, un hotel o una pousada (real o inventado): saluda con Prezado/Prezada, explica el problema (venho por meio deste e-mail…), da causas y contrastes con los conectores de la unidad (já que, apesar de, embora…) y pide una solución (solicito o reembolso…). Termina con Atenciosamente.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "01e9d1a1aa",
+   "es": "Usas fórmulas formales (Prezado/Prezada, venho por meio deste, Atenciosamente)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "392c1ce3fc",
+   "es": "Usas conectores (já que, portanto, apesar de, embora, mesmo que)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3a093263f0",
+   "es": "Pides una solución (solicito, o reembolso, a solução…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "fe88127f88",
+   "es": "Empiezo con Prezado/Prezada y venho por meio deste e-mail…, y termino con Atenciosamente.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "de92e60b30",
+   "es": "Explico el problema con detalles (o defeito, chegou danificado…) y uso conectores: já que, apesar de, portanto.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "e321ca3d1e",
+   "es": "Después de embora y mesmo que uso el subjuntivo (embora esteja, mesmo que seja).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "9fd93cb422",
+   "es": "Escritura libre: un problema que resolviste",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "0cc68677ff",
+   "es": "Cuenta un problema que tuviste (con un vecino, una compra, un viaje, el trabajo…) y cómo lo resolviste: qué pasó, qué hiciste y qué aprendiste. Usa conectores para explicar causas y contrastes. No hay una respuesta correcta: compara tu texto con el modelo y revisa la lista de control.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "8a10a723ec",
+   "es": "Pista: usa conectores (já que, apesar de, embora, portanto…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "bb12040195",
+   "es": "Pista: cuenta cuál fue la solución",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f4b59eac78",
+   "es": "Cuento el problema en pasado (tive, tinha, fui) y explico la causa (já que…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "38ad96cd07",
+   "es": "Uso conectores de contraste: apesar do…, embora + subjuntivo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "594efec199",
+   "es": "Digo cuál fue la solución y qué aprendí (portanto…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.b1-u12-lavadora": {
+   "setting": "Marta llama al servicio al cliente de una tienda porque su lavadora nueva llegó dañada.",
+   "lines": [
+    "Sérgio: Atendimento ao cliente, boa tarde. Em que posso ajudar?",
+    "Marta: Boa tarde. Eu comprei uma máquina de lavar com vocês, mas ela chegou danificada.",
+    "Sérgio: Que pena! E qual é o defeito?",
+    "Marta: A porta está quebrada e ela não liga. Ela é nova e já não funciona!",
+    "Sérgio: A máquina está na garantia, então um técnico pode ir à sua casa amanhã.",
+    "Marta: Amanhã eu trabalho. Pode ser na sexta?",
+    "Sérgio: Pode, sim. E se o técnico não conseguir consertar, a senhora recebe o reembolso.",
+    "Marta: Ótimo. Obrigada pelo atendimento!"
+   ]
+  },
+  "pt.stim.b1-u12-vizinhos": {
+   "setting": "Helena y Tiago, vecinos de un edificio de Porto Alegre, buscan una solución al ruido.",
+   "lines": [
+    "Helena: Oi, Tiago. Desculpa, mas a gente precisa conversar sobre o barulho.",
+    "Tiago: Barulho? Que barulho?",
+    "Helena: A música do seu apartamento. Toda noite vai até uma da manhã, e eu acordo às seis.",
+    "Tiago: Nossa, desculpa! Provavelmente é o meu irmão. Ele mora comigo agora e gosta de música alta.",
+    "Helena: Tudo bem, mas eu preciso dormir. Você tem uma solução?",
+    "Tiago: Claro. Depois das dez, ele vai usar fone de ouvido. Mesmo que ele não goste, eu vou falar com ele.",
+    "Helena: Perfeito! Assim fica bom para todo mundo.",
+    "Tiago: E se tiver outro problema, pode falar comigo."
+   ]
+  },
+  "pt.stim.b1-u12-pousada": {
+   "setting": "Rodrigo le escribe a una pousada de Paraty después de un fin de semana malo.",
+   "lines": [
+    "Prezada equipe da pousada,",
+    "Venho por meio deste e-mail reclamar do meu fim de semana na pousada.",
+    "Apesar do preço alto, o quarto não estava limpo.",
+    "Também teve muito barulho de uma festa até as duas da manhã.",
+    "Eu reclamei na recepção, mas ninguém fez nada.",
+    "Já que eu não consegui dormir, cheguei atrasado ao trabalho na segunda.",
+    "Portanto, solicito o reembolso de uma diária.",
+    "Atenciosamente, Rodrigo"
+   ]
+  },
+  "pt.stim.b1-u12-loja": {
+   "setting": "Una tienda le responde a Juliana, que reclamó por un ventilador que llegó dañado.",
+   "lines": [
+    "Prezada Juliana,",
+    "Recebemos a sua reclamação sobre o ventilador que chegou danificado.",
+    "Pedimos desculpas pelo problema.",
+    "Embora o ventilador não esteja mais na garantia, vamos fazer o reembolso total.",
+    "Talvez o defeito seja da fábrica, e a senhora não deve ter prejuízo.",
+    "O dinheiro vai estar na sua conta em até cinco dias.",
+    "Atenciosamente, Equipe de atendimento ao cliente"
+   ]
+  }
+ }
+}

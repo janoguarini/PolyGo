@@ -1,0 +1,878 @@
+{
+ "unit": "a1-u05",
+ "level": "A1",
+ "titleTarget": "Objetos e cores",
+ "strings": [
+  {
+   "id": "ddb41b8e4e",
+   "es": "Objetos y colores",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Objetos e cores"
+  },
+  {
+   "id": "5975c45d71",
+   "es": "Nombrar objetos con su artículo, decir de qué color son y de quién son.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "394201a057",
+   "es": "Puedes preguntar qué es algo, nombrar objetos con o / a / um / uma, decir de qué color son y de quién son con do / da.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "f56907c04a",
+   "es": "Artículos y de + artículo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ee2f162c91",
+   "es": "El artículo es o (masculino), a (femenino), os y as en plural; um y uma son «un» y «una». De se junta con el artículo: de + o = do, de + a = da. En Brasil los nombres de persona suelen llevar artículo: o livro do João.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "94b29d2ef5",
+   "es": "el libro → los libros",
+   "kinds": [
+    "example"
+   ],
+   "target": "o livro → os livros"
+  },
+  {
+   "id": "dd7821fbfe",
+   "es": "el bolígrafo → los bolígrafos",
+   "kinds": [
+    "example"
+   ],
+   "target": "a caneta → as canetas"
+  },
+  {
+   "id": "350269d9ef",
+   "es": "La llave es de Ana.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "A chave é da Ana."
+  },
+  {
+   "id": "1a24d4554d",
+   "es": "artículo masculino (el)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "o"
+  },
+  {
+   "id": "daaeb4c54c",
+   "es": "el libro",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "o livro"
+  },
+  {
+   "id": "d2750b6300",
+   "es": "artículo femenino (la)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a"
+  },
+  {
+   "id": "d9ff128461",
+   "es": "el bolígrafo",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "a caneta"
+  },
+  {
+   "id": "99f4082cb5",
+   "es": "artículo masculino plural (los)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "os"
+  },
+  {
+   "id": "3129580137",
+   "es": "los libros",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "os livros"
+  },
+  {
+   "id": "d96b92fcbd",
+   "es": "artículo femenino plural (las)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "as"
+  },
+  {
+   "id": "376391710d",
+   "es": "los bolígrafos",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "as canetas"
+  },
+  {
+   "id": "4a1e8c16a9",
+   "es": "libro",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "livro"
+  },
+  {
+   "id": "622e523eee",
+   "es": "El libro es rojo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "O livro é vermelho."
+  },
+  {
+   "id": "3654cc25fa",
+   "es": "bolígrafo",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "caneta"
+  },
+  {
+   "id": "dc8beaca31",
+   "es": "birome",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "caneta"
+  },
+  {
+   "id": "11f2d84bf4",
+   "es": "lapicera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "caneta"
+  },
+  {
+   "id": "e734389f06",
+   "es": "El bolígrafo es negro.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A caneta é preta."
+  },
+  {
+   "id": "6bb37fcd22",
+   "es": "cuaderno",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "caderno"
+  },
+  {
+   "id": "fa9a1f8d3e",
+   "es": "Tengo dos cuadernos.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Tenho dois cadernos."
+  },
+  {
+   "id": "4d047c2602",
+   "es": "goma de borrar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "borracha"
+  },
+  {
+   "id": "88643d5a2a",
+   "es": "goma",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "borracha"
+  },
+  {
+   "id": "d09287063c",
+   "es": "Tengo una goma de borrar.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tenho uma borracha."
+  },
+  {
+   "id": "d3598d9fa1",
+   "es": "llave",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "chave"
+  },
+  {
+   "id": "687a110712",
+   "es": "lentes",
+   "kinds": [
+    "word.translation",
+    "word.accepted"
+   ],
+   "target": "óculos"
+  },
+  {
+   "id": "717da21f90",
+   "es": "gafas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "óculos"
+  },
+  {
+   "id": "09184bbce1",
+   "es": "anteojos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "óculos"
+  },
+  {
+   "id": "2c77505f15",
+   "es": "Los lentes son negros.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Os óculos são pretos."
+  },
+  {
+   "id": "49bfb8998b",
+   "es": "rojo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vermelho"
+  },
+  {
+   "id": "a4bd1d3a69",
+   "es": "azul",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "azul"
+  },
+  {
+   "id": "85c0367a92",
+   "es": "El bolígrafo es azul.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A caneta é azul."
+  },
+  {
+   "id": "e07198ba05",
+   "es": "amarillo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "amarelo"
+  },
+  {
+   "id": "14ec6ca2ef",
+   "es": "La llave es amarilla.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A chave é amarela."
+  },
+  {
+   "id": "f59e28f8bb",
+   "es": "negro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "preto"
+  },
+  {
+   "id": "d599668f93",
+   "es": "blanco",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "branco"
+  },
+  {
+   "id": "f42a2eb45b",
+   "es": "Mi cuaderno es blanco.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Meu caderno é branco."
+  },
+  {
+   "id": "c4d228e0ec",
+   "es": "del (de + o)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "do"
+  },
+  {
+   "id": "aa02897d9c",
+   "es": "El libro es de João.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O livro é do João."
+  },
+  {
+   "id": "fa5dd08e79",
+   "es": "de la (de + a)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "da"
+  },
+  {
+   "id": "ad42287c4c",
+   "es": "¿de quién es?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "de quem é?"
+  },
+  {
+   "id": "d314f7136b",
+   "es": "¿De quién es el bolígrafo?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "De quem é a caneta?"
+  },
+  {
+   "id": "dc68a15f5c",
+   "es": "¿qué es eso?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "o que é isso?"
+  },
+  {
+   "id": "772a3a5a4d",
+   "es": "¿Qué es eso? Es un libro.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "O que é isso? É um livro."
+  },
+  {
+   "id": "d6dd68b731",
+   "es": "O que é isso?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "51b4ac8233",
+   "es": "Preguntar qué es algo y nombrar objetos con o y a.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "dac642f3d2",
+   "es": "Para preguntar qué es algo: o que é isso? En portugués el artículo es o (masculino) y a (femenino): o livro, a caneta. Se responde con é + la cosa: é um livro.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2779d4cf60",
+   "es": "Preguntas qué es algo con o que é isso?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7a0b418d3a",
+   "es": "Usas o con masculinos y a con femeninos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a0e3b2c79d",
+   "es": "¿Qué significa «caneta»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "94a4c88982",
+   "es": "Es el bolígrafo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "É a caneta."
+  },
+  {
+   "id": "a7feed32d9",
+   "es": "Caneta es femenina: a caneta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "a"
+  },
+  {
+   "id": "79fdad2a24",
+   "es": "Es el libro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "É o livro."
+  },
+  {
+   "id": "4c5ee983fc",
+   "es": "Livro es masculino: o livro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "o"
+  },
+  {
+   "id": "42fd469741",
+   "es": "La llave",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "a chave"
+  },
+  {
+   "id": "3b89a323a7",
+   "es": "¿Qué es eso? (Responde que es un libro.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que é isso? 📕"
+  },
+  {
+   "id": "72d41fd2dc",
+   "es": "Um, uma, os, as",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "77534fb0b3",
+   "es": "Usar um / uma y los artículos en plural.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "db82eae8c5",
+   "es": "Um y uma son «un» y «una». En plural el artículo es os o as: os livros, as canetas. Ojo: borracha es la goma de borrar, y óculos (lentes) va siempre en plural: os óculos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b56faed522",
+   "es": "Usas um, uma, os y as.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "828168567a",
+   "es": "Sabes que borracha es la goma de borrar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4652ed8662",
+   "es": "¿Qué significa «borracha»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a1cb0cfb18",
+   "es": "borracho/a",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0dceb914ae",
+   "es": "Falso amigo: borracha es la goma de borrar. «Borracho» es bêbado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "borracha"
+  },
+  {
+   "id": "c701270ca0",
+   "es": "¿Qué significa «caderno»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c967eced1e",
+   "es": "Borracha es femenina: uma borracha.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "uma"
+  },
+  {
+   "id": "4916906f43",
+   "es": "Los lentes",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "os óculos"
+  },
+  {
+   "id": "69226fb02f",
+   "es": "Óculos va siempre en plural: os óculos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "os óculos"
+  },
+  {
+   "id": "7cd604032a",
+   "es": "As cores",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9cab8dfc00",
+   "es": "Nombrar los colores.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "631992aa52",
+   "es": "Los colores van después de la palabra y concuerdan: o livro vermelho, a caneta vermelha. Azul no cambia en singular. Para las cosas, «negro» es preto.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7e7ee04910",
+   "es": "Nombras cinco colores.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "055dcfc2da",
+   "es": "Usas preto para el negro de las cosas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d87b64d879",
+   "es": "¿Qué significa «preto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b22c940535",
+   "es": "¿Qué significa «branco»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8a7ae3ac19",
+   "es": "Amarillo",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "amarelo"
+  },
+  {
+   "id": "63a9c792af",
+   "es": "De quem é?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "85209b629a",
+   "es": "Preguntar y decir de quién es algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c8f7b788f4",
+   "es": "De se junta con el artículo: de + o = do, de + a = da. En Brasil los nombres suelen llevar artículo, así que se dice o livro do João, a chave da Ana. Para preguntar: de quem é?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "08ee9ee9ee",
+   "es": "¿De quién es el bolígrafo? Es de Ana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "De quem é a caneta? É da Ana."
+  },
+  {
+   "id": "74e449baba",
+   "es": "El cuaderno es de João.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "O caderno é do João."
+  },
+  {
+   "id": "0002f9e90e",
+   "es": "Preguntas de quién es algo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5c2c648ecd",
+   "es": "Juntas de + o = do y de + a = da.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "107c68d90e",
+   "es": "¿Qué significa «de quem é?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e5e557cd3a",
+   "es": "Ana es femenino: de + a = da.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "da"
+  },
+  {
+   "id": "c556ed440b",
+   "es": "João es masculino: de + o = do.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "do"
+  },
+  {
+   "id": "3ef642de64",
+   "es": "¿De quién es el cuaderno?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "De quem é o caderno?"
+  },
+  {
+   "id": "9d56625209",
+   "es": "el libro de João",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "o livro do João"
+  },
+  {
+   "id": "0d9c46b992",
+   "es": "la llave de Ana",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "a chave da Ana"
+  },
+  {
+   "id": "15b4c25cc2",
+   "es": "los lentes",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "os óculos"
+  },
+  {
+   "id": "8c79d93a26",
+   "es": "la goma de borrar",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "a borracha"
+  },
+  {
+   "id": "9e299531a9",
+   "es": "¿De quién es el bolígrafo? (Responde que es de Ana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "De quem é a caneta?"
+  },
+  {
+   "id": "60232e8eaf",
+   "es": "Minha caneta preta",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ae1e703282",
+   "es": "Describir tus cosas con posesivo y color.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "07417868db",
+   "es": "Junta todo: meu caderno branco, minha caneta preta. En plural el color también cambia: os óculos pretos, as chaves amarelas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "85d39d7c1c",
+   "es": "Mi bolígrafo es azul.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Minha caneta é azul."
+  },
+  {
+   "id": "56f9c350cd",
+   "es": "Los lentes de mi papá son negros.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Os óculos do meu pai são pretos."
+  },
+  {
+   "id": "4a59677b7d",
+   "es": "Describes tus cosas con meu / minha y un color.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "133c6abde3",
+   "es": "Haces concordar el color en plural.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9769885606",
+   "es": "El bolígrafo es rojo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A caneta é vermelha."
+  },
+  {
+   "id": "f33e7074d9",
+   "es": "Caneta es femenina y singular: vermelha.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vermelha"
+  },
+  {
+   "id": "85f744e88d",
+   "es": "Óculos es masculino plural: pretos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pretos"
+  },
+  {
+   "id": "f04f3af2f9",
+   "es": "¿Qué significa «o que é isso?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e99ee01c7c",
+   "es": "Mi llave es azul.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Minha chave é azul."
+  },
+  {
+   "id": "c67606f0f7",
+   "es": "Mi bolígrafo es negro.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Minha caneta é preta."
+  },
+  {
+   "id": "4ebf4fb171",
+   "es": "¿De qué color es el libro? (Responde que es azul.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "De que cor é o livro? 📘"
+  }
+ ],
+ "stimuli": {}
+}

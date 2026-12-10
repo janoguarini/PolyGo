@@ -1,0 +1,1425 @@
+{
+ "unit": "a1-u13",
+ "level": "A1",
+ "titleTarget": "Profissões",
+ "strings": [
+  {
+   "id": "5c0491e3c1",
+   "es": "Profesiones y trabajo",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Profissões"
+  },
+  {
+   "id": "0ae8ac34c4",
+   "es": "Nós, eles, elas, vocês y a gente; ser y los verbos en -ar en plural; nosso y nossa; profesiones y lugares de trabajo.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "cd39e511bd",
+   "es": "Puedes decir a qué te dedicas tú y otras personas, hablar en plural (nós trabalhamos, eles trabalham) y usar a gente como en Brasil.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "05790613cc",
+   "es": "Pronombres plurales · ser y -ar en plural",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "31ddd313a0",
+   "es": "Nós (nosotros), eles / elas (ellos, ellas) y vocês (ustedes). Ser: nós somos, eles são, vocês são. Los verbos en -ar: nós trabalhamos, eles trabalham. En el habla de Brasil se dice mucho a gente («nosotros») con el verbo como ele: a gente trabalha. La profesión va sin artículo: ela é médica.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "226866caf6",
+   "es": "Somos estudiantes.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Nós somos estudantes."
+  },
+  {
+   "id": "2a3c353c36",
+   "es": "Ellos trabajan en un restaurante.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eles trabalham em um restaurante."
+  },
+  {
+   "id": "53c890d4ee",
+   "es": "Trabajamos en casa.",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "A gente trabalha em casa."
+  },
+  {
+   "id": "fe9467a5ac",
+   "es": "nosotros / nosotras",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nós"
+  },
+  {
+   "id": "a3db55ab78",
+   "es": "nosotras",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "nós"
+  },
+  {
+   "id": "e14fdbf57c",
+   "es": "Somos amigos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nós somos amigos."
+  },
+  {
+   "id": "0d2633608e",
+   "es": "ellos",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "eles"
+  },
+  {
+   "id": "7638e18708",
+   "es": "Ellos son brasileños.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eles são brasileiros."
+  },
+  {
+   "id": "c36b195a47",
+   "es": "ellas",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "elas"
+  },
+  {
+   "id": "7185dc47bf",
+   "es": "Ellas son profesoras.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Elas são professoras."
+  },
+  {
+   "id": "b39f8a7e5d",
+   "es": "ustedes",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vocês"
+  },
+  {
+   "id": "07e13f3bc8",
+   "es": "¿Ustedes son argentinos?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vocês são argentinos?"
+  },
+  {
+   "id": "589d4be72a",
+   "es": "nosotros (coloquial)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "a gente"
+  },
+  {
+   "id": "976e8669b6",
+   "es": "Vivimos en Río.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A gente mora no Rio."
+  },
+  {
+   "id": "21920e2b52",
+   "es": "somos",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "somos"
+  },
+  {
+   "id": "218fc03f2b",
+   "es": "trabajamos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "trabalhamos"
+  },
+  {
+   "id": "ef79dce463",
+   "es": "Trabajamos por la mañana.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Nós trabalhamos de manhã."
+  },
+  {
+   "id": "0d4dbf0434",
+   "es": "trabajan",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "trabalham"
+  },
+  {
+   "id": "d3ce31874f",
+   "es": "Ellos trabajan por la noche.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Eles trabalham à noite."
+  },
+  {
+   "id": "ac8ebb9420",
+   "es": "nuestro",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "nosso"
+  },
+  {
+   "id": "e318e93bed",
+   "es": "Nuestro perro es negro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O nosso cachorro é preto."
+  },
+  {
+   "id": "9bb696f56f",
+   "es": "nuestra",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "nossa"
+  },
+  {
+   "id": "04a2e0caad",
+   "es": "Nuestra casa es chica.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A nossa casa é pequena."
+  },
+  {
+   "id": "1aea5c98d8",
+   "es": "¿a qué te dedicas?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "o que você faz?"
+  },
+  {
+   "id": "dd8805fadb",
+   "es": "¿qué hacés?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o que você faz?"
+  },
+  {
+   "id": "36f9b6bce3",
+   "es": "¿de qué trabajás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o que você faz?"
+  },
+  {
+   "id": "879fb58134",
+   "es": "¿a qué te dedicás?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o que você faz?"
+  },
+  {
+   "id": "f0d4011135",
+   "es": "¿qué haces?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o que você faz?"
+  },
+  {
+   "id": "cd4766b047",
+   "es": "¿de qué trabajas?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o que você faz?"
+  },
+  {
+   "id": "d87a271a5a",
+   "es": "¿A qué te dedicas? — Soy profesora.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O que você faz? — Sou professora."
+  },
+  {
+   "id": "44f298fd25",
+   "es": "médico",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "médico"
+  },
+  {
+   "id": "2a819e0c56",
+   "es": "médica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "médico"
+  },
+  {
+   "id": "24a8cf7e36",
+   "es": "Mi papá es médico.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Meu pai é médico."
+  },
+  {
+   "id": "e869472124",
+   "es": "enfermero",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "enfermeiro"
+  },
+  {
+   "id": "9fe1954f4e",
+   "es": "enfermera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "enfermeiro"
+  },
+  {
+   "id": "3286d0affc",
+   "es": "Ella es enfermera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ela é enfermeira."
+  },
+  {
+   "id": "2a0b219060",
+   "es": "ingeniero",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "engenheiro"
+  },
+  {
+   "id": "39306b1853",
+   "es": "ingeniera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "engenheiro"
+  },
+  {
+   "id": "5fbe44485c",
+   "es": "Soy ingeniero.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu sou engenheiro."
+  },
+  {
+   "id": "115b9a0353",
+   "es": "mesero",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "garçom"
+  },
+  {
+   "id": "35de1f4e97",
+   "es": "camarero",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "garçom"
+  },
+  {
+   "id": "b4cdcebea5",
+   "es": "moza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "garçom"
+  },
+  {
+   "id": "d1168ee263",
+   "es": "mozo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "garçom"
+  },
+  {
+   "id": "9a2ff8718f",
+   "es": "El mesero es muy simpático.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O garçom é muito legal."
+  },
+  {
+   "id": "3377049739",
+   "es": "cocinero",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cozinheiro"
+  },
+  {
+   "id": "39005acf5c",
+   "es": "cocinera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cozinheiro"
+  },
+  {
+   "id": "8c1fe34e53",
+   "es": "El cocinero trabaja en la cocina.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O cozinheiro trabalha na cozinha."
+  },
+  {
+   "id": "39b0b9d8c1",
+   "es": "conductor / chofer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "motorista"
+  },
+  {
+   "id": "0380db97ec",
+   "es": "conductor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "motorista"
+  },
+  {
+   "id": "4fad8ba129",
+   "es": "chofer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "motorista"
+  },
+  {
+   "id": "f248572361",
+   "es": "conductora",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "motorista"
+  },
+  {
+   "id": "8d71b4d605",
+   "es": "Mi papá es chofer de autobús.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Meu pai é motorista de ônibus."
+  },
+  {
+   "id": "0aec0b5b86",
+   "es": "oficina",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "escritório"
+  },
+  {
+   "id": "eee7c5d477",
+   "es": "Trabajo en una oficina.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Eu trabalho em um escritório."
+  },
+  {
+   "id": "981538e484",
+   "es": "Nós, eles, vocês",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b363173ccd",
+   "es": "Hablar de varias personas con ser.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "53c3bdc8a5",
+   "es": "Para hablar de varias personas: nós (nosotros), eles (ellos), elas (ellas) y vocês (ustedes). En Brasil vocês es «ustedes» también entre amigos. Ser: nós somos, eles são, vocês são.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1aed3e0feb",
+   "es": "Ellas son brasileñas.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Elas são brasileiras."
+  },
+  {
+   "id": "77fc2a0175",
+   "es": "Usas nós, eles, elas y vocês.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b8d776c256",
+   "es": "Conjugas ser en plural: somos, são.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eef73c890f",
+   "es": "¿Qué significa «eles»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "80d3cb49ee",
+   "es": "¿Qué significa «vocês»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0227708983",
+   "es": "Vocês es «ustedes»; en Brasil se usa también entre amigos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vocês"
+  },
+  {
+   "id": "643ca220f4",
+   "es": "Con nós, ser es somos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "somos"
+  },
+  {
+   "id": "c5f0642d3e",
+   "es": "Con eles, elas y vocês, ser es são.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "são"
+  },
+  {
+   "id": "fdcb8a8a31",
+   "es": "¿Ustedes son profesores?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vocês são professores?"
+  },
+  {
+   "id": "a8cba40d2e",
+   "es": "¿Ustedes son argentinos? (Responde que sí, que son argentinos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vocês são argentinos?"
+  },
+  {
+   "id": "a9ad288409",
+   "es": "Ellos son amigos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Eles são amigos."
+  },
+  {
+   "id": "5cdc2f6b8b",
+   "es": "Nós trabalhamos, a gente trabalha",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "717e6f7cac",
+   "es": "Conjugar los verbos en -ar en plural y usar a gente.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "dd15957594",
+   "es": "En plural, los verbos en -ar terminan en -amos (nós) y en -am (eles, elas, vocês): nós trabalhamos, eles trabalham. En Brasil se dice mucho a gente en lugar de nós, con el verbo como ele: a gente trabalha.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9e60fd206b",
+   "es": "Conjugas -ar en plural: trabalhamos, trabalham.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "43a1d910a7",
+   "es": "Dices «nosotros» como en Brasil: a gente + verbo en singular.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "95222ab10b",
+   "es": "¿Qué significa «a gente»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f233cbc91c",
+   "es": "la familia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "356da01ed6",
+   "es": "A gente es «nosotros» en el habla de todos los días; el verbo va en singular.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "a gente"
+  },
+  {
+   "id": "b51a228975",
+   "es": "Trabajamos en un restaurante.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Nós trabalhamos em um restaurante."
+  },
+  {
+   "id": "0b550279df",
+   "es": "Con a gente el verbo va como con ele: a gente trabalha.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "trabalha"
+  },
+  {
+   "id": "a1697c6f9a",
+   "es": "¿Qué significa «trabalhamos»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b596223003",
+   "es": "trabaja",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e57fefe80c",
+   "es": "Ellas trabajan por la mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Elas trabalham de manhã."
+  },
+  {
+   "id": "c7a8e44d79",
+   "es": "¿Ustedes trabajan por la noche? (Responde que no, que trabajan por la mañana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vocês trabalham à noite?"
+  },
+  {
+   "id": "639d005cde",
+   "es": "O que você faz?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cc0672c1a3",
+   "es": "Preguntar y decir a qué se dedica alguien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "af817543fa",
+   "es": "O que você faz? es «¿a qué te dedicas?». La profesión va sin artículo: sou médico, ela é enfermeira. Muchas tienen femenino en -a: o engenheiro, a engenheira.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "eded24c2a0",
+   "es": "¿A qué te dedicas? — Soy ingeniera.",
+   "kinds": [
+    "example"
+   ],
+   "target": "O que você faz? — Sou engenheira."
+  },
+  {
+   "id": "95fab43a07",
+   "es": "Preguntas la profesión con o que você faz?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "68e3730d9f",
+   "es": "Dices profesiones sin artículo y en femenino.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "37c1f23c1d",
+   "es": "¿Qué significa «o que você faz?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9c521597c2",
+   "es": "¿dónde vives?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "269269366c",
+   "es": "Mi mamá es ingeniera.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Minha mãe é engenheira."
+  },
+  {
+   "id": "1a962af832",
+   "es": "Profesión de una mujer, sin artículo: é engenheira.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "engenheira"
+  },
+  {
+   "id": "eafb1ede64",
+   "es": "¿A qué te dedicas?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você faz?"
+  },
+  {
+   "id": "8a345c87b0",
+   "es": "¿A qué te dedicas? (Responde que eres estudiante.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você faz?"
+  },
+  {
+   "id": "d22eee2b8d",
+   "es": "Mi papá es ingeniero.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Meu pai é engenheiro."
+  },
+  {
+   "id": "e312e2fc6d",
+   "es": "No escritório, no restaurante",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5e6d09e447",
+   "es": "Decir dónde trabaja cada uno y evitar falsos amigos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0cf1569074",
+   "es": "Falsos amigos: escritório es la «oficina» (el escritorio, el mueble, es mesa) y motorista es quien maneja un auto o un autobús. En el restaurante trabajan o garçom / a garçonete (el mesero, la mesera) y o cozinheiro.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "68a2bd753f",
+   "es": "Él es chofer de autobús.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ele é motorista de ônibus."
+  },
+  {
+   "id": "bc4c6b18c2",
+   "es": "Sabes que escritório es «oficina».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e9ed119aa3",
+   "es": "Nombras trabajos del restaurante y del transporte.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "119abf7892",
+   "es": "¿Qué significa «escritório»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a36b12f40f",
+   "es": "escritorio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97caf2be47",
+   "es": "librería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b6aa32791d",
+   "es": "Falso amigo: escritório es la oficina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "escritório"
+  },
+  {
+   "id": "1c2968c5ef",
+   "es": "¿Qué significa «motorista»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b62aa54107",
+   "es": "motociclista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "83bf22079d",
+   "es": "mecánico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36ee851515",
+   "es": "Motorista es quien maneja: un chofer o conductor.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "motorista"
+  },
+  {
+   "id": "1c2682c810",
+   "es": "Ella trabaja en una oficina en el centro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ela trabalha em um escritório no centro."
+  },
+  {
+   "id": "94473c714f",
+   "es": "Escucha y responde",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3c68ea1eac",
+   "es": "Dos personas se conocen en una fiesta.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a1-u13-cafe"
+  },
+  {
+   "id": "05bd8bc8cb",
+   "es": "Bruna",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a1-u13-cafe"
+  },
+  {
+   "id": "f536fb10ec",
+   "es": "Diego",
+   "kinds": [
+    "context.speaker",
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u13-cafe"
+  },
+  {
+   "id": "ea32b63f03",
+   "es": "¿Dónde trabaja Diego?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u13-cafe"
+  },
+  {
+   "id": "b1565a986c",
+   "es": "En una oficina del centro",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u13-cafe"
+  },
+  {
+   "id": "682a22b5be",
+   "es": "En un hospital",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4612ca3c74",
+   "es": "En un restaurante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4a8ed7d2c2",
+   "es": "En su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d7ede8f397",
+   "es": "Diego dice: «Trabalho em um escritório no centro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u13-cafe"
+  },
+  {
+   "id": "5ad6401610",
+   "es": "¿Qué hace Bruna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u13-cafe"
+  },
+  {
+   "id": "476d93c8dc",
+   "es": "Es enfermera y trabaja de noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u13-cafe"
+  },
+  {
+   "id": "82374bee3f",
+   "es": "Es ingeniera y trabaja de mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42f4e7aa68",
+   "es": "Es moza en un restaurante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "117c846ef7",
+   "es": "Es estudiante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8e938a1475",
+   "es": "Bruna dice: «Eu sou enfermeira. Trabalho à noite».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u13-cafe"
+  },
+  {
+   "id": "7867c346ce",
+   "es": "¿Dónde trabajas? (Responde que en una oficina.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Onde você trabalha?"
+  },
+  {
+   "id": "087f7de13c",
+   "es": "Nosso trabalho",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6555a41a21",
+   "es": "Usar nosso y nossa y presentar a un grupo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ad987b99f6",
+   "es": "Nosso y nossa son «nuestro» y «nuestra»; en Brasil suelen llevar artículo: o nosso restaurante, a nossa casa. Concuerdan con la cosa, no con las personas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4df80dc509",
+   "es": "Nuestro restaurante es chico.",
+   "kinds": [
+    "example"
+   ],
+   "target": "O nosso restaurante é pequeno."
+  },
+  {
+   "id": "91c2a9495e",
+   "es": "Nuestra familia es grande.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "A nossa família é grande."
+  },
+  {
+   "id": "ac3a5a0223",
+   "es": "Usas nosso y nossa según la cosa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f5bddcc3e9",
+   "es": "Entiendes una presentación de un grupo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1a92cbc5b4",
+   "es": "Nuestra casa es grande.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A nossa casa é grande."
+  },
+  {
+   "id": "3e17b8909b",
+   "es": "Casa es femenino: a nossa casa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nossa"
+  },
+  {
+   "id": "8cf53c5e5f",
+   "es": "Nuestro perro se llama Rex.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O nosso cachorro se chama Rex."
+  },
+  {
+   "id": "9e4a27efbc",
+   "es": "Lee y responde",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "09f1b6e13c",
+   "es": "Una pareja se presenta en la página de su restaurante.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a1-u13-perfil"
+  },
+  {
+   "id": "5a56a5e639",
+   "es": "¿Qué hacen Rita y Caio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u13-perfil"
+  },
+  {
+   "id": "c488504c5d",
+   "es": "Caio es cocinero y Rita es moza",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u13-perfil"
+  },
+  {
+   "id": "57fcac0ef0",
+   "es": "Los dos son cocineros",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "863c2e7480",
+   "es": "Rita es cocinera y Caio es mesero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6da93045a7",
+   "es": "Son médicos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "97f7e5cd23",
+   "es": "La publicación dice: «O Caio é cozinheiro e eu sou garçonete».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u13-perfil"
+  },
+  {
+   "id": "3662129444",
+   "es": "¿Dónde trabajan?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u13-perfil"
+  },
+  {
+   "id": "5b6ba9d498",
+   "es": "En su propio restaurante, en Salvador",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u13-perfil"
+  },
+  {
+   "id": "69eea798e6",
+   "es": "En una oficina en Río",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b67953479",
+   "es": "En un hospital de Salvador",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ba28be72e6",
+   "es": "En una panadería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "81553a47c7",
+   "es": "Escriben: «A gente mora em Salvador e trabalha no nosso restaurante».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u13-perfil"
+  },
+  {
+   "id": "22540111c7",
+   "es": "Lucas habla de su familia con una compañera de clase.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a1-u13-familia"
+  },
+  {
+   "id": "311886e1fa",
+   "es": "Júlia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a1-u13-familia"
+  },
+  {
+   "id": "52d7d8604b",
+   "es": "Lucas",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a1-u13-familia"
+  },
+  {
+   "id": "7c934efa40",
+   "es": "¿A qué se dedica el papá de Lucas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u13-familia"
+  },
+  {
+   "id": "33bc6ca203",
+   "es": "Es chofer de autobús",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u13-familia"
+  },
+  {
+   "id": "b6262b2b8f",
+   "es": "Es médico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a95ff73df",
+   "es": "Es ingeniero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8028d2920c",
+   "es": "Lucas dice: «meu pai é motorista de ônibus».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u13-familia"
+  },
+  {
+   "id": "04bacdf691",
+   "es": "¿Qué son los hermanos de Lucas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u13-familia"
+  },
+  {
+   "id": "9713f1e499",
+   "es": "Estudiantes, como Lucas y Júlia",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u13-familia"
+  },
+  {
+   "id": "b297d6eeeb",
+   "es": "Médicos, como su mamá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a184012b82",
+   "es": "Choferes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2525bafd49",
+   "es": "Profesores",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f421666d1",
+   "es": "Lucas dice: «Eles são estudantes, como nós».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u13-familia"
+  },
+  {
+   "id": "77864fd470",
+   "es": "Nuestra oficina es chica.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O nosso escritório é pequeno."
+  },
+  {
+   "id": "6e9c2817c8",
+   "es": "¿Dónde viven ustedes? (Responde que viven en Córdoba.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Onde vocês moram?"
+  },
+  {
+   "id": "551bc4189a",
+   "es": "Tu trabajo y el de tu familia",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "af881edc3a",
+   "es": "Cuenta a qué te dedicas tú y otras personas de tu familia, y dónde trabajan. Usa al menos un verbo en plural (nós…, eles…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "c598e0cd35",
+   "es": "Dices una profesión (sou professor, ela é médica…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "753ae47bf2",
+   "es": "Usas un verbo en plural (trabalhamos, trabalham, somos, são)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b622d1694f",
+   "es": "Digo profesiones sin artículo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "35704e297b",
+   "es": "Uso un verbo en plural con nós o eles.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a1-u13-cafe": {
+   "setting": "Dos personas se conocen en una fiesta.",
+   "lines": [
+    "Bruna: Oi! Eu sou a Bruna. O que você faz?",
+    "Diego: Eu sou engenheiro. Trabalho em um escritório no centro.",
+    "Bruna: Que legal! Eu sou enfermeira. Trabalho à noite.",
+    "Diego: À noite? Você trabalha muito!"
+   ]
+  },
+  "pt.stim.a1-u13-perfil": {
+   "setting": "Una pareja se presenta en la página de su restaurante.",
+   "lines": [
+    "Oi, gente! Nós somos a Rita e o Caio.",
+    "A gente mora em Salvador e trabalha no nosso restaurante.",
+    "O Caio é cozinheiro e eu sou garçonete.",
+    "Nossa comida é muito gostosa!"
+   ]
+  },
+  "pt.stim.a1-u13-familia": {
+   "setting": "Lucas habla de su familia con una compañera de clase.",
+   "lines": [
+    "Júlia: Lucas, os seus pais trabalham?",
+    "Lucas: Sim. Minha mãe é médica e meu pai é motorista de ônibus.",
+    "Júlia: E os seus irmãos?",
+    "Lucas: Eles são estudantes, como nós."
+   ]
+  }
+ }
+}

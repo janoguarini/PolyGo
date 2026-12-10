@@ -1,0 +1,1518 @@
+{
+ "unit": "a2-u02",
+ "level": "A2",
+ "titleTarget": "Viagens",
+ "strings": [
+  {
+   "id": "f9d45bddd7",
+   "es": "Viajes",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Viagens"
+  },
+  {
+   "id": "483734f016",
+   "es": "El perfeito irregular (fui, foi, fiz, fez, tive, estive), conhecer un lugar, el aeropuerto y el falso amigo mala.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "69c8858967",
+   "es": "Puedes contar un viaje (adónde fuiste, qué hiciste, qué conociste), entender un aviso del aeropuerto y explicar un problema de viaje.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "e8afa0eaf7",
+   "es": "Perfeito irregular: fui, fiz, tive, estive",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "dfa0ea5c04",
+   "es": "Ser e ir tienen el mismo pasado: eu fui, você / ele foi, nós fomos, eles foram (fui a Salvador; foi ótimo). Fazer: fiz, fez. Ter: tive, teve. Estar: estive, esteve. Conhecer es «conocer», también un lugar: conheci o Rio.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "208e5eb545",
+   "es": "Fui a Salvador en las vacaciones.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu fui para Salvador nas férias."
+  },
+  {
+   "id": "407d53c36d",
+   "es": "El viaje fue buenísimo.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "A viagem foi ótima."
+  },
+  {
+   "id": "e4fe08b763",
+   "es": "Ayer tuve un problema en el aeropuerto.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ontem eu tive um problema no aeroporto."
+  },
+  {
+   "id": "73405777e7",
+   "es": "fui",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "fui"
+  },
+  {
+   "id": "ea5e980374",
+   "es": "Fui a Río el año pasado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu fui ao Rio no ano passado."
+  },
+  {
+   "id": "cac4e74fa2",
+   "es": "fue",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "foi"
+  },
+  {
+   "id": "bb04968fd4",
+   "es": "hice",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "fiz"
+  },
+  {
+   "id": "d1c3930b9e",
+   "es": "saqué",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fiz"
+  },
+  {
+   "id": "0c1253be1e",
+   "es": "Saqué muchas fotos.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Eu fiz muitas fotos."
+  },
+  {
+   "id": "1584196ebc",
+   "es": "hizo / hiciste (con você)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "fez"
+  },
+  {
+   "id": "c2d924aa4e",
+   "es": "hizo",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "fez"
+  },
+  {
+   "id": "2778357166",
+   "es": "hiciste",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fez"
+  },
+  {
+   "id": "9472a469d3",
+   "es": "¿Qué hiciste en las vacaciones?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "O que você fez nas férias?"
+  },
+  {
+   "id": "8da27ba5a3",
+   "es": "tuve",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "tive"
+  },
+  {
+   "id": "6b98e46b7c",
+   "es": "Tuve un problema con la maleta.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Tive um problema com a mala."
+  },
+  {
+   "id": "89da15a63c",
+   "es": "estuve",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "estive"
+  },
+  {
+   "id": "59f7cc8b8b",
+   "es": "Estuve en Recife en julio.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu estive em Recife em julho."
+  },
+  {
+   "id": "213c9bf7cb",
+   "es": "el viaje",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "viagem"
+  },
+  {
+   "id": "5bfe66fdb2",
+   "es": "El viaje fue largo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A viagem foi longa."
+  },
+  {
+   "id": "b81313da3b",
+   "es": "viajé",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "viajei"
+  },
+  {
+   "id": "12f81f767c",
+   "es": "Viajé en avión.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Viajei de avião."
+  },
+  {
+   "id": "995745c978",
+   "es": "En las vacaciones fui a la playa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Nas férias eu fui à praia."
+  },
+  {
+   "id": "a191b1334e",
+   "es": "aeropuerto",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "aeroporto"
+  },
+  {
+   "id": "1c2e828b72",
+   "es": "El aeropuerto queda lejos del centro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O aeroporto é longe do centro."
+  },
+  {
+   "id": "96fc6b4832",
+   "es": "vuelo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "voo"
+  },
+  {
+   "id": "5a8141e95a",
+   "es": "El vuelo fue rápido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O voo foi rápido."
+  },
+  {
+   "id": "f8d4774c04",
+   "es": "maleta",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "mala"
+  },
+  {
+   "id": "572266cc64",
+   "es": "valija",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mala"
+  },
+  {
+   "id": "b684297e73",
+   "es": "Mi maleta es azul.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "A minha mala é azul."
+  },
+  {
+   "id": "bf90404bfc",
+   "es": "pasaporte",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "passaporte"
+  },
+  {
+   "id": "57625c30c6",
+   "es": "¿Tienes el pasaporte?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Você tem o passaporte?"
+  },
+  {
+   "id": "40c0bd8f0c",
+   "es": "conocí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "conheci"
+  },
+  {
+   "id": "1275cbb985",
+   "es": "Conocí Río el año pasado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Conheci o Rio no ano passado."
+  },
+  {
+   "id": "6fffd5a2ab",
+   "es": "el año pasado",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ano passado"
+  },
+  {
+   "id": "2ab0d3e4e0",
+   "es": "año pasado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ano passado"
+  },
+  {
+   "id": "3b6769cbd5",
+   "es": "El año pasado viajé mucho.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No ano passado eu viajei muito."
+  },
+  {
+   "id": "db2dc925a8",
+   "es": "agarré / tomé (un transporte)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "peguei"
+  },
+  {
+   "id": "f40ac8a213",
+   "es": "agarré",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "peguei"
+  },
+  {
+   "id": "1f308bbb02",
+   "es": "Tomé un taxi al hotel.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Peguei um táxi para o hotel."
+  },
+  {
+   "id": "bafac15dd0",
+   "es": "Fui para Salvador",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d15143e72f",
+   "es": "Contar adónde fuiste y cómo fue con fui y foi.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "90b4ad3398",
+   "es": "Ir y ser comparten el pasado: eu fui, você / ele foi, nós fomos, eles foram. Fui para Salvador («fui a Salvador») y a viagem foi ótima («el viaje fue buenísimo»). Ojo: a viagem es femenino.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1838a5bf54",
+   "es": "En las vacaciones fui a Salvador.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Nas férias eu fui para Salvador."
+  },
+  {
+   "id": "d34da3ccb8",
+   "es": "¿Cómo fue el viaje?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Como foi a viagem?"
+  },
+  {
+   "id": "af8300b6d1",
+   "es": "Cuentas adónde fuiste: fui para…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0457db4f4e",
+   "es": "Dices cómo fue: foi ótimo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fcdb064f51",
+   "es": "¿Qué significa «férias»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bd936cfa34",
+   "es": "feriado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "990bfdda5c",
+   "es": "viaje",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc52e6dc75",
+   "es": "¿Qué significa «viagem»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6e2914af2c",
+   "es": "En las vacaciones fui a Río.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Nas férias eu fui para o Rio."
+  },
+  {
+   "id": "ad18a649b3",
+   "es": "¡El viaje fue buenísimo!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A viagem foi ótima!"
+  },
+  {
+   "id": "0ae32167f0",
+   "es": "Ser en pasado, con ela: foi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "foi"
+  },
+  {
+   "id": "2a42604d42",
+   "es": "El viaje fue largo, pero lindo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A viagem foi longa, mas legal."
+  },
+  {
+   "id": "31281e4a26",
+   "es": "A viagem es femenino en portugués.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "viagem"
+  },
+  {
+   "id": "1e409bb422",
+   "es": "Dos amigas se encuentran después de las vacaciones.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u2-ferias"
+  },
+  {
+   "id": "b2dd7d8a70",
+   "es": "Carol",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u2-ferias"
+  },
+  {
+   "id": "401629ad19",
+   "es": "Bete",
+   "kinds": [
+    "context.speaker",
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u2-ferias"
+  },
+  {
+   "id": "d3f400bbb4",
+   "es": "¿Adónde fue Bete en las vacaciones?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u2-ferias"
+  },
+  {
+   "id": "4b0849f40d",
+   "es": "A Salvador, con su novio",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u2-ferias"
+  },
+  {
+   "id": "92a8eb55ec",
+   "es": "A Recife, con su familia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a222daf96",
+   "es": "A Salvador, sola",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6ae4ec170e",
+   "es": "A Río, con Carol",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "68e45ca92f",
+   "es": "Bete dice: «Eu fui para Salvador com o meu namorado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u2-ferias"
+  },
+  {
+   "id": "b12caee0b8",
+   "es": "¿Cómo fueron tus vacaciones?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Como foram as suas férias?"
+  },
+  {
+   "id": "f0443a342c",
+   "es": "😀",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Como foi a viagem? (😀)"
+  },
+  {
+   "id": "7ec1a3284a",
+   "es": "¿Cómo fue el viaje? (Responde que fue buenísimo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Como foi a viagem? (😀)"
+  },
+  {
+   "id": "c7f6ad6117",
+   "es": "No aeroporto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "07837f5064",
+   "es": "Moverte en el aeropuerto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3cd5d5470c",
+   "es": "En el aeropuerto: o voo (el vuelo), o passaporte, a mala. Falso amigo: mala es la «maleta», no algo malo. Pegar un transporte es «tomarlo»: peguei um táxi.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f125e2b9db",
+   "es": "Tomé un taxi al aeropuerto.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Peguei um táxi para o aeroporto."
+  },
+  {
+   "id": "23cbca7df8",
+   "es": "Nombras lo que llevas a un viaje.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a0f8a59c83",
+   "es": "Sabes que mala es «maleta».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4095cebaf2",
+   "es": "¿Qué significa «mala»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "04d645dccc",
+   "es": "mala (adjetivo)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a4f6433a1b",
+   "es": "mochila",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c5fa8aba36",
+   "es": "cartera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "082fc07260",
+   "es": "Falso amigo: mala es la maleta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mala"
+  },
+  {
+   "id": "be0ebf8053",
+   "es": "¿Qué significa «voo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6ae807c1ee",
+   "es": "Un anuncio en el aeropuerto.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u2-aviso"
+  },
+  {
+   "id": "d71b75af8f",
+   "es": "Aeroporto",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u2-aviso"
+  },
+  {
+   "id": "ffaafaf18a",
+   "es": "¿A quiénes habla el anuncio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u2-aviso"
+  },
+  {
+   "id": "eccbd22000",
+   "es": "A los pasajeros del vuelo a Recife",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u2-aviso"
+  },
+  {
+   "id": "c4fbba0eed",
+   "es": "A los pasajeros que llegan de Recife",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4452b35e68",
+   "es": "A los que perdieron una maleta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3a55df54d3",
+   "es": "A los empleados del aeropuerto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "48333a66eb",
+   "es": "El anuncio dice: «passageiros do voo 302 para Recife».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u2-aviso"
+  },
+  {
+   "id": "7f5606639d",
+   "es": "¿Qué tienen que tener en la mano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u2-aviso"
+  },
+  {
+   "id": "42959f172b",
+   "es": "El pasaporte o el documento",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u2-aviso"
+  },
+  {
+   "id": "a319812e0f",
+   "es": "El pasaje impreso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f11c6eef9",
+   "es": "La maleta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "49bec0d4d8",
+   "es": "El celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c6c1b450c4",
+   "es": "Dice: «tenham o passaporte ou a identidade na mão».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u2-aviso"
+  },
+  {
+   "id": "d30109aaef",
+   "es": "Un transporte se «agarra»: pegar → peguei.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "peguei"
+  },
+  {
+   "id": "5186c01709",
+   "es": "¿Tienes el pasaporte? (Responde que sí, que está en la maleta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você tem o passaporte?"
+  },
+  {
+   "id": "477d4bdd24",
+   "es": "O que você fez?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "28153739d7",
+   "es": "Contar qué hiciste con fiz y fez.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bb00d63e02",
+   "es": "Fazer en pasado: eu fiz, você / ele fez, nós fizemos, eles fizeram. O que você fez? es «¿qué hiciste?». Fazer fotos (o tirar fotos) es «sacar fotos».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "31b442db51",
+   "es": "Preguntas o que você fez?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "da2ea563e4",
+   "es": "Cuentas qué hiciste con fiz.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d7f62e40c2",
+   "es": "¿Qué significa «fiz»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "028b266aee",
+   "es": "Ayer hice la cena.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ontem eu fiz o jantar."
+  },
+  {
+   "id": "f25ddb96d5",
+   "es": "Fazer en pasado, con eu: fiz.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fiz"
+  },
+  {
+   "id": "a35a40bf6c",
+   "es": "¿Qué hizo Bete en Salvador?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que a Bete fez em Salvador?"
+  },
+  {
+   "id": "a789b14ac5",
+   "es": "¿Qué hicieron Bete y su novio en Salvador?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u2-ferias"
+  },
+  {
+   "id": "fff95966dc",
+   "es": "Conocieron el Pelourinho y fueron a la playa todos los días",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u2-ferias"
+  },
+  {
+   "id": "e08baa0173",
+   "es": "Fueron a la playa una vez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61b5a78dbe",
+   "es": "Se quedaron en el hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "75a65fd1c2",
+   "es": "Conocieron Recife",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed773fafe0",
+   "es": "Bete cuenta: «a gente conheceu o Pelourinho e foi à praia todo dia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u2-ferias"
+  },
+  {
+   "id": "41e1cc36d1",
+   "es": "Una postal que Bete le manda a su abuela.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u2-postal"
+  },
+  {
+   "id": "99fb058d90",
+   "es": "¿Qué hizo Bete ayer?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u2-postal"
+  },
+  {
+   "id": "1b555cbbab",
+   "es": "Conoció el centro histórico y comió acarajé",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u2-postal"
+  },
+  {
+   "id": "7460935ef8",
+   "es": "Fue a la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7369078a82",
+   "es": "Visitó a su abuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0edaae3741",
+   "es": "Tomó un vuelo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "59d1e535c2",
+   "es": "La postal dice: «Ontem eu conheci o centro histórico e comi acarajé».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u2-postal"
+  },
+  {
+   "id": "4cf34c4a04",
+   "es": "Saqué muchas fotos en el viaje.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu fiz muitas fotos na viagem."
+  },
+  {
+   "id": "6996591879",
+   "es": "o jantar",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que você fez no sábado? (o jantar)"
+  },
+  {
+   "id": "5a5a867dca",
+   "es": "¿Qué hiciste el sábado? (Responde que hiciste la cena.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você fez no sábado? (o jantar)"
+  },
+  {
+   "id": "640899a1ab",
+   "es": "Tive um problema",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "aa78119128",
+   "es": "Contar un problema de viaje con tive y estive.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0611ff8e5d",
+   "es": "Ter en pasado: eu tive, ele teve («tuve un problema»). Estar en pasado: eu estive, ele esteve («estuve en Recife»). Estive sirve para decir en qué lugares estuviste.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "620fec9a40",
+   "es": "Ya estuve en Recife dos veces.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Já estive em Recife duas vezes."
+  },
+  {
+   "id": "531af58793",
+   "es": "Cuentas un problema con tive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d7e674e204",
+   "es": "Dices dónde estuviste con estive.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aadb2e5f33",
+   "es": "¿Qué significa «estive»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "430afb6637",
+   "es": "Ya estuve en Recife.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu já estive em Recife."
+  },
+  {
+   "id": "9a09d32ea7",
+   "es": "Estar en un lugar, en pasado: estive.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "estive"
+  },
+  {
+   "id": "f6ca46414a",
+   "es": "Un viajero cuenta un problema en un foro de viajes.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u2-mala"
+  },
+  {
+   "id": "d2381930a3",
+   "es": "¿Qué problema tuvo Rodrigo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u2-mala"
+  },
+  {
+   "id": "bf0ba7e9e0",
+   "es": "Su maleta no llegó",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u2-mala"
+  },
+  {
+   "id": "1cd30af02d",
+   "es": "Perdió el vuelo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1d09057ac",
+   "es": "Perdió el pasaporte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5c5ebf1c7",
+   "es": "El hotel estaba cerrado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd64b86fbf",
+   "es": "Rodrigo escribe: «A minha mala não chegou!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u2-mala"
+  },
+  {
+   "id": "498f91f31e",
+   "es": "¿Cómo terminó el problema?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u2-mala"
+  },
+  {
+   "id": "589f028957",
+   "es": "Encontraron la maleta y la mandaron al hotel",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u2-mala"
+  },
+  {
+   "id": "f5ef5b7dba",
+   "es": "Nunca encontraron la maleta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4fd4080c41",
+   "es": "Rodrigo volvió al aeropuerto al otro día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3d6f6a7c7",
+   "es": "La compañía le dio otra maleta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b90d896aa4",
+   "es": "Dice: «eles acharam a mala e mandaram para o meu hotel».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u2-mala"
+  },
+  {
+   "id": "37e4a7f3f8",
+   "es": "¿Qué consejo da Rodrigo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u2-mala"
+  },
+  {
+   "id": "968df368a3",
+   "es": "Llevar siempre ropa en la mochila",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u2-mala"
+  },
+  {
+   "id": "9deea5a851",
+   "es": "Llegar dos horas antes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c9f26c42f",
+   "es": "Viajar sin maleta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e91065410",
+   "es": "Llevar el pasaporte en la mano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18e009ebfa",
+   "es": "Su consejo: «leve sempre uma roupa na mochila».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u2-mala"
+  },
+  {
+   "id": "b34008ce9e",
+   "es": "Estuve dos horas en el aeropuerto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu estive duas horas no aeroporto."
+  },
+  {
+   "id": "f625d8b174",
+   "es": "¿Ya estuviste en Salvador? (Responde que sí, el año pasado.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você já esteve em Salvador?"
+  },
+  {
+   "id": "29bab3f36e",
+   "es": "Tuve un problema con el pasaporte.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Eu tive um problema com o passaporte."
+  },
+  {
+   "id": "10fcc657eb",
+   "es": "Conheci o Rio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "819bdfdb09",
+   "es": "Contar un viaje completo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6130f2feba",
+   "es": "Conhecer un lugar es visitarlo por primera vez: conheci o Rio no ano passado. Viajar en pasado: eu viajei, ele viajou. Para ordenar el relato: primeiro… depois…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0b560b6438",
+   "es": "El año pasado viajé a Brasil.",
+   "kinds": [
+    "example"
+   ],
+   "target": "No ano passado eu viajei para o Brasil."
+  },
+  {
+   "id": "5483b14adc",
+   "es": "Allá conocí Río y Salvador.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Lá eu conheci o Rio e Salvador."
+  },
+  {
+   "id": "3168857e67",
+   "es": "Cuentas un viaje: viajei, conheci, fui.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "75feaa6026",
+   "es": "Ubicas el viaje: no ano passado.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d55a583211",
+   "es": "¿Qué significa «conheci»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "70ca1d881a",
+   "es": "conozco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f2b619485a",
+   "es": "conoció",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa4427e587",
+   "es": "El año pasado viajé a Recife.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "No ano passado eu viajei para Recife."
+  },
+  {
+   "id": "71b90080f4",
+   "es": "En el viaje conocí el centro histórico.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Na viagem eu conheci o centro histórico."
+  },
+  {
+   "id": "8817fa06a4",
+   "es": "¿Cómo estuvo el tiempo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u2-postal"
+  },
+  {
+   "id": "a7897c76bb",
+   "es": "Hizo mucho calor, pero a Bete le encantó",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u2-postal"
+  },
+  {
+   "id": "654a8eb36d",
+   "es": "Llovió todo el día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8a3e700886",
+   "es": "Hizo frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c250f01b30",
+   "es": "Hizo calor y no le gustó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5cf03a3b7b",
+   "es": "La postal dice: «Fez muito calor, mas eu adorei».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u2-postal"
+  },
+  {
+   "id": "e8e93a0618",
+   "es": "¿Cómo fue el vuelo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u2-ferias"
+  },
+  {
+   "id": "af1282397b",
+   "es": "Rápido: solo dos horas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u2-ferias"
+  },
+  {
+   "id": "5bdb3b00a2",
+   "es": "Largo: diez horas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8a970261e2",
+   "es": "Tuvo un problema",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e0c15fef59",
+   "es": "Fueron en autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "88f116c643",
+   "es": "Bete dice: «O voo foi rápido, só duas horas».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u2-ferias"
+  },
+  {
+   "id": "c6bb69b5d1",
+   "es": "Conocí Salvador el año pasado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu conheci Salvador no ano passado."
+  },
+  {
+   "id": "0384bff73f",
+   "es": "Recife",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Para onde você viajou no ano passado? (Recife)"
+  },
+  {
+   "id": "1a8130ce7f",
+   "es": "¿Adónde viajaste el año pasado? (Responde que a Recife.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Para onde você viajou no ano passado? (Recife)"
+  },
+  {
+   "id": "2c4ec84458",
+   "es": "El año pasado conocí Salvador.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "No ano passado eu conheci Salvador."
+  },
+  {
+   "id": "2bfa177ecc",
+   "es": "Un viaje",
+   "kinds": [
+    "writing.title",
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e5221b1dc0",
+   "es": "Cuenta un viaje que hiciste: adónde fuiste, cómo, qué conociste y cómo fue.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "d9a42bd881",
+   "es": "Dices adónde fuiste (fui para…, viajei para…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "27482c34e1",
+   "es": "Dices qué conociste (conheci…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1151242a47",
+   "es": "Dices cómo fue (foi ótima, foi legal…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7b0e02589d",
+   "es": "Uso fui, fiz, tive o estive bien.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "285c33717d",
+   "es": "Digo cuándo fue el viaje.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a2-u2-ferias": {
+   "setting": "Dos amigas se encuentran después de las vacaciones.",
+   "lines": [
+    "Carol: Oi, Bete! Como foram as férias?",
+    "Bete: Maravilhosas! Eu fui para Salvador com o meu namorado.",
+    "Carol: Que legal! Vocês foram de avião?",
+    "Bete: Fomos. O voo foi rápido, só duas horas. Lá a gente conheceu o Pelourinho e foi à praia todo dia."
+   ]
+  },
+  "pt.stim.a2-u2-aviso": {
+   "setting": "Un anuncio en el aeropuerto.",
+   "lines": [
+    "Aeroporto: Atenção, passageiros do voo 302 para Recife: o embarque é no portão 8. Por favor, tenham o passaporte ou a identidade na mão."
+   ]
+  },
+  "pt.stim.a2-u2-postal": {
+   "setting": "Una postal que Bete le manda a su abuela.",
+   "lines": [
+    "Querida vovó,",
+    "Estou em Salvador! Ontem eu conheci o centro histórico e comi acarajé.",
+    "Fez muito calor, mas eu adorei.",
+    "Hoje a gente vai à praia. Beijos!"
+   ]
+  },
+  "pt.stim.a2-u2-mala": {
+   "setting": "Un viajero cuenta un problema en un foro de viajes.",
+   "lines": [
+    "Ontem eu tive um problema no aeroporto de Lisboa.",
+    "A minha mala não chegou! Eu estive duas horas no balcão da companhia aérea.",
+    "No final, eles acharam a mala e mandaram para o meu hotel.",
+    "Dica: leve sempre uma roupa na mochila."
+   ]
+  }
+ }
+}

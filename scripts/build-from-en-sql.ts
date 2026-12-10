@@ -37,6 +37,7 @@ const OTHER_COURSE_MIGRATIONS: Partial<Record<CourseKey, string>> = {
   'ja-pt': '20270327120000_ja_from_pt_course.sql',
   'es-it': '20270328120000_es_from_it_course.sql',
   'fr-it': '20270329120000_fr_from_it_course.sql',
+  'pt-it': '20270330120000_pt_from_it_course.sql',
 };
 export const COURSES_MIGRATION = (key: CourseKey) =>
   courseSpec(key).support === 'en'

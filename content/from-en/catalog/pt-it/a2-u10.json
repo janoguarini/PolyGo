@@ -1,0 +1,1699 @@
+{
+ "unit": "a2-u10",
+ "level": "A2",
+ "titleTarget": "Tecnologia",
+ "strings": [
+  {
+   "id": "37930ae887",
+   "es": "Tecnología y comunicación",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Tecnologia"
+  },
+  {
+   "id": "a2bf36e10b",
+   "es": "Los pronombres de objeto como en Brasil (te ligo, me manda), el celular, las apps, las contraseñas y los falsos amigos ligar, apagar, desligar y tela.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "2c8ea12844",
+   "es": "Puedes llamar y mandar mensajes, resolver problemas simples con el celular o la computadora y usar los pronombres te, me, o / a.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "6b2a4da1b9",
+   "es": "Pronombres de objeto en Brasil",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "1f5d304389",
+   "es": "En Brasil me, te y nos van antes del verbo: te ligo, me manda, vou te mandar. Para «lo / la» lo formal es o / a (eu o conheço) y en el habla se dice ele / ela después del verbo (eu vi ele ontem). Ligar para alguien es «llamarlo».",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "856c56e668",
+   "es": "Te llamo en diez minutos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Te ligo em dez minutos."
+  },
+  {
+   "id": "1eae91d3bc",
+   "es": "¿Me mandas un mensaje?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Me manda uma mensagem?"
+  },
+  {
+   "id": "c46df27ae3",
+   "es": "Lo vi ayer.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu vi ele ontem."
+  },
+  {
+   "id": "5db3a62806",
+   "es": "mensaje",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mensagem"
+  },
+  {
+   "id": "afb51518f6",
+   "es": "¿Viste mi mensaje?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Você viu a minha mensagem?"
+  },
+  {
+   "id": "e63ae892e0",
+   "es": "llamar (por teléfono)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ligar"
+  },
+  {
+   "id": "93984397fb",
+   "es": "llamar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ligar"
+  },
+  {
+   "id": "a3ffc9ff15",
+   "es": "Voy a llamar a mi mamá.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vou ligar para a minha mãe."
+  },
+  {
+   "id": "d559db3e1e",
+   "es": "te llamo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "te ligo"
+  },
+  {
+   "id": "c0becb27c1",
+   "es": "Te llamo por la noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Te ligo à noite."
+  },
+  {
+   "id": "9f2a8b8038",
+   "es": "mándame / me mandas",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "me manda"
+  },
+  {
+   "id": "dd0a055d65",
+   "es": "mandame",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me manda"
+  },
+  {
+   "id": "126534ae31",
+   "es": "me mandás",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me manda"
+  },
+  {
+   "id": "77298f4670",
+   "es": "mandame / me mandás",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me manda"
+  },
+  {
+   "id": "58549733b6",
+   "es": "mándame",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me manda"
+  },
+  {
+   "id": "257670917a",
+   "es": "me mandas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me manda"
+  },
+  {
+   "id": "36518debc8",
+   "es": "¿Me mandas la dirección?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Me manda o endereço?"
+  },
+  {
+   "id": "4bccf31816",
+   "es": "te mando",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "te mando"
+  },
+  {
+   "id": "7394b64a56",
+   "es": "Te mando las fotos mañana.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Te mando as fotos amanhã."
+  },
+  {
+   "id": "edf9cf9071",
+   "es": "contraseña",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "senha"
+  },
+  {
+   "id": "a260e0db72",
+   "es": "Me olvidé la contraseña.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Esqueci a minha senha."
+  },
+  {
+   "id": "c1650e3810",
+   "es": "descargar / bajar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "baixar"
+  },
+  {
+   "id": "f3ffeb2819",
+   "es": "descargar",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "baixar"
+  },
+  {
+   "id": "502f70bb67",
+   "es": "bajar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "baixar"
+  },
+  {
+   "id": "286b1e33b3",
+   "es": "Descarga la aplicación.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Baixe o aplicativo."
+  },
+  {
+   "id": "5ca58a4f26",
+   "es": "aplicación / app",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "aplicativo"
+  },
+  {
+   "id": "bfcf335131",
+   "es": "aplicación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aplicativo"
+  },
+  {
+   "id": "a172cedcae",
+   "es": "app",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aplicativo"
+  },
+  {
+   "id": "e1f27973d5",
+   "es": "Esa aplicación es muy buena.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Esse aplicativo é muito bom."
+  },
+  {
+   "id": "7b9b1961c3",
+   "es": "cargador",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "carregador"
+  },
+  {
+   "id": "7569448381",
+   "es": "¿Tienes un cargador?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Você tem um carregador?"
+  },
+  {
+   "id": "0c3f93b4c0",
+   "es": "computadora",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "computador"
+  },
+  {
+   "id": "7fc696a776",
+   "es": "ordenador",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "computador"
+  },
+  {
+   "id": "2cb9dbe22e",
+   "es": "compu",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "computador"
+  },
+  {
+   "id": "52874ce110",
+   "es": "La computadora está apagada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O computador está desligado."
+  },
+  {
+   "id": "74b14b3288",
+   "es": "pantalla",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tela"
+  },
+  {
+   "id": "fdc106d02c",
+   "es": "Se rompió la pantalla del celular.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A tela do celular quebrou."
+  },
+  {
+   "id": "3b12bcee5c",
+   "es": "borrar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "apagar"
+  },
+  {
+   "id": "4e2e03b31b",
+   "es": "¡No borres esa foto!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Não apague essa foto!"
+  },
+  {
+   "id": "b9a8412515",
+   "es": "apagar / cortar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "desligar"
+  },
+  {
+   "id": "7988683f33",
+   "es": "apagar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "desligar"
+  },
+  {
+   "id": "21e1aecee8",
+   "es": "cortar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "desligar"
+  },
+  {
+   "id": "0fee37fc3e",
+   "es": "Apaga la computadora, por favor.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Desligue o computador, por favor."
+  },
+  {
+   "id": "64e6ecda4b",
+   "es": "WhatsApp (coloquial)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "zap"
+  },
+  {
+   "id": "ec8202b6f9",
+   "es": "whatsapp",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "zap"
+  },
+  {
+   "id": "e923160a20",
+   "es": "wasap",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "zap"
+  },
+  {
+   "id": "88dd701c7e",
+   "es": "¡Mandámelo por WhatsApp!",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Me manda no zap!"
+  },
+  {
+   "id": "36f062ab96",
+   "es": "audio (mensaje de voz)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "áudio"
+  },
+  {
+   "id": "90cc2a513c",
+   "es": "mensaje de voz",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "áudio"
+  },
+  {
+   "id": "c4bb141b94",
+   "es": "Te voy a mandar un audio.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Vou te mandar um áudio."
+  },
+  {
+   "id": "af63bc20e8",
+   "es": "te / a ti",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "te"
+  },
+  {
+   "id": "a72564c7a9",
+   "es": "te / a vos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "te"
+  },
+  {
+   "id": "47e662300e",
+   "es": "Yo te ayudo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu te ajudo."
+  },
+  {
+   "id": "303efd0348",
+   "es": "Te ligo depois",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e6a7b6cf88",
+   "es": "Llamar por teléfono y evitar el falso amigo ligar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bdc51035e3",
+   "es": "Falso amigo: ligar es «llamar por teléfono»: vou ligar para a minha mãe. Te va antes del verbo: te ligo depois («te llamo después»). Ligar también es «prender» un aparato, y desligar, «apagarlo».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cfcfc094cc",
+   "es": "Te llamo después del trabajo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Te ligo depois do trabalho."
+  },
+  {
+   "id": "deb62931fb",
+   "es": "Voy a llamar a mi papá.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Vou ligar para o meu pai."
+  },
+  {
+   "id": "3465ac51d4",
+   "es": "Llamas a alguien: ligar para…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "18514a98f5",
+   "es": "Pones te antes del verbo: te ligo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8c52a66493",
+   "es": "¿Qué significa «ligar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f38487d3c1",
+   "es": "ligar (con alguien)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c8a24564c",
+   "es": "atar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96a7d8feb5",
+   "es": "Falso amigo: ligar es «llamar por teléfono».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ligar"
+  },
+  {
+   "id": "44530dfb9a",
+   "es": "¿Qué significa «te ligo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d6f0ac92f6",
+   "es": "te ato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5678bd43bd",
+   "es": "te leo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c57e2333ab",
+   "es": "te veo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d8dc860f1",
+   "es": "Voy a llamar a mi mamá hoy.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vou ligar para a minha mãe hoje."
+  },
+  {
+   "id": "8837a296e4",
+   "es": "Llamar por teléfono: ligar para.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ligar"
+  },
+  {
+   "id": "9694d0b3ba",
+   "es": "Te llamo mañana, ¿sí?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu te ligo amanhã, tá?"
+  },
+  {
+   "id": "3f525aca32",
+   "es": "En Brasil te va antes del verbo: te ligo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "te"
+  },
+  {
+   "id": "8cdeff2546",
+   "es": "Mensajes entre dos amigos.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u10-zap"
+  },
+  {
+   "id": "a2c10bf6ae",
+   "es": "¿Por qué Nanda no vio el mensaje?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u10-zap"
+  },
+  {
+   "id": "23683b8684",
+   "es": "Porque su celular estaba apagado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u10-zap"
+  },
+  {
+   "id": "4fb7416358",
+   "es": "Porque estaba en el autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "acdb37a9d2",
+   "es": "Porque no tiene WhatsApp",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e3f50d0e3",
+   "es": "Porque se olvidó la contraseña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c42c43d36",
+   "es": "Nanda escribe: «O meu celular estava desligado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u10-zap"
+  },
+  {
+   "id": "887598646a",
+   "es": "¿Qué propone Nanda al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u10-zap"
+  },
+  {
+   "id": "1f9d409a92",
+   "es": "Llamarlo en diez minutos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u10-zap"
+  },
+  {
+   "id": "4c0365c16f",
+   "es": "Escuchar el audio después",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b22763fd0a",
+   "es": "Verse en el autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cad4489146",
+   "es": "Mandarle un audio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "047b5ac3a1",
+   "es": "Escribe: «Melhor me ligar… Te ligo em dez minutos!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u10-zap"
+  },
+  {
+   "id": "ed7fa9a9e1",
+   "es": "¿Puedes hablar ahora? (Responde que no, que lo llamas más tarde.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você pode falar agora?"
+  },
+  {
+   "id": "d489d7915a",
+   "es": "Me manda uma mensagem",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8a3ecb2065",
+   "es": "Pedir y mandar mensajes con me y te.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "779b6cacbf",
+   "es": "Me y te van antes del verbo: me manda (mándame), te mando (te mando), vou te mandar. En Brasil todo el mundo usa WhatsApp: se le dice zap, y se mandan muchos áudios (mensajes de voz).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4fa81412a3",
+   "es": "¿Me mandas la dirección por WhatsApp?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Me manda o endereço no zap?"
+  },
+  {
+   "id": "0c3d31fa71",
+   "es": "Pides que te manden algo: me manda…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "50a49fcf3a",
+   "es": "Ofreces mandar algo: te mando, vou te mandar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2fc8589a24",
+   "es": "¿Qué significa «me manda»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ea85609cde",
+   "es": "me manda (a mí)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b5229269c5",
+   "es": "mandé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d454ca69a2",
+   "es": "¿Qué significa «mensagem»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "da73ac8358",
+   "es": "mensajero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "31eb60d41c",
+   "es": "correo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "adde379651",
+   "es": "llamada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f45f773ed7",
+   "es": "¿Me mandas la dirección, por favor?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me manda o endereço, por favor?"
+  },
+  {
+   "id": "144b79380c",
+   "es": "¿Qué quiere mandar Gui?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u10-zap"
+  },
+  {
+   "id": "5516977881",
+   "es": "Un audio que explica todo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u10-zap"
+  },
+  {
+   "id": "4cd899d086",
+   "es": "Un mensaje escrito",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f024c359fe",
+   "es": "Unas fotos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd3dbc3552",
+   "es": "Un correo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b40b367b56",
+   "es": "Gui escribe: «Vou te mandar um áudio agora explicando tudo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u10-zap"
+  },
+  {
+   "id": "95e3086afd",
+   "es": "Mándame un mensaje cuando llegues.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Me manda uma mensagem quando chegar."
+  },
+  {
+   "id": "f05a804969",
+   "es": "¿Cuál es la dirección de la fiesta? (Responde que se la mandas por WhatsApp.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual é o endereço da festa?"
+  },
+  {
+   "id": "0393845ebc",
+   "es": "Senha e aplicativo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6038af42a1",
+   "es": "Usar apps y contraseñas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b3e3141552",
+   "es": "Senha es la «contraseña»; aplicativo (o app), la aplicación. Baixar es «descargar»: baixe o aplicativo. Falso amigo: apagar es «borrar» (apague a foto).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "31b98ab2d0",
+   "es": "Descarga la aplicación y crea una cuenta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Baixe o aplicativo e crie uma conta."
+  },
+  {
+   "id": "7de531aec6",
+   "es": "Hablas de apps y contraseñas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "105a7639e5",
+   "es": "Sabes que apagar es «borrar».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "429acc496a",
+   "es": "¿Qué significa «senha»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6725ad58e5",
+   "es": "seña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42c311b38a",
+   "es": "señal",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c3b73a718e",
+   "es": "firma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a499896148",
+   "es": "¿Qué significa «apagar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e1dab3b7f3",
+   "es": "apagar (la luz)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "934a0de506",
+   "es": "prender",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1dba6d5312",
+   "es": "Falso amigo: apagar es «borrar».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "apagar"
+  },
+  {
+   "id": "1372ade9ba",
+   "es": "¿Qué significa «baixar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f2df514513",
+   "es": "subir",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "021181d13e",
+   "es": "buscar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5d47f96d43",
+   "es": "abrir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0caa41f612",
+   "es": "Las instrucciones para usar la app de una biblioteca.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u10-app"
+  },
+  {
+   "id": "c9fd2ac309",
+   "es": "¿Qué hay que hacer primero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u10-app"
+  },
+  {
+   "id": "12ac3b7aef",
+   "es": "Descargar la aplicación de la biblioteca",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u10-app"
+  },
+  {
+   "id": "ff05e92699",
+   "es": "Ir a la biblioteca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d634cdf4dc",
+   "es": "Mandar un correo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76a1e65945",
+   "es": "Borrar la cuenta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d91ca4434",
+   "es": "Las instrucciones empiezan: «Baixe o aplicativo da Biblioteca Municipal».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u10-app"
+  },
+  {
+   "id": "b6955bd62e",
+   "es": "¿Qué no hay que hacer con la contraseña?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u10-app"
+  },
+  {
+   "id": "ab8ff137f4",
+   "es": "Compartirla con otras personas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u10-app"
+  },
+  {
+   "id": "5562f85732",
+   "es": "Cambiarla",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4028d3869",
+   "es": "Escribirla en la app",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f8d379973",
+   "es": "Usar números",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5120e93f42",
+   "es": "Dice: «Não compartilhe a sua senha com ninguém».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u10-app"
+  },
+  {
+   "id": "341b2bc5af",
+   "es": "¿Qué hay que hacer para borrar la cuenta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u10-app"
+  },
+  {
+   "id": "e68a125c88",
+   "es": "Hablar con la biblioteca",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u10-app"
+  },
+  {
+   "id": "62fcae5304",
+   "es": "Desinstalar la app",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e17039fa9a",
+   "es": "Cambiar la contraseña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6032d950f6",
+   "es": "Mandar un audio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "16c97935c6",
+   "es": "Dice: «Para apagar a sua conta, fale com a biblioteca».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u10-app"
+  },
+  {
+   "id": "1321fc8176",
+   "es": "¿Por qué no entras en la aplicación? (Responde que te olvidaste la contraseña.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Por que você não entra no aplicativo?"
+  },
+  {
+   "id": "424562b7d2",
+   "es": "A tela ficou preta",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "64ce860c91",
+   "es": "Resolver problemas con el celular y la computadora.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8cd230c24e",
+   "es": "Falsos amigos: tela es la «pantalla» y desligar es «apagar» (desligue o computador). O carregador es el cargador. Cadê…? es una forma muy brasileña de preguntar «¿dónde está…?».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "df857ae3c7",
+   "es": "La pantalla del celular se puso negra.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A tela do celular ficou preta."
+  },
+  {
+   "id": "679a0959b2",
+   "es": "¿Dónde está el cargador?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Cadê o carregador?"
+  },
+  {
+   "id": "c72a21572f",
+   "es": "Describes un problema: a tela, a bateria.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a5a0c60dcc",
+   "es": "Sabes que desligar es «apagar».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fd60d9cb04",
+   "es": "¿Qué significa «tela»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1cebb660ab",
+   "es": "tela (de ropa)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d7f00e263",
+   "es": "teclado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "156cbdc95b",
+   "es": "tele",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2694a6c4fa",
+   "es": "Falso amigo: tela es la pantalla.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tela"
+  },
+  {
+   "id": "831234ff32",
+   "es": "¿Qué significa «desligar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b5e2a25fd8",
+   "es": "desatar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e43f3acca3",
+   "es": "Una abuela le pide ayuda a su nieto con el celular.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u10-senha"
+  },
+  {
+   "id": "fe4a2fb949",
+   "es": "Vó Lúcia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u10-senha"
+  },
+  {
+   "id": "2f2781e5ab",
+   "es": "Bruno",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u10-senha"
+  },
+  {
+   "id": "1447babdff",
+   "es": "¿Qué problema tiene la abuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u10-senha"
+  },
+  {
+   "id": "d83fc0eb11",
+   "es": "La app del banco no abre y la pantalla se puso negra",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u10-senha"
+  },
+  {
+   "id": "508d107b82",
+   "es": "Se olvidó la contraseña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f74d031863",
+   "es": "Se le rompió el cargador",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d3a0ccbcc",
+   "es": "No tiene internet",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1f04b1bae4",
+   "es": "Dice: «o aplicativo do banco não abre!… E a tela ficou preta».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u10-senha"
+  },
+  {
+   "id": "42349cb6df",
+   "es": "¿Qué piensa Bruno que pasa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u10-senha"
+  },
+  {
+   "id": "370d926b91",
+   "es": "Que es la batería: busca el cargador",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u10-senha"
+  },
+  {
+   "id": "e9f0c7dbfa",
+   "es": "Que la contraseña está mal",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e7615148ba",
+   "es": "Que el celular está roto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "189a23fb90",
+   "es": "Que la app no funciona",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e683c54e7",
+   "es": "Bruno dice: «É a bateria. Cadê o carregador? Eu te ajudo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u10-senha"
+  },
+  {
+   "id": "9d0bcce053",
+   "es": "Un mensaje de voz de un compañero de trabajo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u10-recado"
+  },
+  {
+   "id": "e466fb1bb5",
+   "es": "Otávio",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u10-recado"
+  },
+  {
+   "id": "7c95fa769a",
+   "es": "¿Qué le pide Otávio a Sara al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u10-recado"
+  },
+  {
+   "id": "85d512cb6c",
+   "es": "Que no se olvide de apagar la computadora de la sala de reuniones",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u10-recado"
+  },
+  {
+   "id": "5d2a30382c",
+   "es": "Que le mande el archivo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a89d4d4bde",
+   "es": "Que lo llame",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1bfa42f0f6",
+   "es": "Que prenda la computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "06dce08757",
+   "es": "Dice: «não esquece de desligar o computador da sala de reunião».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u10-recado"
+  },
+  {
+   "id": "108a80b1d1",
+   "es": "¿Tu celular se quedó sin batería? (Pregunta dónde está el cargador.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O seu celular está sem bateria?"
+  },
+  {
+   "id": "c6ca7c7547",
+   "es": "Eu vi ele ontem",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7d0dc2cf0e",
+   "es": "Usar «lo / la» como en Brasil (formal y coloquial).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f1dfde44b2",
+   "es": "Para «lo» y «la» hay dos registros. Formal o escrito: o / a antes del verbo (eu o conheço) o después (conheço-o, más raro en Brasil). En el habla: ele / ela después del verbo: eu vi ele ontem, chama ela!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b7aaf52e7e",
+   "es": "Lo conozco del trabajo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu o conheço do trabalho."
+  },
+  {
+   "id": "5fd108e698",
+   "es": "¿Viste a Nanda? — La vi ayer.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Você viu a Nanda? — Vi ela ontem."
+  },
+  {
+   "id": "1e0ed1a563",
+   "es": "Reconoces o / a en lo formal.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d010baa4b4",
+   "es": "Dices «lo vi» como en Brasil: eu vi ele.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dd377b997c",
+   "es": "¿Viste a Gui? — Lo vi ayer.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você viu o Gui? — Vi ele ontem."
+  },
+  {
+   "id": "c328a12587",
+   "es": "En el habla de Brasil: vi ele.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ele"
+  },
+  {
+   "id": "64fbdef392",
+   "es": "¿Usted conoce a Sara? — Sí, la conozco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A senhora conhece a Sara? — Sim, eu a conheço."
+  },
+  {
+   "id": "ae5ca28c66",
+   "es": "Formal: a para «la», antes del verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "a"
+  },
+  {
+   "id": "b2e07f70d2",
+   "es": "¿Qué problema tiene Otávio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u10-recado"
+  },
+  {
+   "id": "507356a663",
+   "es": "Mandó un archivo por correo, pero cree que no llegó",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u10-recado"
+  },
+  {
+   "id": "96432a1d38",
+   "es": "No puede abrir un archivo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4affeab68c",
+   "es": "Se olvidó la contraseña del correo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf6b1aff69",
+   "es": "La computadora no prende",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "11c60dd08e",
+   "es": "Dice: «Eu mandei o arquivo por e-mail, mas acho que não chegou».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u10-recado"
+  },
+  {
+   "id": "909c80fd4a",
+   "es": "Te ayudo con la computadora.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu te ajudo com o computador."
+  },
+  {
+   "id": "7c464384af",
+   "es": "No borres mi foto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Não apague a minha foto."
+  },
+  {
+   "id": "b347f4406c",
+   "es": "¿Conoces a Nanda? (Responde en el habla de Brasil que sí, que la conoces de la facultad.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você conhece a Nanda?"
+  },
+  {
+   "id": "f5c649041e",
+   "es": "Te ayudo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Eu te ajudo."
+  },
+  {
+   "id": "945f0d23f4",
+   "es": "Un mensaje a un amigo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "b1fe43928a",
+   "es": "Escríbele un mensaje a un amigo: cuéntale que se te quedó el celular sin batería o se te olvidó la contraseña, y pídele que te llame o te mande algo.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "14f96b7435",
+   "es": "Usas me o te antes del verbo (me manda, te ligo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "07d5f23b5c",
+   "es": "Nombras algo de tecnología (celular, senha, carregador…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ef44590504",
+   "es": "Uso me y te antes del verbo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "f45485c0c5",
+   "es": "Explico el problema y pido algo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a2-u10-zap": {
+   "setting": "Mensajes entre dos amigos.",
+   "lines": [
+    "Gui: Oi! Você viu a minha mensagem de ontem?",
+    "Nanda: Vi não, desculpa! O meu celular estava desligado.",
+    "Gui: Tranquilo. Vou te mandar um áudio agora explicando tudo.",
+    "Nanda: Melhor me ligar, estou no ônibus e não posso ouvir áudio. Te ligo em dez minutos!"
+   ]
+  },
+  "pt.stim.a2-u10-app": {
+   "setting": "Las instrucciones para usar la app de una biblioteca.",
+   "lines": [
+    "Baixe o aplicativo da Biblioteca Municipal.",
+    "Crie uma conta com o seu e-mail e escolha uma senha.",
+    "Não compartilhe a sua senha com ninguém.",
+    "Para apagar a sua conta, fale com a biblioteca."
+   ]
+  },
+  "pt.stim.a2-u10-senha": {
+   "setting": "Una abuela le pide ayuda a su nieto con el celular.",
+   "lines": [
+    "Vó Lúcia: Bruno, o aplicativo do banco não abre!",
+    "Bruno: Calma, vó. A senhora digitou a senha certa?",
+    "Vó Lúcia: Acho que sim. E a tela ficou preta.",
+    "Bruno: É a bateria. Cadê o carregador? Eu te ajudo."
+   ]
+  },
+  "pt.stim.a2-u10-recado": {
+   "setting": "Un mensaje de voz de un compañero de trabajo.",
+   "lines": [
+    "Otávio: Oi, Sara! Eu mandei o arquivo por e-mail, mas acho que não chegou. Me manda uma mensagem quando puder, tá? E não esquece de desligar o computador da sala de reunião."
+   ]
+  }
+ }
+}

@@ -1,0 +1,900 @@
+{
+ "unit": "a1-u02",
+ "level": "A1",
+ "titleTarget": "Quem é você e de onde você é?",
+ "strings": [
+  {
+   "id": "12542aaa8b",
+   "es": "¿Quién eres y de dónde eres?",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Quem é você e de onde você é?"
+  },
+  {
+   "id": "0969350e64",
+   "es": "El verbo ser, decir de dónde eres y hablar de otras personas.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "218018df5c",
+   "es": "Puedes decir quién eres y de dónde eres, preguntarle lo mismo a otra persona y hablar de alguien con ele y ela.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "4cfe470003",
+   "es": "Ser con eu, você, ele y ela",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "7c227c6dff",
+   "es": "Eu sou (yo soy) y, para você, ele y ela, la misma forma: é. En Brasil você es el «tú» de todos los días y va con el verbo como ele: você é.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "0823206363",
+   "es": "Yo soy argentina.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu sou argentina."
+  },
+  {
+   "id": "7157625cad",
+   "es": "¿Tú eres brasileño?",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Você é brasileiro?"
+  },
+  {
+   "id": "49afaed992",
+   "es": "Ella es profesora.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Ela é professora."
+  },
+  {
+   "id": "e676b5103a",
+   "es": "soy",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sou"
+  },
+  {
+   "id": "d23afeca43",
+   "es": "Yo soy Lucas.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eu sou o Lucas."
+  },
+  {
+   "id": "fb7cb01ee5",
+   "es": "es / eres (con você)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "é"
+  },
+  {
+   "id": "c0bc1e08f9",
+   "es": "es",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "é"
+  },
+  {
+   "id": "c0946106b7",
+   "es": "sos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "é"
+  },
+  {
+   "id": "0c50e88617",
+   "es": "es / sos (con você)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "é"
+  },
+  {
+   "id": "0710ec7b46",
+   "es": "eres",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "é"
+  },
+  {
+   "id": "a469e055dc",
+   "es": "Ella es mi amiga.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ela é minha amiga."
+  },
+  {
+   "id": "022f7e9f9b",
+   "es": "tú",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "você"
+  },
+  {
+   "id": "3365689e22",
+   "es": "usted",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "você"
+  },
+  {
+   "id": "d6c1aaf965",
+   "es": "vos",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "você"
+  },
+  {
+   "id": "018576b803",
+   "es": "él",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ele"
+  },
+  {
+   "id": "3e8c2142da",
+   "es": "Él es Pedro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ele é o Pedro."
+  },
+  {
+   "id": "fb2cb45b6b",
+   "es": "ella",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ela"
+  },
+  {
+   "id": "5ca941b231",
+   "es": "Ella es de São Paulo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ela é de São Paulo."
+  },
+  {
+   "id": "b45513fe30",
+   "es": "estudiante",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "estudante"
+  },
+  {
+   "id": "86871caec2",
+   "es": "Soy estudiante.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Eu sou estudante."
+  },
+  {
+   "id": "48a8d9ca65",
+   "es": "profesor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "professor"
+  },
+  {
+   "id": "5db9e8bf9e",
+   "es": "Él es profesor.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ele é professor."
+  },
+  {
+   "id": "53004f05db",
+   "es": "profesora",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "professora"
+  },
+  {
+   "id": "a29bb351ab",
+   "es": "amigo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "amigo"
+  },
+  {
+   "id": "5e6ec12fa4",
+   "es": "Lucas es mi amigo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O Lucas é meu amigo."
+  },
+  {
+   "id": "d0711972e2",
+   "es": "amiga",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "amiga"
+  },
+  {
+   "id": "b94a8afbde",
+   "es": "Carla es mi amiga.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "A Carla é minha amiga."
+  },
+  {
+   "id": "f4d1b9db88",
+   "es": "brasileño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "brasileiro"
+  },
+  {
+   "id": "e211bc1bea",
+   "es": "Pedro es brasileño.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "O Pedro é brasileiro."
+  },
+  {
+   "id": "18777e1f03",
+   "es": "brasileña",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "brasileira"
+  },
+  {
+   "id": "c886da73af",
+   "es": "Júlia es brasileña.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "A Júlia é brasileira."
+  },
+  {
+   "id": "7ad2d966d1",
+   "es": "argentino",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "argentino"
+  },
+  {
+   "id": "6e663ecf1b",
+   "es": "Soy argentino.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Eu sou argentino."
+  },
+  {
+   "id": "3a73954246",
+   "es": "argentina",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "argentina"
+  },
+  {
+   "id": "87f859e977",
+   "es": "Ella es argentina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ela é argentina."
+  },
+  {
+   "id": "0c7ab686d8",
+   "es": "español",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "espanhol"
+  },
+  {
+   "id": "89c5a646ec",
+   "es": "Pablo es español.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "O Pablo é espanhol."
+  },
+  {
+   "id": "36ba17ceca",
+   "es": "¿de dónde eres?",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "de onde você é?"
+  },
+  {
+   "id": "2a596d5318",
+   "es": "¿de dónde sos?",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "de onde você é?"
+  },
+  {
+   "id": "852bb359d5",
+   "es": "¡Hola! ¿De dónde eres?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Oi! De onde você é?"
+  },
+  {
+   "id": "19e979bb4f",
+   "es": "soy de",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "sou de"
+  },
+  {
+   "id": "d05d0dda5d",
+   "es": "Soy de Buenos Aires.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Sou de Buenos Aires."
+  },
+  {
+   "id": "f5780c45ea",
+   "es": "Eu sou…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9f9da4b120",
+   "es": "Decir quién eres con sou.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d7e007ca42",
+   "es": "Sou es «soy». En Brasil se dice mucho eu sou + nombre, y es común poner el artículo antes del nombre: eu sou o Lucas, eu sou a Ana.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4fe0ebc0c7",
+   "es": "Dices quién eres con eu sou.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "22a758fba2",
+   "es": "Dices a qué te dedicas: estudante, professor, professora.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e2634cc0ae",
+   "es": "¿Qué significa «sou»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bb6bd782ba",
+   "es": "¿Qué significa «estudante»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "30c64f6af3",
+   "es": "Con eu (yo) el verbo ser es sou.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sou"
+  },
+  {
+   "id": "5f7cf57334",
+   "es": "Para una mujer: professora, con -a. Se escribe con doble s.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "professora"
+  },
+  {
+   "id": "bb03e04d5d",
+   "es": "Professor se escribe con doble s.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ele é professor."
+  },
+  {
+   "id": "ced36eb8d3",
+   "es": "Você, ele, ela",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a1ca76d684",
+   "es": "Hablar de ti y de otras personas con é.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d13b9c4e3b",
+   "es": "Você es «tú» y se conjuga como ele (él) y ela (ella): você é, ele é, ela é. Tu existe, pero en gran parte de Brasil se usa você.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cab7a19aab",
+   "es": "¿Tú eres Pedro?",
+   "kinds": [
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Você é o Pedro?"
+  },
+  {
+   "id": "ad34bec822",
+   "es": "Usas é con você, ele y ela.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a3cac68796",
+   "es": "Tratas a la gente de você.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bd27344c2c",
+   "es": "¿Qué significa «você»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c64f09bd1d",
+   "es": "¿Qué significa «ela»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1cc3b9be29",
+   "es": "Con você el verbo es é, igual que con ele y ela. E sin tilde significa «y».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "é"
+  },
+  {
+   "id": "9e9ea1d6bb",
+   "es": "Não sou…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "69b86b5580",
+   "es": "Negar y preguntar con ser.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a0b3e85621",
+   "es": "Para negar, não va antes del verbo: não sou, não é. En Brasil también se escucha mucho el não repetido al final: não sou não.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "8d71ac168d",
+   "es": "¿Eres profesor? — No, no soy profesor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Você é professor? — Não, não sou professor."
+  },
+  {
+   "id": "2d30895bcb",
+   "es": "Él no es mi amigo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ele não é meu amigo."
+  },
+  {
+   "id": "6793603a65",
+   "es": "Niegas con não antes del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d54953b33d",
+   "es": "Preguntas con la misma oración y entonación de pregunta.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "476068497f",
+   "es": "Él no es profesor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ele não é professor."
+  },
+  {
+   "id": "31d48932f2",
+   "es": "En portugués es não, con ~ y sonido nasal; no es la palabra en español.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "não"
+  },
+  {
+   "id": "fbb44c9db7",
+   "es": "¿Qué significa «ele não é»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8da0db8f70",
+   "es": "él no es",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "ele não é"
+  },
+  {
+   "id": "b38c99caeb",
+   "es": "ella es",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7459d60ef0",
+   "es": "tú eres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b6ee3126e4",
+   "es": "yo no soy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "beb5fdfca4",
+   "es": "¿Eres profesor? (Responde que no.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você é professor?"
+  },
+  {
+   "id": "a4db413631",
+   "es": "No soy profesora.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Não sou professora."
+  },
+  {
+   "id": "aaa94d3efe",
+   "es": "Ella no es estudiante.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ela não é estudante."
+  },
+  {
+   "id": "d453166e4e",
+   "es": "Nacionalidades",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "56448e9554",
+   "es": "Decir tu nacionalidad con la terminación correcta.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b3e6e5dd6b",
+   "es": "Como en español, muchas nacionalidades cambian -o / -a: brasileiro / brasileira, argentino / argentina. Español es espanhol (nh suena como «ñ»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a040f1f4b4",
+   "es": "Dices tu nacionalidad con sou + nacionalidad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e691b600de",
+   "es": "Cambias -o por -a para una mujer.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cdd11c8da4",
+   "es": "¿Qué significa «espanhol»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c282145f59",
+   "es": "Júlia es mujer: brasileira, con -a.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "brasileira"
+  },
+  {
+   "id": "806a35516d",
+   "es": "Soy español.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Sou espanhol."
+  },
+  {
+   "id": "4d07ccaad3",
+   "es": "De onde você é?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f2b6954b06",
+   "es": "Preguntar y decir de dónde eres.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "cca2a14cca",
+   "es": "De onde você é? es «¿de dónde eres?». Se responde sou de + ciudad o país: sou de Rosario, sou da Argentina (de + a = da).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9047ffcb58",
+   "es": "¿De dónde eres?",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "De onde você é?"
+  },
+  {
+   "id": "7b59034ae5",
+   "es": "Soy de Argentina.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Sou da Argentina."
+  },
+  {
+   "id": "7a3dbaee94",
+   "es": "de + a = da",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "Sou da Argentina."
+  },
+  {
+   "id": "325e8682e2",
+   "es": "Preguntas de dónde es alguien con de onde você é?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "101b5e5966",
+   "es": "Respondes con sou de + ciudad.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5a18b0d2d5",
+   "es": "¿Qué significa «de onde você é?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "69360e5679",
+   "es": "Antes de un país con artículo femenino, de + a = da: sou da Argentina. Con ciudades, sou de.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "da"
+  },
+  {
+   "id": "0720a9f241",
+   "es": "¡Hola! ¿De dónde eres? (Responde que eres de Córdoba.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Oi! De onde você é?"
+  },
+  {
+   "id": "eee9a6695a",
+   "es": "Preséntate",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "267e9d1929",
+   "es": "Preséntate en portugués (con datos reales o inventados): saluda, di tu nombre, de dónde eres y qué eres (estudiante, profesor…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "2a65da8180",
+   "es": "Dices tu nombre (meu nome é…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9d63e1477b",
+   "es": "Dices de dónde eres (sou de…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "713aac97b9",
+   "es": "Escribes al menos 3 oraciones",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "c44fcadcbe",
+   "es": "Cada oración empieza con mayúscula",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ff2c119731",
+   "es": "Terminas con punto, signo de exclamación o de pregunta",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "2c9a31fc7f",
+   "es": "Saludo al principio.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "aeb73537a7",
+   "es": "Uso sou para decir de dónde soy y qué soy.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

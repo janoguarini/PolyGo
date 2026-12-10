@@ -488,3 +488,31 @@ que fr-from-en y fr-from-pt) con la capa de apoyo traducida del **español** al 
 - Visto en el francés desde español (en producción, sin tocar): a2-u06 (40d923776a) «Ça te dit de
   aller au cinéma?» sin elisión (debería ser *d’aller*); a2-u12 (f1327ae3eb) la pista pide responder
   «de acuerdo con él o ella» a «Tu es d’accord avec moi?»; a2-u12 (b3c7c5d130) «dá» por «da».
+
+### Portugués de Brasil para italohablantes (pt-from-it)
+
+Estado (2026-12-10): **listo en local**, oculto. El portugués de Brasil de siempre (desde español, el
+mismo origen que pt-from-en y pt-from-fr) con la capa de apoyo traducida del **español** al italiano.
+
+- Clave `pt-it`, espacio de ids `pti`; consignas en italiano («Traduci in portoghese», «Rispondi in
+  portoghese»); restos del español: signos y palabras que no son ni portuguesas ni italianas.
+- Catálogo `content/from-en/catalog/pt-it/` (7.144 textos) y traducciones `content/from-en/pt-it/`,
+  según `content/from-en/BRIEF_PT_IT.md` (você = «tu» con el verbo en 3.ª persona, como un «Lei»
+  informal; *a gente* = «noi»; ser/estar; perfeito donde el italiano usa el passato prossimo;
+  compuestos siempre con *ter*; futuro de subjuntivo; *acho que* + indicativo; falsos amigos:
+  *esquisito*, *quarto*, *pais*, *salsa*, *propina*, *demitir*, *farei* = «farò»…).
+- Alta: `supabase/migrations/20270330120000_pt_from_it_course.sql` (prefijo pti, posición 32; requiere
+  20270329120000). Carga: `20270330120100_pt_from_it.sql` (40 unidades · 460 lecciones · 681 palabras
+  · 3.866 ejercicios, sin publicar). Publicación: `supabase/pending/20270330120200_publish_pt_from_it.sql`.
+- Ranked: `content/ranked-bank/pt/support-it.ts` (938 textos); carga
+  `supabase/pending/20270330120300_ranked_bank_pt_it.sql` (el banco entero: reemplaza a 20270329120300).
+- App: `pt-from-it` oculto en shared/courses.ts (posición 32); escritura en
+  `content/from-en/generated/writing-pt-it.ts` (35 tareas); nivelación `pt-it`.
+- Para la revisión nativa: *oi* = «ciao (per salutare)» y *tchau* = «ciao (per congedarsi)» (ambas
+  aceptan «ciao»); *a chefe* = «la responsabile»; frases con «(lei)» o «(parlando di una donna)» donde
+  «Lei» al inicio se leería formal; «(con a gente)» y «(perfeito composto)» donde hacen falta.
+- Visto en el portugués desde español (en producción, sin tocar): unos 30 ejercicios de traducción
+  dicen «Responde…» pero la respuesta es sólo la pregunta (a1-u06 4b0f7c38de y otros, listados en las
+  `notes`); a1-u16 7c30a24516 «pasar» es distractor y a la vez respuesta aceptada de *passear*; a2-u04
+  e3df42e7a7 «acostumbro» (presente) aceptado para *costumava*; a2-u01/a2-u02 nombran a «Márcio» y
+  «Rodrigo» pero los textos no; b1-u08 e6cbed552a pide «ustedes» con «para a gente».

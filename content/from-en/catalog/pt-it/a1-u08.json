@@ -1,0 +1,947 @@
+{
+ "unit": "a1-u08",
+ "level": "A1",
+ "titleTarget": "A rotina",
+ "strings": [
+  {
+   "id": "736dd50fb1",
+   "es": "La rutina",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "A rotina"
+  },
+  {
+   "id": "6eacc14fe5",
+   "es": "Contar tu día: despertarte, trabajar o estudiar, almorzar y cenar, con verbos en -ar, -er e -ir.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "b27f305e39",
+   "es": "Puedes contar qué haces en un día normal con verbos en presente (falo, escrevo, durmo) y decir dónde vives con moro em.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "60302ba0c2",
+   "es": "Presente: -ar, -er, -ir",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "22cc5e5c8a",
+   "es": "Con eu casi todos los verbos terminan en -o: falo, escrevo, durmo. Con você, ele y ela, en -a (los de -ar) o en -e (los de -er e -ir): fala, escreve, dorme. En Brasil «tú» casi no se usa: se dice você con el verbo como ele.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "2821dc33cb",
+   "es": "Yo hablo portugués.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu falo português."
+  },
+  {
+   "id": "f126859a53",
+   "es": "¿Tú hablas español?",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Você fala espanhol?"
+  },
+  {
+   "id": "7c1e80c23e",
+   "es": "Vivo en San Pablo.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu moro em São Paulo."
+  },
+  {
+   "id": "01e706454c",
+   "es": "me despierto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "acordo"
+  },
+  {
+   "id": "d7352e07b7",
+   "es": "Me despierto a las siete.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Eu acordo às sete."
+  },
+  {
+   "id": "40a8d2668d",
+   "es": "tomo el desayuno",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "tomo café da manhã"
+  },
+  {
+   "id": "74d2a1203d",
+   "es": "Tomo el desayuno en casa.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Tomo café da manhã em casa."
+  },
+  {
+   "id": "de374ba9e7",
+   "es": "Almuerzo al mediodía.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Almoço ao meio-dia."
+  },
+  {
+   "id": "d527e39d2c",
+   "es": "ceno",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "janto"
+  },
+  {
+   "id": "e69032dbe0",
+   "es": "Ceno en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Janto em casa."
+  },
+  {
+   "id": "208b49bfd4",
+   "es": "por la mañana",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "de manhã"
+  },
+  {
+   "id": "d44715280d",
+   "es": "de mañana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "de manhã"
+  },
+  {
+   "id": "b9c28a8ef5",
+   "es": "a la mañana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "de manhã"
+  },
+  {
+   "id": "2c75787a4c",
+   "es": "A la mañana tomo café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "De manhã eu tomo café."
+  },
+  {
+   "id": "17e8703178",
+   "es": "por la noche",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "à noite"
+  },
+  {
+   "id": "67af79456a",
+   "es": "de noche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "à noite"
+  },
+  {
+   "id": "ff7ac10e3e",
+   "es": "a la noche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "à noite"
+  },
+  {
+   "id": "172def95a4",
+   "es": "Por la noche leo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "À noite eu leio."
+  },
+  {
+   "id": "a918a975a1",
+   "es": "hablo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "falo"
+  },
+  {
+   "id": "abc1d0b6db",
+   "es": "Hablo portugués y español.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Falo português e espanhol."
+  },
+  {
+   "id": "5b911b4c7f",
+   "es": "habla / hablas (con você)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "fala"
+  },
+  {
+   "id": "c216485ce8",
+   "es": "habla",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fala"
+  },
+  {
+   "id": "c155b471e0",
+   "es": "hablás",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fala"
+  },
+  {
+   "id": "729a62a244",
+   "es": "habla / hablás (con você)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fala"
+  },
+  {
+   "id": "a3dd29ba23",
+   "es": "hablas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fala"
+  },
+  {
+   "id": "8535e86c81",
+   "es": "leo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "leio"
+  },
+  {
+   "id": "b81bd196e6",
+   "es": "Por la noche leo un libro.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "À noite eu leio um livro."
+  },
+  {
+   "id": "ea6750e4e9",
+   "es": "escribo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "escrevo"
+  },
+  {
+   "id": "25b516d840",
+   "es": "Escribo con el bolígrafo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Escrevo com a caneta."
+  },
+  {
+   "id": "1cd38de695",
+   "es": "duermo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "durmo"
+  },
+  {
+   "id": "c2543b78a9",
+   "es": "Duermo ocho horas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Durmo oito horas."
+  },
+  {
+   "id": "96c39f73a9",
+   "es": "trabajo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "trabalho"
+  },
+  {
+   "id": "efaa0cd1de",
+   "es": "Trabajo en casa.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Trabalho em casa."
+  },
+  {
+   "id": "4274e500a4",
+   "es": "estudio",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "estudo"
+  },
+  {
+   "id": "f4a695d743",
+   "es": "Estudio portugués todos los días.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Estudo português todo dia."
+  },
+  {
+   "id": "85eb964c72",
+   "es": "vivo (en un lugar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "moro"
+  },
+  {
+   "id": "69337578b2",
+   "es": "vivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "moro"
+  },
+  {
+   "id": "a150bc2343",
+   "es": "Vivo en Buenos Aires.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eu moro em Buenos Aires."
+  },
+  {
+   "id": "632781de4b",
+   "es": "miro (la tele)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "assisto"
+  },
+  {
+   "id": "e402bd4f0a",
+   "es": "miro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "assisto"
+  },
+  {
+   "id": "61b77e4728",
+   "es": "veo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "assisto"
+  },
+  {
+   "id": "5bc54bcf9e",
+   "es": "Por la noche miro la tele.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "À noite eu assisto TV."
+  },
+  {
+   "id": "d1b6e00f8d",
+   "es": "en casa",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "em casa"
+  },
+  {
+   "id": "6df536c8f6",
+   "es": "todos los días",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "todo dia"
+  },
+  {
+   "id": "75622e7e4d",
+   "es": "cada día",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "todo dia"
+  },
+  {
+   "id": "c2cd01eb2b",
+   "es": "Estudio todos los días.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Estudo todo dia."
+  },
+  {
+   "id": "8d6b69638b",
+   "es": "siempre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sempre"
+  },
+  {
+   "id": "b24be5f34b",
+   "es": "Siempre tomo el desayuno.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sempre tomo café da manhã."
+  },
+  {
+   "id": "e73c8c4f3a",
+   "es": "después",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "depois"
+  },
+  {
+   "id": "5ac675ba63",
+   "es": "luego",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "depois"
+  },
+  {
+   "id": "3779e599e7",
+   "es": "Almuerzo y después trabajo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Almoço e depois trabalho."
+  },
+  {
+   "id": "3af8b4cc1e",
+   "es": "Acordo e tomo café",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6748ff21ad",
+   "es": "Contar cómo empieza tu día.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fee575c7bb",
+   "es": "Acordo es «me despierto», sin pronombre reflexivo. Desayunar se dice tomar café da manhã: eu tomo café da manhã. De manhã es «por la mañana».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d8b9a757de",
+   "es": "A la mañana tomo el desayuno en casa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "De manhã tomo café da manhã em casa."
+  },
+  {
+   "id": "d65a594a5b",
+   "es": "Dices que te despiertas con acordo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a498247c90",
+   "es": "Dices que desayunas con tomo café da manhã.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fefefb80cd",
+   "es": "¿Qué significa «acordo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ca607a32d5",
+   "es": "Acordo es «me despierto»; «estar de acuerdo» es concordar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "acordo"
+  },
+  {
+   "id": "b610890796",
+   "es": "¿Qué significa «de manhã»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ece571f852",
+   "es": "A la mañana tomo el desayuno.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "De manhã eu tomo café da manhã."
+  },
+  {
+   "id": "f68d492cd0",
+   "es": "A la mañana me despierto y tomo el desayuno.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "De manhã eu acordo e tomo café da manhã."
+  },
+  {
+   "id": "bd56f25ebb",
+   "es": "Me despierto por la mañana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Acordo de manhã."
+  },
+  {
+   "id": "eb8193985d",
+   "es": "Falo, escrevo, durmo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cb5fa8b848",
+   "es": "Usar verbos en -ar, -er e -ir con eu.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0198220ae7",
+   "es": "Los verbos terminan en -ar (falar), -er (escrever, ler) o -ir (dormir). Con eu terminan en -o: falo, escrevo, durmo. Ler («leer») es irregular: eu leio.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5a17188ceb",
+   "es": "Hablo portugués.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Falo português."
+  },
+  {
+   "id": "fe2302f34a",
+   "es": "Por la noche leo y después duermo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "À noite eu leio e depois durmo."
+  },
+  {
+   "id": "a3a5966979",
+   "es": "Conjugas verbos en -ar, -er e -ir con eu.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b577747aeb",
+   "es": "Dices qué haces por la noche.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "779e5f3984",
+   "es": "¿Qué significa «leio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0d2a4bfcbb",
+   "es": "¿Qué significa «escrevo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0542ef3988",
+   "es": "Yo hablo español.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu falo espanhol."
+  },
+  {
+   "id": "c40af93d00",
+   "es": "Con eu el verbo termina en -o: falo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "falo"
+  },
+  {
+   "id": "d877fb1c4e",
+   "es": "Você fala…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "558a0df143",
+   "es": "Conjugar con você, ele y ela.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "74c6c957e8",
+   "es": "Con você, ele y ela el verbo termina en -a en los verbos de -ar (fala) y en -e en los demás (escreve, dorme). En Brasil a un amigo también se le dice você.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ba0b426bc8",
+   "es": "Ella habla muy bien.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ela fala muito bem."
+  },
+  {
+   "id": "5fcc70004a",
+   "es": "Preguntas con você fala…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ee925f4e9c",
+   "es": "Hablas de otra persona con ele / ela fala.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a6b99a39ce",
+   "es": "¿Qué significa «falo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2a0b566d22",
+   "es": "¿Qué significa «fala»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4bf460859b",
+   "es": "¿Tú hablas portugués?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você fala português?"
+  },
+  {
+   "id": "301749b0eb",
+   "es": "Con você el verbo va como con ele: fala.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fala"
+  },
+  {
+   "id": "01b18e03fe",
+   "es": "Él habla portugués y español.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ele fala português e espanhol."
+  },
+  {
+   "id": "7bfaaadc48",
+   "es": "¿Hablas portugués? (Responde que sí, que hablas portugués.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você fala português?"
+  },
+  {
+   "id": "87da6bcbc8",
+   "es": "Ella habla español.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ela fala espanhol."
+  },
+  {
+   "id": "acb6a78a38",
+   "es": "Trabalho e estudo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9be80279ab",
+   "es": "Decir qué haces durante el día y dónde vives.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7977e0c912",
+   "es": "Trabalho es «trabajo» y estudo «estudio». Para decir dónde vives se usa morar: eu moro em Buenos Aires. Almoço es «almuerzo» y janto «ceno».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3ad50a18be",
+   "es": "Dices si trabajas o estudias.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "24fb120ee2",
+   "es": "Dices dónde vives con moro em.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ac198917ad",
+   "es": "¿Qué significa «moro»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "377348af99",
+   "es": "¿Qué significa «janto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "57915550a2",
+   "es": "Para decir dónde vives se usa morar: eu moro em…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "moro"
+  },
+  {
+   "id": "7e5be50c52",
+   "es": "¿Dónde vives? (Responde que vives en Buenos Aires.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Onde você mora?"
+  },
+  {
+   "id": "3a44409786",
+   "es": "Todo dia",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fcad55689e",
+   "es": "Contar tu rutina en orden.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8a91db56bb",
+   "es": "Todo dia es «todos los días»; sempre, «siempre»; depois, «después». Ojo con assistir: assisto TV es «miro la tele», no «asisto».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "812bd30374",
+   "es": "Ceno y después miro la tele.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Janto e depois assisto TV."
+  },
+  {
+   "id": "ea10e2d274",
+   "es": "Cuentas tu rutina con todo dia y depois.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c6a90b09dc",
+   "es": "Sabes que assistir TV es mirar la tele.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d82f866817",
+   "es": "¿Qué significa «todo dia»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3441bbcbb4",
+   "es": "¿Qué significa «assisto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c2c38eeb35",
+   "es": "asisto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8a806cc0f0",
+   "es": "ayudo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d05d02df7d",
+   "es": "Falso amigo: assistir TV es mirar la tele.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "assisto"
+  },
+  {
+   "id": "d850a8d528",
+   "es": "Tu rutina",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "255892c634",
+   "es": "Cuenta un día normal tuyo: a qué hora te despiertas, qué haces por la mañana y por la noche.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "64281d7b66",
+   "es": "Usas al menos un verbo de la rutina (acordo, trabalho, estudo, janto…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f0a5937421",
+   "es": "Dices cuándo (de manhã, à noite, todo dia…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3165fa1306",
+   "es": "Uso verbos en presente con eu (-o).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "91d9bd23c4",
+   "es": "Ordeno el día: de manhã, depois, à noite.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

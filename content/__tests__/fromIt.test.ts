@@ -5,6 +5,7 @@ import { ALL_COURSES, COURSES, courseLanguageConfig } from '../../shared/courses
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { ES_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-es-it';
 import { FR_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-fr-it';
+import { PT_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-pt-it';
 import { contentLanguage, courseSpec, type CourseKey } from '../from-en/namespaces';
 import { targetSource } from '../from-en/sources';
 import { RANKED_BANK_SOURCES } from '../ranked-bank';
@@ -37,6 +38,13 @@ const CASES: {
     name: 'francese',
     migration: '20270329120100_fr_from_it.sql',
     writing: FR_FROM_IT_WRITING_TASKS,
+  },
+  {
+    key: 'pt-it',
+    units: 40,
+    name: 'portoghese',
+    migration: '20270330120100_pt_from_it.sql',
+    writing: PT_FROM_IT_WRITING_TASKS,
   },
 ];
 

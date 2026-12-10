@@ -1,0 +1,1424 @@
+{
+ "unit": "a1-u14",
+ "level": "A1",
+ "titleTarget": "Como você está?",
+ "strings": [
+  {
+   "id": "1649ae59da",
+   "es": "¿Cómo estás? Estados y descripciones",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Como você está?"
+  },
+  {
+   "id": "d5d199c90a",
+   "es": "Estar para cómo estás ahora, estar com fome / sede, ser para describir, la concordancia de los adjetivos y el falso amigo chato.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "79708f966e",
+   "es": "Puedes decir cómo estás (estou cansado, estou com fome), describir personas y cosas con ser y elegir entre ser y estar.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "af9cb43920",
+   "es": "Ser y estar · estar com · concordancia",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "3e5944998b",
+   "es": "Ser describe cómo es algo o alguien: ele é alto, a casa é grande. Estar dice cómo está ahora: estou cansado, ela está triste. «Tener hambre / sed» se dice estar com: estou com fome, estou com sede. Los adjetivos concuerdan: cansado, cansada, cansados, cansadas.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "abe253f394",
+   "es": "Él es alto y simpático.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ele é alto e simpático."
+  },
+  {
+   "id": "e605201632",
+   "es": "Hoy estoy cansada.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Hoje eu estou cansada."
+  },
+  {
+   "id": "4407f15dc8",
+   "es": "¿Tienes hambre?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Você está com fome?"
+  },
+  {
+   "id": "44ceae1acc",
+   "es": "estoy",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "estou"
+  },
+  {
+   "id": "2dff4688ec",
+   "es": "cansado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cansado"
+  },
+  {
+   "id": "6f35ac9efa",
+   "es": "cansada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cansado"
+  },
+  {
+   "id": "3da1c217de",
+   "es": "Estoy muy cansado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estou muito cansado."
+  },
+  {
+   "id": "9f1bd57ca8",
+   "es": "feliz",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "feliz"
+  },
+  {
+   "id": "c3d055d311",
+   "es": "Hoy estoy feliz.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Hoje eu estou feliz."
+  },
+  {
+   "id": "a3a9ad788c",
+   "es": "triste",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "triste"
+  },
+  {
+   "id": "d48b53fac8",
+   "es": "Ella está triste hoy.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ela está triste hoje."
+  },
+  {
+   "id": "853e5a6623",
+   "es": "con hambre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "com fome"
+  },
+  {
+   "id": "890bb914fd",
+   "es": "tener hambre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "com fome"
+  },
+  {
+   "id": "71813657b5",
+   "es": "Tengo hambre.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Estou com fome."
+  },
+  {
+   "id": "70901576e6",
+   "es": "con sed",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "com sede"
+  },
+  {
+   "id": "d865191c4c",
+   "es": "tener sed",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "com sede"
+  },
+  {
+   "id": "631acdfc85",
+   "es": "¿Tienes sed?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Você está com sede?"
+  },
+  {
+   "id": "175d374a1e",
+   "es": "alto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.cue"
+   ],
+   "target": "alto"
+  },
+  {
+   "id": "478cc1059b",
+   "es": "alta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "alto"
+  },
+  {
+   "id": "d6f7133401",
+   "es": "bajo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "baixo"
+  },
+  {
+   "id": "4666d539e3",
+   "es": "baja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "baixo"
+  },
+  {
+   "id": "9e8fdeeb98",
+   "es": "petiso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "baixo"
+  },
+  {
+   "id": "9f769e2896",
+   "es": "Mi abuela es baja.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A minha avó é baixa."
+  },
+  {
+   "id": "6bab3007f5",
+   "es": "linda",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bonito"
+  },
+  {
+   "id": "0e19bd1726",
+   "es": "bonito",
+   "kinds": [
+    "word.accepted",
+    "exercise.cue"
+   ],
+   "target": "bonito"
+  },
+  {
+   "id": "d3ef6182c9",
+   "es": "bonita",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bonito"
+  },
+  {
+   "id": "86122e8fb5",
+   "es": "La playa es muy linda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A praia é muito bonita."
+  },
+  {
+   "id": "5c99bb811c",
+   "es": "feo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "feio"
+  },
+  {
+   "id": "8697769c71",
+   "es": "fea",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "feio"
+  },
+  {
+   "id": "7f4ffcf760",
+   "es": "El sillón es feo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O sofá é feio."
+  },
+  {
+   "id": "b838a0e8d8",
+   "es": "nuevo / joven",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "novo"
+  },
+  {
+   "id": "238b4429a6",
+   "es": "nuevo",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "novo"
+  },
+  {
+   "id": "dda7c10869",
+   "es": "nueva",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "novo"
+  },
+  {
+   "id": "977a5d6fec",
+   "es": "joven",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "novo"
+  },
+  {
+   "id": "3793b03169",
+   "es": "Mi celular es nuevo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "O meu celular é novo."
+  },
+  {
+   "id": "b3d59a6fe4",
+   "es": "viejo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "velho"
+  },
+  {
+   "id": "29124d08ab",
+   "es": "vieja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "velho"
+  },
+  {
+   "id": "693408088f",
+   "es": "El libro es muy viejo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O livro é muito velho."
+  },
+  {
+   "id": "dbd1c1170f",
+   "es": "chico / pequeño",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "pequeno"
+  },
+  {
+   "id": "8d34b7b6ce",
+   "es": "pequeño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pequeno"
+  },
+  {
+   "id": "057bb44c9d",
+   "es": "chica",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pequeno"
+  },
+  {
+   "id": "91b00b35a1",
+   "es": "pequeña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pequeno"
+  },
+  {
+   "id": "9e55c1e5f9",
+   "es": "El dormitorio es chico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O quarto é pequeno."
+  },
+  {
+   "id": "eb915cdc9a",
+   "es": "La ciudad es grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A cidade é grande."
+  },
+  {
+   "id": "684c951681",
+   "es": "aburrido / pesado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "chato"
+  },
+  {
+   "id": "bbca7cb490",
+   "es": "aburrido",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "chato"
+  },
+  {
+   "id": "b3fa51c144",
+   "es": "pesado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "chato"
+  },
+  {
+   "id": "2347ccc445",
+   "es": "aburrida",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "chato"
+  },
+  {
+   "id": "6fc5fa99f5",
+   "es": "pesada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "chato"
+  },
+  {
+   "id": "ab141521a6",
+   "es": "La película es muy aburrida.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O filme é muito chato."
+  },
+  {
+   "id": "0db9df7d8e",
+   "es": "pero",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mas"
+  },
+  {
+   "id": "96e9d3094c",
+   "es": "Es alto, pero es tímido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ele é alto, mas é tímido."
+  },
+  {
+   "id": "a2c68ebf6e",
+   "es": "poca",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pouco"
+  },
+  {
+   "id": "60a98e136f",
+   "es": "Él habla poco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ele fala pouco."
+  },
+  {
+   "id": "4308c67ef0",
+   "es": "Estou cansado",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e64cd21e5a",
+   "es": "Decir cómo estás ahora con estar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "17d81f3264",
+   "es": "Estar dice cómo está alguien ahora: eu estou, você / ele / ela está. El adjetivo cambia con la persona: ele está cansado, ela está cansada.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4c0f2fcd47",
+   "es": "Hoy estoy cansado.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Hoje eu estou cansado."
+  },
+  {
+   "id": "b051421853",
+   "es": "Ella está muy feliz.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ela está muito feliz."
+  },
+  {
+   "id": "ba3c7e8a84",
+   "es": "Dices cómo estás con estou.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ea230ce3f5",
+   "es": "Haces concordar el adjetivo: cansado, cansada.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "09379c49dc",
+   "es": "¿Qué significa «estou»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "504f068d71",
+   "es": "Cómo estás ahora: estar → eu estou.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "estou"
+  },
+  {
+   "id": "0ee2192c76",
+   "es": "Ana está muy cansada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A Ana está muito cansada."
+  },
+  {
+   "id": "3179890dc2",
+   "es": "Ana es mujer: cansada.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cansada"
+  },
+  {
+   "id": "c08de01080",
+   "es": "¿Estás cansado hoy?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você está cansado hoje?"
+  },
+  {
+   "id": "df6fba2df1",
+   "es": "¿Todo bien? ¿Estás cansado? (Responde que no, que estás feliz.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tudo bem? Você está cansado?"
+  },
+  {
+   "id": "959effa2a2",
+   "es": "Estoy muy cansada.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Estou muito cansada."
+  },
+  {
+   "id": "e943aaca94",
+   "es": "Estou com fome",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1858abbe78",
+   "es": "Decir que tienes hambre o sed.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6b92919ecb",
+   "es": "«Tengo hambre» no se dice con ter: se dice estou com fome («estoy con hambre»). Igual con la sed: estou com sede.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f3f2aefea6",
+   "es": "Tengo hambre. Quiero comer.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estou com fome. Quero comer."
+  },
+  {
+   "id": "c39f1b776c",
+   "es": "Dices que tienes hambre: estou com fome.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b071d1b0bf",
+   "es": "Dices que tienes sed: estou com sede.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "25d60b61ac",
+   "es": "¿Qué significa «com fome»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "36665c3133",
+   "es": "con frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ca5100eee2",
+   "es": "Tengo sed.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu estou com sede."
+  },
+  {
+   "id": "6a6d983893",
+   "es": "«Tener sed» se dice estar com sede.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "com"
+  },
+  {
+   "id": "96b694fb8a",
+   "es": "Con você: está com fome.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "está"
+  },
+  {
+   "id": "bd199dd14a",
+   "es": "Marina llama a su mamá por la noche.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a1-u14-ligacao"
+  },
+  {
+   "id": "bc70c6f674",
+   "es": "Mãe",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a1-u14-ligacao"
+  },
+  {
+   "id": "5c9ebdaf3c",
+   "es": "Marina",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a1-u14-ligacao"
+  },
+  {
+   "id": "f49146d464",
+   "es": "¿Cómo está Marina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u14-ligacao"
+  },
+  {
+   "id": "e1109b1758",
+   "es": "Muy cansada",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u14-ligacao"
+  },
+  {
+   "id": "fba19064d8",
+   "es": "Muy feliz",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1261e3bad2",
+   "es": "Triste",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b9291bf228",
+   "es": "Con hambre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e59f0b529f",
+   "es": "Marina dice: «estou muito cansada».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u14-ligacao"
+  },
+  {
+   "id": "ca37377967",
+   "es": "¿Qué va a hacer Marina?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u14-ligacao"
+  },
+  {
+   "id": "c79c556543",
+   "es": "Tomar agua y dormir",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u14-ligacao"
+  },
+  {
+   "id": "d566b23a85",
+   "es": "Comer algo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "721f3d2989",
+   "es": "Trabajar un poco más",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42b6fec1cd",
+   "es": "Llamar a una amiga",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09ae19091e",
+   "es": "Dice: «estou com sede. Vou tomar água e dormir».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u14-ligacao"
+  },
+  {
+   "id": "a9cd7457e9",
+   "es": "Tengo mucha hambre.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu estou com muita fome."
+  },
+  {
+   "id": "d09e56250b",
+   "es": "¿Tienes hambre? (Responde que no, que tienes sed.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você está com fome?"
+  },
+  {
+   "id": "f81f1103b5",
+   "es": "Alto, baixo, simpático",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "af8e1e9b30",
+   "es": "Describir personas con ser.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e9949e06e5",
+   "es": "Para describir cómo es una persona se usa ser: ele é alto, ela é baixa. Los adjetivos en -o hacen el femenino en -a y el plural con -s: alto, alta, altos, altas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bc4b83318d",
+   "es": "Mis hermanas son bajas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "As minhas irmãs são baixas."
+  },
+  {
+   "id": "8e708be182",
+   "es": "Describes personas con ser.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "44b62160b4",
+   "es": "Haces concordar el adjetivo en género y número.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2b9ce00790",
+   "es": "¿Qué significa «baixo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "637aa0e983",
+   "es": "Mis hermanos son altos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Os meus irmãos são altos."
+  },
+  {
+   "id": "41e8aef5b1",
+   "es": "Os irmãos es masculino plural: altos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "altos"
+  },
+  {
+   "id": "a2a6594bc4",
+   "es": "Ana es linda y simpática.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A Ana é bonita e simpática."
+  },
+  {
+   "id": "fb093806bb",
+   "es": "Pedro es alto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O Pedro é alto."
+  },
+  {
+   "id": "2a696faf13",
+   "es": "Cómo es una persona: ser → é.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "é"
+  },
+  {
+   "id": "d5f1fb4fbf",
+   "es": "Tiago le cuenta a una amiga cómo es su nuevo compañero de apartamento.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a1-u14-colega"
+  },
+  {
+   "id": "7fb13c454b",
+   "es": "¿Cómo es Rafael?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u14-colega"
+  },
+  {
+   "id": "6b7450fbca",
+   "es": "Alto, morocho y muy simpático",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u14-colega"
+  },
+  {
+   "id": "de8139604f",
+   "es": "Bajo y muy simpático",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dccb212f43",
+   "es": "Alto y aburrido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c3f159baa",
+   "es": "Bajo, rubio y serio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "92ed8af71e",
+   "es": "Tiago escribe: «Ele é alto, moreno e muito simpático».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u14-colega"
+  },
+  {
+   "id": "080aaadf9a",
+   "es": "Mi abuela es baja y linda.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A minha avó é baixa e bonita."
+  },
+  {
+   "id": "f0f0a93cdb",
+   "es": "¿Cómo es tu papá? (Responde que es alto.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Como é o seu pai? (alto)"
+  },
+  {
+   "id": "a5f2883048",
+   "es": "Mi hermana es baja.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "A minha irmã é baixa."
+  },
+  {
+   "id": "b1803cfd87",
+   "es": "Novo, velho, chato",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d9e686f881",
+   "es": "Describir cosas y evitar el falso amigo chato.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6376239fcd",
+   "es": "Novo es «nuevo» (y también «joven») y velho, «viejo». Pequeno es «chico». Ojo: chato no es «plano», es «aburrido» o «pesado»: o filme é chato.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "722a566c2f",
+   "es": "¡Qué película aburrida!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Que filme chato!"
+  },
+  {
+   "id": "962c7cf154",
+   "es": "Describes cosas: novo, velho, pequeno, grande.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "373672ca5b",
+   "es": "Sabes que chato es «aburrido».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e478e7f2e8",
+   "es": "¿Qué significa «chato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2f546219e3",
+   "es": "plano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cdf4370f8a",
+   "es": "Falso amigo: chato es «aburrido» o «pesado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "chato"
+  },
+  {
+   "id": "fbbf70e5f3",
+   "es": "¿Qué significa «velho»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "460261f9f8",
+   "es": "¿Qué significa «pequeno»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0246997d68",
+   "es": "La mesa es nueva: ¡es de hoy!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A mesa é nova: é de hoje!"
+  },
+  {
+   "id": "6cd1100596",
+   "es": "Mesa es femenino: nova.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nova"
+  },
+  {
+   "id": "c365edb781",
+   "es": "El dormitorio es muy chico, pero la sala es grande.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O quarto é muito pequeno, mas a sala é grande."
+  },
+  {
+   "id": "027ebd6470",
+   "es": "Un aviso en una cartelera de la facultad.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a1-u14-anuncio"
+  },
+  {
+   "id": "e054f52473",
+   "es": "¿Cómo es el sillón que venden?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u14-anuncio"
+  },
+  {
+   "id": "89fd59aab4",
+   "es": "Viejo, pero lindo y muy grande",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u14-anuncio"
+  },
+  {
+   "id": "6b91fd5682",
+   "es": "Nuevo y chico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7bf83aa6b",
+   "es": "Viejo y feo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "efc0c323e1",
+   "es": "Nuevo y muy caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f5b75cf51a",
+   "es": "El aviso dice: «É velho, mas é bonito e muito grande».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u14-anuncio"
+  },
+  {
+   "id": "339dce8441",
+   "es": "¿Cómo es la mesa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u14-anuncio"
+  },
+  {
+   "id": "567d32ac14",
+   "es": "Nueva y chica",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u14-anuncio"
+  },
+  {
+   "id": "f5d68f502e",
+   "es": "Vieja y grande",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "396ae6b9a0",
+   "es": "Nueva y grande",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a9bd8e2550",
+   "es": "Azul y vieja",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d45eb3bfac",
+   "es": "El aviso dice: «A mesa é nova e pequena».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u14-anuncio"
+  },
+  {
+   "id": "b588ed3218",
+   "es": "¿La película es buena? (Responde que no, que es aburrida.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O filme é bom?"
+  },
+  {
+   "id": "991b0a8974",
+   "es": "Mi celular es viejo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "O meu celular é velho."
+  },
+  {
+   "id": "e09d4b36ed",
+   "es": "Ser ou estar?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "68f24d5d5b",
+   "es": "Elegir entre ser y estar y usar pouco y muito.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3a7258aea5",
+   "es": "Ser: cómo es algo siempre (ele é simpático). Estar: cómo está ahora (hoje ele está triste). Pouco es «poco» y muito, «mucho» o «muy»: ele fala pouco; é muito legal.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "78313e2f60",
+   "es": "Es feliz, pero hoy está triste.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ele é feliz, mas hoje está triste."
+  },
+  {
+   "id": "93a8608ec8",
+   "es": "Rafael habla poco.",
+   "kinds": [
+    "example"
+   ],
+   "target": "O Rafael fala pouco."
+  },
+  {
+   "id": "62feb14bef",
+   "es": "Eliges entre ser y estar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "76be733a0d",
+   "es": "Dices poco o mucho con pouco y muito.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "33bbcf8c36",
+   "es": "Hoy Laura está triste.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hoje a Laura está triste."
+  },
+  {
+   "id": "e39d0c4b9b",
+   "es": "Hoy, ahora: estar → está.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "está"
+  },
+  {
+   "id": "53dc35523d",
+   "es": "Cómo es siempre: ser → é.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "é"
+  },
+  {
+   "id": "db0f3e0f05",
+   "es": "Él habla poco: es muy tímido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ele fala pouco: é muito tímido."
+  },
+  {
+   "id": "f6908c4006",
+   "es": "¿Por qué está triste Rafael hoy?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u14-colega"
+  },
+  {
+   "id": "ea630e29d5",
+   "es": "Porque perdió su equipo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u14-colega"
+  },
+  {
+   "id": "5c937751b6",
+   "es": "Porque está cansado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eae32b95b1",
+   "es": "Porque tiene hambre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ae61ed9db6",
+   "es": "Porque habla poco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "48aefa25f2",
+   "es": "Tiago escribe: «Hoje ele está triste: o time dele perdeu!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u14-colega"
+  },
+  {
+   "id": "47f81097ae",
+   "es": "¿Qué dice Tiago de cómo habla Rafael?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a1-u14-colega"
+  },
+  {
+   "id": "a061df828d",
+   "es": "Que habla poco, pero es simpático",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a1-u14-colega"
+  },
+  {
+   "id": "eeb9a09cc8",
+   "es": "Que habla mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5fb1184a1c",
+   "es": "Que habla poco y es aburrido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0b98f437be",
+   "es": "Que no habla portugués",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "857b4fe8f0",
+   "es": "El mensaje dice: «fala pouco, mas é legal».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a1-u14-colega"
+  },
+  {
+   "id": "6555946314",
+   "es": "Mi casa es chica pero linda.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A minha casa é pequena mas bonita."
+  },
+  {
+   "id": "522fe7b2a8",
+   "es": "¿Cómo estás hoy? (Responde que estás un poco cansado.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Como você está hoje?"
+  },
+  {
+   "id": "3b1309c5f3",
+   "es": "Él es alto, pero hoy está cansado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ele é alto, mas hoje está cansado."
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a1-u14-ligacao": {
+   "setting": "Marina llama a su mamá por la noche.",
+   "lines": [
+    "Mãe: Oi, filha! Tudo bem?",
+    "Marina: Tudo bem, mãe. Mas estou muito cansada.",
+    "Mãe: Você trabalha muito! E você está com fome?",
+    "Marina: Não, estou com sede. Vou tomar água e dormir."
+   ]
+  },
+  "pt.stim.a1-u14-colega": {
+   "setting": "Tiago le cuenta a una amiga cómo es su nuevo compañero de apartamento.",
+   "lines": [
+    "Oi, Laura! O meu colega de apartamento é o Rafael.",
+    "Ele é alto, moreno e muito simpático.",
+    "Ele é estudante de engenharia e fala pouco, mas é legal.",
+    "Hoje ele está triste: o time dele perdeu!"
+   ]
+  },
+  "pt.stim.a1-u14-anuncio": {
+   "setting": "Un aviso en una cartelera de la facultad.",
+   "lines": [
+    "Vendo sofá azul. É velho, mas é bonito e muito grande.",
+    "A mesa é nova e pequena.",
+    "Preço baixo!"
+   ]
+  }
+ }
+}

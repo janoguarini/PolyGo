@@ -1,0 +1,1646 @@
+{
+ "unit": "a2-u05",
+ "level": "A2",
+ "titleTarget": "O que aconteceu?",
+ "strings": [
+  {
+   "id": "05c2086b6e",
+   "es": "¿Qué pasó? Contar un hecho",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "O que aconteceu?"
+  },
+  {
+   "id": "138ad41d56",
+   "es": "Imperfeito para la escena y perfeito para lo que pasó, estava + gerundio, los conectores del relato y el falso amigo perceber.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "530ae672b5",
+   "es": "Puedes contar algo que te pasó: describir la escena, decir qué pasó de repente y ordenar el relato con primeiro, então y no final.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b4a76ce88b",
+   "es": "Imperfeito y perfeito · estava + gerundio",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "e6e46667a3",
+   "es": "En un relato, el imperfeito pinta la escena (estava chovendo, eu estava no ônibus) y el perfeito cuenta lo que pasó (eu caí, perdi o celular). Estar + gerundio en pasado: eu estava andando («estaba caminando»); en Brasil el gerundio termina en -ndo, como en español.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "23961b550a",
+   "es": "Estaba caminando cuando vi el accidente.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu estava andando quando vi o acidente."
+  },
+  {
+   "id": "aa1924d266",
+   "es": "Estaba lloviendo y me caí en la calle.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estava chovendo e eu caí na rua."
+  },
+  {
+   "id": "012faa4ef1",
+   "es": "De repente, el autobús frenó.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "De repente, o ônibus parou."
+  },
+  {
+   "id": "d64e52523f",
+   "es": "pasó / sucedió",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "aconteceu"
+  },
+  {
+   "id": "38300af949",
+   "es": "pasó",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aconteceu"
+  },
+  {
+   "id": "db621eea67",
+   "es": "sucedió",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aconteceu"
+  },
+  {
+   "id": "913b3c94c8",
+   "es": "ocurrió",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "aconteceu"
+  },
+  {
+   "id": "a1711f29bb",
+   "es": "¿Qué pasó?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O que aconteceu?"
+  },
+  {
+   "id": "fe32f47ebc",
+   "es": "estaba",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "estava"
+  },
+  {
+   "id": "6f5f44829a",
+   "es": "Estaba en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu estava em casa."
+  },
+  {
+   "id": "a4dfa7a677",
+   "es": "estaba lloviendo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "estava chovendo"
+  },
+  {
+   "id": "9d355fd60a",
+   "es": "Estaba lloviendo mucho.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Estava chovendo muito."
+  },
+  {
+   "id": "bd831b0636",
+   "es": "mientras",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "enquanto"
+  },
+  {
+   "id": "127f312626",
+   "es": "Mientras yo cocinaba, él leía.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Enquanto eu cozinhava, ele lia."
+  },
+  {
+   "id": "124c7e65b0",
+   "es": "de repente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "de repente"
+  },
+  {
+   "id": "ed0c4cfaf1",
+   "es": "entonces",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "então"
+  },
+  {
+   "id": "c38e30ff24",
+   "es": "así que",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "então"
+  },
+  {
+   "id": "9410b07246",
+   "es": "por eso",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "então"
+  },
+  {
+   "id": "af887fca8f",
+   "es": "Estaba lloviendo, entonces tomé un taxi.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estava chovendo, então peguei um táxi."
+  },
+  {
+   "id": "8ffbcf002e",
+   "es": "primero",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "primeiro"
+  },
+  {
+   "id": "e418cf863a",
+   "es": "Primero desayuné, después salí.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Primeiro eu tomei café, depois saí."
+  },
+  {
+   "id": "f35d1a958e",
+   "es": "al final",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "no final"
+  },
+  {
+   "id": "bc65fe9945",
+   "es": "finalmente",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "no final"
+  },
+  {
+   "id": "4f16b26fde",
+   "es": "Al final, salió todo bien.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "No final, deu tudo certo."
+  },
+  {
+   "id": "7f663d56c7",
+   "es": "se cayó",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "caiu"
+  },
+  {
+   "id": "963a5221e0",
+   "es": "me caí",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "caiu"
+  },
+  {
+   "id": "1ce4464d46",
+   "es": "cayó",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "caiu"
+  },
+  {
+   "id": "7c9eb3a9d2",
+   "es": "El celular se cayó al piso.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "O celular caiu no chão."
+  },
+  {
+   "id": "d79f85621f",
+   "es": "perdí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "perdi"
+  },
+  {
+   "id": "b56a2642af",
+   "es": "Perdí la llave de casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Perdi a chave de casa."
+  },
+  {
+   "id": "5756088664",
+   "es": "encontré",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "encontrei"
+  },
+  {
+   "id": "c6a32fa94e",
+   "es": "Encontré mi billetera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Encontrei a minha carteira."
+  },
+  {
+   "id": "80796c4548",
+   "es": "Vi un accidente en la calle.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu vi um acidente na rua."
+  },
+  {
+   "id": "33dd6e420c",
+   "es": "escuché / oí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ouvi"
+  },
+  {
+   "id": "3610ca136e",
+   "es": "escuché",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ouvi"
+  },
+  {
+   "id": "e09e1f6170",
+   "es": "Oí un ruido en la cocina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ouvi um barulho na cozinha."
+  },
+  {
+   "id": "7b41ef61c4",
+   "es": "llegó / llegaste (con você)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "chegou"
+  },
+  {
+   "id": "b425322a0a",
+   "es": "llegó",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "chegou"
+  },
+  {
+   "id": "5b1463aade",
+   "es": "llegué",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "chegou"
+  },
+  {
+   "id": "fec1cc6345",
+   "es": "El autobús llegó tarde.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O ônibus chegou atrasado."
+  },
+  {
+   "id": "996689d012",
+   "es": "me di cuenta",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "percebi"
+  },
+  {
+   "id": "6da1453c64",
+   "es": "noté",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "percebi"
+  },
+  {
+   "id": "9002585db4",
+   "es": "Me di cuenta de que no tenía la llave.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Percebi que estava sem a chave."
+  },
+  {
+   "id": "2889efb6b0",
+   "es": "sin querer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sem querer"
+  },
+  {
+   "id": "91f3b5b3cf",
+   "es": "¡Perdón, fue sin querer!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Desculpa, foi sem querer!"
+  },
+  {
+   "id": "b11a7440d9",
+   "es": "O que aconteceu?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6ccbdbb8cb",
+   "es": "Preguntar qué pasó y contar un hecho con el perfeito.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "994cf20a8f",
+   "es": "O que aconteceu? es «¿qué pasó?». Se responde con el perfeito: perdi o celular, caí na rua, encontrei a chave. Cair (caerse) en pasado: eu caí, ele caiu.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "115d83ad07",
+   "es": "¿Qué pasó? — Perdí la llave.",
+   "kinds": [
+    "example"
+   ],
+   "target": "O que aconteceu? — Perdi a chave."
+  },
+  {
+   "id": "4268b4444b",
+   "es": "Preguntas o que aconteceu?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f33e75298c",
+   "es": "Cuentas un hecho: perdi, caiu, encontrei.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dfb8ad5553",
+   "es": "¿Qué significa «aconteceu»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6efa459a35",
+   "es": "pasa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "28c585107f",
+   "es": "¿Qué significa «perdi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3c631ddb18",
+   "es": "pedí",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b426a88c7",
+   "es": "perdió",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9e40cca281",
+   "es": "Ayer perdí la llave de casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ontem eu perdi a chave de casa."
+  },
+  {
+   "id": "f18dd52476",
+   "es": "Pasado de cair con ele: caiu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "caiu"
+  },
+  {
+   "id": "b486de1115",
+   "es": "¡Qué bueno! Encontré mi billetera.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Que bom! Eu encontrei a minha carteira."
+  },
+  {
+   "id": "cef0e517c4",
+   "es": "Rafa llama a su hermana desde el teléfono de un amigo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "e482ac3aeb",
+   "es": "Rafa",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "46570d94c6",
+   "es": "Duda",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "a6df973b07",
+   "es": "¿Qué le pasó a Rafa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "0b677a9ec4",
+   "es": "Perdió el celular",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "c64115d7a4",
+   "es": "Se cayó del autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b15add8191",
+   "es": "Encontró un celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19e6608782",
+   "es": "Perdió la llave",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "921f70bdee",
+   "es": "Rafa dice: «Perdi o meu celular!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "0557fa7aae",
+   "es": "Perdí el celular en el autobús.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu perdi o celular no ônibus."
+  },
+  {
+   "id": "735eedf3b3",
+   "es": "🔑 perder",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que aconteceu? (🔑 perder)"
+  },
+  {
+   "id": "e18b493806",
+   "es": "¿Qué pasó? (Responde que perdiste la llave.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que aconteceu? (🔑 perder)"
+  },
+  {
+   "id": "e1fe88d853",
+   "es": "¿Qué pasó? ¿Perdiste el celular?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "O que aconteceu? Você perdeu o celular?"
+  },
+  {
+   "id": "ecb80c4217",
+   "es": "Eu estava andando quando…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6d92ae7da4",
+   "es": "Describir la escena con estava y estava + gerundio.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e4431630cc",
+   "es": "La escena va en imperfeito: eu estava no ônibus, estava chovendo. Estar + gerundio (-ando, -endo, -indo) dice qué estaba pasando: eu estava andando. Lo que interrumpe va en perfeito: quando eu vi…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "36fe580a69",
+   "es": "Describes la escena: estava + gerundio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "396e709af0",
+   "es": "Interrumpes con el perfeito: quando vi…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c0d0f34567",
+   "es": "¿Qué significa «estava chovendo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "694cb1a52e",
+   "es": "llovió",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df13935747",
+   "es": "va a llover",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4d292947c",
+   "es": "hacía frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f5e8088071",
+   "es": "Estaba en el autobús cuando se cayó el celular.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu estava no ônibus quando o celular caiu."
+  },
+  {
+   "id": "4a64c4cc19",
+   "es": "La escena va en imperfeito: estava.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "estava"
+  },
+  {
+   "id": "8c80f96012",
+   "es": "Estaba saliendo de casa cuando oí un ruido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu estava saindo de casa quando ouvi um barulho."
+  },
+  {
+   "id": "4615d0515c",
+   "es": "Lo que interrumpe la escena va en perfeito: ouvi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ouvi"
+  },
+  {
+   "id": "1accfc0fda",
+   "es": "Cuando llegué, estaba lloviendo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando eu cheguei, estava chovendo."
+  },
+  {
+   "id": "e074de7346",
+   "es": "¿Qué estaba haciendo Rafa en el autobús?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "b4b5f9be74",
+   "es": "Estaba escuchando música",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "e45ba8e1ab",
+   "es": "Estaba hablando por teléfono",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9fc05e1a23",
+   "es": "Estaba durmiendo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b122a5e783",
+   "es": "Estaba leyendo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9950a02c39",
+   "es": "Rafa dice: «Eu estava no ônibus e estava ouvindo música».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "b00c40ed0c",
+   "es": "Paulo le explica a su jefa por qué llegó tarde.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u5-atraso"
+  },
+  {
+   "id": "699e25f9c1",
+   "es": "¿Qué pasó cuando Paulo salía de casa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u5-atraso"
+  },
+  {
+   "id": "5e9ecc3acc",
+   "es": "Empezó a llover mucho",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u5-atraso"
+  },
+  {
+   "id": "ca442ddc3a",
+   "es": "Perdió las llaves",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c6d4f82d4e",
+   "es": "Se cayó en la calle",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b870773e18",
+   "es": "Vio un accidente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df9a863b8e",
+   "es": "Paulo escribe: «Eu estava saindo de casa quando começou a chover muito».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u5-atraso"
+  },
+  {
+   "id": "1e8cb0d999",
+   "es": "Estaba en casa cuando llamaste.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu estava em casa quando você ligou."
+  },
+  {
+   "id": "784964dfef",
+   "es": "no ônibus",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Onde você estava quando eu liguei? (no ônibus)"
+  },
+  {
+   "id": "c0ea11c5b8",
+   "es": "¿Dónde estabas cuando te llamé? (Responde que estabas en el autobús.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Onde você estava quando eu liguei? (no ônibus)"
+  },
+  {
+   "id": "6486450201",
+   "es": "Estaba lloviendo y me caí.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Estava chovendo e eu caí."
+  },
+  {
+   "id": "e4c541c0d7",
+   "es": "Primeiro, depois, então",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b7c49dd1cb",
+   "es": "Ordenar un relato con conectores.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c9b8f4b800",
+   "es": "Para ordenar lo que pasó: primeiro (primero), depois (después), então (entonces, así que) y no final (al final). Então también da la consecuencia: estava chovendo, então peguei um táxi.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a12e0717c1",
+   "es": "Era tarde, así que tomé un taxi.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estava tarde, então peguei um táxi."
+  },
+  {
+   "id": "5a7acc8a6a",
+   "es": "Ordenas un relato: primeiro, depois, no final.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b6dc42283b",
+   "es": "Das una consecuencia con então.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "13c59103b2",
+   "es": "¿Qué significa «então»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8cc4027411",
+   "es": "todavía",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "25c7a8ccb5",
+   "es": "¿Qué significa «no final»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "55c8e9931e",
+   "es": "al principio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "64186cbf70",
+   "es": "Estaba lloviendo, así que tomé un taxi.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estava chovendo, então peguei um táxi."
+  },
+  {
+   "id": "f252bc59f5",
+   "es": "Consecuencia: então.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "então"
+  },
+  {
+   "id": "96a6fd656d",
+   "es": "Al final, el dueño devolvió la sandalia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "No final, o dono devolveu a sandália."
+  },
+  {
+   "id": "7463576198",
+   "es": "¿Por qué Paulo tomó un taxi?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u5-atraso"
+  },
+  {
+   "id": "2dd3cdb857",
+   "es": "Porque llovía mucho",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u5-atraso"
+  },
+  {
+   "id": "1e59763ecd",
+   "es": "Porque perdió el autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "585d144f5a",
+   "es": "Porque había un accidente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4080a889ed",
+   "es": "Porque estaba cansado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b025b0d473",
+   "es": "Escribe que empezó a llover mucho: «Então peguei um táxi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u5-atraso"
+  },
+  {
+   "id": "ac13e1ce43",
+   "es": "¿Por qué llegó tarde igual?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u5-atraso"
+  },
+  {
+   "id": "3afd30a74b",
+   "es": "Por un accidente, el tránsito estaba parado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u5-atraso"
+  },
+  {
+   "id": "f019944b1f",
+   "es": "Porque el taxi se rompió",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "46409ef85e",
+   "es": "Porque se perdió",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8c2aa62a41",
+   "es": "Porque salió a las diez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "757d5357b8",
+   "es": "Dice: «o trânsito estava parado por causa de um acidente. Cheguei às dez».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u5-atraso"
+  },
+  {
+   "id": "949297b9de",
+   "es": "chovia → táxi",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Você chegou tarde. Por quê? (chovia → táxi)"
+  },
+  {
+   "id": "f5192e6740",
+   "es": "Llegaste tarde. ¿Por qué? (Responde que llovía, así que tomaste un taxi.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você chegou tarde. Por quê? (chovia → táxi)"
+  },
+  {
+   "id": "3b51dbe956",
+   "es": "Primero desayuné y después salí.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Primeiro eu tomei café e depois saí."
+  },
+  {
+   "id": "5344a262f5",
+   "es": "De repente…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "20e018811d",
+   "es": "Contar una sorpresa con de repente y enquanto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "994c25b3e3",
+   "es": "De repente es igual que en español. Enquanto es «mientras»: enquanto eu cozinhava, ele lia. Ouvir en pasado: eu ouvi; ver: eu vi, ele viu.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cffab7a957",
+   "es": "De repente, oí un ruido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "De repente, ouvi um barulho."
+  },
+  {
+   "id": "2d8fc8a992",
+   "es": "Mientras yo dormía, llegó mi hermano.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Enquanto eu dormia, o meu irmão chegou."
+  },
+  {
+   "id": "a8f11cec69",
+   "es": "Cuentas una sorpresa con de repente.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3be4b482cb",
+   "es": "Unes dos acciones con enquanto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "083308a8f8",
+   "es": "¿Qué significa «enquanto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4af5d5579d",
+   "es": "en cuanto",
+   "kinds": [
+    "exercise.option",
+    "word.accepted"
+   ]
+  },
+  {
+   "id": "1a0729f2a6",
+   "es": "cuando",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4ab5d3a2a9",
+   "es": "¿Qué significa «ouvi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "41b209c8c5",
+   "es": "olí",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f944a2b38",
+   "es": "Mientras yo cocinaba, él leía el diario.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Enquanto eu cozinhava, ele lia o jornal."
+  },
+  {
+   "id": "e7d2749ca3",
+   "es": "Ayer vi un accidente en la calle.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ontem eu vi um acidente na rua."
+  },
+  {
+   "id": "7e23c2c2fd",
+   "es": "Una chica cuenta algo que le pasó en la playa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u5-praia"
+  },
+  {
+   "id": "9284f16bdc",
+   "es": "¿Qué estaban haciendo en la playa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u5-praia"
+  },
+  {
+   "id": "bd39d45fc4",
+   "es": "Estaban tomando sol",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u5-praia"
+  },
+  {
+   "id": "9f21b94e0f",
+   "es": "Estaban jugando al fútbol",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6b00c331e",
+   "es": "Estaban nadando",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "570979f4fc",
+   "es": "Estaban comiendo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7296e1b0a4",
+   "es": "Júlia escribe: «Primeiro, a gente estava tomando sol na praia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u5-praia"
+  },
+  {
+   "id": "4838e5a371",
+   "es": "¿Qué pasó de repente?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u5-praia"
+  },
+  {
+   "id": "018533a525",
+   "es": "Un perro agarró su sandalia y salió corriendo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u5-praia"
+  },
+  {
+   "id": "8e74d21c7d",
+   "es": "Empezó a llover",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5bfee23eef",
+   "es": "Perdió el celular en el agua",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "57c235a30d",
+   "es": "Un perro le mordió el pie",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3221defde4",
+   "es": "Dice: «De repente, um cachorro pegou a minha sandália e saiu correndo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u5-praia"
+  },
+  {
+   "id": "fb05d3c42e",
+   "es": "¿Cómo terminó la historia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u5-praia"
+  },
+  {
+   "id": "7bf054b369",
+   "es": "El dueño del perro le devolvió la sandalia",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u5-praia"
+  },
+  {
+   "id": "b2cc12e174",
+   "es": "Júlia compró otra sandalia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "49d0ec2197",
+   "es": "El perro se quedó con la sandalia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "019b024042",
+   "es": "Todos se fueron de la playa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3627a20387",
+   "es": "Al final: «No final, o dono devolveu a sandália».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u5-praia"
+  },
+  {
+   "id": "be00777367",
+   "es": "um barulho",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que você ouviu? (um barulho)"
+  },
+  {
+   "id": "4d68bd3f4d",
+   "es": "¿Qué oíste? (Responde que oíste un ruido.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você ouviu? (um barulho)"
+  },
+  {
+   "id": "b6bef4e1e5",
+   "es": "Percebi que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b71604a7a3",
+   "es": "Contar un problema completo y disculparte.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "03f42fb69f",
+   "es": "Falso amigo: perceber es «darse cuenta»: percebi que estava sem a chave. Si hiciste algo sin intención: foi sem querer («fue sin querer»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b347a40d7f",
+   "es": "Cuando llegué, me di cuenta de que no tenía la llave.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quando cheguei, percebi que estava sem a chave."
+  },
+  {
+   "id": "4cf75811bf",
+   "es": "Dices que te diste cuenta: percebi que…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d2910288eb",
+   "es": "Te disculpas: foi sem querer.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "840782fa17",
+   "es": "¿Qué significa «percebi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8515b6047e",
+   "es": "percibí un sueldo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ff3805b52",
+   "es": "pensé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d79a97597f",
+   "es": "Falso amigo: perceber es «darse cuenta».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "percebi"
+  },
+  {
+   "id": "7cefa703de",
+   "es": "¿Qué significa «sem querer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e2e6ad64dd",
+   "es": "sin ganas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "315962dfc4",
+   "es": "a propósito",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63db77c71d",
+   "es": "sin problema",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60ec2e957e",
+   "es": "Cuando bajé del autobús, me di cuenta de que no tenía el celular.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando eu desci do ônibus, percebi que estava sem o celular."
+  },
+  {
+   "id": "443522b284",
+   "es": "¿Cuándo se dio cuenta Rafa de que no tenía el celular?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "1089cddff8",
+   "es": "Cuando bajó del autobús",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "6534d9fae3",
+   "es": "Cuando llegó a su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "050c170278",
+   "es": "Cuando subió al autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e34e968d7f",
+   "es": "Cuando quiso escuchar música",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79a6eb4f68",
+   "es": "Rafa dice: «Quando eu desci, percebi que o celular não estava no bolso».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "69f6fa3c11",
+   "es": "¿Qué le aconseja Duda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "54519f9728",
+   "es": "Llamar a la empresa de colectivos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "13520e53dd",
+   "es": "Comprar otro celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "10e5cd86f1",
+   "es": "Volver al autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "793b5b8a85",
+   "es": "Ir a la policía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0360f7b456",
+   "es": "Duda dice: «Liga para a empresa de ônibus. Às vezes alguém encontra e devolve».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u5-celular"
+  },
+  {
+   "id": "470d0e7018",
+   "es": "Perdón, fue sin querer.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Desculpa foi sem querer."
+  },
+  {
+   "id": "153fbc93b2",
+   "es": "chovia",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Você caiu? O que aconteceu? (chovia)"
+  },
+  {
+   "id": "6d77e1dda7",
+   "es": "¿Te caíste? ¿Qué pasó? (Responde que estaba lloviendo y te caíste en la calle.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você caiu? O que aconteceu? (chovia)"
+  },
+  {
+   "id": "e2dc76b813",
+   "es": "Algo que te pasó",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "434351f93e",
+   "es": "Cuenta algo que te pasó (una sorpresa, un problema, algo gracioso): describe la escena con estava y cuenta qué pasó, con conectores.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "1a1b8aedb0",
+   "es": "Describes la escena (eu estava…, estava chovendo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "88deeba41e",
+   "es": "Cuentas qué pasó con el perfeito (perdi, caí, vi, encontrei…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "65682d07ee",
+   "es": "Usas un conector (primeiro, então, de repente, no final…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "05f212f0f7",
+   "es": "Uso estava para la escena.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "ee44212ff0",
+   "es": "Uso el perfeito para lo que pasó.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5af9c82e3b",
+   "es": "Ordeno con conectores.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a2-u5-celular": {
+   "setting": "Rafa llama a su hermana desde el teléfono de un amigo.",
+   "lines": [
+    "Rafa: Oi, Duda! Sou eu, o Rafa. Perdi o meu celular!",
+    "Duda: Nossa! O que aconteceu?",
+    "Rafa: Eu estava no ônibus e estava ouvindo música. Quando eu desci, percebi que o celular não estava no bolso.",
+    "Duda: Que susto! Liga para a empresa de ônibus. Às vezes alguém encontra e devolve."
+   ]
+  },
+  "pt.stim.a2-u5-atraso": {
+   "setting": "Paulo le explica a su jefa por qué llegó tarde.",
+   "lines": [
+    "Bom dia, Sandra. Desculpe o atraso!",
+    "Eu estava saindo de casa quando começou a chover muito.",
+    "Então peguei um táxi, mas o trânsito estava parado por causa de um acidente.",
+    "Cheguei às dez. Não vai acontecer de novo."
+   ]
+  },
+  "pt.stim.a2-u5-praia": {
+   "setting": "Una chica cuenta algo que le pasó en la playa.",
+   "lines": [
+    "Vocês não vão acreditar no que aconteceu ontem!",
+    "Primeiro, a gente estava tomando sol na praia de Copacabana.",
+    "De repente, um cachorro pegou a minha sandália e saiu correndo.",
+    "Enquanto todo mundo ria, eu corria atrás dele. No final, o dono devolveu a sandália."
+   ]
+  }
+ }
+}

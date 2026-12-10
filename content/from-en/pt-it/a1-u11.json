@@ -1,0 +1,170 @@
+{
+  "unit": "a1-u11",
+  "strings": {
+    "78e3635b67": "Gusti",
+    "2555e1aa8a": "Dire quello che ti piace con gostar de, chiedere i gusti, dire quello che puoi fare e due falsi amici.",
+    "6e692da21d": "Puoi dire eu gosto de… / não gosto de…, chiedere você gosta de…?, rispondere eu também / eu também não e usare posso e pode con un verbo.",
+    "9d0afcc872": "Gostar de (≠ “piacere”) · poder + infinito",
+    "56d9255bb3": "In portoghese la persona a cui piace è il soggetto: eu gosto de futebol (“mi piace il calcio”), letteralmente “io gusto di”. Vuole sempre de, che si unisce all’articolo come “del / della”: gosto do Brasil (de + o), gosto da praia (de + a). Poder va con il verbo all’infinito: posso pagar?",
+    "76b75c93f1": "Mi piace il calcio.",
+    "d28ec3bab8": "Mi piace la spiaggia.",
+    "47ef9ed1bb": "Puoi giocare domani?",
+    "7bf1380633": "mi piace",
+    "6cd84858aa": "mi piacciono",
+    "4287f5c8b1": "Mi piace il caffè.",
+    "dadca32b7d": "gli / le piace; ti piace (con você)",
+    "8673102ae2": "gli piace",
+    "bcea1da53e": "ti piace",
+    "aa5da20ba4": "Ti piace il calcio?",
+    "b5f88dde76": "non mi piace",
+    "afe74aca54": "non mi piacciono",
+    "5539ed9f9b": "Non mi piace il latte.",
+    "b710dbadca": "adoro",
+    "066f2700ef": "Adoro la spiaggia!",
+    "68faa687ba": "molto",
+    "6e52ce99f4": "tanto",
+    "2f963e19b8": "Mi piace molto leggere.",
+    "b4fed6c89a": "anch’io",
+    "e808ea02ba": "Mi piace ballare. — Anch’io!",
+    "576040bb3d": "neanch’io",
+    "bb653ec16a": "Non mi piace il latte. — Neanch’io.",
+    "666002eb98": "calcio",
+    "5367db38d0": "film",
+    "e92aeb5f4b": "Oggi guardo un film.",
+    "57b124867e": "spiaggia",
+    "8fc9c94f02": "cane",
+    "06c9034ec3": "Il cane è nero.",
+    "7057dc0f3b": "cucinare",
+    "b2ea593ed8": "Mi piace cucinare.",
+    "52e9833dc9": "ballare",
+    "a4688fb0d3": "Ti piace ballare?",
+    "b9f58376bf": "giocare",
+    "444c467962": "Mi piace giocare a calcio.",
+    "f13f8e16a9": "leggere",
+    "d0de3d6e4c": "Mi piace leggere la sera.",
+    "035615dcf1": "posso",
+    "3b6b9656bf": "Posso pagare?",
+    "75796b76de": "può / puoi (con você)",
+    "c621fb0dd8": "può",
+    "61e8e98964": "",
+    "a8f581759d": "puoi",
+    "852b7f463b": "",
+    "3d2e93b307": "forte",
+    "b16b03c9db": "figo",
+    "f4a51e3c54": "fantastico",
+    "0907cd2ba8": "fichissimo",
+    "1141707b66": "Che forte!",
+    "43b4757ab7": "bizzarro",
+    "5d54bde2af": "Che film strano!",
+    "772fcc1442": "Eu gosto de…",
+    "89ad552c2a": "Dire quello che ti piace e quello che non ti piace.",
+    "4eaeb4b186": "Gostar funziona al contrario di “piacere”: eu gosto de futebol è “mi piace il calcio” (letteralmente “io gusto di calcio”). Vuole sempre de. Per negare: eu não gosto de…",
+    "d4a58404b6": "Non mi piace cucinare.",
+    "42458ee49e": "Dici quello che ti piace con gosto de.",
+    "d7d5dd8680": "Neghi con não gosto de.",
+    "1c9243f0a8": "Che cosa significa “gosto de”?",
+    "998c3bc269": "Gostar vuole sempre de: gosto de futebol.",
+    "f8578b70b6": "Mi piace cucinare la sera.",
+    "2a87469bcd": "Gosto do…, gosto da…",
+    "81d13561ac": "Usare gostar de con l’articolo.",
+    "9a4c2f61b1": "Con l’articolo, de si unisce come in italiano “del / della”: de + o = do, de + a = da. Eu gosto da praia (“mi piace la spiaggia”), gosto do Brasil. Attenzione: cachorro è “cane”, un cane qualsiasi (il cucciolo è filhote).",
+    "2f38098b3f": "Voglio molto bene al mio cane.",
+    "88005fa3f8": "Unisci de all’articolo: do, da.",
+    "5a09ae5505": "Sai che cachorro è “cane”.",
+    "e1307dc595": "Che cosa significa “cachorro”?",
+    "1bf6cb9c9f": "cucciolo",
+    "d4e8973e04": "gatto",
+    "a469676a4c": "Attenzione: cachorro è un cane qualsiasi; il cucciolo è filhote.",
+    "bdf219a05b": "De + a = da.",
+    "557c0533c8": "Voglio bene al mio cane.",
+    "9003e6761f": "De + o = do.",
+    "770acc9bf8": "Che cosa significa “muito”?",
+    "7bb8133318": "poco",
+    "3412d29dbc": "Mi piace molto la spiaggia.",
+    "4a925a95c6": "Você gosta de…?",
+    "7282561720": "Chiedere i gusti e rispondere.",
+    "fa30d88240": "Per chiedere: você gosta de…? (“ti piace…?”). Per dire che sei d’accordo: eu também (“anch’io”) o eu também não (“neanch’io”). Adoro è “adoro”, come in italiano.",
+    "0efb759fe4": "Ti piace ballare? — Adoro!",
+    "cd405864db": "Chiedi você gosta de…?",
+    "b784ed8e4d": "Rispondi eu também o eu também não.",
+    "8cc1db7113": "Che cosa significa “adoro”?",
+    "b6cccb4684": "Che cosa significa “eu também não”?",
+    "7ba2c8c8c4": "non lo so",
+    "d3fe111f55": "Con você il verbo va alla 3ª persona, come con ele (un po’ come il “Lei” italiano): você gosta.",
+    "2f797be02e": "A lei piace giocare a calcio.",
+    "82db0be324": "Mi piace ballare. E a te? (Rispondi che piace anche a te.)",
+    "1c5928c606": "Que legal!",
+    "2db5a239a5": "Dare un’opinione su qualcosa ed evitare un falso amico.",
+    "4734219cbe": "Que legal! è “che forte!”: in Brasile legal (non “legale”!) si usa per tutto ciò che è bello. Attenzione: esquisito NON è “squisito”, vuol dire “strano”. Per una cosa buona da mangiare si dice gostoso.",
+    "32efbbf38e": "Giochi a calcio? Che forte!",
+    "51e2f7ffdd": "Dici che una cosa è bella con que legal!",
+    "9c786a142d": "Sai che esquisito vuol dire “strano”.",
+    "0f91bd34e8": "Che cosa significa “legal”?",
+    "2b3bf64ae2": "Che cosa significa “esquisito”?",
+    "955cd2727e": "bello",
+    "06aae7f6b7": "Falso amico: esquisito vuol dire strano; una cosa buona da mangiare è gostoso.",
+    "13925bb4ac": "Per il cibo buono: gostoso. Esquisito vuol dire “strano”.",
+    "8c40eadfdc": "Adoro leggere la sera.",
+    "acdfcca092": "Gioco a calcio tutti i giorni. (Rispondi “che forte!”.)",
+    "90b3f1d667": "Mi piace leggere.",
+    "a39bdb8b52": "Posso…? Você pode…?",
+    "80460e7f40": "Chiedere il permesso e chiedere se qualcuno può.",
+    "4097d5ae96": "Posso è “posso” e (você) pode è “puoi”. Vanno con il verbo all’infinito: posso pagar? (“posso pagare?”), você pode jogar amanhã?",
+    "255d2ad3ed": "Oggi non posso.",
+    "662128a7a8": "Chiedi il permesso con posso…?",
+    "e9eb6f5244": "Chiedi você pode…?",
+    "48a16e4051": "Che cosa significa “posso”?",
+    "7b5e88ffa3": "Che cosa significa “pode”?",
+    "7d2a681c8c": "vuole",
+    "5f3de21024": "Che cosa significa “jogar”?",
+    "affe261b3e": "Oggi non posso, domani sì.",
+    "ad33da7fa8": "Oggi posso cucinare."
+  },
+  "accepted": {
+    "gosto de": [
+      "mi piacciono"
+    ],
+    "gosta de": [
+      "le piace"
+    ],
+    "futebol": [
+      "il calcio",
+      "football"
+    ],
+    "filme": [
+      "il film"
+    ],
+    "praia": [
+      "la spiaggia"
+    ],
+    "cachorro": [
+      "il cane"
+    ],
+    "legal": [
+      "figo",
+      "fantastico"
+    ],
+    "esquisito": [
+      "strano"
+    ],
+    "muito": [
+      "tanto"
+    ],
+    "eu também": [
+      "anche io"
+    ],
+    "eu também não": [
+      "nemmeno io",
+      "neppure io",
+      "neanche io"
+    ],
+    "adoro": [
+      "mi piace tantissimo"
+    ],
+    "pode": [
+      "lui può",
+      "lei può"
+    ]
+  },
+  "notes": "Se quitó la comparación con «gustar» en sentido español; se mantiene que gostar funciona al revés que «piacere» (eu gosto de = «mi piace»). Se agregó la comparación de do/da con «del/della». El falso amigo cachorro (≠ cachorrito) no existe en italiano: se mantiene como vocabulario y el distractor «cachorrito» quedó «cucciolo». Se agregaron legal ≠ «legale» y esquisito ≠ «squisito» (este último ya estaba). «Quiero (mucho) a mi perro» → «Voglio (molto) bene al mio cane». Aceptadas rioplatenses (podés, puede/podés) vacías. Fuente: 82db0be324 y acdfcca092 llevan una consigna («Responde que a ti también», «Responde ¡qué genial!») que no se refleja en la respuesta portuguesa (Eu gosto de dançar. E você? / Eu jogo futebol todo dia.): se tradujo fielmente; conviene revisar."
+}

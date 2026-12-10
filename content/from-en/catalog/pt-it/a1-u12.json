@@ -1,0 +1,931 @@
+{
+ "unit": "a1-u12",
+ "level": "A1",
+ "titleTarget": "Perguntas",
+ "strings": [
+  {
+   "id": "813e28f25a",
+   "es": "Preguntas y precios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Perguntas"
+  },
+  {
+   "id": "56a1ebdb7a",
+   "es": "Preguntar qué, quién, cuándo, por qué y cuál, preguntar cuánto cuesta algo y el falso amigo apelido.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "0d734930e2",
+   "es": "Puedes preguntar con o que, quem, quando, por que y qual, responder con porque, preguntar quanto custa? / quanto custam? y decir si algo es caro o barato.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b1af2e7a7f",
+   "es": "Palabras para preguntar · por que / porque",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "dec0ef3910",
+   "es": "La palabra de pregunta va al principio: o que? (¿qué?), quem? (¿quién?), quando? (¿cuándo?), qual? (¿cuál?). Para «¿por qué?» se escribe por que, separado; para responder, porque, junto. El precio: quanto custa? con una cosa y quanto custam? con varias.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "2b90611c33",
+   "es": "¿Qué haces? — Estudio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "O que você faz? — Eu estudo."
+  },
+  {
+   "id": "9a4b9148dd",
+   "es": "¿Por qué estudias portugués? — Porque me gusta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Por que você estuda português? — Porque eu gosto."
+  },
+  {
+   "id": "784fb68ba7",
+   "es": "¿Cuánto cuesta la camiseta?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Quanto custa a camiseta?"
+  },
+  {
+   "id": "b5822b35bb",
+   "es": "¿qué?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "o que?"
+  },
+  {
+   "id": "14fe4ea784",
+   "es": "¿Qué quieres?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "O que você quer?"
+  },
+  {
+   "id": "f7a529b6ab",
+   "es": "¿quién?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quem?"
+  },
+  {
+   "id": "848e3930b1",
+   "es": "¿Quién es él? — Es mi hermano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quem é ele? — É meu irmão."
+  },
+  {
+   "id": "ce08172fe0",
+   "es": "¿cuándo?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "quando?"
+  },
+  {
+   "id": "063a58aede",
+   "es": "¿Cuándo vas a la playa?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Quando você vai para a praia?"
+  },
+  {
+   "id": "7fde2ecf12",
+   "es": "¿por qué?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "por que?"
+  },
+  {
+   "id": "ac0a771eba",
+   "es": "¿Por qué estudias portugués?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Por que você estuda português?"
+  },
+  {
+   "id": "0ecb91a89d",
+   "es": "porque",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "porque"
+  },
+  {
+   "id": "c28f764af9",
+   "es": "Estudio porque me gusta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu estudo porque gosto."
+  },
+  {
+   "id": "a4166f8d2a",
+   "es": "¿cuál?",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "qual?"
+  },
+  {
+   "id": "91fa9bfdb1",
+   "es": "¿Cuál es tu nombre?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Qual é o seu nome?"
+  },
+  {
+   "id": "3993c269bb",
+   "es": "¿cuánto cuesta?",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "quanto custa?"
+  },
+  {
+   "id": "3257c4c9a4",
+   "es": "¿Cuánto cuesta el pasaje?",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Quanto custa a passagem?"
+  },
+  {
+   "id": "2672e63e9c",
+   "es": "¿cuánto cuestan?",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "quanto custam?"
+  },
+  {
+   "id": "9c441b37ca",
+   "es": "¿Cuánto cuestan los zapatos?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Quanto custam os sapatos?"
+  },
+  {
+   "id": "382850650e",
+   "es": "reales (dinero)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "reais"
+  },
+  {
+   "id": "d610632dfc",
+   "es": "reales",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "reais"
+  },
+  {
+   "id": "cd03b0d098",
+   "es": "Cuesta diez reales.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Custa dez reais."
+  },
+  {
+   "id": "0426491043",
+   "es": "caro",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "caro"
+  },
+  {
+   "id": "86eda8e2b3",
+   "es": "El restaurante es caro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O restaurante é caro."
+  },
+  {
+   "id": "253ec97368",
+   "es": "barato",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "barato"
+  },
+  {
+   "id": "e067b216e3",
+   "es": "El pan es barato.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O pão é barato."
+  },
+  {
+   "id": "8c4dec6d90",
+   "es": "camiseta / remera",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "camiseta"
+  },
+  {
+   "id": "4ca3386d7f",
+   "es": "remera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "camiseta"
+  },
+  {
+   "id": "17bc7e94b3",
+   "es": "playera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "camiseta"
+  },
+  {
+   "id": "d029459ab1",
+   "es": "La camiseta es azul.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A camiseta é azul."
+  },
+  {
+   "id": "a8fa60a3db",
+   "es": "zapato",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "sapato"
+  },
+  {
+   "id": "dade908de7",
+   "es": "El zapato es negro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O sapato é preto."
+  },
+  {
+   "id": "72fced00a1",
+   "es": "pasaje",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "passagem"
+  },
+  {
+   "id": "2860a0d319",
+   "es": "boleto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "passagem"
+  },
+  {
+   "id": "ecc57f0503",
+   "es": "billete",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "passagem"
+  },
+  {
+   "id": "6f56eda6ad",
+   "es": "Un pasaje a Río, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Uma passagem para o Rio, por favor."
+  },
+  {
+   "id": "aca990bcd0",
+   "es": "apodo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "apelido"
+  },
+  {
+   "id": "fa46cb7fb5",
+   "es": "sobrenombre",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "apelido"
+  },
+  {
+   "id": "6551a25131",
+   "es": "Mi apodo es Juca.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Meu apelido é Juca."
+  },
+  {
+   "id": "db614558c5",
+   "es": "apellido",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sobrenome"
+  },
+  {
+   "id": "fcb632191c",
+   "es": "¿Cuál es tu apellido?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Qual é o seu sobrenome?"
+  },
+  {
+   "id": "20b2b7ee0d",
+   "es": "está bien",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "tá bom"
+  },
+  {
+   "id": "304528b7f6",
+   "es": "dale",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tá bom"
+  },
+  {
+   "id": "a717c0ee11",
+   "es": "de acuerdo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tá bom"
+  },
+  {
+   "id": "6c8bd3d9e1",
+   "es": "¿Diez reales? Está bien.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Dez reais? Tá bom."
+  },
+  {
+   "id": "1a3c6526a7",
+   "es": "O que? Quem?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9241f4704c",
+   "es": "Preguntar qué y quién.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e7b3b4c74e",
+   "es": "O que? es «¿qué?» (o que você quer? «¿qué quieres?») y quem? es «¿quién?». Al final de la frase, que lleva acento: você quer o quê?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "34f75b3684",
+   "es": "¿Quién es ella? — Es mi hermana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quem é ela? — É minha irmã."
+  },
+  {
+   "id": "b1d80cdd95",
+   "es": "Preguntas qué con o que?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c9314975e0",
+   "es": "Preguntas quién con quem?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "357716aa5a",
+   "es": "¿Qué significa «quem?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "840a9dced3",
+   "es": "¿Qué significa «o que?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b31345e64b",
+   "es": "¿cuánto?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d26917b9ec",
+   "es": "¿Quién es él? — Es mi papá.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quem é ele? — É meu pai."
+  },
+  {
+   "id": "fd71001b3e",
+   "es": "¿Qué quieres? — Un café.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você quer? — Um café."
+  },
+  {
+   "id": "212d5dc825",
+   "es": "¿Qué quieres comer?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você quer comer?"
+  },
+  {
+   "id": "31d24a1cdf",
+   "es": "¿Qué estudias? (Responde que estudias portugués.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você estuda?"
+  },
+  {
+   "id": "5b6cda4976",
+   "es": "¿Quién es ella?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Quem é ela?"
+  },
+  {
+   "id": "012b9952a2",
+   "es": "Quando? Por que?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2ed19ea673",
+   "es": "Preguntar cuándo y por qué, y explicar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "01507946be",
+   "es": "Quando? es «¿cuándo?». Para preguntar «¿por qué?» se escribe separado: por que?; para responder, junto: porque. Suenan igual.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1c02b21584",
+   "es": "¿Cuándo trabajas? — El lunes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quando você trabalha? — Segunda-feira."
+  },
+  {
+   "id": "ae0d545ecd",
+   "es": "¿Por qué estudias? — Porque me gusta.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Por que você estuda? — Porque eu gosto."
+  },
+  {
+   "id": "c9ad60ae02",
+   "es": "Preguntas cuándo con quando?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fffc6a33da",
+   "es": "Distingues por que? (pregunta) y porque (respuesta).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6f4969aa3f",
+   "es": "¿Qué significa «quando?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "32691a7466",
+   "es": "¿Qué significa «por que?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "21f6f76184",
+   "es": "¿para qué?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ad2e8091d",
+   "es": "Estudio portugués porque me gusta Brasil.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu estudo português porque gosto do Brasil."
+  },
+  {
+   "id": "588e7eb8cf",
+   "es": "Para responder va junto: porque.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "porque"
+  },
+  {
+   "id": "2762ca2678",
+   "es": "¿Por qué no te gusta la leche?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Por que você não gosta de leite?"
+  },
+  {
+   "id": "6632f8fdf9",
+   "es": "Para preguntar va separado: por que?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Por que"
+  },
+  {
+   "id": "d8aa7f9142",
+   "es": "¿Cuándo trabajas?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando você trabalha?"
+  },
+  {
+   "id": "4b9509f03b",
+   "es": "¿Por qué estudias portugués? (Responde que porque te gusta.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Por que você estuda português?"
+  },
+  {
+   "id": "cb68b6a8d2",
+   "es": "Qual é o seu apelido?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "aa0ef2776f",
+   "es": "Preguntar cuál y evitar un falso amigo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f719c50bcb",
+   "es": "Qual? es «¿cuál?»: qual é o seu nome? Ojo con el falso amigo: apelido es «apodo»; el apellido se dice sobrenome.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9de3262907",
+   "es": "¿Cuál es tu apellido? — Silva.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Qual é o seu sobrenome? — Silva."
+  },
+  {
+   "id": "6ea4b65192",
+   "es": "Preguntas cuál con qual?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "56f1a2084e",
+   "es": "Sabes que apelido es «apodo» y sobrenome «apellido».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "000205c0cb",
+   "es": "¿Qué significa «qual?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b8a3b552fe",
+   "es": "¿cómo?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bdaf4012da",
+   "es": "¿Qué significa «apelido»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0bfe93928a",
+   "es": "nombre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c973c3157d",
+   "es": "edad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ee29b40dbc",
+   "es": "Falso amigo: apelido es el apodo; el apellido es sobrenome.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "apelido"
+  },
+  {
+   "id": "84925fecf1",
+   "es": "¿Qué significa «sobrenome»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "84871a760b",
+   "es": "número",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0ff0adbfed",
+   "es": "Con é + sustantivo se pregunta qual: qual é o seu nome?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Qual"
+  },
+  {
+   "id": "fe6b17f5dd",
+   "es": "¿Cuál es tu apellido? (Responde que es García.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual é o seu sobrenome?"
+  },
+  {
+   "id": "d10b45d829",
+   "es": "¿Cuál es tu apodo?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Qual é o seu apelido?"
+  },
+  {
+   "id": "1274d09044",
+   "es": "Quanto custa?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7b39ce5257",
+   "es": "Preguntar precios.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2c13280cd1",
+   "es": "Quanto custa? es «¿cuánto cuesta?» y quanto custam? «¿cuánto cuestan?» (varias cosas). La moneda de Brasil es el real; en plural, reais: dez reais.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0ccf6ed877",
+   "es": "¿Cuánto cuesta la camiseta? — Veinte reales.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quanto custa a camiseta? — Vinte reais."
+  },
+  {
+   "id": "b2a72ad7ae",
+   "es": "Preguntas el precio con quanto custa?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "51756eb433",
+   "es": "Entiendes precios en reais.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6b30ea76d9",
+   "es": "Os sapatos es plural: quanto custam?",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "custam"
+  },
+  {
+   "id": "25d10cd559",
+   "es": "Caro ou barato?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c0f72e5888",
+   "es": "Opinar sobre un precio y cerrar una compra.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d551880d48",
+   "es": "Caro y barato son iguales que en español. Muito caro es «muy caro». Para aceptar un precio se dice tá bom («está bien»), la forma corta de está bom.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cd9dd97f6c",
+   "es": "¿Cincuenta reales? ¡Es muy caro!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Cinquenta reais? É muito caro!"
+  },
+  {
+   "id": "032d020db5",
+   "es": "¿Cinco reales? Está bien.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Cinco reais? Tá bom."
+  },
+  {
+   "id": "b753b36e50",
+   "es": "Dices si algo es caro o barato.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6b643a6f48",
+   "es": "Aceptas un precio con tá bom.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f25dcf6f1f",
+   "es": "¿Qué significa «tá bom»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5154896fff",
+   "es": "muy caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e161d185b8",
+   "es": "El pan cuesta dos reales: es barato.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O pão custa dois reais: é barato."
+  },
+  {
+   "id": "9ef33326fc",
+   "es": "¿Veinte reales? Está bien.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vinte reais? Tá bom."
+  },
+  {
+   "id": "79cbfe8ec6",
+   "es": "La camiseta es muy cara.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A camiseta é muito cara."
+  },
+  {
+   "id": "56a522aa2e",
+   "es": "El pasaje cuesta veinte reales. (Responde que está bien.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A passagem custa vinte reais."
+  },
+  {
+   "id": "b8af642fba",
+   "es": "Está bien, gracias.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Tá bom, obrigado."
+  }
+ ],
+ "stimuli": {}
+}

@@ -1,0 +1,1620 @@
+{
+ "unit": "a2-u09",
+ "level": "A2",
+ "titleTarget": "Compras",
+ "strings": [
+  {
+   "id": "4de452e46f",
+   "es": "Compras y servicios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Compras"
+  },
+  {
+   "id": "f1b1557c94",
+   "es": "Comparar (mais… do que, tão… quanto, melhor, pior), el superlativo, probarse y cambiar ropa, los descuentos y los falsos amigos calça y tênis.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "e80485e3d1",
+   "es": "Puedes comparar productos y precios, elegir el mejor, probarte ropa, pedir otra talla y cambiar algo que compraste.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "bfe8672c8a",
+   "es": "Comparativos y superlativos",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "2871d2cb92",
+   "es": "Mais + adjetivo + (do) que: a calça azul é mais barata (do) que a preta. Menos… (do) que. Igualdad: tão… quanto (tão boa quanto). Irregulares: bom → melhor, ruim → pior, grande → maior, pequeno → menor. Superlativo: o / a mais…: o mais barato da loja.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "93290a7dff",
+   "es": "Este pantalón es más barato que aquel.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Esta calça é mais barata do que aquela."
+  },
+  {
+   "id": "278a82993f",
+   "es": "La cámara es tan buena como la del otro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A câmera é tão boa quanto a do outro."
+  },
+  {
+   "id": "8d821fb05e",
+   "es": "Es el mejor celular del año.",
+   "kinds": [
+    "example"
+   ],
+   "target": "É o melhor celular do ano."
+  },
+  {
+   "id": "9484969617",
+   "es": "más barato",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mais barato"
+  },
+  {
+   "id": "1f02374eda",
+   "es": "más barata",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mais barato"
+  },
+  {
+   "id": "9f7c4a952b",
+   "es": "Aquí el pan es más barato.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O pão aqui é mais barato."
+  },
+  {
+   "id": "041e32a1a2",
+   "es": "que (al comparar)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "do que"
+  },
+  {
+   "id": "cc7ecd12ff",
+   "es": "Río es más grande que Recife.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O Rio é maior do que Recife."
+  },
+  {
+   "id": "0705e4d613",
+   "es": "menos",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "menos"
+  },
+  {
+   "id": "7bf7ad1835",
+   "es": "Esta tienda es menos cara.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Esta loja é menos cara."
+  },
+  {
+   "id": "0e5123df11",
+   "es": "tan",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "tão"
+  },
+  {
+   "id": "351900f83b",
+   "es": "El pantalón es tan lindo como el vestido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A calça é tão bonita quanto o vestido."
+  },
+  {
+   "id": "a922247821",
+   "es": "mejor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "melhor"
+  },
+  {
+   "id": "1364cf3488",
+   "es": "Este café es mejor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Este café é melhor."
+  },
+  {
+   "id": "edaf909abd",
+   "es": "peor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "pior"
+  },
+  {
+   "id": "639c63a0ca",
+   "es": "Hoy el tiempo está peor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O tempo hoje está pior."
+  },
+  {
+   "id": "aa5b729ff1",
+   "es": "más grande / mayor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "maior"
+  },
+  {
+   "id": "35bc39d940",
+   "es": "más grande",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "maior"
+  },
+  {
+   "id": "dd51a825d0",
+   "es": "mayor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "maior"
+  },
+  {
+   "id": "432837fe3c",
+   "es": "¿Tienes una talla más grande?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Você tem um tamanho maior?"
+  },
+  {
+   "id": "3c1d2a92a0",
+   "es": "más chico / menor",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "menor"
+  },
+  {
+   "id": "b9b80a1c76",
+   "es": "más chico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "menor"
+  },
+  {
+   "id": "8c4914754c",
+   "es": "más pequeño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "menor"
+  },
+  {
+   "id": "58316036ba",
+   "es": "menor",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "menor"
+  },
+  {
+   "id": "28c7edfa77",
+   "es": "Este cuarto es más chico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Este quarto é menor."
+  },
+  {
+   "id": "89ceddd51b",
+   "es": "el más (superlativo)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "o mais"
+  },
+  {
+   "id": "6bf3455094",
+   "es": "el más",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o mais"
+  },
+  {
+   "id": "869383a195",
+   "es": "la más",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o mais"
+  },
+  {
+   "id": "f34d697d4a",
+   "es": "Es el más barato de la tienda.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "É o mais barato da loja."
+  },
+  {
+   "id": "4243a15771",
+   "es": "talla / tamaño",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "tamanho"
+  },
+  {
+   "id": "3d5070a08f",
+   "es": "talle",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tamanho"
+  },
+  {
+   "id": "7fd42368b7",
+   "es": "tamaño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tamanho"
+  },
+  {
+   "id": "48c96bd517",
+   "es": "talla",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tamanho"
+  },
+  {
+   "id": "4785705382",
+   "es": "talle / tamaño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tamanho"
+  },
+  {
+   "id": "f92320726f",
+   "es": "¿Cuál es tu talla?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Qual é o seu tamanho?"
+  },
+  {
+   "id": "c1ad98bdd9",
+   "es": "cambiar (un producto)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "trocar"
+  },
+  {
+   "id": "d3fd787ac1",
+   "es": "cambiar",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "trocar"
+  },
+  {
+   "id": "be295b537c",
+   "es": "¿Puedo cambiar esta camiseta?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Posso trocar esta camiseta?"
+  },
+  {
+   "id": "2043dc05a7",
+   "es": "probarse / probar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "provar"
+  },
+  {
+   "id": "4a5fd17708",
+   "es": "probarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "provar"
+  },
+  {
+   "id": "1a2bf4b26a",
+   "es": "probar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "provar"
+  },
+  {
+   "id": "442dd6c08d",
+   "es": "¿Me puedo probar este pantalón?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Posso provar esta calça?"
+  },
+  {
+   "id": "3e15c11478",
+   "es": "pantalón",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "calça"
+  },
+  {
+   "id": "b9a352a319",
+   "es": "pantalones",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "calça"
+  },
+  {
+   "id": "31a61a9beb",
+   "es": "El jean está con descuento.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A calça jeans está com desconto."
+  },
+  {
+   "id": "549cb4b2a3",
+   "es": "zapatillas",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "tênis"
+  },
+  {
+   "id": "c9ac2aa711",
+   "es": "zapatilla",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tênis"
+  },
+  {
+   "id": "8f5e91d22e",
+   "es": "tenis",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tênis"
+  },
+  {
+   "id": "a66f0bca94",
+   "es": "Me compré unas zapatillas nuevas.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Comprei um tênis novo."
+  },
+  {
+   "id": "84725a39ef",
+   "es": "descuento",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "desconto"
+  },
+  {
+   "id": "145a740545",
+   "es": "¿Hay descuento en efectivo?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tem desconto à vista?"
+  },
+  {
+   "id": "9575ffd464",
+   "es": "liquidación / rebajas",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "liquidação"
+  },
+  {
+   "id": "a2c95cc47e",
+   "es": "liquidación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "liquidação"
+  },
+  {
+   "id": "bf9772cb5a",
+   "es": "rebajas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "liquidação"
+  },
+  {
+   "id": "b50174a113",
+   "es": "ofertas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "liquidação"
+  },
+  {
+   "id": "87b67a1070",
+   "es": "La tienda está de liquidación.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A loja está em liquidação."
+  },
+  {
+   "id": "eb7369015c",
+   "es": "Mais barato do que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8c7dd2b26a",
+   "es": "Comparar con mais… do que y menos… do que.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fc097ba968",
+   "es": "Para comparar: mais + adjetivo + do que (o solo que): a azul é mais barata do que a preta. Al revés: menos… do que. El adjetivo concuerda: mais barato, mais barata.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4377165e22",
+   "es": "La camiseta azul es más barata que la negra.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A camiseta azul é mais barata do que a preta."
+  },
+  {
+   "id": "8886198527",
+   "es": "Esta tienda es menos cara que aquella.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Esta loja é menos cara do que aquela."
+  },
+  {
+   "id": "1579a521c1",
+   "es": "Comparas con mais… do que.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b60436e644",
+   "es": "Comparas con menos… do que.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "86f97c7665",
+   "es": "¿Qué significa «do que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "29bbff5be8",
+   "es": "del cual",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63221560e8",
+   "es": "de lo que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "acf37f7b1a",
+   "es": "¿Qué significa «mais barato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6fe9104840",
+   "es": "muy barato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7575b4e742",
+   "es": "menos barato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "568fa9fed0",
+   "es": "tan barato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0685ad58a7",
+   "es": "La camiseta es más barata que el zapato.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "A camiseta é mais barata do que o sapato."
+  },
+  {
+   "id": "669cc598a5",
+   "es": "Mais… do que (o mais… que).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "do"
+  },
+  {
+   "id": "64cee0a7cd",
+   "es": "La cartera roja es más barata que la negra.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A bolsa vermelha é mais barata do que a preta."
+  },
+  {
+   "id": "d9efcf9f02",
+   "es": "Bolsa es femenino: mais barata.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "barata"
+  },
+  {
+   "id": "57af4cf2d7",
+   "es": "El autobús es más barato que el taxi.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O ônibus é mais barato do que o táxi."
+  },
+  {
+   "id": "9e9c5207de",
+   "es": "¿El metro es más caro que el autobús? (Responde que no, que es más barato.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O metrô é mais caro do que o ônibus?"
+  },
+  {
+   "id": "ded3151483",
+   "es": "Melhor, pior, maior, menor",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "bb9f7ffc76",
+   "es": "Usar los comparativos irregulares.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8ebb0af8f8",
+   "es": "Como en español, algunos son irregulares: melhor (mejor), pior (peor), maior (más grande, mayor) y menor (más chico, menor). No se dice mais bom: se dice melhor.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "71b3b96846",
+   "es": "Este restaurante es mejor que aquel.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Este restaurante é melhor do que aquele."
+  },
+  {
+   "id": "ee737cc86d",
+   "es": "Usas melhor, pior, maior y menor.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8dd293fb8e",
+   "es": "Pides una talla más grande o más chica.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "984fb2978b",
+   "es": "¿Qué significa «maior»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b3fd59ed01",
+   "es": "¿Qué significa «pior»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9053bde04c",
+   "es": "Este café es mejor que aquel: ¡es muy rico!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Este café é melhor do que aquele: é muito gostoso!"
+  },
+  {
+   "id": "fa7c4256ef",
+   "es": "No se dice mais bom: melhor.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "melhor"
+  },
+  {
+   "id": "eb5566f201",
+   "es": "Mi cuarto es más chico que el tuyo: es pequeño.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O meu quarto é menor do que o seu: é pequeno."
+  },
+  {
+   "id": "fb67569f91",
+   "es": "Una clienta vuelve a la tienda.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u9-troca"
+  },
+  {
+   "id": "f9e63aa43a",
+   "es": "Vendedor",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u9-troca"
+  },
+  {
+   "id": "0749b8d9f2",
+   "es": "¿Por qué vuelve la clienta a la tienda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u9-troca"
+  },
+  {
+   "id": "04377b6fd0",
+   "es": "Las zapatillas le quedaron chicas y quiere un número más grande",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u9-troca"
+  },
+  {
+   "id": "566e79de5c",
+   "es": "Las zapatillas le quedaron grandes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6ecfb7dc95",
+   "es": "Quiere otro color",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e521c0b1ab",
+   "es": "Quiere devolver el dinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "faa86fabee",
+   "es": "Dice: «comprei este tênis ontem, mas ficou pequeno. Posso trocar por um número maior?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u9-troca"
+  },
+  {
+   "id": "6ccb010823",
+   "es": "Este restaurante es peor que aquel.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Este restaurante é pior do que aquele."
+  },
+  {
+   "id": "30e92a8dee",
+   "es": "¿Esta talla está bien? (Responde que no, que quieres una más grande.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Este tamanho está bom?"
+  },
+  {
+   "id": "75c2f887ca",
+   "es": "¿Tienes una talla más chica?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Você tem um tamanho menor?"
+  },
+  {
+   "id": "2d5b7e113f",
+   "es": "Posso provar?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "78b997d865",
+   "es": "Probarte ropa y pedir otra talla.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c44303f7aa",
+   "es": "Provar es «probarse» (y «probar» comida): posso provar esta calça? Falsos amigos: calça es el «pantalón» y tênis, las «zapatillas». O tamanho es el talle; en calzado se dice o número.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f83bf0feb8",
+   "es": "Pides probarte algo: posso provar…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9f27e6d1a3",
+   "es": "Sabes que calça es «pantalón».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e4ae104f23",
+   "es": "¿Qué significa «calça»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b5ffe96ecb",
+   "es": "calza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8867f47e4d",
+   "es": "calzado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "721c9525ad",
+   "es": "media",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e57f7077cc",
+   "es": "Falso amigo: calça es el pantalón.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "calça"
+  },
+  {
+   "id": "d34a2162b9",
+   "es": "¿Me puedo probar estas zapatillas?",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Posso provar este tênis?"
+  },
+  {
+   "id": "65ebd26ce7",
+   "es": "¿Cuál es tu talla? — M.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual é o seu tamanho? — M."
+  },
+  {
+   "id": "6e04a00b04",
+   "es": "En una tienda de ropa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u9-loja"
+  },
+  {
+   "id": "5a3ef5e183",
+   "es": "Vendedora",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u9-loja"
+  },
+  {
+   "id": "b9c4a75f37",
+   "es": "¿Qué quiere la clienta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u9-loja"
+  },
+  {
+   "id": "94815e56a2",
+   "es": "Probarse un pantalón en una talla más grande",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u9-loja"
+  },
+  {
+   "id": "10ef39a386",
+   "es": "Comprar unas zapatillas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5fefe7d5b0",
+   "es": "Cambiar una camiseta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c5776c444c",
+   "es": "Pagar en cuotas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "79b4d2d50c",
+   "es": "Dice: «Posso provar esta calça? Mas eu queria um tamanho maior».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u9-loja"
+  },
+  {
+   "id": "d00dabacbe",
+   "es": "Quería probarme unas zapatillas blancas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu queria provar um tênis branco."
+  },
+  {
+   "id": "ffc5b6513c",
+   "es": "provar 👖",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Posso ajudar? (provar 👖)"
+  },
+  {
+   "id": "46cfb041ed",
+   "es": "¿Te ayudo? (Pregunta si te puedes probar el pantalón.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Posso ajudar? (provar 👖)"
+  },
+  {
+   "id": "510762af2d",
+   "es": "Desconto e troca",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "60f8fb0dfd",
+   "es": "Entender ofertas y cambiar un producto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "85deea5b77",
+   "es": "Desconto es «descuento» y liquidação, la «liquidación». Trocar es «cambiar» un producto: posso trocar? En Brasil es común pagar em três vezes sem juros (en tres cuotas sin interés).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7cd2286cf2",
+   "es": "¿Lo puedo cambiar por una talla más grande?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Posso trocar por um tamanho maior?"
+  },
+  {
+   "id": "04bc9aa68c",
+   "es": "Entiendes ofertas: desconto, liquidação.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "25494754b8",
+   "es": "Cambias un producto: posso trocar?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4c2b127867",
+   "es": "¿Qué significa «trocar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d32b90abcb",
+   "es": "tocar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c5891b685d",
+   "es": "trabar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f57c734c38",
+   "es": "devolver el dinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e88f6b2017",
+   "es": "¿Qué significa «liquidação»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3c4b2063c4",
+   "es": "factura",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f88fa5ec36",
+   "es": "caja",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "15e1d7607f",
+   "es": "vitrina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7410a934e7",
+   "es": "Un cartel en la vitrina de una zapatería.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u9-liquidacao"
+  },
+  {
+   "id": "90f7c95ec1",
+   "es": "¿Qué descuento tienen las zapatillas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u9-liquidacao"
+  },
+  {
+   "id": "fcee843ba0",
+   "es": "Hasta el 50 %",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u9-liquidacao"
+  },
+  {
+   "id": "77d4a41827",
+   "es": "El 50 % justo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "585109507d",
+   "es": "Hasta el 30 %",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9e3fc69d0d",
+   "es": "Ninguno",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "505a9aee72",
+   "es": "El cartel dice: «Tênis e sandálias com até 50% de desconto».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u9-liquidacao"
+  },
+  {
+   "id": "f2dec161f9",
+   "es": "¿Cómo se puede pagar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u9-liquidacao"
+  },
+  {
+   "id": "00b1d32fec",
+   "es": "Hasta en tres cuotas sin interés con tarjeta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u9-liquidacao"
+  },
+  {
+   "id": "0de8faf51a",
+   "es": "En diez cuotas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "03f4c95716",
+   "es": "Con interés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "937dfbfc21",
+   "es": "Dice: «Pagamento em até três vezes sem juros no cartão».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u9-liquidacao"
+  },
+  {
+   "id": "4a4a72efce",
+   "es": "¿Qué hace falta para cambiar el pantalón?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u9-loja"
+  },
+  {
+   "id": "689d02bb2e",
+   "es": "La factura, dentro de treinta días",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u9-loja"
+  },
+  {
+   "id": "f151545393",
+   "es": "Nada, se cambia siempre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "80811037b5",
+   "es": "Pagar un poco más",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d23e4b7cb4",
+   "es": "Volver en tres días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b1146a0404",
+   "es": "La vendedora dice: «Com a nota fiscal, você tem trinta dias para trocar».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u9-loja"
+  },
+  {
+   "id": "3235f3733d",
+   "es": "¿Hay descuento si pago en efectivo?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tem desconto se eu pagar à vista?"
+  },
+  {
+   "id": "b8880a1c36",
+   "es": "Las zapatillas te quedaron chicas. (Pregunta si las puedes cambiar por un número más grande.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O tênis ficou pequeno. O que você pergunta?"
+  },
+  {
+   "id": "873d498435",
+   "es": "¿Lo puedo cambiar?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Posso trocar?"
+  },
+  {
+   "id": "c2f5b59844",
+   "es": "O melhor do ano",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2d828753f3",
+   "es": "Elegir lo mejor: tão… quanto y el superlativo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "16a0ed2f18",
+   "es": "Igualdad: tão + adjetivo + quanto (tão boa quanto). Superlativo: o / a mais + adjetivo (o mais barato da loja) y los irregulares o melhor, o pior. «De» la tienda se dice da loja.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "403c96a2fd",
+   "es": "Estas son las zapatillas más baratas de la tienda.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Este é o tênis mais barato da loja."
+  },
+  {
+   "id": "699fb324d2",
+   "es": "Dices que algo es igual: tão… quanto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "de20e0de7a",
+   "es": "Eliges lo mejor: o melhor, o mais…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f104398edd",
+   "es": "¿Qué significa «tão»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "96dffc0734",
+   "es": "tanto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "602fae580f",
+   "es": "todo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bdd5108e7c",
+   "es": "La camiseta es tan linda como el pantalón.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A camiseta é tão bonita quanto a calça."
+  },
+  {
+   "id": "29f07b7ae6",
+   "es": "Igualdad: tão… quanto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quanto"
+  },
+  {
+   "id": "3c114563b6",
+   "es": "Es el celular más caro de la tienda.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "É o celular mais caro da loja."
+  },
+  {
+   "id": "e338d685e8",
+   "es": "Una persona compara dos celulares en un foro.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u9-celulares"
+  },
+  {
+   "id": "fb70a3b8b8",
+   "es": "¿Qué ventaja tiene el Fone Y?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u9-celulares"
+  },
+  {
+   "id": "80d0d88afb",
+   "es": "La pantalla es más grande",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u9-celulares"
+  },
+  {
+   "id": "29c4c47641",
+   "es": "Es más barato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "afd2e3fd58",
+   "es": "Es más liviano",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0390da8200",
+   "es": "Tiene mejor batería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c04b19e43",
+   "es": "Davi escribe: «O Fone Y tem uma tela maior, mas é mais caro e mais pesado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u9-celulares"
+  },
+  {
+   "id": "e1bc0249d3",
+   "es": "¿Cómo es la cámara del Fone X?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u9-celulares"
+  },
+  {
+   "id": "d32e24aeeb",
+   "es": "Tan buena como la del Fone Y",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u9-celulares"
+  },
+  {
+   "id": "da9a7fc7ed",
+   "es": "Mejor que la del Fone Y",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7c74a1b46",
+   "es": "Peor que la del Fone Y",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9559fc0191",
+   "es": "No tiene cámara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5cfeec3d45",
+   "es": "Dice: «A câmera do Fone X é tão boa quanto a do Fone Y».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u9-celulares"
+  },
+  {
+   "id": "1d6c9a2530",
+   "es": "¿Qué piensa Davi del Fone X?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u9-celulares"
+  },
+  {
+   "id": "5711d5c30a",
+   "es": "Que es el mejor celular del año",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u9-celulares"
+  },
+  {
+   "id": "fafdc26d04",
+   "es": "Que es el más caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "245d4769c8",
+   "es": "Que es peor que el Fone Y",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3c15a56e7",
+   "es": "Que tiene la peor batería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d22f9bc138",
+   "es": "Al final: «o Fone X é o melhor celular do ano».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u9-celulares"
+  },
+  {
+   "id": "04e4b9c725",
+   "es": "Casa Nova",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Qual é o melhor restaurante da sua cidade? (Casa Nova)"
+  },
+  {
+   "id": "3522aba738",
+   "es": "¿Cuál es el mejor restaurante de tu ciudad? (Responde que es Casa Nova.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual é o melhor restaurante da sua cidade? (Casa Nova)"
+  },
+  {
+   "id": "3f0c168e0d",
+   "es": "Es el mejor café de la ciudad.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "É o melhor café da cidade."
+  },
+  {
+   "id": "9513f71b7d",
+   "es": "Recomienda una tienda o un producto",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "17b8d627ed",
+   "es": "Recomiéndale a alguien una tienda, un restaurante o un producto: compáralo con otro y di por qué es el mejor.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "2d52b371c7",
+   "es": "recomiendo",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "recomendo"
+  },
+  {
+   "id": "cace680b90",
+   "es": "centro comercial",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "shopping"
+  },
+  {
+   "id": "4e300f7119",
+   "es": "calidad",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "qualidade"
+  },
+  {
+   "id": "3c134af418",
+   "es": "Comparas (mais… do que, menos… do que, tão… quanto)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "583c9e2f57",
+   "es": "Dices cuál es el mejor (o melhor, o mais…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "839b6f2d3a",
+   "es": "Comparo dos cosas.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "d4dd5a17f4",
+   "es": "Doy una razón con porque o con ejemplos.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a2-u9-troca": {
+   "setting": "Una clienta vuelve a la tienda.",
+   "lines": [
+    "Cliente: Oi, eu comprei este tênis ontem, mas ficou pequeno. Posso trocar por um número maior?",
+    "Vendedor: Claro. Qual número você quer?",
+    "Cliente: O trinta e oito. O trinta e sete é menor do que eu pensava.",
+    "Vendedor: Aqui está. Este é o último trinta e oito!"
+   ]
+  },
+  "pt.stim.a2-u9-loja": {
+   "setting": "En una tienda de ropa.",
+   "lines": [
+    "Vendedora: Posso ajudar?",
+    "Cliente: Posso provar esta calça? Mas eu queria um tamanho maior.",
+    "Vendedora: Claro. O provador é ali. Esta azul é mais barata do que a preta e está com desconto.",
+    "Cliente: Ótimo! E se não ficar bem, posso trocar depois?",
+    "Vendedora: Pode, sim. Com a nota fiscal, você tem trinta dias para trocar."
+   ]
+  },
+  "pt.stim.a2-u9-liquidacao": {
+   "setting": "Un cartel en la vitrina de una zapatería.",
+   "lines": [
+    "Liquidação de verão!",
+    "Tênis e sandálias com até 50% de desconto.",
+    "Os preços mais baixos da cidade.",
+    "Pagamento em até três vezes sem juros no cartão."
+   ]
+  },
+  "pt.stim.a2-u9-celulares": {
+   "setting": "Una persona compara dos celulares en un foro.",
+   "lines": [
+    "Comprei o Fone X e não o Fone Y. Por quê?",
+    "O Fone Y tem uma tela maior, mas é mais caro e mais pesado.",
+    "A câmera do Fone X é tão boa quanto a do Fone Y, e a bateria é melhor.",
+    "Para mim, o Fone X é o melhor celular do ano."
+   ]
+  }
+ }
+}

@@ -1,0 +1,1821 @@
+{
+ "unit": "b1-u08",
+ "level": "B1",
+ "titleTarget": "Tecnologia e comunicação",
+ "strings": [
+  {
+   "id": "c2c1e3f3eb",
+   "es": "Describir apps y aparatos con los relativos (que, com quem, onde, o que, o qual), buscar algo con el subjuntivo (procuro um aplicativo que seja…), pedir ayuda técnica, hablar de las redes sociales y usar el infinitivo pessoal (para a gente conversar, é importante vocês atualizarem).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "f8c2cf5536",
+   "es": "Puedes describir apps y aparatos, pedir ayuda técnica, hablar de las redes sociales y dar instrucciones con el infinitivo pessoal.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "fe08d5d5e1",
+   "es": "Relativos · subjuntivo en la relativa · infinitivo pessoal",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "b0ef380fb0",
+   "es": "Relativos: que sirve para personas y cosas (o aplicativo que eu baixei); con preposición y persona se usa quem (a amiga com quem eu moro); onde para lugares (a cidade onde eu moro); o que es «lo que» (tudo o que você precisa). O qual / a qual (os quais, as quais) es «el cual / la cual»: más formal, sobre todo después de preposición (a empresa para a qual eu trabalho). Como en español, si buscas algo que no sabes si existe, la relativa va en subjuntivo (procuro um aplicativo que seja simples = que sea), y si ya lo conoces, en indicativo (tenho um aplicativo que é ótimo). El infinitivo pessoal no existe en español: el infinitivo lleva la terminación de la persona cuando tiene sujeto propio. Con vocês / eles se agrega -em (é importante vocês atualizarem = es importante que actualicen; antes de entrarem = antes de que entren); con eu, você, ele y a gente queda igual (para a gente conversar = para que conversemos).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "e98a417864",
+   "es": "Busco una aplicación que sea simple.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Procuro um aplicativo que seja simples."
+  },
+  {
+   "id": "33fe6e3fde",
+   "es": "Esta es la amiga con quien vivo.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Essa é a amiga com quem eu moro."
+  },
+  {
+   "id": "cbf0d12740",
+   "es": "Es importante que ustedes actualicen la aplicación.",
+   "kinds": [
+    "example"
+   ],
+   "target": "É importante vocês atualizarem o aplicativo."
+  },
+  {
+   "id": "ba7f37ea50",
+   "es": "todo lo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "tudo o que"
+  },
+  {
+   "id": "504723bb7a",
+   "es": "Te voy a mandar todo lo que necesitas.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Vou te mandar tudo o que você precisa."
+  },
+  {
+   "id": "f90c999fb7",
+   "es": "el cual",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "o qual"
+  },
+  {
+   "id": "5ecc559157",
+   "es": "la cual",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o qual"
+  },
+  {
+   "id": "e4bbf677dc",
+   "es": "La empresa para la cual trabajo es de Curitiba.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "A empresa para a qual eu trabalho é de Curitiba."
+  },
+  {
+   "id": "da162e5d94",
+   "es": "el usuario",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "o usuário"
+  },
+  {
+   "id": "497dd6c301",
+   "es": "Esa app tiene muchos usuarios en Brasil.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Esse aplicativo tem muitos usuários no Brasil."
+  },
+  {
+   "id": "9530d81364",
+   "es": "las redes sociales",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "as redes sociais"
+  },
+  {
+   "id": "4926487981",
+   "es": "Ella pasa mucho tiempo en las redes sociales.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ela passa muito tempo nas redes sociais."
+  },
+  {
+   "id": "f11513cd6f",
+   "es": "publicar (en redes)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "postar"
+  },
+  {
+   "id": "54d850ca16",
+   "es": "publicar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "postar"
+  },
+  {
+   "id": "01bdded465",
+   "es": "postear",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "postar"
+  },
+  {
+   "id": "a8bdd6cb5d",
+   "es": "Ayer publiqué una foto de la playa.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ontem eu postei uma foto da praia."
+  },
+  {
+   "id": "24aa517bc5",
+   "es": "compartir",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "compartilhar"
+  },
+  {
+   "id": "fc4a33a4f1",
+   "es": "¿Puedes compartir el enlace conmigo?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Você pode compartilhar o link comigo?"
+  },
+  {
+   "id": "7fb8fa150e",
+   "es": "el «me gusta»",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "a curtida"
+  },
+  {
+   "id": "c13beb63af",
+   "es": "el like",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a curtida"
+  },
+  {
+   "id": "dcd62a7965",
+   "es": "el me gusta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a curtida"
+  },
+  {
+   "id": "ef0a13cd0f",
+   "es": "Mi foto tuvo muchos «me gusta».",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A minha foto teve muitas curtidas."
+  },
+  {
+   "id": "fb9da1a28d",
+   "es": "el seguidor",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o seguidor"
+  },
+  {
+   "id": "33b5fe497a",
+   "es": "Ella tiene muchos seguidores en las redes sociales.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ela tem muitos seguidores nas redes sociais."
+  },
+  {
+   "id": "8a71797bf4",
+   "es": "la videollamada",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "a videochamada"
+  },
+  {
+   "id": "eb752febf9",
+   "es": "Todos los domingos hago una videollamada con mi abuela.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Todo domingo faço uma videochamada com a minha avó."
+  },
+  {
+   "id": "2f9cb0be29",
+   "es": "el archivo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "o arquivo"
+  },
+  {
+   "id": "84681cdad4",
+   "es": "Tengo que guardar el archivo antes de apagar la computadora.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Preciso salvar o arquivo antes de desligar o computador."
+  },
+  {
+   "id": "d97914b2ba",
+   "es": "la batería",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a bateria"
+  },
+  {
+   "id": "fe9520dfa5",
+   "es": "La batería de mi celular se acaba muy rápido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A bateria do meu celular acaba muito rápido."
+  },
+  {
+   "id": "51cce67e26",
+   "es": "cargar (la batería); llevar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "carregar"
+  },
+  {
+   "id": "eebfcb74f1",
+   "es": "cargar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "carregar"
+  },
+  {
+   "id": "0021f9c455",
+   "es": "Necesito cargar el celular: me quedé sin batería.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Preciso carregar o celular: estou sem bateria."
+  },
+  {
+   "id": "4a9cbf9f8d",
+   "es": "actualizar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "atualizar"
+  },
+  {
+   "id": "be03b7e333",
+   "es": "Deberías actualizar la aplicación.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Você deveria atualizar o aplicativo."
+  },
+  {
+   "id": "6cc84e8c0e",
+   "es": "guardar (un archivo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "salvar"
+  },
+  {
+   "id": "2fcad64bb1",
+   "es": "guardar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "salvar"
+  },
+  {
+   "id": "3ec79ded81",
+   "es": "Antes de apagar, es mejor guardar el archivo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Antes de desligar, é melhor salvar o arquivo."
+  },
+  {
+   "id": "a4c3ef4b01",
+   "es": "el enlace",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "o link"
+  },
+  {
+   "id": "d01f64cac6",
+   "es": "el link",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o link"
+  },
+  {
+   "id": "599ad962a6",
+   "es": "el vínculo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o link"
+  },
+  {
+   "id": "0bf242d716",
+   "es": "Voy a mandar el enlace de la videollamada por WhatsApp.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Vou mandar o link da videochamada pelo zap."
+  },
+  {
+   "id": "c2b4608280",
+   "es": "el comentario",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "o comentário"
+  },
+  {
+   "id": "ed559e83e1",
+   "es": "La foto tuvo muchos comentarios.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A foto teve muitos comentários."
+  },
+  {
+   "id": "80fa6497f0",
+   "es": "el aparato, el dispositivo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "o aparelho"
+  },
+  {
+   "id": "f7ec663dc5",
+   "es": "el aparato",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o aparelho"
+  },
+  {
+   "id": "8d5ab5c1a6",
+   "es": "el dispositivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "o aparelho"
+  },
+  {
+   "id": "40f69469e3",
+   "es": "Ese aparato es muy caro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Esse aparelho é muito caro."
+  },
+  {
+   "id": "1f1bb8cbd4",
+   "es": "O celular não carrega",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a58ed1ec6a",
+   "es": "Pedir ayuda técnica por teléfono y hablar de la batería y de los aparatos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "73ca0e70b7",
+   "es": "Carregar es «cargar» la batería (o celular não carrega) y también «llevar» algo pesado (carregar uma mala); o carregador es el cargador. O aparelho es cualquier aparato o dispositivo: el celular, la computadora, la tele. Atualizar es «actualizar», sin c antes de la t (como ação, «acción»). Tudo o que es «todo lo que» (en el habla también tudo que). Ojo: desligar es «apagar» un aparato y apagar es «borrar». En el soporte técnico se trata de o senhor / a senhora, con el verbo en tercera persona: a senhora já atualizou?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "08a23968d0",
+   "es": "Mi celular no carga y la batería se acaba rápido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "O meu celular não carrega e a bateria acaba rápido."
+  },
+  {
+   "id": "ab1df85763",
+   "es": "Explicas un problema del celular: não carrega, a bateria acaba rápido.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "33c0ebfce9",
+   "es": "Entiendes al soporte técnico cuando te habla de a senhora / o senhor.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7a0c5d54fb",
+   "es": "¿Qué significa «carregar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "84f9c8a246",
+   "es": "encender",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e803b9767f",
+   "es": "el cargador",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d5d2539e15",
+   "es": "Sin batería, hay que cargar el celular: carregar. Ojo con los falsos amigos: desligar es «apagar» el aparato y apagar es «borrar».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "carregar"
+  },
+  {
+   "id": "0696881536",
+   "es": "¿Qué significa «o aparelho»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "536fe13da9",
+   "es": "el estacionamiento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e0b116408c",
+   "es": "el espejo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8ebb7e2568",
+   "es": "la apariencia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa7426e812",
+   "es": "¿Usted ya actualizó el dispositivo?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A senhora já atualizou o aparelho?"
+  },
+  {
+   "id": "ca2eb46686",
+   "es": "Con a senhora (usted) el verbo va en tercera persona: atualizou. Atualizei es la forma de eu y atualizar es el infinitivo. Fíjate en la ortografía: atualizar, sin c.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "atualizou"
+  },
+  {
+   "id": "3736575947",
+   "es": "Teresa llama al soporte técnico porque su celular nuevo tiene un problema.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u8-suporte"
+  },
+  {
+   "id": "e1fc033cc3",
+   "es": "¿Qué problema tiene el celular de Teresa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u8-suporte"
+  },
+  {
+   "id": "7ac6d978b1",
+   "es": "No carga bien y la batería se acaba muy rápido",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u8-suporte"
+  },
+  {
+   "id": "bbf824f788",
+   "es": "Se le rompió la pantalla",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b649704dd2",
+   "es": "Teresa olvidó la contraseña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "67872426b1",
+   "es": "Teresa dice «O meu celular novo não carrega direito e a bateria acaba muito rápido».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u8-suporte"
+  },
+  {
+   "id": "3a81a85528",
+   "es": "¿Cómo va a ayudarla Marcelo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u8-suporte"
+  },
+  {
+   "id": "edfc4ac117",
+   "es": "Le va a mandar un enlace con todo lo que tiene que hacer",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u8-suporte"
+  },
+  {
+   "id": "38913eb345",
+   "es": "Va a ir a su casa mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44d151a857",
+   "es": "Le va a cambiar el celular por otro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "08c827cfb2",
+   "es": "Va a llamarla otra vez el lunes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b59e13d7fa",
+   "es": "Marcelo dice «Vou mandar um link com tudo o que a senhora precisa fazer». Tudo o que = todo lo que.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u8-suporte"
+  },
+  {
+   "id": "bbc52b8d86",
+   "es": "¿Qué debería hacer Teresa antes de actualizar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u8-suporte"
+  },
+  {
+   "id": "c944e40311",
+   "es": "Guardar las fotos en la computadora",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u8-suporte"
+  },
+  {
+   "id": "56f4be2e25",
+   "es": "Borrar las fotos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f61efeb692",
+   "es": "Comprar un cargador nuevo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "408be30983",
+   "es": "Apagar el celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f317793d61",
+   "es": "Marcelo dice «antes de atualizar, é melhor salvar as fotos no computador». Salvar un archivo o una foto es «guardarlo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u8-suporte"
+  },
+  {
+   "id": "12f70b1dec",
+   "es": "¿Qué tienes que hacer? (Responde que necesitas cargar el celular.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O seu celular está sem bateria. O que você precisa fazer?"
+  },
+  {
+   "id": "85fad6a646",
+   "es": "Um aplicativo que seja simples",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cc7018973e",
+   "es": "Describir apps y archivos con los relativos y buscar algo con el subjuntivo (que seja…).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ee835bb1e0",
+   "es": "Los relativos: que (personas y cosas: o aplicativo que eu baixei), com quem / para quem con personas (a amiga com quem eu moro), onde con lugares y o que = «lo que». O qual / a qual («el cual / la cual») es más formal y aparece sobre todo después de una preposición: a empresa para a qual eu trabalho. Si buscas algo que no sabes si existe, el verbo de la relativa va en subjuntivo, igual que en español: procuro um aplicativo que seja simples (que sea). Si ya lo tienes, va en indicativo: tenho um aplicativo que é ótimo. Falso amigo: salvar un archivo es «guardarlo» (también significa «rescatar»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e6aca4f739",
+   "es": "Usas que, com quem, onde, o que y a qual para unir ideas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f82c995451",
+   "es": "Buscas algo con que + subjuntivo (que seja) y describes lo que tienes con indicativo (que é).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "804c57c452",
+   "es": "¿Qué significa «salvar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4ed33f9103",
+   "es": "enviar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2e20976e22",
+   "es": "Tienes que guardar el archivo antes de apagar la computadora.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você precisa salvar o arquivo antes de desligar o computador."
+  },
+  {
+   "id": "d9dec588e1",
+   "es": "Salvar un archivo es «guardarlo». Apagar es «borrar» (lo contrario de lo que quieres) y ligar es «encender» o «llamar».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "salvar"
+  },
+  {
+   "id": "b2a02a8a08",
+   "es": "Busco una aplicación que sea simple y barata.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Procuro um aplicativo que seja simples e barato."
+  },
+  {
+   "id": "af9438d7b6",
+   "es": "Todavía no conoces esa aplicación (la buscas), así que la relativa va en subjuntivo, como en español: que seja («que sea»). É sería para una app que ya tienes; ser es el infinitivo y foi, el pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "seja"
+  },
+  {
+   "id": "c9c9850876",
+   "es": "Tengo una aplicación que es buenísima para estudiar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tenho um aplicativo que é ótimo para estudar."
+  },
+  {
+   "id": "6407b0fbaf",
+   "es": "Esa aplicación tiene muchos usuarios en Brasil.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Esse aplicativo tem muitos usuários no Brasil."
+  },
+  {
+   "id": "cb616c2b07",
+   "es": "Os usuários son las personas que usan la aplicación (o usuário, a usuária). Os arquivos son archivos y os carregadores, cargadores.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "usuários"
+  },
+  {
+   "id": "0da7e7660c",
+   "es": "Después de una preposición y para una persona se usa quem: com quem («con quien»). Onde es para lugares, y o qual no concuerda con amiga (sería com a qual, más formal).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "quem"
+  },
+  {
+   "id": "1ed8314f48",
+   "es": "A qual concuerda con a empresa (femenino): para a qual = «para la cual». O qual es masculino, y quem se usa sólo para personas.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "a qual"
+  },
+  {
+   "id": "0c0ae2d9c2",
+   "es": "computador",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Você salvou o arquivo? (computador)"
+  },
+  {
+   "id": "ad5ef01e57",
+   "es": "¿Guardaste el archivo? (Responde que sí, que lo guardaste en la computadora.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você salvou o arquivo? (computador)"
+  },
+  {
+   "id": "c887db48a6",
+   "es": "Nas redes sociais",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "16f143e543",
+   "es": "Hablar de lo que publicas y compartes en las redes sociales.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "81f644d1ed",
+   "es": "Postar es «publicar» en las redes (postei uma foto). Compartilhar es «compartir», con lh. Curtir es un falso amigo: significa «disfrutar» (curti muito a festa) y también dar «me gusta»; por eso a curtida es el «me gusta». O seguidor y o comentário son como en español. En Brasil se dice nas redes sociais (em + as) y no zap para WhatsApp.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c2a210db36",
+   "es": "Publiqué una foto de la playa en las redes sociales.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Postei uma foto da praia nas redes sociais."
+  },
+  {
+   "id": "2c5428d013",
+   "es": "La foto tuvo muchos «me gusta» y muchos comentarios.",
+   "kinds": [
+    "example"
+   ],
+   "target": "A foto teve muitas curtidas e muitos comentários."
+  },
+  {
+   "id": "1c4c69f24a",
+   "es": "Cuentas qué publicas y compartes: postei, compartilho.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3244e73c98",
+   "es": "Sabes que curtir es «disfrutar» y dar «me gusta» (a curtida).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6aacd531fb",
+   "es": "¿Qué significa «postar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "635d85908e",
+   "es": "apostar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "94fb693851",
+   "es": "esperar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "de1f454e62",
+   "es": "agarrar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b1abd9b286",
+   "es": "Ontem pide el pasado (perfeito) de eu: postei, como falei o trabalhei. Postar y compartilhar son infinitivos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "postei"
+  },
+  {
+   "id": "c91a42412b",
+   "es": "¿Qué significa «a curtida»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5191103d44",
+   "es": "la cortina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "156e248a52",
+   "es": "el corte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5ec404dec4",
+   "es": "Dos hermanos, Luana y Vítor, discuten en su casa de Campinas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u8-irmaos"
+  },
+  {
+   "id": "9dfb11c869",
+   "es": "Vítor",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u8-irmaos"
+  },
+  {
+   "id": "59398ac2ae",
+   "es": "¿Qué está haciendo Vítor en el celular?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u8-irmaos"
+  },
+  {
+   "id": "950363f0e7",
+   "es": "Está leyendo los comentarios de un video que publicó",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u8-irmaos"
+  },
+  {
+   "id": "2adc6ee4dd",
+   "es": "Está mirando una película",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "311b8c4d42",
+   "es": "Está haciendo una videollamada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b0df45e189",
+   "es": "Está borrando sus fotos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4cd70e9126",
+   "es": "Vítor dice «Postei um vídeo ontem e agora estou lendo os comentários».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u8-irmaos"
+  },
+  {
+   "id": "f9068819b7",
+   "es": "¿Qué le critica Luana a Vítor?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u8-irmaos"
+  },
+  {
+   "id": "daaf2adbe8",
+   "es": "Que ni siquiera conoce a sus seguidores",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u8-irmaos"
+  },
+  {
+   "id": "2945067ea7",
+   "es": "Que publica demasiadas fotos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32739d791d",
+   "es": "Que no tiene seguidores",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fac93e3d93",
+   "es": "Que nunca le da «me gusta» a sus videos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6bde1e85e5",
+   "es": "Luana dice «Você nem conhece os seus seguidores». Vítor responde «Tanto faz. Fico feliz com cada curtida».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u8-irmaos"
+  },
+  {
+   "id": "f74cc3af1e",
+   "es": "¿Qué van a hacer después de la cena?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u8-irmaos"
+  },
+  {
+   "id": "f732b47b2e",
+   "es": "Una videollamada con la abuela",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u8-irmaos"
+  },
+  {
+   "id": "c88f339d5d",
+   "es": "Publicar un video juntos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "011841d2e6",
+   "es": "Mirar las redes sociales",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8faa5fac8f",
+   "es": "Luana dice «depois do jantar a gente faz uma videochamada com a vovó». Antes, «a mamãe pediu para a gente jantar sem celular».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u8-irmaos"
+  },
+  {
+   "id": "bc21c31745",
+   "es": "Publiqué una foto en las redes sociales.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Postei uma foto nas redes sociais."
+  },
+  {
+   "id": "ba51f80e18",
+   "es": "fotos",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "O que você faz nas redes sociais? (fotos)"
+  },
+  {
+   "id": "35fa7a58c3",
+   "es": "¿Qué haces en las redes sociales? (Responde que compartes fotos con tus amigos.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você faz nas redes sociais? (fotos)"
+  },
+  {
+   "id": "e0ce94ee60",
+   "es": "Para a gente conversar",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "389f09e1ae",
+   "es": "Dar instrucciones para una videollamada con el infinitivo pessoal (é importante vocês…, para a gente…).",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2c4d71fb61",
+   "es": "El infinitivo pessoal no existe en español: el infinitivo toma la terminación de la persona cuando tiene un sujeto propio. Con vocês o eles se agrega -em: é importante vocês atualizarem o aplicativo (es importante que ustedes actualicen la app), antes de entrarem (antes de que entren). Con eu, você, ele y a gente se queda igual: vou mandar o link para a gente conversar (para que conversemos). El español usa que + subjuntivo; el portugués, este infinitivo. O link es «el enlace» y a videochamada, «la videollamada».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d4ba34d13c",
+   "es": "Voy a mandar el enlace para que conversemos.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Vou mandar o link para a gente conversar."
+  },
+  {
+   "id": "7c014be3eb",
+   "es": "Usas el infinitivo pessoal: é importante vocês atualizarem, antes de entrarem.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "92960d6672",
+   "es": "Organizas una videollamada: mandas o link y explicas qué hacer.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0f402c6d56",
+   "es": "¿Qué significa «a videochamada»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "647eff21f2",
+   "es": "el mensaje de voz",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4d91327f4f",
+   "es": "la llamada perdida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e82f9328c5",
+   "es": "la contraseña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "884a8f7f35",
+   "es": "¿Qué significa «o link»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fdfe13d95b",
+   "es": "el lago",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b2b147dbe",
+   "es": "la línea",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f604eac15",
+   "es": "el anillo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32187389c2",
+   "es": "Para entrar en una videollamada se manda o link («el enlace»). Un carregador (cargador) o un seguidor no se mandan por el zap.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "link"
+  },
+  {
+   "id": "1e2b1d3d10",
+   "es": "Es importante que ustedes actualicen la aplicación antes de la reunión.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "É importante vocês atualizarem o aplicativo antes da reunião."
+  },
+  {
+   "id": "36f7e2a486",
+   "es": "Con vocês como sujeto, el infinitivo pessoal agrega -em: atualizarem (el español dice «que actualicen»). Atualizou y atualizei son pasados de você y de eu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "atualizarem"
+  },
+  {
+   "id": "bfecc55a83",
+   "es": "Después de para va el infinitivo; con a gente el infinitivo pessoal no cambia: para a gente conversar («para que conversemos»). Conversa y converso son formas del presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "conversar"
+  },
+  {
+   "id": "380430b817",
+   "es": "Un aviso de una escuela de Porto Alegre para los padres.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u8-videochamada"
+  },
+  {
+   "id": "4eeeda92b3",
+   "es": "¿Qué tienen que hacer los padres antes de la reunión?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u8-videochamada"
+  },
+  {
+   "id": "6bd9678231",
+   "es": "Descargar la aplicación EscolaMeet",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u8-videochamada"
+  },
+  {
+   "id": "ccae608aee",
+   "es": "Ir a la escuela el viernes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dee27e4592",
+   "es": "Llamar a la profesora Rita",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c64024851f",
+   "es": "Mandar un mensaje por WhatsApp",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "570e13df9c",
+   "es": "El aviso dice «É importante vocês baixarem o aplicativo EscolaMeet antes da reunião». Baixarem es el infinitivo pessoal de baixar (descargar).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u8-videochamada"
+  },
+  {
+   "id": "c7e338f7a3",
+   "es": "¿Cómo y cuándo van a recibir el enlace?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u8-videochamada"
+  },
+  {
+   "id": "c8fff8bc9a",
+   "es": "Por WhatsApp, a las siete de la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u8-videochamada"
+  },
+  {
+   "id": "b04e2b73c7",
+   "es": "Por correo, el jueves",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4c0f56daf",
+   "es": "En la escuela, a las siete de la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1fdae1191a",
+   "es": "Por teléfono, el viernes a la tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "917d6881b4",
+   "es": "El aviso dice «a escola vai mandar o link pelo zap, às sete da noite». O zap es WhatsApp en el habla de Brasil.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u8-videochamada"
+  },
+  {
+   "id": "a2e858f081",
+   "es": "Es importante que ustedes guarden el archivo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "É importante vocês salvarem o arquivo."
+  },
+  {
+   "id": "e6cbed552a",
+   "es": "¿Por qué mandaste el enlace? (Responde que es para que ustedes hagan la videollamada; usa «para a gente».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Por que você mandou o link?"
+  },
+  {
+   "id": "fca9257bf1",
+   "es": "Recomendo este aplicativo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c24b45741f",
+   "es": "Entender la reseña de una app y recomendar una con relativos, subjuntivo e infinitivo pessoal.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b8c49cc520",
+   "es": "Para recomendar una app, junta lo de la unidad: los relativos (é um aplicativo que tem…, o que eu mais gosto é…), el subjuntivo para lo que buscas (procuro um aparelho que tenha uma bateria boa) y el infinitivo pessoal para los consejos (é importante vocês atualizarem…). Recuerda los falsos amigos: salvar (guardar), carregar (cargar, llevar), curtir (disfrutar, dar «me gusta») y desligar (apagar un aparato).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "92be451301",
+   "es": "Lo que más me gusta es que la aplicación es simple.",
+   "kinds": [
+    "example"
+   ],
+   "target": "O que eu mais gosto é que o aplicativo é simples."
+  },
+  {
+   "id": "aaa51bf89c",
+   "es": "Busco un aparato que tenga una buena batería.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Procuro um aparelho que tenha uma bateria boa."
+  },
+  {
+   "id": "24006b6463",
+   "es": "Entiendes una reseña: lo bueno, lo malo y si vale la pena.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a911f2cc20",
+   "es": "Recomiendas una app con relativos, subjuntivo e infinitivo pessoal.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b75ae97bee",
+   "es": "¿Qué significa «tudo o que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "83bd9a13ed",
+   "es": "nada más",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cce049c900",
+   "es": "lo de siempre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5480e453f7",
+   "es": "Una reseña de una app para aprender idiomas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u8-resenha"
+  },
+  {
+   "id": "052bc32614",
+   "es": "¿Qué tiene de bueno la aplicación, según la reseña?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u8-resenha"
+  },
+  {
+   "id": "3e451513dc",
+   "es": "Clases cortas, audios y videollamadas con profesores",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u8-resenha"
+  },
+  {
+   "id": "cce2cb3545",
+   "es": "Clases largas con un profesor en casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a23c2ab42",
+   "es": "Juegos para niños",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a3d5d29c6e",
+   "es": "Un chat con otros usuarios",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "494fef282c",
+   "es": "La reseña dice «Ele tem aulas curtas, áudios e videochamadas com professores, o que ajuda muito». O que = «lo que».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u8-resenha"
+  },
+  {
+   "id": "2766a3e4ff",
+   "es": "¿Cuál es el único problema de la aplicación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u8-resenha"
+  },
+  {
+   "id": "9fad2f5576",
+   "es": "Gasta mucha batería: hay que cargar el celular dos veces por día",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u8-resenha"
+  },
+  {
+   "id": "fbb2d5803d",
+   "es": "Es muy cara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bebb42051e",
+   "es": "No tiene audios",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "385ac9cf2c",
+   "es": "No funciona en la computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "103a0e24f1",
+   "es": "La reseña dice «O único problema é a bateria: o aplicativo gasta muito, e eu preciso carregar o celular duas vezes por dia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u8-resenha"
+  },
+  {
+   "id": "acad5f2fec",
+   "es": "¿Qué puedes compartir en las redes sociales?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u8-resenha"
+  },
+  {
+   "id": "0a9f4213b4",
+   "es": "Tu nota de la semana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u8-resenha"
+  },
+  {
+   "id": "f406777626",
+   "es": "Tus clases con los profesores",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "653a637128",
+   "es": "Tus audios",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e21e0810e2",
+   "es": "Tu contraseña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce1bc1ad7e",
+   "es": "La reseña dice «Você também pode compartilhar a sua nota da semana nas redes sociais e ganhar curtidas dos amigos».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u8-resenha"
+  },
+  {
+   "id": "f071814389",
+   "es": "¿Qué piden hacer antes de entrar en la videollamada?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u8-videochamada"
+  },
+  {
+   "id": "69d5a5b86f",
+   "es": "Cargar bien el celular o la computadora",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u8-videochamada"
+  },
+  {
+   "id": "0dc840f361",
+   "es": "Actualizar el celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f43b294d81",
+   "es": "Apagar la computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17c6ff97fc",
+   "es": "Guardar los archivos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5cb6dfdc6a",
+   "es": "El aviso dice «Antes de entrarem na videochamada, carreguem bem o celular ou o computador». Entrarem es infinitivo pessoal: «antes de que entren».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u8-videochamada"
+  },
+  {
+   "id": "0db3406d8e",
+   "es": "La aplicación que descargué tiene muchos usuarios.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O aplicativo que eu baixei tem muitos usuários."
+  },
+  {
+   "id": "df3db0d47e",
+   "es": "Para una cosa y sin preposición se usa que: o aplicativo que eu baixei. Quem es para personas y onde, para lugares.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "que"
+  },
+  {
+   "id": "7f6a34032c",
+   "es": "¿Puedes compartir el enlace con los usuarios?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Você pode compartilhar o link com os usuários?"
+  },
+  {
+   "id": "c465a3ad74",
+   "es": "videochamada",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Que aplicativo você procura? (videochamada)"
+  },
+  {
+   "id": "f8ff35aefd",
+   "es": "¿Qué aplicación buscas? (Responde que buscas una aplicación que tenga videollamada; empieza con «Procuro».)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Que aplicativo você procura? (videochamada)"
+  },
+  {
+   "id": "70e4417f40",
+   "es": "Recomienda una app",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "901e14686b",
+   "es": "Recomienda una aplicación que uses (real o inventada): di qué es, qué tiene de bueno y de malo, y por qué tus amigos deberían usarla. Usa relativos (que, o que, onde…) y el infinitivo pessoal (para a gente…, é importante vocês…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "4071cc8641",
+   "es": "Usas un relativo (um aplicativo que…, o que…, onde…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e1386eba6e",
+   "es": "Usas el infinitivo pessoal (para a gente…, é importante vocês…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1f2830fedb",
+   "es": "Recomiendas la app (vale a pena, vocês deveriam…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "31586a8674",
+   "es": "Uno ideas con que, o que y onde (um aplicativo que tem…, o que eu mais gosto…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "c6278d1766",
+   "es": "Con vocês, el infinitivo lleva -em (é importante vocês atualizarem); con a gente, no cambia (para a gente estudar).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "14f1d7256d",
+   "es": "Digo lo bueno, lo malo y por qué vale la pena.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "db2e75d330",
+   "es": "Escritura libre: la tecnología en tu vida",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "350dd4c1ba",
+   "es": "Escribe sobre la tecnología en tu vida: qué aparatos y aplicaciones usas, cómo hablas con tu familia y tus amigos, qué publicas o compartes en las redes y qué te preocupa. No hay una respuesta correcta: compara tu texto con el modelo y repasa la lista de control.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "4684d349a0",
+   "es": "Pista: une ideas con que, onde u o que (o aplicativo que…, o que me preocupa…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "86ee1cbb46",
+   "es": "Pista: da tu opinión o di qué te preocupa (acho que…, me preocupa que…, fico feliz que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3927f8ff1d",
+   "es": "Pista: unas 90 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "31e059ad0e",
+   "es": "Uno mis ideas con que, onde y o que.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "06a8a399f1",
+   "es": "Uso el subjuntivo después de procuro um aplicativo que… (que desligue, que seja).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "b598060bbf",
+   "es": "Digo qué me preocupa o qué opino (o que me preocupa é…, acho que…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.b1-u8-suporte": {
+   "setting": "Teresa llama al soporte técnico porque su celular nuevo tiene un problema.",
+   "lines": [
+    "Marcelo: Suporte técnico, boa tarde. Com quem eu falo?",
+    "Teresa: Aqui é a Teresa. O meu celular novo não carrega direito e a bateria acaba muito rápido.",
+    "Marcelo: Entendi. A senhora já atualizou o aparelho?",
+    "Teresa: Não sei. Eu não entendo muito de tecnologia.",
+    "Marcelo: Sem problema. Vou mandar um link com tudo o que a senhora precisa fazer.",
+    "Teresa: E quando eu atualizar, vou perder as minhas fotos?",
+    "Marcelo: Não. Mas antes de atualizar, é melhor salvar as fotos no computador.",
+    "Teresa: Combinado. Muito obrigada pela ajuda!"
+   ]
+  },
+  "pt.stim.b1-u8-irmaos": {
+   "setting": "Dos hermanos, Luana y Vítor, discuten en su casa de Campinas.",
+   "lines": [
+    "Luana: Vítor, você está no celular há três horas! Sai um pouco das redes sociais.",
+    "Vítor: Calma! Postei um vídeo ontem e agora estou lendo os comentários.",
+    "Luana: E quem são essas pessoas? Você nem conhece os seus seguidores.",
+    "Vítor: Tanto faz. Fico feliz com cada curtida.",
+    "Luana: Eu sei, mas a mamãe pediu para a gente jantar sem celular.",
+    "Vítor: Tá bom. Só vou salvar o vídeo e já vou.",
+    "Luana: Rápido! E depois do jantar a gente faz uma videochamada com a vovó."
+   ]
+  },
+  "pt.stim.b1-u8-videochamada": {
+   "setting": "Un aviso de una escuela de Porto Alegre para los padres.",
+   "lines": [
+    "Prezados pais: a reunião de sexta-feira vai ser por videochamada.",
+    "É importante vocês baixarem o aplicativo EscolaMeet antes da reunião.",
+    "No dia, a escola vai mandar o link pelo zap, às sete da noite.",
+    "Antes de entrarem na videochamada, carreguem bem o celular ou o computador.",
+    "Se der problema, a professora Rita pode ajudar.",
+    "Atenciosamente, Escola Aquarela."
+   ]
+  },
+  "pt.stim.b1-u8-resenha": {
+   "setting": "Una reseña de una app para aprender idiomas.",
+   "lines": [
+    "Quem procura um aplicativo que seja simples para estudar espanhol vai gostar do Falô.",
+    "Ele tem aulas curtas, áudios e videochamadas com professores, o que ajuda muito.",
+    "Você também pode compartilhar a sua nota da semana nas redes sociais e ganhar curtidas dos amigos.",
+    "O único problema é a bateria: o aplicativo gasta muito, e eu preciso carregar o celular duas vezes por dia.",
+    "Outra coisa: o aplicativo só funciona bem se você atualizar sempre.",
+    "Mas vale a pena!"
+   ]
+  }
+ }
+}

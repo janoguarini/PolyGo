@@ -194,6 +194,19 @@ const COURSES = [
     word: ['fri-bonjour', /buongiorno|ciao/i],
     publish: '20270329120200_publish_fr_from_it.sql',
   },
+  // Portugués de Brasil para italohablantes (20270330120000_pt_from_it_course.sql).
+  {
+    code: 'pt-from-it',
+    target: 'pt',
+    source: 'it',
+    prefix: 'pti',
+    levels: [['A1', 16], ['A2', 12], ['B1', 12]],
+    lessons: 460,
+    words: 681,
+    exercises: 3866,
+    word: ['pti-obrigado', /grazie/i],
+    publish: '20270330120200_publish_pt_from_it.sql',
+  },
   // Italiano para francófonos (20270315120000_it_from_fr_course.sql).
   {
     code: 'it-from-fr',

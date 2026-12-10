@@ -1,0 +1,1804 @@
+{
+ "unit": "b1-u07",
+ "level": "B1",
+ "titleTarget": "Saúde e bem-estar",
+ "strings": [
+  {
+   "id": "093a5b9a73",
+   "es": "Dar y pedir consejos de salud con el futuro do pretérito (deveria, seria melhor, no seu lugar eu faria…), hablar del sueño, del estrés y de hábitos sanos, y reaccionar con emoción con fico feliz que y tenho medo que + subjuntivo.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "820a56223f",
+   "es": "Puedes dar y pedir consejos de salud, hablar del estrés, del sueño y de hábitos sanos, y reaccionar con emoción a lo que te cuenta otra persona.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "4e9c65e3cd",
+   "es": "Futuro do pretérito · subjuntivo con sentimientos · quanto mais…",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "df03918a8c",
+   "es": "El futuro do pretérito es el condicional del español y se forma igual: infinitivo + -ia (dormiria, falaria, tiraria; fazer → faria, dizer → diria). Sirve para aconsejar: você deveria (deberías), seria melhor (sería mejor), no seu lugar eu faria… (en tu lugar, yo haría…). Ojo: con você el verbo va en tercera persona (você deveria = deberías). En el habla, el imperfeito reemplaza muchas veces al condicional: no seu lugar, eu ia ao médico (= iría). Con sentimientos + que se usa el subjuntivo, como en español: fico feliz que você esteja melhor (me alegra que estés mejor), tenho medo que você fique doente (tengo miedo de que te enfermes), me preocupa que… En el habla se dice tenho medo que, sin «de». Quanto mais… mais / melhor / pior = cuanto más… más / mejor / peor; cada vez mais = cada vez más.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "15a9c1be2d",
+   "es": "En tu lugar, yo haría más ejercicio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "No seu lugar, eu faria mais exercício."
+  },
+  {
+   "id": "3c9ced692e",
+   "es": "Me alegra que estés mejor.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Fico feliz que você esteja melhor."
+  },
+  {
+   "id": "3728ee38a2",
+   "es": "Cuanto más ejercicio haces, mejor duermes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quanto mais exercício você faz, melhor você dorme."
+  },
+  {
+   "id": "3304fc5862",
+   "es": "deberías, debería",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "deveria"
+  },
+  {
+   "id": "62f2650a40",
+   "es": "deberías",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "deveria"
+  },
+  {
+   "id": "a531348a53",
+   "es": "debería",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "deveria"
+  },
+  {
+   "id": "e3695ee256",
+   "es": "Deberías dormir más.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Você deveria dormir mais."
+  },
+  {
+   "id": "160245fd9b",
+   "es": "en tu lugar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "no seu lugar"
+  },
+  {
+   "id": "2fac2d226a",
+   "es": "en su lugar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "no seu lugar"
+  },
+  {
+   "id": "c51b47ddff",
+   "es": "yo que tú",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "no seu lugar"
+  },
+  {
+   "id": "f0677bb4ed",
+   "es": "En tu lugar, yo iría al médico.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "No seu lugar, eu ia ao médico."
+  },
+  {
+   "id": "718d23b834",
+   "es": "sería mejor",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "seria melhor"
+  },
+  {
+   "id": "e0cc476ef1",
+   "es": "Sería mejor que te quedes en casa hoy.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Seria melhor você ficar em casa hoje."
+  },
+  {
+   "id": "e1f8658416",
+   "es": "me alegra que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "fico feliz que"
+  },
+  {
+   "id": "1301e00245",
+   "es": "me alegro de que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fico feliz que"
+  },
+  {
+   "id": "30329f1c29",
+   "es": "me pone feliz que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fico feliz que"
+  },
+  {
+   "id": "5f67b845c0",
+   "es": "tengo miedo de que",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "tenho medo que"
+  },
+  {
+   "id": "c2efd0fa4b",
+   "es": "temo que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tenho medo que"
+  },
+  {
+   "id": "7b7ea7447c",
+   "es": "Tengo miedo de que te enfermes.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Tenho medo que você fique doente."
+  },
+  {
+   "id": "3958118122",
+   "es": "la salud",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a saúde"
+  },
+  {
+   "id": "3031ac0b95",
+   "es": "La salud es lo primero.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A saúde vem em primeiro lugar."
+  },
+  {
+   "id": "c9255b1f37",
+   "es": "el estrés",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "o estresse"
+  },
+  {
+   "id": "e2c84b1bd4",
+   "es": "El estrés en el trabajo es cada vez mayor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O estresse no trabalho está cada vez maior."
+  },
+  {
+   "id": "30c6dd67ef",
+   "es": "sano, saludable",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "saudável"
+  },
+  {
+   "id": "b278a37566",
+   "es": "sano",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "saudável"
+  },
+  {
+   "id": "20e2034241",
+   "es": "saludable",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "saudável"
+  },
+  {
+   "id": "910c444bfc",
+   "es": "Ella tiene una alimentación sana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ela tem uma alimentação saudável."
+  },
+  {
+   "id": "07d8c7d6e2",
+   "es": "el ejercicio",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "o exercício"
+  },
+  {
+   "id": "72160b7f05",
+   "es": "Hago ejercicio tres veces por semana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Faço exercício três vezes por semana."
+  },
+  {
+   "id": "aeba90d907",
+   "es": "cuidarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "se cuidar"
+  },
+  {
+   "id": "edd8e63cab",
+   "es": "Ella se cuida: come bien y duerme ocho horas.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ela se cuida: come bem e dorme oito horas."
+  },
+  {
+   "id": "db259393af",
+   "es": "adelgazar, bajar de peso",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "emagrecer"
+  },
+  {
+   "id": "a021e1c974",
+   "es": "adelgazar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "emagrecer"
+  },
+  {
+   "id": "e04f59f2bc",
+   "es": "bajar de peso",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "emagrecer"
+  },
+  {
+   "id": "b880ebeeb3",
+   "es": "Él quiere bajar de peso y va al gimnasio todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ele quer emagrecer e vai à academia todo dia."
+  },
+  {
+   "id": "5cef572862",
+   "es": "agotado",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "esgotado"
+  },
+  {
+   "id": "7494f4388f",
+   "es": "Estoy agotado: trabajé doce horas hoy.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estou esgotado: trabalhei doze horas hoje."
+  },
+  {
+   "id": "aafcc3672f",
+   "es": "el bienestar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "o bem-estar"
+  },
+  {
+   "id": "492d8a4d43",
+   "es": "Quien duerme bien tiene más bienestar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quem dorme bem tem mais bem-estar."
+  },
+  {
+   "id": "84eef3c667",
+   "es": "cuanto más",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "quanto mais"
+  },
+  {
+   "id": "2d258def8e",
+   "es": "Cuanto más duermes, mejor te sientes.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Quanto mais você dorme, melhor você se sente."
+  },
+  {
+   "id": "dd4161d938",
+   "es": "el sueño (ganas de dormir)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "o sono"
+  },
+  {
+   "id": "ba9f778f59",
+   "es": "el descanso",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "o sono"
+  },
+  {
+   "id": "35de3a7b36",
+   "es": "Tengo sueño: me voy a dormir temprano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Estou com sono: vou dormir cedo."
+  },
+  {
+   "id": "6f9f3ea63e",
+   "es": "la alimentación",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a alimentação"
+  },
+  {
+   "id": "935b48a9ae",
+   "es": "Una buena alimentación es buena para la salud.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Uma boa alimentação faz bem para a saúde."
+  },
+  {
+   "id": "c96501b233",
+   "es": "Desayunar es un buen hábito.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tomar café da manhã é um bom hábito."
+  },
+  {
+   "id": "0938e308c2",
+   "es": "Você deveria…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "dbf6e06c3e",
+   "es": "Dar consejos de salud con deveria, seria melhor y no seu lugar + futuro do pretérito.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3c002b509a",
+   "es": "Para aconsejar, el portugués usa el futuro do pretérito, que es el condicional del español: infinitivo + -ia (dormir → dormiria, falar → falaria; fazer → faria). Deveria es «debería / deberías»: como você va con la tercera persona, você deveria = «deberías». Seria melhor es «sería mejor», y no seu lugar es «en tu lugar». En la conversación, muchos brasileños usan el imperfeito en lugar del condicional: no seu lugar, eu ia ao médico (= yo iría). Ojo con a saúde (la salud): saudação es «saludo» y saudade es «nostalgia».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "61fd8c7d76",
+   "es": "Deberías ir al médico.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Você deveria ir ao médico."
+  },
+  {
+   "id": "64507b8f31",
+   "es": "Das consejos con você deveria…, seria melhor… y no seu lugar, eu…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bf97228b34",
+   "es": "Reconoces el condicional en -ia (dormiria, faria) y el eu ia del habla.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a113149238",
+   "es": "¿Qué significa «deveria»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a6f72317e5",
+   "es": "debías",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fc2a35055f",
+   "es": "deberás",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a372cd7f1",
+   "es": "quisieras",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56dbc946b8",
+   "es": "Deveria es el futuro do pretérito de dever: «deberías». Con você el verbo va en tercera persona. Gostaria es «te gustaría» y no da un consejo; estava y tinha no van seguidos de infinitivo así.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "deveria"
+  },
+  {
+   "id": "ccd4137776",
+   "es": "¿Qué significa «no seu lugar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f744b00868",
+   "es": "en tu casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3b2c154ff",
+   "es": "a tu manera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5708251e33",
+   "es": "en su momento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "de60c4c8af",
+   "es": "En el habla, eu ia (imperfeito) reemplaza a eu iria: «yo iría». Vou (voy) y fui (fui) no hablan de algo hipotético, y vai no concuerda con eu.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ia"
+  },
+  {
+   "id": "661a947cc0",
+   "es": "¿Qué significa «seria melhor»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2afbe7755c",
+   "es": "fue mejor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e79c18382",
+   "es": "será mejor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cb7a0f4c38",
+   "es": "es peor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eef33817aa",
+   "es": "Dormir bien es bueno para la salud.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dormir bem faz bem para a saúde."
+  },
+  {
+   "id": "cb99d59714",
+   "es": "A saúde es «la salud» (femenino, como en español). Fazer bem para… es «ser bueno para…». Praia, mesa y janela no tienen sentido aquí.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "saúde"
+  },
+  {
+   "id": "828e8b557a",
+   "es": "En tu lugar, yo dormiría más.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "No seu lugar, eu dormiria mais."
+  },
+  {
+   "id": "bbb79b1b45",
+   "es": "Tu amigo tiene dolor de cabeza hace tres días. Aconséjale ir al médico (empieza con «Você deveria»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estou com dor de cabeça há três dias. O que eu faço?"
+  },
+  {
+   "id": "ba5df69e7c",
+   "es": "Hábitos saudáveis",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f6e62f9dac",
+   "es": "Hablar de alimentación, ejercicio y hábitos sanos, y entender los consejos de una nutricionista.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8594f3b0a7",
+   "es": "Saudável es «sano, saludable» (plural saudáveis). A alimentação es «la alimentación»: las palabras en -ção son femeninas, como las del español en -ción. O hábito es masculino, como en español. Emagrecer es «adelgazar, bajar de peso» (viene de magro, «flaco»); lo contrario es engordar. Quanto mais… mais / melhor funciona como «cuanto más… más / mejor». Ojo: a academia es el gimnasio, no una academia de idiomas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e293862b0e",
+   "es": "Tengo hábitos saludables: como bien y hago ejercicio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu tenho hábitos saudáveis: como bem e faço exercício."
+  },
+  {
+   "id": "7bb2b5a023",
+   "es": "Cuanto más ejercicio haces, mejor te sientes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quanto mais exercício você faz, melhor você se sente."
+  },
+  {
+   "id": "be17cc68c3",
+   "es": "Hablas de tu alimentación, tus hábitos y el ejercicio que haces.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "05b402b057",
+   "es": "Usas quanto mais… mais / melhor para relacionar dos cosas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "889d22d961",
+   "es": "¿Qué significa «saudável»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fc01155167",
+   "es": "salado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2bed41563",
+   "es": "¿Qué significa «emagrecer»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8bafec41d2",
+   "es": "engordar, subir de peso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8d004ba36d",
+   "es": "envejecer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42622ae401",
+   "es": "enfermarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d84faa5276",
+   "es": "Como menos dulces porque quiero bajar de peso.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu como menos doce porque quero emagrecer."
+  },
+  {
+   "id": "45ff553aa1",
+   "es": "Emagrecer es «adelgazar, bajar de peso» (de magro, «flaco»); lo contrario es engordar. Crescer es «crecer», y acordar y gostar no tienen sentido con «como menos doce».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "emagrecer"
+  },
+  {
+   "id": "01ae7e75f4",
+   "es": "Rogério va a una consulta con Cláudia, una nutricionista de Belo Horizonte.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u7-nutricionista"
+  },
+  {
+   "id": "37d14d3246",
+   "es": "Cláudia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u7-nutricionista"
+  },
+  {
+   "id": "e9e11c62ea",
+   "es": "Rogério",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u7-nutricionista"
+  },
+  {
+   "id": "1c778a543f",
+   "es": "¿Cuánto duerme Rogério y cómo se siente?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u7-nutricionista"
+  },
+  {
+   "id": "246a362114",
+   "es": "Unas cinco horas, y está siempre agotado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u7-nutricionista"
+  },
+  {
+   "id": "bd705f4ffa",
+   "es": "Ocho horas, y se siente muy bien",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "61b7bf8332",
+   "es": "Siete horas, pero tiene hambre de noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17ddfe9477",
+   "es": "Duerme mucho, pero solo de día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6debe70944",
+   "es": "Rogério dice «Umas cinco horas» y «Estou sempre esgotado por causa do trabalho». O sono es el descanso, las ganas de dormir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u7-nutricionista"
+  },
+  {
+   "id": "2a9102b56f",
+   "es": "¿Qué le aconseja Cláudia sobre la alimentación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u7-nutricionista"
+  },
+  {
+   "id": "eee32bad95",
+   "es": "Comer más fruta y menos azúcar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u7-nutricionista"
+  },
+  {
+   "id": "d521462b8f",
+   "es": "Tomar más café por la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d917e9b33",
+   "es": "Comer más dulces",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "181fcf24db",
+   "es": "No cenar nunca",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dab30c9182",
+   "es": "Cláudia dice «você deveria comer mais frutas e menos açúcar». Deveria = deberías.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u7-nutricionista"
+  },
+  {
+   "id": "9144b5cd56",
+   "es": "Mi alimentación no es buena: como muchos dulces.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A minha alimentação não é boa: como muito doce."
+  },
+  {
+   "id": "0531832bb9",
+   "es": "A alimentação es lo que comes («la alimentación»), femenina como las palabras en -ção. Opinião, reunião y estação también terminan en -ão, pero no hablan de la comida.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "alimentação"
+  },
+  {
+   "id": "280d83afaa",
+   "es": "¿Qué ejercicio le recomienda Cláudia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u7-nutricionista"
+  },
+  {
+   "id": "f724f5af8c",
+   "es": "Caminar media hora por día",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u7-nutricionista"
+  },
+  {
+   "id": "39dc20f582",
+   "es": "Correr una hora por la noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2bd17b7f5b",
+   "es": "Nadar los fines de semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c07fb2c6ea",
+   "es": "Cláudia dice «Seria melhor caminhar meia hora por dia» y explica «Quanto mais exercício você faz, melhor você dorme».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u7-nutricionista"
+  },
+  {
+   "id": "f6bb4d21c5",
+   "es": "Tengo hábitos saludables: duermo bien y hago ejercicio.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Eu tenho hábitos saudáveis: durmo bem e faço exercício."
+  },
+  {
+   "id": "c6df0dcccb",
+   "es": "três vezes",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Com que frequência você faz exercício? (três vezes)"
+  },
+  {
+   "id": "3a5794e638",
+   "es": "¿Con qué frecuencia haces ejercicio? (Responde que tres veces por semana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Com que frequência você faz exercício? (três vezes)"
+  },
+  {
+   "id": "c46cfce901",
+   "es": "Dormir bem",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "964ec23f47",
+   "es": "Hablar del sueño, del cansancio y de cómo te cuidas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e5c568ff88",
+   "es": "Falso amigo clave: o sono es el sueño de dormir (estou com sono = tengo sueño; o sono é importante = el descanso es importante), y o sonho es lo que sueñas o deseas (o meu sonho é morar no Rio). Esgotado es «agotado», muy cansado; también se dice de un producto o de las entradas que se terminaron. Se cuidar es «cuidarse»: en Brasil el pronombre va antes del verbo (eu me cuido, ela se cuida), y «Se cuida!» es una despedida cariñosa.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ec2e89b7f0",
+   "es": "Tengo sueño: ayer dormí muy poco.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Estou com sono: ontem dormi muito pouco."
+  },
+  {
+   "id": "5271505d1a",
+   "es": "Distingues o sono (ganas de dormir) de o sonho (lo que sueñas).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0f271f11d2",
+   "es": "Dices cómo te cuidas con el pronombre antes del verbo: eu me cuido, ela se cuida.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "08bfd57af4",
+   "es": "¿Qué significa «o sono»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "34ca790b92",
+   "es": "el sueño (lo que sueñas)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0df6065e90",
+   "es": "el hambre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d016542d74",
+   "es": "Tengo sueño: hoy me voy a dormir temprano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estou com sono: vou dormir cedo hoje."
+  },
+  {
+   "id": "815576d335",
+   "es": "Estar com sono = «tener sueño», ganas de dormir. O sonho es lo que sueñas o deseas (o meu sonho é viajar), así que no va con «estou com». Fome es hambre y sede es sed.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sono"
+  },
+  {
+   "id": "9130b85ce4",
+   "es": "Una publicación de un blog de salud.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u7-dormir-melhor"
+  },
+  {
+   "id": "d17ebe6614",
+   "es": "¿Cuántas horas deberían dormir los adultos, según el texto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u7-dormir-melhor"
+  },
+  {
+   "id": "3925f9dfde",
+   "es": "Entre siete y nueve horas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u7-dormir-melhor"
+  },
+  {
+   "id": "4046d7b0b4",
+   "es": "Cinco o seis horas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d66ccffb83",
+   "es": "Más de diez horas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b658c7c2f",
+   "es": "El texto dice «Os adultos deveriam dormir de sete a nove horas por noite». Deveriam es el plural de deveria.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u7-dormir-melhor"
+  },
+  {
+   "id": "80a62372b5",
+   "es": "¿Cuándo es mejor hacer ejercicio, según el texto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u7-dormir-melhor"
+  },
+  {
+   "id": "5aee33e49c",
+   "es": "Por la mañana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u7-dormir-melhor"
+  },
+  {
+   "id": "636f36a684",
+   "es": "Por la noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "17a56d4355",
+   "es": "Después de las cuatro de la tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "647f670448",
+   "es": "Justo antes de acostarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d1a71ca1c",
+   "es": "El texto dice «O exercício faz bem ao sono, mas não à noite: o melhor horário é de manhã».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u7-dormir-melhor"
+  },
+  {
+   "id": "db8e63f9b5",
+   "es": "¿Qué significa «se cuidar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "06ebc2c828",
+   "es": "curarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f556e2492f",
+   "es": "preocuparse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e702f3b939",
+   "es": "quedarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "699a6323bd",
+   "es": "Ella se cuida muy bien: come bien y hace ejercicio.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ela se cuida muito bem: come bem e faz exercício."
+  },
+  {
+   "id": "fdb1c0b5a8",
+   "es": "Con ela el verbo va conjugado en presente: se cuida (el pronombre antes del verbo, como en el habla de Brasil). Se cuidar es el infinitivo y se cuidando es el gerundio: ninguno va solo después de ela.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "se cuida"
+  },
+  {
+   "id": "13605857e6",
+   "es": "¿Qué tiene quien duerme bien, según el texto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u7-dormir-melhor"
+  },
+  {
+   "id": "0eddd58cd5",
+   "es": "Más salud y más bienestar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u7-dormir-melhor"
+  },
+  {
+   "id": "3e0f7eef6d",
+   "es": "Más estrés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6e0d102888",
+   "es": "Más sueño durante el día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6966793040",
+   "es": "Menos tiempo libre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bed6c04c94",
+   "es": "La última oración dice «Quem dorme bem tem mais saúde e mais bem-estar».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u7-dormir-melhor"
+  },
+  {
+   "id": "35de58aadc",
+   "es": "Tengo sueño y estoy agotado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Estou com sono e estou esgotado."
+  },
+  {
+   "id": "5455707103",
+   "es": "dormir, comer",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Como você se cuida? (dormir, comer)"
+  },
+  {
+   "id": "16072b1762",
+   "es": "¿Cómo te cuidas? (Responde que duermes ocho horas y comes bien.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Como você se cuida? (dormir, comer)"
+  },
+  {
+   "id": "072f7c2f0d",
+   "es": "Fico feliz que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ea1be80f57",
+   "es": "Reaccionar con emoción a lo que cuenta otra persona con fico feliz que y tenho medo que + subjuntivo, y hablar del estrés.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "506cebfc51",
+   "es": "Con un sentimiento + que, el portugués usa el subjuntivo, igual que el español: fico feliz que você esteja bem (me alegra que estés bien), tenho medo que você fique doente (tengo miedo de que te enfermes), me preocupa que você trabalhe tanto. Fico feliz es literalmente «quedo feliz» y equivale a «me alegra». En el habla se dice tenho medo que, sin «de» (lo escrito admite tenho medo de que). Formas útiles del subjuntivo: estar → esteja, ficar → fique, entender → entenda, ser → seja, ter → tenha. O estresse se escribe con e- al principio y doble s.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ec74c3bd93",
+   "es": "Reaccionas con fico feliz que y tenho medo que + subjuntivo (esteja, fique).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7901bfdf72",
+   "es": "Hablas del estrés en el trabajo y le das consejos a una amiga.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5199d0d001",
+   "es": "¿Qué significa «o estresse»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7fb980b0b0",
+   "es": "el esfuerzo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "289ffd42cf",
+   "es": "¿Qué significa «fico feliz que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4a261e7cac",
+   "es": "estoy feliz porque",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0eec9eaca4",
+   "es": "espero que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "423bed78c1",
+   "es": "me quedo con",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "82e81bd982",
+   "es": "Después de fico feliz que va el subjuntivo, como en español («que estés»): esteja. Está es el presente de indicativo, que aquí no corresponde; estar es el infinitivo y estava, el pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "esteja"
+  },
+  {
+   "id": "09be4856ee",
+   "es": "Tenho medo que pide subjuntivo: ficar → fique («que te pongas / te enfermes»). Fica es el presente, ficou el pasado y ficar el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fique"
+  },
+  {
+   "id": "c51c41efb3",
+   "es": "Dos amigas, Juliana y Patrícia, conversan en un café de Recife.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u7-estresse"
+  },
+  {
+   "id": "4e46db5442",
+   "es": "Patrícia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.b1-u7-estresse"
+  },
+  {
+   "id": "3ff4a84e50",
+   "es": "¿Por qué está tan cansada Patrícia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u7-estresse"
+  },
+  {
+   "id": "faf2224f12",
+   "es": "Por el estrés del trabajo: ayer salió de la oficina a las diez de la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u7-estresse"
+  },
+  {
+   "id": "c569ddbc96",
+   "es": "Porque durmió mal por el ruido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "188693c48b",
+   "es": "Porque está enferma desde el lunes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "483c7f271a",
+   "es": "Porque hizo mucho ejercicio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8361bfadd2",
+   "es": "Patrícia dice «O estresse no trabalho está cada vez maior. Ontem saí do escritório às dez da noite».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u7-estresse"
+  },
+  {
+   "id": "367fce11f5",
+   "es": "¿Qué le aconseja Juliana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u7-estresse"
+  },
+  {
+   "id": "fe65631708",
+   "es": "Hablar con su jefa y tomarse unos días de vacaciones",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u7-estresse"
+  },
+  {
+   "id": "0eda221619",
+   "es": "Cambiar de trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c32d4102ec",
+   "es": "Trabajar desde casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff8c762aa7",
+   "es": "Juliana dice «Você deveria falar com a sua chefe» y «seria melhor você tirar uns dias de férias».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u7-estresse"
+  },
+  {
+   "id": "2f057b1246",
+   "es": "¿Por qué se alegra Juliana al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u7-estresse"
+  },
+  {
+   "id": "cec9e06d89",
+   "es": "Porque Patrícia pidió una cita con una médica",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u7-estresse"
+  },
+  {
+   "id": "5205b9fcb2",
+   "es": "Porque Patrícia ya habló con su jefa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1980c405ac",
+   "es": "Porque Patrícia renunció a su trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f8491bf3d",
+   "es": "Porque Patrícia se va de vacaciones mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0fcfa62754",
+   "es": "Patrícia cuenta «marquei uma consulta com uma médica» y Juliana responde «Fico feliz que você esteja se cuidando».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u7-estresse"
+  },
+  {
+   "id": "39a573f435",
+   "es": "Me alegra que estés bien.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Fico feliz que você esteja bem."
+  },
+  {
+   "id": "40bc5c0e92",
+   "es": "Tu amiga está muy estresada. Dile que tienes miedo de que se enferme (empieza con «Tenho medo que»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estou com muito estresse no trabalho."
+  },
+  {
+   "id": "8d848ed607",
+   "es": "Cada vez mais",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5b06c39438",
+   "es": "Entender un mensaje de ánimo y combinar consejos, emociones y quanto mais… / cada vez mais.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a54de8b937",
+   "es": "Cada vez mais es «cada vez más» y quanto mais… mais / melhor / pior es «cuanto más… más / mejor / peor», igual que en español: quanto mais você trabalha, mais cansado você fica. En un mensaje de ánimo entre amigos se combina todo: sinto muito que você esteja… (siento que estés…), no seu lugar eu…, tenho medo que…, y se despide con «Se cuida!» o «Um abraço!». Recuerda: ir à academia es ir al gimnasio.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1445a2ae21",
+   "es": "Cada vez más personas hacen ejercicio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Cada vez mais pessoas fazem exercício."
+  },
+  {
+   "id": "ffe363557d",
+   "es": "Cuanto más trabajas, más cansado te pones.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Quanto mais você trabalha, mais cansado você fica."
+  },
+  {
+   "id": "3163ff079d",
+   "es": "Relacionas dos cosas con quanto mais… mais / melhor y cada vez mais.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c520643848",
+   "es": "Escribes un mensaje de ánimo con consejos y emociones.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b644afcd5d",
+   "es": "¿Qué significa «quanto mais»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1776c608b3",
+   "es": "cada vez más",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "091ec17341",
+   "es": "cuando más",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f712f2775",
+   "es": "por lo menos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "83a591b8a9",
+   "es": "La estructura es quanto mais…, mais… («cuanto más…, más…»). Cada vez mais no lleva una segunda parte con mais, y quando (cuando) no forma esta comparación.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Quanto mais"
+  },
+  {
+   "id": "fc47d0ad5c",
+   "es": "Felipe le escribe a su amigo Caio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.b1-u7-mensagem"
+  },
+  {
+   "id": "d39ef00d5e",
+   "es": "¿Qué le propone Felipe a Caio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u7-mensagem"
+  },
+  {
+   "id": "e1d0c20919",
+   "es": "Caminar juntos en el parque el sábado",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u7-mensagem"
+  },
+  {
+   "id": "339bb9b83f",
+   "es": "Correr todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7376c5f4f1",
+   "es": "Ir al médico el lunes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13f4812009",
+   "es": "Cenar juntos el sábado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eab7133438",
+   "es": "Felipe escribe «Se você quiser, a gente pode caminhar no parque no sábado».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u7-mensagem"
+  },
+  {
+   "id": "4b9551f2db",
+   "es": "¿Qué haría Felipe en el lugar de Caio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u7-mensagem"
+  },
+  {
+   "id": "a47bf629e3",
+   "es": "Iría al gimnasio dos veces por semana y dormiría más temprano",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u7-mensagem"
+  },
+  {
+   "id": "3eeb03b495",
+   "es": "Estudiaría en una academia de idiomas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "553a54140e",
+   "es": "Trabajaría también los sábados",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "84ef53b68a",
+   "es": "Tomaría remedios para dormir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "471e7c9afb",
+   "es": "Felipe escribe «No seu lugar, eu iria à academia duas vezes por semana e dormiria mais cedo». Falso amigo: a academia es el gimnasio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u7-mensagem"
+  },
+  {
+   "id": "215f60a312",
+   "es": "¿De qué tiene miedo Felipe?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.b1-u7-mensagem"
+  },
+  {
+   "id": "3bbe7c7414",
+   "es": "De que Caio se enferme",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.b1-u7-mensagem"
+  },
+  {
+   "id": "450e43ed83",
+   "es": "De que Caio pierda el trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "384e807436",
+   "es": "De que Caio no le conteste",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0be808ee59",
+   "es": "De que Lu esté enojada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6470db4139",
+   "es": "Felipe escribe «Tenho medo que você fique doente». Ficar doente = enfermarse.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.b1-u7-mensagem"
+  },
+  {
+   "id": "03ad6d2a8b",
+   "es": "Deberías ir al gimnasio por la mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você deveria ir à academia de manhã."
+  },
+  {
+   "id": "debbf8d083",
+   "es": "Tu amigo está agotado. Dile que en su lugar te tomarías unos días de vacaciones (empieza con «No seu lugar»).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Estou esgotado e com muito estresse. O que você acha?"
+  },
+  {
+   "id": "57ef53f241",
+   "es": "Consejos para un amigo estresado",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "9a99ca5f42",
+   "es": "Un amigo está muy estresado y agotado. Escríbele un mensaje (con datos reales o inventados): reacciona a lo que le pasa (sinto muito que, tenho medo que, fico feliz que…), dale consejos con você deveria, seria melhor o no seu lugar, eu… y despídete con cariño.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "6d356c16fb",
+   "es": "Das un consejo con deveria o seria melhor",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "367ba5e43d",
+   "es": "Dices qué harías tú (no seu lugar, eu…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b9b5413076",
+   "es": "Reaccionas con una emoción + que (fico feliz que, tenho medo que, sinto muito que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "9c3e2bafe0",
+   "es": "Doy consejos con deveria, seria melhor y no seu lugar + condicional (iria, faria).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "fce5dd0e06",
+   "es": "Después de sinto muito que, tenho medo que o fico feliz que, el verbo va en subjuntivo (esteja, fique).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "545c85d9b7",
+   "es": "Me despido con cariño (Se cuida!, Um abraço!).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.b1-u7-nutricionista": {
+   "setting": "Rogério va a una consulta con Cláudia, una nutricionista de Belo Horizonte.",
+   "lines": [
+    "Cláudia: Bom dia, Rogério. Como está a sua alimentação?",
+    "Rogério: Não muito boa. Eu como muito doce e quase nunca tomo café da manhã.",
+    "Cláudia: E o sono? Quantas horas você dorme por noite?",
+    "Rogério: Umas cinco horas. Estou sempre esgotado por causa do trabalho.",
+    "Cláudia: No seu lugar, eu dormiria pelo menos sete horas. E você deveria comer mais frutas e menos açúcar.",
+    "Rogério: Entendi. E o exercício? Eu queria emagrecer um pouco.",
+    "Cláudia: Seria melhor caminhar meia hora por dia. Quanto mais exercício você faz, melhor você dorme.",
+    "Rogério: Combinado! Vou mudar os meus hábitos a partir de amanhã."
+   ]
+  },
+  "pt.stim.b1-u7-dormir-melhor": {
+   "setting": "Una publicación de un blog de salud.",
+   "lines": [
+    "Você acorda esgotado todos os dias? O problema pode ser o sono.",
+    "Os adultos deveriam dormir de sete a nove horas por noite.",
+    "Para dormir melhor, evite café depois das quatro da tarde e não fique no celular na cama.",
+    "Também ajuda ter uma rotina, até no fim de semana.",
+    "O exercício faz bem ao sono, mas não à noite: o melhor horário é de manhã.",
+    "Atenção: quanto mais você se preocupa com o sono, pior você dorme.",
+    "Quem dorme bem tem mais saúde e mais bem-estar."
+   ]
+  },
+  "pt.stim.b1-u7-estresse": {
+   "setting": "Dos amigas, Juliana y Patrícia, conversan en un café de Recife.",
+   "lines": [
+    "Juliana: Paty, você está com uma cara cansada. Está tudo bem?",
+    "Patrícia: Não muito. O estresse no trabalho está cada vez maior. Ontem saí do escritório às dez da noite.",
+    "Juliana: Nossa! Tenho medo que você fique doente. Você deveria falar com a sua chefe.",
+    "Patrícia: Eu sei, mas tenho medo que ela não entenda.",
+    "Juliana: No seu lugar, eu falaria com ela essa semana. E seria melhor você tirar uns dias de férias.",
+    "Patrícia: É verdade. Ontem eu também marquei uma consulta com uma médica.",
+    "Juliana: Que bom! Fico feliz que você esteja se cuidando."
+   ]
+  },
+  "pt.stim.b1-u7-mensagem": {
+   "setting": "Felipe le escribe a su amigo Caio.",
+   "lines": [
+    "Oi, Caio! A Lu me contou que você não está bem.",
+    "Sinto muito que você esteja tão esgotado.",
+    "Quanto mais você trabalha, mais cansado você fica.",
+    "No seu lugar, eu iria à academia duas vezes por semana e dormiria mais cedo.",
+    "Se você quiser, a gente pode caminhar no parque no sábado.",
+    "Tenho medo que você fique doente. Se cuida, tá?",
+    "Um abraço!"
+   ]
+  }
+ }
+}

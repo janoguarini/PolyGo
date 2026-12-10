@@ -1,0 +1,1821 @@
+{
+ "unit": "a2-u12",
+ "level": "A2",
+ "titleTarget": "Opiniões e problemas",
+ "strings": [
+  {
+   "id": "2a60bdb929",
+   "es": "Opiniones y problemas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Opiniões e problemas"
+  },
+  {
+   "id": "80a59f0f6e",
+   "es": "Dar una opinión, acordar y discrepar, condicionales sencillos (se…), y resolver problemas de todos los días: algo se rompió, no funciona o se cortó internet.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "465d0fef83",
+   "es": "Puedes dar y pedir opiniones, decir si estás de acuerdo, plantear condiciones simples y explicar un problema para que te lo resuelvan.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "7db42d00c2",
+   "es": "Opinar · condicionales sencillos",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "fd4de609f2",
+   "es": "Opinar: acho que + verbo (acho que é melhor), na minha opinião. Acordar: concordo; discrepar: discordo. Condición posible: se + presente y el resultado en presente o con vou + verbo (se você tem tempo, a gente vai). Expresiones fijas muy usadas: se der («si se puede»), se você quiser («si quieres»).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "73879b71e2",
+   "es": "Creo que vivir en el centro es mejor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Acho que morar no centro é melhor."
+  },
+  {
+   "id": "e5e7ec24e7",
+   "es": "Si tienes tiempo, podemos almorzar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Se você tem tempo, a gente pode almoçar."
+  },
+  {
+   "id": "3d55f6cb56",
+   "es": "Se me rompió el celular y no funciona.",
+   "kinds": [
+    "example"
+   ],
+   "target": "O meu celular quebrou e não funciona."
+  },
+  {
+   "id": "b08accf40e",
+   "es": "creo que / me parece que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "acho que"
+  },
+  {
+   "id": "ab1bc88258",
+   "es": "creo que",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "acho que"
+  },
+  {
+   "id": "bcd50deed2",
+   "es": "me parece que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "acho que"
+  },
+  {
+   "id": "76739e4e81",
+   "es": "pienso que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "acho que"
+  },
+  {
+   "id": "8e17315f66",
+   "es": "Creo que va a llover.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Acho que vai chover."
+  },
+  {
+   "id": "275c4a95d3",
+   "es": "en mi opinión",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "na minha opinião"
+  },
+  {
+   "id": "cd5eaf9d32",
+   "es": "En mi opinión, la película es buenísima.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Na minha opinião, o filme é ótimo."
+  },
+  {
+   "id": "ce27501f06",
+   "es": "estoy de acuerdo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "concordo"
+  },
+  {
+   "id": "38a5a82769",
+   "es": "Estoy de acuerdo contigo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Concordo com você."
+  },
+  {
+   "id": "971ba297ef",
+   "es": "no estoy de acuerdo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "discordo"
+  },
+  {
+   "id": "384a2e5303",
+   "es": "discrepo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "discordo"
+  },
+  {
+   "id": "934b909c75",
+   "es": "No estoy de acuerdo, creo que es caro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Discordo, acho que é caro."
+  },
+  {
+   "id": "575bd91597",
+   "es": "me da igual",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tanto faz"
+  },
+  {
+   "id": "f682c9e940",
+   "es": "da igual",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tanto faz"
+  },
+  {
+   "id": "ab891d511c",
+   "es": "me da lo mismo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tanto faz"
+  },
+  {
+   "id": "3fc0f50913",
+   "es": "¿Pizza o sushi? Me da igual.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Pizza ou sushi? Tanto faz."
+  },
+  {
+   "id": "e50fdaa04b",
+   "es": "qué sé yo / no sé",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sei lá"
+  },
+  {
+   "id": "89fe7ea693",
+   "es": "qué sé yo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sei lá"
+  },
+  {
+   "id": "12637f1458",
+   "es": "ni idea",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sei lá"
+  },
+  {
+   "id": "cd1082054d",
+   "es": "Qué sé yo, nunca lo pensé.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sei lá, nunca pensei nisso."
+  },
+  {
+   "id": "baa83041bb",
+   "es": "vale la pena",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "vale a pena"
+  },
+  {
+   "id": "2595f60150",
+   "es": "El curso es caro, pero vale la pena.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "O curso é caro, mas vale a pena."
+  },
+  {
+   "id": "f73f145d25",
+   "es": "si quieres",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "se você quiser"
+  },
+  {
+   "id": "c5e5fedf51",
+   "es": "si quiere",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se você quiser"
+  },
+  {
+   "id": "8c56544e15",
+   "es": "si querés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se você quiser"
+  },
+  {
+   "id": "f663a9be3c",
+   "es": "Si quieres, te ayudo.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Se você quiser, eu te ajudo."
+  },
+  {
+   "id": "06eb4aad55",
+   "es": "si se puede / si da",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "se der"
+  },
+  {
+   "id": "2924474df6",
+   "es": "si puedo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se der"
+  },
+  {
+   "id": "115fd9ecbb",
+   "es": "si se puede",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "se der"
+  },
+  {
+   "id": "f5824ca8f2",
+   "es": "Si puedo, paso mañana.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Se der, eu passo aí amanhã."
+  },
+  {
+   "id": "2a9a26205b",
+   "es": "todavía / aún",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ainda"
+  },
+  {
+   "id": "b92bbbf57f",
+   "es": "aún",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ainda"
+  },
+  {
+   "id": "ec6b52017e",
+   "es": "Todavía estoy en el trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ainda estou no trabalho."
+  },
+  {
+   "id": "e6c6d2e123",
+   "es": "se rompió",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "quebrou"
+  },
+  {
+   "id": "174fb80271",
+   "es": "se descompuso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quebrou"
+  },
+  {
+   "id": "abbf3826d5",
+   "es": "Se me rompió el celular.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "O meu celular quebrou."
+  },
+  {
+   "id": "972d9b3126",
+   "es": "no funciona",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "não funciona"
+  },
+  {
+   "id": "ee05ec155f",
+   "es": "El ascensor no funciona.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "O elevador não funciona."
+  },
+  {
+   "id": "0e60f52470",
+   "es": "se cortó internet",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "a internet caiu"
+  },
+  {
+   "id": "9625f25edc",
+   "es": "se cayó internet",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a internet caiu"
+  },
+  {
+   "id": "296cf149fd",
+   "es": "se fue internet",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a internet caiu"
+  },
+  {
+   "id": "490a644417",
+   "es": "¡Se cortó internet otra vez!",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A internet caiu de novo!"
+  },
+  {
+   "id": "1308e681a7",
+   "es": "arreglar / reparar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "consertar"
+  },
+  {
+   "id": "1275f7f105",
+   "es": "reparar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "consertar"
+  },
+  {
+   "id": "69f0b4c3cb",
+   "es": "¿Puedes arreglar mi computadora?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Você pode consertar o meu computador?"
+  },
+  {
+   "id": "3c03add2d7",
+   "es": "reclamo / queja",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "reclamação"
+  },
+  {
+   "id": "5160a8a433",
+   "es": "reclamo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "reclamação"
+  },
+  {
+   "id": "7aea994169",
+   "es": "queja",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "reclamação"
+  },
+  {
+   "id": "00c1c0d74f",
+   "es": "Quiero hacer un reclamo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Quero fazer uma reclamação."
+  },
+  {
+   "id": "439c363507",
+   "es": "resolver",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "resolver"
+  },
+  {
+   "id": "d98fd55180",
+   "es": "Vamos a resolver el problema.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vamos resolver o problema."
+  },
+  {
+   "id": "644e13be40",
+   "es": "Acho que…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6d57e9157a",
+   "es": "Dar tu opinión.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "0d19fa5693",
+   "es": "Achar es «encontrar», pero acho que es «creo que», «me parece que»: acho que é melhor. Na minha opinião es «en mi opinión». Para preguntar: o que você acha?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4717a0cf4e",
+   "es": "¿Qué te parece la película?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "O que você acha do filme?"
+  },
+  {
+   "id": "a3f751c373",
+   "es": "Das tu opinión: acho que…, na minha opinião…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5bb60175e9",
+   "es": "Preguntas: o que você acha?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "21c737ecb7",
+   "es": "¿Qué significa «acho que»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "077f7d6569",
+   "es": "encuentro que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a0b06104b2",
+   "es": "sé que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5341e147cb",
+   "es": "digo que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1ad2b2daac",
+   "es": "¿Qué significa «na minha opinião»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3a72fc7ac3",
+   "es": "en mi casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "267d02a761",
+   "es": "a mi manera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c0a8af1e1b",
+   "es": "en mi trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b506b39019",
+   "es": "Creo que el centro es muy caro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu acho que o centro é muito caro."
+  },
+  {
+   "id": "f14a6e73cb",
+   "es": "Dos amigos discuten dónde vivir.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u12-debate"
+  },
+  {
+   "id": "ad8d83ffd8",
+   "es": "Carla",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u12-debate"
+  },
+  {
+   "id": "c4d247bd8e",
+   "es": "¿Qué piensa Léo de vivir en el centro?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u12-debate"
+  },
+  {
+   "id": "bc699228cd",
+   "es": "Que es mejor: todo queda cerca y no necesita auto",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u12-debate"
+  },
+  {
+   "id": "d21356ed6b",
+   "es": "Que es caro y ruidoso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "872bbff133",
+   "es": "Que se pierde mucho tiempo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7227fa574e",
+   "es": "Que es tranquilo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c303dba0b9",
+   "es": "Léo dice: «Acho que morar no centro é melhor. Tudo é perto e não preciso de carro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u12-debate"
+  },
+  {
+   "id": "af31f1affb",
+   "es": "¿Qué opina Carla del centro?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u12-debate"
+  },
+  {
+   "id": "0d4bb39efc",
+   "es": "Que es muy ruidoso y caro",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u12-debate"
+  },
+  {
+   "id": "d3b38ffc26",
+   "es": "Que es lindo y barato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b71aea8a6e",
+   "es": "Que queda lejos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4643db0595",
+   "es": "Que es mejor que el barrio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "94f0cb6406",
+   "es": "Carla dice: «Na minha opinião, o centro é muito barulhento e caro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u12-debate"
+  },
+  {
+   "id": "3e8c1bcd62",
+   "es": "¿Qué te parece el portugués? (Responde que crees que es muy lindo.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O que você acha do português? (bonito)"
+  },
+  {
+   "id": "cca0a82c94",
+   "es": "Creo que es mejor.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Acho que é melhor."
+  },
+  {
+   "id": "15b8317c72",
+   "es": "Concordo, discordo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fda8ddd9fd",
+   "es": "Decir si estás de acuerdo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "48c7cfaddd",
+   "es": "«Estoy de acuerdo» es un solo verbo: concordo (com você). «No estoy de acuerdo»: discordo. Si te da igual: tanto faz. Si no sabes: sei lá (informal). Vale a pena es «vale la pena».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "53c8ce5a1b",
+   "es": "¿Pizza o hamburguesa? Me da igual.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Pizza ou hambúrguer? Tanto faz."
+  },
+  {
+   "id": "01333dba84",
+   "es": "Acuerdas y discrepas: concordo, discordo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "55b2b9c604",
+   "es": "Dices que te da igual: tanto faz.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2b4b178e79",
+   "es": "¿Qué significa «concordo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1ea3bdddb6",
+   "es": "concuerdo (verbos)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4758ff15ba",
+   "es": "¿Qué significa «tanto faz»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "60958738a6",
+   "es": "hace tanto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60f7072b29",
+   "es": "cuánto hace",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7a50f486a",
+   "es": "tanto mejor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1fc5628365",
+   "es": "Estoy de acuerdo contigo: es muy caro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu concordo com você: é muito caro."
+  },
+  {
+   "id": "943a60861b",
+   "es": "¿Por qué prefiere Carla el barrio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u12-debate"
+  },
+  {
+   "id": "f1e251824b",
+   "es": "Por la tranquilidad: cree que vale la pena",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u12-debate"
+  },
+  {
+   "id": "c3a7adc02a",
+   "es": "Porque es más barato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d455dc8cd9",
+   "es": "Porque no hay tránsito",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d262303247",
+   "es": "Porque tiene auto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "831d366c4f",
+   "es": "Carla dice: «Mas eu prefiro a tranquilidade. Vale a pena!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u12-debate"
+  },
+  {
+   "id": "080947dede",
+   "es": "Las respuestas a una encuesta en una red social.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u12-enquete"
+  },
+  {
+   "id": "20e038e703",
+   "es": "¿Qué opina Igor?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u12-enquete"
+  },
+  {
+   "id": "ff302fb349",
+   "es": "No está de acuerdo: en la oficina charla con los compañeros y trabaja más",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u12-enquete"
+  },
+  {
+   "id": "eae9cbbd9a",
+   "es": "Que trabajar en casa es mejor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7c6932d1d9",
+   "es": "Que le da igual",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3133e3fb11",
+   "es": "Que no sabe",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3613640d0c",
+   "es": "Igor escribe: «Discordo! No escritório eu converso com os colegas e trabalho mais».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u12-enquete"
+  },
+  {
+   "id": "a5cbc28055",
+   "es": "¿Y Sônia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u12-enquete"
+  },
+  {
+   "id": "2d0871d1d9",
+   "es": "Le da igual, si internet funciona",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u12-enquete"
+  },
+  {
+   "id": "1302134bc9",
+   "es": "Prefiere la oficina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f13b6e6f29",
+   "es": "Prefiere su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5a84ad0d8b",
+   "es": "No trabaja",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3fc2984b5",
+   "es": "Sônia escribe: «Sei lá… Para mim tanto faz, se a internet funcionar!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u12-enquete"
+  },
+  {
+   "id": "01c3e13360",
+   "es": "Creo que el curso es caro, pero es muy bueno. (Di que estás de acuerdo y que vale la pena.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Acho que o curso é caro, mas é muito bom."
+  },
+  {
+   "id": "e41c3e0b24",
+   "es": "No estoy de acuerdo contigo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Eu discordo de você."
+  },
+  {
+   "id": "82853f453f",
+   "es": "Se você quiser…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b6aa052581",
+   "es": "Plantear condiciones sencillas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ed26eed10d",
+   "es": "Una condición posible: se + presente y el resultado en presente o con vou + verbo: se você tem tempo, a gente vai. Hay expresiones fijas que vas a oír siempre: se você quiser («si quieres») y se der («si se puede»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "269b41d700",
+   "es": "Planteas una condición con se.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a1b78480bd",
+   "es": "Usas se der y se você quiser.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9ce04dacc0",
+   "es": "¿Qué significa «se der»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2ee87f685b",
+   "es": "si das",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c20ae878cf",
+   "es": "si dice",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c814b54a3",
+   "es": "se dio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff9cb01f4c",
+   "es": "¿Qué significa «se você quiser»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "42aedaf85a",
+   "es": "si quisiste",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5597873128",
+   "es": "se quiere",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8b3c98d070",
+   "es": "si tú querías",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4a6c0b4db6",
+   "es": "Si tienes tiempo, almorzamos juntos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Se você tem tempo, a gente almoça junto."
+  },
+  {
+   "id": "f33f331c3f",
+   "es": "Condición posible: se + presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tem"
+  },
+  {
+   "id": "14cfd8b957",
+   "es": "Si puedo, paso por tu casa mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Se der, eu passo na sua casa amanhã."
+  },
+  {
+   "id": "f2f0fbb161",
+   "es": "Expresión fija: se der («si se puede»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "der"
+  },
+  {
+   "id": "9ce53ae101",
+   "es": "Una llamada al servicio técnico.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u12-suporte"
+  },
+  {
+   "id": "77c6a73723",
+   "es": "Atendente",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u12-suporte"
+  },
+  {
+   "id": "729d6fdc59",
+   "es": "¿Qué ofrece la empresa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u12-suporte"
+  },
+  {
+   "id": "9adae5f6c7",
+   "es": "Mandar un técnico mañana por la mañana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u12-suporte"
+  },
+  {
+   "id": "b7e5d464f8",
+   "es": "Devolverle el dinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f8e67e5fe",
+   "es": "Cambiar el contrato",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33401204d9",
+   "es": "Mandar un técnico hoy",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0f85af0fbf",
+   "es": "La atendente dice: «Se o senhor quiser, um técnico pode ir amanhã de manhã».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u12-suporte"
+  },
+  {
+   "id": "7b52a44101",
+   "es": "¿A qué hora prefiere el cliente?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u12-suporte"
+  },
+  {
+   "id": "fbf4ee8a94",
+   "es": "A las nueve, si se puede",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u12-suporte"
+  },
+  {
+   "id": "32d413e799",
+   "es": "A la tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dad91ada15",
+   "es": "Le da igual",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1c9615fba0",
+   "es": "El cliente dice: «Se der, às nove, por favor».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u12-suporte"
+  },
+  {
+   "id": "eeb12ab0e6",
+   "es": "¿Vienes a la fiesta mañana? (Responde que si puedes, vas.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você vem à festa amanhã?"
+  },
+  {
+   "id": "dc92b4eb1a",
+   "es": "Si quieres, te llamo mañana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Se você quiser, eu te ligo amanhã."
+  },
+  {
+   "id": "7905179f02",
+   "es": "Quebrou, não funciona",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b76f76175b",
+   "es": "Explicar que algo se rompió o no funciona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7aad67ea7c",
+   "es": "Quebrar es «romper»: o celular quebrou («se rompió el celular»), sin pronombre. Para algo que anda mal: não funciona. Si se corta internet: a internet caiu. Consertar es «arreglar».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "193bc3c394",
+   "es": "Explicas un problema: quebrou, não funciona.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c51d6cdf9e",
+   "es": "Pides que lo arreglen: consertar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "21c90d0cab",
+   "es": "¿Qué significa «quebrou»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5fd2ded5be",
+   "es": "se quedó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c7744ba9a1",
+   "es": "se cortó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95f473e97f",
+   "es": "se perdió",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "88440bac91",
+   "es": "¿Qué significa «consertar»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6f1e71f9ee",
+   "es": "conservar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b6fa0d322",
+   "es": "concertar (una cita)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd59c5c0bf",
+   "es": "conectar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43baa8db30",
+   "es": "Se me rompió el celular y no prende.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O meu celular quebrou e não liga."
+  },
+  {
+   "id": "9c0293ec0c",
+   "es": "¿Qué problema tiene el cliente?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u12-suporte"
+  },
+  {
+   "id": "9233ecf780",
+   "es": "Se le cortó internet otra vez y el router no funciona",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u12-suporte"
+  },
+  {
+   "id": "1cbe1f87da",
+   "es": "Se le rompió el celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed678da6e3",
+   "es": "No le llega la factura",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0514b69702",
+   "es": "Quiere cambiar de plan",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bf1394fb07",
+   "es": "Dice: «A minha internet caiu de novo e o roteador não funciona».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u12-suporte"
+  },
+  {
+   "id": "b39a782194",
+   "es": "La computadora se rompió y no funciona.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O computador quebrou e não funciona."
+  },
+  {
+   "id": "58d810f43d",
+   "es": "celular quebrou",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Por que você não respondeu? (celular quebrou)"
+  },
+  {
+   "id": "cc191b7657",
+   "es": "¿Por qué no contestaste? (Responde que se te rompió el celular.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Por que você não respondeu? (celular quebrou)"
+  },
+  {
+   "id": "5c387095a5",
+   "es": "Se cortó internet.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "A internet caiu."
+  },
+  {
+   "id": "67a04ef3cd",
+   "es": "Uma reclamação",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "8d5d7836fd",
+   "es": "Hacer un reclamo y pedir una solución.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "959d9c879e",
+   "es": "Fazer uma reclamação es «hacer un reclamo». Ainda es «todavía»: o problema ainda não foi resolvido («todavía no se resolvió»). Para cerrar con una condición: se vocês não resolverem, vou cancelar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0bf77bc7ed",
+   "es": "Todavía estoy sin internet.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ainda estou sem internet."
+  },
+  {
+   "id": "f351adc450",
+   "es": "Haces un reclamo: fazer uma reclamação.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "98d73ea6ce",
+   "es": "Explicas que todavía no se resolvió: ainda não…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9f5f13b8df",
+   "es": "¿Qué significa «reclamação»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "874211df66",
+   "es": "recomendación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9853528a46",
+   "es": "respuesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4f226ef77",
+   "es": "¿Qué significa «ainda»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "35f35d294c",
+   "es": "El problema todavía no se resolvió.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "O problema ainda não foi resolvido."
+  },
+  {
+   "id": "4eaf5c77d5",
+   "es": "Un cliente escribe a su empresa de internet.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u12-reclamacao"
+  },
+  {
+   "id": "779b160e92",
+   "es": "¿Qué problema tiene Henrique?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u12-reclamacao"
+  },
+  {
+   "id": "354cb6c3e4",
+   "es": "Internet se corta todas las noches desde el lunes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u12-reclamacao"
+  },
+  {
+   "id": "539e27c4e5",
+   "es": "Le cobraron de más",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a98a8e4d39",
+   "es": "No tiene internet desde el viernes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8819547955",
+   "es": "El técnico no fue",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4dc9e47db2",
+   "es": "Escribe: «Desde segunda-feira a internet cai todas as noites».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u12-reclamacao"
+  },
+  {
+   "id": "3849a93506",
+   "es": "¿Qué hizo antes de escribir?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u12-reclamacao"
+  },
+  {
+   "id": "bc8ab4e23e",
+   "es": "Llamó tres veces, pero todavía no lo resolvieron",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u12-reclamacao"
+  },
+  {
+   "id": "ac98ccabea",
+   "es": "Fue a la oficina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "beeeadad91",
+   "es": "Cambió el router",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "996dda6356",
+   "es": "Dice: «Já liguei três vezes e o problema ainda não foi resolvido».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u12-reclamacao"
+  },
+  {
+   "id": "d3ef27d278",
+   "es": "¿Qué va a hacer si no lo arreglan?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u12-reclamacao"
+  },
+  {
+   "id": "e7cfefa2e5",
+   "es": "Cancelar el contrato",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u12-reclamacao"
+  },
+  {
+   "id": "1c7c88f9f8",
+   "es": "Llamar otra vez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "86bc2e2ccd",
+   "es": "Pagar menos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "423a9f22b1",
+   "es": "Escribir en una red social",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d048647f2",
+   "es": "Al final: «Se vocês não consertarem até sexta, vou cancelar o contrato».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u12-reclamacao"
+  },
+  {
+   "id": "3d459ea52c",
+   "es": "Vamos a resolver el problema mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vamos resolver o problema amanhã."
+  },
+  {
+   "id": "3bc5143627",
+   "es": "Atención al cliente, buenos días. ¿En qué puedo ayudar? (Di que quieres hacer un reclamo: se cortó internet.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Atendimento, bom dia. Como posso ajudar?"
+  },
+  {
+   "id": "3d0db8e222",
+   "es": "Tu opinión",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "789e058b3f",
+   "es": "Responde en un foro: ¿es mejor vivir en el centro o en un barrio tranquilo? Da tu opinión, una razón y algo con lo que estés o no estés de acuerdo.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "4794e4081a",
+   "es": "práctico",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "prático"
+  },
+  {
+   "id": "81c2f33bbc",
+   "es": "Das tu opinión (acho que…, na minha opinião…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1b0f8d3781",
+   "es": "Dices si estás de acuerdo (concordo, discordo)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e167f819eb",
+   "es": "Das una razón (porque…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7761772646",
+   "es": "Doy mi opinión y una razón.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "4624456713",
+   "es": "Digo con qué estoy de acuerdo y con qué no.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3bf3c64de5",
+   "es": "Texto libre: un día que no olvidas",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "ace3985652",
+   "es": "Cuenta un día importante de tu vida (real o inventado): cómo era tu vida en esa época, qué pasó, cómo te sentiste y qué piensas hoy. No hay respuesta correcta: compara con el modelo y revisa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "c155c26ec2",
+   "es": "invitó",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "convidou"
+  },
+  {
+   "id": "5c4cf670e7",
+   "es": "charló",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "conversou"
+  },
+  {
+   "id": "74a78766f0",
+   "es": "esposa",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "esposa"
+  },
+  {
+   "id": "bb271d4f77",
+   "es": "nervioso",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "nervoso"
+  },
+  {
+   "id": "7edb947870",
+   "es": "importante",
+   "kinds": [
+    "writing.glossary"
+   ],
+   "target": "importante"
+  },
+  {
+   "id": "c464e8db6b",
+   "es": "Pista: combina el imperfeito (era, tinha) y el perfeito (fui, conheci)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8f55aa55cf",
+   "es": "Pista: cierra con tu opinión (acho que…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "8e7bcf4c5c",
+   "es": "Pista: unas 60 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0020144421",
+   "es": "Uso el imperfeito para la escena y el perfeito para lo que pasó.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "4b534d497f",
+   "es": "Ordeno el relato con conectores.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "1b74eaf676",
+   "es": "Cierro con lo que pienso hoy.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a2-u12-debate": {
+   "setting": "Dos amigos discuten dónde vivir.",
+   "lines": [
+    "Léo: Acho que morar no centro é melhor. Tudo é perto e não preciso de carro.",
+    "Carla: Discordo. Na minha opinião, o centro é muito barulhento e caro.",
+    "Léo: É, isso é verdade. Mas no bairro você perde muito tempo no trânsito.",
+    "Carla: Concordo. Mas eu prefiro a tranquilidade. Vale a pena!"
+   ]
+  },
+  "pt.stim.a2-u12-enquete": {
+   "setting": "Las respuestas a una encuesta en una red social.",
+   "lines": [
+    "Pergunta do dia: trabalhar em casa ou no escritório?",
+    "Bruna: Acho que em casa é melhor. Não perco tempo no ônibus.",
+    "Igor: Discordo! No escritório eu converso com os colegas e trabalho mais.",
+    "Sônia: Sei lá… Para mim tanto faz, se a internet funcionar!"
+   ]
+  },
+  "pt.stim.a2-u12-suporte": {
+   "setting": "Una llamada al servicio técnico.",
+   "lines": [
+    "Atendente: NetCasa, boa tarde. Como posso ajudar?",
+    "Cliente: Boa tarde. A minha internet caiu de novo e o roteador não funciona.",
+    "Atendente: Entendi. Se o senhor quiser, um técnico pode ir amanhã de manhã.",
+    "Cliente: Pode ser. Se der, às nove, por favor."
+   ]
+  },
+  "pt.stim.a2-u12-reclamacao": {
+   "setting": "Un cliente escribe a su empresa de internet.",
+   "lines": [
+    "Prezados, venho fazer uma reclamação.",
+    "Desde segunda-feira a internet cai todas as noites e o serviço não funciona.",
+    "Já liguei três vezes e o problema ainda não foi resolvido.",
+    "Se vocês não consertarem até sexta, vou cancelar o contrato."
+   ]
+  }
+ }
+}

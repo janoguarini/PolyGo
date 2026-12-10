@@ -1,0 +1,1517 @@
+{
+ "unit": "a2-u11",
+ "level": "A2",
+ "titleTarget": "Rotina e cuidados",
+ "strings": [
+  {
+   "id": "2f9918d379",
+   "es": "Rutina y cuidados",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Rotina e cuidados"
+  },
+  {
+   "id": "94a5be07a1",
+   "es": "Los verbos reflexivos (me levanto, me deito, me sinto), tomar banho, la frecuencia, la duración con há / faz y desde, y el falso amigo academia.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "3843d36c99",
+   "es": "Puedes contar tu rutina con verbos reflexivos, decir con qué frecuencia haces algo y desde hace cuánto tiempo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "75387781e5",
+   "es": "Reflexivos · frecuencia y duración",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "a1191a14dc",
+   "es": "En Brasil el pronombre reflexivo va antes del verbo: eu me levanto, você / ele se levanta, nós nos levantamos, eles se levantam. No son reflexivos tomar banho (bañarse) ni acordar (despertarse). Duración: há / faz + tiempo («hace»): moro aqui há dois anos; faz dois anos que moro aqui. Desde es igual.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "30d45deb2d",
+   "es": "Me levanto a las seis.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu me levanto às seis."
+  },
+  {
+   "id": "e6b9ba5075",
+   "es": "A veces voy al gimnasio.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Às vezes eu vou à academia."
+  },
+  {
+   "id": "19d555a9f9",
+   "es": "Vivo en Recife hace dos años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Moro em Recife há dois anos."
+  },
+  {
+   "id": "73790952ae",
+   "es": "me levanto",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "me levanto"
+  },
+  {
+   "id": "c83ab9681a",
+   "es": "Me levanto a las siete.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Eu me levanto às sete."
+  },
+  {
+   "id": "b4bb4b559c",
+   "es": "me acuesto",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "me deito"
+  },
+  {
+   "id": "c9c0858912",
+   "es": "Me acuesto a las once.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu me deito às onze."
+  },
+  {
+   "id": "2a220622ee",
+   "es": "me visto",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "me visto"
+  },
+  {
+   "id": "20c7721ad0",
+   "es": "Me visto rápido.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu me visto rápido."
+  },
+  {
+   "id": "7f6d865e16",
+   "es": "me arreglo / me preparo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "me arrumo"
+  },
+  {
+   "id": "8cfbe952b6",
+   "es": "me arreglo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me arrumo"
+  },
+  {
+   "id": "7fa8cc35de",
+   "es": "me preparo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me arrumo"
+  },
+  {
+   "id": "972cd73963",
+   "es": "Me arreglo para salir.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu me arrumo para sair."
+  },
+  {
+   "id": "01f4e403d9",
+   "es": "me siento (estado)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "me sinto"
+  },
+  {
+   "id": "2d0d1b79a1",
+   "es": "me siento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "me sinto"
+  },
+  {
+   "id": "621d84431c",
+   "es": "Hoy me siento bien.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Hoje eu me sinto bem."
+  },
+  {
+   "id": "ee3e419c82",
+   "es": "me baño / me ducho",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "tomo banho"
+  },
+  {
+   "id": "f6ce348f20",
+   "es": "me baño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tomo banho"
+  },
+  {
+   "id": "68ef24ca2b",
+   "es": "me ducho",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "tomo banho"
+  },
+  {
+   "id": "8a21fa4795",
+   "es": "Me baño por la mañana.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Eu tomo banho de manhã."
+  },
+  {
+   "id": "2913ba04e2",
+   "es": "a veces",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "às vezes"
+  },
+  {
+   "id": "25fe84ffcc",
+   "es": "A veces almuerzo en casa.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Às vezes eu almoço em casa."
+  },
+  {
+   "id": "4e7610ec95",
+   "es": "de vez en cuando",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "de vez em quando"
+  },
+  {
+   "id": "98510c169f",
+   "es": "De vez en cuando como pizza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "De vez em quando eu como pizza."
+  },
+  {
+   "id": "fc9b73a330",
+   "es": "Nunca tomo café por la noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu nunca bebo café à noite."
+  },
+  {
+   "id": "8b3ab854b0",
+   "es": "todas las semanas",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "toda semana"
+  },
+  {
+   "id": "9f240ccb86",
+   "es": "cada semana",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "toda semana"
+  },
+  {
+   "id": "801a440349",
+   "es": "Juego al fútbol todas las semanas.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Eu jogo futebol toda semana."
+  },
+  {
+   "id": "f974a9c579",
+   "es": "una vez por semana",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "uma vez por semana"
+  },
+  {
+   "id": "8f198a500a",
+   "es": "Voy al gimnasio una vez por semana.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Eu vou à academia uma vez por semana."
+  },
+  {
+   "id": "da1d3a9acb",
+   "es": "hace mucho tiempo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "há muito tempo"
+  },
+  {
+   "id": "8e114aa5f7",
+   "es": "Vivo aquí hace mucho tiempo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Moro aqui há muito tempo."
+  },
+  {
+   "id": "f1d2dca5c3",
+   "es": "hace tiempo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "faz tempo"
+  },
+  {
+   "id": "9062eeff4f",
+   "es": "¡Hace tiempo que no te veo!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Faz tempo que eu não vejo você!"
+  },
+  {
+   "id": "1e06e6dac2",
+   "es": "desde",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "desde"
+  },
+  {
+   "id": "6ebf98f53e",
+   "es": "Estudio portugués desde marzo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu estudo português desde março."
+  },
+  {
+   "id": "8980bb138a",
+   "es": "gimnasio",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "academia"
+  },
+  {
+   "id": "e326cff641",
+   "es": "gym",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "academia"
+  },
+  {
+   "id": "fc68d5d0cb",
+   "es": "Voy al gimnasio por la mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu vou à academia de manhã."
+  },
+  {
+   "id": "c4301ea823",
+   "es": "temprano",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cedo"
+  },
+  {
+   "id": "24abe16ff4",
+   "es": "Me despierto temprano.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Eu acordo cedo."
+  },
+  {
+   "id": "c8ca98c7dc",
+   "es": "Eu me levanto cedo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6058381ef3",
+   "es": "Contar tu mañana con verbos reflexivos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b101f8ae85",
+   "es": "En Brasil el reflexivo va antes del verbo: eu me levanto, você se levanta. Cedo es «temprano». Ojo: acordar («despertarse») no lleva pronombre: eu acordo às seis e me levanto às seis e meia.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c7d69842a3",
+   "es": "Me despierto temprano y me levanto a las seis.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Eu acordo cedo e me levanto às seis."
+  },
+  {
+   "id": "80226f065b",
+   "es": "¿Te levantas tarde el domingo?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Você se levanta tarde no domingo?"
+  },
+  {
+   "id": "cc7da634ba",
+   "es": "Cuentas tu mañana: me levanto, me visto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7f02f943cd",
+   "es": "Pones el pronombre antes del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1c8b228940",
+   "es": "¿Qué significa «cedo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "dfc02909a3",
+   "es": "tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "71b91c95d9",
+   "es": "pronto (rápido)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c618588e8",
+   "es": "Con eu, el reflexivo es me, antes del verbo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "me"
+  },
+  {
+   "id": "d89772bbc7",
+   "es": "Joana se levanta muy temprano.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A Joana se levanta muito cedo."
+  },
+  {
+   "id": "ebfa612dbd",
+   "es": "Con ela: se levanta.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "se"
+  },
+  {
+   "id": "f7407cfcf5",
+   "es": "Me visto rápido y salgo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu me visto rápido e saio."
+  },
+  {
+   "id": "6b2961620b",
+   "es": "Una madre describe la mañana en su casa.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u11-manha"
+  },
+  {
+   "id": "af13d1f773",
+   "es": "¿Qué hace la madre a las seis?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u11-manha"
+  },
+  {
+   "id": "93a6c87f17",
+   "es": "Se despierta y se arregla rápido",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u11-manha"
+  },
+  {
+   "id": "868d44f371",
+   "es": "Prepara el café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ff1803cdb0",
+   "es": "Viste a los chicos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53e0158d8d",
+   "es": "Sale de casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c00d7dc0b",
+   "es": "Escribe: «Eu acordo às seis e me arrumo rápido».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u11-manha"
+  },
+  {
+   "id": "797acd4fd9",
+   "es": "¿Qué pasa siempre con los chicos?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u11-manha"
+  },
+  {
+   "id": "e3c458ca2f",
+   "es": "Se visten solos, pero pierden un zapato",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u11-manha"
+  },
+  {
+   "id": "12669315fd",
+   "es": "Se levantan tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e7d162b04",
+   "es": "No quieren vestirse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "abbd4f6330",
+   "es": "Llegan tarde a la escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4eadcec35",
+   "es": "Dice: «As crianças se vestem sozinhas, mas sempre perdem um sapato!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u11-manha"
+  },
+  {
+   "id": "cb9abedde0",
+   "es": "Me arreglo para el trabajo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu me arrumo para o trabalho."
+  },
+  {
+   "id": "69826369cc",
+   "es": "7h",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "A que horas você se levanta? (7h)"
+  },
+  {
+   "id": "ca9b3980f2",
+   "es": "¿A qué hora te levantas? (Responde que a las siete.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "A que horas você se levanta? (7h)"
+  },
+  {
+   "id": "364b00cba5",
+   "es": "Me levanto temprano.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Eu me levanto cedo."
+  },
+  {
+   "id": "f2e56a38a9",
+   "es": "Tomo banho e me deito",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b90ab845bb",
+   "es": "Contar tu noche y los verbos que cambian.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "59ff6d65ee",
+   "es": "Algunos verbos no son reflexivos como en español: «bañarse» es tomar banho (eu tomo banho) y «despertarse», acordar. Deitar-se es «acostarse»: eu me deito às onze.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ab86a42579",
+   "es": "Por la noche me baño y me acuesto.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "À noite eu tomo banho e me deito."
+  },
+  {
+   "id": "311875c351",
+   "es": "Ella se acuesta muy tarde.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ela se deita muito tarde."
+  },
+  {
+   "id": "9aa721cd91",
+   "es": "Dices «bañarse»: tomar banho.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ad4a2fc0d6",
+   "es": "Dices a qué hora te acuestas: me deito.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8702c96021",
+   "es": "¿Qué significa «me deito»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "260f950fc1",
+   "es": "me dejo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4c53d1b3b0",
+   "es": "«Bañarse» es tomar banho, sin pronombre.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "tomo"
+  },
+  {
+   "id": "b787be68b3",
+   "es": "Me acuesto a las once de la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu me deito às onze da noite."
+  },
+  {
+   "id": "7f71f5e830",
+   "es": "Un podcast sobre hábitos saludables entrevista a una corredora.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u11-podcast"
+  },
+  {
+   "id": "11cf962137",
+   "es": "Apresentador",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u11-podcast"
+  },
+  {
+   "id": "d624ec4b10",
+   "es": "Joana",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "pt.stim.a2-u11-podcast"
+  },
+  {
+   "id": "a57ea5ec05",
+   "es": "¿Qué hace Joana después de levantarse?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u11-podcast"
+  },
+  {
+   "id": "91bc058b50",
+   "es": "Se baña y corre una hora en el parque",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u11-podcast"
+  },
+  {
+   "id": "7626026959",
+   "es": "Desayuna y va a trabajar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6bf2de7656",
+   "es": "Corre y después se baña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a9ab7bda0",
+   "es": "Va al gimnasio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dd2a2edce6",
+   "es": "Joana dice: «Eu me levanto às cinco e meia, tomo banho e corro uma hora no parque».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u11-podcast"
+  },
+  {
+   "id": "cdb9704418",
+   "es": "¿A qué hora se acuesta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u11-podcast"
+  },
+  {
+   "id": "5b8215b373",
+   "es": "Temprano, a las diez",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u11-podcast"
+  },
+  {
+   "id": "b9683e2223",
+   "es": "A las once",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e73094793",
+   "es": "Tarde, a las doce",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "96b86c06ca",
+   "es": "A las cinco y media",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "267161d35b",
+   "es": "Dice: «E me deito cedo, às dez».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u11-podcast"
+  },
+  {
+   "id": "15049d5e08",
+   "es": "¿Te bañas por la mañana o por la noche? (Responde que por la noche.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Você toma banho de manhã ou à noite?"
+  },
+  {
+   "id": "122743bc9f",
+   "es": "Às vezes, nunca, toda semana",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "113dfbb25c",
+   "es": "Decir con qué frecuencia haces algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f3aa1974a7",
+   "es": "De más a menos: sempre (siempre), toda semana (todas las semanas), às vezes (a veces), de vez em quando (de vez en cuando), nunca. Para contar veces: uma vez por semana, duas vezes por semana.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ac5b751dd1",
+   "es": "Juego al fútbol dos veces por semana.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eu jogo futebol duas vezes por semana."
+  },
+  {
+   "id": "2353ae791a",
+   "es": "Dices la frecuencia: às vezes, nunca, toda semana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7c7f47ccd8",
+   "es": "Cuentas veces: duas vezes por semana.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "72526e6a3b",
+   "es": "¿Qué significa «de vez em quando»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "95f20d7376",
+   "es": "¿Qué significa «às vezes»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0567a9dd1c",
+   "es": "a la vez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c027ba1919",
+   "es": "otra vez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed68ec06af",
+   "es": "A veces voy al cine.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu vou ao cinema às vezes."
+  },
+  {
+   "id": "cb15740e7b",
+   "es": "Un chico cuenta sus hábitos en una red social.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "b5ba0aba95",
+   "es": "¿Cuántas veces por semana va Mateus al gimnasio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "18a1f0227a",
+   "es": "Tres veces por semana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "67e75e45c7",
+   "es": "Una vez por semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3da90a7818",
+   "es": "Todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e22e1270df",
+   "es": "Dos veces por semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "09d6837723",
+   "es": "Mateus escribe: «eu vou à academia três vezes por semana».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "12def47836",
+   "es": "¿Qué dice de la comida rápida y la gaseosa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "ecb21a78bb",
+   "es": "Nunca come comida rápida y toma gaseosa de vez en cuando",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "63c12c0223",
+   "es": "Come comida rápida a veces",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a7f049f3a5",
+   "es": "Toma gaseosa todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c6d3e117e7",
+   "es": "Nunca toma gaseosa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9f520ac7e9",
+   "es": "Dice: «Eu nunca como fast-food e só bebo refrigerante de vez em quando».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "241957b152",
+   "es": "às vezes",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Com que frequência você vai ao cinema? (às vezes)"
+  },
+  {
+   "id": "989ed678b3",
+   "es": "¿Con qué frecuencia vas al cine? (Responde que a veces.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Com que frequência você vai ao cinema? (às vezes)"
+  },
+  {
+   "id": "2ca8836f4d",
+   "es": "Há dois anos, desde março",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "6cfa529e31",
+   "es": "Decir desde hace cuánto tiempo haces algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "09970bc99d",
+   "es": "«Hace» + tiempo se dice há o faz: moro aqui há dois anos, faz dois anos que moro aqui. Para preguntar: há quanto tempo…? Desde es igual: desde março. Faz tempo que não… es «hace tiempo que no…».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4f8adfbe86",
+   "es": "Estudio portugués hace dos años.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Eu estudo português há dois anos."
+  },
+  {
+   "id": "93dc23d28b",
+   "es": "Dices la duración: há dois anos, desde março.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "863606331f",
+   "es": "Preguntas: há quanto tempo…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8c5837dbd9",
+   "es": "¿Qué significa «há muito tempo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e7bc44e740",
+   "es": "hay mucho tiempo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c408b6a189",
+   "es": "en mucho tiempo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ee26f3fff",
+   "es": "por poco tiempo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a311d912fe",
+   "es": "¿Qué significa «faz tempo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "398b31642f",
+   "es": "a tiempo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "42e5abd47f",
+   "es": "tienes tiempo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9fdb84cc74",
+   "es": "Tiempo + verbo antes: há dois anos (faz va al principio: faz dois anos que…).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "há"
+  },
+  {
+   "id": "ae9db1fa77",
+   "es": "Trabajo aquí desde marzo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu trabalho aqui desde março."
+  },
+  {
+   "id": "d112d40f99",
+   "es": "Hace tiempo que no veo a mi primo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Faz tempo que eu não vejo o meu primo."
+  },
+  {
+   "id": "77bfac5696",
+   "es": "Al principio de la frase: faz tempo que…",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Faz"
+  },
+  {
+   "id": "7eb44eab52",
+   "es": "¿Desde hace cuánto corre Joana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u11-podcast"
+  },
+  {
+   "id": "66547a7fff",
+   "es": "Hace ocho años: empezó en la facultad",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u11-podcast"
+  },
+  {
+   "id": "7b1fd8f21d",
+   "es": "Hace dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "214ae6eb7b",
+   "es": "Desde el año pasado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "889a9fc214",
+   "es": "Desde chica",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e6c6bb3790",
+   "es": "Joana dice: «Há oito anos. Comecei na faculdade».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u11-podcast"
+  },
+  {
+   "id": "ef2647d40b",
+   "es": "¿Desde hace cuánto va Mateus al gimnasio?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "10cf49a5f1",
+   "es": "Hace tres años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3341996b88",
+   "es": "Hace dos meses",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cd76a2ce03",
+   "es": "Desde la semana pasada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b7a16bfee",
+   "es": "Escribe: «Faz dois anos que eu vou à academia».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "c81f84f4b6",
+   "es": "três meses",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Há quanto tempo você estuda português? (três meses)"
+  },
+  {
+   "id": "9657d12e34",
+   "es": "¿Hace cuánto estudias portugués? (Responde que hace tres meses.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Há quanto tempo você estuda português? (três meses)"
+  },
+  {
+   "id": "0662993dce",
+   "es": "Me sinto melhor",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "e19be101e4",
+   "es": "Contar cómo te sientes y tus hábitos de salud.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "32abe1739c",
+   "es": "Sentir-se es «sentirse»: eu me sinto bem, ela se sente cansada. Falso amigo: academia es el «gimnasio» (la academia de idiomas es escola de idiomas).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "21afe28ddc",
+   "es": "Después del gimnasio me siento mucho mejor.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Depois da academia eu me sinto muito melhor."
+  },
+  {
+   "id": "170f908e7d",
+   "es": "¿Te sientes cansado?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Você se sente cansado?"
+  },
+  {
+   "id": "ce6f4cd7a0",
+   "es": "Dices cómo te sientes: me sinto…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "915c639203",
+   "es": "Sabes que academia es «gimnasio».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a9fb58ac97",
+   "es": "¿Qué significa «academia»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e74327f57d",
+   "es": "academia de idiomas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e0e100e109",
+   "es": "Falso amigo: academia es el gimnasio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "academia"
+  },
+  {
+   "id": "c735a53149",
+   "es": "¿Qué significa «me sinto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a876c4de93",
+   "es": "me siento (en una silla)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "df63e6da8c",
+   "es": "lo siento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4165e1df8",
+   "es": "me quedo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3ce2c24fc6",
+   "es": "Me sinto es cómo te sientes; «sentarse» es sentar-se (eu me sento).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "me sinto"
+  },
+  {
+   "id": "5e20221d52",
+   "es": "Voy al gimnasio tres veces por semana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Eu vou à academia três vezes por semana."
+  },
+  {
+   "id": "3fe0efcbfb",
+   "es": "Ella se siente cansada hoy.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ela se sente cansada hoje."
+  },
+  {
+   "id": "b681a2c033",
+   "es": "¿Cómo se sentía Mateus antes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "7daaf7cbff",
+   "es": "Cansado todo el tiempo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "97ee1b14d3",
+   "es": "Muy bien",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1f25fd6161",
+   "es": "Feliz pero sin energía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d6397d7713",
+   "es": "Enfermo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33fa018577",
+   "es": "Escribe: «Antes eu me sentia cansado o tempo todo. Agora me sinto muito melhor!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "59c35654f7",
+   "es": "¿Cuál es su secreto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "ff928de393",
+   "es": "Dormir bien y no rendirse",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "6fb63fec9e",
+   "es": "Comer comida rápida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a438f8206a",
+   "es": "Ir al gimnasio todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "acc0277b32",
+   "es": "Tomar mucha gaseosa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "68dc258ef3",
+   "es": "Al final: «O segredo? Dormir bem e não desistir».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "pt.stim.a2-u11-academia"
+  },
+  {
+   "id": "e316941256",
+   "es": "Después del gimnasio me siento mejor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Depois da academia eu me sinto melhor."
+  },
+  {
+   "id": "6900dfb584",
+   "es": "bem",
+   "kinds": [
+    "exercise.cue"
+   ],
+   "target": "Como você se sente hoje? (bem)"
+  },
+  {
+   "id": "102b006afb",
+   "es": "¿Cómo te sientes hoy? (Responde que te sientes bien.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Como você se sente hoje? (bem)"
+  }
+ ],
+ "stimuli": {
+  "pt.stim.a2-u11-manha": {
+   "setting": "Una madre describe la mañana en su casa.",
+   "lines": [
+    "Na minha casa a manhã é uma correria.",
+    "Eu acordo às seis e me arrumo rápido. O meu marido prepara o café.",
+    "As crianças se vestem sozinhas, mas sempre perdem um sapato!",
+    "A gente sai de casa às sete e meia."
+   ]
+  },
+  "pt.stim.a2-u11-podcast": {
+   "setting": "Un podcast sobre hábitos saludables entrevista a una corredora.",
+   "lines": [
+    "Apresentador: Como é a sua rotina, Joana?",
+    "Joana: Eu me levanto às cinco e meia, tomo banho e corro uma hora no parque.",
+    "Apresentador: Todo dia?",
+    "Joana: Quase. Às vezes eu descanso no domingo. E me deito cedo, às dez.",
+    "Apresentador: Há quanto tempo você corre?",
+    "Joana: Há oito anos. Comecei na faculdade."
+   ]
+  },
+  "pt.stim.a2-u11-academia": {
+   "setting": "Un chico cuenta sus hábitos en una red social.",
+   "lines": [
+    "Faz dois anos que eu vou à academia três vezes por semana.",
+    "Antes eu me sentia cansado o tempo todo. Agora me sinto muito melhor!",
+    "Eu nunca como fast-food e só bebo refrigerante de vez em quando.",
+    "O segredo? Dormir bem e não desistir."
+   ]
+  }
+ }
+}
