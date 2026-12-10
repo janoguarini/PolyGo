@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.polygoidioma.app",
+      "sha256_cert_fingerprints": [
+        "F0:08:7A:66:2D:AC:9A:FC:9E:09:CA:A1:E8:F7:8C:DF:91:B8:B7:EC:A9:1D:DD:33:F3:18:DB:FA:8C:A0:17:36",
+        "41:23:7F:82:B7:BA:F4:88:8D:6F:E2:BC:E5:2A:68:BE:93:BF:F2:AD:07:A5:28:14:68:F1:1F:8A:BB:1E:1D:62",
+        "68:F4:5E:58:8B:E1:2C:DB:74:99:49:D4:1C:18:5C:94:76:EA:50:49:31:68:2C:CA:82:B8:38:11:B5:CB:E9:F3"
+      ]
+    }
+  }
+]
