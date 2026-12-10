@@ -1,0 +1,903 @@
+{
+ "unit": "a1-u11",
+ "level": "A1",
+ "titleTarget": "Mi piace",
+ "strings": [
+  {
+   "id": "78e3635b67",
+   "es": "Gustos",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Mi piace"
+  },
+  {
+   "id": "932a7535e0",
+   "es": "Decir lo que te gusta y lo que no, preguntar gustos y decir lo que quieres y puedes hacer.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "fd02a831c2",
+   "es": "Puedes decir mi piace / mi piacciono / non mi piace, preguntar ti piace?, responder anch'io o neanch'io y usar voglio y posso con un verbo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "3c53e22518",
+   "es": "Mi piace / mi piacciono · voglio, posso + infinitivo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "607414d1cf",
+   "es": "Como en español, lo que gusta es el sujeto: mi piace con una cosa o un verbo (mi piace il calcio, mi piace cucinare) y mi piacciono con varias cosas (mi piacciono i gatti). Volere («querer») y potere («poder») van con el verbo en infinitivo: voglio viaggiare, posso pagare?",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "76b75c93f1",
+   "es": "Me gusta el fútbol.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Mi piace il calcio."
+  },
+  {
+   "id": "f0a88e36a8",
+   "es": "Me gustan los gatos.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Mi piacciono i gatti."
+  },
+  {
+   "id": "77ccac421e",
+   "es": "Quiero viajar a Italia.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Voglio viaggiare in Italia."
+  },
+  {
+   "id": "7bf1380633",
+   "es": "me gusta",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mi piace"
+  },
+  {
+   "id": "4287f5c8b1",
+   "es": "Me gusta el café.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mi piace il caffè."
+  },
+  {
+   "id": "6cd84858aa",
+   "es": "me gustan",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "mi piacciono"
+  },
+  {
+   "id": "b5f88dde76",
+   "es": "no me gusta",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "non mi piace"
+  },
+  {
+   "id": "0eeff5f7bd",
+   "es": "No me gusta el té.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Non mi piace il tè."
+  },
+  {
+   "id": "367b2ff712",
+   "es": "¿te gusta?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ti piace?"
+  },
+  {
+   "id": "f8c8fa1351",
+   "es": "¿Te gusta el helado?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ti piace il gelato?"
+  },
+  {
+   "id": "b4fed6c89a",
+   "es": "yo también",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "anch'io"
+  },
+  {
+   "id": "e808ea02ba",
+   "es": "Me gusta bailar. — ¡Yo también!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi piace ballare. — Anch'io!"
+  },
+  {
+   "id": "576040bb3d",
+   "es": "yo tampoco",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "neanch'io"
+  },
+  {
+   "id": "bb653ec16a",
+   "es": "No me gusta la leche. — Yo tampoco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Non mi piace il latte. — Neanch'io."
+  },
+  {
+   "id": "666002eb98",
+   "es": "fútbol",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "calcio"
+  },
+  {
+   "id": "5367db38d0",
+   "es": "película",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "film"
+  },
+  {
+   "id": "42611a0a8b",
+   "es": "Esta noche miro una película.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Stasera guardo un film."
+  },
+  {
+   "id": "8fc9c94f02",
+   "es": "perro",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cane"
+  },
+  {
+   "id": "06c9034ec3",
+   "es": "El perro es negro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il cane è nero."
+  },
+  {
+   "id": "d4e8973e04",
+   "es": "gato",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "gatto"
+  },
+  {
+   "id": "b9ef884205",
+   "es": "El gato está sobre el sillón.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il gatto è sul divano."
+  },
+  {
+   "id": "7057dc0f3b",
+   "es": "cocinar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "cucinare"
+  },
+  {
+   "id": "b2ea593ed8",
+   "es": "Me gusta cocinar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi piace cucinare."
+  },
+  {
+   "id": "52e9833dc9",
+   "es": "bailar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ballare"
+  },
+  {
+   "id": "a4688fb0d3",
+   "es": "¿Te gusta bailar?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ti piace ballare?"
+  },
+  {
+   "id": "c8f1fc284c",
+   "es": "cantar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cantare"
+  },
+  {
+   "id": "6b03ba2e8f",
+   "es": "No me gusta cantar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Non mi piace cantare."
+  },
+  {
+   "id": "2279e634f5",
+   "es": "viajar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "viaggiare"
+  },
+  {
+   "id": "b9f58376bf",
+   "es": "jugar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "giocare"
+  },
+  {
+   "id": "0d2df89236",
+   "es": "Quiero jugar al fútbol.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voglio giocare a calcio."
+  },
+  {
+   "id": "2812cc950d",
+   "es": "quiero",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "voglio"
+  },
+  {
+   "id": "392eb42bd3",
+   "es": "Quiero un café.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voglio un caffè."
+  },
+  {
+   "id": "78f505e66b",
+   "es": "quieres",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "vuoi"
+  },
+  {
+   "id": "2d5ce0ed6e",
+   "es": "querés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vuoi"
+  },
+  {
+   "id": "330597167f",
+   "es": "¿Quieres un helado?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vuoi un gelato?"
+  },
+  {
+   "id": "035615dcf1",
+   "es": "puedo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "posso"
+  },
+  {
+   "id": "3b6b9656bf",
+   "es": "¿Puedo pagar?",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Posso pagare?"
+  },
+  {
+   "id": "a8f581759d",
+   "es": "puedes",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "puoi"
+  },
+  {
+   "id": "61e8e98964",
+   "es": "podés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "puoi"
+  },
+  {
+   "id": "88c7e4cf8d",
+   "es": "¿Puedes venir mañana?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Puoi venire domani?"
+  },
+  {
+   "id": "60bb0d14da",
+   "es": "pagar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "pagare"
+  },
+  {
+   "id": "8e0f1b0d23",
+   "es": "¿Puedo pagar con tarjeta?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Posso pagare con la carta?"
+  },
+  {
+   "id": "04bcdcd950",
+   "es": "Mi piace",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "89ad552c2a",
+   "es": "Decir lo que te gusta y lo que no.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2fe221994c",
+   "es": "Mi piace es «me gusta»: va con una cosa (mi piace il calcio) o con un verbo (mi piace cucinare). Para negar, non va adelante: non mi piace. Con las cosas se usa el artículo, como en español.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "d4a58404b6",
+   "es": "No me gusta cocinar.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Non mi piace cucinare."
+  },
+  {
+   "id": "c822754eb7",
+   "es": "Dices lo que te gusta con mi piace.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9b63bf46ad",
+   "es": "Dices lo que no te gusta con non mi piace.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0d68b898b2",
+   "es": "¿Qué significa «mi piace»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "311957bd98",
+   "es": "No me gusta el fútbol.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Non mi piace il calcio."
+  },
+  {
+   "id": "24a69e2400",
+   "es": "En italiano la negación es non, antes de mi piace.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Non"
+  },
+  {
+   "id": "f0d7927175",
+   "es": "Me gusta cocinar a la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi piace cucinare la sera."
+  },
+  {
+   "id": "da902fe35d",
+   "es": "Mi piacciono",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9983c32532",
+   "es": "Hablar de gustos con cosas en plural.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f5afd2bb64",
+   "es": "Con varias cosas, piace pasa a piacciono: mi piacciono i gatti («me gustan los gatos»). El plural de cane es cani y el de gatto, gatti; el de film no cambia (i film).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "b892a9d316",
+   "es": "Me gustan los perros.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mi piacciono i cani."
+  },
+  {
+   "id": "276bb4a927",
+   "es": "No me gustan las películas tristes.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Non mi piacciono i film tristi."
+  },
+  {
+   "id": "7bfb7b8a30",
+   "es": "Usas mi piacciono con cosas en plural.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "556c5a2007",
+   "es": "Nombras perros y gatos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fdc9e4fae7",
+   "es": "¿Qué significa «mi piacciono»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b59ae610d6",
+   "es": "I cani es plural: mi piacciono.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "piacciono"
+  },
+  {
+   "id": "95a8b3967a",
+   "es": "Me gusta el helado.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi piace il gelato."
+  },
+  {
+   "id": "b30376276d",
+   "es": "Il gelato es una sola cosa: mi piace.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "piace"
+  },
+  {
+   "id": "15aabde2af",
+   "es": "No me gustan los perros.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Non mi piacciono i cani."
+  },
+  {
+   "id": "7c111119ac",
+   "es": "Ti piace? Anch'io!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7282561720",
+   "es": "Preguntar gustos y responder.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6ba985155b",
+   "es": "Ti piace…? es «¿te gusta…?». Para estar de acuerdo: anch'io («yo también») si te gusta, neanch'io («yo tampoco») si no te gusta.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "814a72417f",
+   "es": "No me gusta cantar. — Yo tampoco.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Non mi piace cantare. — Neanch'io."
+  },
+  {
+   "id": "82d498d805",
+   "es": "Preguntas gustos con ti piace?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fbb34a63e0",
+   "es": "Respondes anch'io o neanch'io.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "58af2e1f54",
+   "es": "¿Qué significa «ti piace?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d388e1b65b",
+   "es": "¿quieres?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ffab9b609a",
+   "es": "¿Qué significa «neanch'io»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6430ed4e1c",
+   "es": "Me gusta cantar. — ¡Yo también!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi piace cantare. — Anch'io!"
+  },
+  {
+   "id": "d6f5291f7f",
+   "es": "Si a ti también te gusta: anch'io.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Anch'io"
+  },
+  {
+   "id": "e53da5f4a9",
+   "es": "¿Te gusta cocinar?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ti piace cucinare?"
+  },
+  {
+   "id": "82db0be324",
+   "es": "Me gusta bailar. ¿Y a ti? (Responde que a ti también.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi piace ballare. E a te?"
+  },
+  {
+   "id": "caaaa1cefd",
+   "es": "¿Te gusta cantar?",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ti piace cantare?"
+  },
+  {
+   "id": "aa05040de6",
+   "es": "Voglio…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5c9f8dbba1",
+   "es": "Decir lo que quieres hacer.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fa6212d4f7",
+   "es": "Voglio es «quiero» y vuoi «quieres». Van con una cosa (voglio un caffè) o con un verbo en infinitivo (voglio viaggiare). Vorrei («quisiera») es más amable para pedir en un bar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0ec903c006",
+   "es": "¿Quieres jugar al fútbol?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vuoi giocare a calcio?"
+  },
+  {
+   "id": "3455790524",
+   "es": "Dices lo que quieres hacer con voglio + verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2653a1749b",
+   "es": "Preguntas vuoi…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e097fd0d9e",
+   "es": "¿Qué significa «voglio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ec42fe4b2c",
+   "es": "¿Qué significa «vuoi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f6cb0d2e5e",
+   "es": "Mañana quiero viajar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Domani voglio viaggiare."
+  },
+  {
+   "id": "f17837d12c",
+   "es": "Quiero jugar al fútbol hoy.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Voglio giocare a calcio oggi."
+  },
+  {
+   "id": "7e4bb45db5",
+   "es": "¿Quieres un café? (Responde que sí, un capuchino.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vuoi un caffè?"
+  },
+  {
+   "id": "3f363791cc",
+   "es": "Quiero viajar.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Voglio viaggiare."
+  },
+  {
+   "id": "6ad90a7c0c",
+   "es": "Posso…?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "80460e7f40",
+   "es": "Pedir permiso y preguntar si alguien puede.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "83294aab76",
+   "es": "Posso es «puedo» y puoi «puedes». También van con el verbo en infinitivo: posso pagare? («¿puedo pagar?»), puoi venire domani? («¿puedes venir mañana?»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "255d2ad3ed",
+   "es": "Hoy no puedo.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Oggi non posso."
+  },
+  {
+   "id": "662128a7a8",
+   "es": "Pides permiso con posso…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "615c242489",
+   "es": "Dices que no puedes con non posso.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "48a16e4051",
+   "es": "¿Qué significa «posso»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "399a124ec1",
+   "es": "pago",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44fecc715d",
+   "es": "¿Qué significa «puoi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "781f2317ac",
+   "es": "¿Qué significa «pagare»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "affe261b3e",
+   "es": "Hoy no puedo, mañana sí.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Oggi non posso, domani sì."
+  },
+  {
+   "id": "47ef9ed1bb",
+   "es": "¿Puedes jugar mañana?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Puoi giocare domani?"
+  },
+  {
+   "id": "fcd1f79275",
+   "es": "Lo que te gusta",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "a570f868c5",
+   "es": "Cuenta qué te gusta y qué no: comidas, actividades, animales…",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "4053a8c93d",
+   "es": "Dices qué te gusta (mi piace / mi piacciono)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "914b1cf792",
+   "es": "Dices qué no te gusta (non mi piace…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3b7cbc9605",
+   "es": "Uso mi piace con una cosa y mi piacciono con varias.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "8671b2f7a4",
+   "es": "Digo algo que no me gusta con non.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

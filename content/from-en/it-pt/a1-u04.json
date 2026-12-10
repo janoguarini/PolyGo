@@ -1,0 +1,152 @@
+{
+  "unit": "a1-u04",
+  "strings": {
+    "2634562768": "filho",
+    "90a8f76cc1": "A família",
+    "35b0281fc8": "Falar da sua família, dizer quantos irmãos você tem e como eles se chamam.",
+    "93ef75e851": "Você consegue apresentar a sua família, dizer quantos irmãos tem e como se chamam os seus parentes.",
+    "ea556c06de": "Mio, mia e o artigo",
+    "854527f8ab": "Mio vai com palavras masculinas e mia com femininas. Como em português, o possessivo costuma levar artigo (il mio amico = o meu amigo, i miei genitori = os meus pais). A exceção: com um familiar no singular, nunca vai artigo (mia madre, nunca “la mia madre”).",
+    "a39811ab97": "Minha mãe se chama Laura.",
+    "c63e4a0041": "Meu irmão tem dez anos.",
+    "70d5587f72": "Os meus pais são de Roma.",
+    "d368c2ac7f": "família",
+    "5647efa911": "A minha família é pequena.",
+    "d99468a541": "mãe",
+    "162e30509e": "mamãe",
+    "ad9b35ace0": "Minha mãe é italiana.",
+    "26709765e7": "pai",
+    "d193df4aee": "papai",
+    "7bb62879fb": "Meu pai é argentino.",
+    "beba3542d5": "pais (mãe e pai)",
+    "6c40651d46": "pais",
+    "f04ce5c9de": "irmão",
+    "020e857bd3": "Tenho um irmão.",
+    "1fb08b3be9": "irmã",
+    "567b4706cc": "Minha irmã tem quinze anos.",
+    "a0e195ed18": "avô",
+    "6489433cfc": "Meu avô tem oitenta anos.",
+    "58c8652ae5": "avó",
+    "79fbe6e181": "Minha avó é de Nápoles.",
+    "646748a223": "Tenho um filho.",
+    "3863120baa": "filha",
+    "63d7cc607d": "Ela é minha filha.",
+    "07c5b2d2f7": "meu",
+    "eee1c1ade6": "",
+    "6d8b96772f": "Meu irmão é alto.",
+    "506c7d0bc0": "minha",
+    "a763f32712": "Minha irmã está aqui.",
+    "c1b8cb30b0": "se chama",
+    "ec28323632": "Minha mãe se chama Laura.",
+    "68bca10eea": "um",
+    "161f0e5ed4": "uma",
+    "efb9098aef": "Tenho uma irmã.",
+    "9bf4699c9b": "filho único",
+    "0806d2cb12": "Sou filho único.",
+    "2e1bb05051": "Madre e padre",
+    "8c225b7b14": "Falar da sua família próxima.",
+    "2aa304bf9f": "Madre e padre lembram “mãe” e “pai” (madre e padre, em português, são religiosos!). Atenção: genitori significa “pais” (mãe e pai); já parenti são os parentes.",
+    "e17e432d2a": "Você fala da sua mãe, do seu pai e dos seus pais.",
+    "16a313551d": "Você sabe que genitori são os seus pais.",
+    "de8afa88b2": "O que significa “famiglia”?",
+    "eda1d1414d": "O que significa “genitori”?",
+    "9b09ddd87a": "parentes",
+    "ad75374299": "irmãos",
+    "77aa31ac8e": "avós",
+    "ace699a433": "Genitori são o pai e a mãe. Os parentes são parenti.",
+    "ee3d80cbf3": "A minha família",
+    "ad1512831f": "Famiglia leva artigo, como “a minha família”: la mia famiglia.",
+    "797f107c7e": "Os meus pais",
+    "0ebb85408d": "No plural, o possessivo leva artigo: i miei genitori.",
+    "b631df6a1a": "Fratelli e sorelle",
+    "7d80ca4891": "Falar dos seus irmãos.",
+    "e773529340": "Fratello é irmão e sorella, irmã. Com ho (tenho) você diz quantos tem: ho un fratello, ho due sorelle. Se você não tem irmãos: sono figlio unico (ou figlia unica).",
+    "e686c8adeb": "Tenho um irmão e uma irmã.",
+    "8b6052996b": "Sou filha única.",
+    "b42763a18a": "Você diz quantos irmãos tem com ho.",
+    "ad30dedbf9": "Você diz que é filho único com figlio unico.",
+    "03e1081b4e": "O que significa “fratello”?",
+    "2beab4577c": "O que significa “sorella”?",
+    "bed7d176f0": "Fratello é masculino: un fratello. Com uma palavra feminina é una: una sorella.",
+    "3296d9b987": "Tenho duas irmãs.",
+    "a3fd186c09": "No plural, sorella vira sorelle (-a → -e, sem -s).",
+    "0c1ae76229": "Nonni e figli",
+    "cff313afda": "Falar de avós e filhos.",
+    "ed39676575": "Nonno e nonna são os avós; figlio e figlia, os filhos. Pronuncie bem longo o n dobrado de nonno: com um n só, nono significa “nono” (9º), como em português. Como em italiano quase tudo muda -o / -a, você consegue adivinhar muitos femininos.",
+    "723e36bfbb": "Você fala dos seus avós e dos seus filhos.",
+    "8386983c9f": "Você troca -o por -a para o feminino.",
+    "c7851bd932": "O que significa “figlia”?",
+    "64179b3559": "Minha avó",
+    "4ed017cf90": "Com um familiar no singular não vai artigo: mia nonna, e não “la mia nonna”.",
+    "9d361f0fc7": "Mio, mia",
+    "de071eedff": "Usar mio e mia com a sua família.",
+    "8e7fdb246d": "Mio vai com palavras masculinas (mio padre, mio fratello) e mia com femininas (mia madre, mia sorella). Em português dá para dizer “a minha mãe” ou “minha mãe”; em italiano, com um familiar no singular, não se usa artigo.",
+    "99bece63e3": "Minha irmã é estudante.",
+    "0e09e05250": "Você escolhe mio ou mia conforme a palavra.",
+    "aee98efc2e": "Você não põe artigo com um familiar no singular.",
+    "b84c703713": "O que significa “mia”?",
+    "764c4c7b78": "sua",
+    "f0c2214718": "Fratello é masculino: mio fratello. Sem artigo porque é um familiar no singular.",
+    "c5e71f9365": "meu pai",
+    "2fc3212b77": "minha mãe",
+    "bab55aeb64": "meu irmão",
+    "a332a12782": "minha irmã",
+    "b9fe0d110d": "Sem artigo (mia sorella) e a idade com ha.",
+    "263c3740f7": "Si chiama…",
+    "f527ce9e6c": "Dizer como se chamam os seus parentes.",
+    "8f76fda06c": "Para dizer como outra pessoa se chama: si chiama + nome. Para perguntar: come si chiama tuo fratello?",
+    "ca9d9b3d3d": "Como se chama o seu irmão?",
+    "c80aa1d2ba": "Você diz como alguém se chama com si chiama.",
+    "1d7d03c83d": "Você apresenta a sua família com nome e idade.",
+    "915c619ff7": "O que significa “si chiama”?",
+    "522c7111ae": "Para outra pessoa: si chiama. Mi chiamo é só para você mesmo.",
+    "4c6d1abbb9": "Meu avô se chama Pietro.",
+    "64665d4e55": "Como se chama a sua mãe? (Responda que ela se chama Ana.)",
+    "7d79ebde53": "Meu irmão se chama Luca.",
+    "94d51e2747": "No feminino: figlia unica.",
+    "1beda43ddd": "A sua família",
+    "d5dabc50e5": "Descreva a sua família: quem são e como se chamam. Use mio e mia.",
+    "69f5b2adf9": "Você usa mio ou mia (mio padre, mia sorella…)",
+    "7dc0840ecb": "Você diz como alguém se chama (si chiama…)",
+    "7fb6f38260": "Uso mia com mulheres e mio com homens.",
+    "46aaab213a": "Digo como cada um se chama."
+  },
+  "accepted": {
+    "famiglia": [
+      "a família"
+    ],
+    "madre": [
+      "a mãe"
+    ],
+    "padre": [
+      "o pai"
+    ],
+    "genitori": [
+      "os pais"
+    ],
+    "fratello": [
+      "o irmão"
+    ],
+    "sorella": [
+      "a irmã"
+    ],
+    "nonno": [
+      "vovô",
+      "o avô"
+    ],
+    "nonna": [
+      "vovó",
+      "a avó"
+    ],
+    "figlio": [
+      "o filho"
+    ],
+    "figlia": [
+      "a filha"
+    ],
+    "figlio unico": [
+      "filho único"
+    ]
+  },
+  "notes": "Las oraciones con familiar en singular se tradujeron sin artículo («Minha mãe…», «Meu irmão…») para reflejar el italiano; las que llevan artículo en italiano, con artículo («A minha família», «Os meus pais»). Se agregó en la lección de madre/padre que en portugués «madre/padre» son religiosos, y en la de nonni la trampa nonno/nono (consonante doble). «mi» (aceptada de mio) quedó vacía. La opción «tu» (posesivo) → «sua»."
+}

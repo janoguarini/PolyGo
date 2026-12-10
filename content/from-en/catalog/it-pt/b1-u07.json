@@ -1,0 +1,1715 @@
+{
+ "unit": "b1-u07",
+ "level": "B1",
+ "titleTarget": "Salute e benessere",
+ "strings": [
+  {
+   "id": "d5cded8b15",
+   "es": "Da y pide consejos de salud con el condicional (al posto tuo, io farei, potresti), habla del estrés, del sueño y de la alimentación, y reacciona con emoción con el congiuntivo (sono contento che tu stia meglio).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "9d777bc4d7",
+   "es": "Puedes dar y pedir consejos de salud, hablar del estrés y de hábitos sanos y reaccionar con emoción a lo que te cuentan.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "a4388c648e",
+   "es": "El condizionale para aconsejar · congiuntivo con emociones · più… più",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "4678606069",
+   "es": "Para aconsejar con suavidad, el italiano usa el condizionale presente, como el español: potresti (podrías), dovresti (deberías), sarebbe meglio (sería mejor), io farei (yo haría). Se forma con la raíz del futuro + -ei, -esti, -ebbe…: parlare → parlerei, mangiare → mangerei, dormire → dormirei; los irregulares frecuentes son farei, potrei, dovrei, sarei, vorrei. «Al posto tuo» equivale a «en tu lugar» o «yo que tú»: al posto tuo, io farei una pausa; con usted se dice al posto suo. Después de una emoción (sono contento che, mi preoccupa che, mi dispiace che) va el congiuntivo, igual que el subjuntivo español: sono contento che tu stia meglio (me alegra que estés mejor), mi preoccupa che tu lavori troppo (me preocupa que trabajes demasiado), mi dispiace che tu sia stanco. Formas útiles: stare → stia, essere → sia, avere → abbia; los verbos en -are terminan en -i (lavori) y los demás en -a (dorma). Si la persona es la misma, va di + infinitivo: sono contento di essere qui. Para la progresión, più… più, sin «cuanto» ni artículo: più dormi, più sei in forma (cuanto más duermes, más en forma estás). Ojo: il sonno son las ganas de dormir (ho sonno = tengo sueño) y il sogno, lo que sueñas.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "31b2219a4c",
+   "es": "En tu lugar, yo haría una pausa.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Al posto tuo, io farei una pausa."
+  },
+  {
+   "id": "3c9ced692e",
+   "es": "Me alegra que estés mejor.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Sono contento che tu stia meglio."
+  },
+  {
+   "id": "2cbeee05da",
+   "es": "Cuanto más ejercicio hago, mejor me siento.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Più faccio movimento, più sto bene."
+  },
+  {
+   "id": "160245fd9b",
+   "es": "en tu lugar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "al posto tuo"
+  },
+  {
+   "id": "c51b47ddff",
+   "es": "yo que tú",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "al posto tuo"
+  },
+  {
+   "id": "bf02ce1e0d",
+   "es": "si yo fuera tú",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "al posto tuo"
+  },
+  {
+   "id": "34a9bad2be",
+   "es": "En tu lugar, iría al médico.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Al posto tuo, andrei dal medico."
+  },
+  {
+   "id": "705c2b1806",
+   "es": "yo haría",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "io farei"
+  },
+  {
+   "id": "0128c9e2a4",
+   "es": "Yo haría una pausa de unos días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Io farei una pausa di qualche giorno."
+  },
+  {
+   "id": "4d4f2c6a04",
+   "es": "podrías",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "potresti"
+  },
+  {
+   "id": "edc78a1fb4",
+   "es": "Podrías dormir un poco más.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Potresti dormire un po’ di più."
+  },
+  {
+   "id": "e1f8658416",
+   "es": "me alegra que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sono contento che"
+  },
+  {
+   "id": "95a43ee732",
+   "es": "estoy contento de que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sono contento che"
+  },
+  {
+   "id": "eba322592f",
+   "es": "estoy contenta de que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sono contento che"
+  },
+  {
+   "id": "43c98ce805",
+   "es": "me preocupa que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mi preoccupa che"
+  },
+  {
+   "id": "e5a321d11d",
+   "es": "Me preocupa que trabajes demasiado.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mi preoccupa che tu lavori troppo."
+  },
+  {
+   "id": "0c9cccf940",
+   "es": "salud",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "salute"
+  },
+  {
+   "id": "3958118122",
+   "es": "la salud",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "salute"
+  },
+  {
+   "id": "d3c98aec73",
+   "es": "Fumar hace mal a la salud.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Fumare fa male alla salute."
+  },
+  {
+   "id": "fc9945280c",
+   "es": "estrés",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "stress"
+  },
+  {
+   "id": "c9255b1f37",
+   "es": "el estrés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "stress"
+  },
+  {
+   "id": "85f29b1709",
+   "es": "En el trabajo hay demasiado estrés.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Al lavoro c’è troppo stress."
+  },
+  {
+   "id": "c7b783ad02",
+   "es": "alimentación",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "alimentazione"
+  },
+  {
+   "id": "6f9f3ea63e",
+   "es": "la alimentación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "alimentazione"
+  },
+  {
+   "id": "e4b63aac94",
+   "es": "Mi alimentación es mejor: como más verdura.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La mia alimentazione è migliore: mangio più verdura."
+  },
+  {
+   "id": "92dacb9283",
+   "es": "en forma",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "in forma"
+  },
+  {
+   "id": "f0b52af4ac",
+   "es": "Desde que hago deporte estoy en forma.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Da quando faccio sport sono in forma."
+  },
+  {
+   "id": "556bdeaced",
+   "es": "hacer ejercicio",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "fare movimento"
+  },
+  {
+   "id": "8654ac95fc",
+   "es": "moverse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fare movimento"
+  },
+  {
+   "id": "fa808be863",
+   "es": "hacer actividad física",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fare movimento"
+  },
+  {
+   "id": "8c0c2ce0af",
+   "es": "Hay que hacer ejercicio todos los días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Bisogna fare movimento ogni giorno."
+  },
+  {
+   "id": "aeba90d907",
+   "es": "cuidarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "prendersi cura di sé"
+  },
+  {
+   "id": "a976540f08",
+   "es": "Es importante cuidarse.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È importante prendersi cura di sé."
+  },
+  {
+   "id": "a021e1c974",
+   "es": "adelgazar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dimagrire"
+  },
+  {
+   "id": "e04f59f2bc",
+   "es": "bajar de peso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dimagrire"
+  },
+  {
+   "id": "dd77ff6437",
+   "es": "Quisiera adelgazar un poco.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Vorrei dimagrire un po’."
+  },
+  {
+   "id": "7caabcdefa",
+   "es": "fumar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "fumare"
+  },
+  {
+   "id": "042dbef9c0",
+   "es": "Mi padre dejó de fumar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mio padre ha smesso di fumare."
+  },
+  {
+   "id": "5cef572862",
+   "es": "agotado",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "esausto"
+  },
+  {
+   "id": "0ca2304f21",
+   "es": "agotada",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "esausto"
+  },
+  {
+   "id": "f089aec291",
+   "es": "exhausto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "esausto"
+  },
+  {
+   "id": "31e0c881cb",
+   "es": "Estoy agotado: hoy hice demasiado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sono esausto: oggi ho fatto troppo."
+  },
+  {
+   "id": "de651397dc",
+   "es": "bienestar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "benessere"
+  },
+  {
+   "id": "aafcc3672f",
+   "es": "el bienestar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "benessere"
+  },
+  {
+   "id": "c7dfb723c0",
+   "es": "El yoga es bueno para el bienestar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lo yoga è buono per il benessere."
+  },
+  {
+   "id": "b5cba9bbaf",
+   "es": "sueño (ganas de dormir)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sonno"
+  },
+  {
+   "id": "2ffbe0e5c9",
+   "es": "sueño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sonno"
+  },
+  {
+   "id": "4a27c5ddfd",
+   "es": "el sueño",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sonno"
+  },
+  {
+   "id": "0b34338d37",
+   "es": "Tengo sueño: me voy a dormir.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ho sonno: vado a dormire."
+  },
+  {
+   "id": "3a34598f4e",
+   "es": "cuanto más… más",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "più… più"
+  },
+  {
+   "id": "cde732ae2f",
+   "es": "Cuanto más duermes, más en forma estás.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Più dormi, più sei in forma."
+  },
+  {
+   "id": "6c265b5fe2",
+   "es": "Al posto tuo, io farei…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "34042ba341",
+   "es": "Dar consejos con el condicional: al posto tuo, io farei, potresti.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5924677043",
+   "es": "Para aconsejar sin sonar brusco, el italiano usa el condizionale, como el español: potresti (podrías), dovresti (deberías), sarebbe meglio (sería mejor). «Al posto tuo» significa «en tu lugar» y suele ir con io + condizionale: al posto tuo, io farei una pausa (yo que tú, haría una pausa). Fare da farei (yo haría), y los verbos regulares cambian la terminación: parlare → parlerei, dormire → dormirei. Esausto es «agotado» (esausta en femenino). Y cuidado con sonno: ho sonno es «tengo sueño», las ganas de dormir; el sueño que sueñas es il sogno.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "06042ba470",
+   "es": "Estás agotado: podrías dormir un poco.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sei esausto: potresti dormire un po’."
+  },
+  {
+   "id": "84943a1006",
+   "es": "Das consejos con al posto tuo, io farei y potresti.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "568188cbb9",
+   "es": "Dices que estás agotado (sono esausto) o que tienes sueño (ho sonno).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "014e006020",
+   "es": "¿Qué significa «al posto tuo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "79bc7aab65",
+   "es": "a tu lado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f744b00868",
+   "es": "en tu casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "811847111c",
+   "es": "por tu culpa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "10bd79a29c",
+   "es": "¿Qué significa «esausto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "8891413f50",
+   "es": "asustado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6b3adf843b",
+   "es": "¿Estás cansado? Podrías dormir un poco más.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sei stanco? Potresti dormire un po’ di più."
+  },
+  {
+   "id": "2310a1251f",
+   "es": "Hablas con tú (sei stanco), así que el condizionale es potresti. Potrei es «yo podría», potrebbe es «él / ella / usted podría» y posso es el presente «puedo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Potresti"
+  },
+  {
+   "id": "ce4c6afea3",
+   "es": "Un consejo con al posto tuo pide el condizionale: io farei (yo haría). Faccio es el presente y farò el futuro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "farei"
+  },
+  {
+   "id": "0536258b7f",
+   "es": "En una pausa del trabajo en Bologna, Chiara le cuenta a su colega Davide que está agotada.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u7-consiglio"
+  },
+  {
+   "id": "21639bb30a",
+   "es": "¿Cuántas horas duerme Chiara esta semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u7-consiglio"
+  },
+  {
+   "id": "c5e699c09d",
+   "es": "Cuatro por noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u7-consiglio"
+  },
+  {
+   "id": "d2c1184e2e",
+   "es": "Ocho por noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fd51f10f76",
+   "es": "Diez por noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "731eea6514",
+   "es": "Casi nada el fin de semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8c0f79b01",
+   "es": "Chiara dice: «Sono esausta. Questa settimana ho dormito quattro ore per notte».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u7-consiglio"
+  },
+  {
+   "id": "49fce11904",
+   "es": "¿Qué le aconseja primero Davide?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u7-consiglio"
+  },
+  {
+   "id": "5da24cc5f2",
+   "es": "Hablar con el jefe",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u7-consiglio"
+  },
+  {
+   "id": "fa43e7355d",
+   "es": "Tomar más café en la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "99bb0c978f",
+   "es": "Davide dice: «Al posto tuo, io parlerei con il capo». Parlerei es el condizionale de parlare.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u7-consiglio"
+  },
+  {
+   "id": "f37e0e11ca",
+   "es": "Estás agotado: podrías hacer una pausa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Sei esausto: potresti fare una pausa."
+  },
+  {
+   "id": "66ec4a808a",
+   "es": "Da un consejo con «Al posto tuo, io…» o con «Potresti…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho sonno e domani ho un esame. Cosa faresti al posto mio?"
+  },
+  {
+   "id": "1f1b12da1c",
+   "es": "Mangiare bene",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4202af7cc5",
+   "es": "Hablar de la alimentación, de estar en forma y de dejar de fumar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f9577ac744",
+   "es": "La salute (la salud) es femenina; ¡Salute! también se dice cuando alguien estornuda o al brindar. L’alimentazione es la alimentación y dimagrire es adelgazar (viene de magro, flaco). Para decir que alguien está en forma, el italiano usa essere: sono in forma, non mi sento in forma. Fumare es fumar y fa male alla salute es «hace mal a la salud». Para dejar de fumar recuerdas smettere di: ho smesso di fumare.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "591feb9c3a",
+   "es": "Hablas de tu alimentación y de tu salud.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4f711dd58c",
+   "es": "Dices que quieres dimagrire o essere in forma, y que alguien dejó de fumar.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1dcc44effa",
+   "es": "¿Qué significa «dimagrire»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6389d3c580",
+   "es": "engordar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a917dc9c89",
+   "es": "despertarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e8159af806",
+   "es": "¿Qué significa «alimentazione»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "854c6acf9b",
+   "es": "entrenamiento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93c64c3e55",
+   "es": "descanso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bed9ae713b",
+   "es": "medicina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c687b6a7a2",
+   "es": "Essere in forma es «estar en forma». Fíjate en el verbo: con esta expresión el italiano usa essere (sono in forma), no stare.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "forma"
+  },
+  {
+   "id": "e8e3ee856a",
+   "es": "Mi padre dejó de fumar hace diez años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mio padre ha smesso di fumare dieci anni fa."
+  },
+  {
+   "id": "0e73e1a121",
+   "es": "Después de smettere di va el infinitivo: ho smesso di fumare (dejé de fumar).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fumare"
+  },
+  {
+   "id": "3da779f0af",
+   "es": "¿Qué podría hacer Chiara, según Davide?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u7-consiglio"
+  },
+  {
+   "id": "ecda257748",
+   "es": "Apagar la computadora a las diez",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u7-consiglio"
+  },
+  {
+   "id": "fabb470cc1",
+   "es": "Trabajar hasta medianoche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56156f15ed",
+   "es": "Dormir en la oficina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6bb01643dd",
+   "es": "Llamar al jefe a las diez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2f552e84d4",
+   "es": "Davide dice: «Allora potresti almeno spegnere il computer alle dieci. Io farei così».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u7-consiglio"
+  },
+  {
+   "id": "0287982ac0",
+   "es": "Matteo va a la consulta de una nutricionista en Torino.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u7-nutrizionista"
+  },
+  {
+   "id": "5447a86cca",
+   "es": "Dottoressa",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u7-nutrizionista"
+  },
+  {
+   "id": "41e1a96415",
+   "es": "¿Por qué va Matteo a la nutricionista?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u7-nutrizionista"
+  },
+  {
+   "id": "e6aac19aaa",
+   "es": "Quiere adelgazar un poco y no se siente en forma",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u7-nutrizionista"
+  },
+  {
+   "id": "7be244b925",
+   "es": "Quiere aprender a cocinar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3c679b757f",
+   "es": "Necesita una receta para dormir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6cef662bb5",
+   "es": "Matteo dice: «Vorrei dimagrire un po’. Non mi sento in forma e sono sempre stanco».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u7-nutrizionista"
+  },
+  {
+   "id": "8df6cf28de",
+   "es": "¿Qué le aconseja la nutricionista sobre las comidas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u7-nutrizionista"
+  },
+  {
+   "id": "d46464690e",
+   "es": "Desayunar siempre y comer menos pasta en la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u7-nutrizionista"
+  },
+  {
+   "id": "d3b5c5ae76",
+   "es": "No desayunar y comer más pasta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c606708fe1",
+   "es": "Comer solo un sándwich al mediodía",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63ccd881bd",
+   "es": "Cenar más temprano y sin verdura",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63dae54c04",
+   "es": "Ella dice: «Al posto suo, farei sempre colazione. E la sera mangerei meno pasta e più verdura». Al posto suo es al posto tuo con usted.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u7-nutrizionista"
+  },
+  {
+   "id": "8aa5137661",
+   "es": "Quiero adelgazar y estar en forma.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Voglio dimagrire ed essere in forma."
+  },
+  {
+   "id": "a987cd0cd2",
+   "es": "Describe tu alimentación: qué comes mucho o poco (Mangio molta…, Non mangio…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Com’è la tua alimentazione?"
+  },
+  {
+   "id": "138b5927fa",
+   "es": "Più dormi, più stai bene",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "7c47d90632",
+   "es": "Hablar del ejercicio, del estrés y del bienestar con più… più.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f90dc67309",
+   "es": "Fare movimento es «hacer ejercicio» o simplemente moverse: caminar, subir escaleras, ir en bicicleta. Prendersi cura di sé es «cuidarse»: el italiano repite la persona (mi prendo cura di me, ti prendi cura di te). Il benessere es el bienestar y lo stress, con lo como todas las palabras que empiezan por s + consonante, es el estrés. Para la progresión «cuanto más… más», el italiano dice simplemente più… più, sin «cuanto» ni artículo: più faccio movimento, più sto bene. Con lo contrario se usa meno: più dormi, meno stress hai.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "34d4ba6b53",
+   "es": "El estrés hace mal a la salud.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Lo stress fa male alla salute."
+  },
+  {
+   "id": "357a8c09c0",
+   "es": "Dices «cuanto más… más» con più… più (y più… meno).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "78ad873bfc",
+   "es": "Hablas de fare movimento, del stress y de prendersi cura di sé.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b9d5cf2166",
+   "es": "¿Qué significa «fare movimento»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "57650fc259",
+   "es": "hacer ruido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "adb856ea58",
+   "es": "hacer cola",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bbbc190735",
+   "es": "El italiano no dice «quanto più»: la progresión es più… più. Più dormi, più sei in forma.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Più"
+  },
+  {
+   "id": "f033ac8ccc",
+   "es": "Lo stress es el estrés. Lleva lo porque empieza por s + consonante, como lo sport.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "stress"
+  },
+  {
+   "id": "5a7f478a2e",
+   "es": "Me cuido y hago ejercicio todos los días.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi prendo cura di me e faccio movimento ogni giorno."
+  },
+  {
+   "id": "c3001bcfff",
+   "es": "¿Cuál es el primer objetivo para la salud de Matteo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u7-nutrizionista"
+  },
+  {
+   "id": "fe6abdd2f3",
+   "es": "Dejar de fumar",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u7-nutrizionista"
+  },
+  {
+   "id": "a438f8206a",
+   "es": "Ir al gimnasio todos los días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6acf1cd48e",
+   "es": "Dormir ocho horas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1ef1e9da2",
+   "es": "Caminar una hora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc61ede200",
+   "es": "La nutricionista dice: «Allora il primo obiettivo per la sua salute è smettere di fumare».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u7-nutrizionista"
+  },
+  {
+   "id": "ff1944470d",
+   "es": "Un blog de salud publica consejos para dormir mejor.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u7-dormire"
+  },
+  {
+   "id": "30715eb7d1",
+   "es": "¿Qué pasa, según el artículo, cuanto mejor duermes?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u7-dormire"
+  },
+  {
+   "id": "452dc1c934",
+   "es": "Estás más en forma y tienes menos estrés",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u7-dormire"
+  },
+  {
+   "id": "5332762530",
+   "es": "Necesitas comer más",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bfebf7d22e",
+   "es": "Tienes más sueño durante el día",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b15fb5231b",
+   "es": "Puedes tomar café en la noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0739d9330e",
+   "es": "El artículo dice: «Più dormi bene, più sei in forma e hai meno stress».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u7-dormire"
+  },
+  {
+   "id": "89e7652d2f",
+   "es": "¿Qué recomienda el artículo si estás agotado y no puedes dormir?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u7-dormire"
+  },
+  {
+   "id": "0cde32cc56",
+   "es": "Leer un libro o escuchar un poco de música",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u7-dormire"
+  },
+  {
+   "id": "c33f6beee7",
+   "es": "Mirar el celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2a37053d75",
+   "es": "Hacer ejercicio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9e7aa689ce",
+   "es": "Tomar un café",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "56e4cca92a",
+   "es": "Dice: «Se sei esausto ma non riesci a dormire, leggi un libro o ascolta un po’ di musica».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u7-dormire"
+  },
+  {
+   "id": "5429f6cf4c",
+   "es": "Cuanto más duermes, menos estrés tienes.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Più dormi, meno stress hai."
+  },
+  {
+   "id": "c4e30bd125",
+   "es": "Di qué haces para cuidarte (Faccio…, Mangio…, Dormo…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa fai per prenderti cura di te?"
+  },
+  {
+   "id": "8e189a7e72",
+   "es": "Sono contento che…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "43e615e14e",
+   "es": "Reaccionar con emoción con el congiuntivo: sono contento che, mi preoccupa che.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "35c4431eca",
+   "es": "Después de una emoción el italiano usa el congiuntivo, igual que el español usa el subjuntivo: sono contento che tu stia meglio (me alegra que estés mejor), mi preoccupa che tu lavori troppo (me preocupa que trabajes demasiado), mi dispiace che tu sia stanco (siento que estés cansado). Formas frecuentes con tu: stare → stia, essere → sia, avere → abbia, dormire → dorma; los verbos en -are terminan en -i (lavori, mangi), que es igual al presente. Contento concuerda con quien habla: sono contenta che… Si la persona es la misma, va di + infinitivo: sono contento di essere qui.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "a45fcf18f1",
+   "es": "Reaccionas con sono contento che, mi preoccupa che y mi dispiace che + congiuntivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "528171a5bf",
+   "es": "Usas las formas stia, sia, abbia y dorma.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "eaa2416b9f",
+   "es": "¿Qué significa «sono contento che»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "113e1f609e",
+   "es": "me molesta que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "83ae560de3",
+   "es": "me olvido de que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0a541fae6e",
+   "es": "Después de sono contento che va el congiuntivo: tu stia (que estés). Stai es el presente: «estás».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "stia"
+  },
+  {
+   "id": "e7c7dbee05",
+   "es": "Con tu, el congiuntivo de los verbos en -are termina en -i: che tu lavori. Coincide con el presente, pero aquí es congiuntivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lavori"
+  },
+  {
+   "id": "0edaeb182c",
+   "es": "Siento que estés cansada.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi dispiace che tu sia stanca."
+  },
+  {
+   "id": "6540035f4a",
+   "es": "Mi dispiace che también pide congiuntivo. El de essere es sia: che tu sia stanca. Sei es el presente.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sia"
+  },
+  {
+   "id": "bb73e9c029",
+   "es": "¿Qué no hay que hacer después de las cinco, según el artículo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u7-dormire"
+  },
+  {
+   "id": "f0533d4f5d",
+   "es": "Tomar café",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u7-dormire"
+  },
+  {
+   "id": "522850a29f",
+   "es": "Comer verdura",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4aa3f2f14",
+   "es": "Escuchar música",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bfa9ec5a61",
+   "es": "Leer un libro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2d202d15a5",
+   "es": "El artículo dice: «La sera mangia poco e non bere caffè dopo le cinque».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u7-dormire"
+  },
+  {
+   "id": "5ddeb8a4bb",
+   "es": "Luca le escribe a su amigo Marco, que estuvo enfermo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u7-messaggio"
+  },
+  {
+   "id": "8acf24dff9",
+   "es": "¿Por qué se alegra Luca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u7-messaggio"
+  },
+  {
+   "id": "8c7d80ce8d",
+   "es": "Porque Marco ya está mejor",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u7-messaggio"
+  },
+  {
+   "id": "b2fa0cc0cc",
+   "es": "Porque Marco consiguió trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6340c0780f",
+   "es": "Porque Marco fue al mar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d75c4800a3",
+   "es": "Porque Marco dejó de fumar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1faeffbbc",
+   "es": "Luca escribe: «Sono contento che adesso tu stia meglio».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u7-messaggio"
+  },
+  {
+   "id": "545db5ef69",
+   "es": "¿Qué le preocupa a Luca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u7-messaggio"
+  },
+  {
+   "id": "eda146656f",
+   "es": "Que Marco siempre trabaje hasta tarde",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u7-messaggio"
+  },
+  {
+   "id": "1be90c074f",
+   "es": "Que Marco no coma bien",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b113d1d1fb",
+   "es": "Que Marco fume mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "95ded0b9ec",
+   "es": "Que Marco no haga ejercicio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d69088efdf",
+   "es": "Luca escribe: «Ma mi preoccupa che tu lavori sempre fino a tardi: devi prenderti cura di te».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u7-messaggio"
+  },
+  {
+   "id": "ad494ed399",
+   "es": "Me preocupa que no duermas.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi preoccupa che tu non dorma."
+  },
+  {
+   "id": "215c8e3bbf",
+   "es": "Reacciona con «Sono contento che…» o «Sono contenta che…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il tuo amico ha un nuovo lavoro! Cosa gli dici?"
+  },
+  {
+   "id": "b3625b6bdd",
+   "es": "Stare bene",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "acaedad5b0",
+   "es": "Combinar consejos, emociones y hábitos sanos para hablar del bienestar.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3b9c7fd757",
+   "es": "Ahora juntas todo lo de la unidad: cuentas un problema (sono esausto, ho troppo stress, ho sempre sonno), reaccionas con una emoción (mi dispiace che tu sia stanco, mi preoccupa che…) y das un consejo (al posto tuo, io farei…, potresti…, dovresti…, sarebbe meglio…). Recuerda la diferencia: ho sonno (tengo sueño, quiero dormir) y ho fatto un bel sogno (tuve un lindo sueño).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "65ee0a453f",
+   "es": "Siento que tengas tanto estrés: en tu lugar haría yoga.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi dispiace che tu abbia tanto stress: al posto tuo farei yoga."
+  },
+  {
+   "id": "aee73c493d",
+   "es": "Tengo sueño: ayer dormí poco.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ho sonno: ieri ho dormito poco."
+  },
+  {
+   "id": "659cecf31a",
+   "es": "Escuchas un problema de salud, reaccionas y das consejos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f580c11b56",
+   "es": "Distingues il sonno (ganas de dormir) de il sogno (lo que sueñas).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "23b0ea8c26",
+   "es": "¿Qué significa «prendersi cura di sé»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "06ebc2c828",
+   "es": "curarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f556e2492f",
+   "es": "preocuparse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f4655b72d",
+   "es": "prepararse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa361e1d9e",
+   "es": "Ho sonno es «tengo sueño», las ganas de dormir. Il sogno es lo que sueñas (ho fatto un sogno).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sonno"
+  },
+  {
+   "id": "b788531932",
+   "es": "¿Estás agotada? Podrías hacer una pausa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sei esausta? Potresti fare una pausa."
+  },
+  {
+   "id": "49d60c2713",
+   "es": "Hablas con tú (sei esausta): potresti. Potrei es «yo podría» y può es «él / ella / usted puede».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Potresti"
+  },
+  {
+   "id": "a64883aab1",
+   "es": "Me preocupa que tengas tanto estrés.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi preoccupa che tu abbia tanto stress."
+  },
+  {
+   "id": "e76efbad2f",
+   "es": "¿Qué le propone Luca a Marco para el domingo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u7-messaggio"
+  },
+  {
+   "id": "f91f078c30",
+   "es": "Dar un paseo juntos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u7-messaggio"
+  },
+  {
+   "id": "2d73f35707",
+   "es": "Ir al mar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7978c2d455",
+   "es": "Trabajar juntos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e21bf5d74",
+   "es": "Luca escribe: «Se vuoi, domenica facciamo una passeggiata insieme». El mar es su consejo para unas vacaciones: «Al posto tuo, io farei qualche giorno di vacanza al mare».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u7-messaggio"
+  },
+  {
+   "id": "15a9c1be2d",
+   "es": "En tu lugar, yo haría más ejercicio.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Al posto tuo, io farei più movimento."
+  },
+  {
+   "id": "17b654d2b0",
+   "es": "Da un consejo con «Al posto tuo…», «Potresti…» o «Dovresti…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sono esausta e ho troppo stress. Cosa mi consigli?"
+  },
+  {
+   "id": "57ef53f241",
+   "es": "Consejos para un amigo estresado",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "1a862ab101",
+   "es": "Un amigo te escribe que está agotado y tiene mucho estrés. Respóndele: reacciona con una emoción (mi dispiace che…, mi preoccupa che…, sono contento che…) y dale al menos dos consejos con el condicional (al posto tuo, io farei…, potresti…, dovresti…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "ea8e260535",
+   "es": "Reaccionas con una emoción + che (mi dispiace che, mi preoccupa che, sono contento che…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "223a1242b7",
+   "es": "Das un consejo con el condicional (al posto tuo, farei, potresti, dovresti…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "048532a582",
+   "es": "Terminas con punto, signo de exclamación o de interrogación",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4b6f337391",
+   "es": "Reacciono con una emoción + congiuntivo (mi dispiace che tu sia…, mi preoccupa che tu lavori…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "2a020ef1e6",
+   "es": "Doy al menos dos consejos con el condicional (al posto tuo, io farei…, potresti…, dovresti…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "a9193cf63a",
+   "es": "Uso vocabulario de la salud: stress, sonno, fare movimento, alimentazione.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.b1-u7-consiglio": {
+   "setting": "En una pausa del trabajo en Bologna, Chiara le cuenta a su colega Davide que está agotada.",
+   "lines": [
+    "Davide: Chiara, che faccia! Stai bene?",
+    "Chiara: Sono esausta. Questa settimana ho dormito quattro ore per notte.",
+    "Davide: Quattro ore? Ma perché?",
+    "Chiara: Lavoro fino a mezzanotte e poi non riesco a dormire. E la mattina ho sempre sonno.",
+    "Davide: Al posto tuo, io parlerei con il capo. Il lavoro è troppo.",
+    "Chiara: Hai ragione, ma ho paura: il capo è molto severo.",
+    "Davide: Allora potresti almeno spegnere il computer alle dieci. Io farei così.",
+    "Chiara: Va bene, ci provo. Grazie, Davide!"
+   ]
+  },
+  "it.stim.b1-u7-nutrizionista": {
+   "setting": "Matteo va a la consulta de una nutricionista en Torino.",
+   "lines": [
+    "Dottoressa: Buongiorno, Matteo. Come posso aiutarla?",
+    "Matteo: Vorrei dimagrire un po’. Non mi sento in forma e sono sempre stanco.",
+    "Dottoressa: Mi parli della sua alimentazione. Cosa mangia di solito?",
+    "Matteo: La mattina niente, a pranzo un panino e la sera tanta pasta.",
+    "Dottoressa: Al posto suo, farei sempre colazione. E la sera mangerei meno pasta e più verdura.",
+    "Matteo: E lo sport? Non ho mai tempo per la palestra.",
+    "Dottoressa: Basta camminare mezz’ora al giorno. E lei fuma?",
+    "Matteo: Sì, cinque sigarette al giorno…",
+    "Dottoressa: Allora il primo obiettivo per la sua salute è smettere di fumare."
+   ]
+  },
+  "it.stim.b1-u7-dormire": {
+   "setting": "Un blog de salud publica consejos para dormir mejor.",
+   "lines": [
+    "Il sonno è importante per la salute quanto l’alimentazione e il movimento.",
+    "Più dormi bene, più sei in forma e hai meno stress.",
+    "Prima di dormire, è meglio non guardare il cellulare.",
+    "La sera mangia poco e non bere caffè dopo le cinque.",
+    "Fare movimento ogni giorno aiuta, ma non tardi la sera.",
+    "Se sei esausto ma non riesci a dormire, leggi un libro o ascolta un po’ di musica.",
+    "Per il tuo benessere, prenditi cura del tuo sonno!"
+   ]
+  },
+  "it.stim.b1-u7-messaggio": {
+   "setting": "Luca le escribe a su amigo Marco, que estuvo enfermo.",
+   "lines": [
+    "Ciao Marco! Ho saputo che sei stato male: mi dispiace tanto.",
+    "Sono contento che adesso tu stia meglio.",
+    "Ma mi preoccupa che tu lavori sempre fino a tardi: devi prenderti cura di te.",
+    "Al posto tuo, io farei qualche giorno di vacanza al mare.",
+    "Più ti riposi, più torni in forma.",
+    "Se vuoi, domenica facciamo una passeggiata insieme.",
+    "Un abbraccio, Luca"
+   ]
+  }
+ }
+}

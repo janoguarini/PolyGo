@@ -1,0 +1,986 @@
+{
+ "unit": "a1-u06",
+ "level": "A1",
+ "titleTarget": "La casa",
+ "strings": [
+  {
+   "id": "051652a1c8",
+   "es": "La casa",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "La casa"
+  },
+  {
+   "id": "ea883416d6",
+   "es": "Las partes de la casa, los muebles, decir qué hay y dónde está cada cosa.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "35d1ae70e6",
+   "es": "Puedes describir tu casa con c'è y ci sono y decir dónde está algo con in, nel / nella y sul / sulla.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "e784dc9bd8",
+   "es": "C'è / ci sono y las preposiciones articuladas",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "19ba5281b4",
+   "es": "C'è es «hay» con una cosa y ci sono con varias. In y su se juntan con el artículo: in + il = nel, in + la = nella, su + il = sul, su + la = sulla. Con las habitaciones de la casa se usa in sin artículo: in cucina.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "712a1f829d",
+   "es": "En la habitación hay una cama.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "In camera c'è un letto."
+  },
+  {
+   "id": "21101681de",
+   "es": "Hay dos sillas.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Ci sono due sedie."
+  },
+  {
+   "id": "26f15ecf4b",
+   "es": "El libro está sobre la mesa.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Il libro è sul tavolo."
+  },
+  {
+   "id": "b61071ff60",
+   "es": "habitación",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "camera"
+  },
+  {
+   "id": "cbb0e40889",
+   "es": "dormitorio",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "camera"
+  },
+  {
+   "id": "b1d9f25b1b",
+   "es": "cuarto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "camera"
+  },
+  {
+   "id": "4e7bb84c19",
+   "es": "Mi habitación es chica.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La mia camera è piccola."
+  },
+  {
+   "id": "91ca29a365",
+   "es": "cocina",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "cucina"
+  },
+  {
+   "id": "e85ce3b4e2",
+   "es": "Estoy en la cocina.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Sono in cucina."
+  },
+  {
+   "id": "cffd67ea70",
+   "es": "baño",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "bagno"
+  },
+  {
+   "id": "7eef9f7570",
+   "es": "El baño está aquí.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il bagno è qui."
+  },
+  {
+   "id": "d3cb0b473d",
+   "es": "sala",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "soggiorno"
+  },
+  {
+   "id": "e0c7f694ff",
+   "es": "sala de estar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "soggiorno"
+  },
+  {
+   "id": "d34291d20c",
+   "es": "comedor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "soggiorno"
+  },
+  {
+   "id": "a93fcdf7db",
+   "es": "living",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "soggiorno"
+  },
+  {
+   "id": "9db4e00fb5",
+   "es": "Mi mamá está en la sala.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mia madre è in soggiorno."
+  },
+  {
+   "id": "73e29454bd",
+   "es": "mesa",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "tavolo"
+  },
+  {
+   "id": "80d7e5aa33",
+   "es": "silla",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sedia"
+  },
+  {
+   "id": "8edc043893",
+   "es": "cama",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "letto"
+  },
+  {
+   "id": "a6c654be62",
+   "es": "sillón",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "divano"
+  },
+  {
+   "id": "dca08d15c7",
+   "es": "sofá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "divano"
+  },
+  {
+   "id": "e79a24d46f",
+   "es": "El sillón es grande.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il divano è grande."
+  },
+  {
+   "id": "67a6ddae1c",
+   "es": "ventana",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "finestra"
+  },
+  {
+   "id": "d5a74f259c",
+   "es": "La ventana está abierta.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "La finestra è aperta."
+  },
+  {
+   "id": "5bdd32b21b",
+   "es": "puerta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "porta"
+  },
+  {
+   "id": "4846d52bfd",
+   "es": "La puerta es blanca.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La porta è bianca."
+  },
+  {
+   "id": "c5fa8aba36",
+   "es": "cartera",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "borsa"
+  },
+  {
+   "id": "87d3b9ce32",
+   "es": "bolso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "borsa"
+  },
+  {
+   "id": "b082ec6f02",
+   "es": "El teléfono está en la cartera.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il telefono è nella borsa."
+  },
+  {
+   "id": "fac62aa044",
+   "es": "cajón",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cassetto"
+  },
+  {
+   "id": "7de2664d18",
+   "es": "Las llaves están en el cajón.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Le chiavi sono nel cassetto."
+  },
+  {
+   "id": "9a283ba075",
+   "es": "hay (una cosa)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "c'è"
+  },
+  {
+   "id": "0c3960450e",
+   "es": "Hay un sillón.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "C'è un divano."
+  },
+  {
+   "id": "4acfbae839",
+   "es": "hay (varias cosas)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ci sono"
+  },
+  {
+   "id": "b68ad20fac",
+   "es": "Hay tres sillas.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ci sono tre sedie."
+  },
+  {
+   "id": "dbd3a49d0d",
+   "es": "en",
+   "kinds": [
+    "word.translation",
+    "word.accepted"
+   ],
+   "target": "in"
+  },
+  {
+   "id": "a18f3f83e7",
+   "es": "en el (in + il)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "nel"
+  },
+  {
+   "id": "70cb1b5132",
+   "es": "en la (in + la)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "nella"
+  },
+  {
+   "id": "ee4dd5b8d1",
+   "es": "sobre el (su + il)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "sul"
+  },
+  {
+   "id": "c2b58397b6",
+   "es": "sobre la (su + la)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "sulla"
+  },
+  {
+   "id": "cee6883f6d",
+   "es": "El bolígrafo está sobre la silla.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "La penna è sulla sedia."
+  },
+  {
+   "id": "cd8781997b",
+   "es": "dónde",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dove"
+  },
+  {
+   "id": "79e6218227",
+   "es": "¿Dónde están las llaves?",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Dove sono le chiavi?"
+  },
+  {
+   "id": "fa8d033279",
+   "es": "Le stanze",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1e397f061d",
+   "es": "Nombrar las partes de la casa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9fac7476dc",
+   "es": "Para decir en qué parte de la casa estás se usa in, sin artículo: in cucina, in bagno, in camera. Ojo: sono también es «estoy» (sono in cucina), y camera es la habitación, no la cámara de fotos.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4c63f185f4",
+   "es": "Nombras las partes de la casa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e7769bca06",
+   "es": "Dices dónde estás con in + habitación.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f89f614dc7",
+   "es": "¿Qué significa «cucina»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e9cddd3118",
+   "es": "¿Qué significa «camera»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "74ccc151d5",
+   "es": "Camera es la habitación. La cámara de fotos es macchina fotografica.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "camera"
+  },
+  {
+   "id": "ab3edc226e",
+   "es": "Estoy en el baño.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sono in bagno."
+  },
+  {
+   "id": "4de6d28b85",
+   "es": "Con las habitaciones de la casa va in sin artículo: in bagno.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "in"
+  },
+  {
+   "id": "c17e4607f9",
+   "es": "Sono es «soy» y también «estoy».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Sono in cucina."
+  },
+  {
+   "id": "ff316254bc",
+   "es": "Mi papá está en la sala.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mio padre è in soggiorno."
+  },
+  {
+   "id": "443f71e543",
+   "es": "I mobili",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5a711a4265",
+   "es": "Nombrar muebles y partes de una habitación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "dd4658a611",
+   "es": "Tavolo es la mesa; sedia, la silla; letto, la cama; divano, el sillón. Finestra (ventana) y porta (puerta) son femeninas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5900b3cae3",
+   "es": "La cama es grande.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il letto è grande."
+  },
+  {
+   "id": "1c4734f43e",
+   "es": "Nombras seis muebles y partes de la casa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d773bc1cee",
+   "es": "Sabes que tavolo es la mesa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "47302895c5",
+   "es": "¿Qué significa «tavolo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "60fc6cfcca",
+   "es": "La silla",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "la sedia"
+  },
+  {
+   "id": "1510b633d8",
+   "es": "La puerta y la ventana",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "la porta e la finestra"
+  },
+  {
+   "id": "cf7a65be40",
+   "es": "C'è, ci sono",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3537269008",
+   "es": "Decir qué hay en una habitación.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4c5fe84396",
+   "es": "C'è es «hay» con una cosa y ci sono, con varias: c'è un divano, ci sono due sedie. Para preguntar alcanza con el signo de pregunta: c'è un bagno?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "551b324430",
+   "es": "En la cocina hay cuatro sillas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "In cucina ci sono quattro sedie."
+  },
+  {
+   "id": "212073bb06",
+   "es": "Dices qué hay con c'è y ci sono.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "dd32dcfa1f",
+   "es": "Preguntas si hay algo: c'è…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d928f41fa5",
+   "es": "¿Qué significa «c'è»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ca04b25079",
+   "es": "En la sala hay un sillón.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "In soggiorno c'è un divano."
+  },
+  {
+   "id": "e29b34b75b",
+   "es": "En la cocina hay dos ventanas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "In cucina ci sono due finestre."
+  },
+  {
+   "id": "fad74b4278",
+   "es": "Con varias cosas: ci sono.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ci sono"
+  },
+  {
+   "id": "be1b1bfb81",
+   "es": "Hay una mesa.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "C'è un tavolo."
+  },
+  {
+   "id": "a3ea7c6c70",
+   "es": "Tavolo es masculino: un tavolo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "C'è un tavolo."
+  },
+  {
+   "id": "9e32351899",
+   "es": "Hay dos camas.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ci sono due letti."
+  },
+  {
+   "id": "1fa3dbb34a",
+   "es": "Letto → letti en plural.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Ci sono due letti."
+  },
+  {
+   "id": "a81d1c6f5e",
+   "es": "Nel, nella",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9ff066a92d",
+   "es": "Decir dentro de qué está algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "85df94f0fa",
+   "es": "Con un objeto concreto, in se junta con el artículo: in + il = nel, in + la = nella (y in + lo = nello). Con las habitaciones alcanza in: in cucina.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "bec9bcca12",
+   "es": "Dices dónde está algo con nel y nella.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "99ebcb8179",
+   "es": "Usas in solo con las habitaciones.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "df1e52edc9",
+   "es": "¿Qué significa «borsa»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fd1c4fdf86",
+   "es": "¿Qué significa «cassetto»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bfc1878e7a",
+   "es": "El libro está en la cartera.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il libro è nella borsa."
+  },
+  {
+   "id": "4a3fdb900e",
+   "es": "Borsa es femenina: in + la = nella.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nella"
+  },
+  {
+   "id": "432fa8b2b7",
+   "es": "Cassetto es masculino: in + il = nel.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nel"
+  },
+  {
+   "id": "e9e9cb6950",
+   "es": "nel",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "in + il"
+  },
+  {
+   "id": "dac46552c7",
+   "es": "nella",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "in + la"
+  },
+  {
+   "id": "1a4fb3933b",
+   "es": "nello",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "in + lo"
+  },
+  {
+   "id": "c97665a401",
+   "es": "nell'",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "in + l'"
+  },
+  {
+   "id": "0760643b89",
+   "es": "Sono es «son» y también «están».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Le chiavi sono nel cassetto."
+  },
+  {
+   "id": "2b5101db31",
+   "es": "La llave está en la cartera.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "La chiave è nella borsa."
+  },
+  {
+   "id": "24135852d3",
+   "es": "Sul, sulla. Dove?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "1438a6b165",
+   "es": "Preguntar dónde está algo y decir que está sobre otra cosa.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4377a08eb5",
+   "es": "Su es «sobre» y también se junta con el artículo: su + il = sul, su + la = sulla. Para preguntar dónde está algo: dov'è…? (dove + è); con varias cosas, dove sono…?",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ee4860d35b",
+   "es": "¿Dónde está la llave? Está sobre la silla.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Dov'è la chiave? È sulla sedia."
+  },
+  {
+   "id": "eabed68feb",
+   "es": "Preguntas dónde está algo con dov'è…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9e7e242c88",
+   "es": "Dices que algo está sobre otra cosa con sul y sulla.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4fbeff37d5",
+   "es": "¿Qué significa «dove»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9030c4df6a",
+   "es": "qué",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e311c57df6",
+   "es": "cuándo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a429cf1061",
+   "es": "cómo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e2bf2919a2",
+   "es": "Tavolo es masculino: su + il = sul.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sul"
+  },
+  {
+   "id": "9319301756",
+   "es": "Sedia es femenina: su + la = sulla.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sulla"
+  },
+  {
+   "id": "fa1c218d32",
+   "es": "sobre el",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "sul"
+  },
+  {
+   "id": "7ca127448e",
+   "es": "sobre la",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "sulla"
+  },
+  {
+   "id": "d3e6fdb6af",
+   "es": "en el",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "nel"
+  },
+  {
+   "id": "df16fa15dd",
+   "es": "en la",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "nella"
+  },
+  {
+   "id": "a0a973789f",
+   "es": "¿Dónde está el libro? (Responde que está sobre la mesa.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dov'è il libro?"
+  },
+  {
+   "id": "8be9bf454a",
+   "es": "El teléfono está sobre la cama.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Il telefono è sul letto."
+  },
+  {
+   "id": "b350632d9d",
+   "es": "Tu casa",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "13b6221f3f",
+   "es": "Describe tu casa o tu apartamento: qué habitaciones tiene y qué hay en cada una.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "b2d621cc48",
+   "es": "Dices qué hay con c'è o ci sono",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "aa852a7cd1",
+   "es": "Nombras una habitación con nel / nella (nel soggiorno, nella cucina…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "da84bfd4b4",
+   "es": "Uso c'è con una cosa y ci sono con varias.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "a3c12e11bf",
+   "es": "Uso nel y nella con las habitaciones.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {}
+}

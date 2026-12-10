@@ -246,6 +246,16 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'hidden',
     levels: ['A1', 'A2', 'B1'],
   },
+  /** Italiano para lusófonos (docs/FROM_EN.md §7; prefijo itp). Oculto hasta la próxima versión. */
+  {
+    code: 'it-from-pt',
+    target: 'it',
+    source: 'pt',
+    isDefault: false,
+    position: 26,
+    status: 'hidden',
+    levels: ['A1', 'A2', 'B1'],
+  },
 ];
 
 /** Todos los cursos, también los ocultos (para reconocer un curso activo o inscripto). */
@@ -282,6 +292,7 @@ const FRENCH_NAMES: Record<string, string> = {
 const PORTUGUESE_NAMES: Record<string, string> = {
   es: 'espanhol',
   fr: 'francês',
+  it: 'italiano',
 };
 
 /**

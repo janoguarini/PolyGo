@@ -1,0 +1,1436 @@
+{
+ "unit": "a1-u16",
+ "level": "A1",
+ "titleTarget": "Trasporti e tempo libero",
+ "strings": [
+  {
+   "id": "a72a072d73",
+   "es": "Transporte, tiempo libre y ayer",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Trasporti e tempo libero"
+  },
+  {
+   "id": "767b3bbd70",
+   "es": "Decir cómo vas a los lugares, adónde vas el fin de semana (al mare, alla stazione) y contar algo que hiciste ayer.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "3d22081770",
+   "es": "Puedes decir cómo vas a un lugar (in treno, a piedi), adónde van tú y otros (andiamo al mare, vanno in montagna) y contar en pocas palabras qué hiciste ayer (ho mangiato, sono andato).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b740ca91eb",
+   "es": "In treno · al / alla · un primer passato prossimo",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "078d19e115",
+   "es": "El transporte va con in y sin artículo: in treno, in autobus, in macchina; pero a piedi. «Tomar» el autobús es prendere: prendo l’autobus. A + il = al, a + la = alla: vado al cinema, alla stazione; pero in montagna. Andare: vado, vai, va, andiamo, andate, vanno. Para contar lo que hiciste: avere + participio (ho mangiato, ho visto); con andare se usa essere y el participio concuerda: sono andato / sono andata.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "6e42737373",
+   "es": "Vamos a Roma en tren.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Andiamo a Roma in treno."
+  },
+  {
+   "id": "9850dd755c",
+   "es": "El sábado voy al mar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Sabato vado al mare."
+  },
+  {
+   "id": "2008acce76",
+   "es": "Ayer fui al cine.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ieri sono andata al cinema."
+  },
+  {
+   "id": "76abef6399",
+   "es": "tren",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "treno"
+  },
+  {
+   "id": "b393c0a2e1",
+   "es": "autobús",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "autobus"
+  },
+  {
+   "id": "2d3966be4a",
+   "es": "ómnibus",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "autobus"
+  },
+  {
+   "id": "04e027e499",
+   "es": "bus",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "autobus"
+  },
+  {
+   "id": "af964e9821",
+   "es": "colectivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "autobus"
+  },
+  {
+   "id": "16f3e75d98",
+   "es": "Tomo el autobús todos los días.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Prendo l’autobus ogni giorno."
+  },
+  {
+   "id": "929260ad9b",
+   "es": "auto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "macchina"
+  },
+  {
+   "id": "8fb3aaa2de",
+   "es": "coche",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "macchina"
+  },
+  {
+   "id": "8c03df8328",
+   "es": "carro",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "macchina"
+  },
+  {
+   "id": "6fde6521ea",
+   "es": "Mi papá va en auto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mio padre va in macchina."
+  },
+  {
+   "id": "7d443d0e06",
+   "es": "bicicleta",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "bicicletta"
+  },
+  {
+   "id": "478c75a815",
+   "es": "bici",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bicicletta"
+  },
+  {
+   "id": "42f15a489d",
+   "es": "Voy a la escuela en bicicleta.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Vado a scuola in bicicletta."
+  },
+  {
+   "id": "b47addcc17",
+   "es": "a pie",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "a piedi"
+  },
+  {
+   "id": "3577275ed2",
+   "es": "caminando",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "a piedi"
+  },
+  {
+   "id": "2c5c3c7c54",
+   "es": "Voy a casa a pie.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Vado a casa a piedi."
+  },
+  {
+   "id": "06b557a84d",
+   "es": "vamos",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "andiamo"
+  },
+  {
+   "id": "494717678d",
+   "es": "¡Vamos al mar!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Andiamo al mare!"
+  },
+  {
+   "id": "970b1897af",
+   "es": "van",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "vanno"
+  },
+  {
+   "id": "b8abcd9390",
+   "es": "Mis papás van a la montaña.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "I miei genitori vanno in montagna."
+  },
+  {
+   "id": "ee54668bbe",
+   "es": "al (a + il)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "al"
+  },
+  {
+   "id": "6650a3a06a",
+   "es": "Voy al cine.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Vado al cinema."
+  },
+  {
+   "id": "a7f335bd9a",
+   "es": "a la (a + la)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "alla"
+  },
+  {
+   "id": "495c2afa87",
+   "es": "Vamos a la estación.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Andiamo alla stazione."
+  },
+  {
+   "id": "51609286fb",
+   "es": "mar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "mare"
+  },
+  {
+   "id": "57b124867e",
+   "es": "playa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mare"
+  },
+  {
+   "id": "985417e8c2",
+   "es": "En verano voy al mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "D'estate vado al mare."
+  },
+  {
+   "id": "febd11d281",
+   "es": "montaña",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "montagna"
+  },
+  {
+   "id": "c89be10930",
+   "es": "El domingo van a la montaña.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Domenica vanno in montagna."
+  },
+  {
+   "id": "1694f83179",
+   "es": "cine",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "cinema"
+  },
+  {
+   "id": "d368999405",
+   "es": "Esta noche vamos al cine.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Stasera andiamo al cinema."
+  },
+  {
+   "id": "d57ff0a999",
+   "es": "mirar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "guardare"
+  },
+  {
+   "id": "cf542ada13",
+   "es": "ver",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "guardare"
+  },
+  {
+   "id": "09a1433432",
+   "es": "Me gusta mirar la tele.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Mi piace guardare la TV."
+  },
+  {
+   "id": "7fba6b396b",
+   "es": "ayer",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ieri"
+  },
+  {
+   "id": "8eb7cf1027",
+   "es": "Ayer comí una pizza.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ieri ho mangiato una pizza."
+  },
+  {
+   "id": "b212373660",
+   "es": "comí",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "ho mangiato"
+  },
+  {
+   "id": "f6fbb3ec66",
+   "es": "Comí un sándwich.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho mangiato un panino."
+  },
+  {
+   "id": "c0ff93ea89",
+   "es": "vi",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ho visto"
+  },
+  {
+   "id": "6b5e0e24c6",
+   "es": "Vi una película.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho visto un film."
+  },
+  {
+   "id": "73405777e7",
+   "es": "fui",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "sono andato"
+  },
+  {
+   "id": "afcf8aaed6",
+   "es": "me fui",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "sono andato"
+  },
+  {
+   "id": "d0a7afbd37",
+   "es": "Ayer fui al mar.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ieri sono andato al mare."
+  },
+  {
+   "id": "17ab2375c3",
+   "es": "¿qué hiciste?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "cosa hai fatto?"
+  },
+  {
+   "id": "3010606389",
+   "es": "¿Qué hiciste ayer?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Cosa hai fatto ieri?"
+  },
+  {
+   "id": "262c60cca2",
+   "es": "In treno, a piedi",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2f18dc0b34",
+   "es": "Decir cómo vas a los lugares.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2e7f821240",
+   "es": "El transporte va con in y sin artículo: in treno, in autobus, in macchina, in bicicletta; caminando es a piedi. Ojo: macchina es el auto (no una máquina). «Tomar» el autobús es prendere: prendo l’autobus.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "efeeb7ebd7",
+   "es": "Voy a la escuela a pie.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Vado a scuola a piedi."
+  },
+  {
+   "id": "84e639b353",
+   "es": "Dices cómo vas: in treno, in macchina, a piedi.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "a1afa61eab",
+   "es": "Sabes que macchina es «auto».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ef7a495dba",
+   "es": "¿Qué significa «macchina»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f0c67c25da",
+   "es": "máquina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7dbb8b1442",
+   "es": "moto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0008e06598",
+   "es": "camión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b9e8050e1",
+   "es": "Falso amigo: macchina es el auto. Vado in macchina = voy en auto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "macchina"
+  },
+  {
+   "id": "bc188fb04f",
+   "es": "Voy a la oficina en auto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vado in ufficio in macchina."
+  },
+  {
+   "id": "4572f7c145",
+   "es": "Con el transporte se usa in sin artículo: in macchina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "in"
+  },
+  {
+   "id": "ed9ec97eda",
+   "es": "Caminando es a piedi (no «in piedi», que es «de pie»).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "a"
+  },
+  {
+   "id": "ce9dcdb9c8",
+   "es": "¿Cómo vas a la oficina? (Responde que vas en autobús.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Come vai in ufficio?"
+  },
+  {
+   "id": "82825b0220",
+   "es": "Al mare, alla stazione",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5b0bdbb917",
+   "es": "Decir adónde vas con al y alla.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2922f58efa",
+   "es": "A + il = al y a + la = alla: vado al cinema, al mare, alla stazione. Con la montaña se usa in: vado in montagna. Andiamo es «vamos»: andiamo al mare!",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f3d59fa9ae",
+   "es": "Usas al y alla para decir adónde vas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "61a881a936",
+   "es": "Dices in montagna y al mare.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8b2116b7b2",
+   "es": "Cinema es masculino: a + il cinema = al cinema.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "al"
+  },
+  {
+   "id": "4258a16a3d",
+   "es": "Stazione es femenino: a + la stazione = alla stazione.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "alla"
+  },
+  {
+   "id": "03bfcb470e",
+   "es": "En verano vamos a la montaña.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "D'estate andiamo in montagna."
+  },
+  {
+   "id": "1f208c03e7",
+   "es": "Con la montaña se dice in montagna.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "in"
+  },
+  {
+   "id": "fbad434c8e",
+   "es": "¿Qué significa «andiamo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fe5f8d911c",
+   "es": "andamos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "36045fc5d5",
+   "es": "Andiamo es «vamos» (de andare, «ir»), no «andamos».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "andiamo"
+  },
+  {
+   "id": "76743635f5",
+   "es": "El sábado vamos al mar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sabato andiamo al mare."
+  },
+  {
+   "id": "e26f0bd14d",
+   "es": "¿Adónde vas esta noche? (Responde que vas al cine.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dove vai stasera?"
+  },
+  {
+   "id": "368ad12076",
+   "es": "Andiamo, andate, vanno",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "46ade0bf12",
+   "es": "Conjugar andare en plural y entender cómo viaja un grupo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8e728dcd07",
+   "es": "Andare es irregular: vado, vai, va, andiamo, andate, vanno. Con noi y voi vuelve la raíz and-: andiamo, andate. Con loro: vanno.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "0086ac6f1f",
+   "es": "¿Ustedes van al mar?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Voi andate al mare?"
+  },
+  {
+   "id": "5028fbfdee",
+   "es": "Conjugas andare: andiamo, andate, vanno.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "22b34684f5",
+   "es": "Entiendes cómo viaja un grupo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "41eaecc08e",
+   "es": "¿Qué significa «vanno»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "198dea392a",
+   "es": "va",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6e2e144354",
+   "es": "Con voi: andate.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "andate"
+  },
+  {
+   "id": "6522b29605",
+   "es": "Anna le pregunta a Marco cómo van a Roma con su familia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a1-u16-viaggio"
+  },
+  {
+   "id": "bf4fccd616",
+   "es": "Anna",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a1-u16-viaggio"
+  },
+  {
+   "id": "669017e146",
+   "es": "Marco",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a1-u16-viaggio"
+  },
+  {
+   "id": "21527c3687",
+   "es": "¿Cómo va Marco a Roma con su familia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u16-viaggio"
+  },
+  {
+   "id": "c1e9370f2d",
+   "es": "En tren, porque es más cómodo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u16-viaggio"
+  },
+  {
+   "id": "220a733b53",
+   "es": "En auto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "727dc20fef",
+   "es": "En autobús",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b96e59e839",
+   "es": "En bicicleta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dcc770b5a2",
+   "es": "Marco dice: «No, andiamo in treno. È più comodo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u16-viaggio"
+  },
+  {
+   "id": "441c20300f",
+   "es": "¿Y cómo van a la estación?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u16-viaggio"
+  },
+  {
+   "id": "8d75626c07",
+   "es": "A pie, porque está cerca",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u16-viaggio"
+  },
+  {
+   "id": "3e0031f406",
+   "es": "En auto, porque está lejos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a16ccc5c80",
+   "es": "En tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e6566899b",
+   "es": "Marco responde: «A piedi! È vicino».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u16-viaggio"
+  },
+  {
+   "id": "90380ac225",
+   "es": "Ellos van al cine en autobús.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Loro vanno al cinema in autobus."
+  },
+  {
+   "id": "9f5c267208",
+   "es": "¿Cómo van ustedes a Roma? (Responde que van en tren.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Come andate a Roma?"
+  },
+  {
+   "id": "018280cd93",
+   "es": "Ellos van al mar en auto.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Loro vanno al mare in macchina."
+  },
+  {
+   "id": "cd8932455c",
+   "es": "Ieri ho mangiato…",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "2715ed02d4",
+   "es": "Contar en pocas palabras qué hiciste ayer.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "d5d9461e42",
+   "es": "Para contar lo que hiciste se usa avere + participio: ho mangiato (comí), ho visto (vi). Ieri es «ayer». Para preguntar: cosa hai fatto? (¿qué hiciste?). En la U1 del A2 lo vas a ver completo.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e12eac08e5",
+   "es": "Preguntas cosa hai fatto?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2e427099ea",
+   "es": "Cuentas algo de ayer con ho mangiato y ho visto.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "47e46d3684",
+   "es": "¿Qué significa «ieri»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f968682da3",
+   "es": "mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "34a363cfa3",
+   "es": "¿Qué significa «ho mangiato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b36b8d0c3a",
+   "es": "comemos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e8b3b58d4",
+   "es": "vas a comer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b4e9d9721e",
+   "es": "¿Qué significa «cosa hai fatto?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "92b84723a3",
+   "es": "¿qué quieres?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f9ded106d3",
+   "es": "¿dónde estás?",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d9148a853f",
+   "es": "Mangiare forma el pasado con avere: ho mangiato.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ho"
+  },
+  {
+   "id": "8352236531",
+   "es": "Ayer vi una película.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Ieri ho visto un film."
+  },
+  {
+   "id": "336b980d5f",
+   "es": "El lunes, dos compañeros de trabajo hablan del domingo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a1-u16-ieri"
+  },
+  {
+   "id": "8ad8aefe79",
+   "es": "¿Qué hizo Paolo ayer?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u16-ieri"
+  },
+  {
+   "id": "62c66f8044",
+   "es": "Fue al cine y vio una película italiana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u16-ieri"
+  },
+  {
+   "id": "b3bf3592a0",
+   "es": "Comió una pizza con su hermana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "962421d2d5",
+   "es": "Fue al mar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1510e55890",
+   "es": "Miró la tele en casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ce8ccdf6dc",
+   "es": "Paolo dice: «Sono andato al cinema e ho visto un film italiano».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u16-ieri"
+  },
+  {
+   "id": "dcff5ed8bb",
+   "es": "¿Qué hizo Giulia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u16-ieri"
+  },
+  {
+   "id": "cbe5d28848",
+   "es": "Fue al cine con Paolo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e6f227d6dc",
+   "es": "Vio una película italiana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e3b17efbe4",
+   "es": "Fue a la montaña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18f8575077",
+   "es": "Giulia dice: «Io ho mangiato una pizza con mia sorella».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u16-ieri"
+  },
+  {
+   "id": "6147b73e3d",
+   "es": "¿Qué hiciste ayer? (Responde que comiste una pizza.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa hai fatto ieri?"
+  },
+  {
+   "id": "d5da4977f4",
+   "es": "Sono andato al cinema",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "df0d39e5bd",
+   "es": "Contar adónde fuiste y entender planes de fin de semana.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a7ec68ce89",
+   "es": "Con andare el pasado va con essere, y el participio concuerda con quien habla: sono andato (varón), sono andata (mujer). Y ojo: guardare es «mirar», no «guardar»: guardo la TV, ho guardato un film.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cd8c0f7ca8",
+   "es": "Dices adónde fuiste: sono andato / sono andata.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ecce971fec",
+   "es": "Sabes que guardare es «mirar».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6a2feaf44f",
+   "es": "¿Qué significa «guardare»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "2fcad64bb1",
+   "es": "guardar",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "94fb693851",
+   "es": "esperar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "021181d13e",
+   "es": "buscar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b9ac5410a",
+   "es": "Falso amigo: guardare es «mirar». Guardo la TV = miro la tele.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "guardare"
+  },
+  {
+   "id": "333582badf",
+   "es": "Ayer fui al mar. (Habla una mujer.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ieri sono andata al mare."
+  },
+  {
+   "id": "925e001e14",
+   "es": "Con essere el participio concuerda: una mujer dice sono andata.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "andata"
+  },
+  {
+   "id": "764a7a27d9",
+   "es": "¿Qué hizo Giulia después de comer?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u16-ieri"
+  },
+  {
+   "id": "c9de1598d5",
+   "es": "Fue al cine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b921154e26",
+   "es": "Guardó la pizza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3331f45ba3",
+   "es": "Giulia dice: «Dopo abbiamo guardato la TV a casa» (guardare = mirar).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u16-ieri"
+  },
+  {
+   "id": "72fcd1480a",
+   "es": "Luca cuenta en sus redes los planes del fin de semana.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a1-u16-weekend"
+  },
+  {
+   "id": "eb5370837b",
+   "es": "¿Qué hacen Luca y Sara el sábado?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u16-weekend"
+  },
+  {
+   "id": "6095e48cca",
+   "es": "Van al mar en bicicleta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u16-weekend"
+  },
+  {
+   "id": "4900f9f2b2",
+   "es": "Van al cine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3fd4ef930c",
+   "es": "Van a la montaña en auto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "edc20399bb",
+   "es": "Van al mar en tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "00277b0398",
+   "es": "Luca escribe: «Sabato io e Sara andiamo al mare in bicicletta».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u16-weekend"
+  },
+  {
+   "id": "dec3620652",
+   "es": "¿Adónde van los papás de Luca el domingo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a1-u16-weekend"
+  },
+  {
+   "id": "9e595c0cb3",
+   "es": "A la montaña",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a1-u16-weekend"
+  },
+  {
+   "id": "c61a851110",
+   "es": "Al cine",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "772d5fd265",
+   "es": "Al mar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0399009de3",
+   "es": "A la estación",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c4805e670f",
+   "es": "Luca escribe: «Domenica i miei genitori vanno in montagna».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a1-u16-weekend"
+  },
+  {
+   "id": "1b2c935f97",
+   "es": "Me gusta mirar la tele a la noche.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi piace guardare la TV la sera."
+  },
+  {
+   "id": "3f98e6f10c",
+   "es": "¿Adónde fuiste ayer? (Responde que fuiste a la montaña.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dove sei andato ieri?"
+  },
+  {
+   "id": "8c1c50558f",
+   "es": "Un mensaje para salir",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "2794ae1a4d",
+   "es": "Escríbele a un amigo para salir el fin de semana: adónde van, cómo van y qué hacen después.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "89b02afdf5",
+   "es": "Dices adónde (al mare, alla stazione, in montagna…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "f750b9c10e",
+   "es": "Dices cómo van (in treno, a piedi…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "e2d14a8231",
+   "es": "Uso al / alla para decir adónde.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "3bbb69c84f",
+   "es": "Uso in con el transporte (o a piedi).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "83ee8dea89",
+   "es": "Texto libre: yo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "a40ec2b013",
+   "es": "Escribe un texto libre sobre ti: quién eres, tu familia, tu rutina, lo que te gusta y algo que hiciste ayer. No hay respuesta correcta: compara con el modelo y revisa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "8ea580b64e",
+   "es": "Pista: cuenta algo que te gusta (mi piace…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1e22222974",
+   "es": "Pista: cuenta algo de ayer (ieri ho… / ieri sono andato…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "97b89432b0",
+   "es": "Pista: unas 40 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3b6e05dac8",
+   "es": "Me presento y hablo de mi familia.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "f682811a89",
+   "es": "Cuento mi rutina con verbos en presente.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "dda0aa3b7e",
+   "es": "Cuento algo de ayer con ho / sono + participio.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.a1-u16-viaggio": {
+   "setting": "Anna le pregunta a Marco cómo van a Roma con su familia.",
+   "lines": [
+    "Anna: Come andate a Roma, in macchina?",
+    "Marco: No, andiamo in treno. È più comodo.",
+    "Anna: E alla stazione come andate?",
+    "Marco: A piedi! È vicino."
+   ]
+  },
+  "it.stim.a1-u16-ieri": {
+   "setting": "El lunes, dos compañeros de trabajo hablan del domingo.",
+   "lines": [
+    "Giulia: Ciao Paolo! Cosa hai fatto ieri?",
+    "Paolo: Sono andato al cinema e ho visto un film italiano.",
+    "Giulia: Bello! Io ho mangiato una pizza con mia sorella.",
+    "Paolo: E dopo?",
+    "Giulia: Dopo abbiamo guardato la TV a casa."
+   ]
+  },
+  "it.stim.a1-u16-weekend": {
+   "setting": "Luca cuenta en sus redes los planes del fin de semana.",
+   "lines": [
+    "Sabato io e Sara andiamo al mare in bicicletta.",
+    "Domenica i miei genitori vanno in montagna, ma io vado al cinema.",
+    "E voi, dove andate?"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1613 @@
+{
+ "unit": "a2-u07",
+ "level": "A2",
+ "titleTarget": "Lavoro e studio",
+ "strings": [
+  {
+   "id": "7354c8d06f",
+   "es": "Trabajo y estudios",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Lavoro e studio"
+  },
+  {
+   "id": "6281305d4c",
+   "es": "Contar qué haces actualmente y desde cuándo, entender un aviso y una entrevista de trabajo, y hablar de la universidad.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "abf2d6ab0f",
+   "es": "Puedes decir qué estás haciendo ahora y desde hace cuánto (lavoro qui da due anni), hablar de tu trabajo o tus estudios, entender un aviso y una entrevista, y decir lo que tienes que hacer.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b851eb26f2",
+   "es": "Stare + gerundio · presente + da · dovere y potere",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "eb38be23cd",
+   "es": "Sto studiando es «estoy estudiando»: stare en presente + gerundio. Para algo que empezó en el pasado y sigue: presente + da + tiempo: lavoro qui da due anni (trabajo aquí desde hace dos años). No confundir con fa: sono arrivato due anni fa (llegué hace dos años). Dovere (tener que): devo, devi, deve, dobbiamo, dovete, devono. Potere: posso, puoi, può, possiamo, potete, possono. Ojo: il colloquio es la entrevista de trabajo.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "4c69cbd6cd",
+   "es": "Estoy estudiando para un examen.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Sto studiando per un esame."
+  },
+  {
+   "id": "27f1306f86",
+   "es": "Trabajo en una tienda desde hace dos años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Lavoro in un negozio da due anni."
+  },
+  {
+   "id": "d80dd797ae",
+   "es": "Tenemos que terminar hoy.",
+   "kinds": [
+    "example",
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Dobbiamo finire oggi."
+  },
+  {
+   "id": "7d5b43c4cb",
+   "es": "estoy estudiando",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sto studiando"
+  },
+  {
+   "id": "74743812b0",
+   "es": "estoy trabajando",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "sto lavorando"
+  },
+  {
+   "id": "ec187e4809",
+   "es": "Estoy trabajando en casa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Sto lavorando a casa."
+  },
+  {
+   "id": "0c8315151c",
+   "es": "universidad",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "università"
+  },
+  {
+   "id": "a7540272f7",
+   "es": "facultad",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "università"
+  },
+  {
+   "id": "dff96f2881",
+   "es": "Estudio en la universidad.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Studio all’università."
+  },
+  {
+   "id": "854a557fb0",
+   "es": "examen",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "esame"
+  },
+  {
+   "id": "3846d3cfc7",
+   "es": "Mañana tengo un examen.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Domani ho un esame."
+  },
+  {
+   "id": "8cc569cd7d",
+   "es": "desde hace dos años",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "da due anni"
+  },
+  {
+   "id": "d9fa2bbad8",
+   "es": "hace dos años que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "da due anni"
+  },
+  {
+   "id": "d90ee2e3be",
+   "es": "Trabajo aquí desde hace dos años.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lavoro qui da due anni."
+  },
+  {
+   "id": "c2d73e7b0f",
+   "es": "actualmente",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "attualmente"
+  },
+  {
+   "id": "b7e18c2977",
+   "es": "en este momento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "attualmente"
+  },
+  {
+   "id": "63fd0f9289",
+   "es": "Actualmente trabajo en una tienda.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Attualmente lavoro in un negozio."
+  },
+  {
+   "id": "7fa34a433b",
+   "es": "entrevista (de trabajo)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "colloquio"
+  },
+  {
+   "id": "6e80bb3110",
+   "es": "entrevista",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "colloquio"
+  },
+  {
+   "id": "8ac0818a39",
+   "es": "Mañana tengo una entrevista.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.source"
+   ],
+   "target": "Domani ho un colloquio."
+  },
+  {
+   "id": "b7543b3bcc",
+   "es": "sueldo",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "stipendio"
+  },
+  {
+   "id": "cec2dbf1d3",
+   "es": "salario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "stipendio"
+  },
+  {
+   "id": "d0e96b3214",
+   "es": "El sueldo es bueno.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Lo stipendio è buono."
+  },
+  {
+   "id": "69a8820679",
+   "es": "horario",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "orario"
+  },
+  {
+   "id": "3dfd4af6e4",
+   "es": "El horario es de nueve a cinco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L’orario è dalle nove alle cinque."
+  },
+  {
+   "id": "452b889d10",
+   "es": "jefe",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "capo"
+  },
+  {
+   "id": "752f0d2ec0",
+   "es": "jefa",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "capo"
+  },
+  {
+   "id": "71d33c6735",
+   "es": "Mi jefe es simpático.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il mio capo è simpatico."
+  },
+  {
+   "id": "14097101fa",
+   "es": "compañeros de trabajo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "colleghi"
+  },
+  {
+   "id": "2c5119a9a4",
+   "es": "colegas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "colleghi"
+  },
+  {
+   "id": "15793cf6c8",
+   "es": "compañeros",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "colleghi"
+  },
+  {
+   "id": "60091d8c5c",
+   "es": "Los compañeros son simpáticos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "I colleghi sono simpatici."
+  },
+  {
+   "id": "1480dcbef5",
+   "es": "tienes que",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "devi"
+  },
+  {
+   "id": "656a82bc58",
+   "es": "debés",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "devi"
+  },
+  {
+   "id": "96a25d6477",
+   "es": "debes",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "devi"
+  },
+  {
+   "id": "7780f53df7",
+   "es": "tenés que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "devi"
+  },
+  {
+   "id": "e4b65e9a99",
+   "es": "Tienes que estudiar más.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Devi studiare di più."
+  },
+  {
+   "id": "3da934ff4b",
+   "es": "tenemos que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dobbiamo"
+  },
+  {
+   "id": "c621fb0dd8",
+   "es": "puede",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "può"
+  },
+  {
+   "id": "a745c2485d",
+   "es": "El jefe puede venir mañana.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il capo può venire domani."
+  },
+  {
+   "id": "6f2340308c",
+   "es": "título universitario",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "laurea"
+  },
+  {
+   "id": "8878a30374",
+   "es": "título",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "laurea"
+  },
+  {
+   "id": "cc53c34ebb",
+   "es": "licenciatura",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "laurea"
+  },
+  {
+   "id": "f3c30393d2",
+   "es": "Tengo un título en economía.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ho una laurea in economia."
+  },
+  {
+   "id": "701ac6ef5a",
+   "es": "me recibí",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mi sono laureato"
+  },
+  {
+   "id": "5b0ab5cf47",
+   "es": "me gradué",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mi sono laureato"
+  },
+  {
+   "id": "d067a893f9",
+   "es": "Me recibí en Padua.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Mi sono laureato a Padova."
+  },
+  {
+   "id": "7e512e4b34",
+   "es": "Sto studiando",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d3758b1ced",
+   "es": "Decir qué estás haciendo en este momento.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "b465d01a07",
+   "es": "Para «estoy haciendo» se usa stare en presente + gerundio: sto studiando, sta lavorando. Es como en español, pero se usa un poco menos: muchas veces alcanza el presente (studio all’università).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9b5b6ebc5b",
+   "es": "Mi hermana está trabajando.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mia sorella sta lavorando."
+  },
+  {
+   "id": "6e6f73f6e6",
+   "es": "Dices qué estás haciendo: sto + -ando / -endo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bf2c16c42d",
+   "es": "Hablas de la universidad y los exámenes.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1323fd2fd9",
+   "es": "¿Qué significa «sto studiando»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "def25e5a93",
+   "es": "estudié",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b98ae850c",
+   "es": "estudiaba",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3c15b6e2c",
+   "es": "voy a estudiar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27d7d6fbdd",
+   "es": "¿Qué significa «esame»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "79cd78be59",
+   "es": "ensayo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c13325c1f",
+   "es": "ejercicio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5e3d72a599",
+   "es": "asamblea",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6341938048",
+   "es": "Estoy estudiando en la universidad.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sto studiando all’università."
+  },
+  {
+   "id": "b087767324",
+   "es": "Mi hermana está trabajando en una tienda.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mia sorella sta lavorando in un negozio."
+  },
+  {
+   "id": "b59a23522f",
+   "es": "Irene se presenta en un grupo de estudiantes.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u7-irene"
+  },
+  {
+   "id": "5afb424bde",
+   "es": "¿Qué estudia Irene?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u7-irene"
+  },
+  {
+   "id": "81b5ce8cee",
+   "es": "Medicina, en la Universidad de Padua",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u7-irene"
+  },
+  {
+   "id": "7e9e1dd9bc",
+   "es": "Economía, en Padua",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "48a0f90c40",
+   "es": "Medicina, en un hospital de Roma",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "172f8c396b",
+   "es": "Italiano, en una escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7abb739353",
+   "es": "Irene escribe: «sto studiando Medicina all’università di Padova».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u7-irene"
+  },
+  {
+   "id": "5a0d2b9f4f",
+   "es": "¿Qué tiene esta semana?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u7-irene"
+  },
+  {
+   "id": "01651f4a3d",
+   "es": "Tres exámenes",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u7-irene"
+  },
+  {
+   "id": "54cd8d5d89",
+   "es": "Una entrevista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "04c60d643e",
+   "es": "Vacaciones",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cbd2da91fa",
+   "es": "Un examen",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb115bd98b",
+   "es": "Irene escribe: «Questa settimana ho tre esami: devo studiare tanto!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u7-irene"
+  },
+  {
+   "id": "8b41553487",
+   "es": "¿Qué estás haciendo? (Responde que estás estudiando.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa stai facendo?"
+  },
+  {
+   "id": "80f777134b",
+   "es": "Estoy trabajando.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Sto lavorando."
+  },
+  {
+   "id": "09c38e59b7",
+   "es": "Da due anni",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "cb72765002",
+   "es": "Decir desde hace cuánto haces algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "a278cbc713",
+   "es": "Para algo que empezó antes y sigue ahora: presente + da + tiempo. Lavoro qui da due anni = trabajo aquí desde hace dos años. Ojo: con algo terminado se usa fa (sono arrivato due anni fa). Attualmente es «actualmente, en este momento».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fe6da122f4",
+   "es": "Estudio italiano desde hace dos años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Studio italiano da due anni."
+  },
+  {
+   "id": "53ae20dade",
+   "es": "Dices desde cuándo: presente + da.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d9ee48277e",
+   "es": "Distingues da due anni de due anni fa.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1cb4dbc4b8",
+   "es": "¿Qué significa «da due anni»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d5aba55d8d",
+   "es": "durante dos días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a189a31866",
+   "es": "Da + tiempo con el presente: algo que sigue. Hace dos años (y terminó) es due anni fa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "da due anni"
+  },
+  {
+   "id": "57938d7e43",
+   "es": "Trabajo aquí desde hace tres años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Lavoro qui da tre anni."
+  },
+  {
+   "id": "53172b515a",
+   "es": "Presente + da: lavoro qui da tre anni (y sigo).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "da"
+  },
+  {
+   "id": "68329ce59e",
+   "es": "Llegué a Italia hace dos años.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Sono arrivato in Italia due anni fa."
+  },
+  {
+   "id": "7844f9dbfc",
+   "es": "Algo terminado: passato prossimo + fa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "fa"
+  },
+  {
+   "id": "f9e0147978",
+   "es": "¿Qué significa «attualmente»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "f32e1ee366",
+   "es": "en realidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5dd3e3bc55",
+   "es": "actualizado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f35d1a958e",
+   "es": "al final",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "1925ec6d38",
+   "es": "Attualmente es «actualmente, en este momento», como en español.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "attualmente"
+  },
+  {
+   "id": "411d1d1167",
+   "es": "Tommaso tiene una entrevista de trabajo en una oficina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u7-colloquio"
+  },
+  {
+   "id": "692641e0f6",
+   "es": "Direttrice",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u7-colloquio"
+  },
+  {
+   "id": "69a0b23ade",
+   "es": "Tommaso",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u7-colloquio"
+  },
+  {
+   "id": "05f7a83b11",
+   "es": "¿Qué hace Tommaso actualmente?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u7-colloquio"
+  },
+  {
+   "id": "34ed54dbd0",
+   "es": "Trabaja en una zapatería desde hace dos años",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u7-colloquio"
+  },
+  {
+   "id": "02c8f60c2f",
+   "es": "Estudia desde hace dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a333ccd463",
+   "es": "Trabajó en una zapatería hace dos años",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5a84ad0d8b",
+   "es": "No trabaja",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "cfdc9f0db3",
+   "es": "Tommaso dice: «Attualmente lavoro in un negozio di scarpe, da due anni».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u7-colloquio"
+  },
+  {
+   "id": "554b6a9e4d",
+   "es": "¿Por qué quiere cambiar de trabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u7-colloquio"
+  },
+  {
+   "id": "9ef885953a",
+   "es": "Por el horario: trabaja también los domingos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u7-colloquio"
+  },
+  {
+   "id": "e11d078645",
+   "es": "Por el sueldo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02a7ae190f",
+   "es": "Porque no le gusta la gente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3012e7e66f",
+   "es": "Porque se muda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7090ae72a",
+   "es": "Tommaso dice: «l’orario è difficile: lavoro anche la domenica».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u7-colloquio"
+  },
+  {
+   "id": "fe53ce44e5",
+   "es": "¿Desde hace cuánto estudias italiano? (Responde que desde hace dos años.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Da quanto tempo studi italiano?"
+  },
+  {
+   "id": "30c50eb934",
+   "es": "Trabajo en la oficina desde hace un año.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Lavoro in ufficio da un anno."
+  },
+  {
+   "id": "4d8bc374ec",
+   "es": "Il colloquio e lo stipendio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9bbeb637f8",
+   "es": "Entender un aviso y una entrevista de trabajo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "c60a880bb8",
+   "es": "El vocabulario del trabajo: il colloquio es la entrevista (no un «coloquio»), lo stipendio es el sueldo, l’orario es el horario y il capo, el jefe o la jefa. En los avisos vas a leer cercasi (se busca).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f7f4bf9bd1",
+   "es": "Sabes que colloquio es «entrevista».",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ed9f770c18",
+   "es": "Entiendes un aviso de trabajo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d88debfc02",
+   "es": "¿Qué significa «colloquio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "36eff028d6",
+   "es": "colegio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "680161c46f",
+   "es": "congreso",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "734bab3da4",
+   "es": "reunión de amigos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7910c9fb53",
+   "es": "Il colloquio di lavoro es la entrevista de trabajo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "colloquio"
+  },
+  {
+   "id": "2d1ba0f9bf",
+   "es": "Mi jefe es muy simpático.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Il mio capo è molto simpatico."
+  },
+  {
+   "id": "7fa2f77c11",
+   "es": "Un aviso en la vidriera de un restaurante.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u7-annuncio"
+  },
+  {
+   "id": "bc69c4cc48",
+   "es": "¿Qué buscan en el restaurante?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u7-annuncio"
+  },
+  {
+   "id": "fea4e0d974",
+   "es": "Un mesero o una mesera",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u7-annuncio"
+  },
+  {
+   "id": "0b67a458a8",
+   "es": "Un cocinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "60498f6524",
+   "es": "Un jefe de cocina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f0bcf945d",
+   "es": "Un vendedor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d67179546c",
+   "es": "El aviso dice: «Cercasi cameriere o cameriera per ristorante in centro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u7-annuncio"
+  },
+  {
+   "id": "f51a01b0c8",
+   "es": "¿Cuál es el horario?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u7-annuncio"
+  },
+  {
+   "id": "f9bec7552c",
+   "es": "De martes a domingo, a la noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u7-annuncio"
+  },
+  {
+   "id": "ac94b2d0eb",
+   "es": "De lunes a viernes, a la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "04268b02ee",
+   "es": "Sólo los fines de semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a26639c761",
+   "es": "Todos los días, a la tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8757bc2325",
+   "es": "El aviso dice: «Orario: dal martedì alla domenica, la sera».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u7-annuncio"
+  },
+  {
+   "id": "750c086587",
+   "es": "¿Qué hay que hacer para tener una entrevista?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u7-annuncio"
+  },
+  {
+   "id": "5307e325f7",
+   "es": "Pasar por el restaurante después de las tres",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u7-annuncio"
+  },
+  {
+   "id": "d634cdf4dc",
+   "es": "Mandar un correo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7e57809fbf",
+   "es": "Llamar a la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f046e38a6b",
+   "es": "Tener experiencia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d2b41cb8a",
+   "es": "El aviso dice: «Per un colloquio, passate dopo le tre».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u7-annuncio"
+  },
+  {
+   "id": "c2dbe34970",
+   "es": "¿Cómo es tu horario? (Responde que trabajas de nueve a cinco.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Com’è il tuo orario?"
+  },
+  {
+   "id": "ffd3f29e1b",
+   "es": "Devi, dobbiamo, può",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "fcdb11ad62",
+   "es": "Decir lo que tienes que hacer y lo que se puede.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2be56a89f3",
+   "es": "Dovere (tener que): devo, devi, deve, dobbiamo, dovete, devono. Potere: posso, puoi, può, possiamo, potete, possono. Van con infinitivo: dobbiamo finire, può venire.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2de1c00fdb",
+   "es": "¿El jefe puede venir mañana?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Il capo può venire domani?"
+  },
+  {
+   "id": "ee8f1bde72",
+   "es": "Conjugas dovere y potere.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "19487df7cd",
+   "es": "Hablas de tus compañeros y tu jefe.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "012562a8af",
+   "es": "¿Qué significa «dobbiamo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9068ad1817",
+   "es": "podemos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2739fcec2b",
+   "es": "queremos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bbd0cdd566",
+   "es": "vamos a",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "24979895b1",
+   "es": "Tú tienes que estudiar más.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tu devi studiare di più."
+  },
+  {
+   "id": "67d700194a",
+   "es": "Mis compañeros de trabajo son simpáticos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "I miei colleghi sono simpatici."
+  },
+  {
+   "id": "4aed31b038",
+   "es": "Dos compañeros de trabajo hablan en la oficina.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u7-ufficio"
+  },
+  {
+   "id": "f0b8649dbd",
+   "es": "Laura",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u7-ufficio"
+  },
+  {
+   "id": "3f202cd6ca",
+   "es": "¿Por qué Marco no puede ir a almorzar?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u7-ufficio"
+  },
+  {
+   "id": "a15f9e57aa",
+   "es": "Está trabajando en un proyecto que tienen que terminar hoy",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u7-ufficio"
+  },
+  {
+   "id": "ed556aa930",
+   "es": "Tiene una entrevista",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f8fdbfa92",
+   "es": "Ya almorzó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c5847a814",
+   "es": "Marco dice: «sto lavorando a un progetto per il capo. Dobbiamo finire oggi».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u7-ufficio"
+  },
+  {
+   "id": "366c3fa7ce",
+   "es": "¿Qué le gusta a Marco de su trabajo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u7-ufficio"
+  },
+  {
+   "id": "a306e3b498",
+   "es": "El sueldo y los compañeros",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u7-ufficio"
+  },
+  {
+   "id": "ddb02a81ca",
+   "es": "El jefe y el horario",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c9248cc61a",
+   "es": "El proyecto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d2e2b4d2b1",
+   "es": "Marco dice: «lo stipendio è buono e i colleghi sono simpatici».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u7-ufficio"
+  },
+  {
+   "id": "49421aed5c",
+   "es": "¿Puedes venir esta noche? (Responde que no, que tienes que trabajar.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Puoi venire stasera?"
+  },
+  {
+   "id": "1d0c5eba61",
+   "es": "Mi sono laureato",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a3453ec8cf",
+   "es": "Hablar de tus estudios y de lo que haces hoy.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8ca991adec",
+   "es": "La laurea es el título universitario; laurearsi es recibirse: mi sono laureato / laureata (me recibí). Para presentarte en lo profesional: mi sono laureato in…, attualmente lavoro…, da…",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3b6eed4779",
+   "es": "Me recibí hace dos años.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi sono laureata due anni fa."
+  },
+  {
+   "id": "b0111d97cd",
+   "es": "Dices que te recibiste: mi sono laureato / laureata.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "d528bd2296",
+   "es": "Te presentas en lo profesional.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "db46fadcb2",
+   "es": "¿Qué significa «laurea»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "74a2a3d228",
+   "es": "laurel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c7c5f6307",
+   "es": "lectura",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "af197166e4",
+   "es": "clase",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6e08faa58",
+   "es": "¿Qué significa «mi sono laureato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "764553c16d",
+   "es": "me lavé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "64549f1721",
+   "es": "me levanté",
+   "kinds": [
+    "exercise.option",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "6fa015c7dd",
+   "es": "me cansé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9c90f2729f",
+   "es": "Mi hermano se recibió en Padua.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mio fratello si è laureato a Padova."
+  },
+  {
+   "id": "8e6d5ed746",
+   "es": "Laurearsi va con essere: el participio concuerda (mio fratello si è laureato).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "laureato"
+  },
+  {
+   "id": "144de77976",
+   "es": "¿Qué va a hacer Irene cuando se reciba?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u7-irene"
+  },
+  {
+   "id": "442e6226f8",
+   "es": "Buscar trabajo en un hospital",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u7-irene"
+  },
+  {
+   "id": "ea48fe95b3",
+   "es": "Estudiar otra carrera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2c11a365b2",
+   "es": "Viajar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4bf59618b2",
+   "es": "Trabajar en la universidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bb130e9612",
+   "es": "Irene escribe: «Tra un anno mi laureo e poi cercherò lavoro in un ospedale».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u7-irene"
+  },
+  {
+   "id": "b84e2ba788",
+   "es": "¿Qué haces actualmente? (Responde que estás estudiando en la universidad.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa fai attualmente?"
+  },
+  {
+   "id": "c1ecf7d473",
+   "es": "Me recibí el año pasado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Mi sono laureato l'anno scorso."
+  },
+  {
+   "id": "4774d223dc",
+   "es": "Un correo para un trabajo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "b9dc0021a6",
+   "es": "Escribe un correo formal para pedir una entrevista: quién eres, qué haces actualmente y desde cuándo, y qué estudiaste.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "d091262e15",
+   "es": "Dices qué haces ahora (attualmente…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "77d2486816",
+   "es": "Dices desde cuándo con da (da due anni…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "1ad1c4bec5",
+   "es": "Uso un registro formal y amable.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "daa37ab63c",
+   "es": "Digo qué hago, desde cuándo y qué estudié.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.a2-u7-irene": {
+   "setting": "Irene se presenta en un grupo de estudiantes.",
+   "lines": [
+    "Ciao a tutti! Sono Irene e sto studiando Medicina all’università di Padova.",
+    "Questa settimana ho tre esami: devo studiare tanto!",
+    "Tra un anno mi laureo e poi cercherò lavoro in un ospedale."
+   ]
+  },
+  "it.stim.a2-u7-colloquio": {
+   "setting": "Tommaso tiene una entrevista de trabajo en una oficina.",
+   "lines": [
+    "Direttrice: Buongiorno, si accomodi. Allora, cosa fa attualmente?",
+    "Tommaso: Attualmente lavoro in un negozio di scarpe, da due anni.",
+    "Direttrice: E perché vuole cambiare lavoro?",
+    "Tommaso: Mi piace il contatto con la gente, ma l’orario è difficile: lavoro anche la domenica.",
+    "Direttrice: Capisco. Qui l’orario è dalle nove alle cinque, dal lunedì al venerdì."
+   ]
+  },
+  "it.stim.a2-u7-annuncio": {
+   "setting": "Un aviso en la vidriera de un restaurante.",
+   "lines": [
+    "Cercasi cameriere o cameriera per ristorante in centro.",
+    "Orario: dal martedì alla domenica, la sera.",
+    "Stipendio: 1.400 euro al mese.",
+    "Non è necessaria esperienza. Per un colloquio, passate dopo le tre."
+   ]
+  },
+  "it.stim.a2-u7-ufficio": {
+   "setting": "Dos compañeros de trabajo hablan en la oficina.",
+   "lines": [
+    "Laura: Marco, sei libero per pranzo?",
+    "Marco: No, sto lavorando a un progetto per il capo. Dobbiamo finire oggi.",
+    "Laura: Poverino! Il capo è sempre così?",
+    "Marco: Sì, ma lo stipendio è buono e i colleghi sono simpatici."
+   ]
+  }
+ }
+}

@@ -116,6 +116,19 @@ const COURSES = [
     word: ['frp-bonjour', /olá|bom dia/i],
     publish: '20270323120200_publish_fr_from_pt.sql',
   },
+  // Italiano para lusófonos (20270324120000_it_from_pt_course.sql).
+  {
+    code: 'it-from-pt',
+    target: 'it',
+    source: 'pt',
+    prefix: 'itp',
+    levels: [['A1', 16], ['A2', 12], ['B1', 12]],
+    lessons: 460,
+    words: 700,
+    exercises: 3827,
+    word: ['itp-grazie', /obrigad/i],
+    publish: '20270324120200_publish_it_from_pt.sql',
+  },
   // Italiano para francófonos (20270315120000_it_from_fr_course.sql).
   {
     code: 'it-from-fr',

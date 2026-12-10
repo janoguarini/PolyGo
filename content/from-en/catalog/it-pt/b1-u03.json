@@ -1,0 +1,1750 @@
+{
+ "unit": "b1-u03",
+ "level": "B1",
+ "titleTarget": "Aneddoti",
+ "strings": [
+  {
+   "id": "e37795da1e",
+   "es": "Anécdotas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Aneddoti"
+  },
+  {
+   "id": "084dbefea1",
+   "es": "Cuenta anécdotas en orden: la escena en imperfetto, los hechos en passato prossimo, lo que ya había pasado con el trapassato prossimo (avevo dimenticato) y conectores como in quel momento, appena y alla fine.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "d7677b443a",
+   "es": "Puedes contar una anécdota en orden, decir qué ya había pasado antes y reaccionar a la historia de otra persona.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "a23e93c5c5",
+   "es": "Trapassato prossimo · relato en pasado · conectores",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "d1f69674a7",
+   "es": "El trapassato prossimo es el pluscuamperfecto del español (había olvidado): el imperfetto de avere o essere + el participio. Sirve para una acción anterior a otra acción pasada: quando sono arrivato, il treno era già partito (cuando llegué, el tren ya había salido). El auxiliar es el mismo que en el passato prossimo: ho dimenticato → avevo dimenticato; sono uscito → ero uscito (nunca «avevo uscito»), y con essere el participio concuerda: Giulia era già uscita, i ragazzi erano già partiti. Già va entre el auxiliar y el participio: ero già uscito. Para contar una anécdota se combinan tres tiempos: el imperfetto para la escena (era sabato, pioveva, c’era tanta gente), el passato prossimo para los hechos que hacen avanzar la historia (sono arrivato, mi sono accorto) y el trapassato para lo que había pasado antes (avevo dimenticato le chiavi). Los conectores ordenan el relato: all’improvviso (de repente), in quel momento (en ese momento), appena (en cuanto: appena sono arrivata…), poi (después), finalmente (por fin, algo que esperabas: ojo, no es «para terminar») y alla fine (al final, cómo terminó todo). Accorgersi (darse cuenta) es reflexivo y va con essere: mi sono accorto / mi sono accorta che avevo dimenticato la borsa.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "5a2c2993c3",
+   "es": "Cuando llegué, el tren ya había salido.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quando sono arrivato, il treno era già partito."
+  },
+  {
+   "id": "1d721752c0",
+   "es": "Me di cuenta de que había olvidado las llaves.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Mi sono accorta che avevo dimenticato le chiavi."
+  },
+  {
+   "id": "fae3e6a4ee",
+   "es": "En cuanto llegamos, todos empezaron a reírse.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Appena siamo arrivati, tutti hanno cominciato a ridere."
+  },
+  {
+   "id": "52912ec10d",
+   "es": "anécdota",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "aneddoto"
+  },
+  {
+   "id": "cd760192a1",
+   "es": "Te cuento una anécdota de mi viaje.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ti racconto un aneddoto del mio viaggio."
+  },
+  {
+   "id": "b47aed6ab5",
+   "es": "contar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "raccontare"
+  },
+  {
+   "id": "cab2118000",
+   "es": "relatar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "raccontare"
+  },
+  {
+   "id": "d23547f254",
+   "es": "contar (una historia)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "raccontare"
+  },
+  {
+   "id": "a9df8eb357",
+   "es": "Me gusta contarles historias a los niños.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi piace raccontare storie ai bambini."
+  },
+  {
+   "id": "874900292a",
+   "es": "historia",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "storia"
+  },
+  {
+   "id": "46dfd5f9ec",
+   "es": "cuento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "storia"
+  },
+  {
+   "id": "24a8cb5e78",
+   "es": "la historia",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "storia"
+  },
+  {
+   "id": "86625c6bbb",
+   "es": "Es una historia increíble.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È una storia incredibile."
+  },
+  {
+   "id": "efe5e79f97",
+   "es": "olvidar",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dimenticare"
+  },
+  {
+   "id": "30b94ff555",
+   "es": "olvidarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dimenticare"
+  },
+  {
+   "id": "f54549160a",
+   "es": "¡No olvides el boleto!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Non dimenticare il biglietto!"
+  },
+  {
+   "id": "0fac35f568",
+   "es": "había olvidado",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "avevo dimenticato"
+  },
+  {
+   "id": "66ffd01a78",
+   "es": "me había olvidado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "avevo dimenticato"
+  },
+  {
+   "id": "8ddbe6d0c4",
+   "es": "Había olvidado las llaves en la oficina.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Avevo dimenticato le chiavi in ufficio."
+  },
+  {
+   "id": "874cbb1677",
+   "es": "ya había salido",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ero già uscito"
+  },
+  {
+   "id": "9a0a98d7e5",
+   "es": "yo ya había salido",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ero già uscito"
+  },
+  {
+   "id": "1539d71de7",
+   "es": "Cuando llamaste, ya había salido.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Quando hai chiamato, ero già uscito."
+  },
+  {
+   "id": "996689d012",
+   "es": "me di cuenta",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "mi sono accorto"
+  },
+  {
+   "id": "8a70cb79aa",
+   "es": "Me di cuenta de que no tenía la billetera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Mi sono accorto che non avevo il portafoglio."
+  },
+  {
+   "id": "46882e9edd",
+   "es": "en ese momento",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "in quel momento"
+  },
+  {
+   "id": "16e76960a4",
+   "es": "en aquel momento",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "in quel momento"
+  },
+  {
+   "id": "b806075715",
+   "es": "En ese momento llegó el tren.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "In quel momento è arrivato il treno."
+  },
+  {
+   "id": "de0ff9ecc4",
+   "es": "por fin",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "finalmente"
+  },
+  {
+   "id": "322f73da29",
+   "es": "al fin",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "finalmente"
+  },
+  {
+   "id": "97ea893ca7",
+   "es": "¡Por fin llegó el fin de semana!",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Finalmente è arrivato il fine settimana!"
+  },
+  {
+   "id": "2bc27bf5e8",
+   "es": "Al final todo salió bien.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Alla fine è andato tutto bene."
+  },
+  {
+   "id": "4af5d5579d",
+   "es": "en cuanto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "appena"
+  },
+  {
+   "id": "5f593cb79b",
+   "es": "apenas",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "appena"
+  },
+  {
+   "id": "0a4ee9283a",
+   "es": "ni bien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "appena"
+  },
+  {
+   "id": "4681aa2b44",
+   "es": "En cuanto llegué, te llamé.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Appena sono arrivato, ti ho chiamato."
+  },
+  {
+   "id": "1d2b96e1fa",
+   "es": "equivocarse",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "sbagliare"
+  },
+  {
+   "id": "ad119996af",
+   "es": "cometer un error",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sbagliare"
+  },
+  {
+   "id": "a84048c38a",
+   "es": "Tengo miedo de equivocarme.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho paura di sbagliare."
+  },
+  {
+   "id": "de32c5c596",
+   "es": "por error",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "per sbaglio"
+  },
+  {
+   "id": "2889efb6b0",
+   "es": "sin querer",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "per sbaglio"
+  },
+  {
+   "id": "d7588455c4",
+   "es": "por equivocación",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "per sbaglio"
+  },
+  {
+   "id": "8f814cc313",
+   "es": "Tomé tu paraguas por error.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho preso il tuo ombrello per sbaglio."
+  },
+  {
+   "id": "8823d65077",
+   "es": "susto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "spavento"
+  },
+  {
+   "id": "52a9607760",
+   "es": "el susto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "spavento"
+  },
+  {
+   "id": "574e6786c5",
+   "es": "Ayer me llevé un gran susto.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ieri ho preso un grande spavento."
+  },
+  {
+   "id": "1df0606c44",
+   "es": "reír",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ridere"
+  },
+  {
+   "id": "6ca12c9e04",
+   "es": "reírse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ridere"
+  },
+  {
+   "id": "467394eed5",
+   "es": "Esta película me da risa.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Questo film mi fa ridere."
+  },
+  {
+   "id": "fe2373b964",
+   "es": "hacer el ridículo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "fare una figuraccia"
+  },
+  {
+   "id": "69e4d7bf34",
+   "es": "quedar mal",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "fare una figuraccia"
+  },
+  {
+   "id": "882649c4c0",
+   "es": "Hice el ridículo delante del jefe.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho fatto una figuraccia davanti al capo."
+  },
+  {
+   "id": "3c815cbfbd",
+   "es": "darle vergüenza a uno",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "vergognarsi"
+  },
+  {
+   "id": "48a82199fd",
+   "es": "avergonzarse",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vergognarsi"
+  },
+  {
+   "id": "64aec0fd0c",
+   "es": "sentir vergüenza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "vergognarsi"
+  },
+  {
+   "id": "e3e3f41ac0",
+   "es": "A veces es difícil no sentir vergüenza.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "A volte è difficile non vergognarsi."
+  },
+  {
+   "id": "e4d3afcb23",
+   "es": "Ti racconto una storia",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "50533fa488",
+   "es": "Presentar una anécdota y reaccionar a la historia de otra persona.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "7a76268301",
+   "es": "Raccontare es «contar» una historia, un viaje o lo que pasó: ti racconto una cosa (te cuento algo). Ojo: para contar números se usa otro verbo, contare. La storia es «la historia» (sin h) y también «el cuento»; un aneddoto es una historia breve y personal. Para reaccionar a lo que te cuentan: che storia! (¡qué historia!), che spavento! (¡qué susto!) y mi fa ridere (me da risa). Ridere es «reír»; lo que te da risa se dice con fare: questa storia mi fa ridere. Prendere uno spavento es «llevarse un susto»: ho preso un grande spavento.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4a5eca8c34",
+   "es": "¡Qué historia! Me da risa.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Che storia! Mi fa ridere."
+  },
+  {
+   "id": "924ba66e82",
+   "es": "Cuentas lo que pasó con raccontare: ti racconto una storia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e9604fab19",
+   "es": "Reaccionas con che storia!, che spavento! y mi fa ridere.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b91a662c66",
+   "es": "¿Qué significa «raccontare»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1ca1f2f19e",
+   "es": "recordar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d44be5a4fa",
+   "es": "encontrar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55b6acf355",
+   "es": "Esta noche te cuento una historia.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Stasera ti racconto una storia."
+  },
+  {
+   "id": "de7fc42bc3",
+   "es": "Contar una historia es raccontare: ti racconto. Il conto es «la cuenta», rispondo es «respondo» y ricordo es «recuerdo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "racconto"
+  },
+  {
+   "id": "6f2453f824",
+   "es": "Anoche me llevé un gran susto.",
+   "kinds": [
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Ieri sera ho preso un grande spavento."
+  },
+  {
+   "id": "3df4f0d38d",
+   "es": "Prendere uno spavento es «llevarse un susto». Il sogno es «el sueño» (lo que sueñas).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "spavento"
+  },
+  {
+   "id": "b29a47923a",
+   "es": "Esta historia me da risa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Questa storia mi fa ridere."
+  },
+  {
+   "id": "f69ed635bc",
+   "es": "Después de fare va el infinitivo: mi fa ridere (me hace reír). Ride y ridi son formas conjugadas; il riso es «el arroz».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ridere"
+  },
+  {
+   "id": "a7f1bcc8d3",
+   "es": "En una oficina de Genova, Chiara ve cansado a su colega Luca.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u3-spavento"
+  },
+  {
+   "id": "7362568083",
+   "es": "¿Por qué se asustó Luca anoche?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u3-spavento"
+  },
+  {
+   "id": "70c3d462b6",
+   "es": "Volvió tarde a casa y encontró la puerta abierta",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u3-spavento"
+  },
+  {
+   "id": "df2108167e",
+   "es": "Perdió las llaves de la casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "86dc63f709",
+   "es": "Su hermana no contestaba el teléfono",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e5c756d8b",
+   "es": "Vio a un desconocido en el sillón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c86a7c98d",
+   "es": "Luca cuenta: «ieri sera ho preso un grande spavento… Sono tornato a casa tardi e la porta era aperta».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u3-spavento"
+  },
+  {
+   "id": "fbbdfbc8ed",
+   "es": "¿Quién estaba en la casa de Luca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u3-spavento"
+  },
+  {
+   "id": "e986541fb6",
+   "es": "Su gato, que dormía en el sillón",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u3-spavento"
+  },
+  {
+   "id": "e36d884723",
+   "es": "Su hermana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "140faa17d5",
+   "es": "Un ladrón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "207555e3b9",
+   "es": "Nadie",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dc02a75964",
+   "es": "Luca dice: «il mio gatto, che dormiva sul divano!», y Chiara contesta «Che storia! Scusa, ma mi fa ridere».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u3-spavento"
+  },
+  {
+   "id": "0769fcad70",
+   "es": "Responde con «Sì, mi piace raccontare…» o «No, non mi piace…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ti piace raccontare storie?"
+  },
+  {
+   "id": "91efbc6195",
+   "es": "Avevo dimenticato",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "886998074e",
+   "es": "Decir qué ya había pasado antes de otro hecho del pasado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f3e1870efb",
+   "es": "El trapassato prossimo es el «había + participio» del español: el imperfetto de avere o essere + el participio. Úsalo para algo que pasó antes de otro hecho pasado: quando sono arrivato, il treno era già partito. El auxiliar es el del passato prossimo: ho dimenticato → avevo dimenticato, ho chiuso → avevo chiuso, sono uscito → ero uscito (nunca «avevo uscito»). Con essere el participio concuerda: Marta era già uscita, i miei amici erano già usciti. Già (ya) va entre el auxiliar y el participio. Dimenticare es «olvidar» y no lleva «se»: ho dimenticato le chiavi (me olvidé de las llaves).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "adf07ca117",
+   "es": "Formas el trapassato con avevo / ero + participio: avevo dimenticato, ero già uscito.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "cc125f0f5c",
+   "es": "Usas el mismo auxiliar que en el passato prossimo y concuerdas el participio con essere.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ed413798dd",
+   "es": "¿Qué significa «avevo dimenticato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5c1d4086a3",
+   "es": "olvidé",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "80f620dd5d",
+   "es": "olvidaba",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7ba4142c0",
+   "es": "habré olvidado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0e272f0b5",
+   "es": "¿Qué significa «dimenticare»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "e7bb59dfaf",
+   "es": "despertar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23ae237186",
+   "es": "perder",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3b1ef71ad6",
+   "es": "Cuando llegué a la estación, el tren ya había salido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando sono arrivato alla stazione, il treno era già partito."
+  },
+  {
+   "id": "11ffe97160",
+   "es": "Partire va con essere (è partito), así que en el trapassato es era partito. Aveva partito no existe.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "era"
+  },
+  {
+   "id": "193c5517c0",
+   "es": "En el bar no pagué: había olvidado la billetera en casa.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Al bar non ho pagato: avevo dimenticato il portafoglio a casa."
+  },
+  {
+   "id": "badb0d1232",
+   "es": "Dimenticare va con avere (ho dimenticato), así que el trapassato es avevo dimenticato. Avevi es la forma de tú.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avevo"
+  },
+  {
+   "id": "4f1681e455",
+   "es": "Cuando Marta llegó, yo ya había salido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando Marta è arrivata, io ero già uscito."
+  },
+  {
+   "id": "7432e55d48",
+   "es": "Después de ero già va el participio: uscito (uscita si quien habla es mujer). Uscire es el infinitivo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "uscito"
+  },
+  {
+   "id": "56685b4f2f",
+   "es": "¿Por qué estaba abierta la puerta de Luca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u3-spavento"
+  },
+  {
+   "id": "63c27f356f",
+   "es": "Porque en la mañana él no la había cerrado bien",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u3-spavento"
+  },
+  {
+   "id": "34239775a2",
+   "es": "Porque su hermana la había abierto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "eb714b4e3a",
+   "es": "Porque el gato la había abierto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f964b1077a",
+   "es": "Porque la llave estaba rota",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "71245f1074",
+   "es": "Luca explica: «La mattina non avevo chiuso bene la porta». Avevo chiuso es trapassato: había pasado antes.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u3-spavento"
+  },
+  {
+   "id": "2991da2a73",
+   "es": "Cuando llegué, mis amigos ya habían salido.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Quando sono arrivato, i miei amici erano già usciti."
+  },
+  {
+   "id": "e13d5650b2",
+   "es": "Responde con «Sì, una volta ho dimenticato…» o «No, mai».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai mai dimenticato le chiavi a casa?"
+  },
+  {
+   "id": "cc319ea744",
+   "es": "In quel momento",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "49fd1de2ef",
+   "es": "Ordenar un relato con conectores y decir de qué te diste cuenta.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3b6288ac55",
+   "es": "Los conectores ordenan una anécdota: all’improvviso (de repente), in quel momento (en ese momento), appena + passato prossimo (en cuanto: appena sono arrivata, ho chiamato), poi (después), finalmente (por fin: algo que esperabas) y alla fine (al final: cómo terminó todo). Ojo con el falso amigo: finalmente en italiano es «por fin»; para «finalmente, para terminar» se dice alla fine o infine. Appena también significa «recién»: sono appena arrivato (acabo de llegar). Accorgersi (darse cuenta) es reflexivo y va con essere: mi sono accorto / mi sono accorta che la porta era aperta.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1830ea8f9a",
+   "es": "En cuanto llegué, me di cuenta de que la puerta estaba abierta.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Appena sono arrivata, mi sono accorta che la porta era aperta."
+  },
+  {
+   "id": "f1a7c72720",
+   "es": "¡Por fin llegó el autobús!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Finalmente è arrivato l’autobus!"
+  },
+  {
+   "id": "6ef2c294f2",
+   "es": "Ordenas el relato con in quel momento, appena, finalmente y alla fine.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b2949db27f",
+   "es": "Dices de qué te diste cuenta con mi sono accorto / accorta che…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fb4d7d1ce1",
+   "es": "¿Qué significa «finalmente»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "20469f111a",
+   "es": "para siempre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55c8e9931e",
+   "es": "al principio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "31e4746f51",
+   "es": "Finalmente es «por fin», cuando llega algo que esperabas. De repente es all’improvviso.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "finalmente"
+  },
+  {
+   "id": "ed57c45f5a",
+   "es": "En cuanto llegué a casa, llamé a mi madre.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Appena sono arrivato a casa, ho chiamato mia madre."
+  },
+  {
+   "id": "7af616be5b",
+   "es": "Appena + passato prossimo = «en cuanto»: appena sono arrivato… Finalmente es «por fin».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Appena"
+  },
+  {
+   "id": "afa626bc19",
+   "es": "Después de dos horas, ¡por fin llegó el autobús!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dopo due ore, finalmente è arrivato l’autobus!"
+  },
+  {
+   "id": "481761fee2",
+   "es": "Después de una espera larga, finalmente: «por fin». Appena y mentre necesitan otro verbo después.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "finalmente"
+  },
+  {
+   "id": "9ebf6a9e15",
+   "es": "Me di cuenta de que no tenía las llaves.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi sono accorto che non avevo le chiavi."
+  },
+  {
+   "id": "398b095e44",
+   "es": "Accorgersi es reflexivo, y los reflexivos van con essere: mi sono accorto. Con avere («mi ho») no se puede.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sono"
+  },
+  {
+   "id": "798896ddf0",
+   "es": "Anna cuenta en su blog la boda de su hermana en Lecce.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u3-matrimonio"
+  },
+  {
+   "id": "2d9257c77e",
+   "es": "¿Qué olvidó el hermano de Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u3-matrimonio"
+  },
+  {
+   "id": "de1fb665aa",
+   "es": "Los anillos",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u3-matrimonio"
+  },
+  {
+   "id": "1787a79679",
+   "es": "El vestido de la novia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "39ecc2790a",
+   "es": "Las llaves del auto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "34d86bda0c",
+   "es": "Las flores de la iglesia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ed1907f982",
+   "es": "Anna escribe: «Appena siamo arrivati in chiesa, mio fratello si è accorto che aveva dimenticato gli anelli a casa!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u3-matrimonio"
+  },
+  {
+   "id": "a73caf7ce7",
+   "es": "¿Cómo se resolvió el problema?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u3-matrimonio"
+  },
+  {
+   "id": "8433daa956",
+   "es": "El tío volvió a casa en auto y llegó veinte minutos después",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u3-matrimonio"
+  },
+  {
+   "id": "fb4f21ffa3",
+   "es": "El novio compró otros anillos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "02a71cc73f",
+   "es": "La boda se hizo sin anillos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f4fe822d82",
+   "es": "El hermano volvió a pie",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "560942c421",
+   "es": "Anna cuenta: «Per fortuna nostro zio è tornato a casa in macchina ed è arrivato dopo venti minuti. Finalmente gli sposi hanno detto “sì”».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u3-matrimonio"
+  },
+  {
+   "id": "17b7874fde",
+   "es": "Di que al final todo salió bien (Alla fine…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Com’è finita la storia?"
+  },
+  {
+   "id": "8e2ec861b0",
+   "es": "Che figuraccia!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f29d1f3f3f",
+   "es": "Contar un error y decir cómo te sentiste.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "34facf873c",
+   "es": "Sbagliare es «equivocarse» y no lleva «se»: ho sbagliato strada (me equivoqué de calle), ho sbagliato numero. Per sbaglio es «por error, sin querer»: ho preso il tuo ombrello per sbaglio. Fare una figuraccia es «hacer el ridículo, quedar mal» delante de otros; lo contrario, muy italiano, es fare bella figura (quedar bien). Vergognarsi (darle vergüenza a uno) es reflexivo y va con essere: mi vergogno, mi sono vergognato / vergognata tantissimo. Imbarazzato (A2) describe el momento incómodo; vergognarsi es más fuerte.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1f18a77e8d",
+   "es": "Me equivoqué de calle y llegué tarde.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ho sbagliato strada e sono arrivato tardi."
+  },
+  {
+   "id": "cf1d2c4c0f",
+   "es": "¡Qué ridículo! Me dio muchísima vergüenza.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Che figuraccia! Mi sono vergognata tantissimo."
+  },
+  {
+   "id": "b442bb13b7",
+   "es": "Cuentas un error con ho sbagliato y per sbaglio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2e889833ee",
+   "es": "Dices que hiciste el ridículo (ho fatto una figuraccia) y que te dio vergüenza (mi sono vergognato).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "843fe72583",
+   "es": "¿Qué significa «fare una figuraccia»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "59fb3894dc",
+   "es": "hacer un dibujo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fbdcbe4c88",
+   "es": "pasarla bien",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f36eddde6e",
+   "es": "hacer una fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "345a8294d7",
+   "es": "¿Qué significa «per sbaglio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "315962dfc4",
+   "es": "a propósito",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "aafdd84898",
+   "es": "Disculpe, me equivoqué de número.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Scusi, ho sbagliato numero."
+  },
+  {
+   "id": "1067102a52",
+   "es": "Después de ho va el participio: ho sbagliato numero (me equivoqué de número), sin «se» y sin «de».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sbagliato"
+  },
+  {
+   "id": "3ac69fe2f6",
+   "es": "Le mandé el mensaje a mi madre por error.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho mandato il messaggio a mia madre per sbaglio."
+  },
+  {
+   "id": "fcbc75002d",
+   "es": "Per sbaglio = por error, sin querer. Per fortuna es «por suerte».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sbaglio"
+  },
+  {
+   "id": "78081db97e",
+   "es": "¡Me dio muchísima vergüenza: todos me miraban!",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi sono vergognato tantissimo: tutti mi guardavano!"
+  },
+  {
+   "id": "3f0f90d657",
+   "es": "Vergognarsi es reflexivo: en passato prossimo va con essere y participio, mi sono vergognato (vergognata si es mujer).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "sono vergognato"
+  },
+  {
+   "id": "af245d4669",
+   "es": "Marta le escribe a su amiga Sofia después de una cena de trabajo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u3-figuraccia"
+  },
+  {
+   "id": "523593220c",
+   "es": "¿Por qué hizo el ridículo Marta?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u3-figuraccia"
+  },
+  {
+   "id": "ca1ba666d0",
+   "es": "Saludó a su nuevo jefe como si fuera un amigo llamado Marco",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u3-figuraccia"
+  },
+  {
+   "id": "328cc5e13a",
+   "es": "Llegó tarde a la cena",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "757de9f4f3",
+   "es": "Olvidó la cartera en el restaurante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3789204b8c",
+   "es": "Se equivocó de restaurante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f71deb6b99",
+   "es": "Marta escribe: «ho detto: “Ciao Marco, come stai?”. Purtroppo non era Marco: era il nuovo capo!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u3-figuraccia"
+  },
+  {
+   "id": "c02649664c",
+   "es": "¿Cómo reaccionó el jefe?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u3-figuraccia"
+  },
+  {
+   "id": "eda86c9a43",
+   "es": "Se rio y dijo que no había problema",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u3-figuraccia"
+  },
+  {
+   "id": "60b91f9d97",
+   "es": "Se enojó mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "77e864cc55",
+   "es": "Se fue del restaurante",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8a216700c6",
+   "es": "No dijo nada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8abaa0e0ac",
+   "es": "Marta cuenta: «Mi sono vergognata tantissimo, ma lui ha riso e ha detto: “Non c’è problema”».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u3-figuraccia"
+  },
+  {
+   "id": "114f03b771",
+   "es": "Responde con «Sì, una volta…» o «No, mai».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai mai fatto una figuraccia?"
+  },
+  {
+   "id": "1cc0e1acbb",
+   "es": "Racconta un aneddoto",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a690bd8f8f",
+   "es": "Contar una anécdota completa combinando los tres tiempos del pasado.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6d8c0458b9",
+   "es": "Una buena anécdota combina los tres tiempos: el imperfetto para la escena (era sabato, pioveva, c’era tanta gente), el passato prossimo para los hechos que hacen avanzar la historia (sono uscito, ho visto, mi sono accorto) y el trapassato para lo que había pasado antes (avevo dimenticato l’ombrello). Ordénala con appena, in quel momento, finalmente y alla fine, y termina con una reacción: che spavento!, che figuraccia!, abbiamo riso tutti.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "26f5859c4a",
+   "es": "Era sábado y llovía. En cuanto salí, me di cuenta de que había olvidado el paraguas.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Era sabato e pioveva. Appena sono uscito, mi sono accorto che avevo dimenticato l’ombrello."
+  },
+  {
+   "id": "fa83651be7",
+   "es": "Al final todos nos reímos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Alla fine abbiamo riso tutti."
+  },
+  {
+   "id": "7b6330e55b",
+   "es": "Combinas imperfetto (escena), passato prossimo (hechos) y trapassato (lo de antes).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c3d2fca78d",
+   "es": "Puedes contar una anécdota de principio a fin y terminar con una reacción.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "859aa915ba",
+   "es": "Cuando llegué a la fiesta, todos ya habían comido.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando sono arrivata alla festa, tutti avevano già mangiato."
+  },
+  {
+   "id": "c7fba6deef",
+   "es": "Mangiare va con avere, y tutti es «ellos»: avevano mangiato (habían comido). Hanno es el presente del auxiliar.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avevano"
+  },
+  {
+   "id": "b9cd57aee0",
+   "es": "¿Te cuento lo que me pasó ayer?",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ti racconto cosa mi è successo ieri?"
+  },
+  {
+   "id": "07b14926b4",
+   "es": "Contar una historia es raccontare. Contare es contar números y parlare no lleva un objeto así.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "racconto"
+  },
+  {
+   "id": "03e8874ead",
+   "es": "En ese momento todos empezaron a reírse.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "In quel momento tutti hanno cominciato a ridere."
+  },
+  {
+   "id": "5190ae2487",
+   "es": "En Milano, Giulia llega tarde a la oficina y le cuenta a Davide qué le pasó.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u3-metro"
+  },
+  {
+   "id": "e6cf34c692",
+   "es": "¿De qué se dio cuenta Giulia después de tres paradas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u3-metro"
+  },
+  {
+   "id": "3558b6fa4c",
+   "es": "De que había olvidado la cartera en casa",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u3-metro"
+  },
+  {
+   "id": "15d40e834c",
+   "es": "De que había tomado el metro equivocado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "59593f3dbc",
+   "es": "De que había perdido el celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "edb3fb5a38",
+   "es": "De que era domingo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "075aea14ee",
+   "es": "Giulia cuenta: «Dopo tre fermate mi sono accorta che avevo dimenticato la borsa a casa».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u3-metro"
+  },
+  {
+   "id": "842898f195",
+   "es": "¿Qué hizo Giulia por error al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u3-metro"
+  },
+  {
+   "id": "95085b8b3e",
+   "es": "Subió al metro en la dirección equivocada",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u3-metro"
+  },
+  {
+   "id": "6f5b2eba94",
+   "es": "Bajó en la parada equivocada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "358c36a7f3",
+   "es": "Volvió a olvidar la cartera",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c3b0633a1f",
+   "es": "Tomó un taxi muy caro",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "80f182784a",
+   "es": "Giulia dice: «poi, per sbaglio, sono salita sulla metro nella direzione sbagliata!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u3-metro"
+  },
+  {
+   "id": "25087e047d",
+   "es": "¿Cómo fue el día de la boda al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u3-matrimonio"
+  },
+  {
+   "id": "75bbf09c51",
+   "es": "Inolvidable",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u3-matrimonio"
+  },
+  {
+   "id": "0445de6753",
+   "es": "Terrible",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4acaaee23c",
+   "es": "Muy aburrido",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bdefe30167",
+   "es": "Anna termina: «Alla fine è stata una giornata indimenticabile».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u3-matrimonio"
+  },
+  {
+   "id": "b2de815638",
+   "es": "Te cuento una historia: ayer hice el ridículo en el trabajo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ti racconto una storia: ieri ho fatto una figuraccia al lavoro."
+  },
+  {
+   "id": "2eb0bdcd93",
+   "es": "Di que habías olvidado las llaves (Avevo dimenticato…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa avevi dimenticato?"
+  },
+  {
+   "id": "4832edc51e",
+   "es": "Una anécdota divertida",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "c1bd3b9396",
+   "es": "Cuenta una anécdota divertida o un susto (real o inventado). Di qué había pasado antes con el trapassato (avevo dimenticato, ero già uscito), cuenta los hechos en passato prossimo y ordena el relato con conectores (appena, in quel momento, alla fine…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "d968598e60",
+   "es": "Usas el trapassato prossimo (avevo dimenticato, ero già uscito…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "2ce26727b1",
+   "es": "Cuentas los hechos en passato prossimo (sono arrivato, ho visto…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "772d3b8c41",
+   "es": "Usas un conector (appena, in quel momento, finalmente, alla fine…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4936495ce0",
+   "es": "Uso el trapassato (avevo dimenticato, ero già uscito) para lo que pasó antes.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "7d2d8f6cdc",
+   "es": "Cuento los hechos en passato prossimo y la escena en imperfetto.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "6702b69639",
+   "es": "Ordeno el relato con appena, in quel momento y alla fine, y termino con una reacción.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.b1-u3-spavento": {
+   "setting": "En una oficina de Genova, Chiara ve cansado a su colega Luca.",
+   "lines": [
+    "Chiara: Luca, hai una faccia stanca. Tutto bene?",
+    "Luca: Sì, ma ieri sera ho preso un grande spavento.",
+    "Chiara: Davvero? Cos’è successo?",
+    "Luca: Sono tornato a casa tardi e la porta era aperta.",
+    "Chiara: Oh no! E cosa hai fatto?",
+    "Luca: Ho chiamato subito mia sorella e poi sono entrato piano piano.",
+    "Chiara: E c’era qualcuno in casa?",
+    "Luca: Sì: il mio gatto, che dormiva sul divano! La mattina non avevo chiuso bene la porta.",
+    "Chiara: Che storia! Scusa, ma mi fa ridere."
+   ]
+  },
+  "it.stim.b1-u3-matrimonio": {
+   "setting": "Anna cuenta en su blog la boda de su hermana en Lecce.",
+   "lines": [
+    "Sabato scorso mia sorella Elisa e il suo fidanzato Pietro si sono sposati a Lecce.",
+    "La mattina era tutto perfetto: c’era il sole e la chiesa era piena di fiori.",
+    "Appena siamo arrivati in chiesa, mio fratello si è accorto che aveva dimenticato gli anelli a casa!",
+    "In quel momento nessuno sapeva cosa fare.",
+    "Per fortuna nostro zio è tornato a casa in macchina ed è arrivato dopo venti minuti.",
+    "Finalmente gli sposi hanno detto «sì» e tutti hanno fatto un grande applauso.",
+    "Alla fine è stata una giornata indimenticabile."
+   ]
+  },
+  "it.stim.b1-u3-figuraccia": {
+   "setting": "Marta le escribe a su amiga Sofia después de una cena de trabajo.",
+   "lines": [
+    "Ciao Sofia! Non ci crederai: ieri sera ho fatto una figuraccia terribile.",
+    "Ero a cena con i colleghi del mio nuovo lavoro, in un ristorante in centro.",
+    "A un certo punto è arrivato un signore e io ho detto: «Ciao Marco, come stai?».",
+    "Purtroppo non era Marco: era il nuovo capo!",
+    "Mi sono vergognata tantissimo, ma lui ha riso e ha detto: «Non c’è problema».",
+    "Alla fine abbiamo parlato tutta la sera e lui è molto simpatico.",
+    "Domani ti racconto il resto!"
+   ]
+  },
+  "it.stim.b1-u3-metro": {
+   "setting": "En Milano, Giulia llega tarde a la oficina y le cuenta a Davide qué le pasó.",
+   "lines": [
+    "Davide: Giulia, finalmente! Perché sei arrivata così tardi?",
+    "Giulia: Ti racconto una storia incredibile. Stamattina ho preso la metro come sempre.",
+    "Davide: E allora? Cos’è successo?",
+    "Giulia: Dopo tre fermate mi sono accorta che avevo dimenticato la borsa a casa.",
+    "Davide: Con il portafoglio e le chiavi? Che spavento!",
+    "Giulia: Sì! In quel momento sono scesa e sono tornata a casa di corsa.",
+    "Davide: E poi?",
+    "Giulia: Ho preso la borsa, ma poi, per sbaglio, sono salita sulla metro nella direzione sbagliata!",
+    "Davide: Non ci credo! Scusa, ma mi fa ridere."
+   ]
+  }
+ }
+}

@@ -1,0 +1,1872 @@
+{
+ "unit": "b1-u08",
+ "level": "B1",
+ "titleTarget": "Tecnologia e comunicazione",
+ "strings": [
+  {
+   "id": "671c7afe72",
+   "es": "Describe apps y aparatos con los relativos (che, quello che, con cui, in cui, di cui), habla de las redes sociales, pide ayuda técnica y usa los pronombres combinados (te lo mando, glielo dico).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "78ffdba94b",
+   "es": "Puedes describir apps y aparatos, pedir ayuda técnica y hablar de las redes sociales.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b0a50172ed",
+   "es": "Relativos: che, quello che y cui · pronombres combinados",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "2b2ee203c5",
+   "es": "Che es el relativo de siempre: sirve para personas y cosas, como sujeto o como objeto (l’app che uso, l’amico che mi scrive). Quello che (o ciò che) es «lo que»: quello che mi piace è… Después de una preposición, che se convierte en cui, que no cambia nunca: la persona con cui parlo (con la que / con quien hablo), la città in cui abito (en la que vivo; también dove), l’app di cui ti ho parlato (de la que te hablé). Cuando un verbo lleva dos pronombres, el indirecto va primero y cambia la i por e: mi + lo → me lo, ti + la → te la, ci + li → ce li: il documento? Te lo mando stasera. Con gli o le (a él, a ella, a usted) se forma una sola palabra, glielo / gliela / glieli, que es el «se lo» del español: glielo dico (se lo digo). Con el infinitivo los pronombres se pegan al final: posso mandartelo.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "36ee144c06",
+   "es": "Es la app de la que te hablé.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "È l’app di cui ti ho parlato."
+  },
+  {
+   "id": "62f7eb313f",
+   "es": "¿El enlace? Te lo envío enseguida.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Il collegamento? Te lo mando subito."
+  },
+  {
+   "id": "bdc2ed6104",
+   "es": "¿El problema? Se lo digo mañana.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Il problema? Glielo dico domani."
+  },
+  {
+   "id": "4cfd02a770",
+   "es": "lo que",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "quello che"
+  },
+  {
+   "id": "9de20bac06",
+   "es": "aquello que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quello che"
+  },
+  {
+   "id": "1e7a85a2e9",
+   "es": "Lo que más me gusta es el precio.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Quello che mi piace di più è il prezzo."
+  },
+  {
+   "id": "eb31342def",
+   "es": "con el que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "con cui"
+  },
+  {
+   "id": "766647cc1e",
+   "es": "con la que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "con cui"
+  },
+  {
+   "id": "d7647f2b09",
+   "es": "con quien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "con cui"
+  },
+  {
+   "id": "d1e6f06d86",
+   "es": "con los que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "con cui"
+  },
+  {
+   "id": "afe561e187",
+   "es": "con las que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "con cui"
+  },
+  {
+   "id": "3b245a765d",
+   "es": "Esta es la persona con la que hablo todos los días.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Questa è la persona con cui parlo ogni giorno."
+  },
+  {
+   "id": "db838df957",
+   "es": "en el que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "in cui"
+  },
+  {
+   "id": "c9b5fdc8e6",
+   "es": "en la que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "in cui"
+  },
+  {
+   "id": "3d9ac7a050",
+   "es": "donde",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "in cui"
+  },
+  {
+   "id": "f713cdda7e",
+   "es": "en los que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "in cui"
+  },
+  {
+   "id": "efbe7e4559",
+   "es": "en las que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "in cui"
+  },
+  {
+   "id": "14068eb570",
+   "es": "La ciudad en la que vivo es pequeña.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "La città in cui abito è piccola."
+  },
+  {
+   "id": "a51b869c15",
+   "es": "del que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "di cui"
+  },
+  {
+   "id": "69c4ac3f18",
+   "es": "de la que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "di cui"
+  },
+  {
+   "id": "f9b11494dc",
+   "es": "de quien",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "di cui"
+  },
+  {
+   "id": "01404d5b35",
+   "es": "de los que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "di cui"
+  },
+  {
+   "id": "0eeec94f46",
+   "es": "de las que",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "di cui"
+  },
+  {
+   "id": "9250e222c4",
+   "es": "usuario",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "utente"
+  },
+  {
+   "id": "da162e5d94",
+   "es": "el usuario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "utente"
+  },
+  {
+   "id": "218e39ae16",
+   "es": "usuaria",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "utente"
+  },
+  {
+   "id": "ef68270179",
+   "es": "Los usuarios de esta app son muy amables.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gli utenti di questa app sono molto gentili."
+  },
+  {
+   "id": "9530d81364",
+   "es": "las redes sociales",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "i social"
+  },
+  {
+   "id": "860a743f5d",
+   "es": "las redes",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "i social"
+  },
+  {
+   "id": "3cf69c7307",
+   "es": "redes sociales",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "i social"
+  },
+  {
+   "id": "0266a9be43",
+   "es": "Tommaso está siempre en las redes sociales.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Tommaso è sempre sui social."
+  },
+  {
+   "id": "54d850ca16",
+   "es": "publicar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "pubblicare"
+  },
+  {
+   "id": "dd33037349",
+   "es": "No me gusta publicar fotos en las redes sociales.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Non mi piace pubblicare foto sui social."
+  },
+  {
+   "id": "24aa517bc5",
+   "es": "compartir",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "condividere"
+  },
+  {
+   "id": "475764b2e7",
+   "es": "No compartas estas fotos, por favor.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Non condividere queste foto, per favore."
+  },
+  {
+   "id": "d2b09aa4bf",
+   "es": "archivo adjunto",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "allegato"
+  },
+  {
+   "id": "1c4f74dc3c",
+   "es": "adjunto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "allegato"
+  },
+  {
+   "id": "6e0d1319a9",
+   "es": "el archivo adjunto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "allegato"
+  },
+  {
+   "id": "aee0c9f738",
+   "es": "Te envío el documento como archivo adjunto.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Ti mando il documento in allegato."
+  },
+  {
+   "id": "4a9cbf9f8d",
+   "es": "actualizar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "aggiornare"
+  },
+  {
+   "id": "23309fbdf8",
+   "es": "Tienes que actualizar la app: está vieja.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Devi aggiornare l’app: è vecchia."
+  },
+  {
+   "id": "9146d32959",
+   "es": "eliminar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "eliminare"
+  },
+  {
+   "id": "a934eafd43",
+   "es": "Puedo borrar las apps que no uso.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Posso eliminare le app che non uso."
+  },
+  {
+   "id": "902ee7f27e",
+   "es": "enlace",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "collegamento"
+  },
+  {
+   "id": "a4c3ef4b01",
+   "es": "el enlace",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "collegamento"
+  },
+  {
+   "id": "b1b1bdb480",
+   "es": "link",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "collegamento"
+  },
+  {
+   "id": "efe254d172",
+   "es": "vínculo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "collegamento"
+  },
+  {
+   "id": "6c82d5a79d",
+   "es": "Te mandé el enlace para la videollamada.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ti ho mandato il collegamento per la videochiamata."
+  },
+  {
+   "id": "3201458872",
+   "es": "comentario",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "commento"
+  },
+  {
+   "id": "c2b4608280",
+   "es": "el comentario",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "commento"
+  },
+  {
+   "id": "113a7535f2",
+   "es": "Yo escribí un comentario debajo de tu foto.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho scritto un commento sotto la tua foto."
+  },
+  {
+   "id": "6cc84e8c0e",
+   "es": "guardar (un archivo)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "salvare"
+  },
+  {
+   "id": "148f9afb99",
+   "es": "salvar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "salvare"
+  },
+  {
+   "id": "5b4c51f689",
+   "es": "Antes de actualizar, tienes que guardar las fotos.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Prima di aggiornare, devi salvare le foto."
+  },
+  {
+   "id": "edf9cf9071",
+   "es": "contraseña",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "password"
+  },
+  {
+   "id": "e82f9328c5",
+   "es": "la contraseña",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "password"
+  },
+  {
+   "id": "6d5074b4bf",
+   "es": "clave",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "password"
+  },
+  {
+   "id": "8fc0517154",
+   "es": "Olvidé la contraseña.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho dimenticato la password."
+  },
+  {
+   "id": "631ca375c5",
+   "es": "te lo envío",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "te lo mando"
+  },
+  {
+   "id": "d9c5a5869e",
+   "es": "¿El documento? Te lo envío esta noche.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Il documento? Te lo mando stasera."
+  },
+  {
+   "id": "c259db3041",
+   "es": "se lo digo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "glielo dico"
+  },
+  {
+   "id": "45c1a937e3",
+   "es": "Quello che preferisco",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a0b8a4af2b",
+   "es": "Describir apps y aparatos con che y quello che.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "9109a537a8",
+   "es": "Che es el relativo más común y sirve para personas y cosas: l’app che uso, l’amico che mi scrive. Nunca se omite, igual que en español. Quello che (o ciò che, más formal) es «lo que»: quello che mi piace di più è il prezzo. L’utente es el usuario de una app o de internet (gli utenti). Salvare es «guardar» un archivo, una foto o una contraseña (también significa «salvar»). La password, femenina, es la contraseña.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c34094825e",
+   "es": "Lo que prefiero es el café italiano.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Quello che preferisco è il caffè italiano."
+  },
+  {
+   "id": "0d134dddf9",
+   "es": "Guardé la contraseña en el celular.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Ho salvato la password sul cellulare."
+  },
+  {
+   "id": "655e23f98c",
+   "es": "Describes lo que usas con che y dices lo que te gusta con quello che.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "865811c94b",
+   "es": "Hablas de utenti, password y de salvare un archivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "235a39327e",
+   "es": "¿Qué significa «quello che»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "48a1dfbf21",
+   "es": "el que viene",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bab36672e7",
+   "es": "aquel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "bba4f0b1fc",
+   "es": "eso mismo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4e7bb9428f",
+   "es": "¿Qué significa «salvare»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "045c42e8a7",
+   "es": "salir",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "20898bd4c5",
+   "es": "Los usuarios de esta app son de todo el mundo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Gli utenti di questa app sono di tutto il mondo."
+  },
+  {
+   "id": "bd8a81b220",
+   "es": "L’utente es el usuario; el plural de las palabras en -e termina en -i: gli utenti.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "utenti"
+  },
+  {
+   "id": "acecbdfa81",
+   "es": "Quello che es «lo que». Chi es «quien», dove es «donde» y come es «como».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "che"
+  },
+  {
+   "id": "0eaca734f0",
+   "es": "Giorgia escribe una reseña de Parlami, una app para aprender idiomas.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u8-recensione"
+  },
+  {
+   "id": "f5ccff6407",
+   "es": "¿Qué es lo que más le gusta a Giorgia de la app?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u8-recensione"
+  },
+  {
+   "id": "b83bfe3e3b",
+   "es": "Las lecciones cortas, de diez minutos al día",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u8-recensione"
+  },
+  {
+   "id": "368448a525",
+   "es": "Los precios bajos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1d6fb0d6b",
+   "es": "Las videollamadas con profesores",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "738ab2b809",
+   "es": "Los juegos para niños",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d4282f8a1a",
+   "es": "Giorgia escribe: «Quello che mi piace di più sono le lezioni brevi: dieci minuti al giorno».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u8-recensione"
+  },
+  {
+   "id": "675bd81c59",
+   "es": "¿Cuál es el único problema de la app?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u8-recensione"
+  },
+  {
+   "id": "5981123f49",
+   "es": "Hay que escribir la contraseña cada vez",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u8-recensione"
+  },
+  {
+   "id": "445c1e54ff",
+   "es": "Es cara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1aa05ad325",
+   "es": "Tiene pocos usuarios",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "91caec9160",
+   "es": "No se puede usar en la computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "65e82e284f",
+   "es": "Escribe: «Unico problema: ogni volta devi scrivere la password». Y en la computadora sí se puede: «Puoi salvare le lezioni e studiare anche sul computer».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u8-recensione"
+  },
+  {
+   "id": "0cff36792e",
+   "es": "Responde con «Quello che mi piace è…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Che cosa ti piace del tuo cellulare?"
+  },
+  {
+   "id": "0d1943e087",
+   "es": "Con cui, in cui, di cui",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "303582f359",
+   "es": "Unir frases con preposición + cui y hablar de las redes sociales.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ead7455d8e",
+   "es": "Después de una preposición, che se convierte en cui: la persona con cui parlo (con la que hablo, con quien hablo), la città in cui abito (la ciudad en la que vivo; también se dice dove), l’app di cui ti ho parlato (la app de la que te hablé). Cui no cambia nunca: sirve para masculino, femenino, singular y plural, así que no tienes que elegir entre «el que», «la que» o «los que». I social son las redes sociales: sono sempre sui social. Pubblicare es publicar: ho pubblicato una foto.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "9329bf0363",
+   "es": "Usas con cui, in cui y di cui, que no cambian con el género ni el número.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "000c555ac6",
+   "es": "Hablas de los social y de lo que publicas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c2e14371d3",
+   "es": "¿Qué significa «di cui»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "079362db0b",
+   "es": "para el que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0e9086582a",
+   "es": "Después de una preposición (in) va cui: in cui. También se puede decir «la città dove abito», pero sin in.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cui"
+  },
+  {
+   "id": "04e20336e6",
+   "es": "El amigo con el que estudio se llama Luca.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "L’amico con cui studio si chiama Luca."
+  },
+  {
+   "id": "d51fef5176",
+   "es": "Con + relativo = con cui, para personas y cosas. Che nunca va después de una preposición.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "cui"
+  },
+  {
+   "id": "ac4861838b",
+   "es": "Es la película de la que te hablé.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "È il film di cui ti ho parlato."
+  },
+  {
+   "id": "49720bf30d",
+   "es": "Se dice parlare di qualcosa, así que el relativo es di cui: il film di cui ti ho parlato.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "di cui"
+  },
+  {
+   "id": "7ff64dde6c",
+   "es": "¿Con quién se puede hablar en la app, según Giorgia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u8-recensione"
+  },
+  {
+   "id": "28f8453d4a",
+   "es": "Con personas de todo el mundo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u8-recensione"
+  },
+  {
+   "id": "fcab8a94d8",
+   "es": "Solo con profesores",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3f928da167",
+   "es": "Con sus amigos de la escuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8822df85b9",
+   "es": "Con nadie: no tiene chat",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "343dd58dc3",
+   "es": "Giorgia escribe: «Gli utenti sono tanti e molto gentili: puoi parlare con persone di tutto il mondo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u8-recensione"
+  },
+  {
+   "id": "eb590227ae",
+   "es": "Es la ciudad en la que vivo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "È la città in cui abito."
+  },
+  {
+   "id": "634b09721b",
+   "es": "Responde con «Sì, pubblico…» o «No, non pubblico…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Pubblichi spesso foto sui social?"
+  },
+  {
+   "id": "962d6b2da2",
+   "es": "Condividere e commentare",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ff0a779913",
+   "es": "Hablar de lo que compartes y comentas, y de enlaces y archivos.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "579171d937",
+   "es": "Condividere es compartir: una foto, un enlace o también un apartamento. Para prohibir con tu, el italiano usa non + infinitivo: non condividere queste foto (no compartas estas fotos). Il commento es el comentario: scrivere un commento. Il collegamento es el enlace (muchos dicen también il link) y l’allegato es el archivo adjunto: ti mando il documento in allegato. Ojo: no tienen nada que ver con «colegio» ni con «alegre».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "1d60a1e2d4",
+   "es": "Te mandé el enlace para la reunión.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ti ho mandato il collegamento per la riunione."
+  },
+  {
+   "id": "f6d63d5e95",
+   "es": "Compartí la foto con mis amigos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ho condiviso la foto con i miei amici."
+  },
+  {
+   "id": "0a0042c71e",
+   "es": "Hablas de condividere, del commento, del collegamento y del allegato.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "544429ca82",
+   "es": "Prohíbes algo con non + infinitivo: non condividere.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "51fb38428f",
+   "es": "¿Qué significa «allegato»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "115ad0ee39",
+   "es": "alegría",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5fd0f12161",
+   "es": "carpeta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7b784db1ce",
+   "es": "¿Qué significa «collegamento»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "901557d80a",
+   "es": "compañero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d6e18d0ff",
+   "es": "cable",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "761b8d1fa5",
+   "es": "In allegato es «como archivo adjunto», típico de los correos.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "allegato"
+  },
+  {
+   "id": "67310442e7",
+   "es": "No compartas estas fotos: son privadas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Non condividere queste foto: sono private."
+  },
+  {
+   "id": "34e979cce6",
+   "es": "El imperativo negativo con tu es non + infinitivo: non condividere (no compartas).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "condividere"
+  },
+  {
+   "id": "cd62dec7db",
+   "es": "En Napoli, dos hermanos, Sofia y Tommaso, discuten sobre las redes sociales durante la cena.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u8-fratelli"
+  },
+  {
+   "id": "bb866952a8",
+   "es": "Sofia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u8-fratelli"
+  },
+  {
+   "id": "a4102c31ee",
+   "es": "¿Qué le critica Sofia a Tommaso?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u8-fratelli"
+  },
+  {
+   "id": "3994f3ce1d",
+   "es": "Que siempre está en las redes, incluso durante la cena",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u8-fratelli"
+  },
+  {
+   "id": "d5f5616ed3",
+   "es": "Que no le presta el celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "080f53b333",
+   "es": "Que publica fotos de ella",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4cfc2f2966",
+   "es": "Que no fue a la fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "856738bd94",
+   "es": "Sofia dice: «Tommaso, sei sempre sui social! Anche a cena guardi il cellulare».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u8-fratelli"
+  },
+  {
+   "id": "8acf4e281e",
+   "es": "¿Qué le pide Tommaso a Sofia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u8-fratelli"
+  },
+  {
+   "id": "3fee5eca49",
+   "es": "Que no comparta las fotos porque son privadas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u8-fratelli"
+  },
+  {
+   "id": "13294bcc5f",
+   "es": "Que publique las fotos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e5f8cb2efe",
+   "es": "Que escriba un comentario",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c6c6d9cc7a",
+   "es": "Que le mande el enlace",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f754e43779",
+   "es": "Tommaso dice: «Ma non condividere queste foto: sono private».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u8-fratelli"
+  },
+  {
+   "id": "22f09d5294",
+   "es": "¿Qué hizo el chico con el que sale Sofia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u8-fratelli"
+  },
+  {
+   "id": "08966fcbc0",
+   "es": "Escribió un comentario debajo de su foto",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u8-fratelli"
+  },
+  {
+   "id": "dfc2434691",
+   "es": "Publicó las fotos de la fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "86cff79978",
+   "es": "Compartió un enlace",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "03942aed96",
+   "es": "Tommaso dice: «Il ragazzo con cui esci ha scritto un commento sotto la tua foto». Las fotos las publicó Marco.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u8-fratelli"
+  },
+  {
+   "id": "d724c50cbc",
+   "es": "Compartí el enlace con mis amigos.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ho condiviso il collegamento con i miei amici."
+  },
+  {
+   "id": "de6cd73980",
+   "es": "Responde con «Sì, scrivo…» o «No, non scrivo…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Scrivi spesso commenti sui social?"
+  },
+  {
+   "id": "8cd5f5be43",
+   "es": "Te lo mando",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "f15d4e43d5",
+   "es": "Usar los pronombres combinados: te lo, me lo, glielo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "81de7e0f19",
+   "es": "Cuando un verbo lleva dos pronombres, el indirecto va primero y cambia la i por e: mi + lo → me lo, ti + la → te la, ci + li → ce li. Il documento? Te lo mando stasera. Con gli o le (a él, a ella o a usted) los dos se unen en una sola palabra: glielo, gliela, glieli, gliele. Es el «se lo» del español: glielo dico (se lo digo). Con el infinitivo se pegan al final: posso mandartelo. Aggiornare es actualizar una app o un programa y eliminare es borrar.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2b15f0e878",
+   "es": "Combinas pronombres: te lo, me la, glielo (= se lo).",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5851e40f67",
+   "es": "Hablas de aggiornare y eliminare apps.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c72d4e051f",
+   "es": "¿Qué significa «glielo dico»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ad0a8333c4",
+   "es": "te lo digo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f155a8f1d3",
+   "es": "le digo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5de6a99739",
+   "es": "me lo dice",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2f12bf5f3",
+   "es": "El indirecto va primero y ti cambia a te: te lo. Documento es masculino, así que lo, no la.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Te lo"
+  },
+  {
+   "id": "5598b20f1e",
+   "es": "¿La contraseña? Se la digo yo a Marco.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La password? Gliela dico io a Marco."
+  },
+  {
+   "id": "9c229672eb",
+   "es": "A Marco = gli; la password = la. Juntos forman una sola palabra: gliela (se la). Glielo sería para una cosa masculina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Gliela"
+  },
+  {
+   "id": "98b4edc131",
+   "es": "Aggiornare es actualizar: una app vieja se actualiza.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "aggiornare"
+  },
+  {
+   "id": "6bad388893",
+   "es": "Silvia llama a la asistencia técnica porque su celular funciona mal.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u8-assistenza"
+  },
+  {
+   "id": "ad528b8d1f",
+   "es": "Operatore",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u8-assistenza"
+  },
+  {
+   "id": "7edc8de0ba",
+   "es": "Silvia",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.b1-u8-assistenza"
+  },
+  {
+   "id": "ac4b4843f8",
+   "es": "¿Qué le pregunta primero el técnico a Silvia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u8-assistenza"
+  },
+  {
+   "id": "d0d5beb23b",
+   "es": "Si actualizó las apps",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u8-assistenza"
+  },
+  {
+   "id": "2cb488b91c",
+   "es": "Si guardó las fotos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "19817f6dcd",
+   "es": "Si borró las apps",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c1a3f14fb1",
+   "es": "Si tiene otro celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b78981de7",
+   "es": "El técnico pregunta: «Ha aggiornato le app?». Usa Lei, como en toda llamada formal.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u8-assistenza"
+  },
+  {
+   "id": "b5e7554e29",
+   "es": "¿Qué puede hacer Silvia con las apps que no usa?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u8-assistenza"
+  },
+  {
+   "id": "7c4d945369",
+   "es": "Borrarlas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u8-assistenza"
+  },
+  {
+   "id": "98369e565f",
+   "es": "Actualizarlas primero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a8575c4339",
+   "es": "Guardarlas en la computadora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e993681949",
+   "es": "Compartirlas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "981cc374ce",
+   "es": "El técnico dice: «Quelle che non usa, le può eliminare. È quello che consiglio sempre».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u8-assistenza"
+  },
+  {
+   "id": "351e6fd3ad",
+   "es": "Elena le escribe a su abuela cómo hacer la videollamada del domingo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u8-videochiamata"
+  },
+  {
+   "id": "99d47a9295",
+   "es": "¿Cuándo tiene que tocar el enlace la abuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u8-videochiamata"
+  },
+  {
+   "id": "3026288409",
+   "es": "A las cinco, el domingo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u8-videochiamata"
+  },
+  {
+   "id": "fcc1484f99",
+   "es": "A las cinco, el sábado",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b654370a2",
+   "es": "Cuando la llame la mamá",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4fe643cc32",
+   "es": "Cuando llegue el correo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f9d1487998",
+   "es": "Elena escribe: «Domenica facciamo la videochiamata…» y «lo tocchi alle cinque e aspetti un minuto».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u8-videochiamata"
+  },
+  {
+   "id": "7bd054fa79",
+   "es": "¿Las fotos? Te las envío esta noche.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Le foto? Te le mando stasera."
+  },
+  {
+   "id": "090030d896",
+   "es": "Responde que todavía no, pero que se lo dices hoy (Non ancora, ma glielo dico…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai detto a Paolo della festa?"
+  },
+  {
+   "id": "30ca2edf8e",
+   "es": "Me lo spieghi?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "559bec83b0",
+   "es": "Pedir ayuda técnica y hablar de la tecnología en tu vida.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "ead8920e93",
+   "es": "Para pedir ayuda con la tecnología: non so come si fa (no sé cómo se hace), me lo spieghi? (¿me lo explicas?), me lo mandi? (¿me lo mandas?). Y para ofrecerla: te lo spiego io, te lo mando subito. Para describir, combina los relativos: è l’app con cui parlo con la nonna, quello che non mi piace è la batteria. Recuerda: aggiornare (actualizar), eliminare (borrar), salvare (guardar).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "cf974d56e2",
+   "es": "No sé cómo se hace: ¿me lo explicas?",
+   "kinds": [
+    "example"
+   ],
+   "target": "Non so come si fa: me lo spieghi?"
+  },
+  {
+   "id": "30f617d29d",
+   "es": "Es la app con la que hablo con la abuela.",
+   "kinds": [
+    "example"
+   ],
+   "target": "È l’app con cui parlo con la nonna."
+  },
+  {
+   "id": "e63d51da8f",
+   "es": "Pides ayuda con me lo spieghi? y ofreces ayuda con te lo mando.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "8b1b3e8245",
+   "es": "Describes la tecnología que usas con che, quello che y cui.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "fcaa8e318a",
+   "es": "¿Qué significa «aggiornare»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "d965800560",
+   "es": "agregar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7988683f33",
+   "es": "apagar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "86fbbb901b",
+   "es": "¿Me mandas la foto? — Sí, te la envío enseguida.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi mandi la foto? — Sì, te la mando subito."
+  },
+  {
+   "id": "7e7e698f6f",
+   "es": "A ti = te; la foto = la (femenino): te la mando. Gliela sería «se la», a él o a ella.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "te la"
+  },
+  {
+   "id": "15b4bd9859",
+   "es": "¿Qué tiene que hacer la abuela si la videollamada no funciona?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u8-videochiamata"
+  },
+  {
+   "id": "23c6477128",
+   "es": "Llamar a la mamá de Elena",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u8-videochiamata"
+  },
+  {
+   "id": "d439c18ba3",
+   "es": "Escribirle a la tía Laura",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0dc840f361",
+   "es": "Actualizar el celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0c8543ae14",
+   "es": "Borrar el correo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ebc287043f",
+   "es": "Elena escribe: «Se non funziona, chiama la mamma: glielo dico oggi». Glielo = se lo (a la mamá).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u8-videochiamata"
+  },
+  {
+   "id": "87cd33e8ed",
+   "es": "¿Qué hay en el archivo adjunto?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u8-videochiamata"
+  },
+  {
+   "id": "29258cfa68",
+   "es": "Una foto que muestra cómo se hace",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u8-videochiamata"
+  },
+  {
+   "id": "c34d438ddc",
+   "es": "El enlace de la videollamada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "024db397d4",
+   "es": "Una carta de la tía Laura",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e32c580a1a",
+   "es": "La contraseña",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "888d55720c",
+   "es": "Elena escribe: «Nell’allegato c’è una foto: guarda come si fa». El enlace está en la mail, no en el adjunto.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u8-videochiamata"
+  },
+  {
+   "id": "1b805fd619",
+   "es": "¿Qué tiene que hacer Silvia antes de actualizar todo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u8-assistenza"
+  },
+  {
+   "id": "231ba30a34",
+   "es": "Guardar sus fotos en la computadora",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u8-assistenza"
+  },
+  {
+   "id": "ed0b57c00b",
+   "es": "Borrar sus fotos",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "13520e53dd",
+   "es": "Comprar otro celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c34dda05fb",
+   "es": "Llamar otra vez al técnico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e4c992de5",
+   "es": "El técnico dice: «Prima le salvi sul computer. Poi aggiorni tutto».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u8-assistenza"
+  },
+  {
+   "id": "3b6a2eaf18",
+   "es": "Es la app con la que hablo con mi abuela.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "È l’app con cui parlo con mia nonna."
+  },
+  {
+   "id": "bf301ed9f0",
+   "es": "Responde cuánto los usas y qué haces (Sì, li uso…, No, non li uso…).",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Usi molto i social?"
+  },
+  {
+   "id": "70e4417f40",
+   "es": "Recomienda una app",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "2abcce1582",
+   "es": "Escríbele a un amigo para recomendarle una app que usas. Explica para qué sirve y qué te gusta (quello che mi piace…), usa al menos un relativo con preposición (con cui, in cui, di cui) y ofrécele algo con un pronombre combinado (te lo mando…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "09f29623b4",
+   "es": "Usas un relativo (con cui, in cui, di cui o quello che)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "7256463e7f",
+   "es": "Usas un pronombre combinado (te lo, me lo, glielo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "3c3e0db0a3",
+   "es": "Explico qué es la app y uso che, quello che o un relativo con cui.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "e6fd0e5a0c",
+   "es": "Ofrezco algo con un pronombre combinado (te lo mando, glielo dico).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "c99a29288b",
+   "es": "Uso vocabulario de la tecnología: utenti, collegamento, salvare, aggiornare.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "db2e75d330",
+   "es": "Escritura libre: la tecnología en tu vida",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "7923e87f0a",
+   "es": "Escribe sobre el lugar que tiene la tecnología en tu vida: qué aparatos y apps usas, cómo hablas con tu familia y tus amigos, qué publicas o compartes en las redes y qué te preocupa. No hay una respuesta correcta: compara tu texto con el modelo y repasa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "b372f1b85c",
+   "es": "Sugerencia: describe con che, quello che o cui (l’app che uso, la persona con cui…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "587489bf0e",
+   "es": "Sugerencia: reacciona o da tu opinión (mi preoccupa che…, sono contento che…, secondo me…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d72722e5eb",
+   "es": "Sugerencia: unas 80 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b39c326922",
+   "es": "Uso che, quello che y cui para unir mis ideas.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "1b9759ba5a",
+   "es": "Hablo de lo que publico y comparto (pubblicare, condividere, i social).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "5f94e0f846",
+   "es": "Doy mi opinión o digo qué me preocupa (secondo me…, quello che mi preoccupa…).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.b1-u8-recensione": {
+   "setting": "Giorgia escribe una reseña de Parlami, una app para aprender idiomas.",
+   "lines": [
+    "Uso Parlami da sei mesi ed è l’app che preferisco per imparare l’inglese.",
+    "Quello che mi piace di più sono le lezioni brevi: dieci minuti al giorno.",
+    "Puoi salvare le lezioni e studiare anche sul computer.",
+    "Gli utenti sono tanti e molto gentili: puoi parlare con persone di tutto il mondo.",
+    "Unico problema: ogni volta devi scrivere la password.",
+    "Comunque la consiglio a tutti: quattro stelle!"
+   ]
+  },
+  "it.stim.b1-u8-fratelli": {
+   "setting": "En Napoli, dos hermanos, Sofia y Tommaso, discuten sobre las redes sociales durante la cena.",
+   "lines": [
+    "Sofia: Tommaso, sei sempre sui social! Anche a cena guardi il cellulare.",
+    "Tommaso: Marco ha pubblicato le foto della festa di ieri. Guarda!",
+    "Sofia: La festa in cui ho conosciuto Gianni? Fammi vedere!",
+    "Tommaso: Ecco. Ma non condividere queste foto: sono private.",
+    "Sofia: Tranquillo, io non pubblico mai niente. Scrivo solo qualche commento.",
+    "Tommaso: Il ragazzo con cui esci ha scritto un commento sotto la tua foto.",
+    "Sofia: Davvero? Cosa ha scritto?",
+    "Tommaso: «Bellissima!» Vedi? Anche tu sei sempre sui social!"
+   ]
+  },
+  "it.stim.b1-u8-assistenza": {
+   "setting": "Silvia llama a la asistencia técnica porque su celular funciona mal.",
+   "lines": [
+    "Operatore: Buongiorno, assistenza tecnica. Come posso aiutarla?",
+    "Silvia: Buongiorno. Il mio cellulare è molto lento.",
+    "Operatore: Ha aggiornato le app?",
+    "Silvia: No, non ancora. Devo aggiornare anche quelle che non uso?",
+    "Operatore: Quelle che non usa, le può eliminare. È quello che consiglio sempre.",
+    "Silvia: E le mie foto? Non voglio perderle.",
+    "Operatore: Prima le salvi sul computer. Poi aggiorni tutto e il telefono sarà più veloce.",
+    "Silvia: Perfetto, grazie mille!"
+   ]
+  },
+  "it.stim.b1-u8-videochiamata": {
+   "setting": "Elena le escribe a su abuela cómo hacer la videollamada del domingo.",
+   "lines": [
+    "Ciao nonna! Domenica facciamo la videochiamata con la zia Laura da Londra.",
+    "Ti ho mandato una mail con il collegamento e un allegato.",
+    "Il collegamento è quello in cui c’è scritto «Entra»: lo tocchi alle cinque e aspetti un minuto.",
+    "Nell’allegato c’è una foto: guarda come si fa.",
+    "Se non funziona, chiama la mamma: glielo dico oggi.",
+    "Ti voglio bene! Elena"
+   ]
+  }
+ }
+}

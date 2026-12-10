@@ -1,0 +1,982 @@
+{
+ "unit": "a1-u05",
+ "level": "A1",
+ "titleTarget": "Oggetti e colori",
+ "strings": [
+  {
+   "id": "ddb41b8e4e",
+   "es": "Objetos y colores",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Oggetti e colori"
+  },
+  {
+   "id": "e6785ef0e2",
+   "es": "Nombrar objetos con su artículo, en singular y en plural, y decir de qué color son.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "5f6d2230a9",
+   "es": "Puedes preguntar qué es algo, nombrar objetos con el artículo correcto (il, lo, la, l’, i, gli, le) y decir de qué color son.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "e0813b17ff",
+   "es": "Los artículos il, lo, la, l’ y sus plurales",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "911c47bbbf",
+   "es": "Il va con la mayoría de los masculinos y lo con los que empiezan con s + consonante o z. La va con los femeninos. Ante vocal, il / lo / la se vuelven l’. En plural: il → i, lo y l’ (masculino) → gli, la y l’ (femenino) → le.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "94b29d2ef5",
+   "es": "el libro → los libros",
+   "kinds": [
+    "example"
+   ],
+   "target": "il libro → i libri"
+  },
+  {
+   "id": "3477037881",
+   "es": "la mochila → las mochilas",
+   "kinds": [
+    "example"
+   ],
+   "target": "lo zaino → gli zaini"
+  },
+  {
+   "id": "dd7821fbfe",
+   "es": "el bolígrafo → los bolígrafos",
+   "kinds": [
+    "example"
+   ],
+   "target": "la penna → le penne"
+  },
+  {
+   "id": "bb71e94f8b",
+   "es": "el reloj → los relojes",
+   "kinds": [
+    "example"
+   ],
+   "target": "l'orologio → gli orologi"
+  },
+  {
+   "id": "4a1e8c16a9",
+   "es": "libro",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "libro"
+  },
+  {
+   "id": "622e523eee",
+   "es": "El libro es rojo.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Il libro è rosso."
+  },
+  {
+   "id": "3654cc25fa",
+   "es": "bolígrafo",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "penna"
+  },
+  {
+   "id": "dc8beaca31",
+   "es": "birome",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "penna"
+  },
+  {
+   "id": "11f2d84bf4",
+   "es": "lapicera",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "penna"
+  },
+  {
+   "id": "e734389f06",
+   "es": "El bolígrafo es negro.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "La penna è nera."
+  },
+  {
+   "id": "6bb37fcd22",
+   "es": "cuaderno",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "quaderno"
+  },
+  {
+   "id": "641df5416d",
+   "es": "El cuaderno es blanco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il quaderno è bianco."
+  },
+  {
+   "id": "a4f6433a1b",
+   "es": "mochila",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "zaino"
+  },
+  {
+   "id": "91af957668",
+   "es": "La mochila es azul.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lo zaino è blu."
+  },
+  {
+   "id": "d3598d9fa1",
+   "es": "llave",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "chiave"
+  },
+  {
+   "id": "e2e306e3ec",
+   "es": "La llave está aquí.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "La chiave è qui."
+  },
+  {
+   "id": "4b5d02b228",
+   "es": "reloj",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "orologio"
+  },
+  {
+   "id": "6fb898134e",
+   "es": "El reloj es negro.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "L'orologio è nero."
+  },
+  {
+   "id": "e1534634f2",
+   "es": "paraguas",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ombrello"
+  },
+  {
+   "id": "9456d4849e",
+   "es": "El paraguas es amarillo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "L'ombrello è giallo."
+  },
+  {
+   "id": "1a24d4554d",
+   "es": "artículo masculino (el)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "il"
+  },
+  {
+   "id": "daaeb4c54c",
+   "es": "el libro",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "il libro"
+  },
+  {
+   "id": "dd40a4272c",
+   "es": "artículo masculino ante s + consonante o z (el)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "lo"
+  },
+  {
+   "id": "55da061e8a",
+   "es": "la mochila",
+   "kinds": [
+    "word.example",
+    "exercise.pair"
+   ],
+   "target": "lo zaino"
+  },
+  {
+   "id": "d2750b6300",
+   "es": "artículo femenino (la)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "la"
+  },
+  {
+   "id": "d9ff128461",
+   "es": "el bolígrafo",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "la penna"
+  },
+  {
+   "id": "c35acb8e11",
+   "es": "artículo ante vocal (el / la)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "l'"
+  },
+  {
+   "id": "89f83861a7",
+   "es": "el reloj",
+   "kinds": [
+    "word.example",
+    "exercise.pair"
+   ],
+   "target": "l'orologio"
+  },
+  {
+   "id": "99f4082cb5",
+   "es": "artículo masculino plural (los)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "i"
+  },
+  {
+   "id": "3129580137",
+   "es": "los libros",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "i libri"
+  },
+  {
+   "id": "3e9da6b0e2",
+   "es": "artículo masculino plural ante vocal, s + consonante o z (los)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "gli"
+  },
+  {
+   "id": "fabae62e16",
+   "es": "las mochilas",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "gli zaini"
+  },
+  {
+   "id": "d96b92fcbd",
+   "es": "artículo femenino plural (las)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "le"
+  },
+  {
+   "id": "376391710d",
+   "es": "los bolígrafos",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "le penne"
+  },
+  {
+   "id": "49bfb8998b",
+   "es": "rojo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "rosso"
+  },
+  {
+   "id": "a4bd1d3a69",
+   "es": "azul",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "blu"
+  },
+  {
+   "id": "85c0367a92",
+   "es": "El bolígrafo es azul.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "La penna è blu."
+  },
+  {
+   "id": "e07198ba05",
+   "es": "amarillo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "giallo"
+  },
+  {
+   "id": "f59e28f8bb",
+   "es": "negro",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "nero"
+  },
+  {
+   "id": "6b149aceb0",
+   "es": "La mochila es negra.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "Lo zaino è nero."
+  },
+  {
+   "id": "d599668f93",
+   "es": "blanco",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "bianco"
+  },
+  {
+   "id": "be238bee9e",
+   "es": "¿qué es?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "che cos'è?"
+  },
+  {
+   "id": "a875461764",
+   "es": "¿Qué es? Es una llave.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Che cos'è? È una chiave."
+  },
+  {
+   "id": "7c2606b144",
+   "es": "¿de qué color es?",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "di che colore è?"
+  },
+  {
+   "id": "1119c6001a",
+   "es": "¿De qué color es la mochila?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Di che colore è lo zaino?"
+  },
+  {
+   "id": "c57edce7c4",
+   "es": "Che cos'è?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "d7a2b7baf8",
+   "es": "Preguntar qué es algo y nombrar objetos con il y la.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f17e58b389",
+   "es": "Para preguntar qué es algo: che cos'è? Se responde con è + la cosa: è un libro, è la penna. Il va con la mayoría de las palabras masculinas y la con las femeninas.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2008f87d20",
+   "es": "¿Qué es? Es un libro.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Che cos'è? È un libro."
+  },
+  {
+   "id": "9063753635",
+   "es": "Preguntas qué es algo con che cos'è?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "7b92338f09",
+   "es": "Usas il con masculinos y la con femeninos.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "911100de00",
+   "es": "¿Qué significa «penna»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "94a4c88982",
+   "es": "Es el bolígrafo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "È la penna."
+  },
+  {
+   "id": "e7418eac55",
+   "es": "Penna es femenina (termina en -a): la penna.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la"
+  },
+  {
+   "id": "79fdad2a24",
+   "es": "Es el libro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "È il libro."
+  },
+  {
+   "id": "d183178fc1",
+   "es": "Libro es masculino y empieza con consonante: il libro.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "il"
+  },
+  {
+   "id": "42fd469741",
+   "es": "La llave",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "la chiave"
+  },
+  {
+   "id": "798e641ecd",
+   "es": "Chiave termina en -e, pero es femenina: la chiave.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la chiave"
+  },
+  {
+   "id": "d041b15ede",
+   "es": "¿Qué es? (Responde que es una llave.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Che cos'è? 🔑"
+  },
+  {
+   "id": "7ea4c8f804",
+   "es": "Lo zaino, l'orologio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "5eacab512c",
+   "es": "Usar lo y l'.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e0ef7e4c3b",
+   "es": "Lo va con las palabras masculinas que empiezan con s + consonante o con z: lo zaino. Delante de vocal, il y la se vuelven l': l'orologio, l'amica.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "c52c50307c",
+   "es": "La mochila está aquí.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Lo zaino è qui."
+  },
+  {
+   "id": "1203354548",
+   "es": "El reloj de Luca.",
+   "kinds": [
+    "example"
+   ],
+   "target": "L'orologio di Luca."
+  },
+  {
+   "id": "247b43e580",
+   "es": "Usas lo con las palabras que empiezan con z o s + consonante.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c69f680c72",
+   "es": "Usas l' ante vocal.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "e4c32503ee",
+   "es": "¿Qué significa «ombrello»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "34f2bdfd4b",
+   "es": "Es la mochila.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "È lo zaino."
+  },
+  {
+   "id": "b58404a792",
+   "es": "Zaino es masculino y empieza con z: lo zaino.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lo"
+  },
+  {
+   "id": "91c9fedd7d",
+   "es": "Es el reloj.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "È l' orologio."
+  },
+  {
+   "id": "cc736b61e4",
+   "es": "Orologio empieza con vocal: l'orologio.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "l'"
+  },
+  {
+   "id": "a93836c05e",
+   "es": "el cuaderno",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "il quaderno"
+  },
+  {
+   "id": "de0a24bf8d",
+   "es": "el paraguas",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "l'ombrello"
+  },
+  {
+   "id": "2f96c5cf82",
+   "es": "El cuaderno",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "il quaderno"
+  },
+  {
+   "id": "fc18488c06",
+   "es": "La mochila",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "lo zaino"
+  },
+  {
+   "id": "968f125848",
+   "es": "Zaino es masculino en italiano y empieza con z: lo zaino.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "lo zaino"
+  },
+  {
+   "id": "e027d601b1",
+   "es": "I, gli, le",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "08b3b9c1ec",
+   "es": "Nombrar objetos en plural.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "fddb4c5d9e",
+   "es": "En plural: il → i, lo y l' (masculinos) → gli, la y l' (femeninos) → le. Las palabras en -o pasan a -i, las en -a a -e y las en -e a -i: i libri, le penne, le chiavi.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "25789ce00d",
+   "es": "Tengo los libros.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ho i libri."
+  },
+  {
+   "id": "5bed48a04b",
+   "es": "Las llaves están aquí.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Le chiavi sono qui."
+  },
+  {
+   "id": "55fb09e740",
+   "es": "Pasas los artículos al plural: i, gli, le.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c33070aeb4",
+   "es": "Cambias la última letra de la palabra.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "493f6e15df",
+   "es": "Lo zaino → gli zaini.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gli"
+  },
+  {
+   "id": "c2ded46c0c",
+   "es": "los relojes",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "gli orologi"
+  },
+  {
+   "id": "4499e71a3c",
+   "es": "L'orologio es masculino: en plural, gli orologi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gli"
+  },
+  {
+   "id": "e8acab9178",
+   "es": "i libri",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "il libro"
+  },
+  {
+   "id": "1198cc6567",
+   "es": "le penne",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "la penna"
+  },
+  {
+   "id": "4e09377847",
+   "es": "gli zaini",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "lo zaino"
+  },
+  {
+   "id": "cc4838dae8",
+   "es": "le chiavi",
+   "kinds": [
+    "exercise.pair"
+   ],
+   "target": "la chiave"
+  },
+  {
+   "id": "d975a52609",
+   "es": "Tengo dos libros y tres bolígrafos.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho due libri e tre penne."
+  },
+  {
+   "id": "505b1c8fde",
+   "es": "Las llaves",
+   "kinds": [
+    "exercise.source",
+    "exercise.option"
+   ],
+   "target": "le chiavi"
+  },
+  {
+   "id": "c5d43f351b",
+   "es": "Chiave termina en -e: en plural es chiavi.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le chiavi"
+  },
+  {
+   "id": "93807e1761",
+   "es": "Los relojes",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "gli orologi"
+  },
+  {
+   "id": "5edcb410e7",
+   "es": "I colori",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9cab8dfc00",
+   "es": "Nombrar los colores.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "61055aee4c",
+   "es": "Los colores van después de la palabra y concuerdan como cualquier adjetivo: rosso con masculinos, rossa con femeninos. Blu no cambia nunca.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "5a51a30a50",
+   "es": "La mochila es roja.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Lo zaino è rosso."
+  },
+  {
+   "id": "4be3150bc4",
+   "es": "zaino es masculino",
+   "kinds": [
+    "example.note"
+   ],
+   "target": "Lo zaino è rosso."
+  },
+  {
+   "id": "7e7ee04910",
+   "es": "Nombras cinco colores.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1edf1416a1",
+   "es": "Sabes que blu no cambia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "5fd7091fc2",
+   "es": "¿Qué significa «nero»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "0023bdfa76",
+   "es": "¿Qué significa «bianco»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "7913a179fb",
+   "es": "Blanco",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "bianco"
+  },
+  {
+   "id": "a5de4d6bc8",
+   "es": "Di che colore è?",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "a9a9608172",
+   "es": "Preguntar y decir de qué color es algo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "4891516461",
+   "es": "Para preguntar el color: di che colore è? Ojo con la concordancia: el color sigue a la palabra italiana, aunque en español sea de otro género (lo zaino è nero, «la mochila es negra»).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "14ec6ca2ef",
+   "es": "La llave es amarilla.",
+   "kinds": [
+    "example"
+   ],
+   "target": "La chiave è gialla."
+  },
+  {
+   "id": "b7ae439ab1",
+   "es": "Preguntas de qué color es algo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "57d2c6d0ce",
+   "es": "Haces concordar el color con la palabra.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0f270a4f32",
+   "es": "¿Qué significa «di che colore è?»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "9769885606",
+   "es": "El bolígrafo es rojo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La penna è rossa."
+  },
+  {
+   "id": "b148410e2e",
+   "es": "Penna es femenina: rossa.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "rossa"
+  },
+  {
+   "id": "ad7ff1264e",
+   "es": "Zaino es masculino en italiano: nero.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "nero"
+  },
+  {
+   "id": "ee5ba75431",
+   "es": "La llave es blanca.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "La chiave è bianca."
+  },
+  {
+   "id": "709408c4c4",
+   "es": "Chiave termina en -e, pero es femenina: bianca.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "bianca"
+  },
+  {
+   "id": "9f46697fa9",
+   "es": "¿De qué color es la mochila? (Responde que es negra.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Di che colore è lo zaino? 🎒⚫"
+  }
+ ],
+ "stimuli": {}
+}

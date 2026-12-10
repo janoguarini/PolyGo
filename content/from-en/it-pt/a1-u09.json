@@ -1,0 +1,146 @@
+{
+  "unit": "a1-u09",
+  "strings": {
+    "a2304575e6": "Horas e dias",
+    "d2ef58cb0c": "Dizer e perguntar as horas, a que horas você faz algo e os dias da semana.",
+    "2ad8452b73": "Você consegue perguntar e dizer as horas (che ore sono? sono le otto), dizer a que horas faz algo (alle nove) e nomear os dias.",
+    "33eef57709": "Sono le… / è l’una / alle…",
+    "684d0092ea": "Para dizer as horas, usa-se sono le + número (sono le otto), menos com uma hora: è l'una. Para dizer a que horas algo acontece: alle + número (alle nove) e all'una. “E meia” é e mezza e “e quinze” é e un quarto (“e um quarto”).",
+    "664c906bbb": "Que horas são? São oito horas.",
+    "673c0785a8": "É uma e meia.",
+    "092bca3c07": "Trabalho às nove.",
+    "f2f527b438": "que horas são?",
+    "d07a61f284": "Desculpe, que horas são?",
+    "99946b120f": "são (+ hora)",
+    "3e77215b4c": "São oito horas.",
+    "d8dd23ebd1": "é uma hora",
+    "82a8a10e7c": "e meia",
+    "c16e55a0d1": "São três e meia.",
+    "3abcf14d13": "e quinze",
+    "513e2774a3": "São seis e quinze.",
+    "200651a8b2": "onze",
+    "5428923fb1": "São onze horas.",
+    "dfc34170bb": "doze",
+    "a798d76cbf": "São doze horas.",
+    "a7f1b51be5": "meio-dia",
+    "2863ca78f2": "Como ao meio-dia.",
+    "3d80da8002": "a que horas?",
+    "90e19ecbc4": "A que horas você trabalha?",
+    "ad932b8aeb": "às",
+    "b40f9b6bd6": "hoje",
+    "fe8094e67c": "Hoje é segunda-feira.",
+    "15e48e9dfa": "amanhã",
+    "ff87c6b08e": "Amanhã é sábado.",
+    "6020ac9750": "segunda-feira",
+    "bd539dd597": "terça-feira",
+    "4e3e5551f9": "Na terça-feira estudo italiano.",
+    "ba08108cd6": "quarta-feira",
+    "d7037d13cd": "Na quarta-feira trabalho em casa.",
+    "15b84102a7": "quinta-feira",
+    "d8e8ac6fec": "Na quinta-feira eu leio.",
+    "5b456b3ff1": "sexta-feira",
+    "2a82fc0d28": "Na sexta-feira à noite como uma pizza.",
+    "04bc66d1db": "sábado",
+    "7800630f3d": "domingo",
+    "41fcc43f33": "Aos domingos durmo muito.",
+    "cb37729cfa": "o fim de semana",
+    "6a244fcb47": "No fim de semana eu durmo.",
+    "a6c2fb4cf1": "Che ore sono?",
+    "d642d5fbad": "Perguntar e dizer as horas exatas.",
+    "7696f6523d": "Para perguntar as horas: che ore sono? A resposta é sono le + número, no plural, como em português: sono le otto (“são oito horas”). Uma hora é a exceção: è l'una (“é uma hora”).",
+    "79ae8f5fc9": "É uma hora.",
+    "769858b3ca": "Você pergunta as horas com che ore sono?",
+    "494305369b": "Você diz as horas com sono le… e è l'una.",
+    "3ab40fab78": "O que significa “che ore sono?”?",
+    "3f5aa38a63": "onde está?",
+    "7f2bb6b208": "São dez horas.",
+    "bd60418fa0": "Para as horas usa-se sono le (plural), menos com uma hora.",
+    "d0f35973f3": "Uma hora vai no singular: è l'una.",
+    "3fe3943091": "são sete horas",
+    "66f3297b9b": "são cinco horas",
+    "ffa62fcdd8": "são nove horas",
+    "286c70408a": "Que horas são? (Responda que são quatro horas.)",
+    "4cfda9e2b4": "E mezza, e un quarto",
+    "db94048b48": "Dizer as horas com minutos.",
+    "855245a007": "Como em português: “e meia” é e mezza. “E quinze” é e un quarto (literalmente “e um quarto”). Onze e doze são undici e dodici; às 12 horas também se diz mezzogiorno (“meio-dia”).",
+    "5939a091aa": "São onze e quinze.",
+    "a14a85e173": "Você diz “e meia” e “e quinze”.",
+    "8a8d3cf531": "Você conta até doze e diz meio-dia.",
+    "58ad7d1016": "O que significa “e mezza”?",
+    "e93526ca45": "O que significa “undici”?",
+    "15a83c03b2": "São seis e meia.",
+    "b434d83829": "São doze e quinze (“e um quarto”).",
+    "43a1111f33": "A che ora?",
+    "866fb37203": "Dizer a que horas você faz algo.",
+    "8b742675c0": "Para perguntar quando algo acontece: a che ora? A resposta é alle + número: alle nove (“às nove”). Com uma hora: all'una. E a mezzogiorno: “ao meio-dia”.",
+    "d7352e07b7": "Eu acordo às sete.",
+    "e432e27536": "Você pergunta a che ora…?",
+    "4f8d1325c9": "Você diz a que horas faz algo com alle.",
+    "3bbb254a31": "O que significa “alle”?",
+    "f724cd496c": "O que significa “a che ora?”?",
+    "e3726aef79": "onde?",
+    "97d506fdce": "A que horas você toma café da manhã?",
+    "91c4932b15": "A que horas você acorda? (Responda que às sete.)",
+    "8645328a09": "I giorni",
+    "cf027935a8": "Nomear os dias de segunda a sexta.",
+    "0de952bbd8": "Em italiano, os dias de segunda a sexta não têm “-feira”: terminam em -dì e levam acento: lunedì, martedì, mercoledì, giovedì, venerdì. Escrevem-se com letra minúscula. “Na segunda eu estudo” é simplesmente lunedì studio, sem artigo nem preposição.",
+    "bf04410fdf": "Você nomeia os dias de segunda a sexta.",
+    "691473b91d": "Você diz o que faz num dia, sem artigo.",
+    "86bb2b42a8": "O que significa “lunedì”?",
+    "38fec10614": "O que significa “giovedì”?",
+    "b35f987113": "Hoje é sexta-feira.",
+    "d682244c3f": "Na quinta-feira trabalho em casa.",
+    "dfca560d59": "Oggi, domani",
+    "5914f1453f": "Falar de hoje, amanhã e do fim de semana.",
+    "f115687f93": "Oggi é “hoje” e domani, “amanhã” (“de manhã” é la mattina). Sabato e domenica não levam acento. Com artigo, indicam costume: la domenica = “aos domingos”.",
+    "b3ceb452c1": "No fim de semana durmo muito.",
+    "ef923ed5e3": "Você diferencia domani e la mattina.",
+    "fffd8ab276": "Você fala do fim de semana.",
+    "95503e2eea": "O que significa “domani”?",
+    "8d40b23ccb": "Domani é “amanhã”, o dia seguinte; “de manhã” é la mattina.",
+    "057b1485f6": "O que significa “domenica”?",
+    "538700b509": "Hoje é sexta-feira e amanhã é sábado.",
+    "c31f15deaf": "Que dia é hoje? (Responda que hoje é domingo.)",
+    "72cc69faf8": "Amanhã é domingo."
+  },
+  "accepted": {
+    "che ore sono?": [
+      "que horas são"
+    ],
+    "sono le": [
+      "são as",
+      "são"
+    ],
+    "è l'una": [
+      "é uma",
+      "é a uma"
+    ],
+    "e un quarto": [
+      "e um quarto"
+    ],
+    "lunedì": [
+      "segunda"
+    ],
+    "martedì": [
+      "terça"
+    ],
+    "mercoledì": [
+      "quarta"
+    ],
+    "giovedì": [
+      "quinta"
+    ],
+    "venerdì": [
+      "sexta"
+    ],
+    "il fine settimana": [
+      "fim de semana",
+      "o final de semana",
+      "final de semana"
+    ],
+    "mezzogiorno": [
+      "meio dia"
+    ]
+  },
+  "notes": "Los días se pasaron al sistema brasileño (segunda-feira…sexta-feira) y se añadió en el intro que en italiano no hay «-feira». «Y cuarto» = «e quinze» (lo natural en Brasil), con «(“e um quarto”)» como pista en el ejercicio de traducir al italiano (b434d83829) para llegar a e un quarto y no a e quindici. «Mañana (el día siguiente)» = «amanhã»: en portugués no hay ambigüedad con «de manhã», así que se quitó la aclaración. «Perdón, ¿qué hora es?» (Scusa) = «Desculpe, que horas são?». «Son las» = «são (+ hora)»."
+}

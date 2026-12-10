@@ -51,6 +51,7 @@ import { FR_BANK_EN } from './fr/support-en';
 import { FR_BANK_PT } from './fr/support-pt';
 import { IT_BANK_EN } from './it/support-en';
 import { IT_BANK_FR } from './it/support-fr';
+import { IT_BANK_PT } from './it/support-pt';
 import { PT_BANK_EN } from './pt/support-en';
 import { PT_BANK_FR } from './pt/support-fr';
 import { ZH_BANK_EN } from './zh/support-en';
@@ -87,7 +88,7 @@ const EXTRA_SUPPORT: Record<RankedBankLanguage, Readonly<Record<string, BankSupp
   en: {},
   es: { fr: ES_BANK_FR, pt: ES_BANK_PT },
   fr: { en: FR_BANK_EN, pt: FR_BANK_PT },
-  it: { en: IT_BANK_EN, fr: IT_BANK_FR },
+  it: { en: IT_BANK_EN, fr: IT_BANK_FR, pt: IT_BANK_PT },
   pt: { en: PT_BANK_EN, fr: PT_BANK_FR },
   zh: { en: ZH_BANK_EN, fr: ZH_BANK_FR },
 };

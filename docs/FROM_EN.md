@@ -334,3 +334,23 @@ que fr-from-en) con la capa de apoyo traducida del **español** al portugués de
 - Visto en el francés desde español (en producción, sin tocar): A2 U6 (40d923776a) la respuesta dice
   «Ça te dit de aller au cinéma?» sin elisión (debería ser «d’aller»); A1 U11 «quiero» aceptado para
   *j’aime*; A1 U3/U4 «ella tiene» / «ella se llama» aceptados para *il a* / *il s’appelle*.
+
+### Italiano para lusófonos (it-from-pt)
+
+Estado (2026-12-09): **listo en local**, oculto. El italiano de siempre (desde español: el mismo origen
+que it-from-en) con la capa de apoyo traducida del **español** al portugués de Brasil.
+
+- Clave `it-pt`, espacio de ids `itp`; consignas generadas en portugués («Traduza para o italiano»).
+- Catálogo `content/from-en/catalog/it-pt/` (7.114 textos, idéntico al de it) y traducciones
+  `content/from-en/it-pt/`, según `content/from-en/BRIEF_IT_PT.md` (falsos amigos italiano–portugués,
+  tu = você, Lei = o senhor / a senhora).
+- Alta: `supabase/migrations/20270324120000_it_from_pt_course.sql` (prefijo itp, posición 26; requiere
+  20270323120000). Carga: `20270324120100_it_from_pt.sql` (40 unidades · 460 lecciones · 700 palabras ·
+  3.827 ejercicios, sin publicar). Publicación: `supabase/pending/20270324120200_publish_it_from_pt.sql`.
+- Ranked: `content/ranked-bank/it/support-pt.ts` (959 textos). `supabase/pending/20270324120300_ranked_bank_it_pt.sql`
+  es el banco entero (incluye el portugués del español y del francés).
+- App: `it-from-pt` oculto en shared/courses.ts (posición 26); escritura en
+  `content/from-en/generated/writing-it-pt.ts` (36 tareas).
+- Visto en el italiano desde español (en producción, sin tocar): A2 U10 «la veo» / «lo llamo» aceptados
+  con el género cambiado; B1 U11 la cita («non ci parliamo») no coincide con el estímulo; A1 U6
+  nel/nella frente a «in cucina».

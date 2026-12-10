@@ -1,0 +1,1824 @@
+{
+ "unit": "b1-u04",
+ "level": "B1",
+ "titleTarget": "Progetti e obiettivi",
+ "strings": [
+  {
+   "id": "c9477fafae",
+   "es": "Planes y metas",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Progetti e obiettivi"
+  },
+  {
+   "id": "3b31f84b0f",
+   "es": "Habla de tus metas con el futuro (avrò, potrò, dovrò, saprò, vivrò), di qué harás cuando algo pase (quando avrò tempo…, quando avrò finito…) y para cuándo (entro, tra).",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "953a4c1831",
+   "es": "Puedes hablar de tus metas y planes a futuro, decir qué harás cuando algo pase y para cuándo.",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "a55ac502a7",
+   "es": "Futuro semplice (avrò, potrò, dovrò) · quando / appena + futuro · entro",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "c8c46bbb05",
+   "es": "El futuro semplice se forma con las terminaciones -ò, -ai, -à, -emo, -ete, -anno sobre el infinitivo: lavorare → lavorerò (la a de -are pasa a e), scrivere → scriverò, finire → finirò. Varios verbos muy frecuentes pierden la vocal: avere → avrò, potere → potrò, dovere → dovrò, sapere → saprò, vivere → vivrò, andare → andrò; y otros cambian más: essere → sarò, fare → farò, venire → verrò. La gran diferencia con el español está después de quando y appena: si hablas del futuro, el italiano usa el futuro, nunca el subjuntivo. Quando avrò tempo, ti chiamerò = «cuando tenga tiempo, te llamaré»; appena arriverò, ti scrivo = «en cuanto llegue…». Si una acción termina antes que la otra, se usa el futuro anteriore (avrò / sarò + participio): quando avrò finito l’università, cercherò lavoro (cuando haya terminado…). En la conversación también se oye el presente (quando finisco, ti chiamo). Para los plazos: entro + fecha = «para, a más tardar» (entro venerdì, entro marzo) y tra + tiempo = «dentro de» (tra due anni). Para las intenciones: spero di + infinitivo (espero + infinitivo, mismo sujeto), ho intenzione di (tengo la intención de) y riuscire a (lograr).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "72c7529808",
+   "es": "Cuando tenga tiempo, iré a Trieste.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quando avrò tempo, verrò a Trieste."
+  },
+  {
+   "id": "6a7eb168d3",
+   "es": "Para marzo tendré que encontrar un apartamento.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Entro marzo dovrò trovare un appartamento."
+  },
+  {
+   "id": "9ef7c5e7c9",
+   "es": "Espero lograr ahorrar.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Spero di riuscire a risparmiare."
+  },
+  {
+   "id": "dfe62c1beb",
+   "es": "objetivo",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "obiettivo"
+  },
+  {
+   "id": "169b346e36",
+   "es": "el objetivo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "obiettivo"
+  },
+  {
+   "id": "09911dc85c",
+   "es": "Mi objetivo es hablar bien italiano.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il mio obiettivo è parlare bene l’italiano."
+  },
+  {
+   "id": "b28ad89a06",
+   "es": "proyecto",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "progetto"
+  },
+  {
+   "id": "64879f7d6b",
+   "es": "plan",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "progetto"
+  },
+  {
+   "id": "7618aba3c4",
+   "es": "el proyecto",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "progetto"
+  },
+  {
+   "id": "a64c09d0b5",
+   "es": "Tenemos un nuevo proyecto en el trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Abbiamo un nuovo progetto al lavoro."
+  },
+  {
+   "id": "ed7cb60185",
+   "es": "lograr",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "riuscire a"
+  },
+  {
+   "id": "17cd4391c8",
+   "es": "conseguir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "riuscire a"
+  },
+  {
+   "id": "e990710bfd",
+   "es": "No logro dormir.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Non riesco a dormire."
+  },
+  {
+   "id": "38039a4821",
+   "es": "ahorrar",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "risparmiare"
+  },
+  {
+   "id": "9863f64a2e",
+   "es": "Quiero ahorrar para un viaje.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voglio risparmiare per un viaggio."
+  },
+  {
+   "id": "601fd3a9f7",
+   "es": "mudarse",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "trasferirsi"
+  },
+  {
+   "id": "a144227080",
+   "es": "mudarse (de ciudad)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "trasferirsi"
+  },
+  {
+   "id": "2e8f1ea117",
+   "es": "irse a vivir",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "trasferirsi"
+  },
+  {
+   "id": "6901ba4b71",
+   "es": "Es difícil mudarse a otro país.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È difficile trasferirsi in un altro paese."
+  },
+  {
+   "id": "7c0b96d730",
+   "es": "tendré",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "avrò"
+  },
+  {
+   "id": "565b48b068",
+   "es": "En diciembre tendré más tiempo.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "A dicembre avrò più tempo."
+  },
+  {
+   "id": "113cab4032",
+   "es": "podré",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "potrò"
+  },
+  {
+   "id": "b2c66a142d",
+   "es": "Mañana podré ir a la fiesta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Domani potrò venire alla festa."
+  },
+  {
+   "id": "fc5947444b",
+   "es": "tendré que",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "dovrò"
+  },
+  {
+   "id": "8aee483163",
+   "es": "deberé",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dovrò"
+  },
+  {
+   "id": "9614115eca",
+   "es": "El sábado tendré que trabajar.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Sabato dovrò lavorare."
+  },
+  {
+   "id": "aed78b0d9f",
+   "es": "sabré",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "saprò"
+  },
+  {
+   "id": "7cec566d37",
+   "es": "Mañana sabré el resultado.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Domani saprò il risultato."
+  },
+  {
+   "id": "880f331201",
+   "es": "viviré",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "vivrò"
+  },
+  {
+   "id": "ee3aac2a3b",
+   "es": "Algún día viviré junto al mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Un giorno vivrò al mare."
+  },
+  {
+   "id": "6660245071",
+   "es": "cuando haya terminado",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "quando avrò finito"
+  },
+  {
+   "id": "4db3df82cb",
+   "es": "cuando termine",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quando avrò finito"
+  },
+  {
+   "id": "2423fd7892",
+   "es": "cuando haya acabado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "quando avrò finito"
+  },
+  {
+   "id": "be6b1b48c7",
+   "es": "Cuando haya terminado, te llamaré.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Quando avrò finito, ti chiamerò."
+  },
+  {
+   "id": "969bf76a32",
+   "es": "para (antes de)",
+   "kinds": [
+    "word.translation",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "entro"
+  },
+  {
+   "id": "39cadd0192",
+   "es": "a más tardar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "entro"
+  },
+  {
+   "id": "a22b00e31c",
+   "es": "antes de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "entro"
+  },
+  {
+   "id": "562440f815",
+   "es": "Tengo que terminar el proyecto para el viernes.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Devo finire il progetto entro venerdì."
+  },
+  {
+   "id": "6cd31dec38",
+   "es": "algún día",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "un giorno"
+  },
+  {
+   "id": "24cb13b4af",
+   "es": "Algún día iré a Japón.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Un giorno andrò in Giappone."
+  },
+  {
+   "id": "b06b2843e7",
+   "es": "en el futuro",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "in futuro"
+  },
+  {
+   "id": "8cf32e9045",
+   "es": "más adelante",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "in futuro"
+  },
+  {
+   "id": "b861bdb861",
+   "es": "En el futuro quisiera vivir en el campo.",
+   "kinds": [
+    "word.example",
+    "exercise.translation"
+   ],
+   "target": "In futuro vorrei vivere in campagna."
+  },
+  {
+   "id": "1be8c55e6c",
+   "es": "espero (+ infinitivo)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "spero di"
+  },
+  {
+   "id": "3598d84366",
+   "es": "espero",
+   "kinds": [
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "spero di"
+  },
+  {
+   "id": "2d119ff40c",
+   "es": "Espero encontrar un buen trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Spero di trovare un buon lavoro."
+  },
+  {
+   "id": "49fbbc4d7c",
+   "es": "tengo la intención de",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ho intenzione di"
+  },
+  {
+   "id": "9ff87eb5d4",
+   "es": "pienso",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ho intenzione di"
+  },
+  {
+   "id": "ece6041fdc",
+   "es": "tengo intención de",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ho intenzione di"
+  },
+  {
+   "id": "809a70e67b",
+   "es": "Tengo la intención de estudiar medicina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho intenzione di studiare medicina."
+  },
+  {
+   "id": "2431553b0c",
+   "es": "cambiar de vida",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cambiare vita"
+  },
+  {
+   "id": "f18320758d",
+   "es": "Quiero cambiar de vida y vivir junto al mar.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Voglio cambiare vita e vivere al mare."
+  },
+  {
+   "id": "ae8fc25c2e",
+   "es": "Obiettivi e progetti",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ce6654380d",
+   "es": "Hablar de tus metas y de lo que esperas hacer algún día.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8e7d470ff0",
+   "es": "Para hablar de metas: l’obiettivo (el objetivo; ojo, con una sola b y doble t) y il progetto (el proyecto). Spero di + infinitivo es «espero + infinitivo» cuando el sujeto es el mismo: spero di trovare lavoro (espero encontrar trabajo). Un giorno es «algún día» e in futuro, «en el futuro». Repasa el futuro que ya conoces (andrò, farò, sarà, verrò): los verbos en -are cambian la a por e (lavorare → lavorerò) y los otros conservan la vocal del infinitivo (scrivere → scriverò).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ac4d4ecb68",
+   "es": "Hablas de tus metas con il mio obiettivo è… y spero di + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "0b23815e49",
+   "es": "Sitúas tus planes con un giorno e in futuro.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "132f7566db",
+   "es": "¿Qué significa «obiettivo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "c58bf55b8d",
+   "es": "objeto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9ea4c003f1",
+   "es": "opinión",
+   "kinds": [
+    "exercise.option",
+    "word.translation",
+    "exercise.pair"
+   ]
+  },
+  {
+   "id": "27b8f47709",
+   "es": "Espero encontrar un trabajo en Milán.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Spero di trovare un lavoro a Milano."
+  },
+  {
+   "id": "e472a1e127",
+   "es": "Sperare + infinitivo lleva di: spero di trovare. Spero che va con otro sujeto y otro tiempo (U5).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "di"
+  },
+  {
+   "id": "504b795926",
+   "es": "Un giorno = algún día. Una volta es «una vez» o «antes».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "giorno"
+  },
+  {
+   "id": "5ff7220be2",
+   "es": "In futuro, sin artículo, es «en el futuro».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "futuro"
+  },
+  {
+   "id": "2313c4388c",
+   "es": "Giorgia, una chica de Bologna, publica sus planes para los próximos años.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u4-sogni"
+  },
+  {
+   "id": "e6c8c87f83",
+   "es": "¿Cuál es el objetivo más grande de Giorgia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u4-sogni"
+  },
+  {
+   "id": "0037219364",
+   "es": "Abrir un pequeño restaurante en Bolonia",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u4-sogni"
+  },
+  {
+   "id": "fa59d092be",
+   "es": "Trabajar en una trattoria toda la vida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "25328ad26c",
+   "es": "Ser profesora de cocina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "069f13e9d0",
+   "es": "Vivir en el extranjero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2b814ab348",
+   "es": "Giorgia escribe: «Il mio obiettivo più grande è aprire un piccolo ristorante a Bologna».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u4-sogni"
+  },
+  {
+   "id": "23c4cf17c0",
+   "es": "¿Qué hará primero Giorgia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u4-sogni"
+  },
+  {
+   "id": "d884df9fa4",
+   "es": "Un curso de cocina y trabajará como cocinera en una trattoria",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u4-sogni"
+  },
+  {
+   "id": "c7d97848e1",
+   "es": "Escribirá un libro de recetas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7945cc0eff",
+   "es": "Abrirá el restaurante enseguida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f5d4d65ccd",
+   "es": "Estudiará en la universidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5ccf06d712",
+   "es": "Giorgia cuenta: «Prima farò un corso di cucina e lavorerò come cuoca in una trattoria».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u4-sogni"
+  },
+  {
+   "id": "7bafd77bf5",
+   "es": "Espero encontrar un trabajo en Italia.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Spero di trovare un lavoro in Italia."
+  },
+  {
+   "id": "ff36da0c2c",
+   "es": "Responde con «Il mio obiettivo è…» + infinitivo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Qual è il tuo obiettivo più grande?"
+  },
+  {
+   "id": "6a70da1d7d",
+   "es": "Avrò, potrò, dovrò",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "74209865fb",
+   "es": "Usar los futuros irregulares más frecuentes para hablar de tus planes.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "6b32cd2e89",
+   "es": "Algunos verbos muy frecuentes pierden la vocal en el futuro: avere → avrò, potere → potrò, dovere → dovrò, sapere → saprò, vivere → vivrò (como andare → andrò). Las terminaciones son las de siempre: avrò, avrai, avrà, avremo, avrete, avranno. Dovrò es «tendré que» y saprò, «sabré»; sapere + infinitivo es «saber hacer algo»: saprò parlare tedesco. Ojo con la tilde: avrò lleva acento escrito en la o final, como todas las formas de yo en el futuro.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2766af12ac",
+   "es": "Usas los futuros irregulares avrò, potrò, dovrò, saprò y vivrò.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "6598f85c1b",
+   "es": "Dices lo que tendrás que hacer con dovrò y lo que sabrás hacer con saprò + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2941e36283",
+   "es": "¿Qué significa «dovrò»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a531348a53",
+   "es": "debería",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5bbe19429c",
+   "es": "tuve que",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fef9ff9f74",
+   "es": "Dentro de un año sabré hablar bien alemán.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Tra un anno saprò parlare bene il tedesco."
+  },
+  {
+   "id": "d349c35445",
+   "es": "Saber hacer algo es sapere + infinitivo: saprò parlare (sabré hablar). Potrò es «podré».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "saprò"
+  },
+  {
+   "id": "fe778a5d4c",
+   "es": "Mañana tendré que trabajar hasta las ocho.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Domani dovrò lavorare fino alle otto."
+  },
+  {
+   "id": "6ad48db5d3",
+   "es": "Tendré que = dovrò (futuro). Dovrei es «debería» y dovresti, «deberías».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dovrò"
+  },
+  {
+   "id": "e145b5df5b",
+   "es": "Con el nuevo sueldo podré comprar un auto.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Con il nuovo stipendio potrò comprare una macchina."
+  },
+  {
+   "id": "533b0566da",
+   "es": "Podré = potrò: futuro de potere sin la e del infinitivo. Potrei es «podría».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "potrò"
+  },
+  {
+   "id": "356c44e3dd",
+   "es": "Tommaso escribe sus propósitos para el año nuevo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u4-propositi"
+  },
+  {
+   "id": "f729cd6e41",
+   "es": "¿Por qué Tommaso ya no tendrá que trabajar los sábados?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u4-propositi"
+  },
+  {
+   "id": "8ab64c4784",
+   "es": "Porque tendrá un horario nuevo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u4-propositi"
+  },
+  {
+   "id": "f79e3d5831",
+   "es": "Porque va a renunciar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d3b8ec6a92",
+   "es": "Porque se va a mudar a Japón",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6c1d19ed65",
+   "es": "Porque irá al gimnasio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7d7a766c09",
+   "es": "Tommaso escribe: «Non dovrò più lavorare il sabato, perché avrò un nuovo orario».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u4-propositi"
+  },
+  {
+   "id": "d05e0c9ff0",
+   "es": "¿Qué podrá hacer Tommaso con el sueldo nuevo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u4-propositi"
+  },
+  {
+   "id": "4a0aae3bf8",
+   "es": "Un lindo viaje a Japón",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u4-propositi"
+  },
+  {
+   "id": "0461a299af",
+   "es": "Comprar un auto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c2f20f8ec7",
+   "es": "Vivir con sus padres",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43f274ba5d",
+   "es": "Un curso de alemán en Múnich",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "38587d93ad",
+   "es": "Escribe: «Con lo stipendio nuovo potrò fare un bel viaggio in Giappone».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u4-propositi"
+  },
+  {
+   "id": "20761398e2",
+   "es": "El año que viene viviré en Roma.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "L’anno prossimo vivrò a Roma."
+  },
+  {
+   "id": "8fd95602f4",
+   "es": "Responde con «Tra un anno saprò…» + infinitivo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa saprai fare tra un anno?"
+  },
+  {
+   "id": "21e4158638",
+   "es": "Quando avrò tempo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ef44bf84cb",
+   "es": "Decir qué harás cuando algo pase y para cuándo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "f318436624",
+   "es": "Una gran diferencia con el español: después de quando y appena, si hablas del futuro, el italiano usa el futuro y no el subjuntivo. Quando avrò tempo, ti chiamerò = «cuando tenga tiempo, te llamaré»; appena arriverò, ti scriverò = «en cuanto llegue, te escribiré». Si una acción termina antes que la otra, se usa el futuro anteriore (avrò o sarò + participio): quando avrò finito l’università, cercherò lavoro (cuando haya terminado la universidad…). Entro + fecha es «para, a más tardar»: entro venerdì. Tra + tiempo (repaso) es «dentro de»: tra due settimane.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "baf2780018",
+   "es": "Cuando tenga tiempo, te llamaré.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quando avrò tempo, ti chiamerò."
+  },
+  {
+   "id": "56676178c6",
+   "es": "Usas el futuro después de quando y appena: quando avrò tempo…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9322b49556",
+   "es": "Pones plazos con entro (entro venerdì) y dices quando avrò finito.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2be81fca9d",
+   "es": "¿Qué significa «entro»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "5239d9e7ad",
+   "es": "entre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fc082fd149",
+   "es": "después de",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0850da3684",
+   "es": "Entro venerdì = para el viernes, a más tardar. «Dentro de dos días» es tra due giorni.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "entro"
+  },
+  {
+   "id": "80eb32ec6d",
+   "es": "Cuando tenga tiempo, iré al mar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando avrò tempo, andrò al mare."
+  },
+  {
+   "id": "8858df0a99",
+   "es": "Después de quando, para el futuro, el italiano usa el futuro: quando avrò tempo. En español, en cambio, va el subjuntivo (cuando tenga).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "avrò"
+  },
+  {
+   "id": "9def128a4d",
+   "es": "Tengo que mandar el proyecto para el viernes.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Devo mandare il progetto entro venerdì."
+  },
+  {
+   "id": "110b7cd381",
+   "es": "Entro + fecha = para, a más tardar. Tra va con una cantidad de tiempo (tra due giorni) y fa mira al pasado.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "entro"
+  },
+  {
+   "id": "33bf34454c",
+   "es": "Cuando haya terminado la universidad, buscaré trabajo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando avrò finito l’università, cercherò lavoro."
+  },
+  {
+   "id": "c3f1351987",
+   "es": "El futuro anteriore es avrò + participio: avrò finito (habré terminado / haya terminado).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "finito"
+  },
+  {
+   "id": "632331f670",
+   "es": "En un liceo de Verona, la orientadora Elena habla con Matteo, que termina la escuela.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u4-orientamento"
+  },
+  {
+   "id": "f474aa267f",
+   "es": "¿Qué tendrá que hacer Matteo antes del final de septiembre?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u4-orientamento"
+  },
+  {
+   "id": "0d5f1c49d3",
+   "es": "Un examen de ingreso (un test)",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u4-orientamento"
+  },
+  {
+   "id": "47e09ba91b",
+   "es": "La maturità",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "37b31963c3",
+   "es": "Un viaje a Padua",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e69bac0e86",
+   "es": "Una entrevista en un hospital",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0458724984",
+   "es": "Elena le dice: «Prima dovrai fare un test, entro la fine di settembre».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u4-orientamento"
+  },
+  {
+   "id": "3466cc233b",
+   "es": "¿Qué quiere hacer Matteo cuando haya terminado la universidad?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u4-orientamento"
+  },
+  {
+   "id": "db3ad4d6c2",
+   "es": "Trabajar en un hospital grande",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u4-orientamento"
+  },
+  {
+   "id": "fb806c2e6c",
+   "es": "Abrir una farmacia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f52257d8b1",
+   "es": "Trabajar en el bar de su tío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6f7929b3f6",
+   "es": "Dar clases en la universidad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "43d37040f2",
+   "es": "Matteo dice: «Quando avrò finito l’università, vorrei lavorare in un ospedale grande».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u4-orientamento"
+  },
+  {
+   "id": "154650712f",
+   "es": "¿Qué sabrá hacer Tommaso en diciembre?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u4-propositi"
+  },
+  {
+   "id": "d9129c7870",
+   "es": "Hablar alemán con sus colegas de Múnich",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u4-propositi"
+  },
+  {
+   "id": "0cce930f99",
+   "es": "Cocinar platos japoneses",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c6090f3f9",
+   "es": "Nadar muy bien",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9748131fad",
+   "es": "Hablar japonés",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b2a62fa517",
+   "es": "Tommaso escribe: «Studierò il tedesco ogni sera: a dicembre saprò parlare con i miei colleghi di Monaco».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u4-propositi"
+  },
+  {
+   "id": "84191ae268",
+   "es": "Cuando tenga dinero, viajaré a Sicilia.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Quando avrò soldi, viaggerò in Sicilia."
+  },
+  {
+   "id": "6ae2aa8bfe",
+   "es": "Responde con «Quando avrò tempo…» + futuro.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa farai quando avrai tempo?"
+  },
+  {
+   "id": "de4ccca284",
+   "es": "Cambiare vita",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "42a4a5b556",
+   "es": "Hablar de grandes cambios: mudarte, ahorrar y lograr lo que quieres.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5db6e25b07",
+   "es": "Trasferirsi es «mudarse» a otra ciudad o país; es reflexivo y va con essere: mi sono trasferito a Trieste (para cambiar de casa en la misma ciudad se dice cambiare casa o traslocare). Riuscire a + infinitivo es «lograr, conseguir»: non riesco a dormire (no logro dormir); en futuro, riuscirò. Risparmiare es «ahorrar» (dinero o tiempo). Ho intenzione di + infinitivo es «tengo la intención de, pienso»: ho intenzione di cambiare vita. Ojo: cambiare vita va sin artículo y sin «de».",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "e73aaa3e0a",
+   "es": "El año que viene me mudaré a Trieste.",
+   "kinds": [
+    "example"
+   ],
+   "target": "L’anno prossimo mi trasferirò a Trieste."
+  },
+  {
+   "id": "d5091ff5da",
+   "es": "Tengo la intención de ahorrar para un viaje.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ho intenzione di risparmiare per un viaggio."
+  },
+  {
+   "id": "c6e9dac6b0",
+   "es": "Hablas de cambios con trasferirsi, cambiare vita y ho intenzione di.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3ecf5833fc",
+   "es": "Dices qué logras con riuscire a y cuánto ahorras con risparmiare.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "842c2fe2ec",
+   "es": "¿Qué significa «trasferirsi»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "ff10792533",
+   "es": "transferir dinero",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e702f3b939",
+   "es": "quedarse",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "68a889e06e",
+   "es": "No logro dormir: mañana tengo un examen.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Non riesco a dormire: domani ho un esame."
+  },
+  {
+   "id": "c01ecc81a5",
+   "es": "Riuscire es irregular en el presente: (io) riesco, (tu) riesci. Non riesco a dormire = no logro dormir.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "riesco"
+  },
+  {
+   "id": "9ddcf8f702",
+   "es": "Tengo la intención de cambiar de trabajo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho intenzione di cambiare lavoro."
+  },
+  {
+   "id": "fe7749405f",
+   "es": "Avere intenzione di + infinitivo = tener la intención de.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "intenzione"
+  },
+  {
+   "id": "d870b4e7bc",
+   "es": "Cada mes ahorro cien euros para las vacaciones.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ogni mese risparmio cento euro per le vacanze."
+  },
+  {
+   "id": "98e05e63f7",
+   "es": "Con yo, el presente de risparmiare es risparmio. Risparmiamo es «ahorramos».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "risparmio"
+  },
+  {
+   "id": "3a7e8911f1",
+   "es": "En Firenze, Sara le cuenta una novedad a su pareja, Paolo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.b1-u4-trasloco"
+  },
+  {
+   "id": "f1a3599021",
+   "es": "¿Por qué Sara y Paolo se van a mudar a Trieste?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u4-trasloco"
+  },
+  {
+   "id": "7096e30ab3",
+   "es": "Porque a Sara le dieron un puesto en una escuela de Trieste",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u4-trasloco"
+  },
+  {
+   "id": "b855285479",
+   "es": "Porque a Paolo le ofrecieron un trabajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "077d4bc211",
+   "es": "Porque la familia de Sara vive allí",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e75fd29d46",
+   "es": "Porque en Florencia perdieron el apartamento",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55e4879e0b",
+   "es": "Sara dice: «ho parlato con la scuola di Trieste: mi danno il posto!… Sì, ho intenzione di accettare».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u4-trasloco"
+  },
+  {
+   "id": "d30b23ef14",
+   "es": "¿Qué tienen que hacer antes de marzo?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u4-trasloco"
+  },
+  {
+   "id": "0af6a694b9",
+   "es": "Encontrar un apartamento",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u4-trasloco"
+  },
+  {
+   "id": "79e219f1ba",
+   "es": "Comprar un barco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a88de0b06",
+   "es": "Vender el auto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fb804cde18",
+   "es": "Aprender a nadar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9977fa105c",
+   "es": "Paolo dice: «dovremo trovare un appartamento entro marzo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u4-trasloco"
+  },
+  {
+   "id": "63691e0ecc",
+   "es": "Tengo la intención de mudarme a Italia.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ho intenzione di trasferirmi in Italia."
+  },
+  {
+   "id": "01675ad8a3",
+   "es": "Responde con «Sì, riesco a risparmiare…» o «No, non riesco…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Riesci a risparmiare ogni mese?"
+  },
+  {
+   "id": "0c97ef2881",
+   "es": "Tra cinque anni",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ef664a5e23",
+   "es": "Contar cómo imaginas tu vida en unos años combinando todo lo de la unidad.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "8dcd012f2b",
+   "es": "Para hablar de tu vida dentro de unos años, combina todo: tra cinque anni (dentro de cinco años) + futuro (vivrò, avrò, potrò), quando + futuro para las condiciones (quando avrò finito gli studi…), spero di y ho intenzione di para lo que deseas y planeas, riuscire a para lo que quieres lograr. Un giorno y in futuro sirven para lo más lejano.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "68113bc8bf",
+   "es": "Dentro de cinco años viviré en otra ciudad.",
+   "kinds": [
+    "example",
+    "exercise.source"
+   ],
+   "target": "Tra cinque anni vivrò in un’altra città."
+  },
+  {
+   "id": "371010727a",
+   "es": "Cuando haya terminado los estudios, cambiaré de vida.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Quando avrò finito gli studi, cambierò vita."
+  },
+  {
+   "id": "cfaccd6d4f",
+   "es": "Combinas tra + tiempo, el futuro y quando + futuro para hablar de tu vida.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bdd927449b",
+   "es": "Puedes contar tus metas y lo que harás para lograrlas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3f149799a6",
+   "es": "Algún día me iré a vivir al campo.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Un giorno andrò a vivere in campagna."
+  },
+  {
+   "id": "a7914ea405",
+   "es": "Un giorno mira al futuro: andrò (iré). Andavo es «iba».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "andrò"
+  },
+  {
+   "id": "b8b1127138",
+   "es": "Cuando viva en Italia, hablaré italiano todos los días.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Quando vivrò in Italia, parlerò italiano ogni giorno."
+  },
+  {
+   "id": "a2937925c7",
+   "es": "Después de quando, para el futuro, va el futuro: quando vivrò (en español, cuando viva).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "vivrò"
+  },
+  {
+   "id": "3c2270507a",
+   "es": "Algún día lograré cumplir mi sueño.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Un giorno riuscirò a realizzare il mio sogno."
+  },
+  {
+   "id": "cf71cf99e3",
+   "es": "¿Qué le gustaría hacer en el futuro a Giorgia, además del restaurante?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u4-sogni"
+  },
+  {
+   "id": "cd559af829",
+   "es": "Escribir un libro de recetas",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u4-sogni"
+  },
+  {
+   "id": "db1bdfb42a",
+   "es": "Abrir una escuela de cocina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "623d6be858",
+   "es": "Mudarse a otra ciudad",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7abc29bcbe",
+   "es": "Trabajar en un hotel",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e95f9d2e78",
+   "es": "Giorgia escribe: «In futuro mi piacerebbe anche scrivere un libro di ricette».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u4-sogni"
+  },
+  {
+   "id": "a0875e9c1d",
+   "es": "¿Qué hará Matteo este verano?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u4-orientamento"
+  },
+  {
+   "id": "102772ab9f",
+   "es": "Trabajará en el bar de su tío para tener dinero",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u4-orientamento"
+  },
+  {
+   "id": "4feadc7ab5",
+   "es": "Irá de vacaciones al mar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "29b8d3bbca",
+   "es": "Hará un curso de medicina",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "23b8fd77be",
+   "es": "Viajará a Padua",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "33a13a1647",
+   "es": "Matteo dice: «Lavorerò al bar di mio zio. Così avrò un po’ di soldi per Padova».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u4-orientamento"
+  },
+  {
+   "id": "58ad0f8824",
+   "es": "¿Por qué Sara cree que podrán ahorrar en Trieste?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.b1-u4-trasloco"
+  },
+  {
+   "id": "354ea49536",
+   "es": "Porque los alquileres son más bajos que en Florencia",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.b1-u4-trasloco"
+  },
+  {
+   "id": "02580fc055",
+   "es": "Porque Paolo tendrá un sueldo más alto",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "519539bf24",
+   "es": "Porque vivirán con la familia de Sara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "767e9a3346",
+   "es": "Porque venderán el barco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7102d4986d",
+   "es": "Sara dice: «A Trieste gli affitti sono più bassi che a Firenze. Riusciremo a risparmiare».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.b1-u4-trasloco"
+  },
+  {
+   "id": "c514949c26",
+   "es": "Responde con «Tra dieci anni vivrò…».",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Dove vivrai tra dieci anni?"
+  },
+  {
+   "id": "45e465db5d",
+   "es": "Tus metas",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "0ef64158c1",
+   "es": "Escribe sobre una meta importante para ti (real o inventada). Di qué harás para lograrla con el futuro (avrò, dovrò, potrò…), qué harás cuando algo pase (quando avrò…) y para cuándo (tra due anni, entro dicembre, un giorno…).",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "da4ce65d04",
+   "es": "Usas el futuro (avrò, dovrò, potrò, vivrò…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b93dc31870",
+   "es": "Dices qué harás cuando algo pase (quando avrò…, appena…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "0a754e6d1f",
+   "es": "Dices cuándo (tra due anni, entro…, un giorno, in futuro)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "d215d9cf2f",
+   "es": "Uso el futuro (avrò, dovrò, potrò, vivrò) para mis planes.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "b6b4d37fd4",
+   "es": "Después de quando uso el futuro, no el presente: quando avrò…",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "a75f2a79b5",
+   "es": "Digo para cuándo: tra due anni, entro…, un giorno.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "bcc742b66a",
+   "es": "Texto libre: tu vida dentro de diez años",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "06bb6df5f4",
+   "es": "Imagina tu vida dentro de diez años: dónde vivirás, qué harás, con quién estarás y qué será distinto. Di qué harás cuando pasen ciertas cosas. No hay respuesta correcta: compara tu texto con el modelo y revisa la lista.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "eb161d80fe",
+   "es": "Pista: usa el futuro (avrò, vivrò, potrò…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "144b99cd00",
+   "es": "Pista: di qué harás cuando algo pase (quando avrò…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b92c14cb66",
+   "es": "Pista: di cuándo (tra dieci anni, un giorno, in futuro)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "ee43255f7d",
+   "es": "Pista: unas 80 palabras",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "b89b1e9824",
+   "es": "Uso el futuro para mis planes (vivrò, avrò, potrò, andrò).",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "00bc438be6",
+   "es": "Después de quando uso el futuro: quando avrò tempo…",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "7afd9a5d06",
+   "es": "Digo cuándo y cómo será mi vida: tra dieci anni, un giorno.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.b1-u4-sogni": {
+   "setting": "Giorgia, una chica de Bologna, publica sus planes para los próximos años.",
+   "lines": [
+    "Oggi ho venticinque anni e ho tanti progetti.",
+    "Il mio obiettivo più grande è aprire un piccolo ristorante a Bologna.",
+    "Prima farò un corso di cucina e lavorerò come cuoca in una trattoria.",
+    "Spero di imparare tanto e di conoscere persone nuove.",
+    "In futuro mi piacerebbe anche scrivere un libro di ricette.",
+    "Un giorno, chissà, sarà il ristorante più famoso della città!"
+   ]
+  },
+  "it.stim.b1-u4-propositi": {
+   "setting": "Tommaso escribe sus propósitos para el año nuevo.",
+   "lines": [
+    "Il nuovo anno sarà diverso! Ecco i miei propositi.",
+    "Andrò in palestra tre volte a settimana.",
+    "Studierò il tedesco ogni sera: a dicembre saprò parlare con i miei colleghi di Monaco.",
+    "Non dovrò più lavorare il sabato, perché avrò un nuovo orario.",
+    "Con lo stipendio nuovo potrò fare un bel viaggio in Giappone.",
+    "E vivrò da solo per la prima volta!"
+   ]
+  },
+  "it.stim.b1-u4-orientamento": {
+   "setting": "En un liceo de Verona, la orientadora Elena habla con Matteo, que termina la escuela.",
+   "lines": [
+    "Elena: Allora, Matteo, a giugno avrai la maturità. Hai già un’idea per il futuro?",
+    "Matteo: Sì, vorrei studiare medicina a Padova, ma ho un po’ di paura.",
+    "Elena: È normale. Prima dovrai fare un test, entro la fine di settembre.",
+    "Matteo: E se va male?",
+    "Elena: Quando avrai i risultati, sceglieremo insieme un’altra strada.",
+    "Matteo: Va bene. Quando avrò finito l’università, vorrei lavorare in un ospedale grande.",
+    "Elena: Ottimo obiettivo! E questa estate cosa farai?",
+    "Matteo: Lavorerò al bar di mio zio. Così avrò un po’ di soldi per Padova."
+   ]
+  },
+  "it.stim.b1-u4-trasloco": {
+   "setting": "En Firenze, Sara le cuenta una novedad a su pareja, Paolo.",
+   "lines": [
+    "Sara: Paolo, ho parlato con la scuola di Trieste: mi danno il posto!",
+    "Paolo: Fantastico! Allora ci trasferiamo davvero?",
+    "Sara: Sì, ho intenzione di accettare. Cambiare vita mi fa un po’ paura, ma sono felice.",
+    "Paolo: Anch’io. Però dovremo trovare un appartamento entro marzo.",
+    "Sara: A Trieste gli affitti sono più bassi che a Firenze. Riusciremo a risparmiare.",
+    "Paolo: E quando avremo un po’ di soldi, compreremo una barca!",
+    "Sara: Una barca? Prima riusciamo a trasferirci, poi vediamo!"
+   ]
+  }
+ }
+}

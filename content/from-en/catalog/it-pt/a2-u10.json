@@ -1,0 +1,1470 @@
+{
+ "unit": "a2-u10",
+ "level": "A2",
+ "titleTarget": "Tecnologia e comunicazione",
+ "strings": [
+  {
+   "id": "37930ae887",
+   "es": "Tecnología y comunicación",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Tecnologia e comunicazione"
+  },
+  {
+   "id": "78f9ba5e1e",
+   "es": "Hablar del celular, los mensajes y las llamadas, y usar los pronombres: ti chiamo, lo vedo, gli scrivo, le telefono.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "8f53f8f86f",
+   "es": "Puedes hablar del celular y la compu, mandar y responder mensajes, arreglar una llamada y usar los pronombres para no repetir a quién (ti chiamo, la vedo, gli scrivo).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "eaccd832eb",
+   "es": "Pronombres de objeto directo e indirecto",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "8b9d86b742",
+   "es": "Los pronombres van antes del verbo conjugado: ti chiamo (te llamo), lo vedo (lo veo), la chiamo (la llamo). Directos: mi, ti, lo, la, ci, vi, li, le. Indirectos («a quién»): mi, ti, gli (a él), le (a ella; Le = a usted), ci, vi, gli (a ellos). Ojo con el español: gli scrivo es «le escribo» a un hombre y le telefono, «le hablo por teléfono» a una mujer. Chiamare va con directo (la chiamo) y telefonare con indirecto (le telefono).",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "c6289fbcb3",
+   "es": "Te llamo esta noche.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Ti chiamo stasera."
+  },
+  {
+   "id": "ff5a3db9fa",
+   "es": "¿Ves a Marco? — Sí, lo veo mañana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Vedi Marco? — Sì, lo vedo domani."
+  },
+  {
+   "id": "cac69bf96b",
+   "es": "Le escribo un mensaje (a él).",
+   "kinds": [
+    "example"
+   ],
+   "target": "Gli scrivo un messaggio."
+  },
+  {
+   "id": "c3ada42de2",
+   "es": "celular",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "cellulare"
+  },
+  {
+   "id": "d6041bf2c0",
+   "es": "móvil",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "cellulare"
+  },
+  {
+   "id": "159b63672f",
+   "es": "El celular está en la cartera.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Il cellulare è nella borsa."
+  },
+  {
+   "id": "b53bcf919f",
+   "es": "notebook",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "portatile"
+  },
+  {
+   "id": "5eec0dc419",
+   "es": "laptop",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "portatile"
+  },
+  {
+   "id": "299922b7ce",
+   "es": "computadora portátil",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "portatile"
+  },
+  {
+   "id": "eb4a597179",
+   "es": "Llevo la notebook a la oficina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Porto il portatile in ufficio."
+  },
+  {
+   "id": "5db3a62806",
+   "es": "mensaje",
+   "kinds": [
+    "word.translation",
+    "exercise.pair",
+    "exercise.option"
+   ],
+   "target": "messaggio"
+  },
+  {
+   "id": "690f0a538a",
+   "es": "Te escribo un mensaje.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ti scrivo un messaggio."
+  },
+  {
+   "id": "8351291b00",
+   "es": "batería",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "batteria"
+  },
+  {
+   "id": "1df757ce6e",
+   "es": "El celular no tiene batería.",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Il cellulare non ha batteria."
+  },
+  {
+   "id": "eebfcb74f1",
+   "es": "cargar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "caricare"
+  },
+  {
+   "id": "4dc36c82ac",
+   "es": "Tengo que cargar el celular.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation",
+    "exercise.source"
+   ],
+   "target": "Devo caricare il cellulare."
+  },
+  {
+   "id": "f3ffeb2819",
+   "es": "descargar",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "scaricare"
+  },
+  {
+   "id": "e2ae6cb3c2",
+   "es": "Tengo que descargar la app.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Devo scaricare l’app."
+  },
+  {
+   "id": "287aff41e1",
+   "es": "mandar",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "mandare"
+  },
+  {
+   "id": "4ed33f9103",
+   "es": "enviar",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "mandare"
+  },
+  {
+   "id": "b0cfa8a004",
+   "es": "Tengo que mandar un mensaje.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Devo mandare un messaggio."
+  },
+  {
+   "id": "6dcde155f1",
+   "es": "responder",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "rispondere"
+  },
+  {
+   "id": "f7eeb26c66",
+   "es": "contestar",
+   "kinds": [
+    "word.accepted",
+    "exercise.option"
+   ],
+   "target": "rispondere"
+  },
+  {
+   "id": "a961793423",
+   "es": "No puedo responder ahora.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Non posso rispondere adesso."
+  },
+  {
+   "id": "adde379651",
+   "es": "llamada",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "chiamata"
+  },
+  {
+   "id": "276491516e",
+   "es": "Tengo una llamada de trabajo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho una chiamata di lavoro."
+  },
+  {
+   "id": "206ca8dbc4",
+   "es": "videollamada",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "videochiamata"
+  },
+  {
+   "id": "e245da9b04",
+   "es": "¿Hacemos una videollamada?",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Facciamo una videochiamata?"
+  },
+  {
+   "id": "d559db3e1e",
+   "es": "te llamo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ti chiamo"
+  },
+  {
+   "id": "b0d7c72c6a",
+   "es": "te escribo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "ti scrivo"
+  },
+  {
+   "id": "4e7e9cd707",
+   "es": "Te escribo mañana.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Ti scrivo domani."
+  },
+  {
+   "id": "39276af773",
+   "es": "lo veo",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "lo vedo"
+  },
+  {
+   "id": "b07eaebd36",
+   "es": "la veo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "lo vedo"
+  },
+  {
+   "id": "11fc27772b",
+   "es": "Lo veo a las cinco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Lo vedo alle cinque."
+  },
+  {
+   "id": "2100ce74e6",
+   "es": "la llamo",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "la chiamo"
+  },
+  {
+   "id": "92956bfee4",
+   "es": "lo llamo",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "la chiamo"
+  },
+  {
+   "id": "effa579984",
+   "es": "La llamo enseguida.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La chiamo subito."
+  },
+  {
+   "id": "b7f2713d34",
+   "es": "le escribo (a él)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "gli scrivo"
+  },
+  {
+   "id": "78a1a1a32e",
+   "es": "Le escribo esta noche.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Gli scrivo stasera."
+  },
+  {
+   "id": "bdf256decd",
+   "es": "le hablo por teléfono (a ella)",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "le telefono"
+  },
+  {
+   "id": "44f5cf5ed4",
+   "es": "la llamo por teléfono",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "le telefono"
+  },
+  {
+   "id": "3e6126602a",
+   "es": "Mañana la llamo.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Le telefono domani."
+  },
+  {
+   "id": "d37c7da8c8",
+   "es": "Il cellulare",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "3502244a4c",
+   "es": "Nombrar el celular, la compu y la batería.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "504a8188f0",
+   "es": "En Italia el celular es il cellulare (también il telefonino). La notebook es il portatile. Caricare es «cargar» (la batería) y la batteria scarica es la batería descargada.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "65e41a5d6b",
+   "es": "Nombras il cellulare, il portatile y la batteria.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "26b7fff430",
+   "es": "Dices que tienes que cargar el celular.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3b52b8afe0",
+   "es": "¿Qué significa «caricare»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "1ae241568d",
+   "es": "cansar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "44cc159149",
+   "es": "cobrar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1e9b4e0bea",
+   "es": "Giulia llama a Luca, que tiene el celular casi sin batería.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u10-telefonata"
+  },
+  {
+   "id": "8f780b4fe8",
+   "es": "¿Por qué Giulia escucha mal a Luca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u10-telefonata"
+  },
+  {
+   "id": "e982529ac2",
+   "es": "Porque al celular de Luca le queda poca batería",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u10-telefonata"
+  },
+  {
+   "id": "bd064a83be",
+   "es": "Porque Luca está en el tren",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "8f2f68b5b7",
+   "es": "Porque no hay señal",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "32a5bf83e0",
+   "es": "Porque Luca habla muy bajo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4f159d825a",
+   "es": "Luca dice: «Scusa, il cellulare ha poca batteria».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u10-telefonata"
+  },
+  {
+   "id": "2781a836d1",
+   "es": "¿Tienes la notebook? (Responde que sí, que está en la mochila.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai il portatile?"
+  },
+  {
+   "id": "bdca55f62e",
+   "es": "Mandare, rispondere",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "652bda093d",
+   "es": "Mandar y responder mensajes y llamadas.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "94bb85a777",
+   "es": "Mandare un messaggio (mandar un mensaje), rispondere (responder), una chiamata (una llamada) y una videochiamata. Scaricare es «descargar»: scaricare un’app.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2e4bdaa893",
+   "es": "Tengo que mandarle un mail al jefe.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Devo mandare una mail al capo."
+  },
+  {
+   "id": "5c92df84b0",
+   "es": "Hice una videollamada con mi abuela.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ho fatto una videochiamata con mia nonna."
+  },
+  {
+   "id": "c347e8f435",
+   "es": "Usas mandare, rispondere y scaricare.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "4f6ca21270",
+   "es": "Hablas de llamadas y videollamadas.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "3f0060b1fe",
+   "es": "¿Qué significa «scaricare»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "3ba5486a28",
+   "es": "escuchar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3b12bcee5c",
+   "es": "borrar",
+   "kinds": [
+    "exercise.option",
+    "word.accepted",
+    "word.translation"
+   ]
+  },
+  {
+   "id": "d12104bf46",
+   "es": "¿Qué significa «chiamata»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "fdc2d44554",
+   "es": "llama (fuego)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "26e576a4a2",
+   "es": "charla",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "76ba03ff49",
+   "es": "cita",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c909677a12",
+   "es": "No puedo responder ahora: estoy manejando.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Non posso rispondere adesso: sto guidando."
+  },
+  {
+   "id": "af9e78f9a2",
+   "es": "Un cartel en la entrada de un museo.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u10-museo"
+  },
+  {
+   "id": "48444de692",
+   "es": "¿Qué recomienda el cartel antes de la visita?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u10-museo"
+  },
+  {
+   "id": "0fc9b34782",
+   "es": "Descargar la app y cargar la batería",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u10-museo"
+  },
+  {
+   "id": "9a8ee91ffb",
+   "es": "Comprar la entrada por teléfono",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "408be30983",
+   "es": "Apagar el celular",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "996e6634ae",
+   "es": "Llevar la notebook",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9af12e6530",
+   "es": "El cartel dice: «Scarica l’app del museo» y «carica la batteria prima della visita!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u10-museo"
+  },
+  {
+   "id": "c78e5e5d70",
+   "es": "¿Qué pasa si no tienes wifi?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u10-museo"
+  },
+  {
+   "id": "8133074d79",
+   "es": "No hay problema: hay una red gratis en todo el museo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u10-museo"
+  },
+  {
+   "id": "f67f1a299c",
+   "es": "No se puede usar la app",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e98e088187",
+   "es": "Hay que pagar la red",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3c3c22d59f",
+   "es": "Hay que pedirlo en la entrada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b7c84e03c1",
+   "es": "El cartel dice: «Nessun problema: c’è una rete gratuita in tutto il museo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u10-museo"
+  },
+  {
+   "id": "8c0e5167af",
+   "es": "¿Descargaste la app? (Responde que todavía no.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai scaricato l’app?"
+  },
+  {
+   "id": "1aa17bc669",
+   "es": "Hice una videollamada con mi hermana.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ho fatto una videochiamata con mia sorella."
+  },
+  {
+   "id": "76fd7493f1",
+   "es": "Ti chiamo, ti scrivo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "31bc32c5eb",
+   "es": "Usar mi y ti para quedar en contacto.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "e6bc248169",
+   "es": "Los pronombres van antes del verbo: ti chiamo (te llamo), ti scrivo (te escribo), mi mandi un messaggio? (¿me mandas un mensaje?). Ojo: ti chiamo es «te llamo», no «te llamas» (ti chiami).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "f6ea132116",
+   "es": "Te llamo esta noche, ¿está bien?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ti chiamo stasera, va bene?"
+  },
+  {
+   "id": "1eae91d3bc",
+   "es": "¿Me mandas un mensaje?",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mi mandi un messaggio?"
+  },
+  {
+   "id": "039a9e4c39",
+   "es": "Dices ti chiamo y ti scrivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bd7b45c6c4",
+   "es": "Pides mi mandi…?",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "ebab70d7ba",
+   "es": "¿Qué significa «ti chiamo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "853c3a15c2",
+   "es": "te llamas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e07cdc73c",
+   "es": "Ti chiamo es «te llamo» (por teléfono). «Te llamas» es ti chiami.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ti chiamo"
+  },
+  {
+   "id": "9e320cba66",
+   "es": "¿Qué propone Giulia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u10-telefonata"
+  },
+  {
+   "id": "8ff970e0f8",
+   "es": "Escribirle un mensaje",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u10-telefonata"
+  },
+  {
+   "id": "e389f6ad40",
+   "es": "Llamarlo más tarde",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "dfc23b8567",
+   "es": "Verse en persona",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f879ba0e70",
+   "es": "Mandarle un mail",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f6626288c0",
+   "es": "Giulia dice: «Allora ti scrivo un messaggio, va bene?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u10-telefonata"
+  },
+  {
+   "id": "5280c9fdbb",
+   "es": "¿Y qué propone Luca?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u10-telefonata"
+  },
+  {
+   "id": "78fb62930a",
+   "es": "Llamarla esta noche, cuando cargue el celular",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u10-telefonata"
+  },
+  {
+   "id": "8886a530c1",
+   "es": "Escribirle mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3091645ac7",
+   "es": "Llamarla enseguida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ef93cdf547",
+   "es": "Hacer una videollamada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5da5031400",
+   "es": "Luca dice: «o ti chiamo io stasera, quando lo carico».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u10-telefonata"
+  },
+  {
+   "id": "37d7004ab9",
+   "es": "Te llamo mañana a la mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ti chiamo domani mattina."
+  },
+  {
+   "id": "9aa0d81200",
+   "es": "¿Me llamas esta noche? (Responde que sí, a las nueve.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Mi chiami stasera?"
+  },
+  {
+   "id": "1ba3b7cd30",
+   "es": "Lo vedo, la chiamo",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c26f820c6e",
+   "es": "Reemplazar a una persona o una cosa con lo y la.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "2f6210c14d",
+   "es": "Para no repetir: lo (a él o algo masculino) y la (a ella o algo femenino), antes del verbo. Vedi Marco? — Sì, lo vedo. Chiami Anna? — La chiamo subito. Il portatile? Lo porto io.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3d040975d7",
+   "es": "¿Ves a Marco hoy? — Sí, lo veo a las cinco.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Vedi Marco oggi? — Sì, lo vedo alle cinque."
+  },
+  {
+   "id": "d81a71b59b",
+   "es": "¿Llamas a Anna? — Sí, la llamo enseguida.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Chiami Anna? — Sì, la chiamo subito."
+  },
+  {
+   "id": "e16960c10c",
+   "es": "Usas lo y la antes del verbo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "de5d67504e",
+   "es": "Entiendes indicaciones en la oficina.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "30cb2cd829",
+   "es": "¿Qué significa «la chiamo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "bb7d8a4700",
+   "es": "la llama",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1449ba9aa",
+   "es": "la llamas",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7568c69b07",
+   "es": "Anna es una mujer: la chiamo.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "la"
+  },
+  {
+   "id": "742e156d74",
+   "es": "La jefa habla con un empleado, el señor Bianchi.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u10-ufficio"
+  },
+  {
+   "id": "936e416152",
+   "es": "Capo",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u10-ufficio"
+  },
+  {
+   "id": "a35027cd1f",
+   "es": "Bianchi",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u10-ufficio"
+  },
+  {
+   "id": "f5ffa7cb59",
+   "es": "¿Qué le pide la jefa al señor Bianchi primero?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u10-ufficio"
+  },
+  {
+   "id": "e5a847f823",
+   "es": "Que le mande el documento",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u10-ufficio"
+  },
+  {
+   "id": "46cea26631",
+   "es": "Que llame a un cliente",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "27f0cfad99",
+   "es": "Que vaya a una reunión",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "389081814f",
+   "es": "Que le preste la notebook",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6ba358eb18",
+   "es": "La jefa dice: «mi manda il documento, per favore?» y él responde: «lo mando subito».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u10-ufficio"
+  },
+  {
+   "id": "e15de67356",
+   "es": "¿Cuándo va a llamar al cliente de Turín?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u10-ufficio"
+  },
+  {
+   "id": "f438d82f00",
+   "es": "Después del almuerzo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u10-ufficio"
+  },
+  {
+   "id": "853ce82e4a",
+   "es": "Ahora mismo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a51267572b",
+   "es": "Ya lo llamó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5c00629b46",
+   "es": "El señor Bianchi dice: «Non ancora. Lo chiamo dopo pranzo».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u10-ufficio"
+  },
+  {
+   "id": "d4976594ec",
+   "es": "¿Ves a Sara mañana? (Responde que sí, que la ves a la tarde.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vedi Sara domani?"
+  },
+  {
+   "id": "951f4dd6d3",
+   "es": "Lo llamo después del almuerzo.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Lo chiamo dopo pranzo."
+  },
+  {
+   "id": "2a9a0c95d2",
+   "es": "Gli scrivo, le telefono",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "ce6112b6db",
+   "es": "Usar gli y le para decir a quién.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "3dc0ac9ec4",
+   "es": "Para «a quién»: gli (a él) y le (a ella). Gli scrivo es «le escribo» a un hombre; le telefono, «le hablo por teléfono» a una mujer. Ojo: telefonare a va con gli / le (le telefono), pero chiamare va con lo / la (la chiamo).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "3bfab7e11b",
+   "es": "¿Le escribes a Marco? — Sí, le escribo esta noche.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Scrivi a Marco? — Sì, gli scrivo stasera."
+  },
+  {
+   "id": "9ca48b1b51",
+   "es": "La llamo mañana a la mañana.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Le telefono domani mattina."
+  },
+  {
+   "id": "71b43e9c13",
+   "es": "Usas gli para él y le para ella.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "401b0f19c1",
+   "es": "Distingues la chiamo de le telefono.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "757ba4acbc",
+   "es": "¿Qué significa «gli scrivo»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "cdd5275475",
+   "es": "les escribo a ustedes",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "71fa97dc03",
+   "es": "le escribo (a ella)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3c66c9385a",
+   "es": "me escribe",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "85a2332f51",
+   "es": "«A Marco» (a él): gli.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "gli"
+  },
+  {
+   "id": "8ab416257a",
+   "es": "¿La llamas a la abuela? — Sí, la llamo mañana.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Telefoni alla nonna? — Sì, le telefono domani."
+  },
+  {
+   "id": "f9b3b3f998",
+   "es": "Telefonare a + una mujer: le telefono.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "le"
+  },
+  {
+   "id": "031d90347a",
+   "es": "El grupo de la familia, el día del cumpleaños de la abuela.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u10-chat"
+  },
+  {
+   "id": "a718cb1a97",
+   "es": "¿Qué hizo Paolo para el cumpleaños de la abuela?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u10-chat"
+  },
+  {
+   "id": "f92b238584",
+   "es": "Le mandó un mensaje a la mañana",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u10-chat"
+  },
+  {
+   "id": "466090ebec",
+   "es": "La llamó por teléfono",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7db944cb20",
+   "es": "Le hizo una videollamada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "53b255ce4f",
+   "es": "Todavía nada",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fcf1a24c79",
+   "es": "Paolo escribe: «le ho mandato un messaggio stamattina» (le = a la abuela).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u10-chat"
+  },
+  {
+   "id": "4c96cf78e2",
+   "es": "¿Cómo la va a saludar Anna?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u10-chat"
+  },
+  {
+   "id": "c9021e9759",
+   "es": "Con una videollamada esta noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u10-chat"
+  },
+  {
+   "id": "76f2f5eac8",
+   "es": "Con un mensaje",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7567f24d82",
+   "es": "Yendo a su casa",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1d56c0661",
+   "es": "Con una carta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fe0491e0ca",
+   "es": "Anna escribe: «Io la chiamo stasera, con una videochiamata!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u10-chat"
+  },
+  {
+   "id": "98d981bdf7",
+   "es": "¿Qué pregunta la mamá al final?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u10-chat"
+  },
+  {
+   "id": "e269c96be5",
+   "es": "Si también le escriben al abuelo",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u10-chat"
+  },
+  {
+   "id": "8583d445c0",
+   "es": "Si llamaron a la abuela",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "349759cd8b",
+   "es": "Quién compró el regalo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "065b27f270",
+   "es": "A qué hora es la fiesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "4b39605ee1",
+   "es": "La mamá escribe: «E al nonno? Gli scrivete anche voi?» (gli = a él).",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u10-chat"
+  },
+  {
+   "id": "5d373ac16d",
+   "es": "¿Le escribiste al abuelo? (Responde que todavía no, que le escribes mañana.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai scritto al nonno?"
+  },
+  {
+   "id": "ec2bf070ed",
+   "es": "Le escribo mañana (a él).",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Gli scrivo domani."
+  },
+  {
+   "id": "0abc5937d9",
+   "es": "Un mensaje con pronombres",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "d99186e5e5",
+   "es": "Escríbele a una amiga: cuéntale un problema con el celular, dile cuándo la llamas y qué vas a hacer con otras personas o cosas.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "9b51a86c87",
+   "es": "Usas ti (ti chiamo, ti scrivo…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "4f400ac92a",
+   "es": "Usas lo, la, gli o le antes del verbo",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "322c2c673d",
+   "es": "Uso los pronombres antes del verbo.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "0edcd67cca",
+   "es": "Uso gli para él y le para ella.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.a2-u10-telefonata": {
+   "setting": "Giulia llama a Luca, que tiene el celular casi sin batería.",
+   "lines": [
+    "Giulia: Pronto, Luca? Ti sento male!",
+    "Luca: Scusa, il cellulare ha poca batteria.",
+    "Giulia: Allora ti scrivo un messaggio, va bene?",
+    "Luca: Sì, o ti chiamo io stasera, quando lo carico.",
+    "Giulia: Perfetto. Ah, hai sentito Marta?",
+    "Luca: No, ma le telefono domani."
+   ]
+  },
+  "it.stim.a2-u10-museo": {
+   "setting": "Un cartel en la entrada de un museo.",
+   "lines": [
+    "Scarica l’app del museo sul tuo cellulare.",
+    "Non hai il wifi? Nessun problema: c’è una rete gratuita in tutto il museo.",
+    "Ricorda: carica la batteria prima della visita!"
+   ]
+  },
+  "it.stim.a2-u10-ufficio": {
+   "setting": "La jefa habla con un empleado, el señor Bianchi.",
+   "lines": [
+    "Capo: Signor Bianchi, mi manda il documento, per favore?",
+    "Bianchi: Certo, lo mando subito per email.",
+    "Capo: E il cliente di Torino? Gli ha risposto?",
+    "Bianchi: Non ancora. Lo chiamo dopo pranzo.",
+    "Capo: Bene. E porti il portatile alla riunione."
+   ]
+  },
+  "it.stim.a2-u10-chat": {
+   "setting": "El grupo de la familia, el día del cumpleaños de la abuela.",
+   "lines": [
+    "Mamma: Avete scritto alla nonna per il suo compleanno?",
+    "Paolo: Sì, le ho mandato un messaggio stamattina.",
+    "Anna: Io la chiamo stasera, con una videochiamata!",
+    "Mamma: Bravi! E al nonno? Gli scrivete anche voi?"
+   ]
+  }
+ }
+}

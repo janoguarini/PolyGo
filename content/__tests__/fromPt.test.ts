@@ -5,6 +5,7 @@ import { ALL_COURSES, COURSES, courseLanguageConfig } from '../../shared/courses
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { ES_FROM_PT_WRITING_TASKS } from '../from-en/generated/writing-es-pt';
 import { FR_FROM_PT_WRITING_TASKS } from '../from-en/generated/writing-fr-pt';
+import { IT_FROM_PT_WRITING_TASKS } from '../from-en/generated/writing-it-pt';
 import { contentLanguage, courseSpec, type CourseKey } from '../from-en/namespaces';
 import { targetSource } from '../from-en/sources';
 import { RANKED_BANK_SOURCES } from '../ranked-bank';
@@ -38,6 +39,13 @@ const CASES: {
     name: 'francês',
     migration: '20270323120100_fr_from_pt.sql',
     writing: FR_FROM_PT_WRITING_TASKS,
+  },
+  {
+    key: 'it-pt',
+    units: 40,
+    name: 'italiano',
+    migration: '20270324120100_it_from_pt.sql',
+    writing: IT_FROM_PT_WRITING_TASKS,
   },
 ];
 
@@ -105,7 +113,7 @@ describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, w
   });
 
   it('Ranked: el banco avanzado del idioma tiene consignas en portugués', () => {
-    expect(RANKED_BANK_SOURCES[target as 'es' | 'fr']).toContain('pt');
+    expect(RANKED_BANK_SOURCES[target as 'es' | 'fr' | 'it']).toContain('pt');
   });
 });
 

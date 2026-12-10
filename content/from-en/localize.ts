@@ -59,6 +59,8 @@ const SPANISH: Record<CourseKey, RegExp> = {
   'es-pt': ENGLISH_PT,
   // Restos del español en el portugués: español y portugués comparten muchas palabras; sólo signos y
   // palabras que no existen en portugués («y» queda fuera: es francesa, «il y a»).
+  // Italiano para lusófonos: mismas palabras que fr-pt (el italiano tiene «una», no se busca).
+  'it-pt': residueRe('ñ¿¡', 'qué|cómo|unos|unas|ella|ellos|nosotros|ahora|aquí|esto|eso|tienes|quiero'),
   'fr-pt': residueRe('ñ¿¡', 'qué|cómo|unos|unas|ella|ellos|nosotros|ahora|aquí|esto|eso|tienes|quiero'),
   // Restos del español en el francés: el francés no usa á í ó ú ni ñ ¿ ¡ (la «y» es francesa).
   'it-fr': residueRe('ñ¿¡áíóú', 'para|porque|está|significa|qué|cómo|una|pero|muy'),

@@ -1,0 +1,1609 @@
+{
+ "unit": "a2-u08",
+ "level": "A2",
+ "titleTarget": "Salute e benessere",
+ "strings": [
+  {
+   "id": "5839914705",
+   "es": "Salud y bienestar",
+   "kinds": [
+    "unit.title"
+   ],
+   "target": "Salute e benessere"
+  },
+  {
+   "id": "875e1a8a86",
+   "es": "Decir qué te duele y qué síntomas tienes, entender al médico y al farmacéutico, y dar consejos con el imperativo.",
+   "kinds": [
+    "unit.description"
+   ]
+  },
+  {
+   "id": "23d7b1550e",
+   "es": "Puedes decir qué te duele y cómo te sientes, entender las indicaciones del médico y de la farmacia, y dar consejos de salud con el imperativo (riposati, prenda…).",
+   "kinds": [
+    "unit.objective"
+   ]
+  },
+  {
+   "id": "b7fc08d24e",
+   "es": "Mi fa male · ho mal di · imperativo con tu y con Lei",
+   "kinds": [
+    "grammar.title"
+   ]
+  },
+  {
+   "id": "ff4d8e51dd",
+   "es": "Para el dolor: mi fa male + la parte del cuerpo (mi fa male la schiena) o ho mal di + parte, sin artículo (ho mal di testa, di gola). Imperativo con tu: -are → -a (mangia), -ere / -ire → -i (prendi, bevi, dormi); en negativo, non + infinitivo (non mangiare!). Con Lei (usted) se invierte: -are → -i (mangi), -ere / -ire → -a (prenda, beva). Con un reflexivo, el pronombre va pegado: riposati! Al médico se va con da: vado dal medico.",
+   "kinds": [
+    "grammar.explanation"
+   ]
+  },
+  {
+   "id": "195a4b3d82",
+   "es": "Me duele la espalda.",
+   "kinds": [
+    "example",
+    "word.example"
+   ],
+   "target": "Mi fa male la schiena."
+  },
+  {
+   "id": "ef35f04690",
+   "es": "¡Descansa y no salgas esta noche!",
+   "kinds": [
+    "example"
+   ],
+   "target": "Riposati e non uscire stasera!"
+  },
+  {
+   "id": "04a5e9a139",
+   "es": "Tome este jarabe, señora.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Prenda questo sciroppo, signora."
+  },
+  {
+   "id": "161d6b774d",
+   "es": "me duele",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "mi fa male"
+  },
+  {
+   "id": "1f1e8bb53c",
+   "es": "me duele la cabeza",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "ho mal di testa"
+  },
+  {
+   "id": "d0e3b8530a",
+   "es": "tengo dolor de cabeza",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ho mal di testa"
+  },
+  {
+   "id": "7e9265f6e6",
+   "es": "Me duele la cabeza desde ayer.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Ho mal di testa da ieri."
+  },
+  {
+   "id": "ab07f6b269",
+   "es": "garganta",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "gola"
+  },
+  {
+   "id": "f49ea3fca0",
+   "es": "Me duele la garganta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho mal di gola."
+  },
+  {
+   "id": "e7ec931fce",
+   "es": "panza",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "pancia"
+  },
+  {
+   "id": "e0dc16b8b4",
+   "es": "estómago",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pancia"
+  },
+  {
+   "id": "c4d40cfb3a",
+   "es": "barriga",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "pancia"
+  },
+  {
+   "id": "e218a290e6",
+   "es": "Me duele la panza.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Mi fa male la pancia."
+  },
+  {
+   "id": "784166b890",
+   "es": "espalda",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "schiena"
+  },
+  {
+   "id": "12f47127ad",
+   "es": "fiebre",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "febbre"
+  },
+  {
+   "id": "ba2d75a885",
+   "es": "Tengo fiebre.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho la febbre."
+  },
+  {
+   "id": "76f762f261",
+   "es": "tos",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "tosse"
+  },
+  {
+   "id": "776def974a",
+   "es": "Tengo tos desde hace tres días.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Ho la tosse da tre giorni."
+  },
+  {
+   "id": "d9809f0559",
+   "es": "resfrío",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "raffreddore"
+  },
+  {
+   "id": "5e38a8f23f",
+   "es": "resfriado",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "raffreddore"
+  },
+  {
+   "id": "b9df0170af",
+   "es": "Es un resfrío.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "È un raffreddore."
+  },
+  {
+   "id": "c1c5a12854",
+   "es": "al médico",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "dal medico"
+  },
+  {
+   "id": "024ba69a48",
+   "es": "en el médico",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "dal medico"
+  },
+  {
+   "id": "2905ac90b5",
+   "es": "Mañana voy al médico.",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Domani vado dal medico."
+  },
+  {
+   "id": "871218d9cd",
+   "es": "farmacia",
+   "kinds": [
+    "word.translation"
+   ],
+   "target": "farmacia"
+  },
+  {
+   "id": "cd2d72dec8",
+   "es": "La farmacia está abierta.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "La farmacia è aperta."
+  },
+  {
+   "id": "f465a2bf82",
+   "es": "receta (del médico)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "ricetta"
+  },
+  {
+   "id": "262298dc64",
+   "es": "receta",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "ricetta"
+  },
+  {
+   "id": "8be4a9baa5",
+   "es": "¿Tiene la receta del médico?",
+   "kinds": [
+    "word.example",
+    "example"
+   ],
+   "target": "Ha la ricetta del medico?"
+  },
+  {
+   "id": "db1fd3e31a",
+   "es": "tome (usted)",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "prenda"
+  },
+  {
+   "id": "1718d9a376",
+   "es": "Tome este jarabe.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Prenda questo sciroppo."
+  },
+  {
+   "id": "861ef6e67f",
+   "es": "toma",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.pair"
+   ],
+   "target": "prendi"
+  },
+  {
+   "id": "deb4259439",
+   "es": "tomá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "prendi"
+  },
+  {
+   "id": "7a5c02f001",
+   "es": "Tómate una aspirina.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Prendi un’aspirina."
+  },
+  {
+   "id": "3ffaa7b52d",
+   "es": "bebe (de beber)",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "bevi"
+  },
+  {
+   "id": "ce6c95c9c1",
+   "es": "bebé (de beber)",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bevi"
+  },
+  {
+   "id": "872645a753",
+   "es": "bebé",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "bevi"
+  },
+  {
+   "id": "dff408d8f4",
+   "es": "Toma mucha agua.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Bevi tanta acqua."
+  },
+  {
+   "id": "850bfa03d7",
+   "es": "descansa",
+   "kinds": [
+    "word.translation",
+    "word.accepted",
+    "exercise.option",
+    "exercise.pair"
+   ],
+   "target": "riposati"
+  },
+  {
+   "id": "c9e0cb8124",
+   "es": "descansá",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "riposati"
+  },
+  {
+   "id": "e044e48d7d",
+   "es": "Descansa un poco.",
+   "kinds": [
+    "word.example"
+   ],
+   "target": "Riposati un po’."
+  },
+  {
+   "id": "01940aed04",
+   "es": "no comas",
+   "kinds": [
+    "word.translation",
+    "exercise.pair"
+   ],
+   "target": "non mangiare"
+  },
+  {
+   "id": "305804ef07",
+   "es": "¡No comas demasiado!",
+   "kinds": [
+    "word.example",
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Non mangiare troppo!"
+  },
+  {
+   "id": "6fcfb4836b",
+   "es": "estoy mejor",
+   "kinds": [
+    "word.translation",
+    "exercise.option"
+   ],
+   "target": "sto meglio"
+  },
+  {
+   "id": "82348059a7",
+   "es": "me siento mejor",
+   "kinds": [
+    "word.accepted"
+   ],
+   "target": "sto meglio"
+  },
+  {
+   "id": "965cd00c68",
+   "es": "Hoy estoy mejor.",
+   "kinds": [
+    "word.example",
+    "exercise.source"
+   ],
+   "target": "Oggi sto meglio."
+  },
+  {
+   "id": "d590525dfc",
+   "es": "Mi fa male",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "c83e71636e",
+   "es": "Decir qué te duele.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "acf586833d",
+   "es": "Para decir qué te duele: mi fa male + la parte del cuerpo con artículo (mi fa male la schiena) o ho mal di + la parte sin artículo (ho mal di testa, ho mal di gola).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "2d0c599d48",
+   "es": "Dices mi fa male la… y ho mal di…",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "b371027dcd",
+   "es": "Nombras la gola, la pancia y la schiena.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "2c96c778d9",
+   "es": "¿Qué significa «mi fa male»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "05aca3cba6",
+   "es": "me cae mal",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "845433513f",
+   "es": "me pone mal",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "422d0d06f7",
+   "es": "me da miedo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "52a4b3d7ac",
+   "es": "Me duele la garganta: no puedo hablar.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho mal di gola: non posso parlare."
+  },
+  {
+   "id": "9f640d33df",
+   "es": "¿Qué te duele? (Responde que te duele la espalda.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa ti fa male?"
+  },
+  {
+   "id": "cfff26e228",
+   "es": "Me duele la cabeza.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ho mal di testa."
+  },
+  {
+   "id": "a1dea1935d",
+   "es": "Dal medico",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "9fd9505f6a",
+   "es": "Contar tus síntomas en el consultorio.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "5d5bdbc6c9",
+   "es": "Los síntomas van con avere y artículo: ho la febbre, ho la tosse, ho il raffreddore. Al médico se va con da (y no con a): vado dal medico, come vado da Marco.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "7e4be40f81",
+   "es": "Tengo fiebre y tos.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Ho la febbre e la tosse."
+  },
+  {
+   "id": "0f433bc532",
+   "es": "Cuentas síntomas: ho la febbre, la tosse.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "9348f8ee2e",
+   "es": "Dices vado dal medico.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "1e6303884c",
+   "es": "¿Qué significa «raffreddore»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "4773b156ad",
+   "es": "refresco",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fa54a38a73",
+   "es": "frío",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "3e3b0bdf4e",
+   "es": "¿Qué significa «dal medico»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "6df07e54d6",
+   "es": "del médico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "c190b8ed10",
+   "es": "para el médico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "18be89db07",
+   "es": "desde el médico",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "7f65334bab",
+   "es": "Para ir a lo de una persona se usa da: vado dal medico, vado da Marco.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dal medico"
+  },
+  {
+   "id": "7fbff4d0b8",
+   "es": "Da + il = dal: vado dal medico.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "dal"
+  },
+  {
+   "id": "b888a0f671",
+   "es": "Tengo treinta y ocho de fiebre.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho trentotto di febbre."
+  },
+  {
+   "id": "fac6b657b7",
+   "es": "Una paciente en el consultorio del médico.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "1f04f51449",
+   "es": "Medico",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "5a1312f0e7",
+   "es": "Paziente",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "c0d5039109",
+   "es": "¿Qué le pasa a la paciente?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "1541e367d0",
+   "es": "Le duele la garganta y tiene tos desde hace tres días",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "ee0b962d99",
+   "es": "Le duele la espalda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1bccc8c3a4",
+   "es": "Tiene fiebre desde hace una semana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "04a317458b",
+   "es": "Le duele la panza",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "62742918e9",
+   "es": "La paciente dice: «Ho mal di gola e la tosse da tre giorni».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "85ed8b4b0d",
+   "es": "¿Tiene fiebre?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "2d9ef141c2",
+   "es": "Sí: anoche tenía 38",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "1ea442a134",
+   "es": "No",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "b17399008d",
+   "es": "Sí: esta mañana tenía 37",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a618adebd6",
+   "es": "No sabe",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1d0a55c6b0",
+   "es": "La paciente dice: «ieri sera avevo trentotto».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "dfcb6690a9",
+   "es": "¿Qué tiene, según el médico?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "b43d8e8995",
+   "es": "Un resfrío",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "3f026b5be8",
+   "es": "Una gripe fuerte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f0f6de0692",
+   "es": "Dolor de espalda",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a1139cd340",
+   "es": "El médico dice: «È un raffreddore».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "a6c72a739f",
+   "es": "¿Tienes fiebre? (Responde que sí, un poco.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Hai la febbre?"
+  },
+  {
+   "id": "049a795380",
+   "es": "Tengo tos y fiebre.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Ho la tosse e la febbre."
+  },
+  {
+   "id": "54d2671043",
+   "es": "Prenda, beva",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "161cb713d1",
+   "es": "Entender las indicaciones del médico y de la farmacia.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "04e7edacf1",
+   "es": "El médico y el farmacéutico te tratan de Lei y dan indicaciones con el imperativo formal: con los verbos en -ere / -ire termina en -a (prenda, beva) y con los de -are, en -i (mangi). La ricetta es la receta del médico (y también la de cocina).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "ca25d42903",
+   "es": "Tome este jarabe tres veces por día.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Prenda questo sciroppo tre volte al giorno."
+  },
+  {
+   "id": "7657e83964",
+   "es": "Entiendes prenda y beva.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "535b1df4be",
+   "es": "Pides algo en la farmacia.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "f3f5cc6f06",
+   "es": "¿Qué significa «ricetta»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "b8c911b018",
+   "es": "recepción",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "55135f8578",
+   "es": "recibo",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "22521a87b2",
+   "es": "remedio",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "03b4b1cc77",
+   "es": "La ricetta es la receta del médico; también la receta de cocina.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "ricetta"
+  },
+  {
+   "id": "075f9a4749",
+   "es": "¿Qué significa «prenda»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "697c0f3670",
+   "es": "prenda (de ropa)",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "93606fc681",
+   "es": "tomó",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0d5e3076df",
+   "es": "tomaba",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9b5336ce78",
+   "es": "Tome mucha agua, señora.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Beva molta acqua, signora."
+  },
+  {
+   "id": "db71a62a88",
+   "es": "Con Lei, los verbos en -ere terminan en -a: beva.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "Beva"
+  },
+  {
+   "id": "910d998b16",
+   "es": "Voy a la farmacia a comprar las pastillas.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Vado in farmacia a comprare le pastiglie."
+  },
+  {
+   "id": "442e54ff4d",
+   "es": "¿Qué le indica el médico a la paciente?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "88e030aaf6",
+   "es": "Tomar el jarabe tres veces por día y tomar mucha agua",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "64d8f6ff6c",
+   "es": "Quedarse tres días en la cama",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "fdd2808473",
+   "es": "Tomar pastillas antes de comer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d23e4b7cb4",
+   "es": "Volver en tres días",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "d1cd5d45ad",
+   "es": "El médico dice: «Prenda questo sciroppo tre volte al giorno e beva molta acqua».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u8-medico"
+  },
+  {
+   "id": "74cc2de03f",
+   "es": "Un cliente en una farmacia.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u8-farmacia"
+  },
+  {
+   "id": "853e1f717e",
+   "es": "Farmacista",
+   "kinds": [
+    "context.speaker"
+   ],
+   "target": "it.stim.a2-u8-farmacia"
+  },
+  {
+   "id": "8022e1af48",
+   "es": "¿Qué le pregunta la farmacéutica al cliente?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u8-farmacia"
+  },
+  {
+   "id": "63912896ab",
+   "es": "Si tiene la receta del médico",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u8-farmacia"
+  },
+  {
+   "id": "f8a42be45a",
+   "es": "Si tiene fiebre",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "270ccfc255",
+   "es": "Cuánto quiere pagar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "45daf7191d",
+   "es": "Desde cuándo le duele",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9141ece002",
+   "es": "La farmacéutica pregunta: «Ha la ricetta del medico?».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u8-farmacia"
+  },
+  {
+   "id": "498868554d",
+   "es": "¿Cuándo tiene que tomar las pastillas?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u8-farmacia"
+  },
+  {
+   "id": "4987d0772c",
+   "es": "Una después del almuerzo y una después de la cena",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u8-farmacia"
+  },
+  {
+   "id": "97a4f49a8c",
+   "es": "Tres por día, antes de comer",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "baed16e936",
+   "es": "Sólo a la noche",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1f273f63f3",
+   "es": "Una a la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "caa4c200e7",
+   "es": "La farmacéutica dice: «prenda queste pastiglie: una dopo pranzo e una dopo cena».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u8-farmacia"
+  },
+  {
+   "id": "4efd29be77",
+   "es": "¿Qué me aconseja? (Eres el médico: dile al paciente que tome mucha agua.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Cosa mi consiglia?"
+  },
+  {
+   "id": "017c7b7ba7",
+   "es": "Tome estas pastillas, señora.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Prenda queste pastiglie, signora."
+  },
+  {
+   "id": "d528bb1760",
+   "es": "Riposati! Non mangiare!",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "4bb59bb691",
+   "es": "Dar consejos a un amigo con el imperativo.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "77c8fb2ce8",
+   "es": "Con tu: -are → -a (mangia), -ere / -ire → -i (prendi, bevi, dormi). En negativo: non + infinitivo (non mangiare!, non uscire!). Con un reflexivo, el pronombre va pegado al final: riposati! (descansa).",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "4548284e1a",
+   "es": "Descansa y toma mucho té.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Riposati e bevi tanto tè."
+  },
+  {
+   "id": "77b2a986c2",
+   "es": "Aconsejas con prendi, bevi, riposati.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "df92e25f85",
+   "es": "Prohíbes con non + infinitivo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "c58cd4834d",
+   "es": "¿Qué significa «riposati»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "a261e0553c",
+   "es": "repite",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0cc10b489b",
+   "es": "respira",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "9e2aa00795",
+   "es": "reíte",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "5f79fc14ce",
+   "es": "El imperativo negativo con tu es non + infinitivo: non mangiare.",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "mangiare"
+  },
+  {
+   "id": "d4940ce17e",
+   "es": "Tómate una aspirina y ve a la cama.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Prendi un’aspirina e vai a letto."
+  },
+  {
+   "id": "7324896476",
+   "es": "Sara le escribe a Giulia, que está enferma.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u8-consigli"
+  },
+  {
+   "id": "c3f877a09b",
+   "es": "¿Qué le aconseja Sara a Giulia?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u8-consigli"
+  },
+  {
+   "id": "b83b5b58db",
+   "es": "Descansar, tomar té caliente y no salir esta noche",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u8-consigli"
+  },
+  {
+   "id": "1352a949c5",
+   "es": "Ir al médico enseguida",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "e173096271",
+   "es": "Salir a tomar aire",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ddb35d0458",
+   "es": "Comer mucho",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "2541eacea6",
+   "es": "Sara escribe: «Riposati, bevi tanto tè caldo e non uscire stasera».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u8-consigli"
+  },
+  {
+   "id": "2e064e4cfa",
+   "es": "¿Qué tiene que hacer Giulia si mañana sigue con fiebre?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u8-consigli"
+  },
+  {
+   "id": "e116f1a30a",
+   "es": "Ir al médico",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u8-consigli"
+  },
+  {
+   "id": "0960000f1c",
+   "es": "Ir a la farmacia",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a2cc49a26",
+   "es": "Llamar a Sara",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a2ab35097a",
+   "es": "Quedarse en la cama",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1a8016a975",
+   "es": "Sara escribe: «Se domani hai ancora la febbre, vai dal medico!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u8-consigli"
+  },
+  {
+   "id": "6984a3cefb",
+   "es": "Me duele la cabeza… (Aconsejale a tu amigo que descanse.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ho mal di testa…"
+  },
+  {
+   "id": "7435fa7727",
+   "es": "No comas el helado.",
+   "kinds": [
+    "exercise.source"
+   ],
+   "target": "Non mangiare il gelato."
+  },
+  {
+   "id": "08653077ef",
+   "es": "Sto meglio",
+   "kinds": [
+    "lesson.title"
+   ]
+  },
+  {
+   "id": "b0c455feec",
+   "es": "Decir que estás mejor y entender consejos para estar bien.",
+   "kinds": [
+    "lesson.objective"
+   ]
+  },
+  {
+   "id": "bc3824eea8",
+   "es": "Cuando te recuperas: sto meglio (estoy mejor). Los carteles y las revistas dan consejos con el imperativo con tu: dormi, mangia, cammina, fai una pausa.",
+   "kinds": [
+    "lesson.intro"
+   ]
+  },
+  {
+   "id": "fc81977fc5",
+   "es": "Hoy estoy mejor, gracias.",
+   "kinds": [
+    "example"
+   ],
+   "target": "Oggi sto meglio, grazie."
+  },
+  {
+   "id": "5a2d68d80a",
+   "es": "Toma mucha agua y descansa.",
+   "kinds": [
+    "example",
+    "exercise.translation"
+   ],
+   "target": "Bevi molta acqua e riposati."
+  },
+  {
+   "id": "87b56f5703",
+   "es": "Dices sto meglio.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "aa67a589ba",
+   "es": "Entiendes consejos de salud con el imperativo.",
+   "kinds": [
+    "lesson.takeaway"
+   ]
+  },
+  {
+   "id": "bef9affdda",
+   "es": "¿Qué significa «sto meglio»?",
+   "kinds": [
+    "exercise.prompt"
+   ]
+  },
+  {
+   "id": "88cbba8ef9",
+   "es": "estoy peor",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "63d5571530",
+   "es": "Ayer tenía fiebre, pero hoy estoy mejor.",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Ieri avevo la febbre, ma oggi sto meglio."
+  },
+  {
+   "id": "e18ff1d06a",
+   "es": "Un cartel en la entrada de un gimnasio.",
+   "kinds": [
+    "context.setting"
+   ],
+   "target": "it.stim.a2-u8-benessere"
+  },
+  {
+   "id": "fb85a2d0b6",
+   "es": "¿Cuántas horas recomienda dormir el cartel?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u8-benessere"
+  },
+  {
+   "id": "e4d325e7b2",
+   "es": "Ocho",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u8-benessere"
+  },
+  {
+   "id": "536c0534dc",
+   "es": "Seis",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "a6fae06424",
+   "es": "Diez",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "6187af9a6c",
+   "es": "Media hora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "1388d76082",
+   "es": "El cartel dice: «Dormi otto ore».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u8-benessere"
+  },
+  {
+   "id": "07411e8140",
+   "es": "¿Qué consejo da para quien trabaja con la computadora?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u8-benessere"
+  },
+  {
+   "id": "da093e6b8e",
+   "es": "Hacer una pausa cada hora",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u8-benessere"
+  },
+  {
+   "id": "f9197c4822",
+   "es": "Trabajar sólo a la mañana",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "940e9638c6",
+   "es": "Caminar media hora",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "f963a368c1",
+   "es": "Dormir la siesta",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "0bccab4ff9",
+   "es": "El cartel dice: «Non lavorare troppo davanti al computer: fai una pausa ogni ora».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u8-benessere"
+  },
+  {
+   "id": "dfb62c0cbd",
+   "es": "¿Qué aconseja si te duele la espalda?",
+   "kinds": [
+    "context.question"
+   ],
+   "target": "it.stim.a2-u8-benessere"
+  },
+  {
+   "id": "e9c74e89ae",
+   "es": "Hacer un poco de yoga",
+   "kinds": [
+    "exercise.option"
+   ],
+   "target": "it.stim.a2-u8-benessere"
+  },
+  {
+   "id": "be780db529",
+   "es": "Tomar una pastilla",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "ea88c11cc3",
+   "es": "No caminar",
+   "kinds": [
+    "exercise.option"
+   ]
+  },
+  {
+   "id": "791f9e3d6a",
+   "es": "El cartel dice: «se ti fa male la schiena, fai un po’ di yoga!».",
+   "kinds": [
+    "exercise.explanation"
+   ],
+   "target": "it.stim.a2-u8-benessere"
+  },
+  {
+   "id": "f65432fe05",
+   "es": "¿Cómo estás hoy? (Responde que estás mejor, gracias.)",
+   "kinds": [
+    "exercise.translation"
+   ],
+   "target": "Come stai oggi?"
+  },
+  {
+   "id": "4057a2819d",
+   "es": "Consejos para un amigo enfermo",
+   "kinds": [
+    "writing.title"
+   ]
+  },
+  {
+   "id": "a0b000547e",
+   "es": "Un amigo está enfermo. Escríbele un mensaje con consejos: qué tiene que hacer y qué no.",
+   "kinds": [
+    "writing.instructions"
+   ]
+  },
+  {
+   "id": "7a4be7ee42",
+   "es": "Das consejos con el imperativo (riposati, bevi, prendi…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "fb38c9ef2b",
+   "es": "Dices qué no tiene que hacer (non uscire, non mangiare…)",
+   "kinds": [
+    "writing.requirement"
+   ]
+  },
+  {
+   "id": "73eac12a74",
+   "es": "Uso el imperativo con tu.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  },
+  {
+   "id": "a3c1584daa",
+   "es": "Uso non + infinitivo para lo que no tiene que hacer.",
+   "kinds": [
+    "writing.checklist"
+   ]
+  }
+ ],
+ "stimuli": {
+  "it.stim.a2-u8-medico": {
+   "setting": "Una paciente en el consultorio del médico.",
+   "lines": [
+    "Medico: Buongiorno, signora. Cosa c’è?",
+    "Paziente: Ho mal di gola e la tosse da tre giorni.",
+    "Medico: Ha anche la febbre?",
+    "Paziente: Sì, ieri sera avevo trentotto.",
+    "Medico: È un raffreddore. Prenda questo sciroppo tre volte al giorno e beva molta acqua."
+   ]
+  },
+  "it.stim.a2-u8-farmacia": {
+   "setting": "Un cliente en una farmacia.",
+   "lines": [
+    "Cliente: Buongiorno, ho mal di testa. Cosa mi consiglia?",
+    "Farmacista: Ha la ricetta del medico?",
+    "Cliente: No, non ce l’ho.",
+    "Farmacista: Allora prenda queste pastiglie: una dopo pranzo e una dopo cena."
+   ]
+  },
+  "it.stim.a2-u8-consigli": {
+   "setting": "Sara le escribe a Giulia, que está enferma.",
+   "lines": [
+    "Povera Giulia! Mi dispiace che stai male.",
+    "Riposati, bevi tanto tè caldo e non uscire stasera.",
+    "Se domani hai ancora la febbre, vai dal medico!",
+    "Un abbraccio, Sara"
+   ]
+  },
+  "it.stim.a2-u8-benessere": {
+   "setting": "Un cartel en la entrada de un gimnasio.",
+   "lines": [
+    "Dormi otto ore. Mangia frutta e verdura.",
+    "Cammina mezz’ora al giorno.",
+    "Non lavorare troppo davanti al computer: fai una pausa ogni ora.",
+    "E se ti fa male la schiena, fai un po’ di yoga!"
+   ]
+  }
+ }
+}
