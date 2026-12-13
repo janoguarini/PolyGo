@@ -365,6 +365,20 @@ export async function fetchMyRatings(userId: string): Promise<Record<string, num
   return Object.fromEntries(data.map((r) => [r.language_code, r.rating]));
 }
 
+/** ELO propio y si estás posicionado (alguna victoria), por idioma: el rango de «Mis idiomas». */
+export async function fetchMyStandings(
+  userId: string,
+): Promise<Record<string, { rating: number; placed: boolean }>> {
+  const { data, error } = await requireSupabase()
+    .from('player_ratings')
+    .select('language_code, rating, wins')
+    .eq('user_id', userId);
+  if (error) throw error;
+  return Object.fromEntries(
+    data.map((r) => [r.language_code, { rating: r.rating, placed: r.wins > 0 }]),
+  );
+}
+
 /** Pico de ELO por idioma, sólo donde estás posicionado (alguna victoria): de ahí sale el marco de rango. */
 export interface RatingPeak {
   language: string;

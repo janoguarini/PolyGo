@@ -8,7 +8,6 @@ import { defaultCourseFor } from '@shared/courses';
 
 import {
   BrandCard,
-  ProgressBar,
   Text,
   colors,
   radii,
@@ -26,13 +25,13 @@ import type { PlayerRatingRow } from '@/lib/database.types';
 
 import { useSwitchCourse } from '@/features/courses/hooks';
 
-import { useMyAchievements } from '../hooks';
+import { useMyAchievements, useMyStandings } from '../hooks';
 import { flameTier } from '@/features/learning/streakLevels';
 
-import { levelColor } from '../levelColor';
 import { useLanguageRows, type LanguageProgressRow } from '../languageProgress';
 import { sectionsStrings } from '../strings';
 import { AchievementsCarousel } from './AchievementsCarousel';
+import { LanguageRankBadge, sortByStanding, useLanguageRankText } from './LanguageRank';
 import { AppImage } from '@/design-system/components/AppImage';
 
 /**
@@ -200,7 +199,15 @@ export function LanguagesCard({ current, startLevel }: { current: string; startL
   const styles = useStyles();
   const t = useStrings(sectionsStrings);
   const languageName = useLanguageName();
-  const { rows, isPending, isError, refetch } = useLanguageRows(current, startLevel);
+  const { rows: progressRows, isPending, isError, refetch } = useLanguageRows(current, startLevel);
+  // Rango Ranked de cada idioma, de mayor a menor ELO (en vez del nivel del curso).
+  const standings = useMyStandings().data;
+  const rankText = useLanguageRankText();
+  const standing = (row: LanguageProgressRow) => {
+    const s = standings?.[row.language.code];
+    return { rating: s?.rating ?? null, placed: s?.placed ?? false };
+  };
+  const rows = sortByStanding(progressRows, standing);
   const switchCourse = useSwitchCourse();
   const narrow = useWindowDimensions().width < 360;
   const choose = (row: LanguageProgressRow) => {
@@ -234,9 +241,9 @@ export function LanguagesCard({ current, startLevel }: { current: string; startL
             key={row.language.code}
             accessibilityRole="button"
             accessibilityLabel={t.languageA11y(
-              languageName(row.language.code),
-              row.progress?.level ?? null,
-              Math.round((row.progress?.ratio ?? 0) * 100),
+              `${languageName(row.language.code)}, ${rankText(standing(row))}`,
+              null,
+              0,
               row.current,
             )}
             onPress={() => choose(row)}
@@ -258,26 +265,7 @@ export function LanguagesCard({ current, startLevel }: { current: string; startL
                 </Text>
               ) : null}
             </View>
-            {row.progress ? (
-              <>
-                <View
-                  style={[styles.levelPill, { backgroundColor: levelColor(row.progress.level) }]}
-                >
-                  <Text variant="caption" color="onPrimary" style={styles.levelText}>
-                    {row.progress.level}
-                  </Text>
-                </View>
-                <View style={styles.langBar}>
-                  <ProgressBar
-                    value={row.progress.ratio}
-                    accessibilityLabel={t.levelProgress(row.progress.level)}
-                  />
-                </View>
-                <Text variant="caption" color="text" style={[styles.tabular, styles.percent]}>
-                  {Math.round(row.progress.ratio * 100)}%
-                </Text>
-              </>
-            ) : null}
+            <LanguageRankBadge {...standing(row)} />
             <ChevronRight color={colors.textMuted} size={18} />
           </Pressable>
         ))
@@ -460,20 +448,9 @@ const useStyles = themedStyles(() =>
     },
     langDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.brandBorder },
     flag: { fontSize: 26, lineHeight: 32 },
-    // Nombre y barra se reparten el ancho libre (la barra un poco más); el nombre se corta con … y
-    // la barra conserva un mínimo legible en pantallas angostas.
+    // El nombre se lleva el ancho libre y se corta con …; el rango queda entero a la derecha.
     langName: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 52 },
-    levelPill: {
-      minWidth: 36,
-      alignItems: 'center',
-      paddingHorizontal: spacing.sm,
-      paddingVertical: 2,
-      borderRadius: radii.sm,
-    },
-    levelText: { fontWeight: '800' },
-    langBar: { flexGrow: 1.3, flexShrink: 1, flexBasis: 0, minWidth: 36 },
-    percent: { width: 34, textAlign: 'right' },
-    // Menos aire entre columnas en teléfonos de menos de 360 pt: todo entra sin cortar la barra.
+    // Menos aire entre columnas en teléfonos de menos de 360 pt.
     langRowNarrow: { gap: spacing.xs + 2 },
     plus: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   }),

@@ -78,3 +78,44 @@ test('permisos: anon no puede llamarla', async () => {
     /permission denied/,
   );
 });
+
+// 20270404120000_public_languages_rank.sql: rango por idioma, de mayor a menor ELO.
+const rate = (u, language, rating, wins) =>
+  db.query(
+    `insert into public.player_ratings (user_id, language_code, rating, peak_rating, games_played, wins)
+     values ($1, $2, $3, $3, $4, $4)
+     on conflict (user_id, language_code) do update
+       set rating = excluded.rating, peak_rating = excluded.peak_rating,
+           games_played = excluded.games_played, wins = excluded.wins, losses = 0, draws = 0`,
+    [u, language, rating, wins],
+  );
+
+test('rango: trae rating y posicionado, ordenado de mayor a menor ELO (sin posicionar al final)', async () => {
+  const viewer = await player('pl_v');
+  const target = await player('pl_r');
+  await visibility(target, 'public');
+  await enroll(target, 'en-from-es', 'B2');
+  await enroll(target, 'it-from-es');
+  await enroll(target, 'fr-from-es');
+  await db.query(`update public.profiles set active_course_code = 'en-from-es', target_language = 'en' where id = $1`, [target]);
+  await rate(target, 'en', 416, 13);
+  await rate(target, 'it', 820, 4);
+  await rate(target, 'fr', 300, 0); // jugó pero nunca ganó: sin posicionar aunque tenga ELO
+  const r = await langs(viewer, target);
+  const mine = r.filter((x) => ['en', 'it', 'fr'].includes(x.language_code));
+  assert.deepEqual(
+    mine.map((x) => [x.language_code, x.rating, x.placed]),
+    [['it', 820, true], ['en', 416, true], ['fr', 300, false]],
+  );
+  assert.equal(mine.find((x) => x.language_code === 'en').current, true);
+});
+
+test('rango: idioma sin partidas trae rating null y no posicionado', async () => {
+  const viewer = await player('pl_v');
+  const target = await player('pl_n');
+  await visibility(target, 'public');
+  await enroll(target, 'de-from-es');
+  const de = (await langs(viewer, target)).find((x) => x.language_code === 'de');
+  assert.equal(de.rating, null);
+  assert.equal(de.placed, false);
+});

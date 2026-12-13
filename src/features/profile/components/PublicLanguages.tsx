@@ -12,6 +12,7 @@ import { callPendingRpc, isMissingRpc } from '@/lib/pendingRpc';
 
 import { levelColor } from '../levelColor';
 import { sectionsStrings } from '../strings';
+import { LanguageRankBadge, sortByStanding, useLanguageRankText } from './LanguageRank';
 import { SectionTitle } from './ProfileSections';
 
 /** Un curso del jugador, como lo devuelve get_public_languages. */
@@ -21,6 +22,10 @@ export interface PublicLanguage {
   source_language: string;
   start_level: string;
   current: boolean;
+  /** ELO en ese idioma (null si nunca jugó). Falta en bases sin 20270404120000. */
+  rating?: number | null;
+  /** Ganó al menos una partida en ese idioma. */
+  placed?: boolean;
 }
 
 /**
@@ -45,25 +50,32 @@ export function usePublicLanguages(userId: string | undefined) {
   });
 }
 
-/** Tarjeta «Idiomas que estudia»: bandera grande, idioma, nivel con su color y cuál estudia ahora. */
+/**
+ * Tarjeta «Idiomas que estudia»: bandera grande, idioma, cuál estudia ahora y el rango Ranked de cada
+ * idioma, de mayor a menor ELO. Con una base vieja (sin rating) muestra el nivel como antes.
+ */
 export function PublicLanguagesCard({ userId }: { userId: string }) {
   const styles = useStyles();
   const t = useStrings(sectionsStrings);
   const languageName = useLanguageName();
+  const rankText = useLanguageRankText();
   const { data } = usePublicLanguages(userId);
   if (!data || data.length === 0) return null;
+  const hasRank = data.some((l) => l.rating !== undefined);
+  const standing = (l: PublicLanguage) => ({ rating: l.rating ?? null, placed: l.placed ?? false });
+  const rows = hasRank ? sortByStanding(data, standing) : data;
   return (
     <BrandCard>
       <SectionTitle icon={<Globe2 color={colors.primarySoft} size={20} />} title={t.theirLanguages} />
       <View style={styles.list}>
-        {data.map((l) => {
+        {rows.map((l) => {
           const language = languageConfig(l.language_code);
           return (
             <View
               key={l.course_code}
               style={[styles.row, l.current && styles.rowCurrent]}
               accessible
-              accessibilityLabel={`${languageName(l.language_code)} ${l.start_level}${l.current ? `, ${t.nowStudying}` : ''}`}
+              accessibilityLabel={`${languageName(l.language_code)} ${hasRank ? rankText(standing(l)) : l.start_level}${l.current ? `, ${t.nowStudying}` : ''}`}
             >
               {l.current ? (
                 <LinearGradient
@@ -86,11 +98,15 @@ export function PublicLanguagesCard({ userId }: { userId: string }) {
                   </Text>
                 ) : null}
               </View>
-              <View style={[styles.level, { backgroundColor: levelColor(l.start_level) }]}>
-                <Text variant="caption" color="onPrimary" style={styles.levelText}>
-                  {l.start_level}
-                </Text>
-              </View>
+              {hasRank ? (
+                <LanguageRankBadge {...standing(l)} />
+              ) : (
+                <View style={[styles.level, { backgroundColor: levelColor(l.start_level) }]}>
+                  <Text variant="caption" color="onPrimary" style={styles.levelText}>
+                    {l.start_level}
+                  </Text>
+                </View>
+              )}
             </View>
           );
         })}

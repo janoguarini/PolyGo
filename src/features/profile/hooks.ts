@@ -13,6 +13,7 @@ import {
   fetchMyProfile,
   fetchRankFrameEvidence,
   fetchMyRatings,
+  fetchMyStandings,
   fetchPublicProfile,
   fetchRatingHistory,
   reportAvatar,
@@ -219,6 +220,17 @@ export function useMyRatings() {
   return useQuery({
     queryKey: profileKeys.ratings(userId ?? 'anonymous'),
     queryFn: () => fetchMyRatings(userId!),
+    enabled: Boolean(userId),
+  });
+}
+
+/** Rango por idioma (ELO + posicionado). Cuelga de profileKeys.ratings: se refresca con el ELO. */
+export function useMyStandings() {
+  const { session } = useAuth();
+  const userId = session?.user.id;
+  return useQuery({
+    queryKey: [...profileKeys.ratings(userId ?? 'anonymous'), 'standings'],
+    queryFn: () => fetchMyStandings(userId!),
     enabled: Boolean(userId),
   });
 }
