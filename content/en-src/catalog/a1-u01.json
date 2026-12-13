@@ -117,8 +117,8 @@
    "en": "Goodbye, see you tomorrow."
   },
   {
-   "id": "266dd25dac",
-   "es": "chao",
+   "id": "2274631b81",
+   "es": "chau",
    "kinds": [
     "word.translation",
     "exercise.pair"
@@ -126,16 +126,16 @@
    "en": "bye"
   },
   {
-   "id": "2274631b81",
-   "es": "chau",
+   "id": "266dd25dac",
+   "es": "chao",
    "kinds": [
     "word.accepted"
    ],
    "en": "bye"
   },
   {
-   "id": "0663563f02",
-   "es": "¡Chao, mamá!",
+   "id": "79ca190c6e",
+   "es": "¡Chau, mamá!",
    "kinds": [
     "word.example",
     "example"
@@ -631,8 +631,8 @@
    ]
   },
   {
-   "id": "5d2b9ac6c6",
-   "es": "Chao",
+   "id": "82bb674dec",
+   "es": "Chau",
    "kinds": [
     "exercise.source"
    ],

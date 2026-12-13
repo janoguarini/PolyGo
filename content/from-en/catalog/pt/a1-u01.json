@@ -85,8 +85,8 @@
    "target": "Oi, Lucas!"
   },
   {
-   "id": "266dd25dac",
-   "es": "chao",
+   "id": "2274631b81",
+   "es": "chau",
    "kinds": [
     "word.translation",
     "exercise.option",
@@ -103,16 +103,16 @@
    "target": "tchau"
   },
   {
-   "id": "2274631b81",
-   "es": "chau",
+   "id": "266dd25dac",
+   "es": "chao",
    "kinds": [
     "word.accepted"
    ],
    "target": "tchau"
   },
   {
-   "id": "23aa3c2927",
-   "es": "¡Chao, hasta mañana!",
+   "id": "0ce6d4f580",
+   "es": "¡Chau, hasta mañana!",
    "kinds": [
     "word.example"
    ],
@@ -129,8 +129,8 @@
    "target": "até logo"
   },
   {
-   "id": "7972fe31b0",
-   "es": "¡Chao, hasta luego!",
+   "id": "15475bda9e",
+   "es": "¡Chau, hasta luego!",
    "kinds": [
     "word.example",
     "example",

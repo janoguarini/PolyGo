@@ -43,10 +43,10 @@ export const unit01: UnitDef = {
     w('pt-oi', 'oi', 'hola (informal)', 'Oi, Lucas!', '¡Hola, Lucas!', ['greetings'], {
       acceptedTranslations: ['hola'],
     }),
-    w('pt-tchau', 'tchau', 'chao', 'Tchau, até amanhã!', '¡Chao, hasta mañana!', ['greetings'], {
-      acceptedTranslations: ['adiós', 'chau'],
+    w('pt-tchau', 'tchau', 'chau', 'Tchau, até amanhã!', '¡Chau, hasta mañana!', ['greetings'], {
+      acceptedTranslations: ['adiós', 'chao'],
     }),
-    w('pt-ate-logo', 'até logo', 'hasta luego', 'Tchau, até logo!', '¡Chao, hasta luego!', [
+    w('pt-ate-logo', 'até logo', 'hasta luego', 'Tchau, até logo!', '¡Chau, hasta luego!', [
       'greetings',
     ]),
     w('pt-sim', 'sim', 'sí', 'Sim, obrigado.', 'Sí, gracias.', ['basics'], { emoji: '✅' }),
@@ -169,20 +169,20 @@ export const unit01: UnitDef = {
           'En Brasil se saluda con oi y se despide con tchau, que se escribe así pero suena como «chau». Ojo con não: la «ão» se dice por la nariz.',
         examples: [
           { target: 'Oi, Lucas!', base: '¡Hola, Lucas!' },
-          { target: 'Tchau, até logo!', base: '¡Chao, hasta luego!' },
+          { target: 'Tchau, até logo!', base: '¡Chau, hasta luego!' },
           { target: 'Não, obrigada.', base: 'No, gracias.' },
         ],
       },
       takeaways: ['Saludas con oi y te despides con tchau o até logo.', 'Dices sim y não.'],
       exercises: [
-        ex.translationChoice('oi', 'hola (informal)', ['chao', 'sí', 'hasta luego'], ['pt-oi']),
+        ex.translationChoice('oi', 'hola (informal)', ['chau', 'sí', 'hasta luego'], ['pt-oi']),
         ex.imageChoice('✅', 'sim', ['não', 'oi', 'tchau'], ['pt-sim']),
         ex.imageChoice('❌', 'não', ['sim', 'oi', 'bem'], ['pt-nao']),
         ex.listenChoice('tchau', ['oi', 'sim', 'não'], ['pt-tchau']),
         ex.matchPairs(
           [
             ['oi', 'hola'],
-            ['tchau', 'chao'],
+            ['tchau', 'chau'],
             ['até logo', 'hasta luego'],
             ['sim', 'sí'],
           ],
@@ -190,7 +190,7 @@ export const unit01: UnitDef = {
         ),
         ex.fillBlank(
           'Tchau, até ___!',
-          '¡Chao, hasta luego!',
+          '¡Chau, hasta luego!',
           'logo',
           ['bem', 'sim', 'oi'],
           ['pt-ate-logo'],
@@ -298,7 +298,7 @@ export const unit01: UnitDef = {
           [
             ['obrigado', 'gracias'],
             ['desculpa', 'perdón'],
-            ['tchau', 'chao'],
+            ['tchau', 'chau'],
             ['sim', 'sí'],
           ],
           ['pt-obrigado', 'pt-desculpa', 'pt-tchau', 'pt-sim'],

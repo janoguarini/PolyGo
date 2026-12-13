@@ -115,8 +115,8 @@ export const DE_A1_U01: DeUnitDef = {
         ['greetings'],
         { emoji: '🌙' },
       ),
-      w('de-tschuss', 'tschüss', 'chao', 'Tschüss, Max!', '¡Chao, Max!', ['greetings'], {
-        acceptedTranslations: ['chau', 'adiós, informal'],
+      w('de-tschuss', 'tschüss', 'chau', 'Tschüss, Max!', '¡Chau, Max!', ['greetings'], {
+        acceptedTranslations: ['chao', 'adiós, informal'],
         acceptedTexts: ['tschüs'],
       }),
       w(
@@ -133,7 +133,7 @@ export const DE_A1_U01: DeUnitDef = {
         'bis bald',
         'hasta pronto',
         'Tschüss, Anna! Bis bald!',
-        '¡Chao, Anna! ¡Hasta pronto!',
+        '¡Chau, Anna! ¡Hasta pronto!',
         ['greetings'],
         { acceptedTranslations: ['nos vemos'] },
       ),
@@ -217,10 +217,10 @@ export const DE_A1_U01: DeUnitDef = {
         objective: 'Saludar y despedirse según la hora y la persona.',
         intro: {
           explanation:
-            'Guten Morgen se dice hasta media mañana; guten Tag, durante el día; guten Abend, desde la tarde-noche. Hallo es informal y tschüss, el chao de todos los días. Para despedirse con alguien que tratas de usted: auf Wiedersehen. Con un desconocido se agrega Herr o Frau + apellido. Morgen, Tag y Abend van con mayúscula: son sustantivos.',
+            'Guten Morgen se dice hasta media mañana; guten Tag, durante el día; guten Abend, desde la tarde-noche. Hallo es informal y tschüss, el chau de todos los días. Para despedirse con alguien que tratas de usted: auf Wiedersehen. Con un desconocido se agrega Herr o Frau + apellido. Morgen, Tag y Abend van con mayúscula: son sustantivos.',
           examples: [
             { target: 'Guten Morgen, Frau Müller!', base: '¡Buenos días, señora Müller!' },
-            { target: 'Tschüss, Max! Bis bald!', base: '¡Chao, Max! ¡Hasta pronto!' },
+            { target: 'Tschüss, Max! Bis bald!', base: '¡Chau, Max! ¡Hasta pronto!' },
           ],
         },
         takeaways: [
@@ -248,7 +248,7 @@ export const DE_A1_U01: DeUnitDef = {
             [
               ['guten Morgen', 'buenos días'],
               ['guten Abend', 'buenas noches (al llegar)'],
-              ['tschüss', 'chao'],
+              ['tschüss', 'chau'],
               ['bis bald', 'hasta pronto'],
             ],
             ['de-guten-morgen', 'de-guten-abend', 'de-tschuss', 'de-bis-bald'],
@@ -291,7 +291,7 @@ export const DE_A1_U01: DeUnitDef = {
           ex.translationChoice(
             'guten Tag',
             'buen día',
-            ['chao', 'señora', 'hasta pronto'],
+            ['chau', 'señora', 'hasta pronto'],
             ['de-guten-tag'],
             { id: 'de.ex.e4eyfxsn0707o6' },
           ),

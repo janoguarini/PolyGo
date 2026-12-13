@@ -143,8 +143,8 @@
    "target": "Guten Abend, Frau Weber."
   },
   {
-   "id": "266dd25dac",
-   "es": "chao",
+   "id": "2274631b81",
+   "es": "chau",
    "kinds": [
     "word.translation",
     "exercise.pair",
@@ -153,8 +153,8 @@
    "target": "tschüss"
   },
   {
-   "id": "2274631b81",
-   "es": "chau",
+   "id": "266dd25dac",
+   "es": "chao",
    "kinds": [
     "word.accepted"
    ],
@@ -169,8 +169,8 @@
    "target": "tschüss"
   },
   {
-   "id": "6f7a3c5180",
-   "es": "¡Chao, Max!",
+   "id": "1a24a2897a",
+   "es": "¡Chau, Max!",
    "kinds": [
     "word.example"
    ],
@@ -220,8 +220,8 @@
    "target": "bis bald"
   },
   {
-   "id": "deb0407063",
-   "es": "¡Chao, Anna! ¡Hasta pronto!",
+   "id": "febd8ee3cb",
+   "es": "¡Chau, Anna! ¡Hasta pronto!",
    "kinds": [
     "word.example"
    ],
@@ -517,15 +517,15 @@
    ]
   },
   {
-   "id": "982883c946",
-   "es": "Guten Morgen se dice hasta media mañana; guten Tag, durante el día; guten Abend, desde la tarde-noche. Hallo es informal y tschüss, el chao de todos los días. Para despedirse con alguien que tratas de usted: auf Wiedersehen. Con un desconocido se agrega Herr o Frau + apellido. Morgen, Tag y Abend van con mayúscula: son sustantivos.",
+   "id": "0800e5890e",
+   "es": "Guten Morgen se dice hasta media mañana; guten Tag, durante el día; guten Abend, desde la tarde-noche. Hallo es informal y tschüss, el chau de todos los días. Para despedirse con alguien que tratas de usted: auf Wiedersehen. Con un desconocido se agrega Herr o Frau + apellido. Morgen, Tag y Abend van con mayúscula: son sustantivos.",
    "kinds": [
     "lesson.intro"
    ]
   },
   {
-   "id": "4e40fd4533",
-   "es": "¡Chao, Max! ¡Hasta pronto!",
+   "id": "fbdc939f93",
+   "es": "¡Chau, Max! ¡Hasta pronto!",
    "kinds": [
     "example"
    ],

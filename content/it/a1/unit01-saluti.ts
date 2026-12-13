@@ -46,7 +46,7 @@ export const unit01: UnitDef = {
     w('it-arrivederci', 'arrivederci', 'adiós', 'Arrivederci, signora!', '¡Adiós, señora!', [
       'greetings',
     ]),
-    w('it-a-presto', 'a presto', 'hasta pronto', 'Ciao, a presto!', '¡Chao, hasta pronto!', [
+    w('it-a-presto', 'a presto', 'hasta pronto', 'Ciao, a presto!', '¡Chau, hasta pronto!', [
       'greetings',
     ]),
     w('it-si', 'sì', 'sí', 'Sì, grazie.', 'Sí, gracias.', ['basics'], { emoji: '✅' }),
@@ -143,7 +143,7 @@ export const unit01: UnitDef = {
         examples: [
           { target: 'Ciao, Marco!', base: '¡Hola, Marco!' },
           { target: 'Arrivederci, signora!', base: '¡Adiós, señora!' },
-          { target: 'Ciao, a presto!', base: '¡Chao, hasta pronto!' },
+          { target: 'Ciao, a presto!', base: '¡Chau, hasta pronto!' },
         ],
       },
       takeaways: [
@@ -173,7 +173,7 @@ export const unit01: UnitDef = {
         ),
         ex.fillBlank(
           'Ciao, a ___!',
-          '¡Chao, hasta pronto!',
+          '¡Chau, hasta pronto!',
           'presto',
           ['bene', 'grazie', 'sì'],
           ['it-a-presto'],

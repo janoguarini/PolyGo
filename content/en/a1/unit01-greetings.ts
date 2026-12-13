@@ -56,11 +56,11 @@ export const unit01: UnitDef = {
     {
       id: 'en-bye',
       text: 'bye',
-      translation: 'chao',
-      acceptedTranslations: ['adiós', 'chau'],
+      translation: 'chau',
+      acceptedTranslations: ['adiós', 'chao'],
       ipa: '/baɪ/',
       exampleEn: 'Bye, Mom!',
-      exampleEs: '¡Chao, mamá!',
+      exampleEs: '¡Chau, mamá!',
       tags: ['greetings'],
     },
     {
@@ -260,7 +260,7 @@ export const unit01: UnitDef = {
           'Hello y hi son «hola»; hi es más informal. Para despedirte: goodbye o, más informal, bye.',
         examples: [
           { target: 'Hello, Ana!', base: '¡Hola, Ana!' },
-          { target: 'Bye, Mom!', base: '¡Chao, mamá!' },
+          { target: 'Bye, Mom!', base: '¡Chau, mamá!' },
           { target: 'No, thank you.', base: 'No, gracias.' },
         ],
       },
@@ -275,14 +275,14 @@ export const unit01: UnitDef = {
         ex.matchPairs(
           [
             ['hello', 'hola'],
-            ['bye', 'chao'],
+            ['bye', 'chau'],
             ['yes', 'sí'],
             ['goodbye', 'adiós'],
           ],
           ['en-hello', 'en-bye', 'en-yes', 'en-goodbye'],
         ),
         ex.completeWord('g__dbye', 'goodbye', 'adiós', ['en-goodbye']),
-        ex.translateWrite('Chao', 'bye', ['en-bye'], {
+        ex.translateWrite('Chau', 'bye', ['en-bye'], {
           acceptedAnswers: ['goodbye', 'bye bye'],
           explanation: 'Bye es más informal que goodbye; las dos sirven para despedirte.',
         }),

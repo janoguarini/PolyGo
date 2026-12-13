@@ -20,6 +20,8 @@ export const NEUTRAL_MIGRATIONS = [
   '20270219120000_neutral_spanish_leftovers.sql',
   // Errores del alemán desde español (oculto, sin publicar): misma herramienta, sólo textos.
   '20270320120000_de_content_fixes.sql',
+  // «chao» → «chau» como traducción principal (pedido del dueño 2026-12-12); «chao» sigue aceptado.
+  '20270403120000_chau_rioplatense.sql',
 ] as const;
 
 type Row = { id: string } & Record<string, unknown>;
