@@ -1,7 +1,7 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createDb, createUser, as, applySharedMirrorPending } from './harness.mjs';
+import { createDb, createUser, as, applySharedMirrorPending, reopenLegacyRankedForTests } from './harness.mjs';
 import { BOT_CONFIG, botSkill } from '../../shared/bots.ts';
 import { computeRatingChange } from '../../shared/ranking.ts';
 import {
@@ -19,6 +19,7 @@ let db;
 before(async () => {
   db = await createDb();
   await applySharedMirrorPending(db);
+  await reopenLegacyRankedForTests(db);
 });
 
 const one = async (sql, params = []) => (await db.query(sql, params)).rows[0];

@@ -34,7 +34,6 @@ import {
 import {
   generateQuestions,
   localRushWords,
-  rushLabel,
   rushUnitsFromRpc,
 } from '../../shared/wordRush.ts';
 import { createBattleServer } from '../../server/src/server.ts';
@@ -341,6 +340,9 @@ before(async () => {
 });
 
 after(async () => {
+  // Cerrar sockets y servidor de partidas aunque un test haya fallado (si no, el proceso no termina).
+  for (const s of sockets) s.disconnect();
+  await battle?.close();
   await emu?.close();
 });
 
@@ -538,7 +540,11 @@ async function playAll(s, battleId, first) {
   }
 }
 
-/** Partida ranked real por sockets: lo que vio cada uno y el conjunto que pidió el servidor. */
+/**
+ * Partida ranked real por sockets: lo que vio cada uno y, si la hubo, la consulta del conjunto común.
+ * Desde la fase 2 de la escalera (server/src/server.ts, byRank) Ranked decide el contenido por RANGO y
+ * no pide el conjunto común: ese cruce (C.7/C.8) queda para los amistosos y se prueba en la base.
+ */
 async function ranked([a, apiA], [b, apiB]) {
   const ca = socketFor(a, apiA);
   const cb = socketFor(b, apiB);
@@ -564,7 +570,6 @@ async function ranked([a, apiA], [b, apiB]) {
   ca.disconnect();
   cb.disconnect();
   const call = emu.calls.slice(mark).find((c) => c.fn === 'rush_common_unit_ids');
-  assert.ok(call, 'el servidor pidió el conjunto común a la base');
   return { seenA, seenB, call };
 }
 
@@ -577,56 +582,30 @@ const commonUnits = async (players, apis) =>
     ])
   ).r;
 
-/** Textos que puede mostrar una partida con esas unidades (palabra, traducción y emoji). */
-async function shownTexts(units) {
-  const rows = await all(
-    `select text, translation_es, emoji from public.words
-     where language_code = 'en' and is_published and unit_id = any ($1)`,
-    [units],
-  );
-  return new Set(
-    rows.flatMap((w) => [w.text, rushLabel(w.translation_es), w.emoji].filter(Boolean)),
-  );
-}
-const unitsOfTexts = async (texts) =>
-  (
-    await all(
-      `select distinct unit_id from public.words where language_code = 'en' and is_published
-       and (text = any ($1) or translation_es = any ($1))`,
-      [texts],
-    )
-  ).map((r) => r.unit_id);
-
-async function assertDeck({ seenA, seenB, call }, expectedApis, units) {
+/** Ranked por rango: mismas preguntas y orden para ambos, y sin pedir el conjunto común. */
+function assertRankedByRank({ seenA, seenB, call }) {
   assert.deepEqual(seenA, seenB, 'mismas preguntas y orden para ambos');
   assert.equal(seenA.length, RULES.questionCount);
-  assert.deepEqual(call.args.p_apis, expectedApis);
-  assert.deepEqual(call.body, units, 'el servidor usa exactamente el conjunto de la base');
-  const ok = await shownTexts(units);
-  for (const t of seenA.flatMap((q) => [q.prompt, ...q.options]))
-    assert.ok(ok.has(t) || t === 'x', `«${t}» fuera de lo común`);
+  assert.equal(call, undefined, 'Ranked va por rango: no pide el conjunto común a la base');
 }
 
 test('ranked · dos v1 con cliente antiguo (protocolo anterior): nivel 0, lo común, mismas preguntas', async () => {
   await startBattleServer();
   const units = await commonUnits([users.v1old, users.v1new], [0, 0]);
   assert.ok(!units.some((u) => NEW_UNITS.includes(u)));
-  await assertDeck(await ranked([users.v1old, OLD], [users.v1new, OLD]), [0, 0], units);
+  assertRankedByRank(await ranked([users.v1old, OLD], [users.v1new, OLD]));
 });
 
 test('ranked · dos v2 con cliente compatible: U13 (desbloqueada por ambos) entra; U14 (bloqueada) no', async () => {
   const units = await commonUnits([users.v2, users.v2b], [1, 1]);
   assert.ok(units.includes('a1-u13') && !units.includes('a1-u14'));
-  const r = await ranked([users.v2, NEW], [users.v2b, NEW]);
-  await assertDeck(r, [1, 1], units);
-  const shown = await unitsOfTexts(r.seenA.flatMap((q) => [q.prompt, ...q.options]));
-  assert.ok(shown.includes('a1-u13'), `aparece vocabulario de U13 (${shown.join(', ')})`);
+  assertRankedByRank(await ranked([users.v2, NEW], [users.v2b, NEW]));
 });
 
 test('ranked · un cliente antiguo y otro nuevo (ambos v2): sin U13/U14', async () => {
   const units = await commonUnits([users.v2, users.v2b], [1, 0]);
   assert.ok(!units.some((u) => NEW_UNITS.includes(u)));
-  await assertDeck(await ranked([users.v2, NEW], [users.v2b, OLD]), [1, 0], units);
+  assertRankedByRank(await ranked([users.v2, NEW], [users.v2b, OLD]));
 });
 
 test('ranked · rutas distintas (v1 adelantado + v2, clientes nuevos): lo común U1–U3, sin U13', async () => {
@@ -635,7 +614,7 @@ test('ranked · rutas distintas (v1 adelantado + v2, clientes nuevos): lo común
     units.filter((u) => u.startsWith('a1-')),
     ['a1-u01', 'a1-u02', 'a1-u03'],
   );
-  await assertDeck(await ranked([users.v1ahead, NEW], [users.v2, NEW]), [1, 1], units);
+  assertRankedByRank(await ranked([users.v1ahead, NEW], [users.v2, NEW]));
 });
 
 test('ranked · progreso distinto (v2 con U1–U3 + v2 nuevo): sólo U1', async () => {
@@ -644,13 +623,13 @@ test('ranked · progreso distinto (v2 con U1–U3 + v2 nuevo): sólo U1', async 
     units.filter((u) => u.startsWith('a1-')),
     ['a1-u01'],
   );
-  await assertDeck(await ranked([users.v2, NEW], [users.v2fresh, NEW]), [1, 1], units);
+  assertRankedByRank(await ranked([users.v2, NEW], [users.v2fresh, NEW]));
 });
 
 test('ranked · un nivel declarado no cambia la ruta ni desbloquea: v1 con 999 = v1 con 0', async () => {
   const forged = await commonUnits([users.v1new, users.v1ahead], [999, 999]);
   assert.deepEqual(forged, await commonUnits([users.v1new, users.v1ahead], [0, 0]));
-  await assertDeck(await ranked([users.v1new, 999], [users.v1ahead, 999]), [999, 999], forged);
+  assertRankedByRank(await ranked([users.v1new, 999], [users.v1ahead, 999]));
   assert.equal(
     await hashOf('user_curriculum_routes', initialUsers),
     routesBefore,
@@ -668,14 +647,14 @@ test('ranked · regresión: it, pt y zh sin rutas usan todas sus unidades con cu
       ])
     ).r;
     const units = (
-      await all(`select id from public.curriculum_units where language_code = $1 order by id`, [
+      // Desde los cursos por idioma de apoyo (ite-, zhe-…) la base devuelve las unidades del curso
+      // canónico del idioma (para hispanohablantes), igual que Ranked compartido.
+      await all(`select id from public.curriculum_units where course_code = $1 || '-from-es' order by id`, [
         lang,
       ])
     ).map((r) => r.id);
     assert.deepEqual(all0, units, lang);
   }
-  for (const s of sockets) s.disconnect();
-  await battle.close();
 });
 
 // =================================================================================================

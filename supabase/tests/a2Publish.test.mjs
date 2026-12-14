@@ -70,22 +70,23 @@ before(async () => {
     .filter((f) => f.endsWith('.sql'))
     .sort();
   assert.ok(all.includes('20261120120000_a2_en_completion.sql'));
-  // Posteriores a esta publicación sólo están las cargas del B1, del B2 y del portugués A1/A2 (sin
-  // publicar): la publicación del A2 sobre una base con el B1 (y el B2) cargado se prueba en b1Content y
-  // b2Content.test.mjs; el portugués no enlaza nada del inglés.
-  assert.deepEqual(
-    all.filter((f) => f > MIGRATION),
-    [
-      '20261122120000_b1_en.sql',
-      '20261124120000_b2_en.sql',
-      '20261126120000_pt_a1_a2.sql',
-      '20261128120000_it_a1_a2.sql',
-      '20261130120000_zh_a1_a2.sql',
-      '20261202120000_fr_a1_a2.sql',
-      '20261204120000_es_a1_a2.sql',
-    ],
-    'migraciones posteriores a la publicación',
-  );
+  // La base se arma sólo con las migraciones ANTERIORES a esta publicación, así que las posteriores no
+  // cambian lo que se prueba. Entre ellas están las cargas del B1, del B2 y de los otros idiomas (sin
+  // publicar al momento de escribir esto): la publicación del A2 sobre una base con el B1 (y el B2)
+  // cargado se prueba en b1Content y b2Content.test.mjs; los otros idiomas no enlazan nada del inglés.
+  // (Antes se exigía la lista exacta de posteriores; con cada migración nueva quedaba desactualizada.)
+  const later = all.filter((f) => f > MIGRATION);
+  for (const f of [
+    '20261122120000_b1_en.sql',
+    '20261124120000_b2_en.sql',
+    '20261126120000_pt_a1_a2.sql',
+    '20261128120000_it_a1_a2.sql',
+    '20261130120000_zh_a1_a2.sql',
+    '20261202120000_fr_a1_a2.sql',
+    '20261204120000_es_a1_a2.sql',
+  ]) {
+    assert.ok(later.includes(f), `falta la carga posterior ${f}`);
+  }
   const files = all.filter((f) => f < MIGRATION);
   db = await createDb({ files });
   h = helpers(db);

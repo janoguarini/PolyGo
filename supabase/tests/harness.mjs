@@ -142,3 +142,21 @@ export async function applySharedMirrorPending(db) {
     await db.exec(readFileSync(join(MIGRATIONS_DIR, '..', 'pending', file), 'utf8'));
   }
 }
+
+/**
+ * Reabre el Ranked viejo (puntaje informado por el teléfono) SÓLO en esta base desechable, como lo deja
+ * supabase/rollback/20270206120000_security_hardening.down.sql: interruptor abierto y EXECUTE para la
+ * app. En producción está cerrado desde 2026-12-01 (Ranked y amistosos van por el servidor de partidas);
+ * los tests que lo usan prueban que esos cuerpos siguen sanos por si hubiera que reabrirlo.
+ */
+export async function reopenLegacyRankedForTests(db) {
+  await db.exec(`
+    update public.ranked_legacy_switch set client_scoring_open = true, changed_at = now(),
+      note = 'tests: ruta vieja reabierta en la base desechable' where not client_scoring_open;
+    grant execute on function public.start_bot_match() to authenticated;
+    grant execute on function public.finish_bot_match(uuid, integer, integer, integer, boolean) to authenticated;
+    grant execute on function public.join_human_queue() to authenticated;
+    grant execute on function public.leave_human_queue() to authenticated;
+    grant execute on function public.finish_human_match(uuid, integer, integer, integer, boolean) to authenticated;
+  `);
+}

@@ -38,22 +38,41 @@ export function helpers(db) {
       return call('learning_start_lesson', [user, sessionId, lessonId, j(orders)]);
     });
   const snapshotsOf = (user, sessionId) => service(() => call('learning_session_presentations', [user, sessionId]));
+  /**
+   * Como si el alumno se hubiera tomado su tiempo: una lección no se termina en menos de 1,5 s por
+   * ejercicio desde que se presentó (20270206120000_security_hardening.sql, lesson_too_fast). Las
+   * presentaciones son inmutables: sólo en esta base desechable se apaga su trigger para atrasarlas.
+   */
+  const ageSession = async (sessionId) => {
+    await db.exec(`alter table public.exercise_presentations disable trigger user`);
+    try {
+      await db.query(
+        `update public.exercise_presentations set presented_at = presented_at - interval '1 hour'
+         where session_id = $1 and presented_at > now() - interval '30 minutes'`,
+        [sessionId],
+      );
+    } finally {
+      await db.exec(`alter table public.exercise_presentations enable trigger user`);
+    }
+  };
   /** La Edge Function, submit de lección (ruta corregida). */
-  const submitLesson = (user, sessionId, lessonId, attempts, startedAt = new Date(Date.now() - 60000)) =>
-    service(async () => {
+  const submitLesson = async (user, sessionId, lessonId, attempts, startedAt = new Date(Date.now() - 60000)) => {
+    await ageSession(sessionId);
+    return service(async () => {
       const snapshots = await call('learning_session_presentations', [user, sessionId]);
       const graded = gradeLessonAttempts(snapshots, attempts);
       return call('learning_submit_graded', [user, sessionId, lessonId, startedAt.toISOString(), TZ,
         j(graded.attempts), j(graded.gradings), j(LEARNING_GRADER)]);
     });
+  };
   /**
-   * La RPC vieja (veredicto del cliente). Lecciones: como la app (authenticated). Repasos: desde la
-   * retirada de la ruta antigua de repasos (20261112120000) la app ya no puede; el cuerpo v1 de repasos
-   * sigue vigente para el servidor, así que las pruebas que lo necesitan lo llaman como service_role
-   * (el rechazo a authenticated lo prueba legacyReviewRetirement.test.mjs).
+   * La RPC vieja (veredicto del cliente). La app ya no puede usarla: repasos desde 20261112120000 y
+   * lecciones desde 20270206120000 (legacy_review_retired / legacy_lesson_retired). El cuerpo v1 sigue
+   * vigente para los flujos internos, así que las pruebas que lo necesitan lo llaman como service_role
+   * (el rechazo a authenticated lo prueban legacyReviewRetirement.test.mjs y attempts.test.mjs).
    */
   const submitOld = (user, sessionId, kind, lessonId, attempts, startedAt = new Date(Date.now() - 60000)) =>
-    as(db, kind === 'review' ? 'service_role' : 'authenticated', user, () =>
+    as(db, 'service_role', user, () =>
       call('submit_learning_session', [sessionId, kind, lessonId, startedAt.toISOString(), j(attempts), TZ]));
   const lessonWith = async (...types) => {
     const r = await one(
@@ -67,7 +86,7 @@ export function helpers(db) {
     assert.ok(r);
     return r.lesson_id;
   };
-  return { one, all, service, call, setEnabled, learner, startLesson, snapshotsOf, submitLesson, submitOld, lessonWith };
+  return { one, all, service, call, setEnabled, learner, startLesson, ageSession, snapshotsOf, submitLesson, submitOld, lessonWith };
 }
 
 /** Respuesta correcta de una presentación, según su versión. */

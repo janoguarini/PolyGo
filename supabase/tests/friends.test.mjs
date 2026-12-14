@@ -1,12 +1,14 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createDb, createUser, as } from './harness.mjs';
+import { createDb, createUser, as, reopenLegacyRankedForTests } from './harness.mjs';
 
 let db;
 
 before(async () => {
   db = await createDb();
+  // Las misiones de amigos se prueban con desafíos por la ruta vieja (finish_human_match).
+  await reopenLegacyRankedForTests(db);
 });
 
 async function player(email) {
@@ -109,18 +111,20 @@ test('buscar por nombre o código; sin uno mismo', async () => {
   assert.equal((await search(me, code))[0].state, 'none');
 });
 
-test('«Sólo amigos» abre el perfil únicamente a los amigos', async () => {
+// Desde 20261130190318_profiles_always_public.sql todos los perfiles son públicos: ya no existen
+// «Sólo amigos» ni «Privado» (la base no deja guardarlos).
+test('perfiles siempre públicos: amigos y desconocidos los ven; «Sólo amigos» ya no se puede guardar', async () => {
   const owner = await player('vis_owner@test.dev');
   const friend = await player('vis_friend@test.dev');
   const stranger = await player('vis_stranger@test.dev');
-  await db.query(
-    `update public.user_settings set profile_visibility = 'friends' where user_id = $1`,
-    [owner],
+  await assert.rejects(
+    db.query(`update public.user_settings set profile_visibility = 'friends' where user_id = $1`, [owner]),
+    /user_settings_profile_visibility_check/,
   );
   await send(friend, owner);
   await respond(owner, friend, true);
   assert.equal((await profile(friend, owner)).is_public, true);
-  assert.equal((await profile(stranger, owner)).is_public, false);
+  assert.equal((await profile(stranger, owner)).is_public, true);
   assert.equal((await profile(owner, owner)).friendship, 'self');
 });
 
@@ -249,7 +253,7 @@ test('misiones diarias: progreso real, se cobran una vez por día y muestran ami
   assert.equal(friendly().claimed, true);
 });
 
-test('actividad: subidas de rango y logros de amigos; un perfil privado sólo muestra el rango', async () => {
+test('actividad: subidas de rango y repasos de amigos (perfiles siempre públicos)', async () => {
   const [me, friend] = await friendsPair('act');
   await db.query(
     `with b as (insert into public.battles (language_code) select target_language from public.profiles where id = $1 returning id, language_code)
@@ -264,23 +268,12 @@ test('actividad: subidas de rango y logros de amigos; un perfil privado sólo mu
   );
   const kinds = async () =>
     (await rpc(me, 'select * from public.get_friend_activity()')).map((e) => e.kind).sort();
-  // user_settings arranca en 'private' o 'public' según el alta: forzarlo.
-  await db.query(
-    `update public.user_settings set profile_visibility = 'friends' where user_id = $1`,
-    [friend],
-  );
   assert.deepEqual(await kinds(), ['new_friend', 'rank_up', 'reviews_week']);
   const rank = (await rpc(me, 'select * from public.get_friend_activity()')).find(
     (e) => e.kind === 'rank_up',
   );
   assert.equal(rank.value, 395);
   assert.equal(rank.value2, 412);
-
-  await db.query(
-    `update public.user_settings set profile_visibility = 'private' where user_id = $1`,
-    [friend],
-  );
-  assert.deepEqual(await kinds(), ['new_friend', 'rank_up']);
 });
 
 test('los valores de las misiones diarias coinciden con shared/friendChallenges.ts', async () => {

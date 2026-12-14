@@ -182,8 +182,9 @@ test('liquidación completa: ratings, historial, partida y logros en una transac
 
   assert.deepEqual(
     result.achievements[alice].map((x) => x.id),
-    // Al posicionarse en 1016 cuenta el rango máximo alcanzado.
-    ['first_win', 'peak_silver', 'peak_gold', 'peak_platinum'],
+    // Al posicionarse en 1018 cuenta el rango máximo alcanzado: Plata (400) y Oro (750); Platino
+    // empieza en 1150 desde la escalera v2 (shared/ranking.ts).
+    ['first_win', 'peak_silver', 'peak_gold'],
   );
   assert.equal(result.achievements[alice][0].title, 'Campeón · Nivel 1');
   assert.deepEqual(result.achievements[bob], []);
@@ -287,7 +288,7 @@ test('anti-farming: el mismo rival en 24 h baja el K y luego deja de mover el ra
   );
   assert.deepEqual(
     placement.map((x) => x.id),
-    // Posicionado (ya ganó): el rango máximo cuenta (1000+ = Platino).
+    // Posicionado (ya ganó): el rango máximo cuenta (Oro desde 750; Platino recién en 1150).
     [
       'placement_done',
       'first_win',
@@ -295,7 +296,6 @@ test('anti-farming: el mismo rival en 24 h baja el K y luego deja de mover el ra
       'win_streak_5',
       'peak_silver',
       'peak_gold',
-      'peak_platinum',
     ],
   );
 });

@@ -36,11 +36,21 @@ const j = (v) => JSON.stringify(v);
 
 /** La Edge Function, acción start. */
 async function start(user, sessionId, lessonId) {
-  return service(async () => {
+  const started = await service(async () => {
     const plan = await fn('learning_lesson_plan', [user, lessonId]);
     const orders = presentationOrders(sessionId, plan);
     return fn('learning_start_lesson', [user, sessionId, lessonId, j(orders)]);
   });
+  // Una lección no se termina en menos de 1,5 s por ejercicio desde que se presentó
+  // (20270206120000_security_hardening.sql, lesson_too_fast): simulamos que el jugador tardó. Las
+  // presentaciones son inmutables: sólo en esta base desechable se apaga su trigger para atrasarlas.
+  await db.exec(`alter table public.exercise_presentations disable trigger user`);
+  await db.query(
+    `update public.exercise_presentations set presented_at = presented_at - interval '1 hour' where session_id = $1`,
+    [sessionId],
+  );
+  await db.exec(`alter table public.exercise_presentations enable trigger user`);
+  return started;
 }
 
 /** La Edge Function, acción submit. */
@@ -469,10 +479,21 @@ test('sesiones ajenas: ni presentar, ni leer, ni enviar con la sesión de otra c
     ),
   );
   assert.match(String(direct?.message), /session_conflict/);
-  // Después de que Alice envía, Bob tampoco puede reclamar la sesión por la ruta vieja.
+  // Después de que Alice envía, Bob tampoco puede reclamar la sesión por la ruta vieja: desde
+  // 20270206120000 la app ya no puede guardar lecciones por ahí (legacy_lesson_retired) y, por la vía
+  // interna (service_role), la sesión ya es de Alice (session_conflict).
   await submit(alice, session, lesson, answerAll(snaps));
-  const legacy = await errorOf(
+  const retired = await errorOf(
     as(db, 'authenticated', bob, () =>
+      db.query(
+        `select public.submit_learning_session($1, 'lesson', $2, now() - interval '1 minute', $3::jsonb, 'UTC')`,
+        [session, lesson, j(graded.attempts)],
+      ),
+    ),
+  );
+  assert.match(String(retired?.message), /legacy_lesson_retired/);
+  const legacy = await errorOf(
+    as(db, 'service_role', bob, () =>
       db.query(
         `select public.submit_learning_session($1, 'lesson', $2, now() - interval '1 minute', $3::jsonb, 'UTC')`,
         [session, lesson, j(graded.attempts)],
@@ -661,7 +682,7 @@ test('permisos: la app no puede llamar las funciones ni leer las correcciones; s
   }
 });
 
-test('compatibilidad: la ruta vieja (lecciones y repasos) sigue igual y queda no reconstruible', async () => {
+test('compatibilidad: la ruta vieja queda cerrada para la app y, por dentro, sigue igual y no reconstruible', async () => {
   const lesson = await lessonWith('translation_choice');
   const user = await learner(lesson);
   const exercises = await all(
@@ -669,23 +690,28 @@ test('compatibilidad: la ruta vieja (lecciones y repasos) sigue igual y queda no
     [lesson],
   );
   const session = randomUUID();
-  const r = await as(db, 'authenticated', user, () =>
-    one(
-      `select public.submit_learning_session($1, 'lesson', $2, now() - interval '1 minute', $3::jsonb, 'UTC') r`,
-      [
-        session,
-        lesson,
-        j(
-          exercises.map((e) => ({
-            exercise_id: e.id,
-            answer: e.answer,
-            correct: true,
-            first_try: true,
-            response_ms: 1000,
-          })),
-        ),
-      ],
-    ),
+  const legacyAttempts = j(
+    exercises.map((e) => ({
+      exercise_id: e.id,
+      answer: e.answer,
+      correct: true,
+      first_try: true,
+      response_ms: 1000,
+    })),
+  );
+  const legacySql = `select public.submit_learning_session($1, 'lesson', $2, now() - interval '1 minute', $3::jsonb, 'UTC') r`;
+  // Desde 20270206120000 la app no puede guardar lecciones con su propio veredicto (como los repasos).
+  const retired = await errorOf(
+    as(db, 'authenticated', user, () => one(legacySql, [session, lesson, legacyAttempts])),
+  );
+  assert.match(String(retired?.message), /legacy_lesson_retired/);
+  assert.equal(
+    (await one(`select count(*)::int n from public.learning_sessions where id = $1`, [session])).n,
+    0,
+  );
+  // Los flujos internos (service_role) siguen por el cuerpo v1 y quedan no reconstruibles.
+  const r = await as(db, 'service_role', user, () =>
+    one(legacySql, [session, lesson, legacyAttempts]),
   );
   assert.equal(r.r.duplicate, false);
   const recon = await all(

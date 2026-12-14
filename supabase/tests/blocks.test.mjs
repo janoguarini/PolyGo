@@ -1,12 +1,13 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createDb, createUser, as } from './harness.mjs';
+import { createDb, createUser, as, reopenLegacyRankedForTests } from './harness.mjs';
 
 let db;
 
 before(async () => {
   db = await createDb();
+  await reopenLegacyRankedForTests(db);
 });
 
 async function player(email, rating = 1000) {

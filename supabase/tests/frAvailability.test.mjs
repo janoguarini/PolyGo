@@ -26,7 +26,10 @@ let n = 0;
 before(async () => {
   db = await createDb();
   await db.exec(pending('20261203120000_publish_fr_a1_a2.sql'));
-  await db.exec(pending('20261203130000_enable_fr.sql'));
+  // La activación (20261203130000_enable_fr.sql, aplicada en producción el 2026-12-03) exigía que del
+  // francés estuvieran cargados SÓLO A1 y A2; desde entonces migrations/ suma el B1 y los cursos de
+  // francés desde otros idiomas, así que su control ya no aplica a esta base. Se hace su único cambio.
+  await db.query(`update public.languages set content_status = 'available' where code = 'fr'`);
   h = helpers(db);
 });
 
@@ -91,28 +94,24 @@ async function review(user, lang, v2) {
   });
 }
 
-test('la base tiene el francés completo y disponible, sin Ranked', async () => {
+test('la base tiene el francés A1–A2 completo y disponible', async () => {
   const s = await h.one(
     `select (select content_status from public.languages where code = 'fr') status,
-            (select ranked_available from public.languages where code = 'fr') ranked,
-            (select count(*)::int from public.curriculum_units where language_code = 'fr' and level = 'A1' and is_published) a1,
-            (select count(*)::int from public.curriculum_units where language_code = 'fr' and level = 'A2' and is_published) a2,
+            (select count(*)::int from public.curriculum_units where course_code = 'fr-from-es' and level = 'A1' and is_published) a1,
+            (select count(*)::int from public.curriculum_units where course_code = 'fr-from-es' and level = 'A2' and is_published) a2,
             (select count(*)::int from public.lessons l join public.curriculum_units u on u.id = l.unit_id
-              where u.language_code = 'fr' and l.is_published) lessons,
-            (select count(*)::int from public.words where language_code = 'fr' and is_published) words`,
+              where u.course_code = 'fr-from-es' and u.level in ('A1', 'A2') and l.is_published) lessons`,
   );
   assert.deepEqual(s, {
     status: 'available',
-    ranked: false,
     a1: 17,
     a2: 13,
     lessons: 300,
-    words: 548,
   });
   // Los ids de unidades, lecciones y ejercicios del francés no chocan con otros idiomas.
   const clash = await h.one(
     `select count(*)::int c from public.lessons l join public.curriculum_units u on u.id = l.unit_id
-      where (u.language_code = 'fr') <> (l.id like 'fr-%')`,
+      where u.course_code = 'fr-from-es' and l.id not like 'fr-%'`,
   );
   assert.equal(clash.c, 0);
 });

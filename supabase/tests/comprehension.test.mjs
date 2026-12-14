@@ -375,10 +375,11 @@ test('C.2: U13 y U14 existen sin publicar; la app no las ve', async () => {
       },
     ],
   );
-  // Las 12 unidades escritas de inglés A1 siguen en sus posiciones, publicadas.
+  // Las 12 unidades escritas de inglés A1 (curso para hispanohablantes) siguen en sus posiciones,
+  // publicadas. Los cursos de inglés desde pt/it/fr (ept-/eit-/efr-) son otros cursos y no cuentan.
   const written = await h.all(
     `select id, position, is_published from public.curriculum_units
-     where language_code = 'en' and level = 'A1' and not (id = any($1)) order by position`,
+     where course_code = 'en-from-es' and level = 'A1' and not (id = any($1)) order by position`,
     [PLANNED_UNITS],
   );
   assert.deepEqual(
@@ -439,12 +440,23 @@ test('C.2: la huésped de U13 es una persona ficticia de content_personas, y sus
     ['reading', 'reading', 'reading'],
   );
   // Ninguna otra versión muestra un correo (salvo las lecciones escritas de U13, fase C.3, que citan a
-  // la misma persona: lo prueba supabase/tests/planned.test.mjs).
-  const others = await h.one(
-    `select count(*)::int n from public.exercise_item_versions v join public.exercises e on e.item_version_id = v.id
-     where e.lesson_id not like 'a1-u13-%' and v.payload::text ~ '[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]+'`,
+  // la misma persona: lo prueba supabase/tests/planned.test.mjs; y sus copias en los cursos de inglés
+  // desde pt/it/fr, ept-/eit-/efr-a1-u13-*, que citan a la misma persona ficticia).
+  const others = await h.all(
+    `select distinct e.lesson_id from public.exercise_item_versions v join public.exercises e on e.item_version_id = v.id
+     where e.lesson_id not like 'a1-u13-%' and v.payload::text ~ '[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]+'
+     order by 1`,
   );
-  assert.equal(others.n, 0);
+  assert.deepEqual(
+    others.filter((r) => !/^e(pt|it|fr)-a1-u13-/.test(r.lesson_id)),
+    [],
+  );
+  const copies = await h.all(
+    `select distinct e.lesson_id from public.exercise_item_versions v join public.exercises e on e.item_version_id = v.id
+     where e.lesson_id ~ '^e(pt|it|fr)-a1-u13-' and strpos(v.payload::text, $1) > 0`,
+    [guest.email],
+  );
+  assert.equal(copies.length, others.length, 'las copias citan el mismo correo ficticio');
 });
 
 test('el desbloqueo no cambia: quien terminó una unidad sigue con la siguiente desbloqueada', async () => {
@@ -571,6 +583,8 @@ test('respuestas: espacios, mayúsculas, opción inventada y texto libre no son 
   const user = await h.learner(lesson);
   const session = randomUUID();
   await h.startLesson(user, session, lesson);
+  // Llama la SQL directamente (sin h.submitLesson): el jugador «tardó» lo mínimo (lesson_too_fast).
+  await h.ageSession(session);
   const snaps = await h.snapshotsOf(user, session);
   const [a, b, c, d] = snaps;
   // exact_option compara por valor, carácter por carácter, contra el conjunto presentado: la app manda
@@ -652,6 +666,8 @@ test('el cliente no decide: veredicto, opción u opciones alteradas se rechazan'
   const user = await h.learner(lesson);
   const session = randomUUID();
   await h.startLesson(user, session, lesson);
+  // Llama la SQL directamente (sin h.submitLesson): el jugador «tardó» lo mínimo (lesson_too_fast).
+  await h.ageSession(session);
   const snaps = await h.snapshotsOf(user, session);
   // El cliente dice «correcta» con una opción equivocada: el servidor corrige incorrecta.
   const lies = answerAll(snaps, wrongAnswer, { client_verdict: 'correct' });

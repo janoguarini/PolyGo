@@ -57,21 +57,23 @@ describe('pulido de MP3 (tanda 4 de voces)', () => {
     expect(readBits(r.data, 0, 30, 8)).toBe(0);
     // Ningún cuadro se vacía: el reservorio sigue entero y los datos de la voz, intactos.
     for (let k = 0; k < 24; k++) expect(readBits(r.data, 96 * k, 9, 12)).toBe(300);
-    // Los demás, con el ajuste de volumen (voz a −14 dB → −3 dB: 2 pasos abajo).
-    expect(readBits(r.data, 96, 30, 8)).toBe(138);
+    // Los demás, con el ajuste de volumen (voz a −14 dB → objetivo −20 dB: 4 pasos abajo).
+    expect(readBits(r.data, 96, 30, 8)).toBe(136);
     expect(readBits(r.data, 96 * 2, 0, 8)).toBe(150);
   });
 
   it('nivela el volumen en pasos de 1,5 dB sin pasar el techo', () => {
     const quiet = { duration: 1, voiced: 0.5, mean: -29, peak: -10 };
-    // Voz a −26 dB → quiere +9 dB, pero el pico deja +9,5: 6 pasos.
-    expect(gainSteps(quiet)).toBe(6);
+    // Voz a −26 dB → quiere +6 dB (4 pasos); el pico a −10 deja hasta +7 dB: 4 pasos.
+    expect(gainSteps(quiet)).toBe(4);
+    // Con el pico a −7 el techo (−3 dB) deja sólo +4 dB: 2 pasos aunque quiera 4.
+    expect(gainSteps({ ...quiet, peak: -7 })).toBe(2);
     expect(gainSteps({ ...quiet, peak: -4 })).toBe(Math.floor((PEAK_CEILING_DB + 4) / 1.5));
     expect(gainSteps({ duration: 1, voiced: 0, mean: -90, peak: -90 })).toBe(0);
     const r = polishMp3(mp3, { duration: 40 * FRAME_S, lead: 0, tail: 0, ...quiet })!;
     expect(r.cutStart).toBe(0);
-    expect(readBits(r.data, 0, 30, 8)).toBe(146);
-    // Muy fuerte: se baja.
-    expect(gainSteps({ duration: 1, voiced: 1, mean: -13, peak: -1 })).toBe(-3);
+    expect(readBits(r.data, 0, 30, 8)).toBe(144);
+    // Muy fuerte: se baja (voz a −13 dB → −20 dB: 5 pasos abajo).
+    expect(gainSteps({ duration: 1, voiced: 1, mean: -13, peak: -1 })).toBe(-5);
   });
 });

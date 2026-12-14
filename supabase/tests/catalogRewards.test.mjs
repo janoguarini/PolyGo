@@ -117,17 +117,25 @@ test('idioma: la skin pide el nivel completo (empezar el curso no alcanza)', asy
   await db.query(
     `update public.lessons set is_published = true where unit_id in (select id from public.curriculum_units where language_code = 'it' and level = 'A2')`,
   );
-  // La primera regla de idioma cuyo nivel tiene 12 unidades publicadas en esta base (depende del contenido cargado).
+  // La primera regla de idioma cuyo nivel tiene 12 unidades publicadas en UN mismo curso (desde
+  // 20270212120000 el avance se cuenta por curso: it-from-es y it-from-en no se suman). Depende del
+  // contenido cargado en esta base.
   let rule = null;
   let units = [];
   for (const r of COURSE_SKIN_REWARDS) {
     const { rows } = await db.query(
-      `select u.id from public.curriculum_units u where u.language_code = $1 and u.level = $2 and u.is_published order by u.position limit 12`,
+      `select (array_agg(u.id order by u.position))[1:12] as ids
+       from public.curriculum_units u
+       where u.language_code = $1 and u.level = $2 and u.is_published
+       group by u.course_code
+       having count(*) >= 12
+       order by u.course_code
+       limit 1`,
       [r.language, r.level],
     );
-    if (rows.length === 12) {
+    if (rows.length === 1) {
       rule = r;
-      units = rows;
+      units = rows[0].ids.map((id) => ({ id }));
       break;
     }
   }

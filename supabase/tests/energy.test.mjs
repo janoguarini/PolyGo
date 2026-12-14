@@ -9,9 +9,10 @@ import { ENERGY } from '../../shared/energy.ts';
 let db;
 
 // Contenido propio (en portugués, como learning.test) para no depender del orden de desbloqueo real.
+// En B2, que el portugués no tiene: en A2 la posición 1 ya es del curso real (pt-from-es).
 const FIXTURE = `
   insert into public.curriculum_units (id, language_code, level, position, title_es, title_en, description_es, emoji, is_published)
-  values ('zz-energy-u1', 'pt', 'A2', 1, 'Unidad', 'Unit', 'desc', '⚡', true);
+  values ('zz-energy-u1', 'pt', 'B2', 1, 'Unidad', 'Unit', 'desc', '⚡', true);
   insert into public.lessons (id, unit_id, position, title_es, objective_es, is_published) values
     ('zz-energy-l1', 'zz-energy-u1', 1, 'Lección 1', 'obj', true);
   insert into public.words (id, language_code, unit_id, text, translation_es, is_published) values
@@ -42,9 +43,16 @@ const rpc = (u, sql, params = []) =>
   as(db, 'authenticated', u, async () => (await db.query(sql, params)).rows[0]?.r);
 const energy = (u) => rpc(u, 'select public.get_energy() as r');
 
-/** Lección terminada; con un error en el primer intento y el reintento bien (no gasta de más). */
+/** Como la app pero por la vía interna: desde 20270206120000 la app ya no guarda lecciones por la RPC vieja. */
+const serviceRpc = (u, sql, params = []) =>
+  as(db, 'service_role', u, async () => (await db.query(sql, params)).rows[0]?.r);
+
+/**
+ * Lección terminada; con un error en el primer intento y el reintento bien (no gasta de más). Por el
+ * cuerpo v1 como service_role (el mismo que usa learning-session); el gasto de energía es el mismo.
+ */
 const finishLesson = (u, id = randomUUID()) =>
-  rpc(
+  serviceRpc(
     u,
     `select public.submit_learning_session($1, 'lesson', 'zz-energy-l1', now() - interval '2 minutes', $2::jsonb, 'UTC') as r`,
     [

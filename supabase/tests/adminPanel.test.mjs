@@ -480,7 +480,8 @@ test('métricas: excluyen cuentas internas, cuentan lo real y no inventan ingres
   }
   await db.query(
     `insert into public.user_entitlements (user_id, entitlement, source, starts_at, expires_at, product_id, will_renew)
-     values ($1, 'plus', 'app_store', now() - interval '1 hour', now() + interval '30 days', 'polygo_plus_monthly', false)`,
+     values ($1, 'plus', 'app_store', now(), now() + interval '30 days', 'polygo_plus_monthly', false)`,
+    // now() y no «hace 1 hora»: pasada la medianoche de Buenos Aires eso caía ayer.
     [r1],
   );
   // r2: una partida Ranked contra bot, gana y sube de Bronce a Plata.

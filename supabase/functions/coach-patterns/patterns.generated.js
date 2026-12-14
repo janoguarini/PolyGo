@@ -94,39 +94,34 @@ var LANGUAGES = [
     support: { code: "en", targetName: "Spanish" }
   },
   {
-    // Alemán A1 U1–U17 y A2 U1–U13 en preparación (docs/DE_A1_A2.md), para una versión futura de
-    // la app: oculto hasta que el curso esté completo, cargado y publicado. Sin curso en
-    // shared/courses.ts ni Ranked todavía. Para habilitarlo: status 'available', levels ['A1', 'A2'],
-    // 'de' en el ORDER de shared/courses.ts y la fila en public.languages / public.courses.
+    // Alemán A1–B1 (docs/DE_A1_A2.md, docs/DE_B1.md): abierto con la versión 1.0 de la app. Sin
+    // Ranked (no hay banco de Word Rush en alemán): la pestaña muestra «Próximamente».
     code: "de",
     name: "Alemán",
     inName: "en alemán",
     alName: "al alemán",
     flag: "🇩🇪",
-    status: "hidden",
+    status: "available",
     ranked: false,
     speechLocale: "de-DE",
     script: "latin",
     variant: "Alemán estándar de Alemania",
-    levels: []
+    levels: ["A1", "A2", "B1"]
   },
   {
-    // Japonés A1 y A2 en preparación (docs/JA_A1_A2.md), para una versión futura de la app: oculto
-    // hasta que el curso esté completo, cargado y publicado, como el alemán. Sin curso en
-    // shared/courses.ts ni Ranked. Para habilitarlo: status 'available', levels ['A1', 'A2'], 'ja' en
-    // el ORDER de shared/courses.ts, la fila en public.languages / public.courses y el romaji encima
-    // en la app (docs/JA_A1_A2.md §6).
+    // Japonés A1–B1 (docs/JA_A1_A2.md, docs/JA_B1.md), con romaji encima: abierto con la versión 1.0
+    // de la app. Sin Ranked, como el alemán.
     code: "ja",
     name: "Japonés",
     inName: "en japonés",
     alName: "al japonés",
     flag: "🇯🇵",
-    status: "hidden",
+    status: "available",
     ranked: false,
     speechLocale: "ja-JP",
     script: "ja",
     variant: "Japonés estándar (hiragana, katakana y kanji básicos, con romaji)",
-    levels: []
+    levels: ["A1", "A2", "B1"]
   }
 ];
 var DEFAULT_LANGUAGE = LANGUAGES[0];
@@ -413,6 +408,75 @@ function jaFold(text) {
   s = s.replace(/sy/g, "sh").replace(/zy|jy|dy/g, "j").replace(/ty/g, "ch").replace(/c(?=[aueo])/g, "k").replace(/cch/g, "tch").replace(/(?<!t)si/g, "shi").replace(/ti/g, "chi").replace(/(?<![t])tu/g, "tsu").replace(/zi|di/g, "ji").replace(/du/g, "zu").replace(/hu/g, "fu").replace(/m(?=[bpm])/g, "n").replace(/nn/g, "n").replace(/wo/g, "o").replace(/(?<![sc])ha/g, "wa").replace(/(?<![sc])he/g, "e").replace(/ou|oo/g, "o").replace(/uu/g, "u").replace(/aa/g, "a").replace(/ii/g, "i").replace(/ee/g, "e");
   return s;
 }
+var ROMAJI_KANA = (() => {
+  const map = {};
+  for (const [kana, romaji] of Object.entries(BASE))
+    if (!/[ぁぃぅぇぉゎゐゑをんぢづ]/.test(kana)) map[romaji] ??= kana;
+  for (const [kana, romaji] of Object.entries(DIGRAPH)) if (!/[ぢ]/.test(kana)) map[romaji] ??= kana;
+  Object.assign(map, {
+    // Wapuro / Kunrei y lo que escriben los teclados japoneses.
+    si: "し",
+    ti: "ち",
+    tu: "つ",
+    hu: "ふ",
+    zi: "じ",
+    di: "ぢ",
+    du: "づ",
+    wo: "を",
+    sya: "しゃ",
+    syu: "しゅ",
+    syo: "しょ",
+    tya: "ちゃ",
+    tyu: "ちゅ",
+    tyo: "ちょ",
+    cya: "ちゃ",
+    cyu: "ちゅ",
+    cyo: "ちょ",
+    zya: "じゃ",
+    zyu: "じゅ",
+    zyo: "じょ",
+    jya: "じゃ",
+    jyu: "じゅ",
+    jyo: "じょ",
+    dya: "ぢゃ",
+    dyu: "ぢゅ",
+    dyo: "ぢょ",
+    thi: "てぃ",
+    dhi: "でぃ",
+    twu: "とぅ",
+    dwu: "どぅ",
+    ca: "か",
+    cu: "く",
+    co: "こ",
+    qa: "くぁ",
+    la: "ぁ",
+    li: "ぃ",
+    lu: "ぅ",
+    le: "ぇ",
+    lo: "ぉ",
+    xa: "ぁ",
+    xi: "ぃ",
+    xu: "ぅ",
+    xe: "ぇ",
+    xo: "ぉ",
+    xtu: "っ",
+    ltu: "っ",
+    xtsu: "っ",
+    ltsu: "っ",
+    xya: "ゃ",
+    xyu: "ゅ",
+    xyo: "ょ",
+    lya: "ゃ",
+    lyu: "ゅ",
+    lyo: "ょ",
+    va: "ゔぁ",
+    vi: "ゔぃ",
+    vu: "ゔ",
+    ve: "ゔぇ",
+    vo: "ゔぉ"
+  });
+  return map;
+})();
 
 // shared/answers.ts
 var CONTRACTIONS = {
@@ -4808,7 +4872,9 @@ var ES_NAMES = {
   it: "italiano",
   fr: "francés",
   pt: "portugués",
-  zh: "chino"
+  zh: "chino",
+  de: "alemán",
+  ja: "japonés"
 };
 var ES = {
   q: guillemets,
@@ -4855,7 +4921,9 @@ var EN_NAMES = {
   it: "Italian",
   fr: "French",
   pt: "Portuguese",
-  zh: "Chinese"
+  zh: "Chinese",
+  de: "German",
+  ja: "Japanese"
 };
 var EN = {
   q: curly,
@@ -4902,7 +4970,9 @@ var IT_NAMES = {
   it: "italiano",
   fr: "francese",
   pt: "portoghese",
-  zh: "cinese"
+  zh: "cinese",
+  de: "tedesco",
+  ja: "giapponese"
 };
 var IT = {
   q: guillemets,
@@ -4949,7 +5019,9 @@ var FR_NAMES = {
   it: "italien",
   fr: "français",
   pt: "portugais",
-  zh: "chinois"
+  zh: "chinois",
+  de: "allemand",
+  ja: "japonais"
 };
 var FR = {
   q: frQuote,
@@ -4996,7 +5068,9 @@ var PT_NAMES = {
   it: "italiano",
   fr: "francês",
   pt: "português",
-  zh: "chinês"
+  zh: "chinês",
+  de: "alemão",
+  ja: "japonês"
 };
 var PT = {
   q: curly,

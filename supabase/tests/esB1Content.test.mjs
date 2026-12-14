@@ -7,7 +7,7 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 
 import { createDb, createUser, as } from './harness.mjs';
 import { answerAll, helpers } from './learningHelpers.mjs';
@@ -24,7 +24,10 @@ import { ES_B1_PATH as ES_PATH } from '../../content/es-course.ts';
 const migrationsDir = new URL('../migrations/', import.meta.url);
 const pendingDir = new URL('../pending/', import.meta.url);
 const migration = (name) => readFileSync(new URL(name, migrationsDir), 'utf8');
-const pending = (name) => readFileSync(new URL(name, pendingDir), 'utf8');
+// La publicación vive en pending/ hasta aplicarse; después se mueve a migrations/ (y la base de
+// prueba ya la trae aplicada: el test comprueba que reaplicarla no cambia nada).
+const pending = (name) =>
+  readFileSync(new URL(name, existsSync(new URL(name, pendingDir)) ? pendingDir : migrationsDir), 'utf8');
 
 const unitKey = (p) => `es-${p.level.toLowerCase()}-u${String(p.unit.position).padStart(2, '0')}`;
 const UNITS = ES_PATH.map(unitKey);

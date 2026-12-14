@@ -1,4 +1,5 @@
-// Idiomas del perfil público (supabase/migrations/20270122130000_public_profile_languages.sql).
+// Idiomas del perfil público (supabase/migrations/20270122130000_public_profile_languages.sql y
+// 20270404120000_public_languages_rank.sql).
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -48,27 +49,27 @@ test('público: muestra sus cursos con el activo primero', async () => {
   assert.ok(r.some((x) => x.course_code === 'fr-from-es' && x.current === false && x.language_code === 'fr'));
 });
 
-test('privado: nada para los demás, todo para uno mismo', async () => {
-  const viewer = await player('pl_v');
-  const target = await player('pl_p');
-  await visibility(target, 'private');
-  await enroll(target, 'it-from-es');
-  assert.deepEqual(await langs(viewer, target), []);
-  assert.ok((await langs(target, target)).some((x) => x.course_code === 'it-from-es'));
-});
-
-test('sólo amigos: lo ven sus amigos, no el resto', async () => {
+// Desde 20261130190318_profiles_always_public.sql todos los perfiles son públicos (la visibilidad
+// 'private'/'friends' ya no se puede guardar): cualquiera con sesión ve los idiomas.
+test('siempre público: lo ven uno mismo, sus amigos y desconocidos', async () => {
   const friend = await player('pl_f');
   const stranger = await player('pl_s');
   const target = await player('pl_a');
-  await visibility(target, 'friends');
+  await visibility(target, 'public');
   await enroll(target, 'pt-from-es');
   await db.query(
     `insert into public.friendships (requester_id, addressee_id, status, responded_at) values ($1, $2, 'accepted', now())`,
     [friend, target],
   );
-  assert.ok((await langs(friend, target)).some((x) => x.course_code === 'pt-from-es'));
-  assert.deepEqual(await langs(stranger, target), []);
+  for (const viewer of [target, friend, stranger]) {
+    assert.ok((await langs(viewer, target)).some((x) => x.course_code === 'pt-from-es'));
+  }
+});
+
+test('la visibilidad privada ya no se puede guardar', async () => {
+  const target = await player('pl_p');
+  await assert.rejects(visibility(target, 'private'), /user_settings_profile_visibility_check/);
+  await assert.rejects(visibility(target, 'friends'), /user_settings_profile_visibility_check/);
 });
 
 test('permisos: anon no puede llamarla', async () => {
