@@ -3,18 +3,57 @@
 > PolyGo es una app gratuita para iPhone y Android para aprender un idioma nuevo jugando. Su diferencial son las partidas competitivas 1 contra 1 en vivo (Ranked · Word Rush, 60 segundos) contra rivales de todo el mundo, con ELO y rangos de Bronce a Gran Maestro; además tiene lecciones cortas, repaso con repetición espaciada y salas para jugar con amigos o con toda una clase.
 
 Datos clave:
-- Disponibilidad: Disponible gratis en App Store (iPhone) y Google Play (Android).
-- Idiomas: inglés, italiano, portugués, chino mandarín y francés para hispanohablantes; español para angloparlantes; inglés también para quienes hablan portugués, italiano o francés.
-- Niveles (Marco Común Europeo): todos los cursos van desde cero (A1) hasta B1 (intermedio), pasando por A2; el de inglés llega hasta B2 (intermedio alto). Hay un test de nivel para empezar en el punto justo.
+- Disponibilidad: Disponible gratis en Google Play (Android). En iPhone (App Store) todavía no está publicada: llega muy pronto.
+- Idiomas: para hispanohablantes, inglés, francés, italiano, portugués (de Brasil), chino mandarín, alemán y japonés; para angloparlantes, español, francés, italiano, portugués, chino mandarín, alemán y japonés; para francohablantes, inglés, español, italiano, portugués, chino mandarín, alemán y japonés; para quienes hablan portugués o italiano, inglés. En total, 23 cursos explicados en el idioma de quien aprende.
+- Niveles (Marco Común Europeo): todos los cursos van desde cero (A1) hasta B1 (intermedio), pasando por A2; los de inglés llegan hasta B2 (intermedio alto). Hay un test de nivel para empezar en el punto justo.
 - Aprender: un camino de lecciones de unos 5 minutos (elegir, escuchar, escribir, unir parejas); sin errores la lección queda dorada con 3 estrellas.
 - Repasar: las palabras vuelven justo antes de olvidarlas (repetición espaciada) y hay una palabra del día.
-- Competir (Ranked): Word Rush, partidas 1 contra 1 en vivo de 60 segundos con 5 microjuegos (Swipe Battle, Connect, Audio Blitz, Sentence Rush e Imagen), combos y «Frenesí» (puntos dobles los últimos 15 segundos). Emparejamiento por ELO en el idioma que estás aprendiendo, rivales de todo el mundo (se ve el país de cada uno), 8 rangos (Bronce, Plata, Oro, Platino, Esmeralda, Diamante, Maestro y Gran Maestro) y clasificación por idioma y global. La dificultad sube con el rango.
+- Competir (Ranked): Word Rush, partidas 1 contra 1 en vivo de 60 segundos con 5 microjuegos (Swipe Battle, Connect, Audio Blitz, Sentence Rush e Imagen), combos y «Frenesí» (puntos dobles los últimos 15 segundos). Ranked está en inglés, español, francés, italiano, portugués y chino (todavía no en alemán ni japonés). Emparejamiento por ELO en el idioma que estás aprendiendo, rivales de todo el mundo (se ve el país de cada uno), 8 rangos (Bronce, Plata, Oro, Platino, Esmeralda, Diamante, Maestro y Gran Maestro) y clasificación por idioma y global. La dificultad sube con el rango.
 - Después de cada partida: análisis con cada error (contra quién y en qué formato) y entrenamiento de esos errores con el Coach.
 - Jugar con amigos: sala 1 contra 1 con código (el anfitrión elige idioma y dificultad; no cambia el ELO) y salas de hasta 50 personas tipo concurso en vivo, con ranking y podio, ideales para clases y grupos (crear una sala requiere PolyGo Plus; entrar es gratis).
 - Por qué aprender jugando funciona: lo nuevo se aprende en lecciones de 5 minutos, el repaso lo trae de vuelta antes de olvidarlo y las partidas obligan a recordarlo rápido y bajo presión, lo que lo fija.
 - Hábito: racha diaria con protector, misiones diarias, logros, niveles de experiencia y colección de skins de zorro.
 - Precio: gratis; PolyGo Plus es opcional.
 - Web: https://polygoidiomas.com/
+
+## Cursos
+
+Una página por curso con el temario completo (unidades por nivel) y preguntas frecuentes.
+
+- [Cursos para hispanohablantes](https://polygoidiomas.com/cursos/)
+- [Courses for English speakers](https://polygoidiomas.com/en/courses/)
+- [Cours pour francophones](https://polygoidiomas.com/fr/cours/)
+- Inglés para quienes hablan portugués o italiano: [https://polygoidiomas.com/pt/](https://polygoidiomas.com/pt/) y [https://polygoidiomas.com/it/](https://polygoidiomas.com/it/) (A1 a B2).
+
+### Para hispanohablantes (explicado en español)
+
+- [Curso de inglés gratis, desde cero y jugando](https://polygoidiomas.com/cursos/ingles): A1–B2, 53 unidades, 724 lecciones, con Ranked.
+- [Curso de francés gratis, desde cero y jugando](https://polygoidiomas.com/cursos/frances): A1–B1, 42 unidades, 480 lecciones, con Ranked.
+- [Curso de italiano gratis, desde cero y jugando](https://polygoidiomas.com/cursos/italiano): A1–B1, 40 unidades, 460 lecciones, con Ranked.
+- [Curso de portugués gratis, desde cero y jugando](https://polygoidiomas.com/cursos/portugues): A1–B1, 40 unidades, 460 lecciones, con Ranked.
+- [Curso de chino mandarín gratis, desde cero y jugando](https://polygoidiomas.com/cursos/chino): A1–B1, 40 unidades, 460 lecciones, con Ranked.
+- [Curso de alemán gratis, desde cero y jugando](https://polygoidiomas.com/cursos/aleman): A1–B1, 42 unidades, 420 lecciones, sin Ranked por ahora.
+- [Curso de japonés gratis, desde cero y jugando](https://polygoidiomas.com/cursos/japones): A1–B1, 40 unidades, 400 lecciones, sin Ranked por ahora.
+
+### For English speakers (explained in English)
+
+- [Learn Spanish for free, from zero, by playing](https://polygoidiomas.com/en/courses/spanish): A1–B1, 41 unidades, 470 lecciones, con Ranked.
+- [Learn French for free, from zero, by playing](https://polygoidiomas.com/en/courses/french): A1–B1, 42 unidades, 480 lecciones, con Ranked.
+- [Learn Italian for free, from zero, by playing](https://polygoidiomas.com/en/courses/italian): A1–B1, 40 unidades, 460 lecciones, con Ranked.
+- [Learn Portuguese for free, from zero, by playing](https://polygoidiomas.com/en/courses/portuguese): A1–B1, 40 unidades, 460 lecciones, con Ranked.
+- [Learn Mandarin Chinese for free, from zero, by playing](https://polygoidiomas.com/en/courses/chinese): A1–B1, 40 unidades, 460 lecciones, con Ranked.
+- [Learn German for free, from zero, by playing](https://polygoidiomas.com/en/courses/german): A1–B1, 42 unidades, 480 lecciones, sin Ranked por ahora.
+- [Learn Japanese for free, from zero, by playing](https://polygoidiomas.com/en/courses/japanese): A1–B1, 40 unidades, 460 lecciones, sin Ranked por ahora.
+
+### Pour francophones (expliqué en français)
+
+- [Cours d’anglais gratuit, depuis zéro, en jouant](https://polygoidiomas.com/fr/cours/anglais): A1–B2, 55 unidades, 749 lecciones, con Ranked.
+- [Cours d’espagnol gratuit, depuis zéro, en jouant](https://polygoidiomas.com/fr/cours/espagnol): A1–B1, 41 unidades, 470 lecciones, con Ranked.
+- [Cours d’italien gratuit, depuis zéro, en jouant](https://polygoidiomas.com/fr/cours/italien): A1–B1, 40 unidades, 460 lecciones, con Ranked.
+- [Cours de portugais gratuit, depuis zéro, en jouant](https://polygoidiomas.com/fr/cours/portugais): A1–B1, 40 unidades, 460 lecciones, con Ranked.
+- [Cours de chinois mandarin gratuit, depuis zéro, en jouant](https://polygoidiomas.com/fr/cours/chinois): A1–B1, 40 unidades, 460 lecciones, con Ranked.
+- [Cours d’allemand gratuit, depuis zéro, en jouant](https://polygoidiomas.com/fr/cours/allemand): A1–B1, 42 unidades, 480 lecciones, sin Ranked por ahora.
+- [Cours de japonais gratuit, depuis zéro, en jouant](https://polygoidiomas.com/fr/cours/japonais): A1–B1, 40 unidades, 460 lecciones, sin Ranked por ahora.
 
 ## Guías del blog
 
@@ -53,6 +92,7 @@ PolyGo también tiene un curso de inglés (A1 a B2, 55 unidades, 570 lecciones) 
 ## Páginas
 
 - [Inicio](https://polygoidiomas.com/): qué es PolyGo y cómo funciona.
+- [Cursos](https://polygoidiomas.com/cursos/): todos los cursos con su temario.
 - [PolyGo in English](https://polygoidiomas.com/en/): for English speakers learning Spanish (A1 to B1, explained in English).
 - [Blog](https://polygoidiomas.com/blog/): todas las guías.
 - [PolyGo Blog in English](https://polygoidiomas.com/en/blog/): guides for English speakers learning Spanish.
