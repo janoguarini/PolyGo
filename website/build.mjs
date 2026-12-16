@@ -209,8 +209,14 @@ const INSTAGRAM_ICON =
 const instagramHtml = (locale) =>
   `<a class="store store-ig" href="https://www.instagram.com/polygo.idiomas/" target="_blank" rel="noopener" aria-label="${locale.t.instagramAria}">${INSTAGRAM_ICON}<span><small>${locale.t.instagramSmall}</small><strong>Instagram</strong></span></a>`;
 
+// La ficha de Google Play en el idioma de la página (hl=es, pt-BR, it, fr, en).
+const playUrlFor = (locale) =>
+  config.playStoreUrl && !/[?&]hl=/.test(config.playStoreUrl)
+    ? `${config.playStoreUrl}${config.playStoreUrl.includes('?') ? '&' : '?'}hl=${locale.lang}`
+    : config.playStoreUrl;
+
 const storesHtml = (locale) =>
-  `<div class="stores">${storeButton(config.appStoreUrl, 'ios', APPLE_ICON, locale.t.appStoreSmall, 'App Store')}${storeButton(config.playStoreUrl, 'android', PLAY_ICON, locale.t.playSmall, 'Google Play')}</div>`;
+  `<div class="stores">${storeButton(config.appStoreUrl, 'ios', APPLE_ICON, locale.t.appStoreSmall, 'App Store')}${storeButton(playUrlFor(locale), 'android', PLAY_ICON, locale.t.playSmall, 'Google Play')}</div>`;
 
 // «stores» sin ningún enlace cargado: no hay a dónde mandar a nadie, así que sigue la lista de espera.
 const hasStoreLinks = Boolean(config.appStoreUrl || config.playStoreUrl);
@@ -467,13 +473,13 @@ const BOTS =
   'facebookexternalhit|meta-external|gptbot|chatgpt|oai-search|claude|anthropic|perplexity|bytespider|' +
   'amazonbot|applebot|petalbot|yandex|baidu|duckduck|bing|semrush|ahrefs|whatsapp|' +
   'embedly|cohere|diffbot|youbot|mistral|timpibot|ccbot|ia_archiver';
-const mobileRedirect =
+const mobileRedirect = (locale) =>
   live.ios || live.android
     ? `<script>(function(){try{var ua=navigator.userAgent||'';if(navigator.webdriver||/${BOTS}/i.test(ua))return;` +
       `if(/[?&]web(=|&|$)/.test(location.search))return;var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;` +
       `try{if(sessionStorage.getItem('pgWeb'))return;sessionStorage.setItem('pgWeb','1')}catch(e){}` +
       `var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);` +
-      `var t=ios?${JSON.stringify(live.ios ? config.appStoreUrl : '')}:/Android/.test(ua)?${JSON.stringify(live.android ? config.playStoreUrl : '')}:'';` +
+      `var t=ios?${JSON.stringify(live.ios ? config.appStoreUrl : '')}:/Android/.test(ua)?${JSON.stringify(live.android ? playUrlFor(locale) : '')}:'';` +
       `if(t)location.replace(t)}catch(e){}})();</script>`
     : '';
 
@@ -487,7 +493,8 @@ for (const page of PAGES) {
   const file = join(out, page.out ?? page.file);
   mkdirSync(dirname(file), { recursive: true });
   let html = render(page);
-  if (page.key === 'home' && mobileRedirect) html = html.replace('<head>', `<head>\n    ${mobileRedirect}`);
+  const redirect = page.key === 'home' ? mobileRedirect(page.locale ?? ES) : '';
+  if (redirect) html = html.replace('<head>', `<head>\n    ${redirect}`);
   writeFileSync(file, html);
 }
 if (existsSync(join(src, '404.html'))) {
