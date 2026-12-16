@@ -1,0 +1,6080 @@
+{
+ "de-from-en": {
+  "lessons": 480,
+  "words": 705,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Greetings and introductions",
+    "native": "Hallo!"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "Where you're from and languages",
+    "native": "Woher kommst du?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Numbers and age",
+    "native": "Eins, zwei, drei"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "Family",
+    "native": "Meine Familie"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎨",
+    "title": "Objects and colors",
+    "native": "Was ist das?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "The home",
+    "native": "Meine Wohnung"
+   },
+   {
+    "level": "A1",
+    "emoji": "🥨",
+    "title": "Food and drink",
+    "native": "Essen und Trinken"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "A normal day",
+    "native": "Mein Tag"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕒",
+    "title": "Time and days",
+    "native": "Wie spät ist es?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "The city",
+    "native": "Wo ist der Bahnhof?"
+   },
+   {
+    "level": "A1",
+    "emoji": "⚽",
+    "title": "Free time",
+    "native": "Freizeit"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Questions and shopping",
+    "native": "Was kostet das?"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Jobs and work",
+    "native": "Was bist du von Beruf?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🙂",
+    "title": "What people are like",
+    "native": "Wie ist er?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎂",
+    "title": "Dates and birthdays",
+    "native": "Alles Gute!"
+   },
+   {
+    "level": "A1",
+    "emoji": "⛅",
+    "title": "Weather and seasons",
+    "native": "Wie ist das Wetter?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚆",
+    "title": "Transportation and plans",
+    "native": "Mit dem Zug"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "What did you do on the weekend?",
+    "native": "Das Wochenende"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧳",
+    "title": "Trips",
+    "native": "Reisen"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "Restaurant and hotel",
+    "native": "Im Restaurant und im Hotel"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧸",
+    "title": "When I was a kid",
+    "native": "Als Kind"
+   },
+   {
+    "level": "A2",
+    "emoji": "🚨",
+    "title": "What happened?",
+    "native": "Was ist passiert?"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎉",
+    "title": "Invitations and plans",
+    "native": "Hast du Lust?"
+   },
+   {
+    "level": "A2",
+    "emoji": "💼",
+    "title": "Work and studies",
+    "native": "Arbeit und Studium"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Health",
+    "native": "Gesundheit"
+   },
+   {
+    "level": "A2",
+    "emoji": "⚖️",
+    "title": "Shopping and comparing",
+    "native": "Vergleiche"
+   },
+   {
+    "level": "A2",
+    "emoji": "💻",
+    "title": "Technology and communication",
+    "native": "Technik und Kommunikation"
+   },
+   {
+    "level": "A2",
+    "emoji": "💞",
+    "title": "Routine and relationships",
+    "native": "Wir treffen uns!"
+   },
+   {
+    "level": "A2",
+    "emoji": "💬",
+    "title": "Opinions, problems and solutions",
+    "native": "Meiner Meinung nach…"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎄",
+    "title": "Holidays and culture",
+    "native": "Frohe Feste!"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Life experiences",
+    "native": "Erlebnisse"
+   },
+   {
+    "level": "B1",
+    "emoji": "⚽",
+    "title": "Free time and volunteering",
+    "native": "Freizeit und Ehrenamt"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anecdotes",
+    "native": "Geschichten erzählen"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌠",
+    "title": "Dreams and plans",
+    "native": "Träume und Pläne"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "The world of work",
+    "native": "Die Arbeitswelt"
+   },
+   {
+    "level": "B1",
+    "emoji": "🏰",
+    "title": "Travel and culture",
+    "native": "Reisen und Kultur"
+   },
+   {
+    "level": "B1",
+    "emoji": "🩺",
+    "title": "Health and well-being",
+    "native": "Gesund leben"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Media and technology",
+    "native": "Medien und Technik"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌱",
+    "title": "The environment",
+    "native": "Umwelt"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "News and society",
+    "native": "Nachrichten und Gesellschaft"
+   },
+   {
+    "level": "B1",
+    "emoji": "🗣️",
+    "title": "Giving opinions and debating",
+    "native": "Meinungen und Diskussionen"
+   },
+   {
+    "level": "B1",
+    "emoji": "📮",
+    "title": "Complaints and solutions",
+    "native": "Beschwerden und Lösungen"
+   }
+  ]
+ },
+ "de-from-es": {
+  "lessons": 420,
+  "words": 705,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Saludos y presentaciones",
+    "native": "Hallo!"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "Origen e idiomas",
+    "native": "Woher kommst du?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Números y edad",
+    "native": "Eins, zwei, drei"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "La familia",
+    "native": "Meine Familie"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎨",
+    "title": "Objetos y colores",
+    "native": "Was ist das?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "La casa",
+    "native": "Meine Wohnung"
+   },
+   {
+    "level": "A1",
+    "emoji": "🥨",
+    "title": "Comer y beber",
+    "native": "Essen und Trinken"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "Un día normal",
+    "native": "Mein Tag"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕒",
+    "title": "La hora y los días",
+    "native": "Wie spät ist es?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "La ciudad",
+    "native": "Wo ist der Bahnhof?"
+   },
+   {
+    "level": "A1",
+    "emoji": "⚽",
+    "title": "Tiempo libre",
+    "native": "Freizeit"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Preguntas y compras",
+    "native": "Was kostet das?"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Profesiones y trabajo",
+    "native": "Was bist du von Beruf?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🙂",
+    "title": "Cómo es, cómo está",
+    "native": "Wie ist er?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎂",
+    "title": "Fechas y cumpleaños",
+    "native": "Alles Gute!"
+   },
+   {
+    "level": "A1",
+    "emoji": "⛅",
+    "title": "El clima y las estaciones",
+    "native": "Wie ist das Wetter?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚆",
+    "title": "Transporte y planes",
+    "native": "Mit dem Zug"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "¿Qué hiciste el fin de semana?",
+    "native": "Das Wochenende"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧳",
+    "title": "Viajes",
+    "native": "Reisen"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "Restaurante y hotel",
+    "native": "Im Restaurant und im Hotel"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧸",
+    "title": "Cuando era chico",
+    "native": "Als Kind"
+   },
+   {
+    "level": "A2",
+    "emoji": "🚨",
+    "title": "¿Qué pasó?",
+    "native": "Was ist passiert?"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎉",
+    "title": "Invitaciones y planes",
+    "native": "Hast du Lust?"
+   },
+   {
+    "level": "A2",
+    "emoji": "💼",
+    "title": "Trabajo y estudios",
+    "native": "Arbeit und Studium"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Salud",
+    "native": "Gesundheit"
+   },
+   {
+    "level": "A2",
+    "emoji": "⚖️",
+    "title": "Comprar y comparar",
+    "native": "Vergleiche"
+   },
+   {
+    "level": "A2",
+    "emoji": "💻",
+    "title": "Tecnología y comunicación",
+    "native": "Technik und Kommunikation"
+   },
+   {
+    "level": "A2",
+    "emoji": "💞",
+    "title": "Rutina y relaciones",
+    "native": "Wir treffen uns!"
+   },
+   {
+    "level": "A2",
+    "emoji": "💬",
+    "title": "Opiniones, problemas y soluciones",
+    "native": "Meiner Meinung nach…"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎄",
+    "title": "Fiestas y cultura",
+    "native": "Frohe Feste!"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Experiencias de vida",
+    "native": "Erlebnisse"
+   },
+   {
+    "level": "B1",
+    "emoji": "⚽",
+    "title": "Tiempo libre y compromiso",
+    "native": "Freizeit und Ehrenamt"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anécdotas",
+    "native": "Geschichten erzählen"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌠",
+    "title": "Sueños y planes",
+    "native": "Träume und Pläne"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "El mundo del trabajo",
+    "native": "Die Arbeitswelt"
+   },
+   {
+    "level": "B1",
+    "emoji": "🏰",
+    "title": "Viajes y cultura",
+    "native": "Reisen und Kultur"
+   },
+   {
+    "level": "B1",
+    "emoji": "🩺",
+    "title": "Salud y bienestar",
+    "native": "Gesund leben"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Medios y tecnología",
+    "native": "Medien und Technik"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌱",
+    "title": "Medio ambiente",
+    "native": "Umwelt"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "Noticias y sociedad",
+    "native": "Nachrichten und Gesellschaft"
+   },
+   {
+    "level": "B1",
+    "emoji": "🗣️",
+    "title": "Opinar y discutir",
+    "native": "Meinungen und Diskussionen"
+   },
+   {
+    "level": "B1",
+    "emoji": "📮",
+    "title": "Reclamos y soluciones",
+    "native": "Beschwerden und Lösungen"
+   }
+  ]
+ },
+ "de-from-fr": {
+  "lessons": 480,
+  "words": 705,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Salutations et présentations",
+    "native": "Hallo!"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "Origines et langues",
+    "native": "Woher kommst du?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Les nombres et l’âge",
+    "native": "Eins, zwei, drei"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "La famille",
+    "native": "Meine Familie"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎨",
+    "title": "Objets et couleurs",
+    "native": "Was ist das?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "Mon appartement",
+    "native": "Meine Wohnung"
+   },
+   {
+    "level": "A1",
+    "emoji": "🥨",
+    "title": "Manger et boire",
+    "native": "Essen und Trinken"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "Ma journée",
+    "native": "Mein Tag"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕒",
+    "title": "L’heure et les jours",
+    "native": "Wie spät ist es?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "La ville",
+    "native": "Wo ist der Bahnhof?"
+   },
+   {
+    "level": "A1",
+    "emoji": "⚽",
+    "title": "Les loisirs",
+    "native": "Freizeit"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Questions et achats",
+    "native": "Was kostet das?"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Les métiers et le travail",
+    "native": "Was bist du von Beruf?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🙂",
+    "title": "Comment il est, comment il va",
+    "native": "Wie ist er?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎂",
+    "title": "Dates et anniversaires",
+    "native": "Alles Gute!"
+   },
+   {
+    "level": "A1",
+    "emoji": "⛅",
+    "title": "La météo et les saisons",
+    "native": "Wie ist das Wetter?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚆",
+    "title": "Transports et projets",
+    "native": "Mit dem Zug"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "Qu’est-ce que tu as fait ce week-end ?",
+    "native": "Das Wochenende"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧳",
+    "title": "Voyages",
+    "native": "Reisen"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "Au restaurant et à l’hôtel",
+    "native": "Im Restaurant und im Hotel"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧸",
+    "title": "Quand j’étais petit",
+    "native": "Als Kind"
+   },
+   {
+    "level": "A2",
+    "emoji": "🚨",
+    "title": "Qu’est-ce qui s’est passé ?",
+    "native": "Was ist passiert?"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎉",
+    "title": "Invitations et projets",
+    "native": "Hast du Lust?"
+   },
+   {
+    "level": "A2",
+    "emoji": "💼",
+    "title": "Travail et études",
+    "native": "Arbeit und Studium"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Santé",
+    "native": "Gesundheit"
+   },
+   {
+    "level": "A2",
+    "emoji": "⚖️",
+    "title": "Acheter et comparer",
+    "native": "Vergleiche"
+   },
+   {
+    "level": "A2",
+    "emoji": "💻",
+    "title": "Technologie et communication",
+    "native": "Technik und Kommunikation"
+   },
+   {
+    "level": "A2",
+    "emoji": "💞",
+    "title": "Routine et relations",
+    "native": "Wir treffen uns!"
+   },
+   {
+    "level": "A2",
+    "emoji": "💬",
+    "title": "Opinions, problèmes et solutions",
+    "native": "Meiner Meinung nach…"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎄",
+    "title": "Fêtes et culture",
+    "native": "Frohe Feste!"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Expériences de vie",
+    "native": "Erlebnisse"
+   },
+   {
+    "level": "B1",
+    "emoji": "⚽",
+    "title": "Loisirs et bénévolat",
+    "native": "Freizeit und Ehrenamt"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anecdotes",
+    "native": "Geschichten erzählen"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌠",
+    "title": "Rêves et projets",
+    "native": "Träume und Pläne"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Le monde du travail",
+    "native": "Die Arbeitswelt"
+   },
+   {
+    "level": "B1",
+    "emoji": "🏰",
+    "title": "Voyages et culture",
+    "native": "Reisen und Kultur"
+   },
+   {
+    "level": "B1",
+    "emoji": "🩺",
+    "title": "Santé et bien-être",
+    "native": "Gesund leben"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Médias et technologie",
+    "native": "Medien und Technik"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌱",
+    "title": "L’environnement",
+    "native": "Umwelt"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "Actualités et société",
+    "native": "Nachrichten und Gesellschaft"
+   },
+   {
+    "level": "B1",
+    "emoji": "🗣️",
+    "title": "Donner son avis et débattre",
+    "native": "Meinungen und Diskussionen"
+   },
+   {
+    "level": "B1",
+    "emoji": "📮",
+    "title": "Réclamations et solutions",
+    "native": "Beschwerden und Lösungen"
+   }
+  ]
+ },
+ "en-from-es": {
+  "lessons": 724,
+  "words": 1027,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Saludos y presentaciones",
+    "native": "Greetings and introductions"
+   },
+   {
+    "level": "A1",
+    "emoji": "🧍",
+    "title": "Pronombres y verbo to be",
+    "native": "Pronouns and the verb to be"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "Números, edades y países",
+    "native": "Numbers, ages and countries"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "Familia y personas",
+    "native": "Family and people"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Objetos cotidianos",
+    "native": "Everyday objects"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "Casa y habitaciones",
+    "native": "Home and rooms"
+   },
+   {
+    "level": "A1",
+    "emoji": "🍎",
+    "title": "Comida y bebidas",
+    "native": "Food and drinks"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "Rutinas y presente simple",
+    "native": "Routines and present simple"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕒",
+    "title": "Horarios y días",
+    "native": "Times and days"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "Lugares de la ciudad",
+    "native": "Places in the city"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Gustos y preferencias",
+    "native": "Likes and preferences"
+   },
+   {
+    "level": "A1",
+    "emoji": "💬",
+    "title": "Preguntas y conversaciones básicas",
+    "native": "Questions and basic conversations"
+   },
+   {
+    "level": "A2",
+    "emoji": "🕰️",
+    "title": "El pasado de to be",
+    "native": "Was and were"
+   },
+   {
+    "level": "A2",
+    "emoji": "📅",
+    "title": "Pasado simple: verbos regulares",
+    "native": "Past simple: regular verbs"
+   },
+   {
+    "level": "A2",
+    "emoji": "🔀",
+    "title": "Pasado simple: verbos irregulares",
+    "native": "Past simple: irregular verbs"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Viajes y vacaciones",
+    "native": "Travel and holidays"
+   },
+   {
+    "level": "A2",
+    "emoji": "⏳",
+    "title": "Presente continuo",
+    "native": "Present continuous"
+   },
+   {
+    "level": "A2",
+    "emoji": "👕",
+    "title": "Ropa y compras",
+    "native": "Clothes and shopping"
+   },
+   {
+    "level": "A2",
+    "emoji": "⚖️",
+    "title": "Comparar",
+    "native": "Comparatives and superlatives"
+   },
+   {
+    "level": "A2",
+    "emoji": "🔮",
+    "title": "Planes y futuro",
+    "native": "Future: going to and will"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Salud y cuerpo",
+    "native": "Health and the body"
+   },
+   {
+    "level": "A2",
+    "emoji": "💼",
+    "title": "Trabajo y obligaciones",
+    "native": "Work and obligations"
+   },
+   {
+    "level": "A2",
+    "emoji": "🌦️",
+    "title": "El clima y las estaciones",
+    "native": "Weather and seasons"
+   },
+   {
+    "level": "A2",
+    "emoji": "🌍",
+    "title": "Experiencias de vida",
+    "native": "Experiences: present perfect"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "Comer afuera",
+    "native": "Eating out"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎟️",
+    "title": "Tiempo libre e invitaciones",
+    "native": "Free time and invitations"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧑‍🦱",
+    "title": "Cómo es",
+    "native": "Describing people and places"
+   },
+   {
+    "level": "A2",
+    "emoji": "✉️",
+    "title": "Mensajes, correos y llamadas",
+    "native": "Messages, emails and calls"
+   },
+   {
+    "level": "A2",
+    "emoji": "📖",
+    "title": "Contar una historia",
+    "native": "Telling a story"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Experiencias de vida",
+    "native": "Life experiences"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎸",
+    "title": "Hábitos y aficiones",
+    "native": "Habits and hobbies"
+   },
+   {
+    "level": "B1",
+    "emoji": "🗯️",
+    "title": "Anécdotas",
+    "native": "Anecdotes"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Planes y objetivos",
+    "native": "Plans and goals"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Trabajo y estudios",
+    "native": "Work and studies"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Viajes y cultura",
+    "native": "Travel and culture"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Salud y bienestar",
+    "native": "Health and well-being"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Tecnología y comunicación",
+    "native": "Technology and communication"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌱",
+    "title": "Medioambiente y sociedad",
+    "native": "The environment and society"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "Noticias y medios",
+    "native": "News and media"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opiniones y relaciones",
+    "native": "Opinions and relationships"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problemas y soluciones",
+    "native": "Problems and solutions"
+   },
+   {
+    "level": "B2",
+    "emoji": "🗣️",
+    "title": "Decir las cosas con matices",
+    "native": "Saying things with nuance"
+   },
+   {
+    "level": "B2",
+    "emoji": "🤝",
+    "title": "Trabajo, liderazgo y negociación",
+    "native": "Work, leadership and negotiation"
+   },
+   {
+    "level": "B2",
+    "emoji": "🏙️",
+    "title": "Sociedad, cultura y actualidad",
+    "native": "Society, culture and current affairs"
+   },
+   {
+    "level": "B2",
+    "emoji": "🔬",
+    "title": "Ciencia, tecnología e innovación",
+    "native": "Science, technology and innovation"
+   },
+   {
+    "level": "B2",
+    "emoji": "💳",
+    "title": "Economía, consumo y finanzas",
+    "native": "Money, shopping and everyday finance"
+   },
+   {
+    "level": "B2",
+    "emoji": "🫂",
+    "title": "Psicología y relaciones",
+    "native": "Psychology and relationships"
+   },
+   {
+    "level": "B2",
+    "emoji": "🌍",
+    "title": "Medioambiente y problemas globales",
+    "native": "The environment and global issues"
+   },
+   {
+    "level": "B2",
+    "emoji": "📰",
+    "title": "Medios y desinformación",
+    "native": "Media and misinformation"
+   },
+   {
+    "level": "B2",
+    "emoji": "🎓",
+    "title": "Educación y desarrollo personal",
+    "native": "Education and personal growth"
+   },
+   {
+    "level": "B2",
+    "emoji": "⚖️",
+    "title": "Argumentación y debate",
+    "native": "Argument and debate"
+   },
+   {
+    "level": "B2",
+    "emoji": "📚",
+    "title": "Historias, libros y expresiones",
+    "native": "Stories, books and idioms"
+   },
+   {
+    "level": "B2",
+    "emoji": "🧭",
+    "title": "Decisiones y conflictos",
+    "native": "Decisions and conflicts"
+   }
+  ]
+ },
+ "en-from-fr": {
+  "lessons": 749,
+  "words": 1061,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Salutations et présentations",
+    "native": "Greetings and introductions"
+   },
+   {
+    "level": "A1",
+    "emoji": "🧍",
+    "title": "Les pronoms et le verbe to be",
+    "native": "Pronouns and the verb to be"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "Les nombres, l’âge et les pays",
+    "native": "Numbers, ages and countries"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "Famille et personnes",
+    "native": "Family and people"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Objets du quotidien",
+    "native": "Everyday objects"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "La maison et les pièces",
+    "native": "Home and rooms"
+   },
+   {
+    "level": "A1",
+    "emoji": "🍎",
+    "title": "Nourriture et boissons",
+    "native": "Food and drinks"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "Routines et présent simple",
+    "native": "Routines and present simple"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕒",
+    "title": "Horaires et jours",
+    "native": "Times and days"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "Les lieux de la ville",
+    "native": "Places in the city"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Goûts et préférences",
+    "native": "Likes and preferences"
+   },
+   {
+    "level": "A1",
+    "emoji": "💬",
+    "title": "Questions et conversations de base",
+    "native": "Questions and basic conversations"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔤",
+    "title": "Lettres et informations personnelles",
+    "native": "Letters and personal details"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Prix et achats",
+    "native": "Prices and shopping"
+   },
+   {
+    "level": "A2",
+    "emoji": "🕰️",
+    "title": "Le passé de to be",
+    "native": "Was and were"
+   },
+   {
+    "level": "A2",
+    "emoji": "📅",
+    "title": "Le prétérit : verbes réguliers",
+    "native": "Past simple: regular verbs"
+   },
+   {
+    "level": "A2",
+    "emoji": "🔀",
+    "title": "Le prétérit : verbes irréguliers",
+    "native": "Past simple: irregular verbs"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Voyages et vacances",
+    "native": "Travel and holidays"
+   },
+   {
+    "level": "A2",
+    "emoji": "⏳",
+    "title": "Le présent continu",
+    "native": "Present continuous"
+   },
+   {
+    "level": "A2",
+    "emoji": "👕",
+    "title": "Vêtements et shopping",
+    "native": "Clothes and shopping"
+   },
+   {
+    "level": "A2",
+    "emoji": "⚖️",
+    "title": "Comparer",
+    "native": "Comparatives and superlatives"
+   },
+   {
+    "level": "A2",
+    "emoji": "🔮",
+    "title": "Projets et futur",
+    "native": "Future: going to and will"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Santé et corps",
+    "native": "Health and the body"
+   },
+   {
+    "level": "A2",
+    "emoji": "💼",
+    "title": "Travail et obligations",
+    "native": "Work and obligations"
+   },
+   {
+    "level": "A2",
+    "emoji": "🌦️",
+    "title": "La météo et les saisons",
+    "native": "Weather and seasons"
+   },
+   {
+    "level": "A2",
+    "emoji": "🌍",
+    "title": "Expériences de vie",
+    "native": "Experiences: present perfect"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "Manger au restaurant",
+    "native": "Eating out"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎟️",
+    "title": "Loisirs et invitations",
+    "native": "Free time and invitations"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧑‍🦱",
+    "title": "Décrire les gens et les lieux",
+    "native": "Describing people and places"
+   },
+   {
+    "level": "A2",
+    "emoji": "✉️",
+    "title": "Messages, e-mails et appels",
+    "native": "Messages, emails and calls"
+   },
+   {
+    "level": "A2",
+    "emoji": "📖",
+    "title": "Raconter une histoire",
+    "native": "Telling a story"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Expériences de vie",
+    "native": "Life experiences"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎸",
+    "title": "Habitudes et loisirs",
+    "native": "Habits and hobbies"
+   },
+   {
+    "level": "B1",
+    "emoji": "🗯️",
+    "title": "Anecdotes",
+    "native": "Anecdotes"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Projets et objectifs",
+    "native": "Plans and goals"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Travail et études",
+    "native": "Work and studies"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Voyages et culture",
+    "native": "Travel and culture"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Santé et bien-être",
+    "native": "Health and well-being"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Technologie et communication",
+    "native": "Technology and communication"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌱",
+    "title": "Environnement et société",
+    "native": "The environment and society"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "L’actualité et les médias",
+    "native": "News and media"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opinions et relations",
+    "native": "Opinions and relationships"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problèmes et solutions",
+    "native": "Problems and solutions"
+   },
+   {
+    "level": "B2",
+    "emoji": "🗣️",
+    "title": "Dire les choses avec nuance",
+    "native": "Saying things with nuance"
+   },
+   {
+    "level": "B2",
+    "emoji": "🤝",
+    "title": "Travail, leadership et négociation",
+    "native": "Work, leadership and negotiation"
+   },
+   {
+    "level": "B2",
+    "emoji": "🏙️",
+    "title": "Société, culture et actualité",
+    "native": "Society, culture and current affairs"
+   },
+   {
+    "level": "B2",
+    "emoji": "🔬",
+    "title": "Sciences, technologie et innovation",
+    "native": "Science, technology and innovation"
+   },
+   {
+    "level": "B2",
+    "emoji": "💳",
+    "title": "Argent, consommation et finances",
+    "native": "Money, shopping and everyday finance"
+   },
+   {
+    "level": "B2",
+    "emoji": "🫂",
+    "title": "Psychologie et relations",
+    "native": "Psychology and relationships"
+   },
+   {
+    "level": "B2",
+    "emoji": "🌍",
+    "title": "L’environnement et les enjeux mondiaux",
+    "native": "The environment and global issues"
+   },
+   {
+    "level": "B2",
+    "emoji": "📰",
+    "title": "Médias et désinformation",
+    "native": "Media and misinformation"
+   },
+   {
+    "level": "B2",
+    "emoji": "🎓",
+    "title": "Éducation et développement personnel",
+    "native": "Education and personal growth"
+   },
+   {
+    "level": "B2",
+    "emoji": "⚖️",
+    "title": "Argumentation et débat",
+    "native": "Argument and debate"
+   },
+   {
+    "level": "B2",
+    "emoji": "📚",
+    "title": "Histoires, livres et expressions",
+    "native": "Stories, books and idioms"
+   },
+   {
+    "level": "B2",
+    "emoji": "🧭",
+    "title": "Décisions et conflits",
+    "native": "Decisions and conflicts"
+   }
+  ]
+ },
+ "en-from-it": {
+  "lessons": 749,
+  "words": 1061,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Saluti e presentazioni",
+    "native": "Greetings and introductions"
+   },
+   {
+    "level": "A1",
+    "emoji": "🧍",
+    "title": "I pronomi e il verbo to be",
+    "native": "Pronouns and the verb to be"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "Numeri, età e paesi",
+    "native": "Numbers, ages and countries"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "Famiglia e persone",
+    "native": "Family and people"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Oggetti di tutti i giorni",
+    "native": "Everyday objects"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "Casa e stanze",
+    "native": "Home and rooms"
+   },
+   {
+    "level": "A1",
+    "emoji": "🍎",
+    "title": "Cibo e bevande",
+    "native": "Food and drinks"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "Routine e present simple",
+    "native": "Routines and present simple"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕒",
+    "title": "Orari e giorni",
+    "native": "Times and days"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "Luoghi della città",
+    "native": "Places in the city"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Gusti e preferenze",
+    "native": "Likes and preferences"
+   },
+   {
+    "level": "A1",
+    "emoji": "💬",
+    "title": "Domande e conversazioni di base",
+    "native": "Questions and basic conversations"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔤",
+    "title": "Lettere e dati personali",
+    "native": "Letters and personal details"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Prezzi e acquisti",
+    "native": "Prices and shopping"
+   },
+   {
+    "level": "A2",
+    "emoji": "🕰️",
+    "title": "Il passato di to be",
+    "native": "Was and were"
+   },
+   {
+    "level": "A2",
+    "emoji": "📅",
+    "title": "Past simple: verbi regolari",
+    "native": "Past simple: regular verbs"
+   },
+   {
+    "level": "A2",
+    "emoji": "🔀",
+    "title": "Past simple: verbi irregolari",
+    "native": "Past simple: irregular verbs"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Viaggi e vacanze",
+    "native": "Travel and holidays"
+   },
+   {
+    "level": "A2",
+    "emoji": "⏳",
+    "title": "Il present continuous",
+    "native": "Present continuous"
+   },
+   {
+    "level": "A2",
+    "emoji": "👕",
+    "title": "Vestiti e shopping",
+    "native": "Clothes and shopping"
+   },
+   {
+    "level": "A2",
+    "emoji": "⚖️",
+    "title": "Confrontare",
+    "native": "Comparatives and superlatives"
+   },
+   {
+    "level": "A2",
+    "emoji": "🔮",
+    "title": "Progetti e futuro",
+    "native": "Future: going to and will"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Salute e corpo",
+    "native": "Health and the body"
+   },
+   {
+    "level": "A2",
+    "emoji": "💼",
+    "title": "Lavoro e obblighi",
+    "native": "Work and obligations"
+   },
+   {
+    "level": "A2",
+    "emoji": "🌦️",
+    "title": "Il tempo e le stagioni",
+    "native": "Weather and seasons"
+   },
+   {
+    "level": "A2",
+    "emoji": "🌍",
+    "title": "Esperienze di vita",
+    "native": "Experiences: present perfect"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "Mangiare fuori",
+    "native": "Eating out"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎟️",
+    "title": "Tempo libero e inviti",
+    "native": "Free time and invitations"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧑‍🦱",
+    "title": "Com’è",
+    "native": "Describing people and places"
+   },
+   {
+    "level": "A2",
+    "emoji": "✉️",
+    "title": "Messaggi, email e telefonate",
+    "native": "Messages, emails and calls"
+   },
+   {
+    "level": "A2",
+    "emoji": "📖",
+    "title": "Raccontare una storia",
+    "native": "Telling a story"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Esperienze di vita",
+    "native": "Life experiences"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎸",
+    "title": "Abitudini e passatempi",
+    "native": "Habits and hobbies"
+   },
+   {
+    "level": "B1",
+    "emoji": "🗯️",
+    "title": "Aneddoti",
+    "native": "Anecdotes"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Piani e obiettivi",
+    "native": "Plans and goals"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Lavoro e studio",
+    "native": "Work and studies"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Viaggi e cultura",
+    "native": "Travel and culture"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Salute e benessere",
+    "native": "Health and well-being"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Tecnologia e comunicazione",
+    "native": "Technology and communication"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌱",
+    "title": "Ambiente e società",
+    "native": "The environment and society"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "Notizie e media",
+    "native": "News and media"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opinioni e relazioni",
+    "native": "Opinions and relationships"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problemi e soluzioni",
+    "native": "Problems and solutions"
+   },
+   {
+    "level": "B2",
+    "emoji": "🗣️",
+    "title": "Dire le cose con le sfumature giuste",
+    "native": "Saying things with nuance"
+   },
+   {
+    "level": "B2",
+    "emoji": "🤝",
+    "title": "Lavoro, leadership e negoziazione",
+    "native": "Work, leadership and negotiation"
+   },
+   {
+    "level": "B2",
+    "emoji": "🏙️",
+    "title": "Società, cultura e attualità",
+    "native": "Society, culture and current affairs"
+   },
+   {
+    "level": "B2",
+    "emoji": "🔬",
+    "title": "Scienza, tecnologia e innovazione",
+    "native": "Science, technology and innovation"
+   },
+   {
+    "level": "B2",
+    "emoji": "💳",
+    "title": "Economia, consumi e finanze",
+    "native": "Money, shopping and everyday finance"
+   },
+   {
+    "level": "B2",
+    "emoji": "🫂",
+    "title": "Psicologia e relazioni",
+    "native": "Psychology and relationships"
+   },
+   {
+    "level": "B2",
+    "emoji": "🌍",
+    "title": "Ambiente e problemi globali",
+    "native": "The environment and global issues"
+   },
+   {
+    "level": "B2",
+    "emoji": "📰",
+    "title": "Media e disinformazione",
+    "native": "Media and misinformation"
+   },
+   {
+    "level": "B2",
+    "emoji": "🎓",
+    "title": "Istruzione e crescita personale",
+    "native": "Education and personal growth"
+   },
+   {
+    "level": "B2",
+    "emoji": "⚖️",
+    "title": "Argomentare e dibattere",
+    "native": "Argument and debate"
+   },
+   {
+    "level": "B2",
+    "emoji": "📚",
+    "title": "Storie, libri e modi di dire",
+    "native": "Stories, books and idioms"
+   },
+   {
+    "level": "B2",
+    "emoji": "🧭",
+    "title": "Decisioni e conflitti",
+    "native": "Decisions and conflicts"
+   }
+  ]
+ },
+ "en-from-pt": {
+  "lessons": 749,
+  "words": 1061,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Cumprimentos e apresentações",
+    "native": "Greetings and introductions"
+   },
+   {
+    "level": "A1",
+    "emoji": "🧍",
+    "title": "Pronomes e verbo to be",
+    "native": "Pronouns and the verb to be"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "Números, idades e países",
+    "native": "Numbers, ages and countries"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "Família e pessoas",
+    "native": "Family and people"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Objetos do dia a dia",
+    "native": "Everyday objects"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "Casa e cômodos",
+    "native": "Home and rooms"
+   },
+   {
+    "level": "A1",
+    "emoji": "🍎",
+    "title": "Comida e bebidas",
+    "native": "Food and drinks"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "Rotinas e presente simples",
+    "native": "Routines and present simple"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕒",
+    "title": "Horários e dias",
+    "native": "Times and days"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "Lugares da cidade",
+    "native": "Places in the city"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Gostos e preferências",
+    "native": "Likes and preferences"
+   },
+   {
+    "level": "A1",
+    "emoji": "💬",
+    "title": "Perguntas e conversas básicas",
+    "native": "Questions and basic conversations"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔤",
+    "title": "Letras e dados pessoais",
+    "native": "Letters and personal details"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Preços e compras",
+    "native": "Prices and shopping"
+   },
+   {
+    "level": "A2",
+    "emoji": "🕰️",
+    "title": "O passado de to be",
+    "native": "Was and were"
+   },
+   {
+    "level": "A2",
+    "emoji": "📅",
+    "title": "Passado simples: verbos regulares",
+    "native": "Past simple: regular verbs"
+   },
+   {
+    "level": "A2",
+    "emoji": "🔀",
+    "title": "Passado simples: verbos irregulares",
+    "native": "Past simple: irregular verbs"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Viagens e férias",
+    "native": "Travel and holidays"
+   },
+   {
+    "level": "A2",
+    "emoji": "⏳",
+    "title": "Presente contínuo",
+    "native": "Present continuous"
+   },
+   {
+    "level": "A2",
+    "emoji": "👕",
+    "title": "Roupas e compras",
+    "native": "Clothes and shopping"
+   },
+   {
+    "level": "A2",
+    "emoji": "⚖️",
+    "title": "Comparar",
+    "native": "Comparatives and superlatives"
+   },
+   {
+    "level": "A2",
+    "emoji": "🔮",
+    "title": "Planos e futuro",
+    "native": "Future: going to and will"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Saúde e corpo",
+    "native": "Health and the body"
+   },
+   {
+    "level": "A2",
+    "emoji": "💼",
+    "title": "Trabalho e obrigações",
+    "native": "Work and obligations"
+   },
+   {
+    "level": "A2",
+    "emoji": "🌦️",
+    "title": "O clima e as estações",
+    "native": "Weather and seasons"
+   },
+   {
+    "level": "A2",
+    "emoji": "🌍",
+    "title": "Experiências de vida",
+    "native": "Experiences: present perfect"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "Comer fora",
+    "native": "Eating out"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎟️",
+    "title": "Tempo livre e convites",
+    "native": "Free time and invitations"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧑‍🦱",
+    "title": "Como é",
+    "native": "Describing people and places"
+   },
+   {
+    "level": "A2",
+    "emoji": "✉️",
+    "title": "Mensagens, e-mails e ligações",
+    "native": "Messages, emails and calls"
+   },
+   {
+    "level": "A2",
+    "emoji": "📖",
+    "title": "Contar uma história",
+    "native": "Telling a story"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Experiências de vida",
+    "native": "Life experiences"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎸",
+    "title": "Hábitos e passatempos",
+    "native": "Habits and hobbies"
+   },
+   {
+    "level": "B1",
+    "emoji": "🗯️",
+    "title": "Histórias que aconteceram",
+    "native": "Anecdotes"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Planos e objetivos",
+    "native": "Plans and goals"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Trabalho e estudos",
+    "native": "Work and studies"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Viagens e cultura",
+    "native": "Travel and culture"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Saúde e bem-estar",
+    "native": "Health and well-being"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Tecnologia e comunicação",
+    "native": "Technology and communication"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌱",
+    "title": "Meio ambiente e sociedade",
+    "native": "The environment and society"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "Notícias e mídia",
+    "native": "News and media"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opiniões e relacionamentos",
+    "native": "Opinions and relationships"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problemas e soluções",
+    "native": "Problems and solutions"
+   },
+   {
+    "level": "B2",
+    "emoji": "🗣️",
+    "title": "Dizer as coisas com nuance",
+    "native": "Saying things with nuance"
+   },
+   {
+    "level": "B2",
+    "emoji": "🤝",
+    "title": "Trabalho, liderança e negociação",
+    "native": "Work, leadership and negotiation"
+   },
+   {
+    "level": "B2",
+    "emoji": "🏙️",
+    "title": "Sociedade, cultura e atualidades",
+    "native": "Society, culture and current affairs"
+   },
+   {
+    "level": "B2",
+    "emoji": "🔬",
+    "title": "Ciência, tecnologia e inovação",
+    "native": "Science, technology and innovation"
+   },
+   {
+    "level": "B2",
+    "emoji": "💳",
+    "title": "Economia, consumo e finanças",
+    "native": "Money, shopping and everyday finance"
+   },
+   {
+    "level": "B2",
+    "emoji": "🫂",
+    "title": "Psicologia e relacionamentos",
+    "native": "Psychology and relationships"
+   },
+   {
+    "level": "B2",
+    "emoji": "🌍",
+    "title": "Meio ambiente e problemas globais",
+    "native": "The environment and global issues"
+   },
+   {
+    "level": "B2",
+    "emoji": "📰",
+    "title": "Mídia e desinformação",
+    "native": "Media and misinformation"
+   },
+   {
+    "level": "B2",
+    "emoji": "🎓",
+    "title": "Educação e desenvolvimento pessoal",
+    "native": "Education and personal growth"
+   },
+   {
+    "level": "B2",
+    "emoji": "⚖️",
+    "title": "Argumentação e debate",
+    "native": "Argument and debate"
+   },
+   {
+    "level": "B2",
+    "emoji": "📚",
+    "title": "Histórias, livros e expressões",
+    "native": "Stories, books and idioms"
+   },
+   {
+    "level": "B2",
+    "emoji": "🧭",
+    "title": "Decisões e conflitos",
+    "native": "Decisions and conflicts"
+   }
+  ]
+ },
+ "es-from-en": {
+  "lessons": 470,
+  "words": 737,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Greetings and introductions",
+    "native": "¡Hola!"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌎",
+    "title": "Where are you from?",
+    "native": "¿De dónde eres?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Numbers and age",
+    "native": "Números y edad"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "Family",
+    "native": "La familia"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎨",
+    "title": "Things and colors",
+    "native": "Objetos y colores"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "At home",
+    "native": "La casa"
+   },
+   {
+    "level": "A1",
+    "emoji": "🥐",
+    "title": "Food and drinks",
+    "native": "Comer y tomar"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "My day",
+    "native": "Mi día"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕒",
+    "title": "Time and days",
+    "native": "La hora y los días"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "Around town",
+    "native": "La ciudad"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎸",
+    "title": "Likes and free time",
+    "native": "Gustos y tiempo libre"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Questions and shopping",
+    "native": "Preguntas y compras"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Work and studies",
+    "native": "Trabajo y estudios"
+   },
+   {
+    "level": "A1",
+    "emoji": "🧑",
+    "title": "Describing people",
+    "native": "¿Cómo es?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎂",
+    "title": "Months and dates",
+    "native": "Fechas y cumpleaños"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌦️",
+    "title": "Weather and seasons",
+    "native": "El clima"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚌",
+    "title": "Transport and plans",
+    "native": "Transporte y planes"
+   },
+   {
+    "level": "A2",
+    "emoji": "📅",
+    "title": "What did you do on the weekend?",
+    "native": "¿Qué hiciste el finde?"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Travel",
+    "native": "Viajes"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "Restaurant and hotel",
+    "native": "Restaurante y hotel"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧸",
+    "title": "When I was a kid",
+    "native": "Cuando era niño"
+   },
+   {
+    "level": "A2",
+    "emoji": "🚨",
+    "title": "What happened?",
+    "native": "¿Qué pasó?"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎉",
+    "title": "Invitations and plans",
+    "native": "Invitaciones y planes"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎓",
+    "title": "Work and studies",
+    "native": "Trabajo y estudios"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Health",
+    "native": "La salud"
+   },
+   {
+    "level": "A2",
+    "emoji": "👟",
+    "title": "Shopping and services",
+    "native": "De compras"
+   },
+   {
+    "level": "A2",
+    "emoji": "💻",
+    "title": "Technology",
+    "native": "Tecnología"
+   },
+   {
+    "level": "A2",
+    "emoji": "💞",
+    "title": "Relationships and experiences",
+    "native": "Relaciones y experiencias"
+   },
+   {
+    "level": "A2",
+    "emoji": "💬",
+    "title": "Opinions and solutions",
+    "native": "Opiniones"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Life experiences",
+    "native": "Experiencias de vida"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎨",
+    "title": "Habits and hobbies",
+    "native": "Hábitos y pasatiempos"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anecdotes",
+    "native": "Anécdotas"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Plans and goals",
+    "native": "Planes y metas"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Work and studies",
+    "native": "Trabajo y estudios"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Travel and culture",
+    "native": "Viajes y cultura"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Health and well-being",
+    "native": "Salud y bienestar"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Technology and communication",
+    "native": "Tecnología y comunicación"
+   },
+   {
+    "level": "B1",
+    "emoji": "♻️",
+    "title": "Environment and society",
+    "native": "Medio ambiente y sociedad"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "News and media",
+    "native": "Noticias y medios"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opinions and relationships",
+    "native": "Opiniones y relaciones"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problems and solutions",
+    "native": "Problemas y soluciones"
+   }
+  ]
+ },
+ "es-from-fr": {
+  "lessons": 470,
+  "words": 737,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Salutations et présentations",
+    "native": "¡Hola!"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌎",
+    "title": "Tu viens d’où ?",
+    "native": "¿De dónde eres?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Les nombres et l’âge",
+    "native": "Números y edad"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "La famille",
+    "native": "La familia"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎨",
+    "title": "Les objets et les couleurs",
+    "native": "Objetos y colores"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "À la maison",
+    "native": "La casa"
+   },
+   {
+    "level": "A1",
+    "emoji": "🥐",
+    "title": "Manger et boire",
+    "native": "Comer y tomar"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "Ma journée",
+    "native": "Mi día"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕒",
+    "title": "L’heure et les jours",
+    "native": "La hora y los días"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "En ville",
+    "native": "La ciudad"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎸",
+    "title": "Goûts et temps libre",
+    "native": "Gustos y tiempo libre"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Questions et achats",
+    "native": "Preguntas y compras"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Travail et études",
+    "native": "Trabajo y estudios"
+   },
+   {
+    "level": "A1",
+    "emoji": "🧑",
+    "title": "Décrire les gens",
+    "native": "¿Cómo es?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎂",
+    "title": "Les mois et les dates",
+    "native": "Fechas y cumpleaños"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌦️",
+    "title": "La météo et les saisons",
+    "native": "El clima"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚌",
+    "title": "Les transports et les projets",
+    "native": "Transporte y planes"
+   },
+   {
+    "level": "A2",
+    "emoji": "📅",
+    "title": "Qu’est-ce que tu as fait ce week-end ?",
+    "native": "¿Qué hiciste el finde?"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Les voyages",
+    "native": "Viajes"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "Restaurant et hôtel",
+    "native": "Restaurante y hotel"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧸",
+    "title": "Quand j’étais petit",
+    "native": "Cuando era niño"
+   },
+   {
+    "level": "A2",
+    "emoji": "🚨",
+    "title": "Qu’est-ce qui s’est passé ?",
+    "native": "¿Qué pasó?"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎉",
+    "title": "Invitations et projets",
+    "native": "Invitaciones y planes"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎓",
+    "title": "Travail et études",
+    "native": "Trabajo y estudios"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "La santé",
+    "native": "La salud"
+   },
+   {
+    "level": "A2",
+    "emoji": "👟",
+    "title": "Shopping et services",
+    "native": "De compras"
+   },
+   {
+    "level": "A2",
+    "emoji": "💻",
+    "title": "La technologie",
+    "native": "Tecnología"
+   },
+   {
+    "level": "A2",
+    "emoji": "💞",
+    "title": "Relations et expériences",
+    "native": "Relaciones y experiencias"
+   },
+   {
+    "level": "A2",
+    "emoji": "💬",
+    "title": "Opinions et solutions",
+    "native": "Opiniones"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Expériences de vie",
+    "native": "Experiencias de vida"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎨",
+    "title": "Habitudes et passe-temps",
+    "native": "Hábitos y pasatiempos"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anecdotes",
+    "native": "Anécdotas"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Projets et objectifs",
+    "native": "Planes y metas"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Travail et études",
+    "native": "Trabajo y estudios"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Voyages et culture",
+    "native": "Viajes y cultura"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Santé et bien-être",
+    "native": "Salud y bienestar"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Technologie et communication",
+    "native": "Tecnología y comunicación"
+   },
+   {
+    "level": "B1",
+    "emoji": "♻️",
+    "title": "Environnement et société",
+    "native": "Medio ambiente y sociedad"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "Les infos et les médias",
+    "native": "Noticias y medios"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opinions et relations",
+    "native": "Opiniones y relaciones"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problèmes et solutions",
+    "native": "Problemas y soluciones"
+   }
+  ]
+ },
+ "fr-from-en": {
+  "lessons": 480,
+  "words": 752,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Greetings and introductions",
+    "native": "Bonjour!"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌎",
+    "title": "I'm Argentinian: être and nationalities",
+    "native": "Je suis argentin"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Numbers and age",
+    "native": "Les nombres"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "Family",
+    "native": "La famille"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎨",
+    "title": "Objects and colors",
+    "native": "Les objets et les couleurs"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "The house",
+    "native": "Chez moi"
+   },
+   {
+    "level": "A1",
+    "emoji": "🥐",
+    "title": "Eating and drinking",
+    "native": "Manger et boire"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "My day",
+    "native": "Ma journée"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕐",
+    "title": "Time and days",
+    "native": "Quelle heure est-il?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "In town and directions",
+    "native": "En ville"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Likes and free time",
+    "native": "J'aime…"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Questions, shopping and prices",
+    "native": "Questions et achats"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Work and studies",
+    "native": "Le travail"
+   },
+   {
+    "level": "A1",
+    "emoji": "🧑",
+    "title": "What are they like? Describing people",
+    "native": "Comment est-il?"
+   },
+   {
+    "level": "A1",
+    "emoji": "📅",
+    "title": "Months, dates and birthdays",
+    "native": "Les dates"
+   },
+   {
+    "level": "A1",
+    "emoji": "☀️",
+    "title": "Weather and seasons",
+    "native": "La météo"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚆",
+    "title": "Transportation and plans",
+    "native": "Transports et projets"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "What did you do last weekend?",
+    "native": "Le week-end dernier"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Travel",
+    "native": "Voyages"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "At the restaurant and the hotel",
+    "native": "Au restaurant et à l'hôtel"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧸",
+    "title": "When I was little",
+    "native": "Quand j'étais petit"
+   },
+   {
+    "level": "A2",
+    "emoji": "📰",
+    "title": "What happened? Telling a story",
+    "native": "Qu'est-ce qui s'est passé?"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎉",
+    "title": "Invitations and plans",
+    "native": "Invitations et projets"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎓",
+    "title": "Work and studies",
+    "native": "Travail et études"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Health and well-being",
+    "native": "La santé"
+   },
+   {
+    "level": "A2",
+    "emoji": "👗",
+    "title": "Shopping and services",
+    "native": "Les achats"
+   },
+   {
+    "level": "A2",
+    "emoji": "💻",
+    "title": "Technology and communication",
+    "native": "La technologie"
+   },
+   {
+    "level": "A2",
+    "emoji": "🤝",
+    "title": "Relationships and daily life",
+    "native": "Les relations"
+   },
+   {
+    "level": "A2",
+    "emoji": "💬",
+    "title": "Opinions, problems and solutions",
+    "native": "Opinions et problèmes"
+   },
+   {
+    "level": "A2",
+    "emoji": "👉",
+    "title": "Moi, toi and the imperative",
+    "native": "Moi, toi et l'impératif"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Life experiences",
+    "native": "Expériences de vie"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎨",
+    "title": "Habits and hobbies",
+    "native": "Habitudes et loisirs"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anecdotes",
+    "native": "Anecdotes"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Plans and goals",
+    "native": "Projets et objectifs"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Work and studies",
+    "native": "Travail et études"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Travel and culture",
+    "native": "Voyages et culture"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Health and well-being",
+    "native": "Santé et bien-être"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Technology and communication",
+    "native": "Technologie et communication"
+   },
+   {
+    "level": "B1",
+    "emoji": "♻️",
+    "title": "Environment and society",
+    "native": "Environnement et société"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "News and media",
+    "native": "Actualités et médias"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opinions and relationships",
+    "native": "Opinions et relations"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problems and solutions",
+    "native": "Problèmes et solutions"
+   }
+  ]
+ },
+ "fr-from-es": {
+  "lessons": 480,
+  "words": 752,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Saludos y presentaciones",
+    "native": "Bonjour!"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌎",
+    "title": "Soy argentino: être y nacionalidades",
+    "native": "Je suis argentin"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Números y edad",
+    "native": "Les nombres"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "La familia",
+    "native": "La famille"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎨",
+    "title": "Objetos y colores",
+    "native": "Les objets et les couleurs"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "La casa",
+    "native": "Chez moi"
+   },
+   {
+    "level": "A1",
+    "emoji": "🥐",
+    "title": "Comer y beber",
+    "native": "Manger et boire"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "Mi día",
+    "native": "Ma journée"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕐",
+    "title": "La hora y los días",
+    "native": "Quelle heure est-il?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "La ciudad y las direcciones",
+    "native": "En ville"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Gustos y tiempo libre",
+    "native": "J'aime…"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Preguntas, compras y precios",
+    "native": "Questions et achats"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Trabajo y estudios",
+    "native": "Le travail"
+   },
+   {
+    "level": "A1",
+    "emoji": "🧑",
+    "title": "Cómo es: describir personas",
+    "native": "Comment est-il?"
+   },
+   {
+    "level": "A1",
+    "emoji": "📅",
+    "title": "Meses, fechas y cumpleaños",
+    "native": "Les dates"
+   },
+   {
+    "level": "A1",
+    "emoji": "☀️",
+    "title": "El clima y las estaciones",
+    "native": "La météo"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚆",
+    "title": "Transporte y planes",
+    "native": "Transports et projets"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "¿Qué hiciste el fin de semana?",
+    "native": "Le week-end dernier"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Viajes",
+    "native": "Voyages"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "Restaurante y hotel",
+    "native": "Au restaurant et à l'hôtel"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧸",
+    "title": "Cuando era chico",
+    "native": "Quand j'étais petit"
+   },
+   {
+    "level": "A2",
+    "emoji": "📰",
+    "title": "¿Qué pasó? Contar un hecho",
+    "native": "Qu'est-ce qui s'est passé?"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎉",
+    "title": "Invitaciones y planes",
+    "native": "Invitations et projets"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎓",
+    "title": "Trabajo y estudios",
+    "native": "Travail et études"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Salud y bienestar",
+    "native": "La santé"
+   },
+   {
+    "level": "A2",
+    "emoji": "👗",
+    "title": "Compras y servicios",
+    "native": "Les achats"
+   },
+   {
+    "level": "A2",
+    "emoji": "💻",
+    "title": "Tecnología y comunicación",
+    "native": "La technologie"
+   },
+   {
+    "level": "A2",
+    "emoji": "🤝",
+    "title": "Relaciones y vida cotidiana",
+    "native": "Les relations"
+   },
+   {
+    "level": "A2",
+    "emoji": "💬",
+    "title": "Opiniones, problemas y soluciones",
+    "native": "Opinions et problèmes"
+   },
+   {
+    "level": "A2",
+    "emoji": "👉",
+    "title": "Moi, toi y el imperativo",
+    "native": "Moi, toi et l'impératif"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Experiencias de vida",
+    "native": "Expériences de vie"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎨",
+    "title": "Hábitos y pasatiempos",
+    "native": "Habitudes et loisirs"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anécdotas",
+    "native": "Anecdotes"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Planes y metas",
+    "native": "Projets et objectifs"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Trabajo y estudios",
+    "native": "Travail et études"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Viajes y cultura",
+    "native": "Voyages et culture"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Salud y bienestar",
+    "native": "Santé et bien-être"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Tecnología y comunicación",
+    "native": "Technologie et communication"
+   },
+   {
+    "level": "B1",
+    "emoji": "♻️",
+    "title": "Medio ambiente y sociedad",
+    "native": "Environnement et société"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "Noticias y medios",
+    "native": "Actualités et médias"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opiniones y relaciones",
+    "native": "Opinions et relations"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problemas y soluciones",
+    "native": "Problèmes et solutions"
+   }
+  ]
+ },
+ "it-from-en": {
+  "lessons": 460,
+  "words": 700,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Greetings and introductions",
+    "native": "Saluti e presentazioni"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "Who are you and where are you from?",
+    "native": "Chi sei e di dove sei?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Numbers and age",
+    "native": "Numeri ed età"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "The family",
+    "native": "La famiglia"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Objects and colors",
+    "native": "Oggetti e colori"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "The house",
+    "native": "La casa"
+   },
+   {
+    "level": "A1",
+    "emoji": "☕",
+    "title": "At the bar",
+    "native": "Al bar"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌅",
+    "title": "Daily routine",
+    "native": "La routine"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕗",
+    "title": "Times and days",
+    "native": "Ore e giorni"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "The city",
+    "native": "La città"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Likes and dislikes",
+    "native": "Mi piace"
+   },
+   {
+    "level": "A1",
+    "emoji": "❓",
+    "title": "Questions and prices",
+    "native": "Domande"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Jobs and work",
+    "native": "Lavoro"
+   },
+   {
+    "level": "A1",
+    "emoji": "🙂",
+    "title": "What are you like? How are you?",
+    "native": "Come sei?"
+   },
+   {
+    "level": "A1",
+    "emoji": "📅",
+    "title": "Dates, months and weather",
+    "native": "Date e tempo"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚆",
+    "title": "Transportation, free time and yesterday",
+    "native": "Trasporti e tempo libero"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "What did you do on the weekend?",
+    "native": "Il fine settimana"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Travel",
+    "native": "Viaggi"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍝",
+    "title": "Restaurants and hotels",
+    "native": "Ristorante e albergo"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧸",
+    "title": "When I was little",
+    "native": "Da piccolo"
+   },
+   {
+    "level": "A2",
+    "emoji": "💬",
+    "title": "What happened? Telling a story",
+    "native": "Cos'è successo?"
+   },
+   {
+    "level": "A2",
+    "emoji": "🥂",
+    "title": "Plans and invitations",
+    "native": "Inviti e programmi"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎓",
+    "title": "Work and studies",
+    "native": "Lavoro e studio"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Health and well-being",
+    "native": "Salute e benessere"
+   },
+   {
+    "level": "A2",
+    "emoji": "🛍️",
+    "title": "Shops and services",
+    "native": "Negozi e servizi"
+   },
+   {
+    "level": "A2",
+    "emoji": "📱",
+    "title": "Technology and communication",
+    "native": "Tecnologia e comunicazione"
+   },
+   {
+    "level": "A2",
+    "emoji": "💞",
+    "title": "Routine and relationships",
+    "native": "Routine e relazioni"
+   },
+   {
+    "level": "A2",
+    "emoji": "💡",
+    "title": "Opinions, problems and solutions",
+    "native": "Opinioni e problemi"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Life experiences",
+    "native": "Esperienze di vita"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎨",
+    "title": "Habits and hobbies",
+    "native": "Abitudini e passatempi"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anecdotes",
+    "native": "Aneddoti"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Plans and goals",
+    "native": "Progetti e obiettivi"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Work and studies",
+    "native": "Lavoro e studio"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Travel and culture",
+    "native": "Viaggi e cultura"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Health and well-being",
+    "native": "Salute e benessere"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Technology and communication",
+    "native": "Tecnologia e comunicazione"
+   },
+   {
+    "level": "B1",
+    "emoji": "♻️",
+    "title": "Environment and society",
+    "native": "Ambiente e società"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "News and media",
+    "native": "Notizie e media"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opinions and relationships",
+    "native": "Opinioni e relazioni"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problems and solutions",
+    "native": "Problemi e soluzioni"
+   }
+  ]
+ },
+ "it-from-es": {
+  "lessons": 460,
+  "words": 700,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Saludos y presentaciones",
+    "native": "Saluti e presentazioni"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "¿Quién eres y de dónde eres?",
+    "native": "Chi sei e di dove sei?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Números y edad",
+    "native": "Numeri ed età"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "La familia",
+    "native": "La famiglia"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Objetos y colores",
+    "native": "Oggetti e colori"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "La casa",
+    "native": "La casa"
+   },
+   {
+    "level": "A1",
+    "emoji": "☕",
+    "title": "En el bar",
+    "native": "Al bar"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌅",
+    "title": "La rutina",
+    "native": "La routine"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕗",
+    "title": "Horas y días",
+    "native": "Ore e giorni"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "La ciudad",
+    "native": "La città"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Gustos",
+    "native": "Mi piace"
+   },
+   {
+    "level": "A1",
+    "emoji": "❓",
+    "title": "Preguntas y precios",
+    "native": "Domande"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Profesiones y trabajo",
+    "native": "Lavoro"
+   },
+   {
+    "level": "A1",
+    "emoji": "🙂",
+    "title": "¿Cómo eres? ¿Cómo estás?",
+    "native": "Come sei?"
+   },
+   {
+    "level": "A1",
+    "emoji": "📅",
+    "title": "Fechas, meses y clima",
+    "native": "Date e tempo"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚆",
+    "title": "Transporte, tiempo libre y ayer",
+    "native": "Trasporti e tempo libero"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "¿Qué hiciste el fin de semana?",
+    "native": "Il fine settimana"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Viajes",
+    "native": "Viaggi"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍝",
+    "title": "Restaurantes y hotel",
+    "native": "Ristorante e albergo"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧸",
+    "title": "Cuando era chico",
+    "native": "Da piccolo"
+   },
+   {
+    "level": "A2",
+    "emoji": "💬",
+    "title": "¿Qué pasó? Contar un hecho",
+    "native": "Cos'è successo?"
+   },
+   {
+    "level": "A2",
+    "emoji": "🥂",
+    "title": "Planes e invitaciones",
+    "native": "Inviti e programmi"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎓",
+    "title": "Trabajo y estudios",
+    "native": "Lavoro e studio"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Salud y bienestar",
+    "native": "Salute e benessere"
+   },
+   {
+    "level": "A2",
+    "emoji": "🛍️",
+    "title": "Compras y servicios",
+    "native": "Negozi e servizi"
+   },
+   {
+    "level": "A2",
+    "emoji": "📱",
+    "title": "Tecnología y comunicación",
+    "native": "Tecnologia e comunicazione"
+   },
+   {
+    "level": "A2",
+    "emoji": "💞",
+    "title": "Rutina y relaciones",
+    "native": "Routine e relazioni"
+   },
+   {
+    "level": "A2",
+    "emoji": "💡",
+    "title": "Opiniones, problemas y soluciones",
+    "native": "Opinioni e problemi"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Experiencias de vida",
+    "native": "Esperienze di vita"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎨",
+    "title": "Hábitos y pasatiempos",
+    "native": "Abitudini e passatempi"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anécdotas",
+    "native": "Aneddoti"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Planes y metas",
+    "native": "Progetti e obiettivi"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Trabajo y estudios",
+    "native": "Lavoro e studio"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Viajes y cultura",
+    "native": "Viaggi e cultura"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Salud y bienestar",
+    "native": "Salute e benessere"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Tecnología y comunicación",
+    "native": "Tecnologia e comunicazione"
+   },
+   {
+    "level": "B1",
+    "emoji": "♻️",
+    "title": "Medio ambiente y sociedad",
+    "native": "Ambiente e società"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "Noticias y medios",
+    "native": "Notizie e media"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opiniones y relaciones",
+    "native": "Opinioni e relazioni"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problemas y soluciones",
+    "native": "Problemi e soluzioni"
+   }
+  ]
+ },
+ "it-from-fr": {
+  "lessons": 460,
+  "words": 700,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Salutations et présentations",
+    "native": "Saluti e presentazioni"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "Qui es-tu et d’où viens-tu ?",
+    "native": "Chi sei e di dove sei?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Les nombres et l’âge",
+    "native": "Numeri ed età"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "La famille",
+    "native": "La famiglia"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Les objets et les couleurs",
+    "native": "Oggetti e colori"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "La maison",
+    "native": "La casa"
+   },
+   {
+    "level": "A1",
+    "emoji": "☕",
+    "title": "Au bar",
+    "native": "Al bar"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌅",
+    "title": "La routine",
+    "native": "La routine"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕗",
+    "title": "L’heure et les jours",
+    "native": "Ore e giorni"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "La ville",
+    "native": "La città"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Ce que j’aime",
+    "native": "Mi piace"
+   },
+   {
+    "level": "A1",
+    "emoji": "❓",
+    "title": "Questions et prix",
+    "native": "Domande"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Métiers et travail",
+    "native": "Lavoro"
+   },
+   {
+    "level": "A1",
+    "emoji": "🙂",
+    "title": "Tu es comment ? Tu vas bien ?",
+    "native": "Come sei?"
+   },
+   {
+    "level": "A1",
+    "emoji": "📅",
+    "title": "Dates, mois et météo",
+    "native": "Date e tempo"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚆",
+    "title": "Transports, loisirs et hier",
+    "native": "Trasporti e tempo libero"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "Qu’est-ce que tu as fait ce week-end ?",
+    "native": "Il fine settimana"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Voyages",
+    "native": "Viaggi"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍝",
+    "title": "Restaurants et hôtel",
+    "native": "Ristorante e albergo"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧸",
+    "title": "Quand j’étais petit",
+    "native": "Da piccolo"
+   },
+   {
+    "level": "A2",
+    "emoji": "💬",
+    "title": "Qu’est-ce qui s’est passé ? Raconter un événement",
+    "native": "Cos'è successo?"
+   },
+   {
+    "level": "A2",
+    "emoji": "🥂",
+    "title": "Projets et invitations",
+    "native": "Inviti e programmi"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎓",
+    "title": "Travail et études",
+    "native": "Lavoro e studio"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Santé et bien-être",
+    "native": "Salute e benessere"
+   },
+   {
+    "level": "A2",
+    "emoji": "🛍️",
+    "title": "Magasins et services",
+    "native": "Negozi e servizi"
+   },
+   {
+    "level": "A2",
+    "emoji": "📱",
+    "title": "Technologie et communication",
+    "native": "Tecnologia e comunicazione"
+   },
+   {
+    "level": "A2",
+    "emoji": "💞",
+    "title": "Routine et relations",
+    "native": "Routine e relazioni"
+   },
+   {
+    "level": "A2",
+    "emoji": "💡",
+    "title": "Opinions, problèmes et solutions",
+    "native": "Opinioni e problemi"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Expériences de vie",
+    "native": "Esperienze di vita"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎨",
+    "title": "Habitudes et loisirs",
+    "native": "Abitudini e passatempi"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anecdotes",
+    "native": "Aneddoti"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Projets et objectifs",
+    "native": "Progetti e obiettivi"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Travail et études",
+    "native": "Lavoro e studio"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Voyages et culture",
+    "native": "Viaggi e cultura"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Santé et bien-être",
+    "native": "Salute e benessere"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Technologie et communication",
+    "native": "Tecnologia e comunicazione"
+   },
+   {
+    "level": "B1",
+    "emoji": "♻️",
+    "title": "Environnement et société",
+    "native": "Ambiente e società"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "Infos et médias",
+    "native": "Notizie e media"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opinions et relations",
+    "native": "Opinioni e relazioni"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problèmes et solutions",
+    "native": "Problemi e soluzioni"
+   }
+  ]
+ },
+ "ja-from-en": {
+  "lessons": 460,
+  "words": 648,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Greetings and introductions",
+    "native": "はじめまして"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌏",
+    "title": "Countries, languages and jobs",
+    "native": "どこから？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Numbers and age",
+    "native": "なんさい？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Objects and “this / that”",
+    "native": "これは なんですか"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "Family",
+    "native": "かぞく"
+   },
+   {
+    "level": "A1",
+    "emoji": "🍙",
+    "title": "Food and drinks",
+    "native": "たべもの"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "Daily routine and time",
+    "native": "まいにち"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "Places: “there is” and “to be”",
+    "native": "どこに ありますか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚃",
+    "title": "Going places",
+    "native": "どこへ 行きますか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Shopping",
+    "native": "いくらですか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "What's it like? Describing",
+    "native": "どんな まち？"
+   },
+   {
+    "level": "A1",
+    "emoji": "⚽",
+    "title": "Likes and skills",
+    "native": "なにが すきですか"
+   },
+   {
+    "level": "A1",
+    "emoji": "📅",
+    "title": "Days of the week and plans",
+    "native": "いっしょに 行きませんか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌸",
+    "title": "Weather and seasons",
+    "native": "いい てんき ですね"
+   },
+   {
+    "level": "A1",
+    "emoji": "🗺️",
+    "title": "Directions in town",
+    "native": "えきは どこですか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🗻",
+    "title": "What I did: a trip",
+    "native": "りょこうは どうでしたか"
+   },
+   {
+    "level": "A2",
+    "emoji": "📞",
+    "title": "What are you doing?",
+    "native": "いま なにを していますか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🚭",
+    "title": "Permission and rules",
+    "native": "ここで しゃしんを とっても いいですか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎸",
+    "title": "My hobbies",
+    "native": "しゅみは なんですか"
+   },
+   {
+    "level": "A2",
+    "emoji": "⛩️",
+    "title": "Experiences",
+    "native": "ふじさんに のぼった ことが ありますか"
+   },
+   {
+    "level": "A2",
+    "emoji": "⚖️",
+    "title": "Comparing",
+    "native": "どちらが すきですか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧑",
+    "title": "What someone looks like",
+    "native": "かみが ながい ひと"
+   },
+   {
+    "level": "A2",
+    "emoji": "🤒",
+    "title": "Health",
+    "native": "どうしましたか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍱",
+    "title": "At the restaurant",
+    "native": "ごちゅうもんは？"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "Plans and wishes",
+    "native": "なつやすみに なにを しますか"
+   },
+   {
+    "level": "A2",
+    "emoji": "💭",
+    "title": "Reasons and opinions",
+    "native": "どうしてですか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎁",
+    "title": "Gifts and favors",
+    "native": "プレゼントを もらいました"
+   },
+   {
+    "level": "A2",
+    "emoji": "☔",
+    "title": "If and when",
+    "native": "あめが ふったら"
+   },
+   {
+    "level": "B1",
+    "emoji": "📷",
+    "title": "Childhood memories",
+    "native": "子どもの ころの 思い出"
+   },
+   {
+    "level": "B1",
+    "emoji": "💪",
+    "title": "What I can do now",
+    "native": "できるように なりました"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Resolutions and decisions",
+    "native": "あしたから はやおきしよう"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "At work",
+    "native": "しりょうを ださなければ なりません"
+   },
+   {
+    "level": "B1",
+    "emoji": "🚄",
+    "title": "Traveling around Japan",
+    "native": "しんかんせんで 行けば はやいです"
+   },
+   {
+    "level": "B1",
+    "emoji": "😩",
+    "title": "What happened to me",
+    "native": "さいふを ぬすまれました"
+   },
+   {
+    "level": "B1",
+    "emoji": "👨‍👧",
+    "title": "Parents and children",
+    "native": "こどもに やさいを 食べさせます"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "News and the internet",
+    "native": "ニュースに よると"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌏",
+    "title": "Caring for the planet",
+    "native": "ちきゅうの ために"
+   },
+   {
+    "level": "B1",
+    "emoji": "💔",
+    "title": "Feelings",
+    "native": "わすれて しまいました"
+   },
+   {
+    "level": "B1",
+    "emoji": "🗣️",
+    "title": "Giving and defending an opinion",
+    "native": "わたしは そう おもいません"
+   },
+   {
+    "level": "B1",
+    "emoji": "🙇",
+    "title": "Speaking politely",
+    "native": "しょうしょう おまちください"
+   }
+  ]
+ },
+ "ja-from-es": {
+  "lessons": 400,
+  "words": 648,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Saludos y presentaciones",
+    "native": "はじめまして"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌏",
+    "title": "Países, idiomas y profesiones",
+    "native": "どこから？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Números y edad",
+    "native": "なんさい？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Objetos y demostrativos",
+    "native": "これは なんですか"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "La familia",
+    "native": "かぞく"
+   },
+   {
+    "level": "A1",
+    "emoji": "🍙",
+    "title": "Comida y bebida",
+    "native": "たべもの"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "Rutina y la hora",
+    "native": "まいにち"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "Lugares: hay y está",
+    "native": "どこに ありますか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚃",
+    "title": "Ir, venir y el transporte",
+    "native": "どこへ 行きますか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "De compras",
+    "native": "いくらですか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "Cómo es: describir",
+    "native": "どんな まち？"
+   },
+   {
+    "level": "A1",
+    "emoji": "⚽",
+    "title": "Gustos y habilidades",
+    "native": "なにが すきですか"
+   },
+   {
+    "level": "A1",
+    "emoji": "📅",
+    "title": "Días de la semana y planes",
+    "native": "いっしょに 行きませんか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌸",
+    "title": "El clima y las estaciones",
+    "native": "いい てんき ですね"
+   },
+   {
+    "level": "A1",
+    "emoji": "🗺️",
+    "title": "Direcciones en la ciudad",
+    "native": "えきは どこですか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🗻",
+    "title": "Lo que hice: un viaje",
+    "native": "りょこうは どうでしたか"
+   },
+   {
+    "level": "A2",
+    "emoji": "📞",
+    "title": "¿Qué estás haciendo?",
+    "native": "いま なにを していますか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🚭",
+    "title": "Permisos y reglas",
+    "native": "ここで しゃしんを とっても いいですか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎸",
+    "title": "Mis pasatiempos",
+    "native": "しゅみは なんですか"
+   },
+   {
+    "level": "A2",
+    "emoji": "⛩️",
+    "title": "Experiencias",
+    "native": "ふじさんに のぼった ことが ありますか"
+   },
+   {
+    "level": "A2",
+    "emoji": "⚖️",
+    "title": "Comparar",
+    "native": "どちらが すきですか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧑",
+    "title": "Cómo es una persona",
+    "native": "かみが ながい ひと"
+   },
+   {
+    "level": "A2",
+    "emoji": "🤒",
+    "title": "Salud",
+    "native": "どうしましたか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍱",
+    "title": "En el restaurante",
+    "native": "ごちゅうもんは？"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "Planes y deseos",
+    "native": "なつやすみに なにを しますか"
+   },
+   {
+    "level": "A2",
+    "emoji": "💭",
+    "title": "Razones y opiniones",
+    "native": "どうしてですか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎁",
+    "title": "Regalos y favores",
+    "native": "プレゼントを もらいました"
+   },
+   {
+    "level": "A2",
+    "emoji": "☔",
+    "title": "Si y cuando",
+    "native": "あめが ふったら"
+   },
+   {
+    "level": "B1",
+    "emoji": "📷",
+    "title": "Recuerdos de la infancia",
+    "native": "子どもの ころの 思い出"
+   },
+   {
+    "level": "B1",
+    "emoji": "💪",
+    "title": "Lo que ya puedo hacer",
+    "native": "できるように なりました"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Propósitos y decisiones",
+    "native": "あしたから はやおきしよう"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "En el trabajo",
+    "native": "しりょうを ださなければ なりません"
+   },
+   {
+    "level": "B1",
+    "emoji": "🚄",
+    "title": "Viajar por Japón",
+    "native": "しんかんせんで 行けば はやいです"
+   },
+   {
+    "level": "B1",
+    "emoji": "😩",
+    "title": "Lo que me pasó",
+    "native": "さいふを ぬすまれました"
+   },
+   {
+    "level": "B1",
+    "emoji": "👨‍👧",
+    "title": "Padres e hijos",
+    "native": "こどもに やさいを 食べさせます"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Noticias e internet",
+    "native": "ニュースに よると"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌏",
+    "title": "Cuidar el planeta",
+    "native": "ちきゅうの ために"
+   },
+   {
+    "level": "B1",
+    "emoji": "💔",
+    "title": "Sentimientos",
+    "native": "わすれて しまいました"
+   },
+   {
+    "level": "B1",
+    "emoji": "🗣️",
+    "title": "Dar y defender una opinión",
+    "native": "わたしは そう おもいません"
+   },
+   {
+    "level": "B1",
+    "emoji": "🙇",
+    "title": "Hablar con cortesía",
+    "native": "しょうしょう おまちください"
+   }
+  ]
+ },
+ "ja-from-fr": {
+  "lessons": 460,
+  "words": 648,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Salutations et présentations",
+    "native": "はじめまして"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌏",
+    "title": "Pays, langues et métiers",
+    "native": "どこから？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Les nombres et l’âge",
+    "native": "なんさい？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Les objets et les démonstratifs",
+    "native": "これは なんですか"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "La famille",
+    "native": "かぞく"
+   },
+   {
+    "level": "A1",
+    "emoji": "🍙",
+    "title": "Manger et boire",
+    "native": "たべもの"
+   },
+   {
+    "level": "A1",
+    "emoji": "⏰",
+    "title": "La routine et l’heure",
+    "native": "まいにち"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "Les lieux : il y a, se trouver",
+    "native": "どこに ありますか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚃",
+    "title": "Aller, venir et les transports",
+    "native": "どこへ 行きますか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Faire les courses",
+    "native": "いくらですか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "Comment c’est ? Décrire",
+    "native": "どんな まち？"
+   },
+   {
+    "level": "A1",
+    "emoji": "⚽",
+    "title": "Goûts et talents",
+    "native": "なにが すきですか"
+   },
+   {
+    "level": "A1",
+    "emoji": "📅",
+    "title": "Jours de la semaine et projets",
+    "native": "いっしょに 行きませんか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌸",
+    "title": "La météo et les saisons",
+    "native": "いい てんき ですね"
+   },
+   {
+    "level": "A1",
+    "emoji": "🗺️",
+    "title": "S’orienter en ville",
+    "native": "えきは どこですか"
+   },
+   {
+    "level": "A1",
+    "emoji": "🗻",
+    "title": "Ce que j’ai fait : un voyage",
+    "native": "りょこうは どうでしたか"
+   },
+   {
+    "level": "A2",
+    "emoji": "📞",
+    "title": "Qu’est-ce que tu fais ?",
+    "native": "いま なにを していますか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🚭",
+    "title": "Permissions et règles",
+    "native": "ここで しゃしんを とっても いいですか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎸",
+    "title": "Mes loisirs",
+    "native": "しゅみは なんですか"
+   },
+   {
+    "level": "A2",
+    "emoji": "⛩️",
+    "title": "Expériences",
+    "native": "ふじさんに のぼった ことが ありますか"
+   },
+   {
+    "level": "A2",
+    "emoji": "⚖️",
+    "title": "Comparer",
+    "native": "どちらが すきですか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧑",
+    "title": "Décrire quelqu’un",
+    "native": "かみが ながい ひと"
+   },
+   {
+    "level": "A2",
+    "emoji": "🤒",
+    "title": "Santé",
+    "native": "どうしましたか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍱",
+    "title": "Au restaurant",
+    "native": "ごちゅうもんは？"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "Projets et envies",
+    "native": "なつやすみに なにを しますか"
+   },
+   {
+    "level": "A2",
+    "emoji": "💭",
+    "title": "Raisons et opinions",
+    "native": "どうしてですか"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎁",
+    "title": "Cadeaux et services",
+    "native": "プレゼントを もらいました"
+   },
+   {
+    "level": "A2",
+    "emoji": "☔",
+    "title": "Si et quand",
+    "native": "あめが ふったら"
+   },
+   {
+    "level": "B1",
+    "emoji": "📷",
+    "title": "Souvenirs d’enfance",
+    "native": "子どもの ころの 思い出"
+   },
+   {
+    "level": "B1",
+    "emoji": "💪",
+    "title": "Ce que je sais déjà faire",
+    "native": "できるように なりました"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Résolutions et décisions",
+    "native": "あしたから はやおきしよう"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Au travail",
+    "native": "しりょうを ださなければ なりません"
+   },
+   {
+    "level": "B1",
+    "emoji": "🚄",
+    "title": "Voyager au Japon",
+    "native": "しんかんせんで 行けば はやいです"
+   },
+   {
+    "level": "B1",
+    "emoji": "😩",
+    "title": "Ce qui m’est arrivé",
+    "native": "さいふを ぬすまれました"
+   },
+   {
+    "level": "B1",
+    "emoji": "👨‍👧",
+    "title": "Parents et enfants",
+    "native": "こどもに やさいを 食べさせます"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Actualités et internet",
+    "native": "ニュースに よると"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌏",
+    "title": "Prendre soin de la planète",
+    "native": "ちきゅうの ために"
+   },
+   {
+    "level": "B1",
+    "emoji": "💔",
+    "title": "Les sentiments",
+    "native": "わすれて しまいました"
+   },
+   {
+    "level": "B1",
+    "emoji": "🗣️",
+    "title": "Donner et défendre son avis",
+    "native": "わたしは そう おもいません"
+   },
+   {
+    "level": "B1",
+    "emoji": "🙇",
+    "title": "Parler poliment",
+    "native": "しょうしょう おまちください"
+   }
+  ]
+ },
+ "pt-from-en": {
+  "lessons": 460,
+  "words": 681,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Greetings and introductions",
+    "native": "Cumprimentos e apresentações"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "Who are you and where are you from?",
+    "native": "Quem é você e de onde você é?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Numbers and age",
+    "native": "Números e idade"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "Family",
+    "native": "A família"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Objects and colors",
+    "native": "Objetos e cores"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "The house",
+    "native": "A casa"
+   },
+   {
+    "level": "A1",
+    "emoji": "🍞",
+    "title": "Food",
+    "native": "A comida"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌅",
+    "title": "Daily routine",
+    "native": "A rotina"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕗",
+    "title": "Times and days",
+    "native": "Horas e dias"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "The city",
+    "native": "A cidade"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Likes",
+    "native": "Eu gosto de…"
+   },
+   {
+    "level": "A1",
+    "emoji": "❓",
+    "title": "Questions and prices",
+    "native": "Perguntas"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Jobs and work",
+    "native": "Profissões"
+   },
+   {
+    "level": "A1",
+    "emoji": "😊",
+    "title": "How are you? States and descriptions",
+    "native": "Como você está?"
+   },
+   {
+    "level": "A1",
+    "emoji": "📅",
+    "title": "Dates, months and weather",
+    "native": "Datas e tempo"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚲",
+    "title": "Transportation and free time",
+    "native": "Transporte e lazer"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "What did you do on the weekend?",
+    "native": "O fim de semana"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Travel",
+    "native": "Viagens"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "Restaurants and places to stay",
+    "native": "Restaurante e hospedagem"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧸",
+    "title": "When I was a kid",
+    "native": "Infância"
+   },
+   {
+    "level": "A2",
+    "emoji": "💬",
+    "title": "What happened? Telling a story",
+    "native": "O que aconteceu?"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎉",
+    "title": "Plans and invitations",
+    "native": "Planos e convites"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎓",
+    "title": "Work and studies",
+    "native": "Trabalho e estudos"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Health and well-being",
+    "native": "Saúde"
+   },
+   {
+    "level": "A2",
+    "emoji": "🛍️",
+    "title": "Shopping and services",
+    "native": "Compras"
+   },
+   {
+    "level": "A2",
+    "emoji": "📱",
+    "title": "Technology and communication",
+    "native": "Tecnologia"
+   },
+   {
+    "level": "A2",
+    "emoji": "⏰",
+    "title": "Routine and self-care",
+    "native": "Rotina e cuidados"
+   },
+   {
+    "level": "A2",
+    "emoji": "💡",
+    "title": "Opinions and problems",
+    "native": "Opiniões e problemas"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Life experiences",
+    "native": "Experiências de vida"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎨",
+    "title": "Habits and hobbies",
+    "native": "Hábitos e passatempos"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Stories",
+    "native": "Histórias"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Plans and goals",
+    "native": "Planos e metas"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Work and studies",
+    "native": "Trabalho e estudos"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Travel and culture",
+    "native": "Viagens e cultura"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Health and well-being",
+    "native": "Saúde e bem-estar"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Technology and communication",
+    "native": "Tecnologia e comunicação"
+   },
+   {
+    "level": "B1",
+    "emoji": "♻️",
+    "title": "Environment and society",
+    "native": "Meio ambiente e sociedade"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "News and media",
+    "native": "Notícias e mídia"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opinions and relationships",
+    "native": "Opiniões e relações"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problems and solutions",
+    "native": "Problemas e soluções"
+   }
+  ]
+ },
+ "pt-from-es": {
+  "lessons": 460,
+  "words": 681,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Saludos y presentaciones",
+    "native": "Cumprimentos e apresentações"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "¿Quién eres y de dónde eres?",
+    "native": "Quem é você e de onde você é?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Números y edad",
+    "native": "Números e idade"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "La familia",
+    "native": "A família"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Objetos y colores",
+    "native": "Objetos e cores"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "La casa",
+    "native": "A casa"
+   },
+   {
+    "level": "A1",
+    "emoji": "🍞",
+    "title": "La comida",
+    "native": "A comida"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌅",
+    "title": "La rutina",
+    "native": "A rotina"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕗",
+    "title": "Horas y días",
+    "native": "Horas e dias"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "La ciudad",
+    "native": "A cidade"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Gustos",
+    "native": "Eu gosto de…"
+   },
+   {
+    "level": "A1",
+    "emoji": "❓",
+    "title": "Preguntas y precios",
+    "native": "Perguntas"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Profesiones y trabajo",
+    "native": "Profissões"
+   },
+   {
+    "level": "A1",
+    "emoji": "😊",
+    "title": "¿Cómo estás? Estados y descripciones",
+    "native": "Como você está?"
+   },
+   {
+    "level": "A1",
+    "emoji": "📅",
+    "title": "Fechas, meses y clima",
+    "native": "Datas e tempo"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚲",
+    "title": "Transporte y tiempo libre",
+    "native": "Transporte e lazer"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "¿Qué hiciste el fin de semana?",
+    "native": "O fim de semana"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Viajes",
+    "native": "Viagens"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "Restaurantes y hospedaje",
+    "native": "Restaurante e hospedagem"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧸",
+    "title": "Cuando era chico",
+    "native": "Infância"
+   },
+   {
+    "level": "A2",
+    "emoji": "💬",
+    "title": "¿Qué pasó? Contar un hecho",
+    "native": "O que aconteceu?"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎉",
+    "title": "Planes e invitaciones",
+    "native": "Planos e convites"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎓",
+    "title": "Trabajo y estudios",
+    "native": "Trabalho e estudos"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Salud y bienestar",
+    "native": "Saúde"
+   },
+   {
+    "level": "A2",
+    "emoji": "🛍️",
+    "title": "Compras y servicios",
+    "native": "Compras"
+   },
+   {
+    "level": "A2",
+    "emoji": "📱",
+    "title": "Tecnología y comunicación",
+    "native": "Tecnologia"
+   },
+   {
+    "level": "A2",
+    "emoji": "⏰",
+    "title": "Rutina y cuidados",
+    "native": "Rotina e cuidados"
+   },
+   {
+    "level": "A2",
+    "emoji": "💡",
+    "title": "Opiniones y problemas",
+    "native": "Opiniões e problemas"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Experiencias de vida",
+    "native": "Experiências de vida"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎨",
+    "title": "Hábitos y pasatiempos",
+    "native": "Hábitos e passatempos"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anécdotas",
+    "native": "Histórias"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Planes y metas",
+    "native": "Planos e metas"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Trabajo y estudios",
+    "native": "Trabalho e estudos"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Viajes y cultura",
+    "native": "Viagens e cultura"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Salud y bienestar",
+    "native": "Saúde e bem-estar"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Tecnología y comunicación",
+    "native": "Tecnologia e comunicação"
+   },
+   {
+    "level": "B1",
+    "emoji": "♻️",
+    "title": "Medio ambiente y sociedad",
+    "native": "Meio ambiente e sociedade"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "Noticias y medios",
+    "native": "Notícias e mídia"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opiniones y relaciones",
+    "native": "Opiniões e relações"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problemas y soluciones",
+    "native": "Problemas e soluções"
+   }
+  ]
+ },
+ "pt-from-fr": {
+  "lessons": 460,
+  "words": 681,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Salutations et présentations",
+    "native": "Cumprimentos e apresentações"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "Qui es-tu et d’où viens-tu ?",
+    "native": "Quem é você e de onde você é?"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Nombres et âge",
+    "native": "Números e idade"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "La famille",
+    "native": "A família"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Objets et couleurs",
+    "native": "Objetos e cores"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "La maison",
+    "native": "A casa"
+   },
+   {
+    "level": "A1",
+    "emoji": "🍞",
+    "title": "La nourriture",
+    "native": "A comida"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌅",
+    "title": "La routine",
+    "native": "A rotina"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕗",
+    "title": "Les heures et les jours",
+    "native": "Horas e dias"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏙️",
+    "title": "La ville",
+    "native": "A cidade"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Les goûts",
+    "native": "Eu gosto de…"
+   },
+   {
+    "level": "A1",
+    "emoji": "❓",
+    "title": "Questions et prix",
+    "native": "Perguntas"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Les métiers et le travail",
+    "native": "Profissões"
+   },
+   {
+    "level": "A1",
+    "emoji": "😊",
+    "title": "Comment tu vas ? États et descriptions",
+    "native": "Como você está?"
+   },
+   {
+    "level": "A1",
+    "emoji": "📅",
+    "title": "Dates, mois et météo",
+    "native": "Datas e tempo"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚲",
+    "title": "Transports et loisirs",
+    "native": "Transporte e lazer"
+   },
+   {
+    "level": "A2",
+    "emoji": "🗓️",
+    "title": "Qu’est-ce que tu as fait ce week-end ?",
+    "native": "O fim de semana"
+   },
+   {
+    "level": "A2",
+    "emoji": "✈️",
+    "title": "Voyages",
+    "native": "Viagens"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍽️",
+    "title": "Restaurants et hébergement",
+    "native": "Restaurante e hospedagem"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧸",
+    "title": "Quand j’étais petit",
+    "native": "Infância"
+   },
+   {
+    "level": "A2",
+    "emoji": "💬",
+    "title": "Qu’est-ce qui s’est passé ? Raconter un fait",
+    "native": "O que aconteceu?"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎉",
+    "title": "Projets et invitations",
+    "native": "Planos e convites"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎓",
+    "title": "Travail et études",
+    "native": "Trabalho e estudos"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Santé et bien-être",
+    "native": "Saúde"
+   },
+   {
+    "level": "A2",
+    "emoji": "🛍️",
+    "title": "Achats et services",
+    "native": "Compras"
+   },
+   {
+    "level": "A2",
+    "emoji": "📱",
+    "title": "Technologie et communication",
+    "native": "Tecnologia"
+   },
+   {
+    "level": "A2",
+    "emoji": "⏰",
+    "title": "Routine et bien-être",
+    "native": "Rotina e cuidados"
+   },
+   {
+    "level": "A2",
+    "emoji": "💡",
+    "title": "Avis et problèmes",
+    "native": "Opiniões e problemas"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Expériences de vie",
+    "native": "Experiências de vida"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎨",
+    "title": "Habitudes et loisirs",
+    "native": "Hábitos e passatempos"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anecdotes",
+    "native": "Histórias"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Projets et objectifs",
+    "native": "Planos e metas"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Travail et études",
+    "native": "Trabalho e estudos"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Voyages et culture",
+    "native": "Viagens e cultura"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Santé et bien-être",
+    "native": "Saúde e bem-estar"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Technologie et communication",
+    "native": "Tecnologia e comunicação"
+   },
+   {
+    "level": "B1",
+    "emoji": "♻️",
+    "title": "Environnement et société",
+    "native": "Meio ambiente e sociedade"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "Actualités et médias",
+    "native": "Notícias e mídia"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opinions et relations",
+    "native": "Opiniões e relações"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problèmes et solutions",
+    "native": "Problemas e soluções"
+   }
+  ]
+ },
+ "zh-from-en": {
+  "lessons": 460,
+  "words": 641,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Tones and greetings",
+    "native": "你好！Tones and greetings"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "Who are you and where are you from?",
+    "native": "你是哪国人？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Numbers and age",
+    "native": "数字和年龄"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "Family",
+    "native": "我的家"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Objects",
+    "native": "这是什么？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "Home",
+    "native": "你在哪儿？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🍜",
+    "title": "Eating and drinking",
+    "native": "吃饭"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌅",
+    "title": "Every day",
+    "native": "每天"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕗",
+    "title": "Time and days",
+    "native": "时间"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚇",
+    "title": "Going places",
+    "native": "去"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Likes and skills",
+    "native": "喜欢"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Shopping",
+    "native": "多少钱"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Work, studies and languages",
+    "native": "工作 Work and languages"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎨",
+    "title": "Descriptions, colors and comparisons",
+    "native": "颜色 Colors and descriptions"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌦️",
+    "title": "Dates, birthdays and weather",
+    "native": "天气 Dates and weather"
+   },
+   {
+    "level": "A1",
+    "emoji": "🧭",
+    "title": "Directions, plans and what I did",
+    "native": "方向 Directions and plans"
+   },
+   {
+    "level": "A2",
+    "emoji": "🏔️",
+    "title": "What did you do on the weekend?",
+    "native": "周末 The weekend"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧳",
+    "title": "Travel and experiences",
+    "native": "旅游 Travel"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍜",
+    "title": "Restaurants and hotels",
+    "native": "饭馆 Restaurants and hotels"
+   },
+   {
+    "level": "A2",
+    "emoji": "📞",
+    "title": "What are you doing?",
+    "native": "打电话 On the phone"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Health and well-being",
+    "native": "身体 Health"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎉",
+    "title": "Invitations and plans",
+    "native": "邀请 Invitations"
+   },
+   {
+    "level": "A2",
+    "emoji": "💼",
+    "title": "Work and study",
+    "native": "工作和学习 Work and study"
+   },
+   {
+    "level": "A2",
+    "emoji": "🛍️",
+    "title": "Shopping and comparisons",
+    "native": "买东西 Shopping"
+   },
+   {
+    "level": "A2",
+    "emoji": "📱",
+    "title": "Technology and communication",
+    "native": "手机和电脑 Technology"
+   },
+   {
+    "level": "A2",
+    "emoji": "🔄",
+    "title": "Routines, changes and relationships",
+    "native": "变化 Changes"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧧",
+    "title": "Chinese culture and customs",
+    "native": "节日 Festivals and customs"
+   },
+   {
+    "level": "A2",
+    "emoji": "🛠️",
+    "title": "Opinions, problems and solutions",
+    "native": "问题和办法 Problems and solutions"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Life experiences",
+    "native": "经历 Experiences"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎨",
+    "title": "Habits and hobbies",
+    "native": "爱好 Hobbies"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Stories",
+    "native": "故事 Stories"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Plans and goals",
+    "native": "计划 Plans"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Work and study",
+    "native": "工作和学习 Work and studies"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Travel and culture",
+    "native": "旅行 Travel and culture"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Health and well-being",
+    "native": "健康 Health"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Technology and communication",
+    "native": "科技 Technology"
+   },
+   {
+    "level": "B1",
+    "emoji": "♻️",
+    "title": "Environment and society",
+    "native": "环境 Environment"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "News and media",
+    "native": "新闻 News"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opinions and relationships",
+    "native": "观点 Opinions"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problems and solutions",
+    "native": "解决问题 Solving problems"
+   }
+  ]
+ },
+ "zh-from-es": {
+  "lessons": 460,
+  "words": 641,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Tonos y saludos",
+    "native": "你好！Tones and greetings"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "¿Quién eres y de dónde eres?",
+    "native": "你是哪国人？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Números y edad",
+    "native": "数字和年龄"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "La familia",
+    "native": "我的家"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Objetos",
+    "native": "这是什么？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "La casa",
+    "native": "你在哪儿？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🍜",
+    "title": "Comer y beber",
+    "native": "吃饭"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌅",
+    "title": "Todos los días",
+    "native": "每天"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕗",
+    "title": "La hora y los días",
+    "native": "时间"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚇",
+    "title": "Ir a lugares",
+    "native": "去"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Gustos y habilidades",
+    "native": "喜欢"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "De compras",
+    "native": "多少钱"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Trabajo, estudios e idiomas",
+    "native": "工作 Work and languages"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎨",
+    "title": "Descripciones, colores y comparaciones",
+    "native": "颜色 Colors and descriptions"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌦️",
+    "title": "Fechas, cumpleaños y clima",
+    "native": "天气 Dates and weather"
+   },
+   {
+    "level": "A1",
+    "emoji": "🧭",
+    "title": "Direcciones, planes y lo que hice",
+    "native": "方向 Directions and plans"
+   },
+   {
+    "level": "A2",
+    "emoji": "🏔️",
+    "title": "¿Qué hiciste el fin de semana?",
+    "native": "周末 The weekend"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧳",
+    "title": "Viajes y experiencias",
+    "native": "旅游 Travel"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍜",
+    "title": "Restaurante y hotel",
+    "native": "饭馆 Restaurants and hotels"
+   },
+   {
+    "level": "A2",
+    "emoji": "📞",
+    "title": "¿Qué estás haciendo?",
+    "native": "打电话 On the phone"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Salud y bienestar",
+    "native": "身体 Health"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎉",
+    "title": "Invitaciones y planes",
+    "native": "邀请 Invitations"
+   },
+   {
+    "level": "A2",
+    "emoji": "💼",
+    "title": "Trabajo y estudios",
+    "native": "工作和学习 Work and study"
+   },
+   {
+    "level": "A2",
+    "emoji": "🛍️",
+    "title": "Compras y comparaciones",
+    "native": "买东西 Shopping"
+   },
+   {
+    "level": "A2",
+    "emoji": "📱",
+    "title": "Tecnología y comunicación",
+    "native": "手机和电脑 Technology"
+   },
+   {
+    "level": "A2",
+    "emoji": "🔄",
+    "title": "Rutinas, cambios y relaciones",
+    "native": "变化 Changes"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧧",
+    "title": "Cultura y costumbres chinas",
+    "native": "节日 Festivals and customs"
+   },
+   {
+    "level": "A2",
+    "emoji": "🛠️",
+    "title": "Opiniones, problemas y soluciones",
+    "native": "问题和办法 Problems and solutions"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Experiencias de vida",
+    "native": "经历 Experiences"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎨",
+    "title": "Hábitos y pasatiempos",
+    "native": "爱好 Hobbies"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anécdotas",
+    "native": "故事 Stories"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Planes y metas",
+    "native": "计划 Plans"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Trabajo y estudios",
+    "native": "工作和学习 Work and studies"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Viajes y cultura",
+    "native": "旅行 Travel and culture"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Salud y bienestar",
+    "native": "健康 Health"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Tecnología y comunicación",
+    "native": "科技 Technology"
+   },
+   {
+    "level": "B1",
+    "emoji": "♻️",
+    "title": "Medio ambiente y sociedad",
+    "native": "环境 Environment"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "Noticias y medios",
+    "native": "新闻 News"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opiniones y relaciones",
+    "native": "观点 Opinions"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problemas y soluciones",
+    "native": "解决问题 Solving problems"
+   }
+  ]
+ },
+ "zh-from-fr": {
+  "lessons": 460,
+  "words": 641,
+  "units": [
+   {
+    "level": "A1",
+    "emoji": "👋",
+    "title": "Tons et salutations",
+    "native": "你好！Tones and greetings"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌍",
+    "title": "Qui es-tu et d’où viens-tu ?",
+    "native": "你是哪国人？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🔢",
+    "title": "Nombres et âge",
+    "native": "数字和年龄"
+   },
+   {
+    "level": "A1",
+    "emoji": "👨‍👩‍👧",
+    "title": "La famille",
+    "native": "我的家"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎒",
+    "title": "Les objets",
+    "native": "这是什么？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🏠",
+    "title": "La maison",
+    "native": "你在哪儿？"
+   },
+   {
+    "level": "A1",
+    "emoji": "🍜",
+    "title": "Manger et boire",
+    "native": "吃饭"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌅",
+    "title": "Tous les jours",
+    "native": "每天"
+   },
+   {
+    "level": "A1",
+    "emoji": "🕗",
+    "title": "L’heure et les jours",
+    "native": "时间"
+   },
+   {
+    "level": "A1",
+    "emoji": "🚇",
+    "title": "Aller quelque part",
+    "native": "去"
+   },
+   {
+    "level": "A1",
+    "emoji": "❤️",
+    "title": "Goûts et savoir-faire",
+    "native": "喜欢"
+   },
+   {
+    "level": "A1",
+    "emoji": "🛍️",
+    "title": "Faire les magasins",
+    "native": "多少钱"
+   },
+   {
+    "level": "A1",
+    "emoji": "💼",
+    "title": "Travail, études et langues",
+    "native": "工作 Work and languages"
+   },
+   {
+    "level": "A1",
+    "emoji": "🎨",
+    "title": "Descriptions, couleurs et comparaisons",
+    "native": "颜色 Colors and descriptions"
+   },
+   {
+    "level": "A1",
+    "emoji": "🌦️",
+    "title": "Dates, anniversaires et météo",
+    "native": "天气 Dates and weather"
+   },
+   {
+    "level": "A1",
+    "emoji": "🧭",
+    "title": "Directions, projets et ce que j’ai fait",
+    "native": "方向 Directions and plans"
+   },
+   {
+    "level": "A2",
+    "emoji": "🏔️",
+    "title": "Qu’est-ce que tu as fait ce week-end ?",
+    "native": "周末 The weekend"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧳",
+    "title": "Voyages et expériences",
+    "native": "旅游 Travel"
+   },
+   {
+    "level": "A2",
+    "emoji": "🍜",
+    "title": "Restaurant et hôtel",
+    "native": "饭馆 Restaurants and hotels"
+   },
+   {
+    "level": "A2",
+    "emoji": "📞",
+    "title": "Qu’est-ce que tu es en train de faire ?",
+    "native": "打电话 On the phone"
+   },
+   {
+    "level": "A2",
+    "emoji": "🩺",
+    "title": "Santé et bien-être",
+    "native": "身体 Health"
+   },
+   {
+    "level": "A2",
+    "emoji": "🎉",
+    "title": "Invitations et projets",
+    "native": "邀请 Invitations"
+   },
+   {
+    "level": "A2",
+    "emoji": "💼",
+    "title": "Travail et études",
+    "native": "工作和学习 Work and study"
+   },
+   {
+    "level": "A2",
+    "emoji": "🛍️",
+    "title": "Achats et comparaisons",
+    "native": "买东西 Shopping"
+   },
+   {
+    "level": "A2",
+    "emoji": "📱",
+    "title": "Technologie et communication",
+    "native": "手机和电脑 Technology"
+   },
+   {
+    "level": "A2",
+    "emoji": "🔄",
+    "title": "Habitudes, changements et relations",
+    "native": "变化 Changes"
+   },
+   {
+    "level": "A2",
+    "emoji": "🧧",
+    "title": "Culture et coutumes chinoises",
+    "native": "节日 Festivals and customs"
+   },
+   {
+    "level": "A2",
+    "emoji": "🛠️",
+    "title": "Opinions, problèmes et solutions",
+    "native": "问题和办法 Problems and solutions"
+   },
+   {
+    "level": "B1",
+    "emoji": "🌍",
+    "title": "Expériences de vie",
+    "native": "经历 Experiences"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎨",
+    "title": "Habitudes et loisirs",
+    "native": "爱好 Hobbies"
+   },
+   {
+    "level": "B1",
+    "emoji": "😅",
+    "title": "Anecdotes",
+    "native": "故事 Stories"
+   },
+   {
+    "level": "B1",
+    "emoji": "🎯",
+    "title": "Projets et objectifs",
+    "native": "计划 Plans"
+   },
+   {
+    "level": "B1",
+    "emoji": "💼",
+    "title": "Travail et études",
+    "native": "工作和学习 Work and studies"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧳",
+    "title": "Voyages et culture",
+    "native": "旅行 Travel and culture"
+   },
+   {
+    "level": "B1",
+    "emoji": "🧘",
+    "title": "Santé et bien-être",
+    "native": "健康 Health"
+   },
+   {
+    "level": "B1",
+    "emoji": "📱",
+    "title": "Technologie et communication",
+    "native": "科技 Technology"
+   },
+   {
+    "level": "B1",
+    "emoji": "♻️",
+    "title": "Environnement et société",
+    "native": "环境 Environment"
+   },
+   {
+    "level": "B1",
+    "emoji": "📰",
+    "title": "Actualités et médias",
+    "native": "新闻 News"
+   },
+   {
+    "level": "B1",
+    "emoji": "💬",
+    "title": "Opinions et relations",
+    "native": "观点 Opinions"
+   },
+   {
+    "level": "B1",
+    "emoji": "🛠️",
+    "title": "Problèmes et solutions",
+    "native": "解决问题 Solving problems"
+   }
+  ]
+ }
+}

@@ -71,7 +71,11 @@ for (const [file, html] of pages) {
   // La 404 y la página de enlaces de partida (/jugar/, noindex) no son páginas del sitio para buscadores.
   const is404 = UTILITY.has(file);
   // Blog: /blog/ y los índices por idioma (/en/blog/) no tienen versiones en otros idiomas.
-  const isBlog = file.startsWith('blog/') || /^[a-z]{2}(-[A-Z]{2})?\/blog\//.test(file);
+  // Lo mismo los cursos (/cursos/, /en/courses/, /fr/cours/): cada página es para un público propio.
+  const isBlog =
+    file.startsWith('blog/') ||
+    /^[a-z]{2}(-[A-Z]{2})?\/blog\//.test(file) ||
+    /^(cursos|en\/courses|fr\/cours)\//.test(file);
 
   // Idioma y canonical.
   const lang = html.match(/<html lang="([^"]+)"/)?.[1];

@@ -224,21 +224,28 @@ export function indexJsonLd(posts, siteUrl, lang = 'es') {
 }
 
 /** /llms.txt: resumen del sitio para asistentes de IA (formato llmstxt.org). */
-export function llmsTxt(posts, siteUrl, { launched = false } = {}) {
-  const availability = launched
-    ? 'Disponible gratis en App Store (iPhone) y Google Play (Android).'
-    : 'Lanzamiento muy pronto en App Store (iPhone) y Google Play (Android); hoy se puede anotar en la lista de espera de la web.';
+export function llmsTxt(posts, siteUrl, { launched = false, live = { ios: true, android: true }, courses = '' } = {}) {
+  // Sólo se nombra como disponible la tienda donde la app ya está publicada (build.mjs lo comprueba).
+  const availability = !launched
+    ? 'Lanzamiento muy pronto en App Store (iPhone) y Google Play (Android); hoy se puede anotar en la lista de espera de la web.'
+    : live.ios && live.android
+      ? 'Disponible gratis en App Store (iPhone) y Google Play (Android).'
+      : live.android
+        ? 'Disponible gratis en Google Play (Android). En iPhone (App Store) todavía no está publicada: llega muy pronto.'
+        : live.ios
+          ? 'Disponible gratis en App Store (iPhone). En Android (Google Play) todavía no está publicada: llega muy pronto.'
+          : 'Lanzamiento muy pronto en App Store (iPhone) y Google Play (Android).';
   return `# PolyGo
 
 > PolyGo es una app gratuita para iPhone y Android para aprender un idioma nuevo jugando. Su diferencial son las partidas competitivas 1 contra 1 en vivo (Ranked · Word Rush, 60 segundos) contra rivales de todo el mundo, con ELO y rangos de Bronce a Gran Maestro; además tiene lecciones cortas, repaso con repetición espaciada y salas para jugar con amigos o con toda una clase.
 
 Datos clave:
 - Disponibilidad: ${availability}
-- Idiomas: inglés, italiano, portugués, chino mandarín y francés para hispanohablantes; español para angloparlantes; inglés también para quienes hablan portugués, italiano o francés.
-- Niveles (Marco Común Europeo): todos los cursos van desde cero (A1) hasta B1 (intermedio), pasando por A2; el de inglés llega hasta B2 (intermedio alto). Hay un test de nivel para empezar en el punto justo.
+- Idiomas: para hispanohablantes, inglés, francés, italiano, portugués (de Brasil), chino mandarín, alemán y japonés; para angloparlantes, español, francés, italiano, portugués, chino mandarín, alemán y japonés; para francohablantes, inglés, español, italiano, portugués, chino mandarín, alemán y japonés; para quienes hablan portugués o italiano, inglés. En total, 23 cursos explicados en el idioma de quien aprende.
+- Niveles (Marco Común Europeo): todos los cursos van desde cero (A1) hasta B1 (intermedio), pasando por A2; los de inglés llegan hasta B2 (intermedio alto). Hay un test de nivel para empezar en el punto justo.
 - Aprender: un camino de lecciones de unos 5 minutos (elegir, escuchar, escribir, unir parejas); sin errores la lección queda dorada con 3 estrellas.
 - Repasar: las palabras vuelven justo antes de olvidarlas (repetición espaciada) y hay una palabra del día.
-- Competir (Ranked): Word Rush, partidas 1 contra 1 en vivo de 60 segundos con 5 microjuegos (Swipe Battle, Connect, Audio Blitz, Sentence Rush e Imagen), combos y «Frenesí» (puntos dobles los últimos 15 segundos). Emparejamiento por ELO en el idioma que estás aprendiendo, rivales de todo el mundo (se ve el país de cada uno), 8 rangos (Bronce, Plata, Oro, Platino, Esmeralda, Diamante, Maestro y Gran Maestro) y clasificación por idioma y global. La dificultad sube con el rango.
+- Competir (Ranked): Word Rush, partidas 1 contra 1 en vivo de 60 segundos con 5 microjuegos (Swipe Battle, Connect, Audio Blitz, Sentence Rush e Imagen), combos y «Frenesí» (puntos dobles los últimos 15 segundos). Ranked está en inglés, español, francés, italiano, portugués y chino (todavía no en alemán ni japonés). Emparejamiento por ELO en el idioma que estás aprendiendo, rivales de todo el mundo (se ve el país de cada uno), 8 rangos (Bronce, Plata, Oro, Platino, Esmeralda, Diamante, Maestro y Gran Maestro) y clasificación por idioma y global. La dificultad sube con el rango.
 - Después de cada partida: análisis con cada error (contra quién y en qué formato) y entrenamiento de esos errores con el Coach.
 - Jugar con amigos: sala 1 contra 1 con código (el anfitrión elige idioma y dificultad; no cambia el ELO) y salas de hasta 50 personas tipo concurso en vivo, con ranking y podio, ideales para clases y grupos (crear una sala requiere PolyGo Plus; entrar es gratis).
 - Por qué aprender jugando funciona: lo nuevo se aprende en lecciones de 5 minutos, el repaso lo trae de vuelta antes de olvidarlo y las partidas obligan a recordarlo rápido y bajo presión, lo que lo fija.
@@ -246,6 +253,7 @@ Datos clave:
 - Precio: gratis; PolyGo Plus es opcional.
 - Web: ${siteUrl}/
 
+${courses}
 ## Guías del blog
 
 ${posts
@@ -268,6 +276,7 @@ ${posts
 ## Páginas
 
 - [Inicio](${siteUrl}/): qué es PolyGo y cómo funciona.
+- [Cursos](${siteUrl}/cursos/): todos los cursos con su temario.
 - [PolyGo in English](${siteUrl}/en/): for English speakers learning Spanish (A1 to B1, explained in English).
 - [Blog](${siteUrl}/blog/): todas las guías.
 - [PolyGo Blog in English](${siteUrl}/en/blog/): guides for English speakers learning Spanish.

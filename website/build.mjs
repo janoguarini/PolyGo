@@ -16,6 +16,7 @@ import {
   postJsonLd,
   postSource,
 } from './blog.mjs';
+import { coursePages, coursesLlms, loadCourses } from './courses.mjs';
 import { LOCALES, PAGE_META, pageFile, pagePath } from './i18n.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -162,6 +163,12 @@ for (const post of POSTS) {
   });
 }
 
+// Cursos: /cursos/, /en/courses/ y /fr/cours/ con una página por idioma (website/courses.mjs).
+const COURSES = loadCourses(src);
+for (const page of coursePages(COURSES, config.siteUrl)) {
+  PAGES.push({ ...page, base: '/', headExtra: HEAD_EXTRA, locale: LOCALES.find((l) => l.lang === page.lang) ?? ES });
+}
+
 const warnings = [];
 const escape = (s) =>
   String(s).replace(
@@ -297,6 +304,7 @@ function jsonLd(page) {
     docs
       .map((d) => `<script type="application/ld+json">${JSON.stringify(d)}</script>`)
       .join('\n    ');
+  if (page.jsonLdDocs) return scripts(page.jsonLdDocs);
   if (page.post) return scripts(postJsonLd(page.post, config.siteUrl));
   if (page.blogIndex === 'en') return scripts(indexJsonLd(EN_POSTS, config.siteUrl, 'en'));
   if (page.blogIndex) return scripts(indexJsonLd(POSTS, config.siteUrl));
@@ -550,7 +558,7 @@ writeFileSync(
       'User-agent: *\nAllow: /\n',
 );
 // Resumen para asistentes de IA (llmstxt.org).
-writeFileSync(join(out, 'llms.txt'), llmsTxt(POSTS, config.siteUrl, { launched: !showWaitlist }));
+writeFileSync(join(out, 'llms.txt'), llmsTxt(POSTS, config.siteUrl, { launched: !showWaitlist, live, courses: coursesLlms(COURSES, config.siteUrl) }));
 // /llms-full.txt: lo mismo más las preguntas frecuentes de la portada, en texto, para que una IA
 // pueda responder sin tener que recorrer la página.
 {
@@ -561,7 +569,7 @@ writeFileSync(join(out, 'llms.txt'), llmsTxt(POSTS, config.siteUrl, { launched: 
   ].map(([, q, a]) => `### ${textOf(q)}\n\n${textOf(a)}`);
   writeFileSync(
     join(out, 'llms-full.txt'),
-    `${llmsTxt(POSTS, config.siteUrl, { launched: !showWaitlist })}\n## Preguntas frecuentes\n\n${faq.join('\n\n')}\n`,
+    `${llmsTxt(POSTS, config.siteUrl, { launched: !showWaitlist, live, courses: coursesLlms(COURSES, config.siteUrl) })}\n## Preguntas frecuentes\n\n${faq.join('\n\n')}\n`,
   );
 }
 // AdMob: app-ads.txt en la raíz del dominio de desarrollador declarado en las tiendas.

@@ -583,3 +583,84 @@
   border-radius: 8px;
   background: linear-gradient(135deg, #fde68a, #f59e0b);
 }
+
+/* ---------- páginas de curso (/cursos/, /en/courses/, /fr/cours/) ---------- */
+.course-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.course-stats span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid var(--line);
+  color: #e4e0ff;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.prose h3 small {
+  color: #9b94c9;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+.prose ol.units {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.prose ol.units li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  line-height: 1.35;
+}
+.prose ol.units li::before {
+  content: none;
+}
+.units .u-emoji {
+  grid-row: span 2;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.units .u-t {
+  color: #fff;
+  font-weight: 800;
+}
+.units .u-n {
+  color: #b9b2e6;
+  font-size: 0.9rem;
+}
+.course-card .course-flag {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  font-size: 3.2rem;
+  line-height: 1;
+  opacity: 0.95;
+}
+.course-other {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.course-other a {
+  color: var(--violet-hi);
+  font-weight: 800;
+}
+@media (max-width: 680px) {
+  .prose ol.units {
+    grid-template-columns: 1fr;
+  }
+}
