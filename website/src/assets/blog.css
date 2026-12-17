@@ -664,3 +664,16 @@
     grid-template-columns: 1fr;
   }
 }
+.prose .course-box {
+  margin: 0 0 26px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid var(--violet-hi);
+  color: #e4e0ff;
+}
+.prose .course-box a {
+  color: var(--gold);
+  font-weight: 900;
+  white-space: nowrap;
+}

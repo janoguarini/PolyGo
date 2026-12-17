@@ -27,7 +27,8 @@
       "Empieza por las 300 palabras más usadas, siempre dentro de frases.",
       "Con to be, presente simple, presente continuo y can ya armas casi todo el A1.",
       "15 minutos por día rinden más que 2 horas una vez por semana."
-    ]
+    ],
+    "course": "/cursos/ingles"
   },
   {
     "slug": "aprender-italiano",
@@ -58,7 +59,8 @@
       "Ojo con las dobles consonantes: cambian el significado (pala ≠ palla).",
       "Los falsos amigos como burro (mantequilla) son la trampa más común."
     ],
-    "updated": "2026-12-01"
+    "updated": "2026-12-01",
+    "course": "/cursos/italiano"
   },
   {
     "slug": "aprender-portugues",
@@ -89,7 +91,8 @@
       "Esquisito, polvo y borracha no significan lo que crees.",
       "Vocales nasales y la \"d/t\" antes de \"i\" son la clave de la pronunciación."
     ],
-    "updated": "2026-12-01"
+    "updated": "2026-12-01",
+    "course": "/cursos/portugues"
   },
   {
     "slug": "aprender-frances",
@@ -120,7 +123,8 @@
       "Vocales nasales, la \"u\" y la liaison: cinco reglas y listo.",
       "En francés el oído va antes que la lectura."
     ],
-    "updated": "2026-12-01"
+    "updated": "2026-12-01",
+    "course": "/cursos/frances"
   },
   {
     "slug": "aprender-chino-mandarin",
@@ -151,7 +155,8 @@
       "Lo difícil son 4 tonos y los caracteres, y tienen método.",
       "Empieza con pinyin y suma los caracteres más frecuentes de a poco."
     ],
-    "updated": "2026-12-01"
+    "updated": "2026-12-01",
+    "course": "/cursos/chino"
   },
   {
     "slug": "learn-spanish",
@@ -183,7 +188,8 @@
       "Master ser vs. estar, gender and present-tense verbs first.",
       "15 minutes a day beats a long weekly session."
     ],
-    "updated": "2026-12-01"
+    "updated": "2026-12-01",
+    "course": "/en/courses/spanish"
   },
   {
     "slug": "repeticion-espaciada",
@@ -213,7 +219,8 @@
       "Olvidamos rápido al principio: repasar justo antes evita perderlo.",
       "Recordar (responder) fija mucho más que releer.",
       "Pocas palabras nuevas por día y repaso diario, sin saltarse."
-    ]
+    ],
+    "course": "/cursos/"
   },
   {
     "slug": "cuanto-tiempo-aprender-un-idioma",
@@ -242,7 +249,8 @@
       "Del A1 al B2 hay cientos de horas: la constancia manda.",
       "Italiano, portugués y francés son los más rápidos; el chino, el más largo.",
       "La exposición diaria (series, música) acelera todo."
-    ]
+    ],
+    "course": "/cursos/"
   },
   {
     "slug": "aprender-idiomas-con-juegos",
@@ -271,7 +279,8 @@
       "Lo que más predice el progreso es volver todos los días.",
       "Sesiones cortas, rachas y desafíos sostienen el hábito.",
       "El juego potencia un buen método, no lo reemplaza."
-    ]
+    ],
+    "course": "/cursos/"
   },
   {
     "slug": "aprender-idiomas-compitiendo",
@@ -300,7 +309,8 @@
       "Word Rush: 60 segundos, los mismos desafíos para los dos.",
       "4 microjuegos, combo y Frenesí (puntos dobles al final).",
       "ELO propio en cada idioma y 8 rangos hasta Gran Maestro."
-    ]
+    ],
+    "course": "/cursos/"
   },
   {
     "slug": "como-elegir-app-para-aprender-idiomas",
@@ -329,7 +339,8 @@
       "Sin repetición espaciada, reaprendes lo mismo una y otra vez.",
       "Busca audio en cada palabra y ejercicios de escribir, no solo elegir.",
       "La mejor app es la que te hace volver mañana."
-    ]
+    ],
+    "course": "/cursos/"
   },
   {
     "slug": "como-aprender-ingles-sozinho",
@@ -359,7 +370,8 @@
       "Comece pelas palavras mais usadas, sempre dentro de frases curtas.",
       "Corrija o “i” extra no final, o th e o -ed: já faz muita diferença.",
       "15 minutos todos os dias rendem mais do que uma maratona por semana."
-    ]
+    ],
+    "course": "/pt/"
   },
   {
     "slug": "falsos-cognatos-ingles",
@@ -389,7 +401,8 @@
       "A maioria das palavras parecidas ajuda; os falsos cognatos são poucas exceções frequentes.",
       "Aprenda sempre em par: library = biblioteca, bookstore = livraria.",
       "Revise em intervalos crescentes e use cada palavra em uma frase sua."
-    ]
+    ],
+    "course": "/pt/"
   },
   {
     "slug": "quanto-tempo-aprender-ingles",
@@ -419,7 +432,8 @@
       "Do zero: cerca de 180–200 h até o A2, 350–400 até o B1 e 500–600 até o B2.",
       "Com 1 hora por dia, o B1 chega em cerca de um ano.",
       "Constância, repetição espaçada e exposição diária encurtam o caminho."
-    ]
+    ],
+    "course": "/pt/"
   },
   {
     "slug": "come-imparare-inglese-da-zero",
@@ -448,7 +462,8 @@
       "Parti dalle 300 parole più usate, sempre dentro frasi brevi.",
       "Th, h aspirata, vocali lunghe, consonanti finali e schwa: le cinque trappole degli italiani.",
       "Cambridge stima circa 180–200 ore per l’A2 e 500–600 per il B2."
-    ]
+    ],
+    "course": "/it/"
   },
   {
     "slug": "falsi-amici-inglese-italiano",
@@ -477,7 +492,8 @@
       "Actually = in realtà; per «attualmente» si dice currently.",
       "Impara i falsi amici a coppie: library = biblioteca, libreria = bookshop.",
       "Ripassali a intervalli crescenti e sempre dentro una frase."
-    ]
+    ],
+    "course": "/it/"
   },
   {
     "slug": "comment-apprendre-anglais-seul",
@@ -506,7 +522,8 @@
       "Commence par les mots fréquents, toujours dans une phrase courte.",
       "Soigne le h aspiré, le th et l’accent tonique : c’est ce qui te fait comprendre.",
       "15 minutes par jour valent mieux que 2 heures le dimanche."
-    ]
+    ],
+    "course": "/fr/cours/anglais"
   },
   {
     "slug": "faux-amis-anglais-francais",
@@ -535,7 +552,8 @@
       "Apprends chaque faux ami par paire : actually = en fait, currently = actuellement.",
       "Attention aux faux amis partiels comme chance, control ou issue.",
       "Se tester et réviser à intervalles croissants fixe mieux que relire une liste."
-    ]
+    ],
+    "course": "/fr/cours/anglais"
   },
   {
     "slug": "spanish-phrases-for-beginners",
@@ -566,7 +584,8 @@
       "Learn phrases as whole chunks first; grammar makes sense later.",
       "«No entiendo» and «más despacio, por favor» keep conversations alive.",
       "Use usted with strangers and tú with friends; when in doubt, usted."
-    ]
+    ],
+    "course": "/en/courses/spanish"
   },
   {
     "slug": "ser-vs-estar",
@@ -597,7 +616,8 @@
       "Ser = what something is; estar = how or where it is.",
       "Location of things uses estar; where an event happens uses ser.",
       "Some adjectives change meaning: es listo (clever) vs. está listo (ready)."
-    ]
+    ],
+    "course": "/en/courses/spanish"
   },
   {
     "slug": "spanish-false-friends",
@@ -628,7 +648,8 @@
       "Most look-alike words are reliable; false friends are the exception.",
       "Embarazada = pregnant, éxito = success, librería = bookstore.",
       "Learn words in sentences and test them fast, when false friends slip through."
-    ]
+    ],
+    "course": "/en/courses/spanish"
   },
   {
     "slug": "how-long-to-learn-spanish",
@@ -659,7 +680,8 @@
       "FSI: about 600–750 class hours to professional proficiency.",
       "A basic conversational level (A2) is roughly 180–200 hours.",
       "Daily, active practice with spaced repetition is the biggest accelerator."
-    ]
+    ],
+    "course": "/en/courses/spanish"
   },
   {
     "slug": "learn-spanish-with-games",
@@ -690,6 +712,7 @@
       "Good games make you recall words, not just recognize them.",
       "Play after a lesson to consolidate it, not instead of it.",
       "Matches against players at your level teach the most."
-    ]
+    ],
+    "course": "/en/courses/spanish"
   }
 ]

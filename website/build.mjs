@@ -3,6 +3,7 @@
 // Configuración en website/site.config.json; cada campo se puede pisar con una variable de entorno
 // (SITE_URL, APP_STORE_URL, PLAY_STORE_URL, CONTACT_EMAIL, OWNER_NAME), útil para que Netlify y
 // GitHub Pages publiquen cada uno con su dirección.
+import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +17,7 @@ import {
   postJsonLd,
   postSource,
 } from './blog.mjs';
-import { coursePages, coursesLlms, loadCourses } from './courses.mjs';
+import { courseBox, coursePages, coursesLlms, loadCatalog, loadCourses } from './courses.mjs';
 import { LOCALES, PAGE_META, pageFile, pagePath } from './i18n.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -56,9 +57,9 @@ const PAGES = [
     key: 'home',
     file: 'index.html',
     path: '/',
-    title: 'PolyGo · Aprende idiomas jugando y compite en vivo',
+    title: 'PolyGo · Aprende idiomas jugando y compite en vivo 1 contra 1',
     description:
-      'Aprende un idioma nuevo jugando: inglés, italiano, portugués, francés o chino desde cero. Lecciones cortas, repaso inteligente y partidas competitivas 1 contra 1 en vivo con ELO y rangos. Gratis en iPhone y Android.',
+      'Aprende un idioma nuevo jugando: inglés (hasta B2), francés, italiano, portugués, chino, alemán o japonés (hasta B1) desde cero. Lecciones de 5 minutos, repaso inteligente y partidas 1 contra 1 en vivo con ELO y rangos. Gratis en iPhone y Android.',
     priority: '1.0',
   },
   {
@@ -118,6 +119,8 @@ for (const locale of LOCALES.slice(1)) {
 
 // Blog: índice (en español) y un artículo por entrada de src/blog/posts.json, cada uno en su idioma.
 const POSTS = loadPosts(src);
+const COURSES = loadCourses(src);
+const CATALOG = loadCatalog(src);
 PAGES.push({
   out: 'blog/index.html',
   source: indexSource(POSTS),
@@ -149,7 +152,7 @@ PAGES.push({
 for (const post of POSTS) {
   PAGES.push({
     out: `blog/${post.slug}.html`,
-    source: postSource(post, POSTS),
+    source: postSource(post, POSTS, courseBox(post.course, COURSES, CATALOG)),
     path: `/blog/${post.slug}`,
     title: post.title,
     description: post.description,
@@ -164,9 +167,14 @@ for (const post of POSTS) {
 }
 
 // Cursos: /cursos/, /en/courses/ y /fr/cours/ con una página por idioma (website/courses.mjs).
-const COURSES = loadCourses(src);
 for (const page of coursePages(COURSES, config.siteUrl)) {
-  PAGES.push({ ...page, base: '/', headExtra: HEAD_EXTRA, locale: LOCALES.find((l) => l.lang === page.lang) ?? ES });
+  PAGES.push({
+    ...page,
+    base: '/',
+    headExtra: HEAD_EXTRA,
+    locale: LOCALES.find((l) => l.lang === page.lang) ?? ES,
+    deps: ['courses.mjs', 'src/courses/catalog.json'],
+  });
 }
 
 const warnings = [];
@@ -518,7 +526,35 @@ if (existsSync(join(src, '404.html'))) {
   );
 }
 
-const today = new Date().toISOString().slice(0, 10);
+// Fecha del día en Buenos Aires (no en UTC: a la noche ya sería mañana).
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' });
+// <lastmod> real: la fecha del último commit que tocó la fuente de la página (hoy si tiene cambios sin
+// commit). Poner la fecha del día en todas las páginas en cada publicación le enseña a Google a ignorarla.
+const gitDateCache = new Map();
+function gitDate(files) {
+  const key = files.join('|');
+  if (gitDateCache.has(key)) return gitDateCache.get(key);
+  let date = today;
+  try {
+    const dirty = execFileSync('git', ['status', '--porcelain', '--', ...files], { cwd: root, encoding: 'utf8' }).trim();
+    if (!dirty) {
+      date = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: root, encoding: 'utf8' }).trim() || today;
+    }
+  } catch {
+    // Sin git (por ejemplo, armando desde un zip): la fecha del día.
+  }
+  gitDateCache.set(key, date);
+  return date;
+}
+const newestPost = (posts) => posts.map((p) => p.updated || p.date).sort().at(-1) ?? today;
+function lastmodOf(p) {
+  if (p.lastmod) return p.lastmod;
+  if (p.blogIndex === 'en') return newestPost(EN_POSTS);
+  if (p.blogIndex) return newestPost(POSTS);
+  if (p.deps) return gitDate(p.deps);
+  if (p.file) return gitDate([join('src', p.file).split('\\').join('/')]);
+  return today;
+}
 writeFileSync(
   join(out, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${PAGES.map(
@@ -533,7 +569,7 @@ writeFileSync(
             )
             .join('')
         : '';
-      return `  <url><loc>${config.siteUrl}${p.path}</loc>${links}${links ? '\n    ' : ''}<lastmod>${p.lastmod ?? today}</lastmod><priority>${p.priority}</priority></url>`;
+      return `  <url><loc>${config.siteUrl}${p.path}</loc>${links}${links ? '\n    ' : ''}<lastmod>${lastmodOf(p)}</lastmod><priority>${p.priority}</priority></url>`;
     },
   ).join('\n')}\n</urlset>\n`,
 );
@@ -572,6 +608,9 @@ writeFileSync(join(out, 'llms.txt'), llmsTxt(POSTS, config.siteUrl, { launched: 
     `${llmsTxt(POSTS, config.siteUrl, { launched: !showWaitlist, live, courses: coursesLlms(COURSES, config.siteUrl) })}\n## Preguntas frecuentes\n\n${faq.join('\n\n')}\n`,
   );
 }
+// IndexNow (Bing, Yandex, Seznam…): archivo con la clave en la raíz; website/indexnow.mjs avisa
+// de las URLs después de publicar. ChatGPT busca con Bing, así que conviene que Bing se entere enseguida.
+if (config.indexNowKey) writeFileSync(join(out, `${config.indexNowKey}.txt`), config.indexNowKey);
 // AdMob: app-ads.txt en la raíz del dominio de desarrollador declarado en las tiendas.
 if (existsSync(join(src, 'app-ads.txt')))
   cpSync(join(src, 'app-ads.txt'), join(out, 'app-ads.txt'));

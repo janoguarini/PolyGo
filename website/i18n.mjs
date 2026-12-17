@@ -200,7 +200,7 @@ export const LOCALES = [
       support: 'Assistance',
       delete: 'Supprimer le compte',
       legalAria: 'Documents légaux',
-      tagline: 'Apprends l’anglais en jouant',
+      tagline: 'Apprends les langues en jouant',
       langAria: 'Langue du site',
       appStoreSmall: 'Télécharger dans l’',
       playSmall: 'DISPONIBLE SUR',
@@ -255,7 +255,7 @@ export const LOCALES = [
       support: 'Support',
       delete: 'Delete account',
       legalAria: 'Legal documents',
-      tagline: 'Learn Spanish by playing',
+      tagline: 'Learn languages by playing',
       langAria: 'Site language',
       appStoreSmall: 'Download on the',
       playSmall: 'GET IT ON',
@@ -287,9 +287,9 @@ export const LOCALES = [
 export const PAGE_META = {
   en: {
     home: {
-      title: 'PolyGo · Learn Spanish by playing and compete in live duels',
+      title: 'PolyGo · Learn Spanish, French, Japanese and more by playing · Live duels',
       description:
-        'Spanish course from A1 to B1 explained in English: 410 short lessons, spaced repetition and live 60-second duels against players from around the world. Free on iPhone and Android.',
+        'Learn Spanish, French, Italian, Portuguese, Chinese, German or Japanese from zero to B1, explained in English: 5-minute lessons, spaced repetition and live 1v1 duels against players worldwide. Free on iPhone and Android.',
     },
     privacy: {
       title: 'Privacy policy · PolyGo',
@@ -314,7 +314,7 @@ export const PAGE_META = {
     home: {
       title: 'PolyGo · Aprenda inglês jogando e dispute duelos ao vivo',
       description:
-        'Curso de inglês do A1 ao B2 explicado em português: 570 lições curtas, revisão espaçada e duelos ao vivo de 60 segundos contra jogadores do mundo todo. Grátis no iPhone e no Android.',
+        'Curso de inglês do A1 ao B2 explicado em português: 749 lições curtas, revisão espaçada e duelos ao vivo de 60 segundos contra jogadores do mundo todo. Grátis no iPhone e no Android.',
     },
     privacy: {
       title: 'Política de privacidade · PolyGo',
@@ -339,7 +339,7 @@ export const PAGE_META = {
     home: {
       title: 'PolyGo · Impara l’inglese giocando e sfida altri giocatori dal vivo',
       description:
-        'Corso di inglese dall’A1 al B2 spiegato in italiano: 570 lezioni brevi, ripasso a intervalli e duelli dal vivo da 60 secondi contro giocatori di tutto il mondo. Gratis su iPhone e Android.',
+        'Corso di inglese dall’A1 al B2 spiegato in italiano: 749 lezioni brevi, ripasso a intervalli e duelli dal vivo da 60 secondi contro giocatori di tutto il mondo. Gratis su iPhone e Android.',
     },
     privacy: {
       title: 'Informativa sulla privacy · PolyGo',
@@ -363,9 +363,9 @@ export const PAGE_META = {
   },
   fr: {
     home: {
-      title: 'PolyGo · Apprends l’anglais en jouant et affronte d’autres joueurs en direct',
+      title: 'PolyGo · Apprends l’anglais, l’espagnol, le japonais et plus en jouant',
       description:
-        'Cours d’anglais de A1 à B2 expliqué en français\u00a0: 570 leçons courtes, révision espacée et duels en direct de 60 secondes contre des joueurs du monde entier. Gratuit sur iPhone et Android.',
+        'Apprends l’anglais (jusqu’au B2), l’espagnol, l’italien, le portugais, le chinois, l’allemand ou le japonais (jusqu’au B1), expliqués en français\u00a0: leçons de 5 minutes, révision espacée et duels 1 contre 1 en direct. Gratuit sur iPhone et Android.',
     },
     privacy: {
       title: 'Politique de confidentialité · PolyGo',

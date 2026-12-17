@@ -56,7 +56,7 @@ function card(p) {
 }
 
 /** Página de un artículo (pasa después por el mismo armado que el resto: partials y variables). */
-export function postSource(p, posts) {
+export function postSource(p, posts, box = '') {
   const t = UI[p.lang] || UI.es;
   const related = (p.related || [])
     .map((s) => posts.find((x) => x.slug === s))
@@ -85,7 +85,7 @@ export function postSource(p, posts) {
         </header>
         <div class="wrap post-layout">
           <div class="prose">
-${p.takeaways ? `            <div class="tldr"><span class="tldr-t">⚡ ${t.tldr || 'EN 30 SEGUNDOS'}</span><ul>${p.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>\n` : ''}${p.body}
+${p.takeaways ? `            <div class="tldr"><span class="tldr-t">⚡ ${t.tldr || 'EN 30 SEGUNDOS'}</span><ul>${p.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>\n` : ''}${box ? `            ${box}\n` : ''}${p.body}
           </div>
           <aside class="post-cta">
             <img src="/assets/img/icon-192.png" alt="" width="72" height="72" />

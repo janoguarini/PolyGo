@@ -778,3 +778,41 @@ ${group('en', 'For English speakers (explained in English)')}
 ${group('fr', 'Pour francophones (expliqué en français)')}
 `;
 }
+
+/**
+ * Recuadro del blog que lleva al curso del artículo (campo «course» de posts.json): una página de
+ * curso, un índice (/cursos/…) o la portada de pt/it (que es su curso de inglés).
+ */
+export function courseBox(path, courses, catalog) {
+  if (!path) return '';
+  const c = courses.find((x) => x.path === path);
+  const box = (html) => `<p class="course-box">📚 ${html}</p>`;
+  if (c) {
+    const ui = UI[c.source];
+    const fix = c.source === 'fr' ? frTypo : (s) => s;
+    const T = (s) => fix(esc(s));
+    const lv = c.levelRange.replace('–', { es: ' a ', en: ' to ', fr: ' à ' }[c.source]);
+    const line = {
+      es: `<strong>${T(ui.h1(c.name))}</strong>: ${c.units.length} unidades y ${c.lessons} lecciones de ${lv}, con todo explicado en español. <a href="${c.path}">Ver el temario completo</a>`,
+      en: `<strong>${T(ui.h1(c.name))}</strong>: ${c.units.length} units and ${c.lessons} lessons from ${lv}, explained in English. <a href="${c.path}">See the full syllabus</a>`,
+      fr: `<strong>${T(ui.h1(c.name))}</strong>${fix(' :')} ${c.units.length} unités et ${c.lessons} leçons de ${lv}, expliqué en français. <a href="${c.path}">Voir le programme complet</a>`,
+    }[c.source];
+    return box(line);
+  }
+  const index = Object.values(UI).find((ui) => ui.base === path);
+  if (index) {
+    const fix = index.lang === 'fr' ? frTypo : (s) => s;
+    const all = { es: 'Ver todos los cursos', en: 'See all courses', fr: 'Voir tous les cours' }[index.lang];
+    return box(`<strong>${fix(esc(index.indexTitle.split(' · ')[0]))}</strong>${fix(index.lang === 'fr' ? ' :' : ':')} ${fix(esc(index.indexLead.split('. ')[0]))}. <a href="${path}">${all}</a>`);
+  }
+  const en = { '/pt/': ['en-from-pt', 'Curso de inglês grátis no PolyGo', 'unidades e', 'lições do A1 ao B2, explicado em português.', 'Conheça o curso'], '/it/': ['en-from-it', 'Corso di inglese gratis su PolyGo', 'unità e', 'lezioni dall’A1 al B2, spiegato in italiano.', 'Scopri il corso'] }[path];
+  if (en && catalog[en[0]]) {
+    const k = catalog[en[0]];
+    return box(`<strong>${en[1]}</strong>: ${k.units.length} ${en[2]} ${k.lessons} ${en[3]} <a href="${path}">${en[4]}</a>`);
+  }
+  throw new Error(`posts.json: «course» desconocido ${path}`);
+}
+
+export function loadCatalog(src) {
+  return JSON.parse(readFileSync(join(src, 'courses', 'catalog.json'), 'utf8'));
+}
