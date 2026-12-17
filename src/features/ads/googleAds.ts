@@ -17,6 +17,8 @@ import mobileAds, {
 import { Platform } from 'react-native';
 import { RevenueCatAdMob } from 'react-native-purchases-admob';
 
+import { purchaserSignedIn } from '@/features/plus/purchases';
+
 import { CONSENT_DEBUG } from './consentDebug';
 import { REQUEST_OPTIONS, assertAdUnitAllowed } from './config';
 import type { AdReward, AdsNativeAdapter, ConsentState, FullscreenAdHandle } from './types';
@@ -60,25 +62,30 @@ function consentOptions(): AdsConsentInfoOptions {
 
 /**
  * Seguimiento de anuncios de RevenueCat (cargado, mostrado, abierto, ingresos, error de carga): se
- * engancha antes de load() y se muestra con showAndTrack. Sólo reporta con Purchases configurado
- * (al iniciar sesión); si no, el anuncio funciona igual. Nunca debe romper un anuncio.
+ * engancha antes de load() y se muestra con showAndTrack. Sólo con una sesión iniciada: al cerrar sesión
+ * el SDK sigue con la última cuenta (purchases.ts, forgetPurchaser) y no se le atribuye nada. Sin
+ * sesión el anuncio funciona igual, sin seguimiento. Nunca debe romper un anuncio.
+ * Devuelve si quedó enganchado.
  */
-function trackWithRevenueCat(ad: InterstitialAd | RewardedAd, placement: string | undefined): void {
+function trackWithRevenueCat(ad: InterstitialAd | RewardedAd, placement: string | undefined): boolean {
+  if (!purchaserSignedIn()) return false;
   try {
     RevenueCatAdMob.trackAd(ad, { placement: placement ?? null });
+    return true;
   } catch (e) {
     if (__DEV__) console.warn('ads: RevenueCat no pudo seguir el anuncio', e);
+    return false;
   }
 }
 
 function wrapInterstitial(ad: InterstitialAd, placement: string | undefined): FullscreenAdHandle {
-  trackWithRevenueCat(ad, placement);
+  const tracked = trackWithRevenueCat(ad, placement);
   return {
     get loaded() {
       return ad.loaded;
     },
     load: () => ad.load(),
-    show: () => RevenueCatAdMob.showAndTrack(ad),
+    show: () => (tracked ? RevenueCatAdMob.showAndTrack(ad) : ad.show()),
     onLoaded: (listener) => ad.addAdEventListener(AdEventType.LOADED, () => listener()),
     onError: (listener) => ad.addAdEventListener(AdEventType.ERROR, (error) => listener(error)),
     onOpened: (listener) => ad.addAdEventListener(AdEventType.OPENED, () => listener()),
@@ -93,13 +100,13 @@ function wrapInterstitial(ad: InterstitialAd, placement: string | undefined): Fu
 }
 
 function wrapRewarded(ad: RewardedAd, placement: string | undefined): FullscreenAdHandle {
-  trackWithRevenueCat(ad, placement);
+  const tracked = trackWithRevenueCat(ad, placement);
   return {
     get loaded() {
       return ad.loaded;
     },
     load: () => ad.load(),
-    show: () => RevenueCatAdMob.showAndTrack(ad),
+    show: () => (tracked ? RevenueCatAdMob.showAndTrack(ad) : ad.show()),
     onLoaded: (listener) => ad.addAdEventListener(RewardedAdEventType.LOADED, () => listener()),
     onError: (listener) => ad.addAdEventListener(AdEventType.ERROR, (error) => listener(error)),
     onOpened: (listener) => ad.addAdEventListener(AdEventType.OPENED, () => listener()),

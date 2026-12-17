@@ -54,7 +54,12 @@ export function storeSupported(): boolean {
   );
 }
 
+/** La cuenta con la que está identificado el SDK (sigue ahí después de cerrar sesión). */
 let configuredFor: string | null = null;
+/** ¿Hay una cuenta con la sesión iniciada? Sin ella no se compra ni se reporta nada a RevenueCat. */
+let signedIn = false;
+/** Purchases.configure se llama una sola vez por arranque; después se cambia de cuenta con logIn. */
+let sdkConfigured = false;
 let configuring: Promise<void> | null = null;
 
 /**
@@ -62,18 +67,25 @@ let configuring: Promise<void> | null = null;
  * iniciar sesión. Nunca lanza: si falla, las compras quedan «no disponibles» y se reintenta después.
  */
 export function identifyPurchaser(userId: string): Promise<void> {
-  if (!storeSupported() || configuredFor === userId) return configuring ?? Promise.resolve();
+  if (!storeSupported()) return Promise.resolve();
+  signedIn = true;
+  if (configuredFor === userId) return configuring ?? Promise.resolve();
   const previous = configuring ?? Promise.resolve();
   configuring = previous
     .then(async () => {
-      if (configuredFor === null) {
+      if (!sdkConfigured) {
         Purchases.configure({ apiKey: publicKey()!, appUserID: userId });
+        sdkConfigured = true;
       } else {
+        // De la cuenta anterior directo a esta: sin pasar por un anónimo (forgetPurchaser).
         await Purchases.logIn(userId);
       }
       configuredFor = userId;
     })
     .catch((e: unknown) => {
+      // Si no se pudo pasar a esta cuenta, el SDK sigue con la anterior: no se compra ni se reporta
+      // nada hasta reintentar (el próximo identifyPurchaser).
+      if (configuredFor !== userId) signedIn = false;
       if (__DEV__) console.warn('RevenueCat: no se pudo configurar', e);
     });
   return configuring;
@@ -87,7 +99,7 @@ export async function storeCountry(): Promise<string | null> {
   if (!storeSupported()) return null;
   try {
     await configuring;
-    if (configuredFor === null) return null;
+    if (!signedIn || configuredFor === null) return null;
     const storefront = await Purchases.getStorefront();
     return storefront?.countryCode ?? null;
   } catch {
@@ -95,22 +107,44 @@ export async function storeCountry(): Promise<string | null> {
   }
 }
 
-/** Al cerrar sesión: el teléfono deja de estar asociado a la cuenta. */
+/**
+ * Al cerrar sesión. NO se llama a Purchases.logOut(): crearía un cliente anónimo nuevo en RevenueCat
+ * ($RCAnonymousID) por cada salida, que queda huérfano si después se entra a una cuenta existente, y
+ * inflaba los clientes del panel. El SDK se queda con la última cuenta hasta el próximo inicio de
+ * sesión, que cambia directo con logIn(nuevoId). Mientras no haya sesión no se compra (purchaserReady)
+ * ni se reportan anuncios (purchaserSignedIn): nada queda a nombre de la cuenta anterior.
+ */
 export async function forgetPurchaser(): Promise<void> {
-  if (configuredFor === null) return;
+  signedIn = false;
+}
+
+/**
+ * Después de borrar la cuenta (el servidor ya borró su cliente en RevenueCat): acá sí se suelta la
+ * cuenta con logOut. Si el SDK siguiera con ese id, al volver la app a primer plano lo consultaría y
+ * RevenueCat volvería a crear el cliente de una cuenta que ya no existe. Nunca lanza.
+ */
+export async function releaseDeletedPurchaser(): Promise<void> {
+  signedIn = false;
+  if (configuring) await configuring;
+  if (!sdkConfigured || configuredFor === null) return;
   configuredFor = null;
   try {
     await Purchases.logOut();
   } catch {
-    // logOut falla si el usuario ya era anónimo: no importa.
+    // Ya anónimo: no importa.
   }
+}
+
+/** ¿El SDK está identificado con una cuenta que tiene la sesión iniciada? (sin esperar). */
+export function purchaserSignedIn(): boolean {
+  return storeSupported() && signedIn && configuredFor !== null;
 }
 
 /** ¿El SDK está configurado para una cuenta? Espera la configuración en curso (no lanza). */
 export async function purchaserReady(): Promise<boolean> {
   if (!storeSupported()) return false;
   if (configuring) await configuring;
-  return configuredFor !== null;
+  return signedIn && configuredFor !== null;
 }
 
 function planOf(pkg: PurchasesPackage | null | undefined): StorePlan | null {
@@ -132,7 +166,7 @@ export async function getPlusOffer(): Promise<OfferState> {
   if (!storeSupported()) return { status: 'unavailable' };
   try {
     if (configuring) await configuring;
-    if (configuredFor === null) return { status: 'unavailable' };
+    if (!signedIn || configuredFor === null) return { status: 'unavailable' };
     const offerings = await Purchases.getOfferings();
     const current = offerings.current;
     if (!current) return { status: 'unavailable' };
@@ -222,7 +256,7 @@ export async function restore(): Promise<RestoreOutcome> {
 export async function manageSubscription(): Promise<void> {
   try {
     // Sólo iOS tiene hoja nativa; en Android se abre Google Play.
-    if (Platform.OS === 'ios' && storeSupported() && configuredFor !== null) {
+    if (Platform.OS === 'ios' && storeSupported() && purchaserSignedIn()) {
       await Purchases.showManageSubscriptions();
       return;
     }

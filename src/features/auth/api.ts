@@ -244,5 +244,9 @@ export async function deleteAccount() {
     body: { confirm: DELETE_ACCOUNT_CONFIRMATION },
   });
   if (error) throw error;
+  // RevenueCat: soltar el id de la cuenta borrada antes de cerrar la sesión (ver releaseDeletedPurchaser).
+  // Se carga recién acá: el resto de auth no arrastra el SDK de compras.
+  const { releaseDeletedPurchaser } = await import('@/features/plus/purchases');
+  await releaseDeletedPurchaser();
   await supabase.auth.signOut({ scope: 'local' });
 }
