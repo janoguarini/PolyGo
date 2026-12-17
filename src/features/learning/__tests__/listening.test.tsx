@@ -44,6 +44,17 @@ const listen: Exercise = {
   wordIds: [],
 };
 
+const choose: Exercise = {
+  ...listen,
+  id: 'c',
+  position: 2,
+  type: 'translation_choice',
+  skill: 'vocabulary',
+  prompt: 'Elige la traducción',
+  payload: { type: 'translation_choice', word: 'gato', options: ['cat', 'dog'] },
+  answer: 'cat',
+};
+
 const player = (allowCantListen: boolean) => (
   <SessionPlayer
     exercises={[listen]}
@@ -86,5 +97,38 @@ describe('«Ahora no puedo escuchar»', () => {
     await render(player(false));
     expect(screen.queryByText('Ahora no puedo escuchar')).toBeNull();
     expect(speak).toHaveBeenCalledWith('Good morning');
+  });
+
+  it('con otros ejercicios en la sesión, los de escuchar se saltean durante la pausa', async () => {
+    const onFinished = jest.fn();
+    await render(
+      <SessionPlayer
+        exercises={[listen, choose, { ...listen, id: 'l2', position: 3 }]}
+        words={{}}
+        seed="s"
+        allowCantListen
+        onClose={jest.fn()}
+        onFinished={onFinished}
+      />,
+    );
+    await act(async () => {
+      fireEvent.press(screen.getByText('Ahora no puedo escuchar'));
+    });
+    // No se muestra la frase escrita: se pasa directo al ejercicio siguiente.
+    expect(screen.queryByText('Sin audio por un rato: aquí tienes el texto.')).toBeNull();
+    expect(screen.getByText('gato')).toBeTruthy();
+    await act(async () => {
+      fireEvent.press(screen.getByText('cat'));
+    });
+    await act(async () => {
+      fireEvent.press(screen.getByText('Comprobar'));
+    });
+    await act(async () => {
+      fireEvent.press(screen.getByText('Continuar'));
+    });
+    // El otro de escuchar también se saltea y la sesión termina con la única respuesta.
+    expect(onFinished).toHaveBeenCalledTimes(1);
+    const state = onFinished.mock.calls[0][0];
+    expect(state.attempts.map((a: { exerciseId: string }) => a.exerciseId)).toEqual(['c']);
   });
 });

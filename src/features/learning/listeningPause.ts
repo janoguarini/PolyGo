@@ -1,9 +1,10 @@
 import { createTimedPause } from './timedPause';
 
 /**
- * «Ahora no puedo escuchar»: durante PAUSE_MINUTES (lecciones y repasos) no suena nada solo y lo que
- * había que escuchar se muestra escrito: «Escucha y elige» muestra la frase, y los audios de
- * comprensión, su transcripción. Las respuestas así llevan la ayuda `cant_listen`.
+ * «Ahora no puedo escuchar»: durante PAUSE_MINUTES (lecciones y repasos) no suena nada solo y los
+ * ejercicios de escuchar («Escucha y elige», audios de comprensión) se saltean (SessionPlayer, acción
+ * `skip`). Si la sesión no tiene otros ejercicios, se muestran escritos con la ayuda `cant_listen`.
+ * El servidor acepta lecciones sin los de escuchar (migración 20270405120000_lesson_skip_listening).
  */
 export { PAUSE_MINUTES } from './timedPause';
 

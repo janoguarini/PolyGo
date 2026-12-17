@@ -220,6 +220,26 @@ export function SessionPlayer({
 
   useEffect(() => stopSpeaking, []);
 
+  // «Ahora no puedo escuchar»: durante la pausa los ejercicios de escuchar se saltean (mostrarlos con el
+  // texto dejaba la respuesta a la vista). Sólo si la sesión tiene otros ejercicios: una sesión sin
+  // ninguna respuesta no se puede guardar.
+  const canSkipListening = useMemo(
+    () => exercises.some((e) => !needsListening(e)),
+    [exercises],
+  );
+  const skipNow =
+    listeningPaused &&
+    canSkipListening &&
+    state.phase === 'answering' &&
+    pending === null &&
+    exercise !== null &&
+    needsListening(exercise);
+  useEffect(() => {
+    if (!skipNow) return;
+    stopSpeaking();
+    dispatch({ type: 'skip' });
+  }, [skipNow, state.queue]);
+
   // Festejo del zorro cada `cheerEvery` correctas: en el feedback de la que llega al múltiplo, hasta
   // que se va solo (o se toca). Las respuestas retomadas de una sesión anterior no festejan.
   const correctCount = state.attempts.filter((a) => a.correct).length;
@@ -246,12 +266,10 @@ export function SessionPlayer({
     return () => clearTimeout(sound);
   }, [cheer]);
 
-  if (!exercise || state.phase === 'finished') return null;
+  if (!exercise || state.phase === 'finished' || skipNow) return null;
 
   // ¿Este ejercicio se resuelve escuchando? («Escucha y elige» o un audio de comprensión.)
-  const needsAudio =
-    exercise.payload.type === 'listen_choice' ||
-    (exercise.payload.type === 'context_choice' && exercise.payload.stimulus.kind === 'listening');
+  const needsAudio = needsListening(exercise);
   const noAudio = listeningPaused && needsAudio;
   // «Palabra nueva»: sólo en el primer intento (en la repetición de un error ya vio la respuesta).
   const triesSoFar = state.attempts.filter((a) => a.exerciseId === exercise.id).length;
@@ -569,6 +587,14 @@ export function SessionPlayer({
  * «Escucha y elige»: el significado de lo que se oyó, para mostrarlo junto a la respuesta correcta
  * (la respuesta es la palabra misma, así que el panel de feedback no la repite y se perdía la traducción).
  */
+/** ¿Se resuelve escuchando? («Escucha y elige» o un audio de comprensión.) */
+function needsListening(exercise: Exercise): boolean {
+  return (
+    exercise.payload.type === 'listen_choice' ||
+    (exercise.payload.type === 'context_choice' && exercise.payload.stimulus.kind === 'listening')
+  );
+}
+
 function listenMeaning(
   exercise: Exercise,
   words: Record<string, WordRow>,

@@ -47,6 +47,11 @@ export type PlayerAction =
       assists?: Record<string, number | boolean>;
     }
   | { type: 'continue' }
+  /**
+   * Saltea el ejercicio en pantalla sin responderlo («Ahora no puedo escuchar»: los de escuchar no se
+   * muestran durante la pausa). No deja intento: no cuenta para la precisión ni vuelve a la cola.
+   */
+  | { type: 'skip' }
   | {
       /**
        * Corrección instantánea (repasos): llegó la corrección del servidor del intento `attemptNo` del
@@ -151,6 +156,11 @@ export function playerReducer(state: PlayerState, action: PlayerAction): PlayerS
         lastVerdict: null,
         lastAnswer: null,
       };
+    }
+    case 'skip': {
+      if (state.phase !== 'answering' || !state.queue[0]) return state;
+      const queue = state.queue.slice(1);
+      return { ...state, queue, phase: queue.length === 0 ? 'finished' : 'answering' };
     }
     case 'reconcile':
       return reconcile(state, action);
