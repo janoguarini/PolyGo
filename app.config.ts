@@ -59,8 +59,10 @@ function smartLinkConfig(base: ExpoConfig): Pick<ExpoConfig, 'ios' | 'android'> 
  * - isAutoInitEnabled: false → la app inicia el SDK ella misma (metaEvents.initMeta), así respeta el
  *   interruptor de analítica de Ajustes antes de mandar nada.
  * - autoLogAppEventsEnabled: true → instalación y apertura (las que usa Meta para atribuir).
- * - advertiserIDCollectionEnabled: false → el IDFA / Advertising ID se activa en tiempo de ejecución
- *   sólo si la persona no apagó la analítica (y en iOS, si aceptó el aviso de rastreo).
+ * - advertiserIDCollectionEnabled: false → en iOS el IDFA se activa en tiempo de ejecución, sólo si la
+ *   persona no apagó la analítica y aceptó el aviso de rastreo. En Android el Advertising ID viene
+ *   prendido desde el manifiesto (plugins/withMetaAdvertiserIdAndroid.js): el SDK sólo arranca con la
+ *   analítica prendida, y Ajustes lo apaga.
  *
  * Las compras se registran a mano (logPurchase): en el panel de Meta hay que apagar «Registrar
  * compras dentro de la app automáticamente» en las tarjetas de iOS y Android para no contarlas dos
@@ -114,6 +116,10 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         : []),
       ...(meta
         ? [
+            // Android: el Advertising ID desde el arranque. Va ANTES del plugin de Meta: los mods del
+            // manifiesto corren en orden inverso, así este escribe true después de que Meta ponga false.
+            // iOS sigue en false. Ver plugins/withMetaAdvertiserIdAndroid.js.
+            './plugins/withMetaAdvertiserIdAndroid',
             [
               'react-native-fbsdk-next',
               {
