@@ -127,7 +127,7 @@ PAGES.push({
   path: '/blog/',
   title: 'Blog de PolyGo · Guías para aprender idiomas',
   description:
-    'Guías para aprender inglés, italiano, portugués, francés y chino mandarín: vocabulario, pronunciación, frases clave, métodos de estudio y cómo practicar compitiendo.',
+    'Guías para aprender inglés, francés, italiano, portugués, chino mandarín, alemán y japonés: vocabulario, pronunciación, frases clave, métodos de estudio, las mejores apps y cómo jugar a un idioma contra tus amigos.',
   priority: '0.8',
   base: '/',
   headExtra: HEAD_EXTRA,
@@ -140,14 +140,30 @@ PAGES.push({
   out: 'en/blog/index.html',
   source: indexSource(EN_POSTS, 'en'),
   path: '/en/blog/',
-  title: 'PolyGo Blog · Guides to Learn Spanish',
+  title: 'PolyGo Blog · Guides to Learn Spanish, French, German and Japanese',
   description:
-    'Practical guides for English speakers learning Spanish: essential phrases, ser vs. estar, false friends, how long it takes and study methods that work.',
+    'Practical guides for English speakers learning Spanish, French, German or Japanese: essential phrases, false friends, the best language apps and language games to play with friends.',
   priority: '0.8',
   base: '/',
   headExtra: HEAD_EXTRA,
   blogIndex: 'en',
   locale: EN,
+});
+// Índice en francés (/fr/blog/).
+const FR = LOCALES.find((l) => l.code === 'fr');
+const FR_POSTS = POSTS.filter((p) => p.lang === 'fr');
+PAGES.push({
+  out: 'fr/blog/index.html',
+  source: indexSource(FR_POSTS, 'fr'),
+  path: '/fr/blog/',
+  title: 'Blog PolyGo · Guides pour apprendre l’anglais, l’espagnol et le japonais',
+  description:
+    'Des guides pour les francophones\u00a0: apprendre l’anglais, l’espagnol ou le japonais, faux amis, meilleures applis et jeux pour apprendre les langues entre amis.',
+  priority: '0.8',
+  base: '/',
+  headExtra: HEAD_EXTRA,
+  blogIndex: 'fr',
+  locale: FR,
 });
 for (const post of POSTS) {
   PAGES.push({
@@ -315,6 +331,7 @@ function jsonLd(page) {
   if (page.jsonLdDocs) return scripts(page.jsonLdDocs);
   if (page.post) return scripts(postJsonLd(page.post, config.siteUrl));
   if (page.blogIndex === 'en') return scripts(indexJsonLd(EN_POSTS, config.siteUrl, 'en'));
+  if (page.blogIndex === 'fr') return scripts(indexJsonLd(FR_POSTS, config.siteUrl, 'fr'));
   if (page.blogIndex) return scripts(indexJsonLd(POSTS, config.siteUrl));
   if (page.key !== 'home') return '';
   const faq = [
@@ -425,6 +442,7 @@ function render(page) {
     title: escape(page.title),
     description: escape(page.description),
     canonical,
+    ogImage: page.ogImage ?? `${config.siteUrl}/assets/img/og.png`,
     siteUrl: config.siteUrl,
     year: String(new Date().getFullYear()),
     jsonLd: jsonLd(page),
@@ -550,6 +568,7 @@ const newestPost = (posts) => posts.map((p) => p.updated || p.date).sort().at(-1
 function lastmodOf(p) {
   if (p.lastmod) return p.lastmod;
   if (p.blogIndex === 'en') return newestPost(EN_POSTS);
+  if (p.blogIndex === 'fr') return newestPost(FR_POSTS);
   if (p.blogIndex) return newestPost(POSTS);
   if (p.deps) return gitDate(p.deps);
   if (p.file) return gitDate([join('src', p.file).split('\\').join('/')]);

@@ -22,7 +22,7 @@ group by u.course_code order by 1`;
 const NO_RANKED = new Set(['de', 'ja']);
 
 const FLAG = { en: '🇬🇧', es: '🇪🇸', fr: '🇫🇷', it: '🇮🇹', pt: '🇧🇷', zh: '🇨🇳', de: '🇩🇪', ja: '🇯🇵' };
-const FOX = { en: 'wave', es: 'wave', fr: 'point-up', it: 'celebrate', pt: 'victory', zh: 'thinking', de: 'challenge', ja: 'ranked' };
+const FOX = { en: 'wave', es: 'wave', fr: 'point-up', it: 'celebrate', pt: 'victory', zh: 'thinking', de: 'challenge', ja: 'point-down' };
 const ORDER = ['en', 'es', 'fr', 'it', 'pt', 'zh', 'de', 'ja'];
 
 const esc = (s) =>
@@ -746,6 +746,7 @@ export function coursePages(courses, siteUrl) {
         title: fix(ui.title(c.name, c.levelRange)),
         description: fix(ui.description(c.name, c, c.levelRange)),
         priority: '0.8',
+        ogImage: `${siteUrl}/assets/img/og/${c.code}.jpg`,
         jsonLdDocs: jsonLd(c, siteUrl),
       });
     }
@@ -815,4 +816,22 @@ export function courseBox(path, courses, catalog) {
 
 export function loadCatalog(src) {
   return JSON.parse(readFileSync(join(src, 'courses', 'catalog.json'), 'utf8'));
+}
+
+/** Textos de la imagen para compartir de cada curso (website/tools/og-courses.cjs). */
+export function ogText(c) {
+  const ui = UI[c.source];
+  const fix = c.source === 'fr' ? frTypo : (s) => s;
+  const sub = { es: 'Curso gratis desde cero', en: 'Free course from zero', fr: 'Cours gratuit depuis zéro' }[c.source];
+  const tag = { es: 'Aprende jugando · Partidas en vivo', en: 'Learn by playing · Live duels', fr: 'Apprends en jouant · Duels en direct' }[c.source];
+  const tagNoRanked = { es: 'Aprende jugando · Lecciones de 5 minutos', en: 'Learn by playing · 5-minute lessons', fr: 'Apprends en jouant · Leçons de 5 minutes' }[c.source];
+  return {
+    title: ui.cap(c.name),
+    sub: fix(`${sub} · ${c.levelRange}`),
+    stats: fix(ui.stats(c).slice(0, 2).join(' · ')),
+    tag: fix(c.ranked ? tag : tagNoRanked),
+    fox: FOX[c.target],
+    flag: { en: 'gb', es: 'es', fr: 'fr', it: 'it', pt: 'br', zh: 'cn', de: 'de', ja: 'jp' }[c.target],
+    lang: ui.lang,
+  };
 }

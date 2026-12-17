@@ -160,7 +160,7 @@
   },
   {
     "slug": "learn-spanish",
-    "section": "Guías por idioma",
+    "section": "In English",
     "category": "Spanish",
     "lang": "en",
     "title": "How to Learn Spanish Fast: A Practical Guide for Beginners · PolyGo",
@@ -272,15 +272,16 @@
     "fox": "celebrate",
     "related": [
       "aprender-idiomas-compitiendo",
-      "repeticion-espaciada",
-      "como-elegir-app-para-aprender-idiomas"
+      "jugar-idiomas-con-amigos",
+      "repeticion-espaciada"
     ],
     "takeaways": [
       "Lo que más predice el progreso es volver todos los días.",
       "Sesiones cortas, rachas y desafíos sostienen el hábito.",
       "El juego potencia un buen método, no lo reemplaza."
     ],
-    "course": "/cursos/"
+    "course": "/cursos/",
+    "updated": "2026-12-16"
   },
   {
     "slug": "aprender-idiomas-compitiendo",
@@ -288,8 +289,8 @@
     "category": "Ranked",
     "title": "Aprender idiomas compitiendo: partidas 1 contra 1 con ELO y rangos · PolyGo",
     "h1": "Aprender idiomas compitiendo: partidas 1 contra 1 en vivo",
-    "description": "Cómo funciona Word Rush, el modo competitivo de PolyGo: partidas en vivo de 60 segundos, cuatro microjuegos, combos, Frenesí, ELO por idioma y rangos de Bronce a Gran Maestro.",
-    "excerpt": "Sesenta segundos, cuatro microjuegos y un rival de tu nivel. Así se aprende vocabulario con ganas de volver.",
+    "description": "Cómo funciona Word Rush, el modo competitivo de PolyGo: partidas en vivo de 60 segundos, cinco microjuegos, Frenesí, ELO por idioma y rangos hasta Gran Maestro.",
+    "excerpt": "Sesenta segundos, cinco microjuegos y un rival real de tu nivel. Así se aprende vocabulario con ganas de volver.",
     "keywords": [
       "aprender idiomas compitiendo",
       "juego de idiomas multijugador",
@@ -301,16 +302,17 @@
     "minutes": 6,
     "fox": "ranked",
     "related": [
+      "jugar-idiomas-con-amigos",
       "aprender-idiomas-con-juegos",
-      "como-elegir-app-para-aprender-idiomas",
-      "aprender-ingles-desde-cero"
+      "polygo-vs-duolingo"
     ],
     "takeaways": [
       "Word Rush: 60 segundos, los mismos desafíos para los dos.",
-      "4 microjuegos, combo y Frenesí (puntos dobles al final).",
+      "5 microjuegos, combo y Frenesí (puntos dobles al final).",
       "ELO propio en cada idioma y 8 rangos hasta Gran Maestro."
     ],
-    "course": "/cursos/"
+    "course": "/cursos/",
+    "updated": "2026-12-16"
   },
   {
     "slug": "como-elegir-app-para-aprender-idiomas",
@@ -331,16 +333,17 @@
     "minutes": 6,
     "fox": "point-up",
     "related": [
+      "mejores-apps-para-aprender-idiomas",
       "aprender-idiomas-compitiendo",
-      "repeticion-espaciada",
-      "aprender-idiomas-con-juegos"
+      "repeticion-espaciada"
     ],
     "takeaways": [
       "Sin repetición espaciada, reaprendes lo mismo una y otra vez.",
       "Busca audio en cada palabra y ejercicios de escribir, no solo elegir.",
       "La mejor app es la que te hace volver mañana."
     ],
-    "course": "/cursos/"
+    "course": "/cursos/",
+    "updated": "2026-12-16"
   },
   {
     "slug": "como-aprender-ingles-sozinho",
@@ -690,7 +693,7 @@
     "lang": "en",
     "title": "Learn Spanish with Games: What Works (and What Doesn’t) · PolyGo",
     "h1": "Learn Spanish with games: what works and what doesn’t",
-    "description": "Can you learn Spanish by playing? Why games help, which ones actually teach, why competing against real players works, and a simple daily routine with lessons, review and quick matches.",
+    "description": "Can you learn Spanish by playing? Which games teach, why live 1v1 matches work, how to play Spanish games with friends and a simple daily routine that works.",
     "excerpt": "Games keep you coming back. Here’s how to pick ones that actually teach you Spanish.",
     "keywords": [
       "learn Spanish with games",
@@ -698,21 +701,506 @@
       "Spanish learning app",
       "learn Spanish by playing",
       "Spanish vocabulary games",
-      "competitive language learning"
+      "competitive language learning",
+      "Spanish game with friends"
     ],
     "date": "2026-12-01",
     "minutes": 5,
     "fox": "ranked",
     "related": [
       "how-long-to-learn-spanish",
-      "spanish-false-friends",
+      "language-games-with-friends",
       "learn-spanish"
     ],
     "takeaways": [
       "Good games make you recall words, not just recognize them.",
       "Play after a lesson to consolidate it, not instead of it.",
-      "Matches against players at your level teach the most."
+      "Matches against players at your level, or friends in a private room, teach the most."
     ],
-    "course": "/en/courses/spanish"
+    "course": "/en/courses/spanish",
+    "updated": "2026-12-16"
+  },
+  {
+    "slug": "apprendre-espagnol",
+    "lang": "fr",
+    "section": "En français",
+    "category": "Espagnol",
+    "title": "Comment apprendre l’espagnol quand on est francophone · PolyGo",
+    "h1": "Comment apprendre l’espagnol quand on est francophone",
+    "description": "Apprendre l’espagnol quand on est francophone : ce qui est facile, ser et estar, la jota, le r roulé, les faux amis, phrases utiles et plan de 15 minutes.",
+    "excerpt": "Ce qui te sera facile, les pièges des francophones (ser et estar, la jota, embarazada…) et un plan simple de 15 minutes par jour.",
+    "keywords": [
+      "apprendre l’espagnol",
+      "apprendre l’espagnol quand on est francophone",
+      "espagnol pour débutants",
+      "ser et estar",
+      "faux amis espagnol français",
+      "appli pour apprendre l’espagnol"
+    ],
+    "date": "2026-12-16",
+    "minutes": 7,
+    "fox": "wave",
+    "related": [
+      "meilleures-applis-pour-apprendre-les-langues",
+      "jeux-pour-apprendre-les-langues-entre-amis",
+      "comment-apprendre-anglais-seul"
+    ],
+    "takeaways": [
+      "Vocabulaire et grammaire sont très proches du français : concentre-toi sur ser et estar, la jota et le r roulé.",
+      "Méfie-toi des faux amis : embarazada veut dire enceinte et constipado, enrhumé.",
+      "15 minutes par jour de révision, de leçon et de pratique valent mieux qu’une longue séance par semaine."
+    ],
+    "course": "/fr/cours/espagnol"
+  },
+  {
+    "slug": "apprendre-japonais",
+    "lang": "fr",
+    "section": "En français",
+    "category": "Japonais",
+    "title": "Apprendre le japonais depuis zéro : hiragana, katakana et kanji · PolyGo",
+    "h1": "Apprendre le japonais depuis zéro : hiragana, katakana et kanji",
+    "description": "Apprendre le japonais depuis zéro : dans quel ordre étudier hiragana, katakana et kanji, prononciation, politesse, particules et premières phrases utiles.",
+    "excerpt": "Les trois écritures et l’ordre pour les apprendre, la prononciation, la forme polie, les particules et un plan réaliste pour débuter.",
+    "keywords": [
+      "apprendre le japonais",
+      "apprendre le japonais depuis zéro",
+      "hiragana katakana kanji",
+      "particules japonaises",
+      "japonais pour débutants",
+      "appli pour apprendre le japonais"
+    ],
+    "date": "2026-12-16",
+    "minutes": 8,
+    "fox": "point-down",
+    "related": [
+      "meilleures-applis-pour-apprendre-les-langues",
+      "apprendre-espagnol",
+      "jeux-pour-apprendre-les-langues-entre-amis"
+    ],
+    "takeaways": [
+      "Commence par les hiragana, puis les katakana, et apprends les kanji peu à peu avec le vocabulaire.",
+      "La prononciation est accessible pour un francophone : surveille les voyelles longues et les consonnes doubles.",
+      "Le verbe arrive à la fin et des particules (wa, o, ni, de) indiquent le rôle de chaque mot."
+    ],
+    "course": "/fr/cours/japonais"
+  },
+  {
+    "slug": "aprender-aleman",
+    "lang": "es",
+    "section": "Guías por idioma",
+    "category": "Alemán",
+    "title": "Cómo aprender alemán desde cero · PolyGo",
+    "h1": "Cómo aprender alemán desde cero",
+    "description": "Cómo aprender alemán desde cero: pronunciación de ü, ö, ä y ch, der/die/das, el verbo en segunda posición, los casos, falsos amigos y un plan de 15 minutos.",
+    "excerpt": "Pronunciación, género de los sustantivos, el orden del verbo y los casos explicados simple, con frases básicas y un plan diario para empezar alemán en español.",
+    "keywords": [
+      "cómo aprender alemán desde cero",
+      "aprender alemán para hispanohablantes",
+      "der die das cómo aprender",
+      "casos en alemán explicados",
+      "pronunciación alemana ü ö ä",
+      "app para aprender alemán gratis"
+    ],
+    "date": "2026-12-16",
+    "minutes": 8,
+    "fox": "challenge",
+    "related": [
+      "aprender-japones",
+      "repeticion-espaciada",
+      "cuanto-tiempo-aprender-un-idioma"
+    ],
+    "takeaways": [
+      "El alemán se pronuncia casi como se escribe: aprende ü, ö, ä, ch, ei/ie y las consonantes finales.",
+      "Aprende cada sustantivo con su artículo y fíjate en el verbo: segundo en la frase principal, al final en la subordinada.",
+      "PolyGo tiene un curso de alemán A1–B1 en español con 42 unidades y 420 lecciones con audio."
+    ],
+    "course": "/cursos/aleman"
+  },
+  {
+    "slug": "aprender-japones",
+    "lang": "es",
+    "section": "Guías por idioma",
+    "category": "Japonés",
+    "title": "Cómo aprender japonés desde cero: hiragana, katakana y kanji · PolyGo",
+    "h1": "Cómo aprender japonés desde cero: hiragana, katakana y kanji",
+    "description": "Cómo aprender japonés desde cero: en qué orden estudiar hiragana, katakana y kanji, la forma です/ます, las partículas は, が, を, に y un plan diario para empezar.",
+    "excerpt": "Por qué la pronunciación es fácil para hispanohablantes, en qué orden aprender las tres escrituras, la cortesía y las partículas, con frases básicas y un plan diario.",
+    "keywords": [
+      "cómo aprender japonés desde cero",
+      "hiragana katakana y kanji orden",
+      "aprender japonés para hispanohablantes",
+      "partículas wa ga o ni japonés",
+      "cuánto tarda aprender japonés",
+      "app para aprender japonés en español"
+    ],
+    "date": "2026-12-16",
+    "minutes": 8,
+    "fox": "point-down",
+    "related": [
+      "aprender-chino-mandarin",
+      "repeticion-espaciada",
+      "aprender-aleman"
+    ],
+    "takeaways": [
+      "La pronunciación del japonés es fácil para hispanohablantes: cinco vocales casi iguales a las del español.",
+      "Aprende hiragana primero, luego katakana y los kanji de a poco con el vocabulario; empieza a hablar en forma です/ます.",
+      "PolyGo tiene un curso de japonés A1–B1 en español con 40 unidades, japonés real y romaji opcional."
+    ],
+    "course": "/cursos/japones"
+  },
+  {
+    "slug": "best-language-learning-apps",
+    "lang": "en",
+    "section": "In English",
+    "category": "Apps",
+    "title": "The Best Free Language Learning Apps in 2026 (Honest Comparison) · PolyGo",
+    "h1": "The best free language learning apps in 2026 (honest comparison)",
+    "description": "The best free language learning apps in 2026 compared: PolyGo, Duolingo, Busuu, Memrise, Drops, Anki, Babbel and Tandem/HelloTalk, and who each is best for.",
+    "excerpt": "There is no single best app. Here is what each popular language app does well, who it suits, and where a competitive app like PolyGo fits.",
+    "keywords": [
+      "best language learning apps",
+      "best free language learning app",
+      "Duolingo alternatives",
+      "competitive language learning app",
+      "language app comparison",
+      "best app to learn a language 2026"
+    ],
+    "date": "2026-12-16",
+    "minutes": 8,
+    "fox": "thinking",
+    "related": [
+      "language-games-with-friends",
+      "learn-spanish-with-games",
+      "learn-spanish"
+    ],
+    "takeaways": [
+      "Pick the app by goal: habit, vocabulary, levels, conversation or competition.",
+      "PolyGo combines short lessons with live 1v1 matches against real people.",
+      "Combine an app for lessons with real conversation practice."
+    ],
+    "course": "/en/courses/"
+  },
+  {
+    "slug": "jeux-pour-apprendre-les-langues-entre-amis",
+    "lang": "fr",
+    "section": "En français",
+    "category": "Jouer entre amis",
+    "title": "Comment jouer à une langue contre tes amis (1 contre 1 ou en groupe) · PolyGo",
+    "h1": "Comment jouer à une langue contre tes amis (en 1 contre 1 ou en groupe)",
+    "description": "Comment jouer à une langue contre tes amis : duels 1 contre 1 avec un code, salles jusqu’à 50 joueurs comme un quiz en direct, idées de jeux et conseils.",
+    "excerpt": "Duels 1 contre 1 avec un code de salle, salles jusqu’à 50 personnes comme un quiz en direct, idées pour les amis et les classes, et pourquoi la compétition aide à retenir.",
+    "keywords": [
+      "jeu pour apprendre une langue entre amis",
+      "jouer à une langue contre ses amis",
+      "jeu de langues en ligne 1 contre 1",
+      "jeu de langues compétitif",
+      "quiz de langues en direct pour la classe",
+      "appli de langues multijoueur"
+    ],
+    "date": "2026-12-16",
+    "minutes": 7,
+    "fox": "victory",
+    "related": [
+      "meilleures-applis-pour-apprendre-les-langues",
+      "apprendre-espagnol",
+      "comment-apprendre-anglais-seul"
+    ],
+    "takeaways": [
+      "Avec PolyGo, tu crées une salle, tu partages le code et vous jouez 60 secondes avec les mêmes questions.",
+      "Les salles de groupe accueillent jusqu’à 50 personnes : créer nécessite PolyGo Plus, rejoindre est gratuit.",
+      "Se tester sous pression et vouloir sa revanche aide à retenir et à revenir chaque jour."
+    ],
+    "course": "/fr/cours/"
+  },
+  {
+    "slug": "juegos-de-idiomas-para-clase",
+    "lang": "es",
+    "section": "PolyGo",
+    "category": "Para docentes",
+    "title": "Juegos para la clase de idiomas: cómo armar un concurso en vivo · PolyGo",
+    "h1": "Juegos para la clase de idiomas: cómo armar un concurso en vivo con tus alumnos",
+    "description": "Cómo armar un concurso en vivo en tu clase de idiomas: salas de hasta 50 alumnos con ranking y podio, paso a paso, dinámicas y alternativas como Kahoot.",
+    "excerpt": "Todos los alumnos responden a la vez, con ranking en vivo y podio. Cómo prepararlo, dirigirlo y qué otras herramientas usar.",
+    "keywords": [
+      "juegos para clase de idiomas",
+      "juegos para clase de inglés",
+      "concurso en vivo en clase",
+      "alternativa a Kahoot para idiomas",
+      "dinámicas para clase de inglés",
+      "juego de vocabulario para alumnos"
+    ],
+    "date": "2026-12-16",
+    "minutes": 6,
+    "fox": "celebrate",
+    "related": [
+      "jugar-idiomas-con-amigos",
+      "aprender-idiomas-con-juegos",
+      "aprender-idiomas-compitiendo"
+    ],
+    "takeaways": [
+      "Salas de hasta 50 con las mismas preguntas, ranking en vivo y podio.",
+      "Crear la sala requiere PolyGo Plus; los alumnos entran gratis.",
+      "Diez a quince minutos al final de la clase alcanzan."
+    ],
+    "course": "/cursos/"
+  },
+  {
+    "slug": "jugar-idiomas-con-amigos",
+    "lang": "es",
+    "section": "PolyGo",
+    "category": "Con amigos",
+    "title": "Cómo jugar a un idioma contra tus amigos (1 contra 1 o en grupo) · PolyGo",
+    "h1": "Cómo jugar a un idioma contra tus amigos (1 contra 1 o en grupo)",
+    "description": "Cómo jugar a un idioma contra tus amigos: sala 1 contra 1 con código o salas de hasta 50 con ranking en vivo, paso a paso, e ideas como revancha o liga.",
+    "excerpt": "Una sala con código para retar a un amigo o una de hasta 50 para el grupo. Paso a paso y reglas para que la competencia dure semanas.",
+    "keywords": [
+      "jugar idiomas con amigos",
+      "juego de idiomas multijugador",
+      "juego para aprender inglés con amigos",
+      "competir en inglés contra amigos",
+      "juego de vocabulario en grupo",
+      "app para retar amigos en idiomas"
+    ],
+    "date": "2026-12-16",
+    "minutes": 6,
+    "fox": "victory",
+    "related": [
+      "aprender-idiomas-compitiendo",
+      "juegos-de-idiomas-para-clase",
+      "aprender-idiomas-con-juegos"
+    ],
+    "takeaways": [
+      "Sala 1 contra 1: creas, pasas el código y juegan las rondas que quieran.",
+      "Salas de hasta 50 con ranking en vivo y podio; entrar es gratis.",
+      "Las partidas con amigos no cambian tu ELO."
+    ],
+    "course": "/cursos/"
+  },
+  {
+    "slug": "language-games-with-friends",
+    "lang": "en",
+    "section": "In English",
+    "category": "Play with friends",
+    "title": "How to Play a Language Game Against Your Friends (1v1 or Group) · PolyGo",
+    "h1": "How to play a language game against your friends (1v1 or with a group)",
+    "description": "How to play a language game against your friends: 1v1 rooms with a code, live quiz rooms for up to 50 players, ideas for classes and families, no-app games.",
+    "excerpt": "Create a room, share a code and play the same questions in 60 seconds. Here is how to play 1v1 or with up to 50 people, plus ideas for classes and families.",
+    "keywords": [
+      "language game with friends",
+      "play language games online with friends",
+      "language learning game 1v1",
+      "language quiz for class",
+      "Kahoot for language learning",
+      "competitive language game"
+    ],
+    "date": "2026-12-16",
+    "minutes": 7,
+    "fox": "victory",
+    "related": [
+      "best-language-learning-apps",
+      "learn-spanish-with-games",
+      "learn-french"
+    ],
+    "takeaways": [
+      "A 1v1 room with a code lets you play friends as many rounds as you like, without changing your ELO.",
+      "Group rooms of up to 50 work like a live quiz; joining is free.",
+      "Competing makes you recall words under pressure, which helps you remember them."
+    ],
+    "course": "/en/courses/"
+  },
+  {
+    "slug": "learn-french",
+    "lang": "en",
+    "section": "In English",
+    "category": "French",
+    "title": "How to Learn French from Scratch (as an English Speaker) · PolyGo",
+    "h1": "How to learn French from scratch (as an English speaker)",
+    "description": "How to learn French from scratch as an English speaker: pronunciation, gender, être and avoir, false friends, essential phrases and a 15-minute daily plan.",
+    "excerpt": "French is one of the easier languages for English speakers. Here is what to learn first, the traps to avoid and a daily plan that sticks.",
+    "keywords": [
+      "learn French",
+      "learn French from scratch",
+      "French for beginners",
+      "best way to learn French",
+      "French app",
+      "French false friends",
+      "être and avoir"
+    ],
+    "date": "2026-12-16",
+    "minutes": 7,
+    "fox": "point-up",
+    "related": [
+      "learn-spanish",
+      "best-language-learning-apps",
+      "language-games-with-friends"
+    ],
+    "takeaways": [
+      "Learn pronunciation with audio from day one: French is not written as it sounds.",
+      "Learn every noun with its article and master être and avoir first.",
+      "Fifteen minutes of review, a lesson and practice every day beats long weekly sessions."
+    ],
+    "course": "/en/courses/french"
+  },
+  {
+    "slug": "learn-german",
+    "lang": "en",
+    "section": "In English",
+    "category": "German",
+    "title": "How to Learn German from Scratch: A Beginner's Guide · PolyGo",
+    "h1": "How to learn German from scratch",
+    "description": "How to learn German from scratch: English cognates, der/die/das, verb-second word order, cases made simple, false friends, key phrases and a daily plan.",
+    "excerpt": "German shares thousands of words with English. Here is how to handle genders, word order and cases without getting overwhelmed.",
+    "keywords": [
+      "learn German",
+      "learn German from scratch",
+      "German for beginners",
+      "der die das",
+      "German cases explained",
+      "German false friends",
+      "German app"
+    ],
+    "date": "2026-12-16",
+    "minutes": 8,
+    "fox": "challenge",
+    "related": [
+      "learn-french",
+      "best-language-learning-apps",
+      "learn-japanese"
+    ],
+    "takeaways": [
+      "Use the vocabulary German shares with English to get started fast.",
+      "Learn every noun with der, die or das, and keep the verb in second place.",
+      "Learn the cases one at a time: nominative and accusative first."
+    ],
+    "course": "/en/courses/german"
+  },
+  {
+    "slug": "learn-japanese",
+    "lang": "en",
+    "section": "In English",
+    "category": "Japanese",
+    "title": "How to Learn Japanese from Scratch: Hiragana, Katakana and Kanji · PolyGo",
+    "h1": "How to learn Japanese from scratch: hiragana, katakana and kanji",
+    "description": "How to learn Japanese from scratch: hiragana, katakana and kanji in the right order, pronunciation, politeness, particles, phrases with romaji and a plan.",
+    "excerpt": "Start with hiragana, add katakana, and learn kanji through real words. Here is the order, the grammar basics and a daily plan.",
+    "keywords": [
+      "learn Japanese",
+      "learn Japanese from scratch",
+      "hiragana katakana kanji",
+      "Japanese for beginners",
+      "Japanese particles",
+      "Japanese phrases with romaji",
+      "Japanese app"
+    ],
+    "date": "2026-12-16",
+    "minutes": 8,
+    "fox": "point-down",
+    "related": [
+      "learn-german",
+      "best-language-learning-apps",
+      "learn-french"
+    ],
+    "takeaways": [
+      "Learn hiragana first, then katakana, and kanji gradually inside words.",
+      "Start with the polite desu/masu forms and the main particles.",
+      "Use romaji only as a bridge for the first days."
+    ],
+    "course": "/en/courses/japanese"
+  },
+  {
+    "slug": "meilleures-applis-pour-apprendre-les-langues",
+    "lang": "fr",
+    "section": "En français",
+    "category": "Applis",
+    "title": "Les meilleures applis gratuites pour apprendre une langue en 2026 · PolyGo",
+    "h1": "Les meilleures applis gratuites pour apprendre une langue en 2026 (comparatif)",
+    "description": "Comparatif 2026 des meilleures applis gratuites pour apprendre une langue : PolyGo, Duolingo, Busuu, Memrise, Drops, Anki, Babbel, Tandem et HelloTalk.",
+    "excerpt": "Un tableau honnête des principales applis de langues, le meilleur usage de chacune et la combinaison qui marche le mieux.",
+    "keywords": [
+      "meilleure appli pour apprendre une langue",
+      "appli gratuite pour apprendre une langue",
+      "comparatif applis de langues",
+      "alternative à Duolingo",
+      "appli pour apprendre l’anglais",
+      "appli de langues compétitive"
+    ],
+    "date": "2026-12-16",
+    "minutes": 8,
+    "fox": "thinking",
+    "related": [
+      "jeux-pour-apprendre-les-langues-entre-amis",
+      "apprendre-espagnol",
+      "comment-apprendre-anglais-seul"
+    ],
+    "takeaways": [
+      "Aucune appli ne fait tout : combine un cours structuré, de la pratique active et de vrais échanges.",
+      "Duolingo aide à démarrer, Busuu suit le CECRL, Anki sert à réviser, Tandem et HelloTalk à parler avec des natifs.",
+      "PolyGo se distingue par ses duels 1 contre 1 en direct contre de vraies personnes, avec ELO et rangs."
+    ],
+    "course": "/fr/cours/"
+  },
+  {
+    "slug": "mejores-apps-para-aprender-idiomas",
+    "lang": "es",
+    "section": "Cómo estudiar",
+    "category": "Apps",
+    "title": "Las mejores apps para aprender idiomas gratis en 2026 (comparativa) · PolyGo",
+    "h1": "Las mejores apps para aprender idiomas gratis en 2026 (comparativa)",
+    "description": "Comparativa 2026 de apps para aprender idiomas gratis: PolyGo, Duolingo, Busuu, Memrise, Drops, Anki, Tandem y HelloTalk, y para quién conviene cada una.",
+    "excerpt": "No hay una sola mejor app: hay una mejor para cada objetivo. Tabla comparativa, criterios y cómo combinarlas.",
+    "keywords": [
+      "mejores apps para aprender idiomas",
+      "mejor app para aprender idiomas gratis",
+      "apps para aprender inglés gratis 2026",
+      "alternativas a Duolingo",
+      "app de idiomas competitiva",
+      "comparativa apps de idiomas"
+    ],
+    "date": "2026-12-16",
+    "minutes": 7,
+    "fox": "thinking",
+    "related": [
+      "como-elegir-app-para-aprender-idiomas",
+      "polygo-vs-duolingo",
+      "aprender-idiomas-compitiendo"
+    ],
+    "takeaways": [
+      "La mejor app depende de tu objetivo: idiomas, competir, vocabulario o conversación.",
+      "PolyGo es la opción si quieres partidas en vivo contra otras personas.",
+      "Combinar una app de curso con práctica real funciona mejor que una sola."
+    ],
+    "course": "/cursos/"
+  },
+  {
+    "slug": "polygo-vs-duolingo",
+    "lang": "es",
+    "section": "PolyGo",
+    "category": "Comparativa",
+    "title": "PolyGo vs. Duolingo: diferencias y cuál elegir · PolyGo",
+    "h1": "PolyGo vs. Duolingo: diferencias y cuál elegir",
+    "description": "PolyGo vs. Duolingo: partidas 1 contra 1 en vivo con ELO frente a ligas semanales por XP, idiomas, niveles, precio y cómo combinar las dos apps de idiomas.",
+    "excerpt": "Duolingo gana en cantidad de idiomas; PolyGo, en competencia en vivo y juego con amigos. Comparativa justa y cómo usar las dos.",
+    "keywords": [
+      "polygo vs duolingo",
+      "alternativa a duolingo",
+      "duolingo o polygo",
+      "app como duolingo pero competitiva",
+      "diferencias entre apps de idiomas",
+      "duolingo multijugador"
+    ],
+    "date": "2026-12-16",
+    "minutes": 6,
+    "fox": "challenge",
+    "related": [
+      "mejores-apps-para-aprender-idiomas",
+      "aprender-idiomas-compitiendo",
+      "jugar-idiomas-con-amigos"
+    ],
+    "takeaways": [
+      "Duolingo: muchos idiomas y ligas semanales por XP.",
+      "PolyGo: partidas 1 contra 1 en vivo con ELO y rangos por idioma.",
+      "Se complementan: lecciones en una, competencia en la otra."
+    ],
+    "course": "/cursos/"
   }
 ]
