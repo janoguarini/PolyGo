@@ -13,7 +13,6 @@ export interface LessonSummary {
   position: number;
   title: string;
   objective: string;
-  exerciseCount: number;
 }
 
 export interface UnitSummary {
@@ -102,4 +101,30 @@ export function orderByRoute<T extends { id: string; level: string; position: nu
   return units
     .filter((u) => route.has(u.id))
     .sort((a, b) => a.level.localeCompare(b.level) || route.get(a.id)! - route.get(b.id)!);
+}
+
+type StatusResult = ReturnType<typeof withStatus>;
+const statusCache = new WeakMap<
+  readonly UnitSummary[],
+  WeakMap<readonly LessonProgress[], StatusResult>
+>();
+
+/**
+ * withStatus con memoria: con el mismo camino y el mismo progreso (las mismas referencias que guarda
+ * React Query) devuelve el MISMO resultado sin recalcularlo. Aprender, el menú de cursos y el perfil lo
+ * piden en cada render (el menú, para los 8 idiomas: ~3.800 lecciones); así el trabajo se hace una vez
+ * por dato nuevo y los componentes de abajo reciben referencias estables. El resultado no se modifica.
+ */
+export function withStatusCached(units: UnitSummary[], progress: LessonProgress[]): StatusResult {
+  let byProgress = statusCache.get(units);
+  if (!byProgress) {
+    byProgress = new WeakMap();
+    statusCache.set(units, byProgress);
+  }
+  let result = byProgress.get(progress);
+  if (!result) {
+    result = withStatus(units, progress);
+    byProgress.set(progress, result);
+  }
+  return result;
 }

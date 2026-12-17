@@ -18,7 +18,6 @@ const unit = (id: string, level: string, position: number, lessons: number): Uni
     position: i + 1,
     title: '',
     objective: '',
-    exerciseCount: 5,
   })),
 });
 const done = (...ids: string[]): LessonProgress[] =>

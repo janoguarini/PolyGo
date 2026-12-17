@@ -12,8 +12,8 @@ import {
   Trophy,
   type LucideIcon,
 } from 'lucide-react-native';
-import { useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { popIn, useInstantPress } from '@/lib/motion';
 import Animated, {
   FadeIn,
@@ -110,6 +110,12 @@ interface PathNode {
   onStart?: () => void;
 }
 
+/** Zona visible del scroll, en coordenadas del contenido (px). */
+export interface PathViewport {
+  top: number;
+  bottom: number;
+}
+
 interface Props {
   units: UnitWithStatus[];
   /**
@@ -130,6 +136,23 @@ interface Props {
    * termina en «Más unidades en camino» en vez de dar el nivel por completo.
    */
   pendingUnits?: number;
+  /**
+   * Con valor (Android), sólo se dibuja el recorrido de las unidades cerca de esta zona (más la de la
+   * lección actual y sus vecinas); las demás dejan su hueco con el alto exacto, así el scroll y la
+   * posición de la lección actual no cambian. `null`: todavía no hubo scroll. Sin valor (iOS, web,
+   * tests): se dibuja todo, como siempre.
+   */
+  viewport?: PathViewport | null;
+}
+
+/** Margen de recorridos dibujados por encima y por debajo de lo visible, en altos de pantalla. */
+const WINDOW_MARGIN_SCREENS = 1.5;
+
+/** Medidas del camino (raíz, secciones, recorridos) para decidir qué unidades dibujar. */
+interface PathMeasures {
+  root: number;
+  sections: ReadonlyMap<string, number>;
+  paths: ReadonlyMap<string, number>;
 }
 
 /**
@@ -143,6 +166,7 @@ export function LessonPath({
   onSelectedChange,
   nextLevel,
   pendingUnits = 0,
+  viewport,
 }: Props) {
   const styles = useStyles();
   const t = useStrings(pathStrings);
@@ -151,8 +175,14 @@ export function LessonPath({
   const sectionY = useRef(new Map<string, number>());
   const pathY = useRef(new Map<string, number>());
   const reportedKey = useRef<string | null>(null);
+  const windowed = viewport !== undefined;
 
-  const { sections, nextIndex, currentUnitId, currentNodeY } = buildSections(units, t);
+  // Una vez por camino nuevo (no en cada render de la pantalla: el reloj, la energía, el botón
+  // «Mi lección» al scrollear): los nodos quedan con la misma referencia y las secciones no se redibujan.
+  const { sections, nextIndex, currentUnitId, currentNodeY } = useMemo(
+    () => buildSections(units, t),
+    [units, t],
+  );
   const currentKey = currentUnitId ? `${currentUnitId}:${currentNodeY}` : null;
 
   const tryReport = () => {
@@ -164,9 +194,34 @@ export function LessonPath({
     onCurrentLayout(rootY.current + s + p + currentNodeY);
   };
 
-  // Si las medidas no cambian, onLayout no vuelve a dispararse: se reintenta al cambiar la actual.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(tryReport, [currentKey]);
+  // Ventana (sólo con `viewport`): las medidas pasan a estado una vez por cuadro, no por cada onLayout.
+  const [measures, setMeasures] = useState<PathMeasures | null>(null);
+  const snapScheduled = useRef(false);
+  const scheduleMeasures = () => {
+    if (!windowed || snapScheduled.current) return;
+    snapScheduled.current = true;
+    requestAnimationFrame(() => {
+      snapScheduled.current = false;
+      if (rootY.current === null) return;
+      setMeasures({
+        root: rootY.current,
+        sections: new Map(sectionY.current),
+        paths: new Map(pathY.current),
+      });
+    });
+  };
+
+  // Lo último de cada render, para los callbacks estables de las secciones.
+  const latest = useRef({ tryReport, scheduleMeasures, selected, onSelectedChange });
+  useLayoutEffect(() => {
+    latest.current = { tryReport, scheduleMeasures, selected, onSelectedChange };
+  });
+
+  // Si las medidas no cambian, onLayout no vuelve a dispararse: se reintenta tras cada render (sólo
+  // informa una vez por lección actual).
+  useEffect(() => {
+    tryReport();
+  });
 
   const thisLevel = units[0]?.level ?? '';
   const nextId = nextLevel?.id ?? '';
@@ -177,22 +232,51 @@ export function LessonPath({
     : nextLevel?.ready
       ? t.finishLevel(thisLevel, nextId)
       : t.preparingLevel(nextId);
-  const upcoming: PathNode[] = Array.from({ length: UPCOMING_NODES }, (_, i) => ({
-    key: `upcoming-${i}`,
-    status: 'locked',
-    kind: i === UPCOMING_NODES - 1 ? 'final' : 'lesson',
-    label: t.soonLocked,
-    overline: t.levelN(pending ? thisLevel : nextId),
-    number: null,
-    title: t.soon,
-    objective: '',
-    bestAccuracy: null,
-    stars: 0,
-    lockedMessage,
-  }));
+  const upcomingOverline = t.levelN(pending ? thisLevel : nextId);
+  const upcoming = useMemo(
+    (): PathNode[] =>
+      Array.from({ length: UPCOMING_NODES }, (_, i) => ({
+        key: `upcoming-${i}`,
+        status: 'locked',
+        kind: i === UPCOMING_NODES - 1 ? 'final' : 'lesson',
+        label: t.soonLocked,
+        overline: upcomingOverline,
+        number: null,
+        title: t.soon,
+        objective: '',
+        bestAccuracy: null,
+        stars: 0,
+        lockedMessage,
+      })),
+    [t, upcomingOverline, lockedMessage],
+  );
 
-  const select = (key: string) => onSelectedChange(selected === key ? null : key);
+  // Estables: tocar un nodo o medir un recorrido no redibuja las demás secciones.
+  const select = useCallback((key: string) => {
+    const { selected: open, onSelectedChange: change } = latest.current;
+    change(open === key ? null : key);
+  }, []);
+  const onPathLayout = useCallback((unitId: string, y: number) => {
+    pathY.current.set(unitId, y);
+    latest.current.tryReport();
+    latest.current.scheduleMeasures();
+  }, []);
+
   const owns = (nodes: PathNode[]) => selected !== null && nodes.some((n) => n.key === selected);
+  const currentIndex = sections.findIndex((s) => s.unit.id === currentUnitId);
+  /** ¿Se dibuja el recorrido de esta sección? Siempre, salvo con ventana y lejos de lo visible. */
+  const isActive = (index: number, unitId: string, height: number, owned: boolean) => {
+    if (!windowed || owned) return true;
+    // La lección actual y sus vecinas siempre: es donde abre la pantalla (y el tutorial la ilumina).
+    if (Math.abs(index - (currentIndex >= 0 ? currentIndex : 0)) <= 1) return true;
+    if (!viewport || !measures) return false;
+    const s = measures.sections.get(unitId);
+    const p = measures.paths.get(unitId);
+    if (s === undefined || p === undefined) return false;
+    const top = measures.root + s + p;
+    const margin = (viewport.bottom - viewport.top) * WINDOW_MARGIN_SCREENS;
+    return top + height >= viewport.top - margin && top <= viewport.bottom + margin;
+  };
 
   return (
     <View
@@ -200,40 +284,45 @@ export function LessonPath({
       onLayout={(e) => {
         rootY.current = e.nativeEvent.layout.y;
         tryReport();
+        scheduleMeasures();
       }}
     >
-      {sections.map(({ unit, first, nodes }) => (
-        <View
-          key={unit.id}
-          // La sección con el recuadro abierto va por encima de las siguientes.
-          style={[styles.section, owns(nodes) && styles.raised]}
-          onLayout={(e) => {
-            sectionY.current.set(unit.id, e.nativeEvent.layout.y);
-            tryReport();
-          }}
-        >
-          <UnitBanner
-            overline={t.unitN(unit.position)}
-            level={unit.level}
-            lessons={unit.lessons.length}
-            emoji={unit.emoji}
-            title={`${unit.emoji} ${unit.title}`}
-            description={unit.description}
-            progress={unit.lessons.length ? unit.completedCount / unit.lessons.length : 0}
-            progressLabel={`${unit.completedCount}/${unit.lessons.length}`}
-          />
-          <PathSection
-            firstIndex={first}
-            nodes={nodes}
-            selected={selected}
-            onSelect={select}
+      {sections.map(({ unit, first, nodes, height }, index) => {
+        const owned = owns(nodes);
+        return (
+          <View
+            key={unit.id}
+            // La sección con el recuadro abierto va por encima de las siguientes.
+            style={[styles.section, owned && styles.raised]}
             onLayout={(e) => {
-              pathY.current.set(unit.id, e.nativeEvent.layout.y);
+              sectionY.current.set(unit.id, e.nativeEvent.layout.y);
               tryReport();
+              scheduleMeasures();
             }}
-          />
-        </View>
-      ))}
+          >
+            <UnitBanner
+              overline={t.unitN(unit.position)}
+              level={unit.level}
+              lessons={unit.lessons.length}
+              emoji={unit.emoji}
+              title={`${unit.emoji} ${unit.title}`}
+              description={unit.description}
+              progress={unit.lessons.length ? unit.completedCount / unit.lessons.length : 0}
+              progressLabel={`${unit.completedCount}/${unit.lessons.length}`}
+            />
+            <PathSection
+              unitId={unit.id}
+              firstIndex={first}
+              nodes={nodes}
+              // Sólo la sección dueña del recuadro recibe la selección: las demás no se redibujan.
+              selected={owned ? selected : null}
+              onSelect={select}
+              onPathLayout={onPathLayout}
+              active={isActive(index, unit.id, height, owned)}
+            />
+          </View>
+        );
+      })}
 
       {pending || nextLevel ? (
         <View style={[styles.section, owns(upcoming) && styles.raised]}>
@@ -256,7 +345,7 @@ export function LessonPath({
           <PathSection
             firstIndex={nextIndex}
             nodes={upcoming}
-            selected={selected}
+            selected={owns(upcoming) ? selected : null}
             onSelect={select}
           />
         </View>
@@ -265,7 +354,7 @@ export function LessonPath({
   );
 }
 
-/** Nodos de cada unidad y el índice global donde arranca su tramo del camino. */
+/** Nodos de cada unidad, el índice global donde arranca su tramo del camino y el alto del tramo. */
 function buildSections(units: UnitWithStatus[], t: Strings) {
   let nextIndex = 0;
   let currentUnitId: string | null = null;
@@ -308,13 +397,15 @@ function buildSections(units: UnitWithStatus[], t: Strings) {
         onStart: () => router.push({ pathname: '/lesson/[id]', params: { id: lesson.id } }),
       };
     });
-    return { unit, first, nodes };
+    // Mismo alto que mapLayout (no depende del ancho).
+    const height = unit.lessons.reduce((y, l) => y + mapRowHeight(l.status), 0);
+    return { unit, first, nodes, height };
   });
   return { sections, nextIndex, currentUnitId: currentUnitId as string | null, currentNodeY };
 }
 
 /** Tarjeta de la unidad: degradado violeta, nivel, cantidad de lecciones y progreso real. */
-function UnitBanner(props: {
+const UnitBanner = memo(function UnitBanner(props: {
   /** Banner gris de lo que todavía no existe: texto del tema (en claro el fondo es claro). */
   locked?: boolean;
   overline: string;
@@ -389,7 +480,7 @@ function UnitBanner(props: {
       ) : null}
     </Card>
   );
-}
+});
 
 /** Globitos de diálogo con el emoji de la unidad (decoración). */
 function UnitIllustration({ emoji }: { emoji: string }) {
@@ -423,7 +514,7 @@ function UnitIllustration({ emoji }: { emoji: string }) {
 }
 
 /** Tramos entre nodos: los andados (hasta la lección actual) como camino luminoso; el resto, puntos. */
-function PathTrail({
+const PathTrail = memo(function PathTrail({
   points,
   nodes,
   width,
@@ -484,27 +575,40 @@ function PathTrail({
         ))}
     </Svg>
   );
-}
+});
 
-function PathSection({
+/**
+ * Recorrido de una unidad. Con `active` en false (ventana de Android, lejos de lo visible) queda sólo
+ * su hueco, con el mismo alto: ni nodos, ni títulos, ni trazos (cada ícono y estrella es un SVG).
+ */
+const PathSection = memo(function PathSection({
+  unitId,
   firstIndex,
   nodes,
   selected,
   onSelect,
-  onLayout,
+  onPathLayout,
+  active = true,
 }: {
+  unitId?: string;
   firstIndex: number;
   nodes: PathNode[];
   selected: string | null;
   onSelect: (key: string) => void;
-  onLayout?: (e: LayoutChangeEvent) => void;
+  /** Posición del recorrido dentro de su sección (para ubicar la lección actual). */
+  onPathLayout?: (unitId: string, y: number) => void;
+  active?: boolean;
 }) {
   const styles = useStyles();
   const [width, setWidth] = useState(0);
-  const { points, height } = mapLayout(
-    firstIndex,
-    nodes.map((n) => n.status),
-    width || 1,
+  const { points, height } = useMemo(
+    () =>
+      mapLayout(
+        firstIndex,
+        nodes.map((n) => n.status),
+        width || 1,
+      ),
+    [firstIndex, nodes, width],
   );
   const openIndex = nodes.findIndex((n) => n.key === selected);
   const open = nodes[openIndex];
@@ -516,10 +620,10 @@ function PathSection({
       style={[styles.path, { height }]}
       onLayout={(e) => {
         setWidth(e.nativeEvent.layout.width);
-        onLayout?.(e);
+        if (unitId) onPathLayout?.(unitId, e.nativeEvent.layout.y);
       }}
     >
-      {width ? (
+      {width && active ? (
         <>
           <PathTrail points={points} nodes={nodes} width={width} height={height} />
 
@@ -527,36 +631,16 @@ function PathSection({
             <LessonNode
               key={node.key}
               node={node}
-              accent={
-                node.status === 'locked'
-                  ? lockedAccent()
-                  : node.stars === 3
-                    ? pathGold
-                    : PATH_VIOLET
-              }
               x={points[i]?.x ?? 0}
               y={points[i]?.y ?? 0}
-              onPress={() => onSelect(node.key)}
+              onSelect={onSelect}
             />
           ))}
 
           {nodes.map((node, i) => {
             const point = points[i];
             if (!point) return null;
-            return (
-              <NodeLabel
-                key={`label-${node.key}`}
-                node={node}
-                box={mapLabelBox(
-                  point,
-                  width,
-                  node.status === 'current' ? MAP_CURRENT_SIZE : MAP_NODE_SIZE,
-                )}
-                // Del lado izquierdo el texto se alinea hacia su nodo.
-                alignEnd={point.side === 'right'}
-                centerY={point.y}
-              />
-            );
+            return <NodeLabel key={`label-${node.key}`} node={node} point={point} width={width} />;
           })}
 
           {open && openPoint ? (
@@ -577,25 +661,31 @@ function PathSection({
       ) : null}
     </View>
   );
-}
+});
 
 /**
  * Título de la lección al costado del nodo, con su estado («Completado» / «Sin completar» /
  * «Bloqueado»). Sólo se lee: la lección se abre únicamente tocando el círculo, así un toque
  * al pasar por el texto (al hacer scroll) no abre fichas sin querer.
  */
-function NodeLabel({
+const NodeLabel = memo(function NodeLabel({
   node,
-  box,
-  alignEnd,
-  centerY,
+  point,
+  width,
 }: {
   node: PathNode;
-  box: { left: number; right: number };
-  alignEnd: boolean;
-  centerY: number;
+  point: PathPoint;
+  width: number;
 }) {
   const styles = useStyles();
+  const box = mapLabelBox(
+    point,
+    width,
+    node.status === 'current' ? MAP_CURRENT_SIZE : MAP_NODE_SIZE,
+  );
+  // Del lado izquierdo el texto se alinea hacia su nodo.
+  const alignEnd = point.side === 'right';
+  const centerY = point.y;
   const t = useStrings(pathStrings);
   const locked = node.status === 'locked';
   const Icon = LABEL_ICON[node.kind];
@@ -662,25 +752,25 @@ function NodeLabel({
       )}
     </View>
   );
-}
+});
 
-function LessonNode({
+const LessonNode = memo(function LessonNode({
   node,
-  accent,
   x,
   y,
-  onPress,
+  onSelect,
 }: {
   node: PathNode;
-  accent: Accent;
   x: number;
   y: number;
-  onPress: () => void;
+  onSelect: (key: string) => void;
 }) {
   const styles = useStyles();
   const locked = node.status === 'locked';
   const current = node.status === 'current';
   const golden = node.stars === 3;
+  const accent: Accent = locked ? lockedAccent() : golden ? pathGold : PATH_VIOLET;
+  const onPress = () => onSelect(node.key);
   // El tutorial ilumina la lección actual (sólo la vista del nodo actual usa esta ref).
   const tourRef = useTourTarget('learn-lesson');
   const press = useInstantPress(onPress);
@@ -771,7 +861,7 @@ function LessonNode({
       </Pressable>
     </View>
   );
-}
+});
 
 /** Recuadro bajo una lección: estrellas y empezar/repetir, o qué falta si está bloqueada. */
 function LessonPopover({

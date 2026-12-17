@@ -20,7 +20,6 @@ const lesson = (
   position: 0,
   title,
   objective: `Objetivo de ${title}`,
-  exerciseCount: 8,
   status,
   bestAccuracy,
 });
@@ -125,5 +124,65 @@ describe('mapa de aprendizaje', () => {
     expect(screen.queryByRole('button', { name: 'Empezar lección' })).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'LECCIÓN 3: Me llamo…. Bloqueada' }));
     expect(onSelectedChange).toHaveBeenCalledWith(null);
+  });
+});
+
+describe('ventana de dibujo (Android)', () => {
+  /** Unidad `n` con 3 lecciones, todas en el mismo estado. */
+  const unitN = (n: number, status: 'completed' | 'current' | 'locked'): UnitWithStatus => {
+    const id = `a1-u${String(n).padStart(2, '0')}`;
+    return {
+      ...unit,
+      id,
+      position: n,
+      title: `Unidad ${n}`,
+      completedCount: status === 'completed' ? 3 : 0,
+      lessons: [1, 2, 3].map((i) => ({
+        ...lesson(
+          `${id}-l0${i}`,
+          `Lección ${n}.${i}`,
+          i === 1 ? status : status === 'current' ? 'locked' : status,
+        ),
+        unitId: id,
+      })),
+    };
+  };
+  const units = [
+    unitN(1, 'completed'),
+    unitN(2, 'completed'),
+    unitN(3, 'current'),
+    unitN(4, 'locked'),
+    unitN(5, 'locked'),
+    unitN(6, 'locked'),
+  ];
+  const hidden = { includeHiddenElements: true };
+
+  async function layoutAll() {
+    for (const path of screen.getAllByTestId('lesson-map-path')) {
+      await act(() =>
+        fireEvent(path, 'layout', {
+          nativeEvent: { layout: { x: 0, y: 0, width: 335, height: 400 } },
+        }),
+      );
+    }
+  }
+
+  it('sin ventana (iOS) dibuja el recorrido de todas las unidades', async () => {
+    await render(<LessonPath units={units} selected={null} onSelectedChange={() => {}} />);
+    await layoutAll();
+    for (const n of [1, 2, 3, 4, 5, 6])
+      expect(screen.getByText(`1. Lección ${n}.1`, hidden)).toBeTruthy();
+  });
+
+  it('con ventana y antes de scrollear: la unidad actual y sus vecinas; las demás dejan su hueco', async () => {
+    await render(
+      <LessonPath units={units} selected={null} onSelectedChange={() => {}} viewport={null} />,
+    );
+    await layoutAll();
+    for (const n of [2, 3, 4]) expect(screen.getByText(`1. Lección ${n}.1`, hidden)).toBeTruthy();
+    for (const n of [1, 5, 6]) expect(screen.queryByText(`1. Lección ${n}.1`, hidden)).toBeNull();
+    // Las tarjetas de todas las unidades siguen, y cada recorrido conserva su lugar.
+    for (const n of [1, 5, 6]) expect(screen.getByText(`👋 Unidad ${n}`)).toBeTruthy();
+    expect(screen.getAllByTestId('lesson-map-path')).toHaveLength(units.length);
   });
 });

@@ -8,6 +8,7 @@ import { useStrings } from '@/i18n';
 import { useLanguageName } from '@/i18n/languages';
 import { learnStrings } from '@/i18n/screens/learn';
 import { popIn, useInstantPress } from '@/lib/motion';
+import { useDeferredMount } from '@/lib/useDeferredMount';
 
 import { CourseSwitcher } from './CourseSwitcher';
 import { useCourseList } from './useCourseList';
@@ -28,8 +29,9 @@ export function CourseMenu({
   const t = useStrings(learnStrings);
   const languageName = useLanguageName();
   const reduceMotion = useReducedMotion();
-  // La lista queda cargada aunque el globo esté cerrado: al abrirlo ya está.
-  useCourseList();
+  // La lista queda cargada aunque el globo esté cerrado: al abrirlo ya está. Se pide un rato después de
+  // abrir Aprender (son los caminos de todos los idiomas, ~885 KB): no compite con el primer dibujo.
+  const warm = useDeferredMount(COURSE_LIST_WARM_DELAY_MS);
   const anchor = useRef<ComponentRef<typeof View>>(null);
   const [at, setAt] = useState<{ top: number; originX: number } | null>(null);
 
@@ -47,6 +49,7 @@ export function CourseMenu({
 
   return (
     <>
+      {warm ? <CourseListWarmup /> : null}
       <View ref={anchor} collapsable={false} style={styles.anchor}>
         <Pressable
           accessibilityRole="button"
@@ -78,7 +81,11 @@ export function CourseMenu({
         </Pressable>
       </View>
       <Modal transparent visible={at !== null} animationType="none" onRequestClose={close}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={close} accessibilityLabel={t.hideCourses} />
+        <Pressable
+          style={StyleSheet.absoluteFill}
+          onPress={close}
+          accessibilityLabel={t.hideCourses}
+        />
         {at ? (
           <Animated.View
             entering={reduceMotion ? FadeIn.duration(80) : popIn}
@@ -90,6 +97,15 @@ export function CourseMenu({
       </Modal>
     </>
   );
+}
+
+/** Pausa antes de precargar la lista de cursos. */
+const COURSE_LIST_WARM_DELAY_MS = 2500;
+
+/** Mantiene cargada la lista de cursos (y los caminos de cada idioma) sin dibujar nada. */
+function CourseListWarmup() {
+  useCourseList();
+  return null;
 }
 
 const useStyles = themedStyles(() =>

@@ -18,7 +18,6 @@ const unit = (n: number, lessons = 2): UnitSummary => {
       position: i + 1,
       title: '',
       objective: '',
-      exerciseCount: 10,
     })),
   };
 };

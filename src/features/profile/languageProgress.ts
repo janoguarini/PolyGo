@@ -6,7 +6,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { useCourseForLanguage, useLanguageStartLevels } from '@/features/courses/hooks';
 import { fetchLessonProgress } from '@/features/learning/api';
 import {
-  withStatus,
+  withStatusCached,
   type LessonProgress,
   type UnitSummary,
   type UnitWithStatus,
@@ -81,7 +81,7 @@ export function buildLanguageRows(
       if (isCurrent) rows.push({ language, current: true, progress: null });
       return;
     }
-    const withProgress = withStatus(units, progress).units;
+    const withProgress = withStatusCached(units, progress).units;
     if (!isCurrent && !include.includes(language.code) && !hasStarted(withProgress)) return;
     rows.push({
       language,
@@ -107,7 +107,8 @@ export function useLanguageRows(
   // Caché por curso (el camino de cada idioma es el de su curso, como en Aprender).
   const courseFor = useCourseForLanguage();
   const curricula = useQueries({
-    queries: languages.map((l) => curriculumQuery(courseFor(l.code))),
+    // El curso actual con su vigencia normal; los demás, larga (sólo informan «empezados» y nivel).
+    queries: languages.map((l) => curriculumQuery(courseFor(l.code), l.code !== current)),
   });
   const progress = useQuery({
     queryKey: learningKeys.progress(userId ?? 'anonymous'),

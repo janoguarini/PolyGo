@@ -24,7 +24,7 @@ export function usePrefetchLanguagePaths(current: string | undefined) {
     if (!current) return;
     for (const l of VISIBLE_LANGUAGES) {
       if (l.code === current || !isSelectable(l, tester)) continue;
-      void qc.prefetchQuery(curriculumQuery(courseFor(l.code)));
+      void qc.prefetchQuery(curriculumQuery(courseFor(l.code), true));
     }
   }, [qc, current, tester, courseFor]);
 }

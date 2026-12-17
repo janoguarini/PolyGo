@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { ArrowDown, ArrowUp, ChevronRight, Flame, Snowflake } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import {
+  Platform,
   Pressable,
   StyleSheet,
   View,
@@ -29,7 +30,7 @@ import {
   themedStyles,
 } from '@/design-system';
 import { LearnHero } from '@/features/learning/components/LearnHero';
-import { LessonPath } from '@/features/learning/components/LessonPath';
+import { LessonPath, type PathViewport } from '@/features/learning/components/LessonPath';
 import { PathScenery } from '@/features/learning/components/PathScenery';
 import { StreakCalendar } from '@/features/learning/components/StreakCalendar';
 import {
@@ -51,7 +52,6 @@ import { useStreakRepair } from '@/features/polys/api';
 import { useTabPressScroll } from '@/lib/useTabPressScroll';
 import { LevelCompleteShare } from '@/features/share/LevelCompleteShare';
 import { StreakWidgetPrompt } from '@/features/widgets/StreakWidgetPrompt';
-import { usePrefetchLanguagePaths } from '@/features/profile/components/LanguagesRow';
 import { CourseMenu } from '@/features/courses/CourseMenu';
 import { TourTarget } from '@/features/onboarding/tourTargets';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
@@ -61,6 +61,12 @@ import { learnStrings } from '@/i18n/screens/learn';
 
 /** Fracción del alto visible donde queda la lección actual al centrarla. */
 const FOCUS_RATIO = 0.4;
+/**
+ * Android: el camino de un nivel son ~170 lecciones y cada una dibuja varios SVG (ícono, candado,
+ * estrellas, tramos). En Android cada SVG es una vista que se pinta en su propio bitmap: montarlas todas
+ * trababa la apertura y el scroll. Ahí sólo se dibuja el recorrido cerca de lo visible.
+ */
+const WINDOWED_PATH = Platform.OS === 'android';
 
 /**
  * Inicio: el mapa de aprendizaje (título, nivel, unidades y su recorrido de lecciones sobre un
@@ -81,7 +87,7 @@ export default function HomeScreen() {
   const energy = useEnergy();
   const [calendarOpen, setCalendarOpen] = useState(false);
   const now = useNow();
-  usePrefetchLanguagePaths(me.data?.profile.target_language);
+  // Los caminos de los otros idiomas los precarga el menú de cursos (CourseMenu), un rato después de abrir.
   const scrollRef = useRef<ScrollViewInstance>(null);
   const { height } = useWindowDimensions();
   // Posición del nodo actual en el contenido y alto visible del scroll (medidos).
@@ -92,6 +98,9 @@ export default function HomeScreen() {
   // Lección con el recuadro abierto: se cierra al tocar cualquier otra parte o al scrollear.
   const [openLesson, setOpenLesson] = useState<string | null>(null);
   const closeLesson = () => setOpenLesson(null);
+  // Android: zona visible (en pasos de media pantalla) para dibujar sólo el recorrido de las unidades
+  // cercanas (LessonPath → viewport). En iOS se dibuja todo, como siempre.
+  const [pathViewport, setPathViewport] = useState<PathViewport | null>(null);
 
   const scrollToCurrent = (animated: boolean) => {
     if (currentY.current === null) return;
@@ -115,6 +124,13 @@ export default function HomeScreen() {
             ? 'down'
             : null;
     if (next !== away) setAway(next);
+    if (WINDOWED_PATH) {
+      const step = Math.max(1, layoutMeasurement.height / 2);
+      const top = Math.floor(Math.max(0, contentOffset.y) / step) * step;
+      if (pathViewport?.top !== top) {
+        setPathViewport({ top, bottom: top + layoutMeasurement.height + step });
+      }
+    }
   };
 
   if (me.isPending || curriculum.isPending) return <LoadingState label={t.loading} />;
@@ -331,6 +347,7 @@ export default function HomeScreen() {
           units={units}
           nextLevel={nextLevel}
           pendingUnits={pendingUnits}
+          viewport={WINDOWED_PATH ? pathViewport : undefined}
           selected={openLesson}
           onSelectedChange={setOpenLesson}
           onCurrentLayout={(y) => {

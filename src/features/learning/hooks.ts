@@ -24,7 +24,7 @@ import {
   type ReviewFocus,
   type ServerReviewAttempt,
 } from './api';
-import { withStatus } from './curriculum';
+import { withStatusCached } from './curriculum';
 import { invalidateLearningProgress } from './invalidate';
 import {
   isTransientSubmitError,
@@ -82,12 +82,20 @@ function useIdentity() {
   return { userId: session?.user.id, language: course?.target, courseCode: course?.code };
 }
 
+/**
+ * Vigencia del camino de los cursos que NO estudiás ahora (menú de cursos, perfil, precarga): sólo se
+ * usan para «empezados» y su nivel, y el contenido cambia al publicar. Con 10 min, abrir el menú de
+ * cursos volvía a bajar los 8 caminos (~885 KB, 16 pedidos). Al pasarte a ese curso, Aprender lo pide
+ * con su vigencia normal (10 min): si es más viejo, se refresca igual.
+ */
+export const BACKGROUND_CURRICULUM_STALE_MS = 12 * 60 * 60_000;
+
 /** La consulta del camino de un curso (Aprender, perfil y la precarga de los otros idiomas). */
-export function curriculumQuery(course: CourseDef) {
+export function curriculumQuery(course: CourseDef, background = false) {
   return {
     queryKey: learningKeys.curriculum(course.code),
     queryFn: () => fetchCurriculum(course.target),
-    staleTime: 10 * 60_000,
+    staleTime: background ? BACKGROUND_CURRICULUM_STALE_MS : 10 * 60_000,
   };
 }
 
@@ -106,7 +114,7 @@ export function useCurriculum() {
     enabled: Boolean(userId),
   });
   const data =
-    curriculum.data && progress.data ? withStatus(curriculum.data, progress.data) : undefined;
+    curriculum.data && progress.data ? withStatusCached(curriculum.data, progress.data) : undefined;
   return {
     data,
     isPending: curriculum.isPending || progress.isPending,

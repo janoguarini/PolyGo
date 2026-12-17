@@ -121,8 +121,8 @@ describe('withStatus (desbloqueo)', () => {
       description: '',
       emoji: '',
       lessons: [
-        { id: 'l1', unitId: 'u1', position: 1, title: '', objective: '', exerciseCount: 5 },
-        { id: 'l2', unitId: 'u1', position: 2, title: '', objective: '', exerciseCount: 5 },
+        { id: 'l1', unitId: 'u1', position: 1, title: '', objective: '' },
+        { id: 'l2', unitId: 'u1', position: 2, title: '', objective: '' },
       ],
     },
     {
@@ -133,9 +133,7 @@ describe('withStatus (desbloqueo)', () => {
       titleEn: '',
       description: '',
       emoji: '',
-      lessons: [
-        { id: 'l3', unitId: 'u2', position: 1, title: '', objective: '', exerciseCount: 5 },
-      ],
+      lessons: [{ id: 'l3', unitId: 'u2', position: 1, title: '', objective: '' }],
     },
   ];
   const a2 = {
@@ -147,8 +145,8 @@ describe('withStatus (desbloqueo)', () => {
     description: '',
     emoji: '',
     lessons: [
-      { id: 'm1', unitId: 'a2u1', position: 1, title: '', objective: '', exerciseCount: 5 },
-      { id: 'm2', unitId: 'a2u1', position: 2, title: '', objective: '', exerciseCount: 5 },
+      { id: 'm1', unitId: 'a2u1', position: 1, title: '', objective: '' },
+      { id: 'm2', unitId: 'a2u1', position: 2, title: '', objective: '' },
     ],
   };
 
