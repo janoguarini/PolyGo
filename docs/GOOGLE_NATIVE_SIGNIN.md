@@ -23,6 +23,20 @@ de respaldo). Plugin de iOS: `app.config.ts` (`googleIosUrlScheme`).
 La cuenta es la misma que con el navegador: Supabase la busca por el `sub` estable de Google. Las builds
 viejas siguen usando el navegador; en Supabase no se saca nada, solo se agregan IDs.
 
+## Estado (2026-12-17)
+
+- **Proyecto de Google Cloud:** PolyGo (polygo-516220, número 926495540356).
+- **El ID web viejo** (607823255731-…, el primero en Supabase, con su secreto) pertenece a un proyecto de otra cuenta de Google. Lo sigue usando el navegador y no se tocó.
+- **IDs nuevos en polygo-516220:**
+  - web nativo: 926495540356-4clfv18rtvrn8d51e58dlg9mds6f3qs9 (va en EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID);
+  - iOS: 926495540356-4hp151edlj8nsfptik34j358nje3dsk0;
+  - Android Play (SHA-1 6E:CE…): 926495540356-8ogrec122o30o56fjchl2vev772etcen;
+  - Android subida (SHA-1 79:49…): 926495540356-ej1ke6ev3j328ila3b4ti379pidgpvri;
+  - Android firma anterior (SHA-1 D8:D1…): 926495540356-lmp3sva90v7gt97q39idf491fdjmj7vd.
+- **Supabase:** tiene los 6 IDs (el viejo primero) y Skip nonce checks prendido.
+- **eas.json:** los dos IDs están en development, preview y production.
+- **Pantalla de consentimiento:** en modo «Prueba» hasta cargar la página principal y la privacidad y publicarla. Mientras siga en Prueba, solo los usuarios de prueba entran por la vía nativa; el resto usa el navegador.
+
 ## Configuración (en este orden)
 
 ### 1. Google Cloud (el mismo proyecto del ID de cliente web que ya usa Supabase)
