@@ -110,11 +110,15 @@ Sí. Descargas la app, creas tu cuenta y aprendes y compites gratis. PolyGo Plus
 
 ### ¿Qué idiomas puedo aprender?
 
-Inglés, italiano, portugués, chino mandarín y francés desde español, y español para quienes hablan inglés. Puedes estudiar varios a la vez, cada uno con su propio rango.
+Si hablas español: inglés, francés, italiano, portugués, chino mandarín, alemán y japonés. También hay cursos para quienes hablan inglés o francés (con español entre ellos) y de inglés para quienes hablan portugués o italiano: 23 cursos en total. Puedes estudiar varios a la vez, cada uno con su propio rango. Mira todos los cursos y sus temarios.
 
 ### ¿Qué nivel necesito?
 
-Ninguno: los cursos arrancan desde cero (A1) y llegan hasta B1 (intermedio); el de inglés, hasta B2. Si ya sabes algo, el test de nivel te ubica en el punto justo.
+Ninguno: todos los cursos arrancan desde cero (A1) y llegan hasta B1 (intermedio), menos el de inglés, que llega hasta B2 (intermedio alto). Si ya sabes algo, el test de nivel te ubica en el punto justo.
+
+### ¿PolyGo es una app o un juego para aprender idiomas?
+
+Las dos cosas. Es una app gratis con un curso completo (lecciones, repaso y test de nivel) y, a la vez, un juego competitivo: partidas 1 contra 1 en vivo contra personas de todo el mundo, con ELO, rangos y ranking, además de salas para jugar con amigos o con toda una clase.
 
 ### ¿Cómo se aprende un idioma jugando con PolyGo?
 
@@ -130,7 +134,7 @@ Sí. Con una sala 1 contra 1 le pasas un código a un amigo y juegan en el idiom
 
 ### ¿Contra quién juego en Ranked?
 
-Contra rivales de tu nivel de todo el mundo: el emparejamiento busca un ELO parecido al tuyo, en el idioma que estás aprendiendo.
+Contra rivales de tu nivel de todo el mundo: el emparejamiento busca un ELO parecido al tuyo, en el idioma que estás aprendiendo. Ranked está en inglés, español, francés, italiano, portugués y chino; en alemán y japonés, por ahora, hay lecciones y repaso.
 
 ### ¿Cuánto tiempo por día tengo que estudiar?
 
