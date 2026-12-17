@@ -200,8 +200,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://polygoidiomas.com/en/support"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://polygoidiomas.com/soporte"/>
     <lastmod>2026-12-01</lastmod><priority>0.4</priority></url>
-  <url><loc>https://polygoidiomas.com/blog/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://polygoidiomas.com/en/blog/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://polygoidiomas.com/en/blog/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://polygoidiomas.com/fr/blog/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://polygoidiomas.com/blog/aprender-ingles-desde-cero</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://polygoidiomas.com/blog/aprender-italiano</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://polygoidiomas.com/blog/aprender-portugues</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
@@ -210,9 +211,9 @@
   <url><loc>https://polygoidiomas.com/blog/learn-spanish</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://polygoidiomas.com/blog/repeticion-espaciada</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://polygoidiomas.com/blog/cuanto-tiempo-aprender-un-idioma</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
-  <url><loc>https://polygoidiomas.com/blog/aprender-idiomas-con-juegos</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
-  <url><loc>https://polygoidiomas.com/blog/aprender-idiomas-compitiendo</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
-  <url><loc>https://polygoidiomas.com/blog/como-elegir-app-para-aprender-idiomas</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/aprender-idiomas-con-juegos</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/aprender-idiomas-compitiendo</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/como-elegir-app-para-aprender-idiomas</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
   <url><loc>https://polygoidiomas.com/blog/como-aprender-ingles-sozinho</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://polygoidiomas.com/blog/falsos-cognatos-ingles</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://polygoidiomas.com/blog/quanto-tempo-aprender-ingles</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
@@ -224,7 +225,22 @@
   <url><loc>https://polygoidiomas.com/blog/ser-vs-estar</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://polygoidiomas.com/blog/spanish-false-friends</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://polygoidiomas.com/blog/how-long-to-learn-spanish</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://polygoidiomas.com/blog/learn-spanish-with-games</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/learn-spanish-with-games</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/apprendre-espagnol</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/apprendre-japonais</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/aprender-aleman</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/aprender-japones</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/best-language-learning-apps</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/jeux-pour-apprendre-les-langues-entre-amis</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/juegos-de-idiomas-para-clase</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/jugar-idiomas-con-amigos</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/language-games-with-friends</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/learn-french</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/learn-german</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/learn-japanese</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/meilleures-applis-pour-apprendre-les-langues</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/mejores-apps-para-aprender-idiomas</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://polygoidiomas.com/blog/polygo-vs-duolingo</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
   <url><loc>https://polygoidiomas.com/cursos/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://polygoidiomas.com/cursos/ingles</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://polygoidiomas.com/cursos/frances</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
