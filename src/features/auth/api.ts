@@ -6,6 +6,7 @@ import { unregisterPush } from '@/features/friends/pushToken';
 import { CURRICULUM_API, CURRICULUM_API_SIGNUP_KEY } from '@/lib/clientInfo';
 import { requireSupabase } from '@/lib/supabase';
 
+import { signInWithGoogleNative } from './googleNative';
 import type { SignInValues, SignUpValues } from './schemas';
 
 /**
@@ -135,7 +136,8 @@ export type GoogleSignInResult =
 let googleFlow: Promise<GoogleSignInResult> | null = null;
 
 /**
- * Registro / inicio de sesión con Google por OAuth de Supabase en el navegador del sistema
+ * Registro / inicio de sesión con Google. En iOS y Android primero el inicio nativo (googleNative.ts,
+ * sin navegador); si no está disponible, OAuth de Supabase en el navegador del sistema
  * (ASWebAuthenticationSession en iOS, Custom Tabs en Android). La vuelta es authRedirectUrl()
  * (polygo://auth-callback en builds nativas) con un ?code= PKCE que se canjea con exchangeCode().
  *
@@ -165,6 +167,13 @@ function loadWebBrowser(): typeof WebBrowserModule | null {
 async function runGoogleFlow(): Promise<GoogleSignInResult> {
   const redirectTo = authRedirectUrl();
   const web = Platform.OS === 'web';
+  // Primero el inicio nativo (sin navegador, googleNative.ts). Si esta build o la configuración no lo
+  // permiten, sigue el flujo por navegador de siempre.
+  if (!web) {
+    const native = await signInWithGoogleNative();
+    if (native.status !== 'unavailable') return native;
+    if (__DEV__) console.warn('Google nativo no disponible, uso el navegador:', native.reason);
+  }
   // Antes de pedirle nada a Supabase: sin navegador de autenticación no hay flujo posible.
   const WebBrowser = web ? null : loadWebBrowser();
   if (!web && !WebBrowser) {

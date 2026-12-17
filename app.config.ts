@@ -66,16 +66,52 @@ function smartLinkConfig(base: ExpoConfig): Pick<ExpoConfig, 'ios' | 'android'> 
  * compras dentro de la app automáticamente» en las tarjetas de iOS y Android para no contarlas dos
  * veces.
  */
+/**
+ * Esquema de URL de iOS del inicio nativo con Google (src/features/auth/googleNative.ts): el ID de
+ * cliente iOS al revés. Sin EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID el plugin no se agrega (fallaría el
+ * prebuild) y la app usa el navegador, como antes. Android no necesita plugin.
+ */
+export function googleIosUrlScheme(clientId: string | undefined): string | null {
+  const id = (clientId ?? '').trim();
+  const m = /^([a-z0-9-]+)\.apps\.googleusercontent\.com$/i.exec(id);
+  return m ? `com.googleusercontent.apps.${m[1]}` : null;
+}
+
 export default ({ config }: ConfigContext): ExpoConfig => {
   const appID = process.env.META_APP_ID?.trim();
   const clientToken = process.env.META_CLIENT_TOKEN?.trim();
   const meta = Boolean(appID && clientToken);
   const base = config as ExpoConfig;
+  const googleScheme = googleIosUrlScheme(process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID);
+  const links = smartLinkConfig(base);
+  // La app comprueba con Linking.canOpenURL que esta build registró el esquema antes de abrir el SDK
+  // de Google (sin él se cerraría): para poder preguntarlo, el esquema va también en las consultas.
+  const ios = googleScheme
+    ? {
+        ...links.ios,
+        infoPlist: {
+          ...links.ios?.infoPlist,
+          LSApplicationQueriesSchemes: [
+            ...((links.ios?.infoPlist?.LSApplicationQueriesSchemes as string[] | undefined) ?? []),
+            googleScheme,
+          ],
+        },
+      }
+    : links.ios;
   return {
     ...base,
-    ...smartLinkConfig(base),
+    ...links,
+    ios,
     plugins: [
       ...(base.plugins ?? []),
+      ...(googleScheme
+        ? [
+            [
+              '@react-native-google-signin/google-signin',
+              { iosUrlScheme: googleScheme },
+            ] as [string, Record<string, unknown>],
+          ]
+        : []),
       ...(meta
         ? [
             [
