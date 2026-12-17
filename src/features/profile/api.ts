@@ -365,6 +365,16 @@ export async function fetchMyRatings(userId: string): Promise<Record<string, num
   return Object.fromEntries(data.map((r) => [r.language_code, r.rating]));
 }
 
+/** Partidas de Ranked jugadas en total (todos los idiomas, contra bots y personas). */
+export async function fetchMyRankedGamesPlayed(userId: string): Promise<number> {
+  const { data, error } = await requireSupabase()
+    .from('player_ratings')
+    .select('games_played')
+    .eq('user_id', userId);
+  if (error) throw error;
+  return data.reduce((n, r) => n + (r.games_played ?? 0), 0);
+}
+
 /** ELO propio y si estás posicionado (alguna victoria), por idioma: el rango de «Mis idiomas». */
 export async function fetchMyStandings(
   userId: string,

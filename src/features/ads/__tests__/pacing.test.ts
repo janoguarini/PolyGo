@@ -82,15 +82,26 @@ describe('ritmo del intersticial', () => {
   });
 });
 
-describe('gracia de las primeras 4 lecciones', () => {
-  it('sin dato o con menos de 4 lecciones, sigue en gracia', () => {
-    expect(inAdGrace(undefined)).toBe(true);
-    expect(inAdGrace(0)).toBe(true);
-    expect(inAdGrace(3)).toBe(true);
-    expect(inAdGrace(4)).toBe(false);
+describe('gracia: 3 entre lecciones y partidas de Ranked', () => {
+  it('suma lecciones y Ranked en cualquier combinación', () => {
+    expect(inAdGrace(0, 0)).toBe(true);
+    expect(inAdGrace(2, 0)).toBe(true);
+    expect(inAdGrace(3, 0)).toBe(false);
+    expect(inAdGrace(0, 2)).toBe(true);
+    expect(inAdGrace(0, 3)).toBe(false);
+    expect(inAdGrace(1, 2)).toBe(false);
+    expect(inAdGrace(2, 1)).toBe(false);
+    expect(inAdGrace(1, 1)).toBe(true);
   });
 
-  it('en gracia no cuenta ni muestra; después empieza de cero', async () => {
+  it('sin dato sigue en gracia, salvo que las lecciones solas ya alcancen', () => {
+    expect(inAdGrace(undefined, undefined)).toBe(true);
+    expect(inAdGrace(undefined, 10)).toBe(true);
+    expect(inAdGrace(2, undefined)).toBe(true);
+    expect(inAdGrace(3, undefined)).toBe(false);
+  });
+
+  it('en gracia no cuenta ni muestra; después empieza de cero (cada 2 lecciones)', async () => {
     let lessons = 0;
     const show = jest.fn(async () => ({ outcome: 'closed' as const }));
     let stored: string | null = null;
@@ -98,21 +109,43 @@ describe('gracia de las primeras 4 lecciones', () => {
       storage: { get: async () => stored, set: async (v) => void (stored = v) },
       show,
       preload: jest.fn(),
-      inGrace: () => inAdGrace(lessons),
+      inGrace: () => inAdGrace(lessons, 0),
     });
-    for (let i = 1; i <= 4; i++) {
-      await pacer.record('lesson', `l${i}`); // la 4.ª se cuenta con el resumen todavía en 3
-      await pacer.record('ranked', `r${i}`);
+    for (let i = 1; i <= 3; i++) {
+      await pacer.record('lesson', `l${i}`); // la 3.ª se cuenta con el resumen todavía en 2
       await pacer.showIfDue();
       lessons = i;
     }
     expect(show).not.toHaveBeenCalled();
     expect(await pacer.peek()).toEqual({ lesson: 0, ranked: 0, review: 0 });
-    await pacer.record('lesson', 'l5');
+    await pacer.record('lesson', 'l4');
     await pacer.showIfDue();
     expect(show).not.toHaveBeenCalled();
-    await pacer.record('lesson', 'l6');
+    await pacer.record('lesson', 'l5');
     await pacer.showIfDue();
+    expect(show).toHaveBeenCalledTimes(1);
+  });
+
+  it('quien sólo juega Ranked sale de la gracia y ve uno cada 3 partidas', async () => {
+    let ranked = 0;
+    const show = jest.fn(async () => ({ outcome: 'closed' as const }));
+    let stored: string | null = null;
+    const pacer = createAdPacer({
+      storage: { get: async () => stored, set: async (v) => void (stored = v) },
+      show,
+      preload: jest.fn(),
+      inGrace: () => inAdGrace(0, ranked),
+    });
+    for (let i = 1; i <= 3; i++) {
+      await pacer.record('ranked', `r${i}`);
+      await pacer.showIfDue();
+      ranked = i;
+    }
+    expect(show).not.toHaveBeenCalled();
+    for (let i = 4; i <= 6; i++) {
+      await pacer.record('ranked', `r${i}`);
+      await pacer.showIfDue();
+    }
     expect(show).toHaveBeenCalledTimes(1);
   });
 });

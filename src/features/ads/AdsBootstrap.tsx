@@ -4,10 +4,10 @@ import { AppState } from 'react-native';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useLearningSummary } from '@/features/learning/hooks';
 import { useEntitlements } from '@/features/plus/entitlements';
-import { useMyProfile } from '@/features/profile/hooks';
+import { useMyProfile, useMyRankedGamesPlayed } from '@/features/profile/hooks';
 
 import { resolveAdsEligibility } from './eligibility';
-import { adsController, adsEnabled, adsStore, setAdsLessonsCompleted, setAdsUser } from './index';
+import { adsController, adsEnabled, adsStore, setAdsGraceProgress, setAdsUser } from './index';
 
 /**
  * Conecta la elegibilidad del usuario con el ciclo de anuncios. No dibuja nada.
@@ -49,11 +49,16 @@ export function AdsBootstrap() {
   const userId = session?.user.id ?? null;
   useEffect(() => setAdsUser(userId), [userId]);
 
-  // Gracia del intersticial: sin anuncios hasta completar las primeras 4 lecciones (pacing.ts).
+  // Gracia del intersticial: sin anuncios hasta sumar 3 entre lecciones y partidas de Ranked (pacing.ts).
   const lessonsCompleted = useLearningSummary().data?.lessons_completed;
+  const rankedPlayed = useMyRankedGamesPlayed(signedIn).data;
   useEffect(
-    () => setAdsLessonsCompleted(signedIn ? lessonsCompleted : undefined),
-    [signedIn, lessonsCompleted],
+    () =>
+      setAdsGraceProgress(
+        signedIn ? lessonsCompleted : undefined,
+        signedIn ? rankedPlayed : undefined,
+      ),
+    [signedIn, lessonsCompleted, rankedPlayed],
   );
 
   // Si este componente deja de estar montado, nadie confirma la elegibilidad: no hay anuncios.

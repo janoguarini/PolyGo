@@ -12,6 +12,7 @@ import {
   fetchMyAchievements,
   fetchMyProfile,
   fetchRankFrameEvidence,
+  fetchMyRankedGamesPlayed,
   fetchMyRatings,
   fetchMyStandings,
   fetchPublicProfile,
@@ -221,6 +222,20 @@ export function useMyRatings() {
     queryKey: profileKeys.ratings(userId ?? 'anonymous'),
     queryFn: () => fetchMyRatings(userId!),
     enabled: Boolean(userId),
+  });
+}
+
+/**
+ * Partidas de Ranked jugadas en total (gracia de los intersticiales). Cuelga de profileKeys.ratings: se
+ * refresca al terminar cada partida, como el ELO.
+ */
+export function useMyRankedGamesPlayed(enabled = true) {
+  const { session } = useAuth();
+  const userId = session?.user.id;
+  return useQuery({
+    queryKey: [...profileKeys.ratings(userId ?? 'anonymous'), 'games-played'],
+    queryFn: () => fetchMyRankedGamesPlayed(userId!),
+    enabled: enabled && Boolean(userId),
   });
 }
 

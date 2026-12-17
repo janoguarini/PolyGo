@@ -9,16 +9,27 @@ import { Platform } from 'react-native';
  * el emparejamiento ni una partida). Si cuando toca no hay anuncio cargado, queda pendiente para la
  * próxima salida de resultados. Plus y Sin publicidad nunca ven anuncios (adsCanServe).
  *
- * Gracia: hasta completar las primeras 4 lecciones de la cuenta no hay intersticiales ni se cuenta
- * nada (ni lecciones, ni Ranked, ni repasos). El video opcional de energía sí está desde el primer día.
+ * Gracia: hasta que la cuenta sume 3 entre lecciones completadas y partidas de Ranked (3 lecciones,
+ * 3 Ranked, 2 Ranked y 1 lección…) no hay intersticiales ni se cuenta nada (ni lecciones, ni Ranked, ni
+ * repasos). Así quien sólo juega Ranked también sale de la gracia (antes contaban sólo las lecciones y
+ * nunca veía un intersticial). El video opcional de energía sí está desde el primer día.
  */
 
-/** Lecciones completadas (en total, según el servidor) antes de que pueda salir un intersticial. */
-export const AD_GRACE_LESSONS = 4;
+/** Lecciones completadas + partidas de Ranked (en total, según el servidor) antes del primer intersticial. */
+export const AD_GRACE_SESSIONS = 3;
 
-/** ¿Sigue en gracia? Sin dato del servidor todavía, se asume que sí (mejor no mostrar). */
-export function inAdGrace(lessonsCompleted: number | undefined): boolean {
-  return lessonsCompleted === undefined || lessonsCompleted < AD_GRACE_LESSONS;
+/**
+ * ¿Sigue en gracia? Con las lecciones solas alcanza para salir; si no alcanzan y todavía no llegó el dato
+ * de Ranked (o el de lecciones), se asume que sí (mejor no mostrar).
+ */
+export function inAdGrace(
+  lessonsCompleted: number | undefined,
+  rankedPlayed: number | undefined,
+): boolean {
+  if (lessonsCompleted === undefined) return true;
+  if (lessonsCompleted >= AD_GRACE_SESSIONS) return false;
+  if (rankedPlayed === undefined) return true;
+  return lessonsCompleted + rankedPlayed < AD_GRACE_SESSIONS;
 }
 
 export type AdActivity = 'lesson' | 'ranked' | 'review';
