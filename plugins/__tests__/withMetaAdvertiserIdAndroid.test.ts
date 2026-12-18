@@ -6,6 +6,7 @@ import appConfig from '../../app.config';
 const plugin = require('../withMetaAdvertiserIdAndroid') as {
   enableAdvertiserIdCollection: (manifest: Manifest) => Manifest;
   META_AD_ID_COLLECTION: string;
+  META_AUTO_INIT: string;
 };
 
 type MetaData = { $: { 'android:name': string; 'android:value': string } };
@@ -22,10 +23,8 @@ const manifestWith = (metaData: MetaData[]): Manifest => ({
     application: [{ $: { 'android:name': '.MainApplication' }, 'meta-data': metaData }],
   },
 });
-const valueOf = (m: Manifest) =>
-  m.manifest.application?.[0]?.['meta-data']?.filter(
-    (d) => d.$['android:name'] === plugin.META_AD_ID_COLLECTION,
-  );
+const valueOf = (m: Manifest, name = plugin.META_AD_ID_COLLECTION) =>
+  m.manifest.application?.[0]?.['meta-data']?.filter((d) => d.$['android:name'] === name);
 
 it('pisa el false que escribe el plugin de Meta (sin duplicar el meta-data)', () => {
   const m = plugin.enableAdvertiserIdCollection(
@@ -39,13 +38,27 @@ it('pisa el false que escribe el plugin de Meta (sin duplicar el meta-data)', ()
   expect(valueOf(m)).toEqual([
     { $: { 'android:name': plugin.META_AD_ID_COLLECTION, 'android:value': 'true' } },
   ]);
-  // Lo demás del SDK no se toca.
-  expect(m.manifest.application?.[0]?.['meta-data']).toHaveLength(2);
+  // Lo demás del SDK no se toca (AutoLog + AdvertiserID + AutoInit agregado).
+  expect(m.manifest.application?.[0]?.['meta-data']).toHaveLength(3);
 });
 
 it('lo agrega si no estaba', () => {
   expect(
     valueOf(plugin.enableAdvertiserIdCollection(manifestWith([])))?.[0]?.$['android:value'],
+  ).toBe('true');
+});
+
+it('AutoInitEnabled: pisa el false del plugin de Meta sin duplicar, y lo agrega si no estaba', () => {
+  const m = plugin.enableAdvertiserIdCollection(
+    manifestWith([{ $: { 'android:name': plugin.META_AUTO_INIT, 'android:value': 'false' } }]),
+  );
+  expect(valueOf(m, plugin.META_AUTO_INIT)).toEqual([
+    { $: { 'android:name': plugin.META_AUTO_INIT, 'android:value': 'true' } },
+  ]);
+  expect(
+    valueOf(plugin.enableAdvertiserIdCollection(manifestWith([])), plugin.META_AUTO_INIT)?.[0]?.$[
+      'android:value'
+    ],
   ).toBe('true');
 });
 
