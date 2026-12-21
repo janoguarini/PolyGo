@@ -55,6 +55,8 @@ export type AnalyticsEvent =
   | 'ad_load_failed'
   | 'ad_show_result'
   | 'ad_energy_claim'
+  // Ingreso de cada impresión (PAID de AdMob), testigo aparte de RevenueCat (googleAds.ts).
+  | 'ad_paid'
   // Coach por patrones (src/app/coach-session.tsx): si se percibe el valor y si se termina.
   | 'coach_patterns_viewed'
   | 'coach_session_started'

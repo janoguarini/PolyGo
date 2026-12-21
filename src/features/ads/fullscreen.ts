@@ -36,6 +36,11 @@ export interface SlotDiagnostics {
 export const OPEN_TIMEOUT_MS = 2_500;
 /** Tope de un anuncio abierto (un video con recompensa dura 30 s; esto es sólo una red de seguridad). */
 export const CLOSE_TIMEOUT_MS = 120_000;
+/**
+ * Cuánto se deja vivo un anuncio ya mostrado antes de destruirlo. El ingreso (PAID de AdMob, que el
+ * adaptador de RevenueCat reporta) puede llegar después del cierre: destruirlo enseguida lo perdería.
+ */
+export const RETIRE_DELAY_MS = 30_000;
 
 /** true si la promesa se resolvió antes de `ms` milisegundos. */
 function settlesWithin(promise: Promise<unknown>, ms: number): Promise<boolean> {
@@ -208,9 +213,31 @@ export function createFullscreenSlot({
         discardPending = false;
         destroyHandle();
       } else {
-        // El anuncio mostrado no se puede reutilizar: se precarga otro.
+        // Un anuncio nuevo por cada vez que se muestra: así el próximo vuelve a decidir si va a
+        // RevenueCat (la sesión pudo empezar después) y no hereda nada del anterior.
+        retireHandle();
         preload();
       }
+    }
+  }
+
+  /** Suelta el anuncio mostrado sin perder su ingreso: se destruye recién pasado RETIRE_DELAY_MS. */
+  function retireHandle(): void {
+    for (const off of unsubscribe) off();
+    unsubscribe = [];
+    const old = handle;
+    handle = null;
+    loading = false;
+    if (old) {
+      const timer: unknown = setTimeout(() => {
+        try {
+          old.destroy();
+        } catch {
+          // Nada que hacer: el anuncio igual deja de usarse.
+        }
+      }, RETIRE_DELAY_MS);
+      // En Node (tests) que no frene la salida; en React Native es un número y no hace nada.
+      (timer as { unref?: () => void } | null)?.unref?.();
     }
   }
 

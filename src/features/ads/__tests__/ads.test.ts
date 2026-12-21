@@ -1,4 +1,4 @@
-import { OPEN_TIMEOUT_MS } from '../fullscreen';
+import { OPEN_TIMEOUT_MS, RETIRE_DELAY_MS } from '../fullscreen';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
@@ -335,7 +335,10 @@ describe('servicios de interstitial y rewarded', () => {
     await Promise.resolve();
     ads[0]!.emit('closed');
     expect(await shown).toEqual({ outcome: 'closed' });
-    expect(ads[0]!.loads).toBe(2);
+    // Un anuncio nuevo para la próxima; el mostrado sigue vivo un rato por el ingreso (PAID).
+    expect(ads).toHaveLength(2);
+    expect(ads[1]!.loads).toBe(1);
+    expect(ads[0]!.destroyed).toBe(false);
   });
 
   it('un anuncio que nunca se abre no deja trabado a quien espera (p. ej. «Siguiente lección»)', async () => {
@@ -356,8 +359,11 @@ describe('servicios de interstitial y rewarded', () => {
       const shown = service.show();
       await jest.advanceTimersByTimeAsync(OPEN_TIMEOUT_MS + 1);
       expect(await shown).toEqual({ outcome: 'error', error: 'not_opened' });
-      // Y se puede volver a mostrar otro después.
-      expect(ads[0]!.loads).toBe(2);
+      // Y se puede volver a mostrar otro después (uno nuevo); el viejo se destruye al rato.
+      expect(ads[1]!.loads).toBe(1);
+      expect(ads[0]!.destroyed).toBe(false);
+      await jest.advanceTimersByTimeAsync(RETIRE_DELAY_MS);
+      expect(ads[0]!.destroyed).toBe(true);
     } finally {
       jest.useRealTimers();
     }
@@ -382,10 +388,10 @@ describe('servicios de interstitial y rewarded', () => {
       clientReward: { type: 'coins', amount: 10 },
     });
 
-    ads[0]!.finishLoad();
+    ads[1]!.finishLoad();
     const dismissed = service.show();
     await Promise.resolve();
-    ads[0]!.emit('closed');
+    ads[1]!.emit('closed');
     expect(await dismissed).toEqual({ outcome: 'dismissed' });
   });
 

@@ -18,6 +18,7 @@ import { Platform } from 'react-native';
 import { RevenueCatAdMob } from 'react-native-purchases-admob';
 
 import { purchaserSignedIn } from '@/features/plus/purchases';
+import { track } from '@/lib/analytics';
 
 import { CONSENT_DEBUG } from './consentDebug';
 import { REQUEST_OPTIONS, assertAdUnitAllowed } from './config';
@@ -36,8 +37,9 @@ function toConsentState(info: AdsConsentInfo): ConsentState {
 async function iosTrackingRefused(): Promise<boolean> {
   if (Platform.OS !== 'ios') return false;
   try {
+    type Att = typeof import('expo-tracking-transparency');
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const att = require('expo-tracking-transparency') as typeof import('expo-tracking-transparency');
+    const att = require('expo-tracking-transparency') as Att;
     const { status, canAskAgain } = await att.getTrackingPermissionsAsync();
     return status === 'denied' && !canAskAgain;
   } catch {
@@ -60,14 +62,24 @@ function consentOptions(): AdsConsentInfoOptions {
   return options;
 }
 
+type AdFormatName = 'interstitial' | 'rewarded';
+type FullscreenAd = InterstitialAd | RewardedAd;
+
+/** Los eventos comunes (AdEventType): RewardedAd los acepta igual que InterstitialAd. */
+function common(ad: FullscreenAd): InterstitialAd {
+  return ad as InterstitialAd;
+}
+
 /**
- * Seguimiento de anuncios de RevenueCat (cargado, mostrado, abierto, ingresos, error de carga): se
- * engancha antes de load() y se muestra con showAndTrack. Sólo con una sesión iniciada: al cerrar sesión
- * el SDK sigue con la última cuenta (purchases.ts, forgetPurchaser) y no se le atribuye nada. Sin
- * sesión el anuncio funciona igual, sin seguimiento. Nunca debe romper un anuncio.
- * Devuelve si quedó enganchado.
+ * Seguimiento de anuncios de RevenueCat (cargado, mostrado, abierto, ingresos, error de carga) con su
+ * adaptador oficial: engancha el PAID de AdMob y manda los micros exactos (valueMicros) con moneda y
+ * precisión. Es el ÚNICO lugar que le reporta ingresos a RevenueCat; no llamar a trackAdRevenue a mano
+ * (contaría doble). Se engancha antes de load() y se muestra con showAndTrack. Sólo con una sesión
+ * iniciada: al cerrar sesión el SDK sigue con la última cuenta (purchases.ts, forgetPurchaser) y no se
+ * le atribuye nada. Cada anuncio se crea de nuevo después de mostrarse (fullscreen.ts), así que esto se
+ * vuelve a decidir cada vez. Nunca debe romper un anuncio. Devuelve si quedó enganchado.
  */
-function trackWithRevenueCat(ad: InterstitialAd | RewardedAd, placement: string | undefined): boolean {
+function trackWithRevenueCat(ad: FullscreenAd, placement: string | undefined): boolean {
   if (!purchaserSignedIn()) return false;
   try {
     RevenueCatAdMob.trackAd(ad, { placement: placement ?? null });
@@ -78,43 +90,70 @@ function trackWithRevenueCat(ad: InterstitialAd | RewardedAd, placement: string 
   }
 }
 
-function wrapInterstitial(ad: InterstitialAd, placement: string | undefined): FullscreenAdHandle {
-  const tracked = trackWithRevenueCat(ad, placement);
-  return {
-    get loaded() {
-      return ad.loaded;
-    },
-    load: () => ad.load(),
-    show: () => (tracked ? RevenueCatAdMob.showAndTrack(ad) : ad.show()),
-    onLoaded: (listener) => ad.addAdEventListener(AdEventType.LOADED, () => listener()),
-    onError: (listener) => ad.addAdEventListener(AdEventType.ERROR, (error) => listener(error)),
-    onOpened: (listener) => ad.addAdEventListener(AdEventType.OPENED, () => listener()),
-    onClosed: (listener) => ad.addAdEventListener(AdEventType.CLOSED, () => listener()),
-    // Un interstitial no da recompensa.
-    onEarned: () => () => undefined,
-    destroy: () => {
-      ad.removeAllListeners();
-      ad.destroy();
-    },
-  };
+/**
+ * Testigo del ingreso de cada impresión (PAID de AdMob), aparte de RevenueCat: un evento `ad_paid` en
+ * PostHog (sin datos personales) y, en desarrollo, un log. Si en producción no aparece ningún
+ * `ad_paid`, AdMob no está mandando el ingreso (ver docs/ADS_REVENUE.md); si aparece con valor y
+ * RevenueCat sigue en $0, el problema está del lado de RevenueCat.
+ */
+function observeRevenue(
+  ad: FullscreenAd,
+  format: AdFormatName,
+  placement: string | undefined,
+  trackedByRevenueCat: boolean,
+): void {
+  common(ad).addAdEventListener(AdEventType.PAID, (paid) => {
+    const micros =
+      paid.valueMicros != null ? Number(paid.valueMicros) : Math.round(paid.value * 1e6);
+    if (__DEV__) {
+      console.log(
+        `ads: PAID ${placement ?? '-'} (${format}) valueMicros=${paid.valueMicros ?? 'null'} ` +
+          `value=${(micros / 1_000_000).toFixed(6)} ${paid.currency} precision=${paid.precision} ` +
+          `revenuecat=${trackedByRevenueCat ? 'sí' : 'no (sin sesión)'} unit=${ad.adUnitId}`,
+      );
+    }
+    track('ad_paid', {
+      placement: placement ?? null,
+      format,
+      value_micros: Number.isFinite(micros) ? micros : null,
+      currency: paid.currency,
+      precision: paid.precision,
+      revenuecat: trackedByRevenueCat,
+    });
+  });
 }
 
-function wrapRewarded(ad: RewardedAd, placement: string | undefined): FullscreenAdHandle {
+/** Un solo envoltorio para todos los formatos: seguimiento, testigo de ingresos y eventos. */
+function wrapFullscreen(
+  ad: FullscreenAd,
+  format: AdFormatName,
+  placement: string | undefined,
+): FullscreenAdHandle {
   const tracked = trackWithRevenueCat(ad, placement);
+  observeRevenue(ad, format, placement, tracked);
+  const rewarded = ad instanceof RewardedAd;
   return {
     get loaded() {
       return ad.loaded;
     },
     load: () => ad.load(),
     show: () => (tracked ? RevenueCatAdMob.showAndTrack(ad) : ad.show()),
-    onLoaded: (listener) => ad.addAdEventListener(RewardedAdEventType.LOADED, () => listener()),
-    onError: (listener) => ad.addAdEventListener(AdEventType.ERROR, (error) => listener(error)),
-    onOpened: (listener) => ad.addAdEventListener(AdEventType.OPENED, () => listener()),
-    onClosed: (listener) => ad.addAdEventListener(AdEventType.CLOSED, () => listener()),
+    // El rewarded avisa la carga con su propio evento (trae la recompensa).
+    onLoaded: (listener) =>
+      rewarded
+        ? (ad as RewardedAd).addAdEventListener(RewardedAdEventType.LOADED, () => listener())
+        : common(ad).addAdEventListener(AdEventType.LOADED, () => listener()),
+    onError: (listener) =>
+      common(ad).addAdEventListener(AdEventType.ERROR, (error) => listener(error)),
+    onOpened: (listener) => common(ad).addAdEventListener(AdEventType.OPENED, () => listener()),
+    onClosed: (listener) => common(ad).addAdEventListener(AdEventType.CLOSED, () => listener()),
+    // Un interstitial no da recompensa.
     onEarned: (listener) =>
-      ad.addAdEventListener(RewardedAdEventType.EARNED_REWARD, (reward) =>
-        listener({ type: reward.type, amount: reward.amount } satisfies AdReward),
-      ),
+      rewarded
+        ? (ad as RewardedAd).addAdEventListener(RewardedAdEventType.EARNED_REWARD, (reward) =>
+            listener({ type: reward.type, amount: reward.amount } satisfies AdReward),
+          )
+        : () => undefined,
     destroy: () => {
       ad.removeAllListeners();
       ad.destroy();
@@ -148,15 +187,20 @@ export const googleAds: AdsNativeAdapter = {
   openAdInspector: () => mobileAds().openAdInspector(),
   createInterstitial(adUnitId, placement) {
     assertAdUnitAllowed(adUnitId);
-    return wrapInterstitial(InterstitialAd.createForAdRequest(adUnitId, REQUEST_OPTIONS), placement);
+    return wrapFullscreen(
+      InterstitialAd.createForAdRequest(adUnitId, REQUEST_OPTIONS),
+      'interstitial',
+      placement,
+    );
   },
   createRewarded(adUnitId, ssv, placement) {
     assertAdUnitAllowed(adUnitId);
-    return wrapRewarded(
+    return wrapFullscreen(
       RewardedAd.createForAdRequest(adUnitId, {
         ...REQUEST_OPTIONS,
         ...(ssv ? { serverSideVerificationOptions: ssv } : {}),
       }),
+      'rewarded',
       placement,
     );
   },
