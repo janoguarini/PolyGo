@@ -27,7 +27,7 @@ const STREAK_CHANNEL_ID = 'streak-alert';
 const STREAK_ALERT_ID = 'streak-alert';
 const SMART_CHANNEL_ID = 'smart-push';
 const SMART_PREFIX = 'smart-push-';
-/** El último plan programado: al reprogramar, lo que ya pasó cuenta como entregado (PostHog). */
+/** El último plan programado: al reprogramar, lo que ya pasó se informa a PostHog. */
 const PLAN_KEY = 'polygo.push-plan';
 
 /** Datos que viajan en cada aviso: para medirlo y abrir la pantalla justa al tocarlo. */
@@ -134,15 +134,18 @@ interface SavedPush extends PushData {
   at: number;
 }
 
-/** Lo programado la vez anterior que ya pasó se dio por entregado: se avisa a PostHog una vez. */
-async function reportDelivered(now: number) {
+/**
+ * Lo programado la vez anterior cuya hora ya pasó se informa una vez a PostHog. Sólo se sabe al VOLVER
+ * a abrir la app: quien no vuelve no aparece, así que no sirve para medir entregas ni retorno.
+ */
+async function reportDueOnReopen(now: number) {
   try {
     const raw = await deviceStorage.getItem(PLAN_KEY);
     const saved: unknown = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(saved)) return;
     for (const p of saved as SavedPush[]) {
       if (typeof p?.at === 'number' && p.at <= now) {
-        track('push_delivered', { kind: p.kind, type: p.type, variant: p.variant });
+        track('push_due_on_reopen', { kind: p.kind, type: p.type, variant: p.variant });
       }
     }
   } catch {
@@ -175,7 +178,7 @@ export async function syncReminders(
 ) {
   if (!remindersSupported) return;
   const now = new Date();
-  await reportDelivered(now.getTime());
+  await reportDueOnReopen(now.getTime());
   await cancelReminders();
   await deviceStorage.removeItem(PLAN_KEY).catch(() => {});
   const permission = await Notifications.getPermissionsAsync();

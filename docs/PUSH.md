@@ -10,7 +10,9 @@ Se recalculan cada vez que el usuario abre la app o termina una lección, un rep
 | **Racha** (`streak`) | 21:00, sólo si ese día ningún aviso cae a la noche | Racha por perderse |
 
 Nunca llegan si ese día ya practicó. Máximo 2 por día (el de racha desplaza al inteligente si serían 3).
-El permiso se pide una sola vez, 4 s después de cerrar el tutorial. Se desactivan en Ajustes.
+El permiso se ofrece después de la primera lección, repaso o partida, con una pantalla propia
+(`PushOfferPrompt`); sólo «Sí» abre el permiso del sistema. «Ahora no» no lo gasta: se ofrece una vez
+más, a los 3 días o más y tras otra práctica (`pushOffer.ts`). Se desactivan en Ajustes.
 
 Código: `src/features/reminders/` (`smart.ts` lógica pura, `schedule.ts` el plan, `notifications.ts`
 la programación, `smartContext.ts` los datos del usuario, `practiceLog.ts` el horario de oro).
@@ -33,12 +35,16 @@ Cada tipo tiene dos textos (`variant` a/b) que se alternan por día: es la prueb
 
 ## Medición en PostHog
 
-- `push_delivered` {kind, type, variant}: se registra la próxima vez que se abre la app (lo que ya pasó del plan anterior).
+- `push_due_on_reopen` {kind, type, variant} (antes `push_delivered`): avisos cuya hora ya pasó, contados
+  **al volver a abrir la app**. Quien no vuelve no aparece: no usarlo para medir entregas ni como inicio
+  de un embudo hacia «app abierta» (siempre da inflado).
+- `push_prompt_shown` {times}, `push_prompt_accepted`, `push_prompt_dismissed`: la pantalla propia.
 - `push_opened` {kind, type, variant}: al tocar el aviso.
 - `push_permission` {result}: respuesta al pedido de permiso.
 
-**Tasa de apertura por tipo:** Insight → Trends → serie A `push_opened`, serie B `push_delivered`,
+**Tasa de apertura por tipo:** Insight → Trends → serie A `push_opened`, serie B `push_due_on_reopen`,
 fórmula `A / B`, desglose por `type` (o por `variant` filtrando un tipo para comparar textos).
+Sirve para comparar tipos entre sí, no como tasa real: sólo cuenta a quienes volvieron.
 
 ## Cambiar la prioridad sin build (lo que más tracciona, primero)
 

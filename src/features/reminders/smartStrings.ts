@@ -2,7 +2,7 @@ import { defineStrings } from '@/i18n';
 
 /**
  * Textos del push inteligente (smart.ts). Dos variantes (a/b) por tipo: PostHog mide cuál se abre
- * más (push_delivered / push_opened con `variant`) para quedarnos con la mejor.
+ * más (push_due_on_reopen / push_opened con `variant`) para quedarnos con la mejor.
  */
 type Msg = { title: string; body: string };
 

@@ -20,6 +20,7 @@ import { useLearningSummary } from '@/features/learning/hooks';
 import { useTourPending } from '@/features/onboarding/tour';
 import { useStrings } from '@/i18n';
 import { track } from '@/lib/analytics';
+import { claimPrompt, releasePrompt } from '@/lib/promptGate';
 import { deviceStorage } from '@/lib/secureStorage';
 
 import { widgetStrings } from './strings';
@@ -30,6 +31,7 @@ import { AppImage } from '@/design-system/components/AppImage';
 export const PROMPT_AFTER_LESSONS = 3;
 /** Espera con inicio a la vista: si en ese rato se abre otra pantalla (recompensa diaria), no se pisa. */
 const DELAY_MS = 1500;
+const PROMPT_ID = 'streak-widget';
 const FLAME_ON = '#FF9600';
 
 const storageKey = (userId: string) => `polygo.streakWidgetPrompt.shown.${userId}`;
@@ -94,6 +96,8 @@ function PromptWhenEligible() {
     useCallback(() => {
       if (!eligible || !userId || shownThisSession) return;
       const id = setTimeout(() => {
+        // Con otro aviso abierto, espera a la próxima vez que se vea Inicio.
+        if (!claimPrompt(PROMPT_ID)) return;
         shownThisSession = true;
         // La marca se escribe al mostrarlo: aunque cierre la app, no vuelve a aparecer.
         void deviceStorage.setItem(storageKey(userId), '1').catch(() => undefined);
@@ -105,11 +109,16 @@ function PromptWhenEligible() {
     }, [eligible, userId, qc, summary?.streak_days]),
   );
 
+  useEffect(() => () => releasePrompt(PROMPT_ID), []);
+
   return (
     <StreakWidgetPromptView
       visible={visible}
       days={summary?.streak_days ?? 0}
-      onClose={() => setVisible(false)}
+      onClose={() => {
+        setVisible(false);
+        releasePrompt(PROMPT_ID);
+      }}
     />
   );
 }

@@ -17,7 +17,8 @@ import { AppTour } from '@/features/onboarding/AppTour';
 import { useFinishTour, useTourPending } from '@/features/onboarding/tour';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useDetectedCountry } from '@/features/profile/useDetectedCountry';
-import { useAskPushPermissionOnce, usePushOpen, useReminderSync } from '@/features/reminders/hooks';
+import { usePushOpen, useReminderSync } from '@/features/reminders/hooks';
+import { PushOfferPrompt } from '@/features/reminders/PushOfferPrompt';
 import { useStoreReviewPrompt } from '@/features/storeReview/useStoreReviewPrompt';
 import { useWelcomeAutoOpen } from '@/features/welcomeRewards/useWelcomeAutoOpen';
 import { useStreakAlertSync } from '@/features/widgets/useStreakAlertSync';
@@ -58,8 +59,7 @@ export default function TabsLayout() {
   useWelcomeAutoOpen(Boolean(me.data));
   const tourPending = useTourPending(userId);
   const finishTour = useFinishTour(userId);
-  // Avisos: el permiso se pide una sola vez, al cerrar el tutorial; tocar un aviso abre su pantalla.
-  useAskPushPermissionOnce(Boolean(me.data) && !tourPending);
+  // Tocar un aviso abre su pantalla (el permiso se ofrece abajo, en PushOfferPrompt).
   usePushOpen();
   // Valorar la app: tras 5 lecciones o 5 Ranked (lo primero), una sola vez; nunca sobre el tutorial.
   useStoreReviewPrompt(!tourPending);
@@ -148,6 +148,8 @@ export default function TabsLayout() {
         />
       </Tabs>
       <BattleInviteBanner invites={invites} />
+      {/* Avisos: se ofrecen después de la primera lección o partida, antes del permiso del sistema. */}
+      <PushOfferPrompt enabled={Boolean(me.data) && !tourPending} />
       {tourPending ? <AppTour onFinish={(finished) => finishTour.mutate(finished)} /> : null}
     </View>
   );
