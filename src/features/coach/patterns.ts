@@ -50,6 +50,25 @@ export async function claimCoachPatternSession(sessionId: string): Promise<void>
   await invokeCoachPatterns<{ claimed: boolean }>({ action: 'claim', session_id: sessionId });
 }
 
+/**
+ * Guarda en el servidor que la sesión terminó (coach_sessions.completed_at). Idempotente; reintenta una
+ * vez y nunca lanza: si falla, la persona ve su resultado igual.
+ */
+export async function completeCoachSession(sessionId: string): Promise<void> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      // Función nueva (20270406120000): todavía no está en los tipos generados.
+      const { error } = await requireSupabase().rpc(
+        'coach_complete_session' as never,
+        { p_session_id: sessionId } as never,
+      );
+      if (!error) return;
+    } catch {
+      // Sin red: se intenta de nuevo.
+    }
+  }
+}
+
 /** Dentro de ['learning']: terminar una lección o un repaso los vuelve a pedir. */
 export const coachPatternKeys = {
   all: (userId: string) => ['learning', 'coach-patterns', userId] as const,

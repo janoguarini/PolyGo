@@ -36,7 +36,11 @@ import {
 import { analysisStrings } from '@/features/battle/analysis/strings';
 import { elapsed, useRankedTrace, type TraceItem } from '@/features/battle/analysis/trace';
 import { KIND_EMOJI, trainingStrings } from '@/features/battle/analysis/trainingStrings';
-import { claimCoachPatternSession, CoachPatternsError } from '@/features/coach/patterns';
+import {
+  claimCoachPatternSession,
+  CoachPatternsError,
+  completeCoachSession,
+} from '@/features/coach/patterns';
 import {
   fetchRankedTrainingMistakes,
   markRankedMistakesTrained,
@@ -150,6 +154,7 @@ function RankedTrainingScreen() {
 
   const finish = useCallback(
     (session: Extract<Phase, { kind: 'session' }>, state: PlayerState) => {
+      void completeCoachSession(session.sessionId);
       const solved = new Set(
         state.attempts.filter((a) => a.correct).map((a) => session.mistakeOf[a.exerciseId]),
       );

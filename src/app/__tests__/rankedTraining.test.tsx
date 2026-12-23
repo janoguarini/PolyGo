@@ -48,6 +48,7 @@ jest.mock('@/lib/analytics', () => ({ track: jest.fn() }));
 jest.mock('@/features/learning/random', () => ({ uuid: () => 'sess-1' }));
 
 const mockClaim = jest.fn();
+const mockComplete = jest.fn();
 jest.mock('@/features/coach/patterns', () => {
   class CoachPatternsError extends Error {
     code: string;
@@ -59,6 +60,7 @@ jest.mock('@/features/coach/patterns', () => {
   return {
     CoachPatternsError,
     claimCoachPatternSession: (...args: unknown[]) => mockClaim(...args),
+    completeCoachSession: (...args: unknown[]) => mockComplete(...args),
   };
 });
 const mockFetchTraining = jest.fn();
@@ -203,10 +205,12 @@ describe('entrenamiento de errores de Ranked', () => {
     await fireEvent.press(await screen.findByTestId('ranked-training-start'));
     expect(mockClaim).toHaveBeenCalledWith('sess-1');
     expect(mockFetchTraining).toHaveBeenCalledWith('sess-1', 'en');
+    expect(mockComplete).not.toHaveBeenCalled();
     // house (repetida en 2 partidas) va una sola vez.
     await fireEvent.press(await screen.findByText('player:3:⚔️ Fallada en Ranked vs. Fede'));
     expect(await screen.findByText('¡Entrenamiento completo!')).toBeTruthy();
     expect(screen.getByText('errores dominados', { exact: false })).toBeTruthy();
+    expect(mockComplete).toHaveBeenCalledWith('sess-1');
     // Lo resuelto queda entrenado, con la repetición del mismo ítem.
     expect(mockMarkTrained).toHaveBeenCalledWith([1, 2, 3, 4]);
     expect(screen.getByText('Te queda 1 por entrenar')).toBeTruthy();

@@ -39,6 +39,7 @@ import { PatternCard } from '@/features/coach/PatternCard';
 import {
   claimCoachPatternSession,
   CoachPatternsError,
+  completeCoachSession,
   patternCourse,
   useCoachPatterns,
 } from '@/features/coach/patterns';
@@ -187,13 +188,16 @@ function CoachSessionScreen() {
         0,
         3,
       );
+      // Diagnóstico sin errores: no hay más ejercicios, la sesión termina acá.
+      if (merged.length === 0) void completeCoachSession(sessionId);
       setPhase({ kind: 'reveal', patterns: merged, exclude: plan.sentences });
     },
-    [],
+    [sessionId],
   );
 
   const finishSession = useCallback(
     (plan: CoachSessionPlan, state: PlayerState) => {
+      void completeCoachSession(sessionId);
       const progress = coachProgress(plan, state.attempts);
       // Los errores de Ranked que resolvió bien (en algún intento) quedan entrenados.
       const trained = [
@@ -215,7 +219,7 @@ function CoachSessionScreen() {
       });
       setPhase({ kind: 'results', progress });
     },
-    [qc],
+    [qc, sessionId],
   );
 
   if (patterns.isError) {

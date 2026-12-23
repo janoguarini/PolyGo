@@ -100,6 +100,8 @@ repasos Plus y Coach (`learning_start_focus_review`).
   sesión no se crea, no descuenta; repetir el inicio de la misma sesión no descuenta otra; dos teléfonos
   a la vez se serializan con un candado por cuenta. `get_coach_status()` informa usadas, restantes e
   historial (resultado = `learning_sessions` del mismo id).
+- Cierre: las sesiones por patrones y el entrenamiento de Ranked corren en el teléfono; al terminar, la
+  app llama a `coach_complete_session` y queda la hora en `coach_sessions.completed_at`.
 - Límite conocido: **Ranked no guarda qué palabra se respondió** (sólo totales en `battle_players`), así que
   el Coach todavía no analiza partidas. Hacerlo requiere que el Battle Server registre el id de palabra
   de cada respuesta (cambio en el servidor de partidas, fuera de esta fase).
