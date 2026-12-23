@@ -32,6 +32,7 @@
     },
     "android": {
       "package": "com.polygoidioma.app",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#8818EA",
         "foregroundImage": "./assets/android-icon-foreground.png",

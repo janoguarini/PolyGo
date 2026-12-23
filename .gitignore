@@ -17,6 +17,9 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
+# Clave privada de Firebase (FCM V1): va sólo en EAS. google-services.json sí se versiona.
+*firebase-adminsdk*.json
+polygo-1de63-*.json
 
 # Metro
 .metro-health-check*

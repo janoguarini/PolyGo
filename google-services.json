@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "432268052066",
+    "project_id": "polygo-1de63",
+    "storage_bucket": "polygo-1de63.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:432268052066:android:0eaef0bbaf9d3951faf33b",
+        "android_client_info": {
+          "package_name": "com.polygoidioma.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXagw0BjV0mMvkDudiV4lrkpvpR7SbFDc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
