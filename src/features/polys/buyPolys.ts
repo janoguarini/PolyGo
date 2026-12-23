@@ -114,12 +114,23 @@ export async function buyPolyPack(
     track('store_purchase_error', { product_id: productId, code: 'product_not_loaded' });
     return { status: 'unavailable' };
   }
+  // Igual que Plus: no comprar mientras el SDK cambia de cuenta.
+  if (!(await purchaserReady())) {
+    track('store_purchase_error', { product_id: productId, code: 'sdk_not_ready' });
+    return { status: 'unavailable' };
+  }
   try {
     await Purchases.purchaseStoreProduct(product);
   } catch (e) {
     track('store_purchase_error', { product_id: productId, ...storeErrorDetails(e) });
     const outcome = outcomeOfError(e);
-    return { status: outcome === 'success' || outcome === 'confirming' ? 'error' : outcome };
+    // success/confirming no pueden venir de un error; store_problem usa el texto de error de Polys.
+    return {
+      status:
+        outcome === 'success' || outcome === 'confirming' || outcome === 'store_problem'
+          ? 'error'
+          : outcome,
+    };
   }
   for (const delay of [0, 1500, 3000]) {
     if (delay) await wait(delay);

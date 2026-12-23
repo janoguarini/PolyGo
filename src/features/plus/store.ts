@@ -80,11 +80,17 @@ export type PurchaseOutcome =
   | 'offline'
   /** La tienda no permite comprar en este dispositivo o cuenta. */
   | 'not_allowed'
+  /**
+   * El App Store / Google Play rechazó la compra (RevenueCat STORE_PROBLEM, p. ej. StoreKit «Unable to
+   * Complete Request»). No hubo cobro; reintentar suele andar. Ver docs/IOS_PURCHASES.md.
+   */
+  | 'store_problem'
   | 'error';
 
 /** Códigos de error de RevenueCat (PURCHASES_ERROR_CODE) que importan para la UI. */
 const ERROR_OUTCOMES: Record<string, PurchaseOutcome> = {
   '1': 'cancelled', // PURCHASE_CANCELLED_ERROR
+  '2': 'store_problem', // STORE_PROBLEM_ERROR (lo pasa StoreKit / Play tal cual)
   '3': 'not_allowed', // PURCHASE_NOT_ALLOWED_ERROR
   '10': 'offline', // NETWORK_ERROR
   '20': 'pending', // PAYMENT_PENDING_ERROR
@@ -96,7 +102,6 @@ export function offerErrorReason(error: unknown): 'network' | 'store' {
   return outcomeOfError(error) === 'offline' ? 'network' : 'store';
 }
 
-/** Clasifica un error lanzado por el SDK de RevenueCat. */
 /**
  * Detalle de un error de la tienda para la analítica (App Store 2.1(b): saber por qué falló una
  * compra). Sólo códigos y el mensaje de StoreKit / Play, nunca datos de la cuenta.
@@ -120,6 +125,7 @@ export function storeErrorDetails(error: unknown): Record<string, string | boole
   };
 }
 
+/** Clasifica un error lanzado por el SDK de RevenueCat. */
 export function outcomeOfError(error: unknown): PurchaseOutcome {
   const e = error as { code?: unknown; userCancelled?: unknown } | null;
   if (e?.userCancelled === true) return 'cancelled';

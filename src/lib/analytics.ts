@@ -44,6 +44,11 @@ export type AnalyticsEvent =
   | 'purchase_completed'
   | 'purchase_failed'
   | 'store_purchase_error'
+  // Diagnóstico de la tienda (src/features/plus/purchases.ts, App Store 2.1(b)).
+  | 'store_sdk_error'
+  | 'store_offer_loaded'
+  | 'store_offer_error'
+  | 'store_sync_failed'
   // Oferta de 50 % antes de darse de baja (src/features/plus/components/RetentionOfferSheet.tsx).
   | 'retention_offer_shown'
   | 'retention_offer_accepted'

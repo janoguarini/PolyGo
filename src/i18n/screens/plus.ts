@@ -64,6 +64,8 @@ export const plusStrings = defineStrings({
       pending: 'El pago quedó pendiente de aprobación. Se activa cuando la tienda lo confirme.',
       offline: 'Sin conexión. Prueba de nuevo cuando tengas internet.',
       not_allowed: 'Este dispositivo o cuenta no permite compras.',
+      store_problem:
+        'La tienda no pudo completar la compra y no se te cobró nada. Prueba de nuevo en unos minutos.',
       error:
         'No pudimos completar la compra. Si la tienda no confirmó el pago, no se te cobró; prueba de nuevo.',
     } satisfies Record<PurchaseOutcome, string>,
@@ -151,6 +153,8 @@ export const plusStrings = defineStrings({
       pending: 'Your payment is pending approval. It activates once the store confirms it.',
       offline: 'You’re offline. Try again when you’re connected.',
       not_allowed: 'Purchases aren’t allowed on this device or account.',
+      store_problem:
+        'The store couldn’t complete the purchase and you weren’t charged. Please try again in a few minutes.',
       error:
         'We couldn’t complete the purchase. If the store didn’t confirm the payment, you weren’t charged; please try again.',
     } satisfies Record<PurchaseOutcome, string>,
@@ -237,6 +241,8 @@ export const plusStrings = defineStrings({
       pending: 'O pagamento está aguardando aprovação. Ele será ativado quando a loja confirmar.',
       offline: 'Sem conexão. Tente de novo quando estiver com internet.',
       not_allowed: 'Este dispositivo ou conta não permite compras.',
+      store_problem:
+        'A loja não conseguiu concluir a compra e nada foi cobrado. Tente de novo em alguns minutos.',
       error:
         'Não conseguimos concluir a compra. Se a loja não confirmou o pagamento, nada foi cobrado; tente de novo.',
     } satisfies Record<PurchaseOutcome, string>,
@@ -323,6 +329,8 @@ export const plusStrings = defineStrings({
       pending: 'Il pagamento è in attesa di approvazione. Si attiva quando lo store lo conferma.',
       offline: 'Sei offline. Riprova quando hai la connessione.',
       not_allowed: 'Questo dispositivo o account non consente acquisti.',
+      store_problem:
+        'Lo store non è riuscito a completare l’acquisto e non ti è stato addebitato nulla. Riprova tra qualche minuto.',
       error:
         'Non siamo riusciti a completare l’acquisto. Se lo store non ha confermato il pagamento, non ti è stato addebitato nulla; riprova.',
     } satisfies Record<PurchaseOutcome, string>,
@@ -410,6 +418,8 @@ export const plusStrings = defineStrings({
       pending: 'Ton paiement attend une validation. Il s’active dès que la boutique le confirme.',
       offline: 'Pas de connexion. Réessaie quand tu auras internet.',
       not_allowed: 'Cet appareil ou ce compte n’autorise pas les achats.',
+      store_problem:
+        'La boutique n’a pas pu finaliser l’achat et tu n’as rien payé. Réessaie dans quelques minutes.',
       error:
         'Impossible de finaliser l’achat. Si la boutique n’a pas confirmé le paiement, tu n’as rien payé ; réessaie.',
     } satisfies Record<PurchaseOutcome, string>,

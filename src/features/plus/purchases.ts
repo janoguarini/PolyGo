@@ -87,6 +87,10 @@ export function identifyPurchaser(userId: string): Promise<void> {
       // nada hasta reintentar (el próximo identifyPurchaser).
       if (configuredFor !== userId) signedIn = false;
       if (__DEV__) console.warn('RevenueCat: no se pudo configurar', e);
+      track('store_sdk_error', {
+        step: sdkConfigured ? 'log_in' : 'configure',
+        ...storeErrorDetails(e),
+      });
     });
   return configuring;
 }
@@ -169,7 +173,10 @@ export async function getPlusOffer(): Promise<OfferState> {
     if (!signedIn || configuredFor === null) return { status: 'unavailable' };
     const offerings = await Purchases.getOfferings();
     const current = offerings.current;
-    if (!current) return { status: 'unavailable' };
+    if (!current) {
+      track('store_offer_loaded', { offering: null, products: '' });
+      return { status: 'unavailable' };
+    }
     const byProduct = (id: string) =>
       current.availablePackages.find((p) => p.product.identifier === id) ?? null;
     const monthly = current.monthly ?? byProduct(STORE_PRODUCTS.monthly);
@@ -181,6 +188,14 @@ export async function getPlusOffer(): Promise<OfferState> {
       byProduct(STORE_PRODUCTS.removeAds);
     packages.clear();
     for (const p of [monthly, annual, removeAds]) if (p) packages.set(p.identifier, p);
+    // Diagnóstico (App Store 2.1(b)): qué productos entregó la tienda en este país y cuenta.
+    track('store_offer_loaded', {
+      offering: current.identifier,
+      products: current.availablePackages.map((p) => p.product.identifier).join(','),
+      monthly: Boolean(monthly),
+      annual: Boolean(annual),
+      remove_ads: Boolean(removeAds),
+    });
     const offer = {
       monthly: planOf(monthly),
       annual: planOf(annual),
@@ -192,6 +207,7 @@ export async function getPlusOffer(): Promise<OfferState> {
     // En desarrollo, el motivo real (p. ej. productos que App Store todavía no entrega) sale en la
     // terminal de expo start.
     if (__DEV__) console.warn('RevenueCat getOfferings:', e);
+    track('store_offer_error', storeErrorDetails(e));
     return { status: 'error', reason: offerErrorReason(e) };
   }
 }
@@ -223,6 +239,12 @@ export async function purchase(
   plan: StorePlan,
   wants: 'plus' | 'ad_free',
 ): Promise<PurchaseOutcome> {
+  // Nunca comprar mientras el SDK cambia de cuenta (logIn en curso) o sin sesión: la compra quedaría a
+  // nombre de la cuenta anterior. Se espera a que termine; si no quedó lista, no se abre la tienda.
+  if (!(await purchaserReady())) {
+    track('store_purchase_error', { product_id: plan.productId, code: 'sdk_not_ready' });
+    return 'error';
+  }
   const pkg = packages.get(plan.packageId);
   if (!pkg) {
     track('store_purchase_error', { product_id: plan.productId, code: 'package_not_loaded' });
@@ -234,7 +256,10 @@ export async function purchase(
     track('store_purchase_error', { product_id: plan.productId, ...storeErrorDetails(e) });
     return outcomeOfError(e);
   }
+  // La tienda ya cobró y RevenueCat lo validó: desde acá nunca se informa un fallo. Si el servidor no
+  // responde, queda «confirmando» (el webhook y confirmPlusSoon lo completan).
   const confirmed = await syncEntitlementsWithServer();
+  if (!confirmed) track('store_sync_failed', { product_id: plan.productId, wants });
   return confirmed?.[wants] ? 'success' : 'confirming';
 }
 

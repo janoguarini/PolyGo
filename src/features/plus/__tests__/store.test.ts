@@ -40,6 +40,8 @@ describe('resultado de una compra', () => {
     expect(outcomeOfError({ code: '35' })).toBe('offline');
     expect(outcomeOfError({ code: '20' })).toBe('pending');
     expect(outcomeOfError({ code: '3' })).toBe('not_allowed');
+    // Rechazo de la revisión 1.0.0 (8): StoreKit «Unable to Complete Request».
+    expect(outcomeOfError({ code: 2, readableErrorCode: 'STORE_PROBLEM' })).toBe('store_problem');
     expect(outcomeOfError({ code: '5' })).toBe('error');
     expect(outcomeOfError(new Error('x'))).toBe('error');
     expect(outcomeOfError(null)).toBe('error');
