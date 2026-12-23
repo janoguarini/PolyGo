@@ -65,6 +65,7 @@ import { xpStrings } from '@/features/xp/strings';
 import { useStrings } from '@/i18n';
 import { editProfileStrings } from '@/i18n/screens/editProfile';
 import { toUserMessage } from '@/lib/errors';
+import { useKeyboardVisible } from '@/lib/useKeyboardVisible';
 
 // Mismo límite que el CHECK de profiles.display_name.
 const MAX_NAME = 40;
@@ -133,6 +134,8 @@ function EditProfileForm({
   const ctx = useCosmeticContext(owned);
   const params = useLocalSearchParams<{ tab?: string }>();
   const [tab, setTab] = useState<Tab>(isTab(params.tab) ? params.tab : 'avatar');
+  // Con el teclado abierto (escribiendo el nombre) la vista previa se esconde: si no, tapa el campo.
+  const keyboardOpen = useKeyboardVisible();
   const [displayName, setDisplayName] = useState(profile.display_name ?? profile.username ?? '');
   const [avatarId, setAvatarIdRaw] = useState(profile.avatar_id);
   const [frameId, setFrameId] = useState(profile.frame_id);
@@ -334,17 +337,21 @@ function EditProfileForm({
             </View>
           </View>
 
-          <View accessibilityLabel={t.previewA11y}>
-            <ProfileHeader
-              profile={previewProfile}
-              rating={rating}
-              preview
-              showRank={false}
-              subtitle={<PlayerTitle xp={{ ...STARTING_XP, level }} choice={titleChoice} />}
-              photoUrl={photo?.uri ?? null}
-              footer={<Loadout avatarId={avatarId} frameId={frameId} backgroundId={backgroundId} />}
-            />
-          </View>
+          {keyboardOpen ? null : (
+            <View accessibilityLabel={t.previewA11y}>
+              <ProfileHeader
+                profile={previewProfile}
+                rating={rating}
+                preview
+                showRank={false}
+                subtitle={<PlayerTitle xp={{ ...STARTING_XP, level }} choice={titleChoice} />}
+                photoUrl={photo?.uri ?? null}
+                footer={
+                  <Loadout avatarId={avatarId} frameId={frameId} backgroundId={backgroundId} />
+                }
+              />
+            </View>
+          )}
 
           <View style={styles.tabs} accessibilityRole="tablist">
             {TABS.map(({ id, Icon }) => {
