@@ -437,7 +437,7 @@ function BattleView({
         now={now}
         onReady={session.ready}
         onAnswer={session.answer}
-        onRetry={celebration.guard(() => onStart(state.mode, true))}
+        onRetry={celebration.guard(() => onStart(state.mode, true), { staysHere: true })}
         onExit={celebration.guard(exit)}
         inviteeName={inviteeName}
         xpBefore={xpBefore}
