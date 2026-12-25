@@ -20,12 +20,20 @@ export const CURRICULUM_API_HEADER = 'x-polygo-curriculum-api';
 export const CURRICULUM_API_SIGNUP_KEY = 'polygo_curriculum_api';
 
 /**
- * Versión instalada: la `version` de app.json embebida en la build (Constants.expoConfig). Sin
+ * Versión instalada: la de app.json embebida en la build (Constants.expoConfig). `android.version` e
+ * `ios.version` mandan sobre la general, igual que en el binario: cada tienda va por su número. Sin
  * expo-updates el JS siempre es el de la build, así que coincide con la versión publicada en la tienda.
  * null si no está disponible.
  */
 export function installedAppVersion(): string | null {
-  const version = Constants.expoConfig?.version;
+  const config = Constants.expoConfig;
+  const own =
+    Platform.OS === 'android'
+      ? config?.android?.version
+      : Platform.OS === 'ios'
+        ? config?.ios?.version
+        : undefined;
+  const version = own ?? config?.version;
   return typeof version === 'string' && version.trim() !== '' ? version.trim() : null;
 }
 

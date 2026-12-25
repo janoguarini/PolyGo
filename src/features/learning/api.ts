@@ -1,10 +1,10 @@
 import type { Exercise, UserAnswer } from '@shared/exercises';
 import { LEARNING_CONTRACT, type ReviewGradingKey } from '@shared/learningSession';
-import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
 import type { Tables } from '@/lib/database.generated';
 import { isUnauthorizedFunctionError, recoverSession } from '@/lib/sessionGuard';
+import { installedAppVersion } from '@/lib/clientInfo';
 import { requireSupabase } from '@/lib/supabase';
 
 import { orderByRoute, type LessonProgress, type UnitSummary } from './curriculum';
@@ -313,10 +313,9 @@ export class LearningSessionHttpError extends Error {
 
 /** Qué build habla con la Edge Function (sólo para medir; nunca cambia una corrección). */
 export function learningClient() {
-  const version = Constants.expoConfig?.version;
   return {
     contract: LEARNING_CONTRACT,
-    app_version: typeof version === 'string' ? version : null,
+    app_version: installedAppVersion(),
     platform:
       Platform.OS === 'ios' || Platform.OS === 'android' || Platform.OS === 'web'
         ? Platform.OS
