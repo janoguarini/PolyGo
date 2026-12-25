@@ -61,7 +61,7 @@ export default function TabsLayout() {
   const finishTour = useFinishTour(userId);
   // Tocar un aviso abre su pantalla (el permiso se ofrece abajo, en PushOfferPrompt).
   usePushOpen();
-  // Valorar la app: tras 5 lecciones o 5 Ranked (lo primero), una sola vez; nunca sobre el tutorial.
+  // Valorar la app: tras 5 actividades entre lecciones y Ranked (o racha 7, Plata, 1 unidad), una sola vez; nunca sobre el tutorial.
   useStoreReviewPrompt(!tourPending);
   // El título elegido (antes sólo en el teléfono) se sube una vez: así lo ven los demás.
   useSyncTitleChoice(userId);

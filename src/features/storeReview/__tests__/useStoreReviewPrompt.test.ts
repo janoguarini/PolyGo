@@ -1,4 +1,5 @@
 import {
+  REVIEW_ACTIVITIES,
   REVIEW_STREAK_DAYS,
   SILVER_MIN_RATING,
   reachedReviewMoment,
@@ -9,7 +10,7 @@ jest.mock('expo-store-review', () => ({
   requestReview: jest.fn(),
 }));
 
-const none = { streakDays: 0, peakRating: 100, unitsCompleted: 0 };
+const none = { streakDays: 0, peakRating: 100, unitsCompleted: 0, activities: 0 };
 
 describe('reachedReviewMoment', () => {
   it('usa racha de 7 días y Plata (400) como umbrales', () => {
@@ -19,7 +20,14 @@ describe('reachedReviewMoment', () => {
 
   it('no pide nada sin un momento feliz', () => {
     expect(reachedReviewMoment(none)).toBe(false);
-    expect(reachedReviewMoment({ streakDays: 6, peakRating: 399, unitsCompleted: 0 })).toBe(false);
+    expect(
+      reachedReviewMoment({ streakDays: 6, peakRating: 399, unitsCompleted: 0, activities: 4 }),
+    ).toBe(false);
+  });
+
+  it('pide al sumar 5 entre lecciones y Ranked', () => {
+    expect(REVIEW_ACTIVITIES).toBe(5);
+    expect(reachedReviewMoment({ ...none, activities: 5 })).toBe(true);
   });
 
   it('pide tras la primera racha de 7 días', () => {
