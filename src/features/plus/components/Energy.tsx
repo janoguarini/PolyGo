@@ -11,6 +11,7 @@ import { Button, Card, Text, colors, radii, spacing, themedStyles } from '@/desi
 import { getStrings, useStrings } from '@/i18n';
 
 import { useEnergy } from '../api';
+import { plusHref, type PlusSource } from '../plusLink';
 import { energyStrings, energyWait } from '../strings';
 import { AdEnergyButton } from './AdEnergyButton';
 import { PlusBadge } from './PlusBadge';
@@ -126,8 +127,11 @@ function EnergyPips({ view }: { view: EnergyView }) {
  */
 export function EnergyPanel({
   compact = false,
+  source = 'energy_panel',
   onNavigate,
 }: {
+  /** Desde dónde se abre Plus (analítica). */
+  source?: PlusSource;
   compact?: boolean;
   /** Se llama antes de ir a otra pantalla (p. ej. cerrar el globo que lo contiene). */
   onNavigate?: () => void;
@@ -188,7 +192,7 @@ export function EnergyPanel({
           accessibilityLabel={t.plusLinkA11y}
           onPress={() => {
             onNavigate?.();
-            router.push('/plus');
+            router.push(plusHref(source));
           }}
           style={({ pressed }) => [pressed && styles.pressed]}
         >

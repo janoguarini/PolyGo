@@ -29,6 +29,7 @@ import { isInBattle, remainingMs } from '@/features/battle/state';
 import { useBattleStore } from '@/features/battle/store';
 import { useBattleSession, useNow } from '@/features/battle/useBattleSession';
 import { useSpeechLanguage } from '@/features/learning/speech';
+import { plusHref } from '@/features/plus/plusLink';
 import { useMyProfile } from '@/features/profile/hooks';
 import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { getStrings, useStrings } from '@/i18n';
@@ -159,7 +160,7 @@ export default function PartyScreen() {
       <PartyMessage
         title={battleErrorMessage(state.errorCode)}
         action={plus ? plusCta : t.back}
-        onAction={plus ? () => router.replace('/plus') : exit}
+        onAction={plus ? () => router.replace(plusHref('party')) : exit}
       />
     );
   } else if (finished?.party) {

@@ -1,16 +1,9 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { AlertTriangle, Check, Crown, Info, X } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
-import {
-  Linking,
-  Platform,
-  Pressable,
-  StyleSheet,
-  View,
-  useWindowDimensions,
-} from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { FREE_LIMITS } from '@shared/plus';
 
@@ -42,6 +35,7 @@ import {
   syncEntitlementsWithServer,
   type RetentionOffer,
 } from '@/features/plus/purchases';
+import { plusSource } from '@/features/plus/plusLink';
 import { PlusWelcomeCelebration } from '@/features/plus/components/PlusWelcomeCelebration';
 import { RetentionOfferSheet } from '@/features/plus/components/RetentionOfferSheet';
 import { plusRetentionStrings } from '@/i18n/screens/plusRetention';
@@ -153,7 +147,11 @@ export default function PlusScreen() {
   const userId = session?.user.id ?? 'anonymous';
   const queryClient = useQueryClient();
   const offer = useQuery(plusOfferQuery(userId));
-  const [plan, setPlan] = useState<PlusPlanId>('annual');
+  const params = useLocalSearchParams<{ source?: string; focus?: string }>();
+  const source = plusSource(params.source);
+  // Desde «sin energía» (prueba plus-sin-energia): el mensual elegido y la energía primero.
+  const energyFirst = params.focus === 'energy';
+  const [plan, setPlan] = useState<PlusPlanId>(energyFirst ? 'monthly' : 'annual');
   const [busy, setBusy] = useState<Busy>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const tr = useStrings(plusRetentionStrings);
@@ -163,8 +161,8 @@ export default function PlusScreen() {
   const [celebrate, setCelebrate] = useState(false);
   // Analítica: cuánta gente llega al paywall (y cuánta compra).
   useEffect(() => {
-    track('plus_viewed');
-  }, []);
+    track('plus_viewed', { source });
+  }, [source]);
 
   if (energy.isPending) return <LoadingState />;
   if (energy.isError || !energy.view) {
@@ -219,6 +217,7 @@ export default function PlusScreen() {
       wants,
       price: item.price,
       currency: item.currencyCode,
+      source,
     };
     track('purchase_started', product);
     void purchase(item, wants)
@@ -391,7 +390,7 @@ export default function PlusScreen() {
           </View>
         </View>
 
-        <Comparison layout={layout} />
+        <Comparison layout={layout} energyFirst={energyFirst} />
 
         {noticeText ? (
           <View
@@ -624,18 +623,21 @@ function CloseButton() {
   );
 }
 
-function Comparison({ layout }: { layout: PlusLayout }) {
+function Comparison({ layout, energyFirst }: { layout: PlusLayout; energyFirst: boolean }) {
   const styles = useStyles();
   const rowH = { height: layout.rowH };
   const headH = { height: layout.headH - 1 };
   const t = useStrings(plusStrings);
   const trial = t.trialCell(FREE_LIMITS.coachTrialSessions);
+  const features = energyFirst
+    ? [...FEATURES].sort((a, b) => Number(b.key === 'energy') - Number(a.key === 'energy'))
+    : FEATURES;
   return (
     <View style={styles.table}>
       <View style={styles.flex}>
         <View style={{ height: layout.headH }} />
         <View style={styles.featureCard}>
-          {FEATURES.map((f, i) => {
+          {features.map((f, i) => {
             return (
               <View
                 key={f.key}
@@ -673,7 +675,7 @@ function Comparison({ layout }: { layout: PlusLayout }) {
             {t.free}
           </Text>
         </View>
-        {FEATURES.map((f, i) => (
+        {features.map((f, i) => (
           <View key={f.key} style={[styles.cell, rowH, i > 0 && styles.rowLine]}>
             {f.free === 'trial' ? (
               <Text color="text" style={styles.trialCell}>
@@ -703,7 +705,7 @@ function Comparison({ layout }: { layout: PlusLayout }) {
             {t.plus}
           </Text>
         </View>
-        {FEATURES.map((f, i) => (
+        {features.map((f, i) => (
           <View key={f.key} style={[styles.cell, rowH, i > 0 && styles.rowLinePlus]}>
             {f.plus ? <Text style={styles.infinity}>{f.plus}</Text> : <Mark ok plus />}
           </View>

@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { Bell, Check, Flame, Snowflake, Target } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
@@ -30,12 +31,16 @@ import {
 } from '@/design-system';
 import { Confetti } from '@/features/battle/components/Confetti';
 import { useMyProfile } from '@/features/profile/hooks';
+import { acceptPushOffer } from '@/features/reminders/acceptPush';
 import { useReminderPrefs, useSetReminderPrefs } from '@/features/reminders/hooks';
+import { pushOfferStrings } from '@/features/reminders/pushOfferStrings';
+import { useStreakPushTest } from '@/features/reminders/useStreakPushTest';
 import { ShareAchievementModal, canShareImages } from '@/features/share/ShareAchievement';
 import { shareStrings } from '@/features/share/strings';
 import { remindersSupported } from '@/features/reminders/notifications';
 import { DEFAULT_REMINDER, formatReminderTime } from '@/features/reminders/schedule';
 import { useStrings } from '@/i18n';
+import { track } from '@/lib/analytics';
 import { playSound } from '@/lib/sounds';
 
 import { useLearningSummary } from '../hooks';
@@ -82,8 +87,13 @@ export function DailyCelebration({
   );
   const reminder = useReminderPrefs();
   const setReminder = useSetReminderPrefs();
+  // «¡Empezaste tu racha!»: en el grupo B, la pregunta por los avisos va acá mismo.
+  const push = useStreakPushTest(celebration.streakExtended && celebration.streakDays <= 1);
   const offerReminder =
-    remindersSupported && celebration.streakExtended && reminder.data?.enabled === false;
+    !push.ask &&
+    remindersSupported &&
+    celebration.streakExtended &&
+    reminder.data?.enabled === false;
 
   const reduceMotion = useReducedMotion();
   const tier = flameTier(celebration.streakDays);
@@ -139,9 +149,11 @@ export function DailyCelebration({
             />
             <Button label={t.continue} variant="ghost" onPress={onContinue} />
           </View>
-        ) : (
+        ) : push.ask ? (
+          <PushQuestion onContinue={onContinue} />
+        ) : push.settled ? (
           <Button label={t.continue} size="lg" onPress={onContinue} />
-        )
+        ) : undefined
       }
     >
       <ShareAchievementModal achievement={sharing} onClose={() => setSharing(null)} />
@@ -242,6 +254,47 @@ export function DailyCelebration({
         <Confetti palette={[tier.color, colors.streak, '#FACC15', '#FFFFFF']} pieces={24} />
       ) : null}
     </Screen>
+  );
+}
+
+/**
+ * Prueba «avisos-en-racha», grupo B. «Sí» abre el permiso del sistema y sigue con lo que respondan;
+ * «Ahora no» no lo abre (la ventana de siempre puede volver a ofrecerlo a los 3 días).
+ */
+function PushQuestion({ onContinue }: { onContinue: () => void }) {
+  const styles = useStyles();
+  const t = useStrings(streakStrings);
+  const tp = useStrings(pushOfferStrings);
+  const qc = useQueryClient();
+  const [asking, setAsking] = useState(false);
+  return (
+    <View style={styles.footer}>
+      <Text variant="heading" align="center">
+        {t.remindTitle}
+      </Text>
+      <Text variant="caption" align="center">
+        {tp.body}
+      </Text>
+      <Button
+        label={tp.acceptMe}
+        size="lg"
+        loading={asking}
+        icon={<Bell color={colors.onPrimary} size={18} />}
+        onPress={() => {
+          setAsking(true);
+          void acceptPushOffer(qc, 'streak').then(onContinue);
+        }}
+      />
+      <Button
+        label={tp.later}
+        variant="ghost"
+        disabled={asking}
+        onPress={() => {
+          track('push_prompt_dismissed', { source: 'streak' });
+          onContinue();
+        }}
+      />
+    </View>
   );
 }
 

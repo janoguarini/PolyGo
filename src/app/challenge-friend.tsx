@@ -50,6 +50,7 @@ import {
 } from '@/features/friends/components/ChallengeLanguagePicker';
 import { StatusAvatar } from '@/features/friends/components/PlayerRow';
 import { presenceLabel } from '@/features/friends/format';
+import { plusHref } from '@/features/plus/plusLink';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useStrings } from '@/i18n';
 import { challengeFriendStrings } from '@/i18n/screens/challenge-friend';
@@ -118,7 +119,7 @@ function ChallengeHub() {
   const p = useStrings(partyStrings);
   const createRoom = () => {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    if (plus === false) return router.push('/plus');
+    if (plus === false) return router.push(plusHref('challenge_friend'));
     router.replace({ pathname: '/party', params: { host: '1', language } });
   };
 

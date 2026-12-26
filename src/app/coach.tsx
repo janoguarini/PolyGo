@@ -47,6 +47,7 @@ import type { WordProgressEntry } from '@/features/learning/api';
 import { useCurriculum, useMyWords, useStudyCourse } from '@/features/learning/hooks';
 import { useMyProfile } from '@/features/profile/hooks';
 import { GoldButton, PLUS_INK } from '@/features/plus/components/GoldButton';
+import { plusHref } from '@/features/plus/plusLink';
 import { useInterfaceLanguage, useLocale, useStrings } from '@/i18n';
 import { languageShortName } from '@/i18n/languages';
 import { coachStrings } from '@/i18n/screens/coach';
@@ -255,7 +256,7 @@ export default function CoachScreen() {
                 label={t.unlock}
                 sublabel={t.lockedShort(coach.trialLimit)}
                 icon={<Crown color={PLUS_INK} fill={PLUS_INK} size={18} />}
-                onPress={() => router.push('/plus')}
+                onPress={() => router.push(plusHref('coach'))}
               />
             )
           ) : null
@@ -298,7 +299,7 @@ export default function CoachScreen() {
               label={t.unlock}
               sublabel={t.unlockSub}
               icon={<Crown color={PLUS_INK} fill={PLUS_INK} size={18} />}
-              onPress={() => router.push('/plus')}
+              onPress={() => router.push(plusHref('coach'))}
             />
           ) : null}
         </>
@@ -376,7 +377,7 @@ export default function CoachScreen() {
             <GoldButton
               label={t.unlock}
               sublabel={t.unlockSub}
-              onPress={() => router.push('/plus')}
+              onPress={() => router.push(plusHref('coach'))}
             />
           </View>
         )

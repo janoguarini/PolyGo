@@ -51,6 +51,7 @@ import type { PlayerState } from '@/features/learning/player';
 import { uuid } from '@/features/learning/random';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { usePlus } from '@/features/plus/api';
+import { plusHref } from '@/features/plus/plusLink';
 import { useStrings } from '@/i18n';
 import { coachPatternStrings } from '@/i18n/screens/coachPatterns';
 import { track } from '@/lib/analytics';
@@ -119,7 +120,7 @@ function RankedTrainingScreen() {
     } catch (e) {
       setPhase({ kind: 'trace' });
       if (e instanceof CoachPatternsError && e.code === 'coach_trial_exhausted') {
-        router.push('/plus');
+        router.push(plusHref('ranked_training'));
       } else {
         Alert.alert(t.error);
       }
@@ -337,7 +338,7 @@ function Trace({
               emoji="💎"
               title={tt.seeAll}
               gradient={PLUS_GRADIENT}
-              onPress={() => router.push('/plus')}
+              onPress={() => router.push(plusHref('ranked_training'))}
               testID="ranked-training-plus"
             />
           </Card>

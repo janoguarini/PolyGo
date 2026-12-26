@@ -13,6 +13,7 @@ import { useMyProfile } from '@/features/profile/hooks';
 import type { PlayerState } from '@/features/learning/player';
 import type { WordRow } from '@/features/learning/api';
 import { GoldButton } from '@/features/plus/components/GoldButton';
+import { plusHref } from '@/features/plus/plusLink';
 import { useStrings } from '@/i18n';
 import { coachStrings } from '@/i18n/screens/coach';
 
@@ -154,7 +155,7 @@ export function CoachResultCard({
             <GoldButton
               label={t.unlock}
               sublabel={t.unlockSub}
-              onPress={() => router.push('/plus')}
+              onPress={() => router.push(plusHref('coach_result'))}
             />
           </View>
         ) : (

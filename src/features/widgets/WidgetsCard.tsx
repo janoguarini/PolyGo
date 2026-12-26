@@ -21,6 +21,7 @@ import { useSetWidgetContent, useWidgetContentPref } from './preferences';
 import { widgetStrings } from './strings';
 import { widgetsSupported } from './sync';
 import { AppImage } from '@/design-system/components/AppImage';
+import { plusHref } from '@/features/plus/plusLink';
 
 /** Colores del widget «Racha» (los mismos de src/widgets/PolygoStreak.*). */
 const FLAME_ON = '#FF9600';
@@ -218,7 +219,7 @@ function PlusPitch() {
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t.plusPitch}
-      onPress={() => router.push('/plus')}
+      onPress={() => router.push(plusHref('widgets'))}
       style={({ pressed }) => [styles.pitch, pressed && styles.pressed]}
     >
       <View style={styles.pitchIcon}>

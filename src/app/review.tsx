@@ -79,6 +79,7 @@ import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProv
 import { useCelebrationGate } from '@/features/learning/useCelebrationGate';
 import { consumePracticeEnergy, useEnergy } from '@/features/plus/api';
 import { NoEnergyState } from '@/features/plus/components/NoEnergyState';
+import { plusHref } from '@/features/plus/plusLink';
 import { useXp, type XpState } from '@/features/xp/api';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { useStrings } from '@/i18n';
@@ -169,7 +170,7 @@ function PlusUpsell({ mode }: { mode: 'smart' | 'topic' | 'coach' }) {
           mode === 'topic' ? t.topicUpsell : mode === 'coach' ? t.coachUpsell : t.smartUpsell
         }
       />
-      <Button label={t.discoverPlus} onPress={() => router.replace('/plus')} />
+      <Button label={t.discoverPlus} onPress={() => router.replace(plusHref('review'))} />
       <Button label={t.back} variant="secondary" onPress={() => router.back()} />
     </Screen>
   );
@@ -673,7 +674,7 @@ function LegacyReviewScreen({ mode, unit }: { mode: 'practice' | 'mistakes'; uni
   ) {
     return <LoadingState label={t.preparingPractice} />;
   }
-  if (!canPlay && energy.view) return <NoEnergyState view={energy.view} />;
+  if (!canPlay && energy.view) return <NoEnergyState view={energy.view} source="practice" />;
   if (myWords.isError || pool.isError || !review) {
     return (
       <Screen edges={['top', 'bottom']} scroll={false}>

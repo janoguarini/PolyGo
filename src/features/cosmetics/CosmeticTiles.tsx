@@ -52,6 +52,7 @@ import { type CosmeticContext, type CosmeticStatus } from './state';
 import { cosmeticStrings } from './strings';
 import { RARITY_COLORS, RARITY_GLOW } from './visuals';
 import { AppImage } from '@/design-system/components/AppImage';
+import { plusHref } from '@/features/plus/plusLink';
 
 /** Contexto para calcular estados: lo propio, Plus (servidor) y si está posicionado en ranked. */
 export function useCosmeticContext(owned: ReadonlySet<string>): CosmeticContext & {
@@ -429,7 +430,7 @@ function ExclusiveSpotlight({
       <Button
         label={plus ? t.learnPlus : t.inviteFriends}
         variant="secondary"
-        onPress={() => router.push(plus ? '/plus' : '/invite-friends')}
+        onPress={() => router.push(plus ? plusHref('cosmetics') : '/invite-friends')}
       />
     </LinearGradient>
   );

@@ -59,7 +59,7 @@ export default function SkipLevelScreen() {
   }
   // Sólo antes de empezar: el intento ya cobrado sigue aunque haya gastado la última energía.
   if (!attempt.started && energy.view && !energy.view.canStartLesson) {
-    return <NoEnergyState view={energy.view} />;
+    return <NoEnergyState view={energy.view} source="skip_level" />;
   }
   if (!questions.data) return <LoadingState label={t.loading} />;
 

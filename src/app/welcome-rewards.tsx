@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Check, ChevronLeft, Gift, Lock } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Platform,
@@ -42,6 +42,8 @@ import {
 import { FormMessage } from '@/features/auth/FormMessage';
 import { Confetti } from '@/features/battle/components/Confetti';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
+import { EXPERIMENTS, useExperiment } from '@/features/experiments';
+import { userTimeZone } from '@/features/learning/api';
 import {
   useClaimWelcomeReward,
   useWelcomeRewards,
@@ -49,9 +51,12 @@ import {
   type WelcomeDay,
 } from '@/features/welcomeRewards/api';
 import { LEGEND, LegendaryChest } from '@/features/welcomeRewards/LegendaryChest';
+import { NextReward } from '@/features/welcomeRewards/NextReward';
+import { nextClaimAt, serverZone } from '@/features/welcomeRewards/nextClaim';
 import { RewardUnlock } from '@/features/welcomeRewards/RewardUnlock';
 import { useStrings } from '@/i18n';
 import { welcomeRewardsStrings } from '@/i18n/screens/welcome-rewards';
+import { track } from '@/lib/analytics';
 import { toUserMessage } from '@/lib/errors';
 import { playSound } from '@/lib/sounds';
 
@@ -104,15 +109,31 @@ export default function WelcomeRewardsScreen() {
   const unlocked = claim.data?.item ? cosmeticById(claim.data.item) : undefined;
   const [showUnlock, setShowUnlock] = useState(false);
 
+  // Prueba «premio-manana»: entra quien cobró Polys y todavía tiene otra recompensa por delante. En el
+  // grupo B la pantalla no se cierra sola: queda a la vista la próxima recompensa.
+  const { variant } = useExperiment(
+    EXPERIMENTS.nextReward,
+    claim.isSuccess && !claim.data.item && !claim.data.completed,
+  );
+  const showNext = variant === 'test';
+
+  const viewedDay = rewards.data?.next_day;
+  const viewed = useRef(false);
+  useEffect(() => {
+    if (viewedDay === undefined || viewed.current) return;
+    viewed.current = true;
+    track('welcome_reward_viewed', { day: viewedDay });
+  }, [viewedDay]);
+
   // Tras un cobro exitoso la pantalla se cierra sola y te deja donde estabas (o, con un cosmético,
   // se muestra el desbloqueo después de ver el cofre abrirse). Si salís antes, se cancela.
   useEffect(() => {
-    if (!claim.isSuccess) return;
+    if (!claim.isSuccess || showNext) return;
     const id = unlocked
       ? setTimeout(() => setShowUnlock(true), UNLOCK_AFTER_CLAIM_MS)
       : setTimeout(close, CLOSE_AFTER_CLAIM_MS);
     return () => clearTimeout(id);
-  }, [claim.isSuccess, unlocked]);
+  }, [claim.isSuccess, unlocked, showNext]);
 
   if (rewards.isPending) return <LoadingState />;
   if (rewards.isError || !rewards.data) {
@@ -161,9 +182,26 @@ export default function WelcomeRewardsScreen() {
     </View>
   );
 
+  // La hora del cobro es la del servidor en cuanto se relee el calendario; hasta entonces, la de acá.
+  const claimedAt = Date.parse(
+    data.days.find((d) => d.day === claim.data?.day)?.claimed_at ??
+      new Date(claim.submittedAt).toISOString(),
+  );
+
   const footer = (
     <>
       {claim.data ? <ClaimResult result={claim.data} /> : null}
+      {claim.data && showNext ? (
+        <NextReward
+          claimedDay={claim.data.day}
+          claimedAt={claimedAt}
+          availableAt={nextClaimAt(
+            claimedAt,
+            serverZone(userTimeZone(), data.date, rewards.dataUpdatedAt),
+          )}
+          onDone={close}
+        />
+      ) : null}
       {data.completed && !claim.data ? (
         <View style={styles.completedRow}>
           <Check color={colors.success} size={20} strokeWidth={3} />

@@ -183,7 +183,10 @@ describe('pantalla del análisis', () => {
     expect(screen.getAllByLabelText('Error bloqueado')).toHaveLength(2);
     expect(screen.getByText('2 errores más bloqueados')).toBeTruthy();
     await fireEvent.press(screen.getByText('Desbloquear con Plus'));
-    expect(router.push).toHaveBeenCalledWith('/plus');
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/plus',
+      params: { source: 'ranked_analysis' },
+    });
   });
 
   it('Plus: todo a la vista y la marca de Plus', async () => {

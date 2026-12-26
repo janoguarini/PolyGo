@@ -6,21 +6,14 @@ import { useEffect, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 
 import { Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
-import { registerForPush } from '@/features/friends/push';
 import { useStrings } from '@/i18n';
 import { track } from '@/lib/analytics';
 import { claimPrompt, releasePrompt } from '@/lib/promptGate';
 
-import { permissionKey } from './hooks';
-import { remindersSupported, requestReminderPermission } from './notifications';
+import { acceptPushOffer } from './acceptPush';
+import { remindersSupported } from './notifications';
 import { loadPracticeTimes } from './practiceLog';
-import {
-  loadOfferHistory,
-  markPushAsked,
-  saveOfferHistory,
-  shouldOfferPush,
-  wasPushAsked,
-} from './pushOffer';
+import { loadOfferHistory, saveOfferHistory, shouldOfferPush, wasPushAsked } from './pushOffer';
 import { pushOfferStrings } from './pushOfferStrings';
 
 const PROMPT_ID = 'push-offer';
@@ -54,7 +47,7 @@ export function PushOfferPrompt({ enabled }: { enabled: boolean }) {
           if (!shouldOfferPush({ asked, history, practiceTimes, now })) return;
           if (!claimPrompt(PROMPT_ID)) return;
           setVisible(true);
-          track('push_prompt_shown', { times: history.times + 1 });
+          track('push_prompt_shown', { times: history.times + 1, source: 'prompt' });
           // Se anota al mostrarla: aunque cierre la app, cuenta como ofrecida.
           await saveOfferHistory({ times: history.times + 1, lastAt: now });
         } catch {
@@ -75,27 +68,15 @@ export function PushOfferPrompt({ enabled }: { enabled: boolean }) {
     releasePrompt(PROMPT_ID);
   };
 
-  const accept = async () => {
-    close();
-    track('push_prompt_accepted');
-    try {
-      await markPushAsked();
-      const result = await requestReminderPermission();
-      track('push_permission', { result });
-      // Con permiso: useReminderSync programa los avisos ya mismo.
-      await qc.invalidateQueries({ queryKey: permissionKey });
-      if (result === 'granted') await registerForPush({ ask: false });
-    } catch {
-      // Nunca rompe la app.
-    }
-  };
-
   return (
     <PushOfferView
       visible={visible}
-      onAccept={() => void accept()}
+      onAccept={() => {
+        close();
+        void acceptPushOffer(qc, 'prompt');
+      }}
       onLater={() => {
-        track('push_prompt_dismissed');
+        track('push_prompt_dismissed', { source: 'prompt' });
         close();
       }}
     />

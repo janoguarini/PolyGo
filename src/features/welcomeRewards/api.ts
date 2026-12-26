@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { userTimeZone } from '@/features/learning/api';
 import { invalidateLearningProgress } from '@/features/learning/invalidate';
+import { track } from '@/lib/analytics';
 import { callPendingRpc, isMissingRpc } from '@/lib/pendingRpc';
 
 /**
@@ -71,7 +72,9 @@ export function useClaimWelcomeReward() {
   return useMutation({
     mutationFn: () =>
       callPendingRpc<WelcomeClaim>('claim_welcome_reward', { p_time_zone: userTimeZone() }),
-    onSuccess: () => {
+    onSuccess: (r) => {
+      // Acá y no en la pantalla: se cuenta aunque la persona salga antes de la respuesta.
+      track('welcome_reward_claimed', { day: r.day, polys: r.polys, item: r.item });
       void invalidateLearningProgress(qc);
       void qc.invalidateQueries({ queryKey: ['cosmetics'] });
     },

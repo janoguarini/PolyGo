@@ -6,14 +6,7 @@ import { Alert, Pressable, StyleSheet, View, useWindowDimensions } from 'react-n
 
 import { defaultCourseFor } from '@shared/courses';
 
-import {
-  BrandCard,
-  Text,
-  colors,
-  radii,
-  spacing,
-  themedStyles,
-} from '@/design-system';
+import { BrandCard, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useLearningSummary } from '@/features/learning/hooks';
 import { useEnergy } from '@/features/plus/api';
 import { PolysChip } from '@/features/polys/PolysChip';
@@ -33,6 +26,7 @@ import { sectionsStrings } from '../strings';
 import { AchievementsCarousel } from './AchievementsCarousel';
 import { LanguageRankBadge, sortByStanding, useLanguageRankText } from './LanguageRank';
 import { AppImage } from '@/design-system/components/AppImage';
+import { plusHref } from '@/features/plus/plusLink';
 
 /**
  * Encabezado en una sola fila: marca PolyGo, racha, Polys y Ajustes. Sin título «Perfil» (la pestaña ya
@@ -303,7 +297,7 @@ export function PlusCard() {
     <BrandCard
       glow={!plus}
       highlight
-      onPress={() => router.push('/plus')}
+      onPress={() => router.push(plusHref('profile'))}
       accessibilityLabel={plus ? t.plusActiveA11y : t.plusLearnA11y}
       contentStyle={styles.plus}
     >

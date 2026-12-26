@@ -79,7 +79,25 @@ export function googleIosUrlScheme(clientId: string | undefined): string | null 
   return m ? `com.googleusercontent.apps.${m[1]}` : null;
 }
 
+/**
+ * Forzar A o B en las pruebas (EXPO_PUBLIC_EXPERIMENTS_FORCE, src/features/experiments) es sólo para
+ * los builds de desarrollo y preview: con la variable puesta, cualquier otro perfil no se arma.
+ */
+const FORCE_PROFILES = ['development', 'development-simulator', 'preview'];
+
+export function assertNoForcedExperiments(profile: string | undefined, force: string | undefined) {
+  if (profile && !FORCE_PROFILES.includes(profile) && force?.trim()) {
+    throw new Error(
+      `EXPO_PUBLIC_EXPERIMENTS_FORCE no puede estar en el build «${profile}»: sólo en development y preview.`,
+    );
+  }
+}
+
 export default ({ config }: ConfigContext): ExpoConfig => {
+  assertNoForcedExperiments(
+    process.env.EAS_BUILD_PROFILE,
+    process.env.EXPO_PUBLIC_EXPERIMENTS_FORCE,
+  );
   const appID = process.env.META_APP_ID?.trim();
   const clientToken = process.env.META_CLIENT_TOKEN?.trim();
   const meta = Boolean(appID && clientToken);
@@ -108,10 +126,10 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ...(base.plugins ?? []),
       ...(googleScheme
         ? [
-            [
-              '@react-native-google-signin/google-signin',
-              { iosUrlScheme: googleScheme },
-            ] as [string, Record<string, unknown>],
+            ['@react-native-google-signin/google-signin', { iosUrlScheme: googleScheme }] as [
+              string,
+              Record<string, unknown>,
+            ],
           ]
         : []),
       ...(meta

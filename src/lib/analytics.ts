@@ -36,6 +36,11 @@ export type AnalyticsEvent =
   | 'push_prompt_shown'
   | 'push_prompt_accepted'
   | 'push_prompt_dismissed'
+  // Pantallas de las pruebas A/B (src/features/experiments): se mandan en los dos grupos.
+  | 'streak_start_shown'
+  | 'energy_empty_shown'
+  | 'welcome_reward_viewed'
+  | 'welcome_reward_claimed'
   | 'lesson_started'
   | 'lesson_completed'
   | 'review_started'
@@ -166,6 +171,7 @@ export function identifyUser(userId: string, props?: Props): void {
     const p = ph();
     if (!p) return;
     p.identify(userId, { $set: clean(props) ?? {} });
+    loadAccountFlags(userId);
   } catch {
     // Ídem.
   }
@@ -173,6 +179,8 @@ export function identifyUser(userId: string, props?: Props): void {
 
 /** Al cerrar sesión: lo que pase después ya no se asocia a esa cuenta. */
 export function resetAnalytics(): void {
+  flagsOwner = null;
+  flagsLoading = null;
   try {
     ph()?.reset();
   } catch {
@@ -200,6 +208,8 @@ export function analyticsEnabled(): boolean {
 /** Sólo para tests. */
 export function __resetAnalyticsClient(next?: PostHog | null): void {
   client = next;
+  flagsOwner = null;
+  flagsLoading = null;
 }
 
 /**
@@ -212,4 +222,62 @@ export function flagPayload(key: string): unknown {
   } catch {
     return undefined;
   }
+}
+
+// ---------- pruebas A/B (src/features/experiments) ----------
+
+export type ExperimentVariant = 'control' | 'test';
+
+/** Cuenta para la que se cargaron los flags en esta sesión, y la que se está cargando. */
+let flagsOwner: string | null = null;
+let flagsLoading: string | null = null;
+
+/**
+ * Pide los flags ya con la cuenta identificada. Hasta que llegan, el SDK sigue mostrando los de antes
+ * de registrarse (otro id = otro sorteo): por eso sólo valen cuando accountFlagsReady lo dice.
+ */
+export function loadAccountFlags(userId: string): void {
+  try {
+    const p = ph();
+    if (!p?.reloadFeatureFlagsAsync || flagsOwner === userId || flagsLoading === userId) return;
+    flagsLoading = userId;
+    p.reloadFeatureFlagsAsync()
+      .then((flags) => {
+        if (flagsLoading !== userId) return;
+        flagsLoading = null;
+        if (flags && p.getDistinctId() === userId) flagsOwner = userId;
+      })
+      .catch(() => {
+        if (flagsLoading === userId) flagsLoading = null;
+      });
+  } catch {
+    flagsLoading = null;
+  }
+}
+
+/** ¿Los flags cargados son de esta cuenta? */
+export function accountFlagsReady(userId: string): boolean {
+  return flagsOwner === userId;
+}
+
+function readExperiment(key: string, sendEvent: boolean): ExperimentVariant | null {
+  try {
+    const p = ph();
+    if (!p || p.optedOut) return null;
+    const flag = p.getFeatureFlagResult(key, { sendEvent });
+    if (!flag?.enabled) return null;
+    return flag.variant === 'control' || flag.variant === 'test' ? flag.variant : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Grupo según PostHog, sin contar a la persona. null = prueba apagada, sin cargar o sin analítica. */
+export function peekExperiment(key: string): ExperimentVariant | null {
+  return readExperiment(key, false);
+}
+
+/** Lee el grupo Y avisa a PostHog ($feature_flag_called): desde acá la persona cuenta en la prueba. */
+export function exposeExperiment(key: string): ExperimentVariant | null {
+  return peekExperiment(key) ? readExperiment(key, true) : null;
 }

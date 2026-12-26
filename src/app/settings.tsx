@@ -25,6 +25,8 @@ import { signOut } from '@/features/auth/api';
 import { FormMessage } from '@/features/auth/FormMessage';
 import { BlockedUsersSection } from '@/features/blocks/BlockedUsersSection';
 import { useChangeInterfaceLanguage } from '@/features/courses/hooks';
+import { ExperimentsPanel } from '@/features/experiments/ExperimentsPanel';
+import { forceAllowed } from '@/features/experiments/force';
 import { useEnablePush, usePushPermission } from '@/features/friends/components/PushPromptCard';
 import { useReplayTour } from '@/features/onboarding/tour';
 import { useSetSoundEffects, useSoundEffectsPref } from '@/features/preferences/soundEffects';
@@ -191,6 +193,13 @@ export default function SettingsScreen() {
         ) : null}
         <AdsPrivacyOptionsButton />
       </Section>
+
+      {/* Forzar A o B en las pruebas: sólo en builds de desarrollo y preview. */}
+      {forceAllowed() ? (
+        <Section title="Pruebas A/B">
+          <ExperimentsPanel />
+        </Section>
+      ) : null}
 
       <Section title={t.blocked}>
         <BlockedUsersSection />

@@ -120,7 +120,10 @@ describe('Desafiar (centro de desafíos)', () => {
     mockPlus = false;
     await render(<ChallengeFriendScreen />);
     await fireEvent.press(screen.getByRole('button', { name: /^Crear sala/ }));
-    expect(mockPush).toHaveBeenCalledWith('/plus');
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/plus',
+      params: { source: 'challenge_friend' },
+    });
     expect(mockReplace).not.toHaveBeenCalled();
   });
 

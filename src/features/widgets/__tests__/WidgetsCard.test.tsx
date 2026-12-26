@@ -41,7 +41,10 @@ it('sin Plus: «1 por día» y una sola invitación a Plus (sin selector)', asyn
   await fireEvent.press(
     screen.getByLabelText('Con Plus: una palabra nueva cada hora y eliges cuáles'),
   );
-  expect(mockPush).toHaveBeenCalledWith('/plus');
+  expect(mockPush).toHaveBeenCalledWith({
+    pathname: '/plus',
+    params: { source: 'widgets' },
+  });
 });
 
 it('con Plus: «Cada hora» y el selector de palabras (ya estudiadas, nuevas, para repasar)', async () => {

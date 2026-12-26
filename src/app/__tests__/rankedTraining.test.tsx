@@ -188,7 +188,10 @@ describe('entrenamiento de errores de Ranked', () => {
     expect(screen.getAllByLabelText('Error bloqueado')).toHaveLength(1);
     expect(screen.getByText('1 error con el texto bloqueado: lo ves con Plus')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('ranked-training-plus'));
-    expect(router.push).toHaveBeenCalledWith('/plus');
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/plus',
+      params: { source: 'ranked_training' },
+    });
     expect(screen.getByText('💎 Con Plus, entrenamiento ilimitado')).toBeTruthy();
   });
 
@@ -224,7 +227,10 @@ describe('entrenamiento de errores de Ranked', () => {
     mockClaim.mockRejectedValue(new CoachPatternsError('coach_trial_exhausted'));
     await render(<RankedTrainingRoute />, { wrapper });
     await fireEvent.press(await screen.findByTestId('ranked-training-start'));
-    expect(router.push).toHaveBeenCalledWith('/plus');
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/plus',
+      params: { source: 'ranked_training' },
+    });
     expect(mockFetchTraining).not.toHaveBeenCalled();
     expect(await screen.findByText('Tus errores, uno por uno')).toBeTruthy();
   });

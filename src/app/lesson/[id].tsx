@@ -125,10 +125,10 @@ function LessonScreen() {
     void loadListeningPause();
   }, []);
 
-  // Analítica: lección abierta y terminada.
+  // Analítica: lección empezada (la pantalla «sin energía» no cuenta) y terminada.
   useEffect(() => {
-    track('lesson_started', { lesson_id: id });
-  }, [id]);
+    if (canPlay === true) track('lesson_started', { lesson_id: id });
+  }, [id, canPlay]);
 
   const save = useCallback(
     (attempts: AttemptInput[], graded?: GradedAttemptInput[]) =>
@@ -174,7 +174,7 @@ function LessonScreen() {
   if (content.isPending || canPlay === null || presentation.isPending) {
     return <LoadingState label={t.loading} />;
   }
-  if (!canPlay && energy.view) return <NoEnergyState view={energy.view} />;
+  if (!canPlay && energy.view) return <NoEnergyState view={energy.view} source="lesson" />;
   // Sin presentación registrada (el servidor no respondió o el contenido cambió entre la lectura y el
   // registro) no se juega: la lección sólo se guarda con la corrección del servidor.
   if (content.isError || !content.data || presentation.isError || !presented) {

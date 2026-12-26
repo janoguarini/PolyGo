@@ -22,6 +22,7 @@ import { useCurriculum, useMyWords, useWordPool } from '@/features/learning/hook
 import { usePlus } from '@/features/plus/api';
 import { GoldButton, PLUS_INK } from '@/features/plus/components/GoldButton';
 import { WORD_GROUP_COLORS } from '@/features/plus/components/ProgressRing';
+import { plusHref } from '@/features/plus/plusLink';
 import { topicSummaries, type TopicSummary } from '@/features/plus/topicReview';
 import { useInterfaceLanguage, useStrings } from '@/i18n';
 import { reviewTopicsStrings } from '@/i18n/screens/review';
@@ -151,7 +152,7 @@ export default function ReviewTopicsScreen() {
   // Sin Plus → Plus. Con Plus: un tema empezado se repasa (palabras que ya estudiaste, servidor); uno
   // sin empezar abre una práctica de ese tema con las palabras del banco (nunca manda a Aprender).
   const open = (topic: Topic) => {
-    if (locked) router.push('/plus');
+    if (locked) router.push(plusHref('review_topics'));
     else if (!topic.started)
       router.push({
         pathname: '/review',
@@ -198,7 +199,11 @@ export default function ReviewTopicsScreen() {
       ) : null}
 
       {locked ? (
-        <GoldButton label={t.unlock} sublabel={t.unlockSub} onPress={() => router.push('/plus')} />
+        <GoldButton
+          label={t.unlock}
+          sublabel={t.unlockSub}
+          onPress={() => router.push(plusHref('review_topics'))}
+        />
       ) : null}
 
       {levels.map((level) => (

@@ -27,6 +27,7 @@ yarn-error.*
 /ios
 /android
 .env
+.env.development
 server/.env
 server/dist/
 coverage/

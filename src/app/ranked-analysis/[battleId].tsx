@@ -30,6 +30,7 @@ import { analysisStrings } from '@/features/battle/analysis/strings';
 import { trainingStrings } from '@/features/battle/analysis/trainingStrings';
 import { useRankedMistakesPending } from '@/features/coach/rankedMistakes';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
+import { plusHref } from '@/features/plus/plusLink';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useStrings } from '@/i18n';
 
@@ -168,7 +169,11 @@ function RankedAnalysisScreen() {
           <MistakeCard key={`${m.kind}-${i}`} mistake={m} index={i + 1} />
         ))}
         {analysis.locked.map((kind, i) => (
-          <LockedCard key={`locked-${i}`} kind={kind} onUnlock={() => router.push('/plus')} />
+          <LockedCard
+            key={`locked-${i}`}
+            kind={kind}
+            onUnlock={() => router.push(plusHref('ranked_analysis'))}
+          />
         ))}
         {analysis.locked.length > 0 ? (
           <Card style={styles.upsell}>
@@ -182,7 +187,7 @@ function RankedAnalysisScreen() {
             <Button
               label={t.unlock}
               icon={<Crown color={colors.onPrimary} size={18} />}
-              onPress={() => router.push('/plus')}
+              onPress={() => router.push(plusHref('ranked_analysis'))}
               testID="battle-analysis-plus"
             />
           </Card>

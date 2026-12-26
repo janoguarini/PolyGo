@@ -24,7 +24,7 @@ let mockSegment = '(tabs)';
 jest.mock('expo-router', () => ({ useSegments: () => [mockSegment] }));
 const mockTrack = jest.fn();
 jest.mock('@/lib/analytics', () => ({ track: (...a: unknown[]) => mockTrack(...a) }));
-const mockRegister = jest.fn();
+const mockRegister = jest.fn().mockResolvedValue(undefined);
 jest.mock('@/features/friends/push', () => ({
   registerForPush: (...a: unknown[]) => mockRegister(...a),
 }));
@@ -109,7 +109,10 @@ describe('PushOfferPrompt', () => {
       await jest.advanceTimersByTimeAsync(10);
     });
     expect(mockRequest).toHaveBeenCalledTimes(1);
-    expect(mockTrack).toHaveBeenCalledWith('push_permission', { result: 'granted' });
+    expect(mockTrack).toHaveBeenCalledWith('push_permission', {
+      result: 'granted',
+      source: 'prompt',
+    });
     expect(mockRegister).toHaveBeenCalledWith({ ask: false });
     expect(mockStore.get(ASKED)).toBe('1');
   });

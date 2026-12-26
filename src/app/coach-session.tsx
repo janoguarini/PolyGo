@@ -49,6 +49,7 @@ import { SessionPlayer, type RemoteGrader } from '@/features/learning/components
 import type { PlayerState } from '@/features/learning/player';
 import { uuid } from '@/features/learning/random';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
+import { plusHref } from '@/features/plus/plusLink';
 import { useStrings } from '@/i18n';
 import { coachPatternStrings } from '@/i18n/screens/coachPatterns';
 import { track } from '@/lib/analytics';
@@ -125,7 +126,7 @@ function CoachSessionScreen() {
       await claimCoachPatternSession(sessionId);
     } catch (e) {
       if (e instanceof CoachPatternsError && e.code === 'coach_trial_exhausted') {
-        router.replace('/plus');
+        router.replace(plusHref('coach_session'));
         return;
       }
       setPhase({ kind: 'claim_error' });
