@@ -108,9 +108,9 @@ it('«Agregar curso» abre el selector por idioma de origen: el del teléfono ab
   const en = screen.getByRole('button', { name: 'Idiomas para hablantes de inglés, 7 cursos' });
   expect(es.props.accessibilityState).toMatchObject({ expanded: true });
   expect(en.props.accessibilityState).toMatchObject({ expanded: false });
-  // Portugués e italiano: el inglés para ellos (1 curso); francés: el inglés y los 6 desde francés.
+  // Italiano: el inglés para ellos (1 curso); portugués y francés: el inglés y los 6 desde cada uno.
   for (const [name, count] of [
-    ['portugués', '1 curso'],
+    ['portugués', '7 cursos'],
     ['italiano', '1 curso'],
     ['francés', '7 cursos'],
   ]) {
@@ -217,7 +217,7 @@ it('en inglés: textos, idiomas y etiquetas de accesibilidad en inglés', async 
   expect(sections.map((s) => s.props.accessibilityLabel)).toEqual([
     'For English speakers, 7 courses',
     'For Spanish speakers, 7 courses',
-    'For Portuguese speakers, 1 course',
+    'For Portuguese speakers, 7 courses',
     'For Italian speakers, 1 course',
     'For French speakers, 7 courses',
   ]);

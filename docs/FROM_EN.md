@@ -285,6 +285,13 @@ migración en NEUTRAL_MIGRATIONS (scripts/neutral-patch.ts): las pruebas de las 
 
 ## 7. Cursos para lusófonos: español (es-from-pt)
 
+**2026-12-26: los seis cursos para lusófonos están abiertos** (`status: 'available'` en shared/courses.ts y en
+producción). Se aplicaron las seis publicaciones, `20270322120300_word_rush_es_pt` y
+`20270325120300_ranked_bank_zh_pt` (el banco entero: reemplaza a los de es, fr e it, que no se aplican).
+Rollback: `supabase/rollback/20270322120200_publish_from_pt.down.sql`. Los ven las builds hechas desde ese
+cambio. El corrector necesita la v13 de learning-session (ops/learning-session). Los estados «listo en
+local, oculto» de abajo son históricos.
+
 Estado (2026-12-09): **listo en local**, oculto, nada aplicado en producción. El curso de español de
 siempre (apoyo en inglés) con la capa de apoyo en **portugués de Brasil**: mismo mecanismo que es-fr.
 

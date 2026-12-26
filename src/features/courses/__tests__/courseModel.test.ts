@@ -19,6 +19,16 @@ import { buildCourseList } from '../catalog';
 import { courseForLanguage, type CourseEnrollment, type CourseProfile } from '../level';
 
 const NEW = ['en-from-pt', 'en-from-it', 'en-from-fr'];
+/** Desde portugués: el inglés primero y después los cursos para lusófonos. */
+const FROM_PT = [
+  'en-from-pt',
+  'es-from-pt',
+  'fr-from-pt',
+  'it-from-pt',
+  'zh-from-pt',
+  'de-from-pt',
+  'ja-from-pt',
+];
 
 /** Cambia el `status` de un curso durante una prueba (en producción, public.courses.status). */
 function withStatus<T>(code: string, status: LanguageStatus, run: () => T): T {
@@ -78,6 +88,13 @@ describe('varios cursos por idioma (shared/courses.ts)', () => {
       ['zh-from-fr', 21, false],
       ['ja-from-fr', 22, false],
       ['de-from-fr', 23, false],
+      // Para lusófonos (docs/FROM_EN.md §7), abiertos el 2026-12-26.
+      ['es-from-pt', 24, false],
+      ['fr-from-pt', 25, false],
+      ['it-from-pt', 26, false],
+      ['zh-from-pt', 27, false],
+      ['de-from-pt', 28, false],
+      ['ja-from-pt', 29, false],
     ]);
     for (const c of COURSES.filter((x) => x.isDefault)) {
       const language = LANGUAGES.find((l) => l.code === c.target)!;
@@ -106,7 +123,7 @@ describe('varios cursos por idioma (shared/courses.ts)', () => {
     expect(courseByCode('en-from-pt')!.source).toBe('pt');
     expect(courseByCode('en-from-it')!.source).toBe('it');
     expect(courseByCode('en-from-fr')!.source).toBe('fr');
-    expect(selectableCoursesFor('pt').map((c) => c.code)).toEqual(['en-from-pt']);
+    expect(selectableCoursesFor('pt').map((c) => c.code)).toEqual(FROM_PT);
     expect(selectableCoursesFor('it').map((c) => c.code)).toEqual(['en-from-it']);
     // Desde francés, el inglés primero y después los cursos para francófonos (docs/FROM_EN.md §6).
     expect(selectableCoursesFor('fr').map((c) => c.code)).toEqual([
@@ -124,7 +141,7 @@ describe('varios cursos por idioma (shared/courses.ts)', () => {
 
   it('abrir un curso es cambiar su status: entonces se elige desde su origen', () => {
     withStatus('en-from-pt', 'available', () => {
-      expect(selectableCoursesFor('pt').map((c) => c.code)).toEqual(['en-from-pt']);
+      expect(selectableCoursesFor('pt').map((c) => c.code)).toEqual(FROM_PT);
       expect(selectableCoursesFor('es').map((c) => c.code)).toContain('en-from-es');
     });
     withStatus('en-from-it', 'beta', () => {

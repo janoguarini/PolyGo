@@ -577,8 +577,8 @@ function editDistance(a, b) {
 var apostropheOnly = (a, b) => a !== b && a.replace(/'/g, "") === b.replace(/'/g, "");
 var TEXT_RULES_V1 = { apostropheTypo: false };
 var TEXT_RULES = { apostropheTypo: true, flexible: true, wordTypos: true };
-var isGermanContent = (id) => !!id && /^de[ef]?[.-]/.test(id);
-var isJapaneseContent = (id) => !!id && /^ja[ef]?[.-]/.test(id);
+var isGermanContent = (id) => !!id && /^de[efip]?[.-]/.test(id);
+var isJapaneseContent = (id) => !!id && /^(?:ja[efi]?|jpt)[.-]/.test(id);
 function rulesForContent(rules, id) {
   const { germanSpelling: _g, japanese: _j, ...rest } = rules;
   if (!rules.flexible) return rest;

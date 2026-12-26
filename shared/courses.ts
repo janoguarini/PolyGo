@@ -226,64 +226,64 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Español para lusófonos (docs/FROM_EN.md §7; prefijo esp). Oculto hasta la próxima versión. */
+  /** Español para lusófonos (docs/FROM_EN.md §7; prefijo esp). Abierto el 2026-12-26. */
   {
     code: 'es-from-pt',
     target: 'es',
     source: 'pt',
     isDefault: false,
     position: 24,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Francés para lusófonos (docs/FROM_EN.md §7; prefijo frp). Oculto hasta la próxima versión. */
+  /** Francés para lusófonos (docs/FROM_EN.md §7; prefijo frp). Abierto el 2026-12-26. */
   {
     code: 'fr-from-pt',
     target: 'fr',
     source: 'pt',
     isDefault: false,
     position: 25,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Italiano para lusófonos (docs/FROM_EN.md §7; prefijo itp). Oculto hasta la próxima versión. */
+  /** Italiano para lusófonos (docs/FROM_EN.md §7; prefijo itp). Abierto el 2026-12-26. */
   {
     code: 'it-from-pt',
     target: 'it',
     source: 'pt',
     isDefault: false,
     position: 26,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Chino mandarín para lusófonos (docs/FROM_EN.md §7; prefijo zhp). Oculto hasta la próxima versión. */
+  /** Chino mandarín para lusófonos (docs/FROM_EN.md §7; prefijo zhp). Abierto el 2026-12-26. */
   {
     code: 'zh-from-pt',
     target: 'zh',
     source: 'pt',
     isDefault: false,
     position: 27,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Alemán para lusófonos (docs/FROM_EN.md §7; prefijo dep). Oculto hasta la próxima versión. */
+  /** Alemán para lusófonos (docs/FROM_EN.md §7; prefijo dep). Abierto el 2026-12-26. */
   {
     code: 'de-from-pt',
     target: 'de',
     source: 'pt',
     isDefault: false,
     position: 28,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Japonés para lusófonos (docs/FROM_EN.md §7; prefijo jpt). Oculto hasta la próxima versión. */
+  /** Japonés para lusófonos (docs/FROM_EN.md §7; prefijo jpt). Abierto el 2026-12-26. */
   {
     code: 'ja-from-pt',
     target: 'ja',
     source: 'pt',
     isDefault: false,
     position: 29,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
   /** Español para italohablantes (docs/FROM_EN.md §8; prefijo esi). Oculto hasta la próxima versión. */

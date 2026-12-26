@@ -110,6 +110,13 @@ const PUBLISH_EN_FROM = [
   '20270317120200_publish_zh_from_fr.sql',
   '20270318120200_publish_ja_from_fr.sql',
   '20270319120200_publish_de_from_fr.sql',
+  // Cursos para lusófonos (2026-12-26).
+  '20270322120200_publish_es_from_pt.sql',
+  '20270323120200_publish_fr_from_pt.sql',
+  '20270324120200_publish_it_from_pt.sql',
+  '20270325120200_publish_zh_from_pt.sql',
+  '20270326120200_publish_de_from_pt.sql',
+  '20270327120200_publish_ja_from_pt.sql',
 ];
 
 describe('catálogo', () => {
@@ -128,7 +135,7 @@ describe('catálogo', () => {
     assert.deepEqual(
       rows,
       // Las columnas del espejo; status: el de la base (null = el del idioma) frente al del curso.
-      // Todos, también los ocultos que ya tienen alta en la base (es-from-pt y fr-from-pt hasta la próxima versión).
+      // Todos, también los ocultos que ya tienen alta en la base (los de italohablantes hasta la próxima versión).
       ALL_COURSES.map(({ code, target, source, isDefault, position, status }) => ({
         code,
         target,
@@ -508,7 +515,7 @@ describe('RLS y permisos', () => {
 
   test('el catálogo se lee sin sesión y no se escribe', async () => {
     const { rows } = await as(db, 'anon', null, () => db.query('select code from public.courses'));
-    // Los 35 de shared/courses.ts (23 visibles + es-, fr-, it-, zh-, de- y ja-from-pt y los de italohablantes ocultos): cada carga de supabase/migrations/ agrega el suyo (en esta base,
+    // Los 35 de shared/courses.ts (29 visibles y los 6 de italohablantes, ocultos): cada carga de supabase/migrations/ agrega el suyo (en esta base,
     // sin las publicaciones de supabase/pending/, los nuevos siguen ocultos pero se listan igual).
     assert.equal(rows.length, 35);
     await rejects(

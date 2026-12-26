@@ -254,7 +254,8 @@ describe('registro en otros idiomas de interfaz', () => {
     await fireEvent.press(
       screen.getByRole('button', { name: 'Para quem fala espanhol, 7 cursos' }),
     );
-    await fireEvent.press(screen.getByLabelText('Italiano, A1–B1'));
+    // El italiano también está en la sección de lusófonos (it-from-pt), arriba: el de abajo es it-from-es.
+    await fireEvent.press(screen.getAllByLabelText('Italiano, A1–B1')[1]!);
     await press('Continuar');
     expect(screen.getByLabelText(/^B2, .*EM BREVE/)).toBeTruthy();
     await press('Continuar');
@@ -278,7 +279,7 @@ describe('registro en otros idiomas de interfaz', () => {
     expect(sections.map((x) => x.props.accessibilityLabel)).toEqual([
       'For English speakers, 7 courses',
       'For Spanish speakers, 7 courses',
-      'For Portuguese speakers, 1 course',
+      'For Portuguese speakers, 7 courses',
       'For Italian speakers, 1 course',
       'For French speakers, 7 courses',
     ]);
@@ -325,7 +326,19 @@ describe('registro en otros idiomas de interfaz', () => {
           'ja-from-en',
         ],
       ],
-      ['pt', false, ['en-from-pt']],
+      [
+        'pt',
+        false,
+        [
+          'en-from-pt',
+          'es-from-pt',
+          'fr-from-pt',
+          'it-from-pt',
+          'zh-from-pt',
+          'de-from-pt',
+          'ja-from-pt',
+        ],
+      ],
       ['it', false, ['en-from-it']],
       [
         'fr',
@@ -349,7 +362,7 @@ describe('registro en otros idiomas de interfaz', () => {
       ['fr', false],
     ]);
     // Portugués, italiano y francés: su sección arriba y abierta, con el inglés primero (en
-    // portugués e italiano, el único curso; en francés, seguido de los cursos para francófonos).
+    // italiano, el único curso; en portugués y francés, seguido de los cursos para cada uno).
     for (const [ui, source] of [
       ['pt-BR', 'pt'],
       ['it', 'it'],
@@ -369,7 +382,9 @@ describe('registro en otros idiomas de interfaz', () => {
               'ja-from-fr',
               'de-from-fr',
             ]
-          : [`en-from-${source}`],
+          : source === 'pt'
+            ? ['en-from-pt', 'es-from-pt', 'fr-from-pt', 'it-from-pt', 'zh-from-pt', 'de-from-pt', 'ja-from-pt']
+            : [`en-from-${source}`],
       ]);
       expect(sections.slice(1).map(([s, e]) => [s, e])).toEqual(
         (['es', 'en', 'pt', 'it', 'fr'] as const)

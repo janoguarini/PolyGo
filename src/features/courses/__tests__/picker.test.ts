@@ -38,6 +38,9 @@ const FROM_EN = [
 /** Cursos para francófonos (versión 1.0), después del inglés. */
 const FOR_FR = ['es-from-fr', 'it-from-fr', 'pt-from-fr', 'zh-from-fr', 'ja-from-fr', 'de-from-fr'];
 const FROM_FR = ['en-from-fr', ...FOR_FR];
+/** Cursos para lusófonos (2026-12-26), después del inglés. */
+const FOR_PT = ['es-from-pt', 'fr-from-pt', 'it-from-pt', 'zh-from-pt', 'de-from-pt', 'ja-from-pt'];
+const FROM_PT = ['en-from-pt', ...FOR_PT];
 
 function withStatus<T>(codes: string[], status: LanguageStatus, run: () => T): T {
   const courses = codes.map((c) => courseByCode(c) as CourseDef & { status?: LanguageStatus });
@@ -72,7 +75,7 @@ describe('selector de cursos agrupado por idioma de origen', () => {
     expect(view({ ui: 'es' })).toEqual([
       { source: 'es', expanded: true, codes: FROM_ES },
       { source: 'en', expanded: false, codes: FROM_EN },
-      { source: 'pt', expanded: false, codes: ['en-from-pt'] },
+      { source: 'pt', expanded: false, codes: FROM_PT },
       { source: 'it', expanded: false, codes: ['en-from-it'] },
       { source: 'fr', expanded: false, codes: FROM_FR },
     ]);
@@ -90,7 +93,7 @@ describe('selector de cursos agrupado por idioma de origen', () => {
 
   it('cada interfaz pone su origen arriba y el resto en orden', () => {
     expect(view({ ui: 'pt-BR' }).map((s) => [s.source, s.expanded, s.codes])).toEqual([
-      ['pt', true, ['en-from-pt']],
+      ['pt', true, FROM_PT],
       ['es', false, FROM_ES],
       ['en', false, FROM_EN],
       ['it', false, ['en-from-it']],
@@ -117,8 +120,8 @@ describe('selector de cursos agrupado por idioma de origen', () => {
   });
 
   it('una sección sin cursos no aparece; si es la de la interfaz, se abre la primera que quede', () => {
-    // Sin el inglés para pt / it / fr ni los cursos para francófonos, esas tres secciones quedan vacías.
-    withStatus([...NEW, ...FOR_FR], 'hidden', () => {
+    // Sin el inglés para pt / it / fr ni los cursos para francófonos y lusófonos, esas tres secciones quedan vacías.
+    withStatus([...NEW, ...FOR_FR, ...FOR_PT], 'hidden', () => {
       for (const ui of ['pt-BR', 'it', 'fr'] as const) {
         expect(view({ ui }).map((s) => [s.source, s.expanded])).toEqual([
           ['es', true],
@@ -137,15 +140,15 @@ describe('selector de cursos agrupado por idioma de origen', () => {
         }
       }
     });
-    withStatus(['en-from-pt'], 'soon', () =>
+    withStatus(FROM_PT, 'soon', () =>
       expect(view({ ui: 'pt-BR', isTester: true }).map((s) => s.source)).not.toContain('pt'),
     );
-    withStatus(['en-from-pt'], 'beta', () => {
+    withStatus(FROM_PT, 'beta', () => {
       expect(view({ ui: 'pt-BR' }).map((s) => s.source)).not.toContain('pt');
       expect(view({ ui: 'pt-BR', isTester: true })[0]).toEqual({
         source: 'pt',
         expanded: true,
-        codes: ['en-from-pt'],
+        codes: FROM_PT,
       });
     });
   });
@@ -169,7 +172,7 @@ describe('selector de cursos agrupado por idioma de origen', () => {
       ['ja-from-es', false, false],
       ['es-from-en', true, false],
       ...FROM_EN.slice(1).map((code) => [code, false, false]),
-      ['en-from-pt', false, false],
+      ...FROM_PT.map((code) => [code, false, false]),
       ['en-from-it', false, false],
       ...FROM_FR.map((code) => [code, false, false]),
     ]);
