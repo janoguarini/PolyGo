@@ -31,6 +31,7 @@ export function PlacementResultView({
   result,
   bank,
   status,
+  startLabel,
   onStart,
   onStartFromA1,
   onRetake,
@@ -38,6 +39,8 @@ export function PlacementResultView({
   result: PlacementResult;
   bank: PlacementBank;
   status: SaveStatus;
+  /** Sin él, «Comenzar curso». */
+  startLabel?: string;
   onStart: () => void;
   onStartFromA1: () => void;
   onRetake: () => void;
@@ -120,7 +123,7 @@ export function PlacementResultView({
       <View style={styles.actions}>
         {status !== 'unsupported' ? (
           <Button
-            label={status === 'error' ? t.retry : saving ? t.saving : t.startCourse}
+            label={status === 'error' ? t.retry : saving ? t.saving : (startLabel ?? t.startCourse)}
             size="lg"
             loading={saving}
             disabled={saving}
@@ -146,7 +149,7 @@ const useStyles = themedStyles(() =>
     wrapper: { gap: spacing.lg },
     flex: { flex: 1, gap: spacing.xxs },
     hero: { gap: spacing.sm, overflow: 'hidden' },
-    mascot: { position: 'absolute', right: -spacing.sm, bottom: -spacing.md },
+    mascot: { position: 'absolute', right: spacing.md, top: spacing.md },
     levelBadge: {
       alignSelf: 'flex-start',
       minWidth: 96,

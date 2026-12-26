@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { ChevronLeft } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight, Target } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text as RNText, View, useWindowDimensions } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -14,8 +14,10 @@ import {
 } from '@shared/profile';
 import { courseByCode, courseLanguage, courseLevels } from '@shared/courses';
 import { DEFAULT_LANGUAGE } from '@shared/languages';
+import { maxQuestions } from '@shared/placement';
 
 import {
+  BrandCard,
   Button,
   calmEnter,
   MascotWarmup,
@@ -44,6 +46,9 @@ import { CoursePicker } from '@/features/courses/CoursePicker';
 import { useChooseInterfaceLanguage } from '@/features/courses/hooks';
 import { buildCoursePicker } from '@/features/courses/picker';
 import { signupStrings } from '@/features/onboarding/signup/strings';
+import { PlacementTest } from '@/features/placement/components/PlacementTest';
+import { placementBankFor } from '@/features/placement/session';
+import { placementMinutes } from '@/features/placement/strings';
 import { isUsernameAvailable } from '@/features/profile/api';
 import { useCompleteOnboarding } from '@/features/profile/hooks';
 import { useUsernameCheck } from '@/features/profile/useUsernameCheck';
@@ -72,6 +77,9 @@ import { playSound } from '@/lib/sounds';
  * bienvenida (arranca con el del teléfono). El curso a aprender no viene elegido de antemano: se elige
  * en el selector agrupado por idioma de origen (CoursePicker), con abierta la sección del idioma de la
  * interfaz.
+ *
+ * En el paso del nivel se elige a mano o se hace el test de nivel del curso elegido (el mismo de los
+ * cursos nuevos, docs/PLACEMENT_TEST.md), que ocupa la pantalla y deja puesto el nivel estimado.
  */
 const STEPS = ['welcome', 'language', 'level', 'goal', 'avatar', 'username'] as const;
 type Step = (typeof STEPS)[number];
@@ -123,6 +131,9 @@ export default function OnboardingScreen() {
   // Sin curso preelegido: nadie viene a aprender inglés por defecto.
   const [courseCode, setCourseCode] = useState<string | null>(null);
   const [level, setLevel] = useState<string>('A1');
+  // Test de nivel abierto, y el nivel que dejó (null = elegido a mano).
+  const [testing, setTesting] = useState(false);
+  const [testedLevel, setTestedLevel] = useState<string | null>(null);
   const [goal, setGoal] = useState<DailyGoalMinutes>(10);
   const [username, setUsername] = useState('');
   const [usernameError, setUsernameError] = useState<string | undefined>();
@@ -153,6 +164,9 @@ export default function OnboardingScreen() {
   const levels = chosen ? courseLevels(chosen) : lang.levels;
   const levelOpen = (id: string, available: boolean) => available && levels.includes(id);
   const comingNext = nextStartLevel(level);
+  const bank = chosen ? placementBankFor(chosen) : null;
+  const max = bank ? maxQuestions(bank) : 0;
+  const testBody = t.testBody(max, placementMinutes(max));
   const canContinue = step !== 'language' || chosen !== null;
   const bubble = isWelcome
     ? null
@@ -198,6 +212,10 @@ export default function OnboardingScreen() {
   useEffect(() => {
     track('onboarding_step_viewed', { step, index: stepIndex });
   }, [step, stepIndex]);
+  useEffect(() => {
+    if (testing)
+      track('onboarding_step_viewed', { step: 'level_test', index: STEPS.indexOf('level') });
+  }, [testing]);
 
   const next = async () => {
     if (step === 'username') {
@@ -241,6 +259,7 @@ export default function OnboardingScreen() {
               language: chosen.target,
               course: chosen.code,
               level,
+              level_from_test: testedLevel === level,
               daily_goal_minutes: goal,
               suggested_username: usedSuggestion,
               auto_username: parsed.data === autoName,
@@ -266,6 +285,27 @@ export default function OnboardingScreen() {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     setStepIndex((i) => Math.min(STEPS.length - 1, i + 1));
   };
+
+  // El test ocupa la pantalla; el registro sigue en memoria y retoma donde estaba.
+  if (testing && chosen && bank) {
+    const startAt = (id: string, fromTest: boolean) => {
+      setLevel(id);
+      setTestedLevel(fromTest ? id : null);
+      setTesting(false);
+      setStepIndex(STEPS.indexOf('goal'));
+    };
+    return (
+      <PlacementTest
+        course={chosen}
+        bank={bank}
+        firstCourse
+        startLabel={t.next}
+        onExit={() => setTesting(false)}
+        onStart={(result) => startAt(result.level, true)}
+        onStartFromA1={() => startAt('A1', false)}
+      />
+    );
+  }
 
   return (
     <Screen
@@ -374,13 +414,43 @@ export default function OnboardingScreen() {
             selectedCode={chosen?.code ?? null}
             onPick={(c) => {
               setCourseCode(c.course.code);
-              if (!c.levels.includes(level)) setLevel('A1');
+              // El nivel que dio el test es del curso en que se hizo: no pasa a otro.
+              const otherCourse = testedLevel !== null && c.course.code !== courseCode;
+              if (otherCourse || !c.levels.includes(level)) setLevel('A1');
+              if (otherCourse) setTestedLevel(null);
             }}
           />
         )}
 
         {step === 'level' && (
           <View style={styles.list}>
+            {bank ? (
+              <Animated.View entering={calmEnter()}>
+                <BrandCard
+                  highlight
+                  onPress={() => {
+                    void Haptics.selectionAsync();
+                    setTesting(true);
+                  }}
+                  accessibilityLabel={`${t.testTitle} ${testBody}`}
+                >
+                  <View style={styles.testRow}>
+                    <View style={styles.testIcon}>
+                      <Target color={colors.gold} size={26} />
+                    </View>
+                    <View style={styles.testTexts}>
+                      <Text variant="bodyStrong" color="textStrong">
+                        {t.testTitle}
+                      </Text>
+                      <Text variant="caption" color="text">
+                        {testBody}
+                      </Text>
+                    </View>
+                    <ChevronRight color={colors.textMuted} size={20} />
+                  </View>
+                </BrandCard>
+              </Animated.View>
+            ) : null}
             {START_LEVELS.map((l, i) => {
               const open = levelOpen(l.id, l.available);
               const art = LEVEL_ART[l.id] ?? { emoji: '⭐', accent: '#8B5CF6' };
@@ -392,7 +462,10 @@ export default function OnboardingScreen() {
                     selected={level === l.id}
                     disabled={!open}
                     accent={art.accent}
-                    onPress={() => setLevel(l.id)}
+                    onPress={() => {
+                      setLevel(l.id);
+                      setTestedLevel(null);
+                    }}
                     contentStyle={styles.levelTile}
                   >
                     <View style={[styles.emojiBubble, { backgroundColor: `${art.accent}26` }]}>
@@ -531,6 +604,16 @@ const useStyles = themedStyles(() =>
       alignItems: 'center',
       justifyContent: 'center',
     },
+    testRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    testIcon: {
+      width: 52,
+      height: 52,
+      borderRadius: 26,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: 'rgba(245,197,66,0.14)',
+    },
+    testTexts: { flex: 1, gap: spacing.xxs },
     levelEmoji: { fontSize: 28, lineHeight: 34 },
     levelTexts: { flex: 1, gap: spacing.sm, paddingRight: spacing.xxxl },
     levelHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

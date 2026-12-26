@@ -35,6 +35,9 @@ export const signupStrings = defineStrings({
       C2: 'Casi nativo',
     } as Record<string, string>,
     levelsSoon: (level: string) => `🔒 Los niveles desde ${level} llegan pronto.`,
+    testTitle: '¿No sabes qué nivel tienes?',
+    testBody: (max: number, minutes: number) =>
+      `Haz un test corto y te decimos por dónde empezar. Hasta ${max} preguntas, unos ${minutes} minutos.`,
     goals: { 5: 'Casual', 10: 'Constante', 15: 'Serio', 20: 'Intenso' } as Record<number, string>,
     goalA11y: (minutes: number, label: string) => `${minutes} minutos al día, ${label}`,
     minutes: 'min',
@@ -96,6 +99,9 @@ export const signupStrings = defineStrings({
       C2: 'Almost native',
     } as Record<string, string>,
     levelsSoon: (level: string) => `🔒 Levels from ${level} up are coming soon.`,
+    testTitle: 'Not sure what level you are?',
+    testBody: (max: number, minutes: number) =>
+      `Take a short test and we’ll tell you where to start. Up to ${max} questions, about ${minutes} minutes.`,
     goals: { 5: 'Casual', 10: 'Steady', 15: 'Serious', 20: 'Intense' } as Record<number, string>,
     goalA11y: (minutes: number, label: string) => `${minutes} minutes a day, ${label}`,
     minutes: 'min',
@@ -154,6 +160,9 @@ export const signupStrings = defineStrings({
       C2: 'Quase nativo',
     } as Record<string, string>,
     levelsSoon: (level: string) => `🔒 Os níveis a partir do ${level} chegam em breve.`,
+    testTitle: 'Não sabe qual é o seu nível?',
+    testBody: (max: number, minutes: number) =>
+      `Faça um teste rápido e a gente te diz por onde começar. Até ${max} perguntas, uns ${minutes} minutos.`,
     goals: { 5: 'Casual', 10: 'Constante', 15: 'Sério', 20: 'Intenso' } as Record<number, string>,
     goalA11y: (minutes: number, label: string) => `${minutes} minutos por dia, ${label}`,
     minutes: 'min',
@@ -212,6 +221,9 @@ export const signupStrings = defineStrings({
       C2: 'Quasi madrelingua',
     } as Record<string, string>,
     levelsSoon: (level: string) => `🔒 I livelli ${level} e successivi arriveranno presto.`,
+    testTitle: 'Non sai che livello hai?',
+    testBody: (max: number, minutes: number) =>
+      `Fai un breve test e ti diciamo da dove iniziare. Fino a ${max} domande, circa ${minutes} minuti.`,
     goals: { 5: 'Relax', 10: 'Costante', 15: 'Serio', 20: 'Intenso' } as Record<number, string>,
     goalA11y: (minutes: number, label: string) => `${minutes} minuti al giorno, ${label}`,
     minutes: 'min',
@@ -270,6 +282,9 @@ export const signupStrings = defineStrings({
       C2: 'Presque natif',
     } as Record<string, string>,
     levelsSoon: (level: string) => `🔒 Les niveaux à partir de ${level} arrivent bientôt.`,
+    testTitle: 'Tu ne connais pas ton niveau ?',
+    testBody: (max: number, minutes: number) =>
+      `Passe un petit test et on te dit par où commencer. Jusqu’à ${max} questions, environ ${minutes} minutes.`,
     goals: { 5: 'Tranquille', 10: 'Régulier', 15: 'Sérieux', 20: 'Intense' } as Record<
       number,
       string

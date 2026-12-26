@@ -25,6 +25,15 @@ Estado (2026-11-22): **hecho en local, sin aplicar**. Plan general:
 - Sin el modelo de cursos aplicado (producción hoy), el test aparece como «llega con la próxima
   actualización» y «desde A1» usa el cambio de curso de la Fase 3.
 
+### En el registro (2026-12-26)
+
+El paso «¿Cuánto sabes ya?» de `src/app/onboarding.tsx` ofrece el mismo test arriba de los niveles
+(«¿No sabes qué nivel tienes?»), con el banco del curso elegido. El nivel estimado queda como nivel
+inicial y el registro sigue en el objetivo diario. No se guarda el detalle del test (aciertos,
+versión): el perfil se crea con `complete_onboarding`, que sólo recibe el nivel; en PostHog,
+`onboarding_completed.level_from_test` y el paso `level_test`. La pantalla es
+`src/features/placement/components/PlacementTest.tsx`, compartida con `/placement/[code]`.
+
 ## Banco de preguntas (`content/placement/`)
 
 - **No hay preguntas escritas para el test.** Cada pregunta es un ejercicio de una lección escrita de

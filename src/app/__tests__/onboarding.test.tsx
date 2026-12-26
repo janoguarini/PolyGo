@@ -1,5 +1,10 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Alert, BackHandler } from 'react-native';
 
+import { courseByCode } from '@shared/courses';
+import { currentItem, replayPlacement } from '@shared/placement';
+
+import { placementBankFor } from '@/features/placement/session';
 import { __setInterfaceLanguageForTests } from '@/i18n';
 
 import OnboardingScreen, { onboardingCourses } from '../onboarding';
@@ -23,6 +28,14 @@ jest.mock('react-native-safe-area-context', () => {
   };
 });
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
+jest.mock('@/features/learning/speech', () => ({
+  speak: jest.fn(),
+  stopSpeaking: jest.fn(),
+  speakDialogue: jest.fn(() => jest.fn()),
+  spokenText: (text: string) => text,
+  prefetchSpeech: jest.fn(),
+  useSpeechLanguage: jest.fn(),
+}));
 jest.mock('@/features/profile/api', () => ({
   isUsernameAvailable: (name: string) => mockAvailable(name),
 }));
@@ -427,5 +440,134 @@ describe('registro en otros idiomas de interfaz', () => {
     expect(screen.getByLabelText(/^A2, /).props.accessibilityState?.disabled).toBeFalsy();
     expect(screen.getByLabelText(/^B1, /).props.accessibilityState?.disabled).toBeFalsy();
     expect(screen.getByLabelText(/^B2, /).props.accessibilityState?.disabled).toBe(true);
+  });
+});
+
+describe('test de nivel en el registro', () => {
+  const bank = placementBankFor(courseByCode('it-from-es')!)!;
+  let given: boolean[] = [];
+
+  beforeEach(() => {
+    given = [];
+  });
+
+  /** Responde como un usuario la pregunta en pantalla (bien o mal) y sigue. */
+  async function answer(correct: boolean) {
+    const e = currentItem(replayPlacement(bank, given))!.exercise;
+    const p = e.payload;
+    if (p.type === 'order_words') {
+      const target = e.answer.replace(/[.?!]$/, '').split(' ');
+      for (const token of correct ? target : [...target].reverse()) {
+        const free = screen
+          .getAllByRole('button', { name: token })
+          .filter((b) => !b.props.accessibilityState?.disabled)
+          .at(-1);
+        await fireEvent.press(free!);
+      }
+    } else if (p.type === 'short_answer') {
+      await fireEvent.changeText(
+        screen.getByPlaceholderText('Escribe aquí…'),
+        correct ? e.answer : 'zzz qqq',
+      );
+    } else if ('options' in p) {
+      const option = correct ? e.answer : p.options.find((x) => x !== e.answer)!;
+      await fireEvent.press(screen.getByRole('radio', { name: option }));
+    }
+    await press('Comprobar');
+    given = [...given, correct];
+    await press(replayPlacement(bank, given).finished ? 'Ver mi resultado' : 'Siguiente');
+  }
+
+  async function openTest() {
+    await render(<OnboardingScreen />);
+    await press('¡Empecemos! 🚀');
+    await fireEvent.press(screen.getByLabelText('Italiano, A1–B1'));
+    await press('Continuar');
+    await fireEvent.press(screen.getByLabelText(/^¿No sabes qué nivel tienes\?/));
+  }
+
+  /** Domina A1 y pierde la primera banda de A2: resultado A2. */
+  async function reachA2() {
+    await press('Empezar el desafío');
+    for (const correct of [true, true, true, true, false, false]) await answer(correct);
+    expect(screen.getByLabelText('Tu nivel estimado es A2, Básico')).toBeTruthy();
+  }
+
+  it('la opción aparece junto a los niveles, con su duración real', async () => {
+    await render(<OnboardingScreen />);
+    await press('¡Empecemos! 🚀');
+    await fireEvent.press(screen.getByLabelText('Italiano, A1–B1'));
+    await press('Continuar');
+    expect(screen.getByText('¿No sabes qué nivel tienes?')).toBeTruthy();
+    expect(screen.getByText(/Hasta 18 preguntas/)).toBeTruthy();
+    expect(screen.getByLabelText('A1, Desde cero')).toBeTruthy();
+    expect(screen.getByLabelText(/^C1, /)).toBeTruthy();
+  });
+
+  it('el nivel estimado queda puesto, sigue en el objetivo y se registra con él', async () => {
+    await openTest();
+    expect(screen.queryByText(/otros cursos/)).toBeNull();
+    await reachA2();
+    await press('Continuar');
+    expect(screen.getByText('¿Cuánto vas a entrenar por día?')).toBeTruthy();
+    // Volver muestra el A2 elegido.
+    await fireEvent.press(screen.getByLabelText('Paso anterior'));
+    expect(screen.getByLabelText('A2, Sé lo básico').props.accessibilityState).toMatchObject({
+      selected: true,
+    });
+    for (let i = 0; i < 3; i++) await press('Continuar');
+    await fireEvent.changeText(screen.getByLabelText('Nombre de jugador'), 'nivelado');
+    await act(async () => {
+      await press('¡Empezar a jugar! 🎮');
+    });
+    expect(mockMutate).toHaveBeenCalledWith(
+      expect.objectContaining({ targetLanguage: 'it', startLevel: 'A2' }),
+      expect.anything(),
+    );
+  });
+
+  it('«Prefiero empezar desde A1» sigue el registro en A1', async () => {
+    await openTest();
+    await reachA2();
+    await press('Prefiero empezar desde A1');
+    await fireEvent.press(screen.getByLabelText('Paso anterior'));
+    expect(screen.getByLabelText('A1, Desde cero').props.accessibilityState).toMatchObject({
+      selected: true,
+    });
+  });
+
+  it('el nivel del test no pasa a otro curso', async () => {
+    await openTest();
+    await reachA2();
+    await press('Continuar');
+    await fireEvent.press(screen.getByLabelText('Paso anterior'));
+    await fireEvent.press(screen.getByLabelText('Paso anterior'));
+    await fireEvent.press(screen.getByLabelText('Francés, A1–B1'));
+    await press('Continuar');
+    expect(screen.getByLabelText('A1, Desde cero').props.accessibilityState).toMatchObject({
+      selected: true,
+    });
+  });
+
+  it('salir vuelve a los niveles, y «atrás» de Android pide confirmación en vez de cerrar la app', async () => {
+    const back = jest.spyOn(BackHandler, 'addEventListener');
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+    await openTest();
+    await press('Empezar el desafío');
+    const handler = back.mock.calls
+      .filter(([e]) => e === 'hardwareBackPress')
+      .at(-1)![1] as () => boolean;
+    let handled = false;
+    await act(async () => {
+      handled = handler();
+    });
+    expect(handled).toBe(true);
+    expect(alert).toHaveBeenCalledWith('¿Salir del test?', expect.any(String), expect.any(Array));
+    const buttons = alert.mock.calls[0]![2] as { text: string; onPress?: () => void }[];
+    await act(async () => buttons.find((b) => b.text === 'Salir')!.onPress!());
+    expect(screen.getByText('¿Cuánto sabes ya?')).toBeTruthy();
+    expect(mockMutate).not.toHaveBeenCalled();
+    back.mockRestore();
+    alert.mockRestore();
   });
 });
