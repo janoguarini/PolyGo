@@ -18,7 +18,6 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
-import { TourTarget } from '@/features/onboarding/tourTargets';
 import { SpeakButton } from '@/features/learning/components/SpeakButton';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useCoachStatus } from '@/features/coach/api';
@@ -184,27 +183,24 @@ export default function PracticeScreen() {
           {t.training}
         </Text>
       </View>
-      {/* El tour de bienvenida señala acá el paso «repasar lo que aprendiste». */}
-      <TourTarget id="practice-today">
-        <View style={styles.grid}>
-          {/* Primero lo gratis, después lo de Plus. */}
-          <TrainingTile
-            icon={<Zap color={colors.primarySoft} size={30} />}
-            title={t.freePractice}
-            subtitle={t.freePracticeSub}
-            // Siempre se puede: sin lecciones hechas, practica las palabras de la unidad en la que está.
-            onPress={() => router.push({ pathname: '/review', params: { mode: 'practice' } })}
-          />
-          <TrainingTile
-            icon={<Layers color={colors.primarySoft} size={30} />}
-            title={t.topicReview}
-            subtitle={t.topicReviewSub}
-            badge={plus === true ? undefined : <PlusCrownPill label={t.plus} a11y={t.plusA11y} />}
-            // Lo ven todos, aunque no hayan hecho nada: sin Plus, la pantalla muestra sus temas con candado y lleva a Plus.
-            onPress={() => router.push('/review-topics')}
-          />
-        </View>
-      </TourTarget>
+      <View style={styles.grid}>
+        {/* Primero lo gratis, después lo de Plus. */}
+        <TrainingTile
+          icon={<Zap color={colors.primarySoft} size={30} />}
+          title={t.freePractice}
+          subtitle={t.freePracticeSub}
+          // Siempre se puede: sin lecciones hechas, practica las palabras de la unidad en la que está.
+          onPress={() => router.push({ pathname: '/review', params: { mode: 'practice' } })}
+        />
+        <TrainingTile
+          icon={<Layers color={colors.primarySoft} size={30} />}
+          title={t.topicReview}
+          subtitle={t.topicReviewSub}
+          badge={plus === true ? undefined : <PlusCrownPill label={t.plus} a11y={t.plusA11y} />}
+          // Lo ven todos, aunque no hayan hecho nada: sin Plus, la pantalla muestra sus temas con candado y lleva a Plus.
+          onPress={() => router.push('/review-topics')}
+        />
+      </View>
 
       <WidgetsCard />
     </Screen>

@@ -400,9 +400,9 @@ describe('la identidad es la misma en toda la experiencia', () => {
     expect(
       playerLook({ username: 'Fede Martínez', avatarId: 'dog-red', frameId: null, isBot: false }),
     ).toEqual({ avatarId: 'dog-red', frameId: null, backgroundId: null });
-    // Un bot viejo (nombre fuera del catálogo) queda como venía, sin fondo.
+    // Un bot viejo (nombre fuera del catálogo) no muestra su zorro viejo: ya no existe en la app.
     expect(playerLook({ username: 'Kiko', avatarId: 'flame', isBot: true })).toEqual({
-      avatarId: 'flame',
+      avatarId: 'skin-ninja',
       frameId: undefined,
       backgroundId: null,
     });

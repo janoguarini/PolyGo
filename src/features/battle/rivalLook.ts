@@ -32,5 +32,9 @@ export function playerLook(
       backgroundId: identity.backgroundId,
     };
   }
+  // Bots de antes del catálogo (historial viejo): traen un zorro que ya no existe en la app.
+  if (player?.isBot && !player.avatarId?.startsWith('skin-')) {
+    return { avatarId: 'skin-ninja', frameId: player.frameId, backgroundId: null };
+  }
   return { avatarId: player?.avatarId, frameId: player?.frameId, backgroundId: null };
 }

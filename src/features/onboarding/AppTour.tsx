@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
-import { router, type Href } from 'expo-router';
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type ComponentRef } from 'react';
 import {
+  BackHandler,
   Pressable,
   StyleSheet,
   View,
@@ -12,47 +12,11 @@ import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
-import {
-  Button,
-  Mascot,
-  Text,
-  colors,
-  radii,
-  spacing,
-  type MascotPose,
-  themedStyles,
-} from '@/design-system';
+import { Button, Mascot, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
 
 import { tourStrings } from './strings';
-import {
-  measureInWindow,
-  measureTourTarget,
-  type TourRect,
-  type TourTargetId,
-} from './tourTargets';
-
-type StepKey = 'intro' | 'lesson' | 'stats' | 'review' | 'ranked' | 'done';
-
-interface TourStep {
-  key: StepKey;
-  route: Href;
-  /** Elemento que se ilumina y al que apunta el zorro. Sin él, el paso va centrado. */
-  target?: TourTargetId;
-  /** Recorte circular (nodos redondos) en vez de rectángulo redondeado. */
-  round?: boolean;
-  /** Pose de los pasos centrados (los que tienen destino eligen la que apunta). */
-  pose?: MascotPose;
-}
-
-const STEPS: TourStep[] = [
-  { key: 'intro', route: '/', pose: 'wave' },
-  { key: 'lesson', route: '/', target: 'learn-lesson', round: true },
-  { key: 'stats', route: '/', target: 'learn-stats' },
-  { key: 'review', route: '/practice', target: 'practice-today' },
-  { key: 'ranked', route: '/ranked', target: 'ranked-play' },
-  { key: 'done', route: '/', pose: 'wave' },
-];
+import { measureInWindow, measureTourTarget, type TourRect } from './tourTargets';
 
 /** Alto aproximado de la barra de pestañas (sin la safe area). */
 const TAB_BAR = 56;
@@ -76,9 +40,9 @@ const BUBBLE_DEFAULT_H = 200;
 /** Aire entre el zorro y la caja apilada: la caja nunca le tapa la cabeza. */
 const STACK_GAP = 4;
 const DIM = 'rgba(7, 6, 15, 0.74)';
-/** Único efecto: un fundido corto al cambiar de paso (liviano incluso en teléfonos viejos). */
+/** Único efecto: un fundido corto al aparecer (liviano incluso en teléfonos viejos). */
 const FADE_MS = 160;
-/** Intentos de medir el destino (cada ~120 ms) antes de mostrar el paso centrado. */
+/** Intentos de medir el destino (cada ~120 ms) antes de mostrar el cartel centrado. */
 const MAX_TRIES = 20;
 /** Cada cuánto se vuelve a medir el destino ya mostrado (por si la pantalla termina de cargar y se mueve). */
 const WATCH_MS = 350;
@@ -194,19 +158,19 @@ export function tourLayout({
 }
 
 /**
- * Tutorial sobre las pantallas reales. Oscurece la app y recorta un foco sobre el elemento de cada
- * paso; el zorro se para al lado y lo señala con el dedo. Sin animaciones continuas (sólo un fundido
- * corto al cambiar de paso): fluido también en teléfonos viejos. Tocar el
- * elemento iluminado también avanza. Bloquea el resto de los toques mientras está abierto.
+ * Lo único que se explica después de la partida de prueba: para qué sirve el camino de lecciones.
+ * Oscurece la app y recorta un foco sobre la lección actual; el zorro la señala con el dedo. Tocar la
+ * lección iluminada también la abre. Bloquea el resto de los toques mientras está abierto.
  */
 export function AppTour({
-  onFinish,
-  navigate = (route) => router.navigate(route),
+  onLesson,
+  onRanked,
+  onExit,
 }: {
-  /** finished: llegó al último paso; false: lo saltó (para la analítica: el regalo es el mismo). */
-  onFinish: (finished: boolean) => void;
-  /** Para mostrar el tutorial sin navegar (vista previa). */
-  navigate?: (route: Href) => void;
+  onLesson: () => void;
+  onRanked: () => void;
+  /** Salir sin hacer nada: queda en el inicio. También «atrás» de Android. */
+  onExit: () => void;
 }) {
   const styles = useStyles();
   const t = useStrings(tourStrings);
@@ -217,22 +181,28 @@ export function AppTour({
   const { width, height } = box;
   const reduceMotion = useReducedMotion();
   const overlayRef = useRef<ComponentRef<typeof View>>(null);
-  const [index, setIndex] = useState(0);
-  // Destino medido para un paso (rect null: no apareció y el paso va centrado).
-  const [measured, setMeasured] = useState<{ index: number; rect: TourRect | null } | null>(null);
+  // Lección medida (rect null: no apareció y el cartel va centrado); null mientras se busca.
+  const [measured, setMeasured] = useState<{ rect: TourRect | null } | null>(null);
   const [bubbleHeight, setBubbleHeight] = useState(BUBBLE_DEFAULT_H);
-  const step = STEPS[index]!;
-  const isLast = index === STEPS.length - 1;
-  // Los pasos sin destino se muestran enseguida; los demás, cuando el destino quedó quieto.
-  const ready = !step.target || measured?.index === index;
-  const rect = step.target && measured?.index === index ? measured.rect : null;
+  const ready = measured !== null;
+  // Fuera de la vista (camino corrido) no se puede señalar: el cartel va centrado.
+  const found = measured?.rect ?? null;
+  const rect =
+    found && found.y >= insets.top && found.y + found.height <= height - insets.bottom - TAB_BAR
+      ? found
+      : null;
 
-  // Navega y busca el destino hasta que esté quieto (la pestaña se monta y el camino se desliza).
+  const onBack = useEffectEvent(onExit);
   useEffect(() => {
-    navigate(step.route);
-    const target = step.target;
-    if (!target) return;
-    const stepIndex = index;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      onBack();
+      return true;
+    });
+    return () => sub.remove();
+  }, []);
+
+  // Busca la lección hasta que esté quieta (la pantalla carga y el camino se desliza).
+  useEffect(() => {
     const measureOverlay = () => measureInWindow(overlayRef.current);
     let cancelled = false;
     let last: TourRect | null = null;
@@ -240,7 +210,10 @@ export function AppTour({
     const tick = async () => {
       if (cancelled) return;
       tries += 1;
-      const [found, origin] = await Promise.all([measureTourTarget(target), measureOverlay()]);
+      const [found, origin] = await Promise.all([
+        measureTourTarget('learn-lesson'),
+        measureOverlay(),
+      ]);
       if (cancelled) return;
       const local = found
         ? { ...found, x: found.x - (origin?.x ?? 0), y: found.y - (origin?.y ?? 0) }
@@ -252,10 +225,10 @@ export function AppTour({
         Math.abs(local.y - last.y) < 1 &&
         Math.abs(local.height - last.height) < 1;
       if (stable || tries >= MAX_TRIES) {
-        // Si no apareció (pantalla sin ese elemento), el paso se muestra centrado.
-        setMeasured({ index: stepIndex, rect: local });
+        // Si no apareció, el cartel se muestra centrado.
+        setMeasured({ rect: local });
         // Después de mostrarse sigue mirando: si la pantalla termina de cargar y el destino se mueve
-        // o cambia de tamaño (p. ej. Ranked cuando llegan los datos del jugador), el foco lo sigue.
+        // el foco lo sigue.
         if (local) setTimeout(() => void watch(local), WATCH_MS);
         return;
       }
@@ -264,7 +237,10 @@ export function AppTour({
     };
     const watch = async (shown: TourRect) => {
       if (cancelled) return;
-      const [found, origin] = await Promise.all([measureTourTarget(target), measureOverlay()]);
+      const [found, origin] = await Promise.all([
+        measureTourTarget('learn-lesson'),
+        measureOverlay(),
+      ]);
       if (cancelled) return;
       let next = shown;
       if (found) {
@@ -275,7 +251,7 @@ export function AppTour({
           Math.abs(local.width - shown.width) >= 1 ||
           Math.abs(local.height - shown.height) >= 1;
         if (moved) {
-          setMeasured({ index: stepIndex, rect: local });
+          setMeasured({ rect: local });
           next = local;
         }
       }
@@ -286,15 +262,14 @@ export function AppTour({
       cancelled = true;
       clearTimeout(first);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index]);
+  }, []);
 
-  // Recorte del paso (en coordenadas del overlay); sin destino, todo oscuro.
+  // Recorte de la lección, redondo (en coordenadas del overlay); si no apareció, todo oscuro.
   const hole = rect
     ? (() => {
         const w = rect.width + HOLE_PAD * 2;
         const h = rect.height + HOLE_PAD * 2;
-        const r = step.round ? Math.min(w, h) / 2 : Math.min(radii.xl + HOLE_PAD, w / 2, h / 2);
+        const r = Math.min(w, h) / 2;
         return { x: rect.x - HOLE_PAD, y: rect.y - HOLE_PAD, w, h, r };
       })()
     : null;
@@ -309,7 +284,7 @@ export function AppTour({
   const fade = reduceMotion ? undefined : FadeIn.duration(FADE_MS);
 
   const layout = tourLayout({
-    rect: ready ? rect : null,
+    rect,
     width,
     height,
     insetTop: insets.top,
@@ -317,12 +292,10 @@ export function AppTour({
     bubbleHeight,
   });
 
-  const next = () => {
+  const openLesson = () => {
     void Haptics.selectionAsync();
-    if (isLast) onFinish(true);
-    else setIndex((i) => i + 1);
+    onLesson();
   };
-  const copy = t[step.key];
   const onBubbleLayout = (e: LayoutChangeEvent) => {
     const h = Math.round(e.nativeEvent.layout.height);
     if (Math.abs(h - bubbleHeight) > 2) setBubbleHeight(h);
@@ -330,39 +303,18 @@ export function AppTour({
 
   const bubble = (
     <View style={styles.bubbleInner}>
-      <View style={styles.progressRow} accessibilityLabel={t.stepA11y(index + 1, STEPS.length)}>
-        <Text variant="overline" color="primarySoft">
-          {t.step(index + 1, STEPS.length)}
-        </Text>
-        <View style={styles.dots}>
-          {STEPS.map((s, i) => (
-            <View
-              key={s.key}
-              style={[styles.dot, i === index && styles.dotActive, i < index && styles.dotDone]}
-            />
-          ))}
-        </View>
-      </View>
       <Text variant="heading" color="textStrong">
-        {copy.title}
+        {t.title}
       </Text>
-      <Text color="text">{copy.body}</Text>
+      <Text color="text">{t.body}</Text>
       <View style={styles.actions}>
-        {isLast ? null : (
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => onFinish(false)}
-            hitSlop={12}
-            style={styles.skip}
-          >
-            <Text variant="caption" color="textMuted">
-              {t.skip}
-            </Text>
-          </Pressable>
-        )}
-        <View style={styles.flex}>
-          <Button label={isLast ? t.finish : index === 0 ? t.start : t.next} onPress={next} />
-        </View>
+        <Button label={t.lesson} onPress={openLesson} />
+        <Button label={t.ranked} variant="ghost" onPress={onRanked} />
+        <Pressable accessibilityRole="button" onPress={onExit} hitSlop={6} style={styles.exit}>
+          <Text variant="caption" color="textMuted">
+            {t.exit}
+          </Text>
+        </Pressable>
       </View>
     </View>
   );
@@ -382,26 +334,25 @@ export function AppTour({
         <Path d={dimPath} fill={DIM} fillRule="evenodd" />
       </Svg>
 
-      {/* Borde del elemento iluminado; tocarlo avanza. */}
+      {/* Borde del elemento iluminado; tocarlo abre la lección. */}
       {hole && layout.kind === 'anchored' ? (
         <Pressable
           style={[
             styles.ring,
             { left: hole.x, top: hole.y, width: hole.w, height: hole.h, borderRadius: hole.r },
           ]}
-          onPress={next}
+          onPress={openLesson}
           accessibilityRole="button"
-          accessibilityLabel={copy.title}
+          accessibilityLabel={t.lesson}
         />
       ) : null}
 
       {!ready ? null : layout.kind === 'center' ? (
         <View style={styles.center} pointerEvents="box-none">
-          <Animated.View key={`fox-${index}`} entering={fade}>
-            <Mascot pose={step.pose ?? 'wave'} height={FOX_H + 30} />
+          <Animated.View entering={fade}>
+            <Mascot pose="wave" height={FOX_H + 30} />
           </Animated.View>
           <Animated.View
-            key={`bubble-${index}`}
             entering={fade}
             style={[styles.bubble, styles.centerBubble]}
             accessibilityLiveRegion="polite"
@@ -412,7 +363,6 @@ export function AppTour({
       ) : (
         <>
           <Animated.View
-            key={`fox-${index}`}
             entering={fade}
             style={[
               styles.fox,
@@ -428,7 +378,6 @@ export function AppTour({
             <Mascot pose={layout.pose} height={layout.fox.height} />
           </Animated.View>
           <Animated.View
-            key={`bubble-${index}`}
             entering={fade}
             onLayout={onBubbleLayout}
             style={[
@@ -478,11 +427,6 @@ const useStyles = themedStyles(() =>
     centerBubble: { alignSelf: 'stretch', maxWidth: 480, marginTop: -spacing.md },
     anchoredBubble: { position: 'absolute' },
     bubbleInner: { gap: spacing.xs },
-    progressRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    dots: { flexDirection: 'row', gap: 5 },
-    dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.surfaceHighlight },
-    dotDone: { backgroundColor: colors.primarySoft },
-    dotActive: { width: 16, backgroundColor: colors.primaryBright },
     // Piquito de la caja hacia el zorro.
     tail: {
       position: 'absolute',
@@ -495,8 +439,7 @@ const useStyles = themedStyles(() =>
     },
     tailLeft: { left: -9, borderLeftWidth: 2, borderBottomWidth: 2 },
     tailRight: { right: -9, borderRightWidth: 2, borderTopWidth: 2 },
-    actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.sm },
-    skip: { paddingHorizontal: spacing.xs },
-    flex: { flex: 1 },
+    actions: { gap: spacing.xs, marginTop: spacing.sm },
+    exit: { minHeight: 36, alignItems: 'center', justifyContent: 'center' },
   }),
 );

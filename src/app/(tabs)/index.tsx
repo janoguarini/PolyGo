@@ -40,6 +40,7 @@ import {
   useNow,
 } from '@/features/learning/components/StreakRiskBanner';
 import { useCurriculum, useLearningSummary } from '@/features/learning/hooks';
+import { pathLevel } from '@/features/learning/curriculum';
 import { WarmLesson } from '@/features/learning/lessonWarmup';
 import { daysLabel } from '@/features/learning/streak';
 import { flameTier } from '@/features/learning/streakLevels';
@@ -53,7 +54,6 @@ import { useTabPressScroll } from '@/lib/useTabPressScroll';
 import { LevelCompleteShare } from '@/features/share/LevelCompleteShare';
 import { StreakWidgetPrompt } from '@/features/widgets/StreakWidgetPrompt';
 import { CourseMenu } from '@/features/courses/CourseMenu';
-import { TourTarget } from '@/features/onboarding/tourTargets';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useStrings } from '@/i18n';
@@ -142,15 +142,8 @@ export default function HomeScreen() {
   const { profile } = me.data;
   // Sin selector de nivel: el camino es el primer nivel sin terminar desde el que empezaste.
   const allUnits = curriculum.data.units;
-  const levels = [...new Set(allUnits.map((u) => u.level))];
   const startLevel = courseLevel ?? profile.start_level;
-  const reachable = levels.slice(Math.max(0, levels.indexOf(startLevel)));
-  const level =
-    reachable.find((l) =>
-      allUnits.some((u) => u.level === l && u.completedCount < u.lessons.length),
-    ) ??
-    reachable[reachable.length - 1] ??
-    'A1';
+  const { level, levels, reachable } = pathLevel(allUnits, startLevel);
   const units = allUnits.filter((u) => u.level === level);
   const following = nextStartLevel(level);
   const nextLevel = following ? { id: following.id, ready: levels.includes(following.id) } : null;
@@ -188,7 +181,7 @@ export default function HomeScreen() {
           {/* Curso que estudias: al tocarlo sale un globo con tus cursos; su «+» abre «Tus cursos». */}
           <CourseMenu language={language} />
         </View>
-        <TourTarget id="learn-stats" style={styles.stats}>
+        <View style={styles.stats}>
           <EnergyButton />
           <PolysChip />
           {/* Tocar la racha abre su calendario (sólo lectura: no cambia la racha). */}
@@ -229,7 +222,7 @@ export default function HomeScreen() {
               </View>
             ) : null}
           </Pressable>
-        </TourTarget>
+        </View>
       </View>
       <StreakCalendar
         visible={calendarOpen}

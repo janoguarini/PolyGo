@@ -128,3 +128,20 @@ export function withStatusCached(units: UnitSummary[], progress: LessonProgress[
   }
   return result;
 }
+
+/**
+ * Nivel que muestra el camino: el primero sin terminar desde el que empezaste (sin selector de nivel).
+ */
+export function pathLevel(units: readonly UnitWithStatus[], startLevel: string) {
+  const levels = [...new Set(units.map((u) => u.level))];
+  const reachable = levels.slice(
+    Math.max(0, levels.indexOf(startLevel as (typeof levels)[number])),
+  );
+  const level =
+    reachable.find((l) =>
+      units.some((u) => u.level === l && u.completedCount < u.lessons.length),
+    ) ??
+    reachable[reachable.length - 1] ??
+    'A1';
+  return { level, levels, reachable };
+}

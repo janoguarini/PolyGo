@@ -41,12 +41,15 @@ export function ArcadeLobby({
   now,
   onReady,
   myLook,
+  rivalLook,
 }: {
   state: BattleState;
   now: number;
   onReady: () => void;
   /** Avatar, marco y fondo de tu perfil, para que tu tarjeta tenga el mismo formato que la del rival. */
   myLook?: MyLook;
+  /** Fondo del rival cuando no sale del catálogo de bots (la partida de prueba del tutorial). */
+  rivalLook?: MyLook;
 }) {
   const t = useStrings(battleScreenStrings);
   const a = useStrings(arcadeStrings);
@@ -88,7 +91,12 @@ export function ArcadeLobby({
           <View style={styles.versusStack}>
             <PlayerBanner player={me} name={t.you} override={myLook} />
             {counter}
-            <PlayerBanner player={opponent} name={opponent.username ?? '…'} seed={state.battleId} />
+            <PlayerBanner
+              player={opponent}
+              name={opponent.username ?? '…'}
+              override={rivalLook}
+              seed={state.battleId}
+            />
           </View>
         ) : (
           counter

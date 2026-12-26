@@ -1,5 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import { useLanguageStartLevel } from '@/features/courses/hooks';
+import { pathLevel } from '@/features/learning/curriculum';
+import { useCurriculum } from '@/features/learning/hooks';
 import { profileKeys, useMyProfile } from '@/features/profile/hooks';
 import type { MyProfile } from '@/features/profile/api';
 import { polysKeys, type PolysState } from '@/features/polys/api';
@@ -7,7 +10,7 @@ import { track } from '@/lib/analytics';
 import { requireSupabase } from '@/lib/supabase';
 
 /**
- * Tutorial guiado sobre las pantallas reales. Es por cuenta: está pendiente mientras
+ * Tutorial: una partida de prueba contra un bot y un cartel sobre el camino (Tutorial.tsx). Es por cuenta: está pendiente mientras
  * profiles.tutorial_completed_at sea nulo (las cuentas previas a la función ya lo tienen marcado).
  * «Rehacer» lo vuelve a abrir sólo en esta sesión, sin tocar la base.
  */
@@ -66,4 +69,12 @@ export function useFinishTour(userId: string | undefined) {
       }
     },
   });
+}
+
+/** La lección en la que está parado el camino (la que ilumina el cartel). */
+export function useNextLessonId(): string | undefined {
+  const units = useCurriculum().data;
+  const profileLevel = useMyProfile().data?.profile.start_level;
+  const level = useLanguageStartLevel() ?? profileLevel ?? 'A1';
+  return units?.currentByLevel[pathLevel(units.units, level).level]?.id;
 }

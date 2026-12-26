@@ -37,7 +37,6 @@ import {
   gradients,
 } from '@/design-system';
 import { useRankedMistakesPending } from '@/features/coach/rankedMistakes';
-import { TourTarget } from '@/features/onboarding/tourTargets';
 import { rankedDisabled } from '@/features/battle/availability';
 import { warmBattleServer } from '@/features/battle/client';
 import { battleStrings } from '@/features/battle/strings';
@@ -159,9 +158,7 @@ export default function RankedScreen() {
               <Text color="textMuted">{t.disabledBody}</Text>
             </Card>
           ) : (
-            <TourTarget id="ranked-play">
-              <MatchModeCard languageCode={me.data.profile.target_language} />
-            </TourTarget>
+            <MatchModeCard languageCode={me.data.profile.target_language} />
           )}
 
           <FriendChallengeCard />

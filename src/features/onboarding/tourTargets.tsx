@@ -1,11 +1,10 @@
-import { useCallback, type ComponentRef, type ReactNode } from 'react';
-import { View, type StyleProp, type ViewStyle } from 'react-native';
+import { useCallback, type ComponentRef } from 'react';
+import type { View } from 'react-native';
 
 /**
- * Elementos que el tutorial ilumina. Cada pantalla marca el suyo con <TourTarget> (o useTourTarget)
- * y AppTour lo mide en la ventana para recortar el foco y ubicar al zorro.
+ * Elemento que ilumina el cartel del tutorial. La pantalla lo marca con useTourTarget y AppTour lo mide en la ventana para recortar el foco y ubicar al zorro.
  */
-export type TourTargetId = 'learn-lesson' | 'learn-stats' | 'practice-today' | 'ranked-play';
+export type TourTargetId = 'learn-lesson';
 
 export interface TourRect {
   x: number;
@@ -26,24 +25,6 @@ export function useTourTarget(id: TourTargetId) {
       else targets.delete(id);
     },
     [id],
-  );
-}
-
-/** Envuelve el elemento a iluminar (no cambia su diseño). */
-export function TourTarget({
-  id,
-  style,
-  children,
-}: {
-  id: TourTargetId;
-  style?: StyleProp<ViewStyle>;
-  children: ReactNode;
-}) {
-  const ref = useTourTarget(id);
-  return (
-    <View ref={ref} collapsable={false} style={style}>
-      {children}
-    </View>
   );
 }
 

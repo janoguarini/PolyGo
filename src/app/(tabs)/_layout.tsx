@@ -13,8 +13,8 @@ import { useBackgroundWarmup } from '@/features/perf/useBackgroundWarmup';
 import { useWarmNextSteps } from '@/features/learning/reviewWarmup';
 import { useLessonOutboxReplay } from '@/features/learning/useLessonOutboxReplay';
 import { useSpeechLanguage } from '@/features/learning/speech';
-import { AppTour } from '@/features/onboarding/AppTour';
-import { useFinishTour, useTourPending } from '@/features/onboarding/tour';
+import { Tutorial } from '@/features/onboarding/Tutorial';
+import { useTourPending } from '@/features/onboarding/tour';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useDetectedCountry } from '@/features/profile/useDetectedCountry';
 import { usePushOpen, useReminderSync } from '@/features/reminders/hooks';
@@ -44,7 +44,7 @@ export default function TabsLayout() {
   const invites = usePresence().data ?? NO_INVITES;
   // Push de desafíos: registra el token y abre la partida al tocar la notificación.
   useBattleInvitePush();
-  // Tutorial guiado para cuentas recién creadas.
+  // Tutorial (partida de prueba) para cuentas recién creadas.
   const userId = useAuth().session?.user.id;
   // La voz sintetizada habla en el idioma que estudiás.
   const me = useMyProfile();
@@ -58,7 +58,6 @@ export default function TabsLayout() {
   // Recompensa diaria: se abre sola tras la primera lección o Ranked del día (una vez por sesión).
   useWelcomeAutoOpen(Boolean(me.data));
   const tourPending = useTourPending(userId);
-  const finishTour = useFinishTour(userId);
   // Tocar un aviso abre su pantalla (el permiso se ofrece abajo, en PushOfferPrompt).
   usePushOpen();
   // Valorar la app: tras 5 actividades entre lecciones y Ranked (o racha 7, Plata, 1 unidad), una sola vez; nunca sobre el tutorial.
@@ -150,7 +149,7 @@ export default function TabsLayout() {
       <BattleInviteBanner invites={invites} />
       {/* Avisos: se ofrecen después de la primera lección o partida, antes del permiso del sistema. */}
       <PushOfferPrompt enabled={Boolean(me.data) && !tourPending} />
-      {tourPending ? <AppTour onFinish={(finished) => finishTour.mutate(finished)} /> : null}
+      {tourPending ? <Tutorial userId={userId} /> : null}
     </View>
   );
 }
