@@ -1,13 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { X } from 'lucide-react-native';
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { checkAnswer, serializeAnswer, type AnswerVerdict } from '@shared/answers';
@@ -223,10 +217,7 @@ export function SessionPlayer({
   // «Ahora no puedo escuchar»: durante la pausa los ejercicios de escuchar se saltean (mostrarlos con el
   // texto dejaba la respuesta a la vista). Sólo si la sesión tiene otros ejercicios: una sesión sin
   // ninguna respuesta no se puede guardar.
-  const canSkipListening = useMemo(
-    () => exercises.some((e) => !needsListening(e)),
-    [exercises],
-  );
+  const canSkipListening = useMemo(() => exercises.some((e) => !needsListening(e)), [exercises]);
   const skipNow =
     listeningPaused &&
     canSkipListening &&
@@ -431,10 +422,7 @@ export function SessionPlayer({
 
   return (
     <SafeAreaView style={styles.fill} edges={['top', 'bottom']}>
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
         <View style={styles.top}>
           <Pressable
             accessibilityRole="button"
@@ -573,11 +561,7 @@ export function SessionPlayer({
       </KeyboardAvoidingView>
       {/* Montado toda la lección (invisible): el zorro aparece al instante y siempre se ve. */}
       {cheerEvery ? (
-        <FoxCheer
-          count={cheer}
-          player={cheerPlayer}
-          onDone={() => setCheerDone(correctCount)}
-        />
+        <FoxCheer count={cheer} player={cheerPlayer} onDone={() => setCheerDone(correctCount)} />
       ) : null}
     </SafeAreaView>
   );

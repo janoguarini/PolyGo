@@ -99,10 +99,8 @@ export function Screen({
   return (
     <LinearGradient colors={gradients.screen} style={styles.fill}>
       <SafeAreaView edges={edges} style={styles.fill}>
-        <KeyboardAvoidingView
-          style={styles.fill}
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        >
+        {/* También en Android: la app va de borde a borde y la ventana ya no se achica con el teclado. */}
+        <KeyboardAvoidingView style={styles.fill} behavior="padding">
           {header ? Platform.OS === 'web' ? <View style={webColumn}>{header}</View> : header : null}
           <View style={styles.fill}>
             {background ? (

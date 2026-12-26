@@ -4,7 +4,6 @@ import {
   Alert,
   BackHandler,
   KeyboardAvoidingView,
-  Platform,
   Pressable,
   StyleSheet,
   View,
@@ -149,10 +148,7 @@ export function PlacementTest({
   return (
     <SessionLanguageContext.Provider value={languageContext}>
       <SafeAreaView style={styles.fill} edges={['top', 'bottom']}>
-        <KeyboardAvoidingView
-          style={styles.flex}
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        >
+        <KeyboardAvoidingView style={styles.flex} behavior="padding">
           <View style={styles.top}>
             <Pressable
               accessibilityRole="button"

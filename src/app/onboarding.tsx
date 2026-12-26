@@ -64,6 +64,7 @@ import { toUserMessage } from '@/lib/errors';
 import { track } from '@/lib/analytics';
 import { requestTracking } from '@/lib/metaEvents';
 import { playSound } from '@/lib/sounds';
+import { useKeyboardVisible } from '@/lib/useKeyboardVisible';
 
 /**
  * Registro gamificado: el zorro pregunta en un globito, cada opción es una tarjeta visual (banderas,
@@ -140,6 +141,8 @@ export default function OnboardingScreen() {
   const scene = languageBackground(courseByCode(courseCode)?.target);
   const sceneSources = useMemo(() => (scene ? [scene] : []), [scene]);
   const complete = useCompleteOnboarding();
+  // Escribiendo el nombre: sólo el campo, arriba de todo, para que el teclado nunca lo tape.
+  const typingName = useKeyboardVisible() && STEPS[stepIndex] === 'username';
 
   const step = STEPS[stepIndex]!;
   const isLast = stepIndex === STEPS.length - 1;
@@ -357,7 +360,7 @@ export default function OnboardingScreen() {
         entering={calmEnter()}
         style={[styles.body, isWelcome && styles.welcomeBody]}
       >
-        {bubble ? <MascotBubble {...bubble} /> : <WelcomeHero />}
+        {typingName ? null : bubble ? <MascotBubble {...bubble} /> : <WelcomeHero />}
 
         {isWelcome && (
           // Idioma de la app: arranca con el del teléfono y cambia todo el registro al instante.
@@ -486,13 +489,15 @@ export default function OnboardingScreen() {
 
         {step === 'username' && (
           <View style={styles.list}>
-            <PlayerCard
-              avatarId={STARTER_SKIN}
-              username={username}
-              flag={lang.flag}
-              languageName={chosen ? languageName(chosen.target) : ''}
-              level={level}
-            />
+            {typingName ? null : (
+              <PlayerCard
+                avatarId={STARTER_SKIN}
+                username={username}
+                flag={lang.flag}
+                languageName={chosen ? languageName(chosen.target) : ''}
+                level={level}
+              />
+            )}
             <UsernameField
               value={username}
               onChange={(text) => {

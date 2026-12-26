@@ -46,7 +46,11 @@ jest.mock('@/features/profile/hooks', () => ({
   useCompleteOnboarding: () => ({ mutate: mockMutate, isPending: false, isError: false }),
 }));
 
+let mockKeyboard = false;
+jest.mock('@/lib/useKeyboardVisible', () => ({ useKeyboardVisible: () => mockKeyboard }));
+
 beforeEach(() => {
+  mockKeyboard = false;
   mockMutate.mockReset();
   mockAvailable.mockReset().mockResolvedValue(true);
   mockSaveUi.mockReset().mockResolvedValue('saved');
@@ -154,6 +158,17 @@ describe('registro gamificado', () => {
     expect(seen.size).toBeGreaterThanOrEqual(4);
     expect(field()).toMatch(/^[A-Z][a-z]+[A-Z][a-z]+\d{3}$/);
     expect(await screen.findByText(`✅ ¡${field()} está disponible!`)).toBeTruthy();
+  });
+
+  it('con el teclado abierto queda sólo el campo, y no se pierde lo escrito', async () => {
+    await render(<OnboardingScreen />);
+    await toUsernameStep();
+    expect(screen.getByText('¿Cómo te van a ver tus rivales?')).toBeTruthy();
+    mockKeyboard = true;
+    await fireEvent.changeText(screen.getByLabelText('Nombre de jugador'), 'Ana Sol');
+    expect(screen.queryByText('¿Cómo te van a ver tus rivales?')).toBeNull();
+    expect(screen.getByLabelText('Nombre de jugador').props.value).toBe('Ana Sol');
+    expect(screen.getByText('¡Empezar a jugar! 🎮')).toBeTruthy();
   });
 
   it('un nombre ocupado no registra y lo avisa', async () => {
