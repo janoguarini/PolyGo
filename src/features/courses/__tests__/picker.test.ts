@@ -41,6 +41,9 @@ const FROM_FR = ['en-from-fr', ...FOR_FR];
 /** Cursos para lusófonos (2026-12-26), después del inglés. */
 const FOR_PT = ['es-from-pt', 'fr-from-pt', 'it-from-pt', 'zh-from-pt', 'de-from-pt', 'ja-from-pt'];
 const FROM_PT = ['en-from-pt', ...FOR_PT];
+/** Cursos para italohablantes (2026-12-26), después del inglés. */
+const FOR_IT = ['es-from-it', 'fr-from-it', 'pt-from-it', 'zh-from-it', 'de-from-it', 'ja-from-it'];
+const FROM_IT = ['en-from-it', ...FOR_IT];
 
 function withStatus<T>(codes: string[], status: LanguageStatus, run: () => T): T {
   const courses = codes.map((c) => courseByCode(c) as CourseDef & { status?: LanguageStatus });
@@ -76,7 +79,7 @@ describe('selector de cursos agrupado por idioma de origen', () => {
       { source: 'es', expanded: true, codes: FROM_ES },
       { source: 'en', expanded: false, codes: FROM_EN },
       { source: 'pt', expanded: false, codes: FROM_PT },
-      { source: 'it', expanded: false, codes: ['en-from-it'] },
+      { source: 'it', expanded: false, codes: FROM_IT },
       { source: 'fr', expanded: false, codes: FROM_FR },
     ]);
   });
@@ -96,7 +99,7 @@ describe('selector de cursos agrupado por idioma de origen', () => {
       ['pt', true, FROM_PT],
       ['es', false, FROM_ES],
       ['en', false, FROM_EN],
-      ['it', false, ['en-from-it']],
+      ['it', false, FROM_IT],
       ['fr', false, FROM_FR],
     ]);
     expect(view({ ui: 'it' }).map((s) => s.source)).toEqual(['it', 'es', 'en', 'pt', 'fr']);
@@ -107,11 +110,11 @@ describe('selector de cursos agrupado por idioma de origen', () => {
       expanded: true,
       codes: FROM_FR,
     });
-    // Aunque su sección tenga un solo curso, es la primera y la que se abre.
+    // También en italiano: es la primera y la que se abre.
     expect(view({ ui: 'it' })[0]).toMatchObject({
       source: 'it',
       expanded: true,
-      codes: ['en-from-it'],
+      codes: FROM_IT,
     });
     expect(view({ ui: 'es' }).map((s) => s.source)).toEqual(['es', 'en', 'pt', 'it', 'fr']);
     // Niveles por curso: el inglés para hablantes de portugués llega a B2.
@@ -120,8 +123,8 @@ describe('selector de cursos agrupado por idioma de origen', () => {
   });
 
   it('una sección sin cursos no aparece; si es la de la interfaz, se abre la primera que quede', () => {
-    // Sin el inglés para pt / it / fr ni los cursos para francófonos y lusófonos, esas tres secciones quedan vacías.
-    withStatus([...NEW, ...FOR_FR, ...FOR_PT], 'hidden', () => {
+    // Sin el inglés para pt / it / fr ni los cursos para francófonos, lusófonos e italohablantes, esas tres secciones quedan vacías.
+    withStatus([...NEW, ...FOR_FR, ...FOR_PT, ...FOR_IT], 'hidden', () => {
       for (const ui of ['pt-BR', 'it', 'fr'] as const) {
         expect(view({ ui }).map((s) => [s.source, s.expanded])).toEqual([
           ['es', true],
@@ -173,7 +176,7 @@ describe('selector de cursos agrupado por idioma de origen', () => {
       ['es-from-en', true, false],
       ...FROM_EN.slice(1).map((code) => [code, false, false]),
       ...FROM_PT.map((code) => [code, false, false]),
-      ['en-from-it', false, false],
+      ...FROM_IT.map((code) => [code, false, false]),
       ...FROM_FR.map((code) => [code, false, false]),
     ]);
   });

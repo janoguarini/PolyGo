@@ -286,64 +286,64 @@ const EXTRA_COURSES: CourseDef[] = [
     status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Español para italohablantes (docs/FROM_EN.md §8; prefijo esi). Oculto hasta la próxima versión. */
+  /** Español para italohablantes (docs/FROM_EN.md §8; prefijo esi). Abierto el 2026-12-26. */
   {
     code: 'es-from-it',
     target: 'es',
     source: 'it',
     isDefault: false,
     position: 30,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Francés para italohablantes (docs/FROM_EN.md §8; prefijo fri). Oculto hasta la próxima versión. */
+  /** Francés para italohablantes (docs/FROM_EN.md §8; prefijo fri). Abierto el 2026-12-26. */
   {
     code: 'fr-from-it',
     target: 'fr',
     source: 'it',
     isDefault: false,
     position: 31,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Portugués de Brasil para italohablantes (docs/FROM_EN.md §8; prefijo pti). Oculto hasta la próxima versión. */
+  /** Portugués de Brasil para italohablantes (docs/FROM_EN.md §8; prefijo pti). Abierto el 2026-12-26. */
   {
     code: 'pt-from-it',
     target: 'pt',
     source: 'it',
     isDefault: false,
     position: 32,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Chino para italohablantes (docs/FROM_EN.md §8; prefijo zhi). Oculto hasta la próxima versión. */
+  /** Chino para italohablantes (docs/FROM_EN.md §8; prefijo zhi). Abierto el 2026-12-26. */
   {
     code: 'zh-from-it',
     target: 'zh',
     source: 'it',
     isDefault: false,
     position: 33,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Alemán para italohablantes (docs/FROM_EN.md §8; prefijo dei). Oculto hasta la próxima versión. */
+  /** Alemán para italohablantes (docs/FROM_EN.md §8; prefijo dei). Abierto el 2026-12-26. */
   {
     code: 'de-from-it',
     target: 'de',
     source: 'it',
     isDefault: false,
     position: 34,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
-  /** Japonés para italohablantes (docs/FROM_EN.md §8; prefijo jai). Oculto hasta la próxima versión. */
+  /** Japonés para italohablantes (docs/FROM_EN.md §8; prefijo jai). Abierto el 2026-12-26. */
   {
     code: 'ja-from-it',
     target: 'ja',
     source: 'it',
     isDefault: false,
     position: 35,
-    status: 'hidden',
+    status: 'available',
     levels: ['A1', 'A2', 'B1'],
   },
 ];

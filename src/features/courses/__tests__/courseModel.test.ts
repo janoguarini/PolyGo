@@ -19,6 +19,16 @@ import { buildCourseList } from '../catalog';
 import { courseForLanguage, type CourseEnrollment, type CourseProfile } from '../level';
 
 const NEW = ['en-from-pt', 'en-from-it', 'en-from-fr'];
+/** Desde italiano: el inglés primero y después los cursos para italohablantes. */
+const FROM_IT = [
+  'en-from-it',
+  'es-from-it',
+  'fr-from-it',
+  'pt-from-it',
+  'zh-from-it',
+  'de-from-it',
+  'ja-from-it',
+];
 /** Desde portugués: el inglés primero y después los cursos para lusófonos. */
 const FROM_PT = [
   'en-from-pt',
@@ -95,6 +105,13 @@ describe('varios cursos por idioma (shared/courses.ts)', () => {
       ['zh-from-pt', 27, false],
       ['de-from-pt', 28, false],
       ['ja-from-pt', 29, false],
+      // Para italohablantes (docs/FROM_EN.md §8), abiertos el 2026-12-26.
+      ['es-from-it', 30, false],
+      ['fr-from-it', 31, false],
+      ['pt-from-it', 32, false],
+      ['zh-from-it', 33, false],
+      ['de-from-it', 34, false],
+      ['ja-from-it', 35, false],
     ]);
     for (const c of COURSES.filter((x) => x.isDefault)) {
       const language = LANGUAGES.find((l) => l.code === c.target)!;
@@ -124,7 +141,7 @@ describe('varios cursos por idioma (shared/courses.ts)', () => {
     expect(courseByCode('en-from-it')!.source).toBe('it');
     expect(courseByCode('en-from-fr')!.source).toBe('fr');
     expect(selectableCoursesFor('pt').map((c) => c.code)).toEqual(FROM_PT);
-    expect(selectableCoursesFor('it').map((c) => c.code)).toEqual(['en-from-it']);
+    expect(selectableCoursesFor('it').map((c) => c.code)).toEqual(FROM_IT);
     // Desde francés, el inglés primero y después los cursos para francófonos (docs/FROM_EN.md §6).
     expect(selectableCoursesFor('fr').map((c) => c.code)).toEqual([
       'en-from-fr',
@@ -145,8 +162,8 @@ describe('varios cursos por idioma (shared/courses.ts)', () => {
       expect(selectableCoursesFor('es').map((c) => c.code)).toContain('en-from-es');
     });
     withStatus('en-from-it', 'beta', () => {
-      expect(selectableCoursesFor('it')).toEqual([]);
-      expect(selectableCoursesFor('it', true).map((c) => c.code)).toEqual(['en-from-it']);
+      expect(selectableCoursesFor('it').map((c) => c.code)).toEqual(FROM_IT.slice(1));
+      expect(selectableCoursesFor('it', true).map((c) => c.code)).toEqual(FROM_IT);
     });
     withStatus('en-from-fr', 'soon', () =>
       expect(selectableCoursesFor('fr', true).map((c) => c.code)).not.toContain('en-from-fr'),

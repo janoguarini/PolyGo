@@ -56,6 +56,12 @@ describe('catálogo de cursos (shared/courses.ts)', () => {
       'zh-from-pt',
       'de-from-pt',
       'ja-from-pt',
+      'es-from-it',
+      'fr-from-it',
+      'pt-from-it',
+      'zh-from-it',
+      'de-from-it',
+      'ja-from-it',
     ]);
     // Cada idioma visible tiene curso (el alemán y el japonés, abiertos con la versión 1.0, también).
     expect(new Set(COURSES.map((c) => c.target))).toEqual(

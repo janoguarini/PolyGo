@@ -439,6 +439,11 @@ portugués de Brasil.
 
 ## 8. Cursos para italohablantes: español (es-from-it)
 
+**2026-12-26: los seis cursos para italohablantes están abiertos** (shared/courses.ts y producción): las seis
+publicaciones, `20270328120300_word_rush_es_it` y `20270331120300_ranked_bank_zh_it` (el banco entero:
+reemplaza a los de es, fr y pt, que no se aplican). Rollback:
+`supabase/rollback/20270328120200_publish_from_it.down.sql`. Los estados «oculto» de abajo son históricos.
+
 Estado (2026-12-10): **listo en local**, oculto, nada aplicado en producción. El curso de español de
 siempre (apoyo en inglés) con la capa de apoyo en **italiano**: mismo mecanismo que es-fr y es-pt.
 

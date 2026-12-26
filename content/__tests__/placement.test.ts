@@ -37,12 +37,13 @@ it('hay banco para cada curso con dos o más niveles publicados, y sólo para es
     (c) => c.code,
   );
   expect(Object.keys(PLACEMENT_BANKS).sort()).toEqual(expected.sort());
-  // Hoy: los 29 cursos abiertos (los de siempre, el inglés desde pt / it / fr, el alemán y el
-  // japonés desde español, y los cursos desde inglés, desde francés y desde portugués, A1–B1).
+  // Hoy: los 35 cursos abiertos (los de siempre, el inglés desde pt / it / fr, el alemán y el
+  // japonés desde español, y los cursos desde inglés, desde francés, desde portugués y desde italiano, A1–B1).
   expect(Object.keys(PLACEMENT_BANKS).sort()).toEqual([
     'de-from-en',
     'de-from-es',
     'de-from-fr',
+    'de-from-it',
     'de-from-pt',
     'en-from-es',
     'en-from-fr',
@@ -50,9 +51,11 @@ it('hay banco para cada curso con dos o más niveles publicados, y sólo para es
     'en-from-pt',
     'es-from-en',
     'es-from-fr',
+    'es-from-it',
     'es-from-pt',
     'fr-from-en',
     'fr-from-es',
+    'fr-from-it',
     'fr-from-pt',
     'it-from-en',
     'it-from-es',
@@ -61,13 +64,16 @@ it('hay banco para cada curso con dos o más niveles publicados, y sólo para es
     'ja-from-en',
     'ja-from-es',
     'ja-from-fr',
+    'ja-from-it',
     'ja-from-pt',
     'pt-from-en',
     'pt-from-es',
     'pt-from-fr',
+    'pt-from-it',
     'zh-from-en',
     'zh-from-es',
     'zh-from-fr',
+    'zh-from-it',
     'zh-from-pt',
   ]);
 });

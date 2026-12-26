@@ -68,8 +68,7 @@ describe('lista de cursos (buildCourseList)', () => {
       'de-from-en',
       'ja-from-en',
     ]);
-    // Inglés para hablantes de italiano: solo en su grupo; desde portugués y desde francés, además
-    // los cursos para lusófonos y para francófonos.
+    // Desde portugués, italiano y francés: el inglés primero y después los cursos para cada uno.
     expect(available.slice(2).map((g) => codes(g.courses))).toEqual([
       [
         'en-from-pt',
@@ -80,7 +79,15 @@ describe('lista de cursos (buildCourseList)', () => {
         'de-from-pt',
         'ja-from-pt',
       ],
-      ['en-from-it'],
+      [
+        'en-from-it',
+        'es-from-it',
+        'fr-from-it',
+        'pt-from-it',
+        'zh-from-it',
+        'de-from-it',
+        'ja-from-it',
+      ],
       [
         'en-from-fr',
         'es-from-fr',
@@ -154,6 +161,12 @@ describe('lista de cursos (buildCourseList)', () => {
       'de-from-pt',
       'ja-from-pt',
       'en-from-it',
+      'es-from-it',
+      'fr-from-it',
+      'pt-from-it',
+      'zh-from-it',
+      'de-from-it',
+      'ja-from-it',
       'en-from-fr',
       'es-from-fr',
       'it-from-fr',
@@ -235,6 +248,7 @@ describe('lista de cursos (buildCourseList)', () => {
           ...['pt', 'it', 'fr'].map((s) => enrollment(`en-from-${s}`, 'A1')),
           ...['es', 'it', 'pt', 'zh', 'ja', 'de'].map((l) => enrollment(`${l}-from-fr`, 'A1')),
           ...['es', 'fr', 'it', 'zh', 'de', 'ja'].map((l) => enrollment(`${l}-from-pt`, 'A1')),
+          ...['es', 'fr', 'pt', 'zh', 'de', 'ja'].map((l) => enrollment(`${l}-from-it`, 'A1')),
         ],
       }),
     );

@@ -280,7 +280,7 @@ describe('registro en otros idiomas de interfaz', () => {
       'For English speakers, 7 courses',
       'For Spanish speakers, 7 courses',
       'For Portuguese speakers, 7 courses',
-      'For Italian speakers, 1 course',
+      'For Italian speakers, 7 courses',
       'For French speakers, 7 courses',
     ]);
     // Abierta, la sección de angloparlantes: el español y los cursos nuevos desde inglés.
@@ -339,7 +339,19 @@ describe('registro en otros idiomas de interfaz', () => {
           'ja-from-pt',
         ],
       ],
-      ['it', false, ['en-from-it']],
+      [
+        'it',
+        false,
+        [
+          'en-from-it',
+          'es-from-it',
+          'fr-from-it',
+          'pt-from-it',
+          'zh-from-it',
+          'de-from-it',
+          'ja-from-it',
+        ],
+      ],
       [
         'fr',
         false,
@@ -361,8 +373,8 @@ describe('registro en otros idiomas de interfaz', () => {
       ['it', false],
       ['fr', false],
     ]);
-    // Portugués, italiano y francés: su sección arriba y abierta, con el inglés primero (en
-    // italiano, el único curso; en portugués y francés, seguido de los cursos para cada uno).
+    // Portugués, italiano y francés: su sección arriba y abierta, con el inglés primero,
+    // seguido de los cursos para cada uno.
     for (const [ui, source] of [
       ['pt-BR', 'pt'],
       ['it', 'it'],
@@ -384,7 +396,7 @@ describe('registro en otros idiomas de interfaz', () => {
             ]
           : source === 'pt'
             ? ['en-from-pt', 'es-from-pt', 'fr-from-pt', 'it-from-pt', 'zh-from-pt', 'de-from-pt', 'ja-from-pt']
-            : [`en-from-${source}`],
+            : ['en-from-it', 'es-from-it', 'fr-from-it', 'pt-from-it', 'zh-from-it', 'de-from-it', 'ja-from-it'],
       ]);
       expect(sections.slice(1).map(([s, e]) => [s, e])).toEqual(
         (['es', 'en', 'pt', 'it', 'fr'] as const)

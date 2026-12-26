@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { ALL_COURSES, COURSES, courseLanguageConfig } from '../../shared/courses';
+import { ALL_COURSES, COURSES, courseLanguageConfig, selectableCoursesFor } from '../../shared/courses';
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { ES_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-es-it';
 import { FR_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-fr-it';
@@ -17,7 +17,7 @@ import { fromEnSql } from '../../scripts/build-from-en-sql';
 
 /**
  * Cursos para italohablantes (docs/FROM_EN.md §8): los cursos de siempre con el apoyo en italiano
- * (es-from-it, prefijo esi; fr-from-it, prefijo fri). Ocultos hasta la próxima versión de la app.
+ * (es-from-it, prefijo esi; fr-from-it, prefijo fri). Abiertos el 2026-12-26.
  */
 
 const CASES: {
@@ -127,10 +127,12 @@ describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, w
     for (const t of writing) expect(t.id.startsWith(`${ns}.`)).toBe(true);
   });
 
-  it('el curso existe en la app pero oculto, con apoyo en italiano', () => {
+  it('el curso está abierto en la app con A1–B1 y con apoyo en italiano', () => {
     const c = ALL_COURSES.find((x) => x.code === code)!;
-    expect([c.target, c.source, c.status, c.isDefault]).toEqual([target, 'it', 'hidden', false]);
-    expect(COURSES.some((x) => x.code === code)).toBe(false);
+    expect([c.target, c.source, c.status, c.isDefault]).toEqual([target, 'it', 'available', false]);
+    expect(c.levels).toEqual(['A1', 'A2', 'B1']);
+    expect(COURSES.some((x) => x.code === code)).toBe(true);
+    expect(selectableCoursesFor('it').some((x) => x.code === code)).toBe(true);
     expect(courseLanguageConfig(c).support).toEqual({ code: 'it', targetName: name });
   });
 

@@ -20476,5 +20476,4093 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
         ]
       }
     ]
+  },
+  "es-from-it": {
+    "courseCode": "es-from-it",
+    "version": "placement-v1",
+    "levels": [
+      {
+        "level": "A1",
+        "firstUnitTitle": "Saluti e presentazioni",
+        "units": 17
+      },
+      {
+        "level": "A2",
+        "firstUnitTitle": "Che cosa hai fatto nel fine settimana?",
+        "units": 12
+      },
+      {
+        "level": "B1",
+        "firstUnitTitle": "Esperienze di vita",
+        "units": 12
+      }
+    ],
+    "bands": [
+      {
+        "level": "A1",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "esi.ex.3tcb4nc2f9dm57",
+            "dimension": "vocabulary",
+            "unit": 3,
+            "exercise": {
+              "id": "placement.esi.ex.3tcb4nc2f9dm57",
+              "lessonId": null,
+              "position": 1,
+              "type": "translation_choice",
+              "skill": "vocabulary",
+              "prompt": "Che cosa significa “¿cuántos años tienes?”?",
+              "payload": {
+                "type": "translation_choice",
+                "word": "¿cuántos años tienes?",
+                "options": [
+                  "quanti anni hai?",
+                  "di dove sei?",
+                  "come ti chiami?",
+                  "come stai?"
+                ]
+              },
+              "answer": "quanti anni hai?",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 12,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "esi.ex.za8vwcso3g1yv6",
+            "dimension": "grammar",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.esi.ex.za8vwcso3g1yv6",
+              "lessonId": null,
+              "position": 2,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Mi celular es ___ y blanco.",
+                "translation": "Il mio cellulare è piccolo e bianco.",
+                "options": [
+                  "chico",
+                  "chica",
+                  "chicos",
+                  "chicas"
+                ]
+              },
+              "answer": "chico",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "esi.ex.nn8pv7pacj4z3k",
+            "dimension": "sentences",
+            "unit": 7,
+            "exercise": {
+              "id": "placement.esi.ex.nn8pv7pacj4z3k",
+              "lessonId": null,
+              "position": 3,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Quisiera ___ croissants, por favor.",
+                "translation": "Vorrei due cornetti, per favore.",
+                "options": [
+                  "dos",
+                  "doce",
+                  "del",
+                  "las"
+                ]
+              },
+              "answer": "dos",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A1",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "esi.ex.1ii5ooyk4o1xyn",
+            "dimension": "grammar",
+            "unit": 12,
+            "exercise": {
+              "id": "placement.esi.ex.1ii5ooyk4o1xyn",
+              "lessonId": null,
+              "position": 4,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "La camiseta es muy ___.",
+                "translation": "La maglietta è molto cara.",
+                "options": [
+                  "cara",
+                  "caro",
+                  "caros",
+                  "barata"
+                ]
+              },
+              "answer": "cara",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "esi.ex.ymzlxhg9xdwz6z",
+            "dimension": "sentences",
+            "unit": 15,
+            "exercise": {
+              "id": "placement.esi.ex.ymzlxhg9xdwz6z",
+              "lessonId": null,
+              "position": 5,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "¿Cuándo es tu ___?",
+                "translation": "Quando è il tuo compleanno?",
+                "options": [
+                  "cumpleaños",
+                  "mes",
+                  "año",
+                  "primero"
+                ]
+              },
+              "answer": "cumpleaños",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "esi.ex.119l4gywfrek7j",
+            "dimension": "structures",
+            "unit": 16,
+            "exercise": {
+              "id": "placement.esi.ex.119l4gywfrek7j",
+              "lessonId": null,
+              "position": 6,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "El",
+                  "mar",
+                  "es",
+                  "más",
+                  "lindo",
+                  "que",
+                  "la",
+                  "ciudad"
+                ],
+                "translation": "Il mare è più bello della città."
+              },
+              "answer": "El mar es más lindo que la ciudad.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A2",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "esi.ex.gv7xrbr5a5dc83",
+            "dimension": "sentences",
+            "unit": 2,
+            "exercise": {
+              "id": "placement.esi.ex.gv7xrbr5a5dc83",
+              "lessonId": null,
+              "position": 7,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "¿Tienes el ___? — Sí, está en mi mochila.",
+                "translation": "Hai il passaporto? — Sì, è nel mio zaino.",
+                "options": [
+                  "pasaporte",
+                  "aeropuerto",
+                  "hotel",
+                  "vuelo"
+                ]
+              },
+              "answer": "pasaporte",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "esi.ex.ia19i273pmfprv",
+            "dimension": "structures",
+            "unit": 4,
+            "exercise": {
+              "id": "placement.esi.ex.ia19i273pmfprv",
+              "lessonId": null,
+              "position": 8,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Tengo",
+                  "muchos",
+                  "recuerdos",
+                  "de",
+                  "mi",
+                  "infancia"
+                ],
+                "translation": "Ho tanti ricordi della mia infanzia."
+              },
+              "answer": "Tengo muchos recuerdos de mi infancia.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "esi.ex.8l0ryqfgbxiqoc",
+            "dimension": "context",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.esi.ex.8l0ryqfgbxiqoc",
+              "lessonId": null,
+              "position": 9,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "esi.stim.a2-u5-noticia",
+                  "document": "message",
+                  "setting": "Ana scrive al suo vicino Mateo di una cosa successa nella loro via.",
+                  "from": "Ana",
+                  "to": "Mateo",
+                  "lines": [
+                    "Hola, Mateo. ¿Viste qué pasó anoche en la calle?",
+                    "Llovía mucho y había poca luz.",
+                    "Mientras yo estaba mirando la tele, escuché un ruido muy fuerte.",
+                    "Fue un accidente: un carro chocó con un árbol.",
+                    "Por suerte, el señor del carro estaba bien.",
+                    "La policía llegó a los diez minutos."
+                  ]
+                },
+                "question": "Che tempo faceva ieri sera?",
+                "options": [
+                  "Pioveva molto",
+                  "Faceva molto caldo",
+                  "Nevicava",
+                  "C’era il sole"
+                ]
+              },
+              "answer": "Pioveva molto",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A2",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "esi.ex.v02psvn6747i8x",
+            "dimension": "structures",
+            "unit": 8,
+            "exercise": {
+              "id": "placement.esi.ex.v02psvn6747i8x",
+              "lessonId": null,
+              "position": 10,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Me",
+                  "duele",
+                  "la",
+                  "pierna",
+                  "y",
+                  "tengo",
+                  "fiebre"
+                ],
+                "translation": "Mi fa male la gamba e ho la febbre."
+              },
+              "answer": "Me duele la pierna y tengo fiebre.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "esi.ex.t50nn2aawzlv99",
+            "dimension": "context",
+            "unit": 10,
+            "exercise": {
+              "id": "placement.esi.ex.t50nn2aawzlv99",
+              "lessonId": null,
+              "position": 11,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "esi.stim.a2-u10-facultad",
+                  "document": "message",
+                  "setting": "Un messaggio di Valentina (Valen) a suo papà.",
+                  "from": "Valen",
+                  "to": "Papá",
+                  "lines": [
+                    "¡Hola, papá!",
+                    "Te mando el mail de la facultad con el horario de los exámenes. ¿Lo recibiste?",
+                    "Para leerlo, tienes que bajar la app de la facultad.",
+                    "La contraseña te la mando por mensaje.",
+                    "¿No funciona? Llámame esta noche.",
+                    "Besos, Valen"
+                  ]
+                },
+                "question": "Che cosa deve fare suo papà per leggere l’email?",
+                "options": [
+                  "Scaricare l’app dell’università",
+                  "Chiamare l’università",
+                  "Cambiare la sua password",
+                  "Comprare un computer nuovo"
+                ]
+              },
+              "answer": "Scaricare l’app dell’università",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "esi.ex.4opr8thtej4bpn",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.esi.ex.4opr8thtej4bpn",
+              "lessonId": null,
+              "position": 12,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Nunca nos ___. Nos llevamos muy bien.",
+                "translation": "Non litighiamo mai. Andiamo molto d’accordo.",
+                "options": [
+                  "peleamos",
+                  "casamos",
+                  "pelean",
+                  "conocimos"
+                ]
+              },
+              "answer": "peleamos",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "esi.ex.kjklp2uz78klxg",
+            "dimension": "structures",
+            "unit": 2,
+            "exercise": {
+              "id": "placement.esi.ex.kjklp2uz78klxg",
+              "lessonId": null,
+              "position": 13,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Mi",
+                  "pasatiempo",
+                  "favorito",
+                  "es",
+                  "correr",
+                  "en",
+                  "el",
+                  "parque"
+                ],
+                "translation": "Il mio passatempo preferito è correre nel parco."
+              },
+              "answer": "Mi pasatiempo favorito es correr en el parque.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "esi.ex.cqm83z43byuhhj",
+            "dimension": "context",
+            "unit": 4,
+            "exercise": {
+              "id": "placement.esi.ex.cqm83z43byuhhj",
+              "lessonId": null,
+              "position": 14,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "esi.stim.b1-u4-cafeteria",
+                  "document": "post",
+                  "setting": "Tomás scrive dei suoi progetti il giorno del suo compleanno.",
+                  "title": "Dentro de cinco años…",
+                  "from": "Tomás",
+                  "lines": [
+                    "Hoy es mi cumpleaños y pensé mucho en mi futuro.",
+                    "¿Dónde estaré dentro de cinco años?",
+                    "Todavía no lo sé, pero tengo un proyecto: quiero abrir una pequeña cafetería en Oaxaca.",
+                    "Primero, trabajaré dos años en un café de Puebla para aprender.",
+                    "Después, en mi cafetería pondré mesas en la calle y habrá música los viernes.",
+                    "Si no sale bien, por lo menos sabré que lo intenté."
+                  ]
+                },
+                "question": "Che cosa saprà Tomás se il suo progetto non va bene?",
+                "options": [
+                  "Che almeno ci ha provato",
+                  "Che deve tornare a Puebla",
+                  "Che gli servono più soldi",
+                  "Che Oaxaca è stata una cattiva idea"
+                ]
+              },
+              "answer": "Che almeno ci ha provato",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "esi.ex.7zvfa4wprtkik3",
+            "dimension": "grammar",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.esi.ex.7zvfa4wprtkik3",
+              "lessonId": null,
+              "position": 15,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Es importante que ___ la carta antes de la fecha límite.",
+                "translation": "È importante che tu mandi la lettera prima della scadenza.",
+                "options": [
+                  "mandes",
+                  "mandas",
+                  "mandar",
+                  "mandaste"
+                ]
+              },
+              "answer": "mandes",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "esi.ex.8erduqljn5cowl",
+            "dimension": "structures",
+            "unit": 8,
+            "exercise": {
+              "id": "placement.esi.ex.8erduqljn5cowl",
+              "lessonId": null,
+              "position": 16,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Te",
+                  "lo",
+                  "mando",
+                  "por",
+                  "mensaje",
+                  "esta",
+                  "noche"
+                ],
+                "translation": "Te lo mando per messaggio stasera."
+              },
+              "answer": "Te lo mando por mensaje esta noche.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "esi.ex.3qn8dfoixcvhng",
+            "dimension": "context",
+            "unit": 10,
+            "exercise": {
+              "id": "placement.esi.ex.3qn8dfoixcvhng",
+              "lessonId": null,
+              "position": 17,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "esi.stim.b1-u10-articulo",
+                  "document": "description",
+                  "setting": "Un articolo di giornale il giorno dopo la tempesta.",
+                  "title": "El día después de la tormenta",
+                  "lines": [
+                    "La tormenta de Veracruz terminó ayer por la tarde.",
+                    "Según el gobierno, más de 300 casas tienen problemas con el agua.",
+                    "Una testigo, Rosa, contó que el agua llegó a su cocina en diez minutos.",
+                    "Su vecino explicó que era la tormenta más fuerte del año.",
+                    "El gobierno anunció que las escuelas iban a abrir el lunes.",
+                    "Hoy ya hay sol en la ciudad."
+                  ]
+                },
+                "question": "Che cosa ha raccontato Rosa al giornale?",
+                "options": [
+                  "Che l’acqua era arrivata nella sua cucina in dieci minuti",
+                  "Che era la tempesta più forte dell’anno",
+                  "Che 300 case hanno problemi con l’acqua",
+                  "Che le scuole avrebbero riaperto lunedì"
+                ]
+              },
+              "answer": "Che l’acqua era arrivata nella sua cucina in dieci minuti",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "esi.ex.o27xvilsr57fm4",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.esi.ex.o27xvilsr57fm4",
+              "lessonId": null,
+              "position": 18,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Me ___: ahora estoy de acuerdo contigo.",
+                "translation": "Mi hai convinto: ora sono d’accordo con te.",
+                "options": [
+                  "convenciste",
+                  "convencer",
+                  "confiar"
+                ]
+              },
+              "answer": "convenciste",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "fr-from-it": {
+    "courseCode": "fr-from-it",
+    "version": "placement-v1",
+    "levels": [
+      {
+        "level": "A1",
+        "firstUnitTitle": "Saluti e presentazioni",
+        "units": 17
+      },
+      {
+        "level": "A2",
+        "firstUnitTitle": "Che cosa hai fatto nel fine settimana?",
+        "units": 13
+      },
+      {
+        "level": "B1",
+        "firstUnitTitle": "Esperienze di vita",
+        "units": 12
+      }
+    ],
+    "bands": [
+      {
+        "level": "A1",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "fri.ex.jddk6ibtb7vynq",
+            "dimension": "vocabulary",
+            "unit": 3,
+            "exercise": {
+              "id": "placement.fri.ex.jddk6ibtb7vynq",
+              "lessonId": null,
+              "position": 1,
+              "type": "translation_choice",
+              "skill": "vocabulary",
+              "prompt": "Che cosa significa “tu as”?",
+              "payload": {
+                "type": "translation_choice",
+                "word": "tu as",
+                "options": [
+                  "hai",
+                  "ho",
+                  "lui ha",
+                  "sei"
+                ]
+              },
+              "answer": "hai",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 12,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "fri.ex.xnsx0g1wlut704",
+            "dimension": "grammar",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.fri.ex.xnsx0g1wlut704",
+              "lessonId": null,
+              "position": 2,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Qu'est-ce que c'est? — ___ un téléphone.",
+                "translation": "Che cos’è? — È un telefono.",
+                "options": [
+                  "C'est",
+                  "Ce sont",
+                  "Il est",
+                  "Elle est"
+                ]
+              },
+              "answer": "C'est",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "fri.ex.eisjqngr86urgp",
+            "dimension": "sentences",
+            "unit": 7,
+            "exercise": {
+              "id": "placement.fri.ex.eisjqngr86urgp",
+              "lessonId": null,
+              "position": 3,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Une bouteille de ___, s'il vous plaît.",
+                "translation": "Una bottiglia di vino, per favore.",
+                "options": [
+                  "vin",
+                  "viande",
+                  "pain",
+                  "fromage"
+                ]
+              },
+              "answer": "vin",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A1",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "fri.ex.0wm06lvtr8852o",
+            "dimension": "grammar",
+            "unit": 12,
+            "exercise": {
+              "id": "placement.fri.ex.0wm06lvtr8852o",
+              "lessonId": null,
+              "position": 4,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Tu as ___ de frères?",
+                "translation": "Quanti fratelli hai?",
+                "options": [
+                  "combien",
+                  "comment",
+                  "quel",
+                  "qui"
+                ]
+              },
+              "answer": "combien",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "fri.ex.pdgfkxtauj12ea",
+            "dimension": "sentences",
+            "unit": 15,
+            "exercise": {
+              "id": "placement.fri.ex.pdgfkxtauj12ea",
+              "lessonId": null,
+              "position": 5,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Le 21 ___, c'est la Fête de la musique.",
+                "translation": "Il 21 giugno è la Festa della Musica.",
+                "options": [
+                  "juin",
+                  "juillet",
+                  "janvier",
+                  "mai"
+                ]
+              },
+              "answer": "juin",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "fri.ex.5r9ozsnxpevnxx",
+            "dimension": "structures",
+            "unit": 16,
+            "exercise": {
+              "id": "placement.fri.ex.5r9ozsnxpevnxx",
+              "lessonId": null,
+              "position": 6,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "La",
+                  "mer",
+                  "est",
+                  "belle",
+                  "en",
+                  "été"
+                ],
+                "translation": "D'estate il mare è bello."
+              },
+              "answer": "La mer est belle en été.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A2",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "fri.ex.ur323cf6dxcs0z",
+            "dimension": "sentences",
+            "unit": 2,
+            "exercise": {
+              "id": "placement.fri.ex.ur323cf6dxcs0z",
+              "lessonId": null,
+              "position": 7,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Le train est arrivé ___.",
+                "translation": "Il treno è arrivato in orario.",
+                "options": [
+                  "à l'heure",
+                  "en retard",
+                  "demain"
+                ]
+              },
+              "answer": "à l'heure",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "fri.ex.uexzne2ocbwcs9",
+            "dimension": "structures",
+            "unit": 4,
+            "exercise": {
+              "id": "placement.fri.ex.uexzne2ocbwcs9",
+              "lessonId": null,
+              "position": 8,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "D'habitude",
+                  "on",
+                  "jouait",
+                  "dans",
+                  "le",
+                  "jardin"
+                ],
+                "translation": "Di solito giocavamo in giardino."
+              },
+              "answer": "D'habitude on jouait dans le jardin.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "fri.ex.21cb13vwvok2cw",
+            "dimension": "context",
+            "unit": 6,
+            "exercise": {
+              "id": "placement.fri.ex.21cb13vwvok2cw",
+              "lessonId": null,
+              "position": 9,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "fri.stim.a2-u6-invitation",
+                  "document": "message",
+                  "setting": "Chloé scrive ai suoi amici giovedì.",
+                  "from": "Chloé",
+                  "to": "Sus amigos",
+                  "lines": [
+                    "Salut à tous!",
+                    "Dans deux jours, ce sera mon anniversaire: je fais une fête chez moi, samedi à huit heures.",
+                    "Il y aura de la musique, du fromage et du vin.",
+                    "Ça vous dit de venir?",
+                    "Mon frère Antoine viendra aussi.",
+                    "Bisous, Chloé"
+                  ]
+                },
+                "question": "Quand’è la festa di Chloé?",
+                "options": [
+                  "Sabato alle otto, tra due giorni.",
+                  "Giovedì sera.",
+                  "Tra due settimane.",
+                  "Domenica pomeriggio."
+                ]
+              },
+              "answer": "Sabato alle otto, tra due giorni.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A2",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "fri.ex.d2ddfgub4sf3y0",
+            "dimension": "structures",
+            "unit": 9,
+            "exercise": {
+              "id": "placement.fri.ex.d2ddfgub4sf3y0",
+              "lessonId": null,
+              "position": 10,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "J'en",
+                  "prends",
+                  "deux",
+                  "pour",
+                  "mon",
+                  "frère"
+                ],
+                "translation": "Ne prendo due per mio fratello."
+              },
+              "answer": "J'en prends deux pour mon frère.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "fri.ex.63wmizyysm00sk",
+            "dimension": "context",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.fri.ex.63wmizyysm00sk",
+              "lessonId": null,
+              "position": 11,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "fri.stim.a2-u11-post",
+                  "document": "post",
+                  "setting": "Camille racconta i suoi fine settimana su un social.",
+                  "from": "Camille",
+                  "lines": [
+                    "Le samedi, je vais à la plage avec ma copine Julie, qui habite à Nice.",
+                    "On y va en bus.",
+                    "Le soir, on regarde parfois un film qu'on aime.",
+                    "Le dimanche, je me réveille tard et je vais chez mes parents.",
+                    "J'y vais à vélo: ils n'habitent pas loin."
+                  ]
+                },
+                "question": "Dove abita Julie?",
+                "options": [
+                  "A Nizza.",
+                  "A Lione.",
+                  "Con Camille.",
+                  "Vicino ai genitori di Camille."
+                ]
+              },
+              "answer": "A Nizza.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "fri.ex.ropf12s5ygejw5",
+            "dimension": "grammar",
+            "unit": 12,
+            "exercise": {
+              "id": "placement.fri.ex.ropf12s5ygejw5",
+              "lessonId": null,
+              "position": 12,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Hugo ___ qu'il est malade.",
+                "translation": "Hugo dice che è malato.",
+                "options": [
+                  "dit",
+                  "dis",
+                  "disent"
+                ]
+              },
+              "answer": "dit",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "fri.ex.1dy26sngop1xpf",
+            "dimension": "structures",
+            "unit": 2,
+            "exercise": {
+              "id": "placement.fri.ex.1dy26sngop1xpf",
+              "lessonId": null,
+              "position": 13,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Je",
+                  "continue",
+                  "à",
+                  "peindre",
+                  "le",
+                  "dimanche"
+                ],
+                "translation": "Continuo a dipingere la domenica."
+              },
+              "answer": "Je continue à peindre le dimanche.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "fri.ex.smkshjn5p4s0ba",
+            "dimension": "context",
+            "unit": 6,
+            "exercise": {
+              "id": "placement.fri.ex.smkshjn5p4s0ba",
+              "lessonId": null,
+              "position": 14,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "fri.stim.b1-u6-cinq-choses",
+                  "document": "post",
+                  "setting": "Una blogger di viaggi dà consigli per visitare la Francia.",
+                  "title": "Cinq choses à ne pas faire en France",
+                  "lines": [
+                    "N'entre pas dans un magasin sans dire bonjour: pour les Français, c'est très impoli.",
+                    "Ne fais pas la bise à ton patron le premier jour: dis bonjour, c'est plus poli.",
+                    "Au restaurant, ne pars pas après le dessert: prends un café et parle avec tes amis.",
+                    "Le dimanche, beaucoup de magasins sont fermés: fais tes courses le samedi.",
+                    "Le lundi, beaucoup de musées sont fermés: regarde en ligne avant d'y aller."
+                  ]
+                },
+                "question": "Secondo il post, che cosa non devi fare quando entri in un negozio?",
+                "options": [
+                  "Entrare senza dire bonjour.",
+                  "Parlare in inglese.",
+                  "Pagare con la carta.",
+                  "Entrare con una valigia."
+                ]
+              },
+              "answer": "Entrare senza dire bonjour.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "fri.ex.k13l6dok3aecv0",
+            "dimension": "grammar",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.fri.ex.k13l6dok3aecv0",
+              "lessonId": null,
+              "position": 15,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Il faut que tu ___ une lettre en anglais.",
+                "translation": "Bisogna che tu scriva una lettera in inglese.",
+                "options": [
+                  "écrives",
+                  "écris",
+                  "écrire"
+                ]
+              },
+              "answer": "écrives",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "fri.ex.xsekrwesej55im",
+            "dimension": "structures",
+            "unit": 8,
+            "exercise": {
+              "id": "placement.fri.ex.xsekrwesej55im",
+              "lessonId": null,
+              "position": 16,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Je",
+                  "le",
+                  "lui",
+                  "envoie",
+                  "demain"
+                ],
+                "translation": "Glielo mando domani."
+              },
+              "answer": "Je le lui envoie demain.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "fri.ex.tfjsvjgro69xgo",
+            "dimension": "context",
+            "unit": 10,
+            "exercise": {
+              "id": "placement.fri.ex.tfjsvjgro69xgo",
+              "lessonId": null,
+              "position": 17,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "fri.stim.b1-u10-titres",
+                  "document": "notice",
+                  "setting": "I titoli del mattino in un’app di notizie.",
+                  "title": "Les informations du jour",
+                  "lines": [
+                    "Bretagne: une tempête arrive sur la côte cette nuit",
+                    "Lyon: incendie dans une usine, personne n'est blessé",
+                    "Le gouvernement annonce des trains moins chers",
+                    "Foot: Marseille gagne à Paris",
+                    "Météo: il fera très chaud demain à Nice"
+                  ]
+                },
+                "question": "Che tempo farà domani a Nizza?",
+                "options": [
+                  "Farà molto caldo.",
+                  "Pioverà.",
+                  "Ci sarà una tempesta.",
+                  "Farà freddo."
+                ]
+              },
+              "answer": "Farà molto caldo.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "fri.ex.3vd49et51qez4m",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.fri.ex.3vd49et51qez4m",
+              "lessonId": null,
+              "position": 18,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Tu m'as ___: maintenant, je suis d'accord avec toi.",
+                "translation": "Mi hai convinto: adesso sono d’accordo con te.",
+                "options": [
+                  "convaincu",
+                  "convaincre",
+                  "discuter"
+                ]
+              },
+              "answer": "convaincu",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "pt-from-it": {
+    "courseCode": "pt-from-it",
+    "version": "placement-v1",
+    "levels": [
+      {
+        "level": "A1",
+        "firstUnitTitle": "Saluti e presentazioni",
+        "units": 16
+      },
+      {
+        "level": "A2",
+        "firstUnitTitle": "Che cosa hai fatto nel fine settimana?",
+        "units": 12
+      },
+      {
+        "level": "B1",
+        "firstUnitTitle": "Esperienze di vita",
+        "units": 12
+      }
+    ],
+    "bands": [
+      {
+        "level": "A1",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "pti.ex.6xkd459q8ahtmd",
+            "dimension": "vocabulary",
+            "unit": 3,
+            "exercise": {
+              "id": "placement.pti.ex.6xkd459q8ahtmd",
+              "lessonId": null,
+              "position": 1,
+              "type": "translation_choice",
+              "skill": "vocabulary",
+              "prompt": "Che cosa significa “vinte”?",
+              "payload": {
+                "type": "translation_choice",
+                "word": "vinte",
+                "options": [
+                  "venti",
+                  "quindici",
+                  "diciotto",
+                  "dieci"
+                ]
+              },
+              "answer": "venti",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 12,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "pti.ex.7amcgmvl20q9zo",
+            "dimension": "grammar",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.pti.ex.7amcgmvl20q9zo",
+              "lessonId": null,
+              "position": 2,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "A caneta é ___.",
+                "translation": "La penna è rossa.",
+                "options": [
+                  "vermelha",
+                  "vermelho",
+                  "vermelhos",
+                  "vermelhas"
+                ]
+              },
+              "answer": "vermelha",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "pti.ex.6t5npjtiqov2m1",
+            "dimension": "sentences",
+            "unit": 8,
+            "exercise": {
+              "id": "placement.pti.ex.6t5npjtiqov2m1",
+              "lessonId": null,
+              "position": 3,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Almoço e ___ trabalho.",
+                "translation": "Pranzo e poi lavoro.",
+                "options": [
+                  "depois",
+                  "sempre",
+                  "também",
+                  "muito"
+                ]
+              },
+              "answer": "depois",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A1",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "pti.ex.y9kxpch3hikw79",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.pti.ex.y9kxpch3hikw79",
+              "lessonId": null,
+              "position": 4,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Hoje eu não ___, amanhã sim.",
+                "translation": "Oggi non posso, domani sì.",
+                "options": [
+                  "posso",
+                  "pode",
+                  "quero",
+                  "gosto"
+                ]
+              },
+              "answer": "posso",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "pti.ex.ziaakexj3c2xj6",
+            "dimension": "sentences",
+            "unit": 13,
+            "exercise": {
+              "id": "placement.pti.ex.ziaakexj3c2xj6",
+              "lessonId": null,
+              "position": 5,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Ela trabalha em um ___ no centro.",
+                "translation": "Lei lavora in un ufficio in centro.",
+                "options": [
+                  "escritório",
+                  "cozinha",
+                  "garçom",
+                  "motorista"
+                ]
+              },
+              "answer": "escritório",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "pti.ex.057wwj1j6cqpsy",
+            "dimension": "structures",
+            "unit": 15,
+            "exercise": {
+              "id": "placement.pti.ex.057wwj1j6cqpsy",
+              "lessonId": null,
+              "position": 6,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Em",
+                  "dezembro",
+                  "faz",
+                  "muito",
+                  "calor",
+                  "no",
+                  "Brasil"
+                ],
+                "translation": "A dicembre fa molto caldo in Brasile."
+              },
+              "answer": "Em dezembro faz muito calor no Brasil.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A2",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "pti.ex.onj7ruq38t7fj6",
+            "dimension": "sentences",
+            "unit": 2,
+            "exercise": {
+              "id": "placement.pti.ex.onj7ruq38t7fj6",
+              "lessonId": null,
+              "position": 7,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "A ___ foi longa, mas legal.",
+                "translation": "Il viaggio è stato lungo, ma bello.",
+                "options": [
+                  "viagem",
+                  "férias",
+                  "foi",
+                  "fui"
+                ]
+              },
+              "answer": "viagem",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "pti.ex.u9vta9z29zgzct",
+            "dimension": "structures",
+            "unit": 4,
+            "exercise": {
+              "id": "placement.pti.ex.u9vta9z29zgzct",
+              "lessonId": null,
+              "position": 8,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "O",
+                  "meu",
+                  "avô",
+                  "morava",
+                  "numa",
+                  "fazenda"
+                ],
+                "translation": "Mio nonno abitava in una fattoria."
+              },
+              "answer": "O meu avô morava numa fazenda.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "pti.ex.c3sf446t5qpdfg",
+            "dimension": "context",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.pti.ex.c3sf446t5qpdfg",
+              "lessonId": null,
+              "position": 9,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "pti.stim.a2-u5-praia",
+                  "document": "post",
+                  "setting": "Una ragazza racconta una cosa che le è successa in spiaggia.",
+                  "from": "Júlia",
+                  "title": "Que dia!",
+                  "lines": [
+                    "Vocês não vão acreditar no que aconteceu ontem!",
+                    "Primeiro, a gente estava tomando sol na praia de Copacabana.",
+                    "De repente, um cachorro pegou a minha sandália e saiu correndo.",
+                    "Enquanto todo mundo ria, eu corria atrás dele. No final, o dono devolveu a sandália."
+                  ]
+                },
+                "question": "Che cosa stavano facendo in spiaggia?",
+                "options": [
+                  "Stavano prendendo il sole",
+                  "Stavano giocando a calcio",
+                  "Stavano nuotando",
+                  "Stavano mangiando"
+                ]
+              },
+              "answer": "Stavano prendendo il sole",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A2",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "pti.ex.yu2wrf06xaqoqz",
+            "dimension": "structures",
+            "unit": 8,
+            "exercise": {
+              "id": "placement.pti.ex.yu2wrf06xaqoqz",
+              "lessonId": null,
+              "position": 10,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Já",
+                  "marquei",
+                  "uma",
+                  "consulta",
+                  "para",
+                  "amanhã"
+                ],
+                "translation": "Ho già preso appuntamento per domani."
+              },
+              "answer": "Já marquei uma consulta para amanhã.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "pti.ex.f5xqvfrl2sqru6",
+            "dimension": "context",
+            "unit": 10,
+            "exercise": {
+              "id": "placement.pti.ex.f5xqvfrl2sqru6",
+              "lessonId": null,
+              "position": 11,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "pti.stim.a2-u10-app",
+                  "document": "notice",
+                  "setting": "Le istruzioni per usare l’app di una biblioteca.",
+                  "title": "Aplicativo da biblioteca",
+                  "lines": [
+                    "Baixe o aplicativo da Biblioteca Municipal.",
+                    "Crie uma conta com o seu e-mail e escolha uma senha.",
+                    "Não compartilhe a sua senha com ninguém.",
+                    "Para apagar a sua conta, fale com a biblioteca."
+                  ]
+                },
+                "question": "Che cosa bisogna fare prima?",
+                "options": [
+                  "Scaricare l’app della biblioteca",
+                  "Andare in biblioteca",
+                  "Mandare un’e-mail",
+                  "Cancellare l’account"
+                ]
+              },
+              "answer": "Scaricare l’app della biblioteca",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "pti.ex.4zw7ehtf1xvy5h",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.pti.ex.4zw7ehtf1xvy5h",
+              "lessonId": null,
+              "position": 12,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Ela ___ sente cansada hoje.",
+                "translation": "Oggi lei si sente stanca.",
+                "options": [
+                  "se",
+                  "me",
+                  "te",
+                  "nos"
+                ]
+              },
+              "answer": "se",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "pti.ex.txr6afvo9h0dvz",
+            "dimension": "structures",
+            "unit": 2,
+            "exercise": {
+              "id": "placement.pti.ex.txr6afvo9h0dvz",
+              "lessonId": null,
+              "position": 13,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "O",
+                  "meu",
+                  "passatempo",
+                  "favorito",
+                  "é",
+                  "desenhar"
+                ],
+                "translation": "Il mio passatempo preferito è disegnare."
+              },
+              "answer": "O meu passatempo favorito é desenhar.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "pti.ex.51zbtl94hs0mdd",
+            "dimension": "context",
+            "unit": 4,
+            "exercise": {
+              "id": "placement.pti.ex.51zbtl94hs0mdd",
+              "lessonId": null,
+              "position": 14,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "pti.stim.b1-u4-daqui",
+                  "document": "post",
+                  "setting": "Gabi pubblica su un social come immagina la sua vita tra cinque anni.",
+                  "title": "Daqui a cinco anos…",
+                  "lines": [
+                    "Daqui a cinco anos, eu terei trinta anos.",
+                    "Acho que vou morar em Florianópolis, perto da praia.",
+                    "Trabalharei em casa, com o meu computador, e poderei viajar muito.",
+                    "Quando eu tiver dinheiro, vou visitar a Chapada Diamantina.",
+                    "E quando eu visitar vocês, trarei um presente para cada um!",
+                    "Algum dia, quero ter uma casa com varanda e um cachorro.",
+                    "E vocês? O que vocês vão fazer daqui a cinco anos?"
+                  ]
+                },
+                "question": "Che cosa farà Gabi quando avrà soldi?",
+                "options": [
+                  "Visitare la Chapada Diamantina",
+                  "Comprare una macchina",
+                  "Trasferirsi a Belém",
+                  "Smettere di lavorare"
+                ]
+              },
+              "answer": "Visitare la Chapada Diamantina",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "pti.ex.a3hkb1o7j213ii",
+            "dimension": "grammar",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.pti.ex.a3hkb1o7j213ii",
+              "lessonId": null,
+              "position": 15,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "É importante que você ___ a carta antes do prazo.",
+                "translation": "È importante che tu mandi la lettera prima della scadenza.",
+                "options": [
+                  "mande",
+                  "manda",
+                  "mandar",
+                  "mandou"
+                ]
+              },
+              "answer": "mande",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "pti.ex.m5ky8f5dp8x4zh",
+            "dimension": "structures",
+            "unit": 8,
+            "exercise": {
+              "id": "placement.pti.ex.m5ky8f5dp8x4zh",
+              "lessonId": null,
+              "position": 16,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Procuro",
+                  "um",
+                  "aparelho",
+                  "que",
+                  "tenha",
+                  "uma",
+                  "bateria",
+                  "boa"
+                ],
+                "translation": "Cerco un apparecchio che abbia una buona batteria."
+              },
+              "answer": "Procuro um aparelho que tenha uma bateria boa.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "pti.ex.br48ap4rmwyh5f",
+            "dimension": "context",
+            "unit": 10,
+            "exercise": {
+              "id": "placement.pti.ex.br48ap4rmwyh5f",
+              "lessonId": null,
+              "position": 17,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "pti.stim.b1-u10-manchetes",
+                  "document": "post",
+                  "setting": "I titoli del giorno su un sito di notizie.",
+                  "title": "As manchetes do dia",
+                  "lines": [
+                    "Recife: tempestade deixa cinquenta famílias fora de casa.",
+                    "Manaus: incêndio destrói loja no centro de madrugada; ninguém ficou ferido.",
+                    "Governo anuncia bolsas para mil estudantes de escolas públicas.",
+                    "Futebol: o Bahia ganha do Grêmio por 2 a 1 em Salvador.",
+                    "A Festa Junina de Campina Grande começa nesta sexta-feira.",
+                    "Previsão do tempo: sol em São Paulo e chuva no Sul."
+                  ]
+                },
+                "question": "Perché a Recife ci sono cinquanta famiglie senza casa?",
+                "options": [
+                  "Per una tempesta",
+                  "Per un incendio",
+                  "Per una partita di calcio",
+                  "Per una festa"
+                ]
+              },
+              "answer": "Per una tempesta",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "pti.ex.qrmz8xd2zvj5a8",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.pti.ex.qrmz8xd2zvj5a8",
+              "lessonId": null,
+              "position": 18,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Eu ___ ao cinema hoje, mas estou muito cansado.",
+                "translation": "Andrei al cinema oggi, ma sono molto stanco.",
+                "options": [
+                  "iria",
+                  "fui",
+                  "vai"
+                ]
+              },
+              "answer": "iria",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "zh-from-it": {
+    "courseCode": "zh-from-it",
+    "version": "placement-v1",
+    "levels": [
+      {
+        "level": "A1",
+        "firstUnitTitle": "Toni e saluti",
+        "units": 16
+      },
+      {
+        "level": "A2",
+        "firstUnitTitle": "Che cosa hai fatto nel weekend?",
+        "units": 12
+      },
+      {
+        "level": "B1",
+        "firstUnitTitle": "Esperienze di vita",
+        "units": 12
+      }
+    ],
+    "bands": [
+      {
+        "level": "A1",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "zhi.ex.oqs3w146a3w9tp",
+            "dimension": "vocabulary",
+            "unit": 3,
+            "exercise": {
+              "id": "placement.zhi.ex.oqs3w146a3w9tp",
+              "lessonId": null,
+              "position": 1,
+              "type": "translation_choice",
+              "skill": "vocabulary",
+              "prompt": "Che cosa significa “多大”?",
+              "payload": {
+                "type": "translation_choice",
+                "word": "多大",
+                "options": [
+                  "che età?",
+                  "quale?",
+                  "quanti?",
+                  "quest’anno"
+                ]
+              },
+              "answer": "che età?",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 12,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "zhi.ex.1ty5adixiq63tq",
+            "dimension": "grammar",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.zhi.ex.1ty5adixiq63tq",
+              "lessonId": null,
+              "position": 2,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "这是___的电脑？",
+                "translation": "Di chi è questo computer?",
+                "options": [
+                  "谁",
+                  "什么",
+                  "哪",
+                  "吗"
+                ]
+              },
+              "answer": "谁",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "zhi.ex.3epfchvxm5wbhl",
+            "dimension": "sentences",
+            "unit": 7,
+            "exercise": {
+              "id": "placement.zhi.ex.3epfchvxm5wbhl",
+              "lessonId": null,
+              "position": 3,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "这个苹果很___。",
+                "translation": "Questa mela è molto buona.",
+                "options": [
+                  "好吃",
+                  "饿",
+                  "想",
+                  "要"
+                ]
+              },
+              "answer": "好吃",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A1",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "zhi.ex.zb6vw3gtnx7d4q",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.zhi.ex.zb6vw3gtnx7d4q",
+              "lessonId": null,
+              "position": 4,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "她___漂亮。",
+                "translation": "È molto bella.",
+                "options": [
+                  "很",
+                  "是",
+                  "在",
+                  "有"
+                ]
+              },
+              "answer": "很",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "zhi.ex.xeeufdjnike172",
+            "dimension": "sentences",
+            "unit": 13,
+            "exercise": {
+              "id": "placement.zhi.ex.xeeufdjnike172",
+              "lessonId": null,
+              "position": 5,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "她是我的___，我们都是大学生。",
+                "translation": "È la mia compagna di classe; siamo tutte e due studentesse universitarie.",
+                "options": [
+                  "同学",
+                  "医生",
+                  "司机",
+                  "公司"
+                ]
+              },
+              "answer": "同学",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "zhi.ex.m86tacsqzimow7",
+            "dimension": "structures",
+            "unit": 15,
+            "exercise": {
+              "id": "placement.zhi.ex.m86tacsqzimow7",
+              "lessonId": null,
+              "position": 6,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "我",
+                  "的",
+                  "生日",
+                  "是",
+                  "五月",
+                  "八号"
+                ],
+                "translation": "Il mio compleanno è l’8 maggio."
+              },
+              "answer": "我的生日是五月八号。",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A2",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "zhi.ex.w44gf392gjq2m5",
+            "dimension": "sentences",
+            "unit": 3,
+            "exercise": {
+              "id": "placement.zhi.ex.w44gf392gjq2m5",
+              "lessonId": null,
+              "position": 7,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "我不能吃___的。",
+                "translation": "Non posso mangiare cose piccanti.",
+                "options": [
+                  "辣",
+                  "菜单",
+                  "碗",
+                  "请"
+                ]
+              },
+              "answer": "辣",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "zhi.ex.rpq1mi5849gqck",
+            "dimension": "structures",
+            "unit": 4,
+            "exercise": {
+              "id": "placement.zhi.ex.rpq1mi5849gqck",
+              "lessonId": null,
+              "position": 8,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "我",
+                  "晚上",
+                  "给",
+                  "你",
+                  "打电话"
+                ],
+                "translation": "Stasera ti chiamo."
+              },
+              "answer": "我晚上给你打电话。",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "zhi.ex.l3caw11wxvc8wx",
+            "dimension": "context",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.zhi.ex.l3caw11wxvc8wx",
+              "lessonId": null,
+              "position": 9,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "zhi.stim.a2-u5-qingjia",
+                  "document": "message",
+                  "setting": "Anna scrive al suo professore.",
+                  "from": "安娜",
+                  "to": "陈老师",
+                  "lines": [
+                    "陈老师，您好！",
+                    "我生病了，发烧，今天不能来学校。",
+                    "对不起！"
+                  ]
+                },
+                "question": "Perché Anna non va a scuola?",
+                "options": [
+                  "Si è ammalata e ha la febbre",
+                  "Le fa male la pancia",
+                  "Deve lavorare",
+                  "Non si è svegliata in tempo"
+                ]
+              },
+              "answer": "Si è ammalata e ha la febbre",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A2",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "zhi.ex.gv2l5kwpr01vu9",
+            "dimension": "structures",
+            "unit": 9,
+            "exercise": {
+              "id": "placement.zhi.ex.gv2l5kwpr01vu9",
+              "lessonId": null,
+              "position": 10,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "我",
+                  "把",
+                  "照片",
+                  "发",
+                  "给",
+                  "你",
+                  "了"
+                ],
+                "translation": "Ti ho mandato le foto."
+              },
+              "answer": "我把照片发给你了。",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "zhi.ex.acahvxt7nt5mq2",
+            "dimension": "context",
+            "unit": 10,
+            "exercise": {
+              "id": "placement.zhi.ex.acahvxt7nt5mq2",
+              "lessonId": null,
+              "position": 11,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "zhi.stim.a2-u10-jiehun",
+                  "document": "post",
+                  "setting": "Wang Ming racconta una notizia della sua famiglia.",
+                  "from": "王明",
+                  "lines": [
+                    "我姐姐下个月结婚！",
+                    "她的男朋友是我们的邻居。",
+                    "他们是小的时候认识的。",
+                    "我们都很高兴！"
+                  ]
+                },
+                "question": "Chi si sposa il mese prossimo?",
+                "options": [
+                  "La sorella maggiore di Wang Ming",
+                  "Wang Ming",
+                  "La vicina di Wang Ming",
+                  "Il fratello di Wang Ming"
+                ]
+              },
+              "answer": "La sorella maggiore di Wang Ming",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "zhi.ex.0qcuik0b1q7gsp",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.zhi.ex.0qcuik0b1q7gsp",
+              "lessonId": null,
+              "position": 12,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "先写作业，___玩游戏。",
+                "translation": "Prima fai i compiti e poi gioca.",
+                "options": [
+                  "再",
+                  "先",
+                  "也",
+                  "都"
+                ]
+              },
+              "answer": "再",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "zhi.ex.f2ezbuhaa3jdra",
+            "dimension": "structures",
+            "unit": 2,
+            "exercise": {
+              "id": "placement.zhi.ex.f2ezbuhaa3jdra",
+              "lessonId": null,
+              "position": 13,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "奶奶",
+                  "每天",
+                  "晚上",
+                  "都",
+                  "跳",
+                  "广场舞"
+                ],
+                "translation": "La nonna balla in piazza tutte le sere."
+              },
+              "answer": "奶奶每天晚上都跳广场舞。",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "zhi.ex.zycb2wqz5nb4n4",
+            "dimension": "context",
+            "unit": 4,
+            "exercise": {
+              "id": "placement.zhi.ex.zycb2wqz5nb4n4",
+              "lessonId": null,
+              "position": 14,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "zhi.stim.b1-u4-xinnian",
+                  "document": "post",
+                  "setting": "Mark pubblica i suoi buoni propositi per l’anno nuovo.",
+                  "title": "新年计划",
+                  "from": "马克",
+                  "lines": [
+                    "新的一年开始了！这是我的计划：",
+                    "我要每天锻炼半个小时。",
+                    "为了去中国留学，我要努力学中文。",
+                    "我要多看书，不想天天看手机了。",
+                    "我还要存钱，年底去云南旅游。",
+                    "我希望我的计划都能成功！"
+                  ]
+                },
+                "question": "Perché Mark vuole studiare tanto cinese?",
+                "options": [
+                  "Per andare a studiare in Cina",
+                  "Per lavorare in una caffetteria",
+                  "Per trasferirsi a Shenzhen",
+                  "Per leggere il giornale"
+                ]
+              },
+              "answer": "Per andare a studiare in Cina",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "zhi.ex.dj01jg260vbzds",
+            "dimension": "grammar",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.zhi.ex.dj01jg260vbzds",
+              "lessonId": null,
+              "position": 15,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "___的张经理：您好！",
+                "translation": "Gentile direttrice Zhang, buongiorno!",
+                "options": [
+                  "尊敬",
+                  "关于",
+                  "联系",
+                  "客户"
+                ]
+              },
+              "answer": "尊敬",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "zhi.ex.c9uo29mb8mw1xi",
+            "dimension": "structures",
+            "unit": 8,
+            "exercise": {
+              "id": "placement.zhi.ex.c9uo29mb8mw1xi",
+              "lessonId": null,
+              "position": 16,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "手机",
+                  "的",
+                  "电池",
+                  "没",
+                  "电",
+                  "了"
+                ],
+                "translation": "Il cellulare è rimasto senza batteria."
+              },
+              "answer": "手机的电池没电了。",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "zhi.ex.u5cp00rfpseuxl",
+            "dimension": "context",
+            "unit": 10,
+            "exercise": {
+              "id": "placement.zhi.ex.u5cp00rfpseuxl",
+              "lessonId": null,
+              "position": 17,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "zhi.stim.b1-u10-kaihui",
+                  "document": "message",
+                  "setting": "Lin Xiaoyu riassume ai compagni quello che ha detto il professore alla riunione.",
+                  "from": "林小雨",
+                  "lines": [
+                    "大家好！今天开会的时候，陈老师说下个星期一要考试。",
+                    "他告诉我们，考试以前要多看书。",
+                    "老师问大家有没有问题。",
+                    "他还让我们星期五以前把作业发给他。",
+                    "听说这次考试是一个小时。"
+                  ]
+                },
+                "question": "Che cosa ha chiesto il professor Chen?",
+                "options": [
+                  "Di mandargli i compiti entro venerdì",
+                  "Di venire sabato",
+                  "Di leggere il giornale",
+                  "Di non fare domande"
+                ]
+              },
+              "answer": "Di mandargli i compiti entro venerdì",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "zhi.ex.e69335wo73itd4",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.zhi.ex.e69335wo73itd4",
+              "lessonId": null,
+              "position": 18,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "他太忙了，___早饭都没吃。",
+                "translation": "Era così impegnato che non ha nemmeno fatto colazione.",
+                "options": [
+                  "连",
+                  "比",
+                  "跟",
+                  "对"
+                ]
+              },
+              "answer": "连",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      }
+    ],
+    "readings": {
+      "一": "yī",
+      "下": "xià",
+      "下个星期": "xià ge xīngqī",
+      "不": "bù",
+      "个": "gè",
+      "中国": "Zhōngguó",
+      "中文": "Zhōngwén",
+      "为了": "wèile",
+      "也": "yě",
+      "书": "shū",
+      "了": "le",
+      "云南": "Yúnnán",
+      "五": "wǔ",
+      "什么": "shénme",
+      "今天": "jīntiān",
+      "他": "tā",
+      "他们": "tāmen",
+      "以前": "yǐqián",
+      "作业": "zuòyè",
+      "你": "nǐ",
+      "先": "xiān",
+      "八": "bā",
+      "公司": "gōngsī",
+      "关于": "guānyú",
+      "再": "zài",
+      "写": "xiě",
+      "努力": "nǔlì",
+      "医生": "yīshēng",
+      "半": "bàn",
+      "去": "qù",
+      "发": "fā",
+      "发烧": "fāshāo",
+      "号": "hào",
+      "司机": "sījī",
+      "吃": "chī",
+      "同学": "tóngxué",
+      "吗": "ma",
+      "听说": "tīngshuō",
+      "告诉": "gàosu",
+      "哪": "nǎ",
+      "在": "zài",
+      "多": "duō",
+      "多大": "duō dà",
+      "大学生": "dàxuéshēng",
+      "大家": "dàjiā",
+      "天": "tiān",
+      "太": "tài",
+      "奶奶": "nǎinai",
+      "她": "tā",
+      "好": "hǎo",
+      "好吃": "hǎochī",
+      "姐姐": "jiějie",
+      "存钱": "cún qián",
+      "学": "xué",
+      "学校": "xuéxiào",
+      "安娜": "Ānnà",
+      "客户": "kèhù",
+      "对": "duì",
+      "对不起": "duìbuqǐ",
+      "尊敬": "zūnjìng",
+      "小": "xiǎo",
+      "小时": "xiǎoshí",
+      "希望": "xīwàng",
+      "年": "nián",
+      "年底": "niándǐ",
+      "广场舞": "guǎngchǎngwǔ",
+      "开会": "kāihuì",
+      "开始": "kāishǐ",
+      "张": "zhāng",
+      "很": "hěn",
+      "忙": "máng",
+      "您好": "nín hǎo",
+      "想": "xiǎng",
+      "成功": "chénggōng",
+      "我": "wǒ",
+      "我们": "wǒmen",
+      "手机": "shǒujī",
+      "打电话": "dǎ diànhuà",
+      "把": "bǎ",
+      "新": "xīn",
+      "旅游": "lǚyóu",
+      "早饭": "zǎofàn",
+      "星期五": "xīngqīwǔ",
+      "是": "shì",
+      "晚上": "wǎnshang",
+      "月": "yuè",
+      "有": "yǒu",
+      "有没有": "yǒu méiyǒu",
+      "来": "lái",
+      "林小雨": "Lín Xiǎoyǔ",
+      "次": "cì",
+      "每天": "měitiān",
+      "比": "bǐ",
+      "没": "méi",
+      "游戏": "yóuxì",
+      "漂亮": "piàoliang",
+      "照片": "zhàopiàn",
+      "王明": "Wáng Míng",
+      "玩": "wán",
+      "生日": "shēngrì",
+      "生病": "shēngbìng",
+      "电": "diàn",
+      "电池": "diànchí",
+      "电脑": "diànnǎo",
+      "男朋友": "nán péngyou",
+      "留学": "liúxué",
+      "的": "de",
+      "的时候": "de shíhou",
+      "看": "kàn",
+      "碗": "wǎn",
+      "经理": "jīnglǐ",
+      "结婚": "jiéhūn",
+      "给": "gěi",
+      "老师": "lǎoshī",
+      "考试": "kǎoshì",
+      "联系": "liánxì",
+      "能": "néng",
+      "苹果": "píngguǒ",
+      "菜单": "càidān",
+      "要": "yào",
+      "计划": "jìhuà",
+      "认识": "rènshi",
+      "让": "ràng",
+      "说": "shuō",
+      "请": "qǐng",
+      "谁": "shéi",
+      "跟": "gēn",
+      "跳": "tiào",
+      "辣": "là",
+      "还": "hái",
+      "这": "zhè",
+      "连": "lián",
+      "邻居": "línjū",
+      "都": "dōu",
+      "锻炼": "duànliàn",
+      "问": "wèn",
+      "问题": "wèntí",
+      "陈": "Chén",
+      "饿": "è",
+      "马克": "Mǎkè",
+      "高兴": "gāoxìng"
+    }
+  },
+  "de-from-it": {
+    "courseCode": "de-from-it",
+    "version": "placement-v1",
+    "levels": [
+      {
+        "level": "A1",
+        "firstUnitTitle": "Saluti e presentazioni",
+        "units": 17
+      },
+      {
+        "level": "A2",
+        "firstUnitTitle": "Che cosa hai fatto nel fine settimana?",
+        "units": 13
+      },
+      {
+        "level": "B1",
+        "firstUnitTitle": "Esperienze di vita",
+        "units": 12
+      }
+    ],
+    "bands": [
+      {
+        "level": "A1",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "dei.ex.ghsefslr79iyob",
+            "dimension": "vocabulary",
+            "unit": 3,
+            "exercise": {
+              "id": "placement.dei.ex.ghsefslr79iyob",
+              "lessonId": null,
+              "position": 1,
+              "type": "translation_choice",
+              "skill": "vocabulary",
+              "prompt": "Che cosa significa “wie alt bist du?”?",
+              "payload": {
+                "type": "translation_choice",
+                "word": "wie alt bist du?",
+                "options": [
+                  "quanti anni hai?",
+                  "da dove vieni?",
+                  "dove vivi?",
+                  "hai dodici punti?"
+                ]
+              },
+              "answer": "quanti anni hai?",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 12,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "dei.ex.ivitlngd5reu0m",
+            "dimension": "grammar",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.dei.ex.ivitlngd5reu0m",
+              "lessonId": null,
+              "position": 2,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Das Buch ist ___.",
+                "translation": "Il libro è grande.",
+                "options": [
+                  "groß",
+                  "große",
+                  "großes",
+                  "klein"
+                ]
+              },
+              "answer": "groß",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "dei.ex.usg26ac28e0r0z",
+            "dimension": "sentences",
+            "unit": 7,
+            "exercise": {
+              "id": "placement.dei.ex.usg26ac28e0r0z",
+              "lessonId": null,
+              "position": 3,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Ich möchte ___.",
+                "translation": "Vorrei pagare.",
+                "options": [
+                  "zahlen",
+                  "essen",
+                  "trinken"
+                ]
+              },
+              "answer": "zahlen",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A1",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "dei.ex.96jvg0mvbso0h6",
+            "dimension": "grammar",
+            "unit": 12,
+            "exercise": {
+              "id": "placement.dei.ex.96jvg0mvbso0h6",
+              "lessonId": null,
+              "position": 4,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Ich nehme ___ Pullover.",
+                "translation": "Prendo il maglione.",
+                "options": [
+                  "den",
+                  "der",
+                  "die",
+                  "das"
+                ]
+              },
+              "answer": "den",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "dei.ex.r8bzfmfq1ehyg0",
+            "dimension": "sentences",
+            "unit": 14,
+            "exercise": {
+              "id": "placement.dei.ex.r8bzfmfq1ehyg0",
+              "lessonId": null,
+              "position": 5,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Das Buch ist ___ lang.",
+                "translation": "Il libro è piuttosto lungo.",
+                "options": [
+                  "ziemlich",
+                  "sehr",
+                  "ein bisschen",
+                  "nicht"
+                ]
+              },
+              "answer": "ziemlich",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "dei.ex.ahfp58cysib6im",
+            "dimension": "structures",
+            "unit": 16,
+            "exercise": {
+              "id": "placement.dei.ex.ahfp58cysib6im",
+              "lessonId": null,
+              "position": 6,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Im",
+                  "Herbst",
+                  "ist",
+                  "es",
+                  "oft",
+                  "bewölkt"
+                ],
+                "translation": "In autunno è spesso nuvoloso."
+              },
+              "answer": "Im Herbst ist es oft bewölkt.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A2",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "dei.ex.dnv11ndsh4zqhx",
+            "dimension": "sentences",
+            "unit": 2,
+            "exercise": {
+              "id": "placement.dei.ex.dnv11ndsh4zqhx",
+              "lessonId": null,
+              "position": 7,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Letztes Jahr bin ich ins ___ gefahren.",
+                "translation": "L’anno scorso sono andato all’estero.",
+                "options": [
+                  "Ausland",
+                  "Reise",
+                  "Koffer",
+                  "Urlaub"
+                ]
+              },
+              "answer": "Ausland",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "dei.ex.ie716a3th4bxvb",
+            "dimension": "structures",
+            "unit": 4,
+            "exercise": {
+              "id": "placement.dei.ex.ie716a3th4bxvb",
+              "lessonId": null,
+              "position": 8,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Damals",
+                  "waren",
+                  "wir",
+                  "sehr",
+                  "glücklich"
+                ],
+                "translation": "Allora eravamo molto felici."
+              },
+              "answer": "Damals waren wir sehr glücklich.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "dei.ex.2y7x0j5fezu08w",
+            "dimension": "context",
+            "unit": 6,
+            "exercise": {
+              "id": "placement.dei.ex.2y7x0j5fezu08w",
+              "lessonId": null,
+              "position": 9,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "dei.stim.a2-u6-einladung",
+                  "document": "email",
+                  "setting": "Sophie invita i suoi amici al suo compleanno.",
+                  "title": "Einladung",
+                  "from": "Sophie",
+                  "lines": [
+                    "Hallo zusammen!",
+                    "Am Samstag werde ich zwanzig! Ich lade euch zu meiner Feier ein.",
+                    "Wir feiern um sieben Uhr im Garten.",
+                    "Bitte bringt Saft oder Wasser mit. Keine Geschenke, bitte!",
+                    "Ich hole euch um halb sieben am Bahnhof ab.",
+                    "Bis Samstag! Sophie"
+                  ]
+                },
+                "question": "Che cosa devono portare gli invitati?",
+                "options": [
+                  "Succo o acqua.",
+                  "Un regalo.",
+                  "Una torta.",
+                  "Niente."
+                ]
+              },
+              "answer": "Succo o acqua.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A2",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "dei.ex.rfqk4sdqygre2f",
+            "dimension": "structures",
+            "unit": 9,
+            "exercise": {
+              "id": "placement.dei.ex.rfqk4sdqygre2f",
+              "lessonId": null,
+              "position": 10,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Ich",
+                  "arbeite",
+                  "mehr",
+                  "als",
+                  "du"
+                ],
+                "translation": "Lavoro più di te."
+              },
+              "answer": "Ich arbeite mehr als du.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "dei.ex.t77dzj3yjg87an",
+            "dimension": "context",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.dei.ex.t77dzj3yjg87an",
+              "lessonId": null,
+              "position": 11,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "dei.stim.a2-u11-nachbarn",
+                  "document": "post",
+                  "setting": "Sara scrive su un social network dei suoi vicini e del suo ragazzo.",
+                  "from": "Sara",
+                  "lines": [
+                    "Ich wohne seit drei Jahren in Berlin.",
+                    "Meine Nachbarn heißen Paul und Emma. Sie sind seit zehn Jahren verheiratet.",
+                    "Sie streiten sich nie und sie kochen oft zusammen. Das ist schön!",
+                    "Mein Freund Tom und ich streiten uns oft. Aber zusammen sind wir sehr glücklich!"
+                  ]
+                },
+                "question": "Com’è il rapporto tra Paul ed Emma?",
+                "options": [
+                  "Ottimo: non litigano mai e cucinano insieme.",
+                  "Litigano spesso.",
+                  "Si sposano quest’anno.",
+                  "Non si conoscono bene."
+                ]
+              },
+              "answer": "Ottimo: non litigano mai e cucinano insieme.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "dei.ex.rilvpdn8rkf57a",
+            "dimension": "grammar",
+            "unit": 12,
+            "exercise": {
+              "id": "placement.dei.ex.rilvpdn8rkf57a",
+              "lessonId": null,
+              "position": 12,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "An deiner Stelle ___ ich mit dem Chef sprechen.",
+                "translation": "Al tuo posto parlerei con il capo.",
+                "options": [
+                  "würde",
+                  "werde",
+                  "will",
+                  "muss"
+                ]
+              },
+              "answer": "würde",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "dei.ex.lv0wg02axpujf7",
+            "dimension": "structures",
+            "unit": 2,
+            "exercise": {
+              "id": "placement.dei.ex.lv0wg02axpujf7",
+              "lessonId": null,
+              "position": 13,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Wir",
+                  "wandern",
+                  "am",
+                  "Samstag",
+                  "gemeinsam",
+                  "zum",
+                  "See"
+                ],
+                "translation": "Sabato andiamo insieme a piedi fino al lago."
+              },
+              "answer": "Wir wandern am Samstag gemeinsam zum See.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "dei.ex.xk0rxne9dihd1x",
+            "dimension": "context",
+            "unit": 4,
+            "exercise": {
+              "id": "placement.dei.ex.xk0rxne9dihd1x",
+              "lessonId": null,
+              "position": 14,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "dei.stim.b1-u4-zuerich",
+                  "document": "email",
+                  "setting": "Laura scrive alla sua amica Hanna da Friburgo per raccontarle un grande progetto.",
+                  "from": "Laura",
+                  "to": "Hanna",
+                  "lines": [
+                    "Liebe Hanna,",
+                    "ich habe vor, im Herbst nach Zürich auszuwandern!",
+                    "Dort möchte ich selbstständig als Köchin arbeiten.",
+                    "In der Schweiz verdient man mehr, aber das Leben ist auch teurer.",
+                    "Wenn ich mehr Geld hätte, würde ich ein kleines Restaurant kaufen.",
+                    "Seit einem Jahr spare ich jeden Monat.",
+                    "Wenn du Lust hast, besuchst du mich im Winter, ja? Bis bald!"
+                  ]
+                },
+                "question": "Che cosa ha in programma Laura in autunno?",
+                "options": [
+                  "Emigrare a Zurigo.",
+                  "Andare a trovare Hanna.",
+                  "Aprire un ristorante a Friburgo.",
+                  "Fare il giro del mondo."
+                ]
+              },
+              "answer": "Emigrare a Zurigo.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "dei.ex.y18pkl0coa12hh",
+            "dimension": "grammar",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.dei.ex.y18pkl0coa12hh",
+              "lessonId": null,
+              "position": 15,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "Weißt du, ___ der Kunde heute kommt?",
+                "translation": "Sai se il cliente viene oggi?",
+                "options": [
+                  "ob",
+                  "dass",
+                  "wenn",
+                  "weil"
+                ]
+              },
+              "answer": "ob",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "dei.ex.gmv1qfpq2bpyad",
+            "dimension": "structures",
+            "unit": 8,
+            "exercise": {
+              "id": "placement.dei.ex.gmv1qfpq2bpyad",
+              "lessonId": null,
+              "position": 16,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "Ich",
+                  "bin",
+                  "nicht",
+                  "von",
+                  "meinem",
+                  "Handy",
+                  "abhängig"
+                ],
+                "translation": "Non dipendo dal mio cellulare."
+              },
+              "answer": "Ich bin nicht von meinem Handy abhängig.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "dei.ex.wr4dp3k6js0e1q",
+            "dimension": "context",
+            "unit": 10,
+            "exercise": {
+              "id": "placement.dei.ex.wr4dp3k6js0e1q",
+              "lessonId": null,
+              "position": 17,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "dei.stim.b1-u10-schlagzeilen",
+                  "document": "notice",
+                  "setting": "I titoli del mattino in un’app di notizie.",
+                  "title": "Nachrichten am Morgen",
+                  "lines": [
+                    "Köln: Großes Fest im Park fand trotz Regen statt",
+                    "München: Zug nach Wien kam drei Stunden zu spät",
+                    "Hamburg: Polizei fand verlorenen Hund im Museum",
+                    "Basel: Viele Leute kamen zur neuen Bäckerei am Rhein",
+                    "Nachrichten am Handy: Junge Leute lesen oft nur die Schlagzeilen"
+                  ]
+                },
+                "question": "Che cosa è successo a Colonia?",
+                "options": [
+                  "C’è stata una grande festa nel parco, anche se pioveva.",
+                  "La festa non si è fatta per la pioggia.",
+                  "Un treno è arrivato con tre ore di ritardo.",
+                  "La polizia ha trovato un cane nel parco."
+                ]
+              },
+              "answer": "C’è stata una grande festa nel parco, anche se pioveva.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "dei.ex.k0tvhqhtcn62xr",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.dei.ex.k0tvhqhtcn62xr",
+              "lessonId": null,
+              "position": 18,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "___ wir das Fest im Juni machen?",
+                "translation": "Potremmo fare la festa a giugno?",
+                "options": [
+                  "Könnten",
+                  "Könnt",
+                  "Könnte",
+                  "Müssen"
+                ]
+              },
+              "answer": "Könnten",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ja-from-it": {
+    "courseCode": "ja-from-it",
+    "version": "placement-v1",
+    "levels": [
+      {
+        "level": "A1",
+        "firstUnitTitle": "Saluti e presentazioni",
+        "units": 16
+      },
+      {
+        "level": "A2",
+        "firstUnitTitle": "Che cosa stai facendo?",
+        "units": 12
+      },
+      {
+        "level": "B1",
+        "firstUnitTitle": "Ricordi d’infanzia",
+        "units": 12
+      }
+    ],
+    "bands": [
+      {
+        "level": "A1",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "jai.ex.yudzzp12om0az3",
+            "dimension": "vocabulary",
+            "unit": 3,
+            "exercise": {
+              "id": "placement.jai.ex.yudzzp12om0az3",
+              "lessonId": null,
+              "position": 1,
+              "type": "translation_choice",
+              "skill": "vocabulary",
+              "prompt": "Che cosa significa “なんさい”?",
+              "payload": {
+                "type": "translation_choice",
+                "word": "なんさい",
+                "options": [
+                  "quanti anni?",
+                  "di dove?",
+                  "mille",
+                  "cento"
+                ]
+              },
+              "answer": "quanti anni?",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 12,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "jai.ex.jtd8d36lcsxx57",
+            "dimension": "grammar",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.jai.ex.jtd8d36lcsxx57",
+              "lessonId": null,
+              "position": 2,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "あに ___ います。",
+                "translation": "Ho un fratello maggiore.",
+                "options": [
+                  "が",
+                  "と",
+                  "の",
+                  "か"
+                ]
+              },
+              "answer": "が",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "jai.ex.jhiqoey0i2om27",
+            "dimension": "sentences",
+            "unit": 7,
+            "exercise": {
+              "id": "placement.jai.ex.jhiqoey0i2om27",
+              "lessonId": null,
+              "position": 3,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "___ 12時 に さかな を 食べます。",
+                "translation": "A mezzogiorno, alle dodici, mangio pesce.",
+                "options": [
+                  "ひる",
+                  "よる",
+                  "あさ",
+                  "いま"
+                ]
+              },
+              "answer": "ひる",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A1",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "jai.ex.mevpr5vhz9xlha",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.jai.ex.mevpr5vhz9xlha",
+              "lessonId": null,
+              "position": 4,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "この ラーメン は ___ おいしくない です。",
+                "translation": "Questo ramen non è molto buono.",
+                "options": [
+                  "あまり",
+                  "とても",
+                  "でも",
+                  "も"
+                ]
+              },
+              "answer": "あまり",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "jai.ex.hmn4god3v9550y",
+            "dimension": "sentences",
+            "unit": 13,
+            "exercise": {
+              "id": "placement.jai.ex.hmn4god3v9550y",
+              "lessonId": null,
+              "position": 5,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "すみません、 どようび は ちょっと ___ です。",
+                "translation": "Mi dispiace, sabato sono un po’ impegnato.",
+                "options": [
+                  "いそがしい",
+                  "ひま",
+                  "いっしょに",
+                  "しゅうまつ"
+                ]
+              },
+              "answer": "いそがしい",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "jai.ex.bq2n8gpfn68sf1",
+            "dimension": "structures",
+            "unit": 15,
+            "exercise": {
+              "id": "placement.jai.ex.bq2n8gpfn68sf1",
+              "lessonId": null,
+              "position": 6,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "えき",
+                  "まで",
+                  "どうやって",
+                  "行きます",
+                  "か"
+                ],
+                "translation": "Come arrivo alla stazione?"
+              },
+              "answer": "えき まで どうやって 行きます か",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A2",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "jai.ex.kog08y98od4h7d",
+            "dimension": "sentences",
+            "unit": 2,
+            "exercise": {
+              "id": "placement.jai.ex.kog08y98od4h7d",
+              "lessonId": null,
+              "position": 7,
+              "type": "fill_blank",
+              "skill": "vocabulary",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "ここ で たばこ は ___ です。",
+                "translation": "Qui le sigarette non sono permesse.",
+                "options": [
+                  "だめ",
+                  "すき",
+                  "しずか",
+                  "ゆうめい"
+                ]
+              },
+              "answer": "だめ",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "jai.ex.sfec2c4v52f881",
+            "dimension": "structures",
+            "unit": 4,
+            "exercise": {
+              "id": "placement.jai.ex.sfec2c4v52f881",
+              "lessonId": null,
+              "position": 8,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "おてら",
+                  "に",
+                  "2かい",
+                  "行きました"
+                ],
+                "translation": "Sono andato al tempio due volte."
+              },
+              "answer": "おてら に 2かい 行きました",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "jai.ex.a534n128svolvw",
+            "dimension": "context",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.jai.ex.a534n128svolvw",
+              "lessonId": null,
+              "position": 9,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "jai.stim.a2-u5-heya",
+                  "document": "message",
+                  "setting": "ルイス cerca casa e scrive ad アナ delle stanze che ha visto.",
+                  "from": "ルイス",
+                  "to": "アナ",
+                  "lines": [
+                    "アナ さん、きょう へや を 見ました。",
+                    "えき の ちかく の へや は せまい です。",
+                    "こうえん の となり の へや は ひろくて しずか です。でも えき から とおい です。",
+                    "まち の なか の へや が いちばん たかい です。",
+                    "わたし は こうえん の となり の へや が いちばん すき です。"
+                  ]
+                },
+                "question": "Com’è la stanza vicino alla stazione?",
+                "options": [
+                  "È stretta.",
+                  "È spaziosa e tranquilla.",
+                  "È la più cara.",
+                  "È lontana dalla stazione."
+                ]
+              },
+              "answer": "È stretta.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "A2",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "jai.ex.hnexsv8juldwwq",
+            "dimension": "structures",
+            "unit": 8,
+            "exercise": {
+              "id": "placement.jai.ex.hnexsv8juldwwq",
+              "lessonId": null,
+              "position": 10,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "デザート",
+                  "を",
+                  "ふたつ",
+                  "おねがいします"
+                ],
+                "translation": "Due dessert, per favore."
+              },
+              "answer": "デザート を ふたつ おねがいします",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "jai.ex.j4kpp077bqwdwl",
+            "dimension": "context",
+            "unit": 10,
+            "exercise": {
+              "id": "placement.jai.ex.j4kpp077bqwdwl",
+              "lessonId": null,
+              "position": 11,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "jai.stim.a2-u10-kuruma",
+                  "document": "post",
+                  "setting": "Yui racconta su un social che cosa pensa della macchina e della bicicletta.",
+                  "from": "ゆい",
+                  "lines": [
+                    "わたし の まち は えき から とおい です。",
+                    "バス も あまり 来ない ので、 くるま が ひつよう です。",
+                    "でも、 ともだち の けんた さん は くるま に はんたい です。",
+                    "けんた さん は じてんしゃ の ほう が いい と おもって います。",
+                    "でも、 ふゆ は さむい ので、 わたし は じてんしゃ に はんたい です。",
+                    "どう おもいます か？"
+                  ]
+                },
+                "question": "Perché Yui ha bisogno di una macchina?",
+                "options": [
+                  "Perché la stazione è lontana e gli autobus passano raramente.",
+                  "Perché i treni sono cari.",
+                  "Perché lavora in un’altra città.",
+                  "Perché non le piace camminare."
+                ]
+              },
+              "answer": "Perché la stazione è lontana e gli autobus passano raramente.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "jai.ex.v2cxvxshga5wwr",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.jai.ex.v2cxvxshga5wwr",
+              "lessonId": null,
+              "position": 12,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "いっしょに 行きません か？ — すみません、 あした は ___…",
+                "translation": "Andiamo insieme? — Mi dispiace, domani è un po’…",
+                "options": [
+                  "ちょっと",
+                  "とても",
+                  "よく",
+                  "いつも"
+                ]
+              },
+              "answer": "ちょっと",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 1,
+        "items": [
+          {
+            "sourceId": "jai.ex.1tvifjk1c425ry",
+            "dimension": "structures",
+            "unit": 2,
+            "exercise": {
+              "id": "placement.jai.ex.1tvifjk1c425ry",
+              "lessonId": null,
+              "position": 13,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "すこしずつ",
+                  "日本語",
+                  "が",
+                  "はなせる",
+                  "よう",
+                  "に",
+                  "なりました"
+                ],
+                "translation": "Un po’ alla volta sono riuscito a parlare giapponese."
+              },
+              "answer": "すこしずつ 日本語 が はなせる よう に なりました",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "jai.ex.p82la3o86v0ucg",
+            "dimension": "context",
+            "unit": 4,
+            "exercise": {
+              "id": "placement.jai.ex.p82la3o86v0ucg",
+              "lessonId": null,
+              "position": 14,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "jai.stim.b1-u4-shutchou",
+                  "document": "schedule",
+                  "setting": "Luis annota sulla sua agenda un viaggio di lavoro a Fukuoka.",
+                  "title": "しゅっちょう の よてい",
+                  "lines": [
+                    "げつようび、 あさ 8時 の ひこうき で 福岡 へ 行きます。",
+                    "2時 から おきゃくさん の かいしゃ で 会議 が あります。",
+                    "よる は おきゃくさん と いっしょに ごはん を 食べます。",
+                    "かようび、 10時 に 東京 に かえります。",
+                    "かえった あと で、 じょうし に しゅっちょう の ほうこく を しなければ なりません。",
+                    "しゅっちょう の しりょう は すいようび まで に だします。"
+                  ]
+                },
+                "question": "Come va Luis a Fukuoka?",
+                "options": [
+                  "In aereo, lunedì alle otto di mattina.",
+                  "In treno, lunedì pomeriggio.",
+                  "In aereo, martedì alle dieci.",
+                  "In autobus, lunedì sera."
+                ]
+              },
+              "answer": "In aereo, lunedì alle otto di mattina.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "jai.ex.gjtaobiz5f9x7e",
+            "dimension": "grammar",
+            "unit": 5,
+            "exercise": {
+              "id": "placement.jai.ex.gjtaobiz5f9x7e",
+              "lessonId": null,
+              "position": 15,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "はやく よやく ___ よかった。 もう きっぷ が ありません。",
+                "translation": "Avrei dovuto prenotare prima. Non ci sono più biglietti.",
+                "options": [
+                  "すれば",
+                  "しなければ",
+                  "して",
+                  "しよう"
+                ]
+              },
+              "answer": "すれば",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "half": 2,
+        "items": [
+          {
+            "sourceId": "jai.ex.53yokfj0huc00v",
+            "dimension": "structures",
+            "unit": 8,
+            "exercise": {
+              "id": "placement.jai.ex.53yokfj0huc00v",
+              "lessonId": null,
+              "position": 16,
+              "type": "order_words",
+              "skill": "sentence_building",
+              "prompt": "Metti le parole in ordine",
+              "payload": {
+                "type": "order_words",
+                "tokens": [
+                  "インターネット",
+                  "で",
+                  "けんさく",
+                  "しました"
+                ],
+                "translation": "L’ho cercato su internet."
+              },
+              "answer": "インターネット で けんさく しました",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 25,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "jai.ex.ey5xa4ypjii42l",
+            "dimension": "context",
+            "unit": 10,
+            "exercise": {
+              "id": "placement.jai.ex.ey5xa4ypjii42l",
+              "lessonId": null,
+              "position": 17,
+              "type": "context_choice",
+              "skill": "reading",
+              "prompt": "Leggi e rispondi",
+              "payload": {
+                "type": "context_choice",
+                "stimulus": {
+                  "kind": "reading",
+                  "id": "jai.stim.b1-u10-nikki",
+                  "document": "post",
+                  "setting": "Ayaka racconta su un social una giornata difficile.",
+                  "from": "あやか",
+                  "lines": [
+                    "きょう は ほんとうに こまりました。",
+                    "あさ、 でんしゃ の なか で スマホ を なくして しまいました。",
+                    "えき で きいても、 ありませんでした。",
+                    "もう ない かもしれない と おもって、 なみだ が でそう でした。",
+                    "でも、 よる けいさつ から でんわ が ありました。",
+                    "スマホ は つぎ の えき に あった そう です。",
+                    "ほんとうに ほっと しました。"
+                  ]
+                },
+                "question": "Che cosa è successo ad Ayaka la mattina?",
+                "options": [
+                  "Ha perso il cellulare sul treno.",
+                  "Ha dimenticato il cellulare a casa.",
+                  "È arrivata tardi alla stazione.",
+                  "Ha litigato con un amico sul treno."
+                ]
+              },
+              "answer": "Ha perso il cellulare sul treno.",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 50,
+              "wordIds": []
+            }
+          },
+          {
+            "sourceId": "jai.ex.yjb1b46xno0xqz",
+            "dimension": "grammar",
+            "unit": 11,
+            "exercise": {
+              "id": "placement.jai.ex.yjb1b46xno0xqz",
+              "lessonId": null,
+              "position": 18,
+              "type": "fill_blank",
+              "skill": "grammar",
+              "prompt": "Completa la frase",
+              "payload": {
+                "type": "fill_blank",
+                "sentence": "ふたつ の みせ を ___、 やすい ほう で かいました。",
+                "translation": "Ho confrontato i due negozi e ho comprato in quello più economico.",
+                "options": [
+                  "くらべて",
+                  "くらべる",
+                  "くらべた",
+                  "くらべ"
+                ]
+              },
+              "answer": "くらべて",
+              "acceptedAnswers": [],
+              "explanation": null,
+              "difficulty": 1,
+              "recommendedSeconds": 15,
+              "wordIds": []
+            }
+          }
+        ]
+      }
+    ]
   }
 };
