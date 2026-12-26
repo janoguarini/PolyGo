@@ -62,7 +62,7 @@ import {
 import { useLanguageName } from '@/i18n/languages';
 import { toUserMessage } from '@/lib/errors';
 import { track } from '@/lib/analytics';
-import { metaRegistration, requestTracking } from '@/lib/metaEvents';
+import { requestTracking } from '@/lib/metaEvents';
 import { playSound } from '@/lib/sounds';
 
 /**
@@ -253,10 +253,10 @@ export default function OnboardingScreen() {
               auto_username: parsed.data === autoName,
               interface_language: ui,
             });
-            // Meta Ads: cuenta creada, y en iOS el aviso de rastreo (una vez, ya dentro de la app):
+            // En iOS, el aviso de rastreo (una vez, ya dentro de la app; el registro para Meta Ads lo
+            // manda useCompleteOnboarding):
             // recién cuando el formulario de GDPR de los anuncios se resolvió y sólo si ahí aceptó
             // (App Store 5.1.1(iv): nunca preguntar por el rastreo a quien ya dijo que no).
-            void metaRegistration();
             void trackingAllowedByAdsConsent().then((allowed) => {
               if (allowed) setTimeout(() => void requestTracking(), 1500);
             });
@@ -501,6 +501,13 @@ export default function OnboardingScreen() {
                 if (picked) track('username_suggestion_used');
                 setUsedSuggestion(picked);
                 setUsername(text);
+                setUsernameError(undefined);
+              }}
+              onRoll={(name) => {
+                track('username_rolled');
+                setAutoName(name);
+                setUsedSuggestion(false);
+                setUsername(name);
                 setUsernameError(undefined);
               }}
               check={nameCheck}

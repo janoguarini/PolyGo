@@ -14,7 +14,7 @@ import {
   type CosmeticRarity,
 } from '@shared/cosmetics';
 import { compatibilityFor, isCosmeticCompatible } from '@shared/cosmeticCompatibility';
-import { DEFAULT_AVATAR } from '@shared/profile';
+import { DEFAULT_AVATAR, USERNAME_MAX, cleanPlayerName, isValidPlayerName } from '@shared/profile';
 
 import {
   Avatar,
@@ -65,10 +65,8 @@ import { xpStrings } from '@/features/xp/strings';
 import { useStrings } from '@/i18n';
 import { editProfileStrings } from '@/i18n/screens/editProfile';
 import { toUserMessage } from '@/lib/errors';
+import { useUsernameCheck } from '@/features/profile/useUsernameCheck';
 import { useKeyboardVisible } from '@/lib/useKeyboardVisible';
-
-// Mismo límite que el CHECK de profiles.display_name.
-const MAX_NAME = 40;
 
 type Tab = 'avatar' | 'identity' | CosmeticKind;
 
@@ -76,7 +74,7 @@ const TABS: { id: Exclude<Tab, 'skin'>; Icon: typeof Smile }[] = [
   { id: 'avatar', Icon: Smile },
   { id: 'frame', Icon: ScanFace },
   { id: 'background', Icon: Paintbrush },
-  // Nombre visible y título (Configuración abre directo esta pestaña).
+  // Nombre y título (Configuración abre directo esta pestaña).
   { id: 'identity', Icon: PenLine },
 ];
 
@@ -232,8 +230,20 @@ function EditProfileForm({
     if (photo && skinOn) setAvatarId(lastBasicAvatar);
   };
 
-  const trimmed = displayName.trim();
-  const nameError = trimmed.length === 0 ? t.nameEmpty : undefined;
+  const trimmed = cleanPlayerName(displayName);
+  // Un solo nombre para todo: cambiarlo cambia cómo te ven los demás (lo sincroniza la base).
+  const nameCheck = useUsernameCheck(trimmed === initial.displayName ? '' : displayName);
+  const nameError =
+    trimmed.length === 0
+      ? t.nameEmpty
+      : trimmed === initial.displayName
+        ? undefined
+        : !isValidPlayerName(trimmed)
+          ? t.nameInvalid
+          : nameCheck.status === 'taken' && nameCheck.name === trimmed
+            ? t.nameTaken
+            : undefined;
+  const nameChecking = nameCheck.status === 'checking';
   const profileChanged =
     trimmed !== initial.displayName ||
     avatarChanged ||
@@ -414,7 +424,7 @@ function EditProfileForm({
             label={toBuy.length > 0 ? t.buyAndSave(price) : t.save}
             icon={toBuy.length > 0 ? <PolyCoin size={18} /> : undefined}
             size="lg"
-            disabled={qaReadOnly || !changed || Boolean(nameError) || missing > 0}
+            disabled={qaReadOnly || !changed || Boolean(nameError) || nameChecking || missing > 0}
             loading={save.isPending}
             onPress={() => save.mutate()}
           />
@@ -473,7 +483,7 @@ function EditProfileForm({
 
       {tab === 'identity' ? (
         <>
-          {/* Nombre visible: tarjeta destacada, el nombre grande. */}
+          {/* Nombre: tarjeta destacada, el nombre grande. */}
           <LinearGradient
             colors={['#3F2391', '#24145C', '#160F3A']}
             start={{ x: 0, y: 0 }}
@@ -490,7 +500,7 @@ function EditProfileForm({
               label=""
               value={displayName}
               onChangeText={setDisplayName}
-              maxLength={MAX_NAME}
+              maxLength={USERNAME_MAX}
               autoCapitalize="words"
               error={nameError}
               style={styles.nameInput}

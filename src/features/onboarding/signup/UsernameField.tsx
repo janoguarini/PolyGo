@@ -1,8 +1,10 @@
 import * as Haptics from 'expo-haptics';
-import { CircleCheck, CircleX, Sparkles } from 'lucide-react-native';
+import { CircleCheck, CircleX, Dices, Sparkles } from 'lucide-react-native';
 import { useEffect } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
+
+import { USERNAME_MAX, randomUsernames } from '@shared/profile';
 
 import { Text, TextField, calmEnter, colors, radii, spacing, themedStyles } from '@/design-system';
 import type { UsernameCheck } from '@/features/profile/useUsernameCheck';
@@ -12,17 +14,21 @@ import { signupStrings } from './strings';
 
 /**
  * Nombre de jugador con comprobación en vivo: tilde verde si está libre; si ya existe, tres nombres
- * parecidos y libres para elegir con un toque.
+ * parecidos y libres para elegir con un toque. El dado pone otro al azar (si justo estuviera ocupado, lo
+ * dice la misma comprobación).
  */
 export function UsernameField({
   value,
   onChange,
+  onRoll,
   check,
   submitError,
   onSubmit,
 }: {
   value: string;
   onChange: (next: string) => void;
+  /** Tocó el dado: nombre nuevo al azar. */
+  onRoll: (name: string) => void;
   check: UsernameCheck;
   /** Error al enviar (red, o el nombre se ocupó justo antes): manda sobre el estado en vivo. */
   submitError?: string;
@@ -49,7 +55,7 @@ export function UsernameField({
           ? t.usernameCheckFailed
           : undefined);
 
-  const trailing =
+  const statusIcon =
     status === 'checking' ? (
       <ActivityIndicator color={colors.primarySoft} accessibilityLabel={t.usernameChecking} />
     ) : status === 'available' && !submitError ? (
@@ -62,6 +68,24 @@ export function UsernameField({
       </View>
     ) : null;
 
+  const trailing = (
+    <View style={styles.trailing} pointerEvents="box-none">
+      <View pointerEvents="none">{statusIcon}</View>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t.rollName}
+        hitSlop={8}
+        onPress={() => {
+          void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+          onRoll(randomUsernames(1)[0]!);
+        }}
+        style={({ pressed }) => [styles.dice, pressed && styles.pressed]}
+      >
+        <Dices color={colors.primarySoft} size={24} />
+      </Pressable>
+    </View>
+  );
+
   return (
     <View style={styles.wrap}>
       <TextField
@@ -71,11 +95,12 @@ export function UsernameField({
         error={error}
         success={status === 'available' && !submitError}
         trailing={trailing}
+        style={styles.input}
         // El aviso de «disponible» ocupa el lugar de la ayuda: escribir no corre nada para abajo.
         hint={status === 'available' && !submitError ? undefined : t.usernameHint}
-        autoCapitalize="none"
+        autoCapitalize="words"
         autoCorrect={false}
-        maxLength={20}
+        maxLength={USERNAME_MAX}
         onSubmitEditing={onSubmit}
       />
 
@@ -123,6 +148,17 @@ export function UsernameField({
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     wrap: { gap: spacing.sm },
+    // Lugar para el estado y el dado: un nombre largo no queda debajo.
+    input: { paddingRight: 100 },
+    trailing: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    dice: {
+      width: 40,
+      height: 40,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: radii.md,
+      backgroundColor: colors.surfaceRaised,
+    },
     okRow: { flexDirection: 'row', alignItems: 'center' },
     suggestions: { gap: spacing.sm },
     suggestionsTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },

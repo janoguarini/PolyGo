@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import type { ArcadeSnapshot } from '@shared/arcade';
 import { BOT_IDENTITIES, botIdentityByName, pickBotIdentity } from '@shared/botIdentities';
 import { cosmeticById } from '@shared/cosmetics';
-import { AVATAR_IDS, USERNAME_REGEX } from '@shared/profile';
+import { AVATAR_IDS } from '@shared/profile';
 import type { BattleSnapshot, PublicPlayer } from '@shared/protocol';
 
 import { BACKGROUND_IMAGES, FRAME_ART, SKIN_IMAGES } from '@/features/cosmetics/assets';
@@ -126,11 +126,10 @@ describe('catálogo de identidades', () => {
     for (const id of ids) expect(id).toMatch(/^[a-z]+(-[a-z]+)+$/);
   });
 
-  it('cada nombre es nombre y apellido, entra en battle_players.bot_name y nunca es un usuario real', () => {
+  it('cada nombre es nombre y apellido y entra en battle_players.bot_name', () => {
     for (const { name } of BOT_IDENTITIES) {
       expect(name).toMatch(/^\S+ \S+$/);
       expect(name.length).toBeLessThanOrEqual(20);
-      expect(USERNAME_REGEX.test(name)).toBe(false);
       expect(botIdentityByName(name)?.name).toBe(name);
     }
     expect(botIdentityByName('Kiko')).toBeUndefined();

@@ -44,9 +44,6 @@ import { setMetaEnabled } from '@/lib/metaEvents';
 import { env } from '@/lib/env';
 import { toUserMessage } from '@/lib/errors';
 
-/** Cuentas que ven «Rehacer el tutorial» (para revisar cómo quedó). */
-const TUTORIAL_TESTERS = ['janitogap'];
-
 /**
  * Ajustes, compactos: recordatorio, idioma de la app (con bandera), sonido, privacidad, bloqueados y
  * cuenta. Cada opción es una fila con emoji; sólo hay texto de ayuda cuando hace falta hacer algo
@@ -208,7 +205,8 @@ export default function SettingsScreen() {
           />
           <Divider />
           <LinkRow emoji="✏️" label={t.editProfile} onPress={() => router.push('/edit-profile')} />
-          {profile.username && TUTORIAL_TESTERS.includes(profile.username) ? (
+          {/* Para revisar cómo quedó: por cuenta y no por nombre, que se puede cambiar. */}
+          {isAdmin ? (
             <>
               <Divider />
               <LinkRow

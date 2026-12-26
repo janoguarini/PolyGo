@@ -22,6 +22,7 @@ export type AnalyticsEvent =
   | 'onboarding_step_viewed'
   | 'onboarding_completed'
   | 'username_suggestion_used'
+  | 'username_rolled'
   | 'tutorial_completed'
   | 'tutorial_skipped'
   // Partida de prueba del tutorial (src/features/onboarding/trial) y qué eligió después.

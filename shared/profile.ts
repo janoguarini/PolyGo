@@ -4,48 +4,104 @@ import { COUNTRY_ORDER, countryNameIn, type CountryCode } from './countries';
 
 /** Reglas de perfil compartidas entre formularios y backend (el SQL replica estas reglas). */
 
-export const USERNAME_REGEX = /^[a-z0-9_]{3,20}$/;
+export const USERNAME_MIN = 2;
+export const USERNAME_MAX = 20;
+
+const SPACES =
+  /[\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]+/g;
+/** Invisibles y de control (no los selectores ni las uniones de emojis: FE0F y 200D). */
+const INVISIBLE =
+  /[\u0000-\u001F\u007F-\u009F\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180F\u200B\u200C\u200E\u200F\u202A-\u202E\u2060-\u206F\u2800\u3164\uFEFF\uFFA0\uFFF0-\uFFFD]/g;
+
+/**
+ * Nombre listo para guardar: sin caracteres invisibles, espacios simples y sin tildes apiladas. Igual
+ * que clean_player_name en la base (20270407120000_free_player_names).
+ */
+export function cleanPlayerName(raw: string): string {
+  return raw
+    .normalize('NFC')
+    .replace(SPACES, ' ')
+    .replace(INVISIBLE, '')
+    .replace(/([\u0300-\u036F]{2})[\u0300-\u036F]+/g, '$1')
+    .replace(/^ +| +$/g, '');
+}
+
+/** De 2 a 20 caracteres, con lo que sea: mayúsculas, espacios, tildes, otros alfabetos, emojis. */
+export function isValidPlayerName(name: string): boolean {
+  const length = [...name].length;
+  return (
+    name === cleanPlayerName(name) &&
+    length >= USERNAME_MIN &&
+    length <= USERNAME_MAX &&
+    name.replace(/[\u200D\uFE0E\uFE0F]/g, '').trim() !== ''
+  );
+}
 
 export const usernameSchema = z
   .string()
-  .trim()
-  .toLowerCase()
-  .regex(USERNAME_REGEX, 'Usa de 3 a 20 caracteres: letras minúsculas, números o "_".');
+  .transform(cleanPlayerName)
+  .refine(isValidPlayerName, 'Usa de 2 a 20 caracteres.');
 
-const RANDOM_BASES = ['polyfox', 'foxy', 'polyglot', 'wordfox', 'linguist', 'polygo'] as const;
+/** Palabras que se entienden en todos los idiomas de la app: «NinjaPanda482». */
+const RANDOM_FIRST = [
+  'Ninja',
+  'Turbo',
+  'Mega',
+  'Super',
+  'Cosmic',
+  'Neon',
+  'Pixel',
+  'Magic',
+  'Royal',
+  'Astro',
+  'Poly',
+  'Ultra',
+] as const;
+const RANDOM_SECOND = [
+  'Fox',
+  'Panda',
+  'Tiger',
+  'Dragon',
+  'Falcon',
+  'Koala',
+  'Puma',
+  'Comet',
+  'Rocket',
+  'Phoenix',
+  'Samurai',
+  'Robot',
+] as const;
 
 /**
- * Nombres de jugador al azar (p. ej. «wordfox4821») para dejar el registro ya completo: quien entra
+ * Nombres de jugador al azar (p. ej. «NinjaPanda482») para dejar el registro ya completo: quien entra
  * con Apple no tiene que escribir nada (App Store 4: no pedir datos tras Sign in with Apple). Nunca
  * usan el nombre real. `random` es inyectable para los tests.
  */
 export function randomUsernames(count = 5, random: () => number = Math.random): string[] {
   const out = new Set<string>();
   for (let i = 0; out.size < count && i < count * 4; i++) {
-    const base = RANDOM_BASES[Math.floor(random() * RANDOM_BASES.length)]!;
-    const name = `${base}${1000 + Math.floor(random() * 9000)}`;
-    if (USERNAME_REGEX.test(name)) out.add(name);
+    const first = RANDOM_FIRST[Math.floor(random() * RANDOM_FIRST.length)]!;
+    const second = RANDOM_SECOND[Math.floor(random() * RANDOM_SECOND.length)]!;
+    out.add(`${first}${second}${100 + Math.floor(random() * 900)}`);
   }
   return [...out];
 }
 
 /**
- * Nombres parecidos a `raw` para sugerir cuando el elegido ya existe: el mismo nombre normalizado
- * (sin tildes ni símbolos) con números o un toque de juego (_pro, the_…, _fox). Todos cumplen
- * USERNAME_REGEX y ninguno es el nombre pedido. `random` es inyectable para los tests.
+ * Nombres parecidos a `raw` para sugerir cuando el elegido ya existe: el mismo nombre, como se escribió,
+ * con números o un toque de juego (_pro, the_…, _fox). Todos son válidos y ninguno es el nombre pedido.
+ * `random` es inyectable para los tests.
  */
 export function suggestUsernames(raw: string, random: () => number = Math.random): string[] {
-  let base = raw
-    .trim()
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9_]/g, '')
-    .replace(/_+/g, '_')
-    .replace(/^_|_$/g, '');
-  if (base.length < 3) base = `${base}poly`;
+  const original = cleanPlayerName(raw);
+  const base = original.length < USERNAME_MIN ? `${original}Poly` : original;
   const fit = (prefix: string, suffix: string) =>
-    prefix + base.slice(0, 20 - prefix.length - suffix.length) + suffix;
+    prefix +
+    [...base]
+      .slice(0, USERNAME_MAX - prefix.length - suffix.length)
+      .join('')
+      .trimEnd() +
+    suffix;
   const digits = (n: number) => String(10 ** (n - 1) + Math.floor(random() * 9 * 10 ** (n - 1)));
   const candidates = [
     fit('', digits(2)),
@@ -59,8 +115,7 @@ export function suggestUsernames(raw: string, random: () => number = Math.random
     fit('real_', ''),
     fit('', digits(4)),
   ];
-  const original = raw.trim().toLowerCase();
-  return [...new Set(candidates)].filter((c) => USERNAME_REGEX.test(c) && c !== original);
+  return [...new Set(candidates)].filter((c) => isValidPlayerName(c) && c !== original);
 }
 
 export const DAILY_GOALS = [5, 10, 15, 20] as const;

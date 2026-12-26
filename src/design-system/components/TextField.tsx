@@ -60,7 +60,7 @@ export function TextField({
           {...rest}
         />
         {trailing ? (
-          <View style={styles.trailing} pointerEvents="none">
+          <View style={styles.trailing} pointerEvents="box-none">
             {trailing}
           </View>
         ) : null}

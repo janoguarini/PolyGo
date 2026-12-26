@@ -8,7 +8,7 @@ export type UsernameStatus = 'idle' | 'invalid' | 'checking' | 'available' | 'ta
 
 export interface UsernameCheck {
   status: UsernameStatus;
-  /** El nombre ya normalizado (minúsculas, sin espacios) que se comprobó. */
+  /** El nombre ya normalizado (sin espacios de más ni invisibles) que se comprobó. */
   name: string | null;
   /** Aviso del formato (sólo con status 'invalid'). */
   message?: string;

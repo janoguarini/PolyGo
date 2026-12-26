@@ -142,6 +142,20 @@ describe('registro gamificado', () => {
     expect(screen.queryByLabelText(/^Usar /)).toBeNull();
   });
 
+  it('el dado pone otro nombre al azar, distinto cada vez y libre', async () => {
+    await render(<OnboardingScreen />);
+    await toUsernameStep();
+    const field = () => screen.getByLabelText('Nombre de jugador').props.value as string;
+    const seen = new Set([field()]);
+    for (let i = 0; i < 4; i++) {
+      await fireEvent.press(screen.getByLabelText('Otro nombre al azar'));
+      seen.add(field());
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(4);
+    expect(field()).toMatch(/^[A-Z][a-z]+[A-Z][a-z]+\d{3}$/);
+    expect(await screen.findByText(`✅ ¡${field()} está disponible!`)).toBeTruthy();
+  });
+
   it('un nombre ocupado no registra y lo avisa', async () => {
     mockAvailable.mockResolvedValue(false);
     await render(<OnboardingScreen />);

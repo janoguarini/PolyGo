@@ -30,15 +30,18 @@ describe('esquemas de autenticación', () => {
 });
 
 describe('usernameSchema (mismas reglas que el CHECK de la base de datos)', () => {
-  it.each(['ana', 'player_1', 'a'.repeat(20)])('acepta %s', (u) => {
-    expect(usernameSchema.safeParse(u).success).toBe(true);
-  });
+  it.each(['ana', 'player_1', 'a'.repeat(20), 'ab', 'con espacio', 'acentó', 'guion-medio'])(
+    'acepta %s',
+    (u) => {
+      expect(usernameSchema.safeParse(u).success).toBe(true);
+    },
+  );
 
-  it.each(['ab', 'a'.repeat(21), 'con espacio', 'acentó', 'guion-medio'])('rechaza %s', (u) => {
+  it.each(['a', 'a'.repeat(21), '   '])('rechaza %s', (u) => {
     expect(usernameSchema.safeParse(u).success).toBe(false);
   });
 
-  it('normaliza mayúsculas y espacios', () => {
-    expect(usernameSchema.parse('  Ana_01 ')).toBe('ana_01');
+  it('respeta las mayúsculas y saca los espacios de los bordes', () => {
+    expect(usernameSchema.parse('  Ana_01 ')).toBe('Ana_01');
   });
 });

@@ -6,9 +6,8 @@
  * El servidor de partidas elige una al crear el bot (pickBotIdentity) y la manda como `username` del
  * rival; la base la guarda en battle_players.bot_name (máx. 20 caracteres). El cliente la reconoce por
  * ese nombre (botIdentityByName) en el lobby, la partida, los resultados y el historial, así que es la
- * misma en todos lados sin campos nuevos en el protocolo. Un nombre de usuario real nunca coincide:
- * USERNAME_REGEX (shared/profile.ts) sólo admite minúsculas, números y "_", y estos nombres tienen
- * mayúsculas y un espacio.
+ * misma en todos lados sin campos nuevos en el protocolo. Un jugador real puede llamarse igual:
+ * por eso siempre se mira antes que el jugador sea un bot (isBot, playerLook).
  *
  * Avatares: sólo skins de la colección nueva ('skin-…', shared/cosmetics.ts), nunca los avatares
  * viejos (animales y zorros de shared/profile.ts AVATARS), repartidas para que cada rival se vea

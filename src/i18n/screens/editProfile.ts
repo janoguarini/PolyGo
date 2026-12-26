@@ -28,8 +28,6 @@ function avatarNameEn(id: AvatarId, fallback: string): string {
   return a && c ? `${c} ${a.toLowerCase()}` : fallback;
 }
 
-
-
 /** Animal (con género gramatical) y color (masculino / femenino) para pt-BR e it. */
 type Gendered = { name: string; feminine: boolean };
 const ANIMALS_PT: Record<string, Gendered> = {
@@ -90,6 +88,8 @@ export const editProfileStrings = defineStrings({
   es: {
     tabs: { avatar: 'Avatares', frame: 'Marcos', background: 'Fondos', identity: 'Nombre' },
     nameEmpty: 'El nombre no puede quedar vacío.',
+    nameInvalid: 'Usa de 2 a 20 caracteres.',
+    nameTaken: 'Ese nombre ya está en uso.',
     tryingOn: (names: string[]) =>
       `Estás probando ${names.join(' y ')}: ${
         names.length > 1 ? 'cómpralos para que se guarden.' : 'cómpralo para que se guarde.'
@@ -101,7 +101,9 @@ export const editProfileStrings = defineStrings({
     save: 'Guardar cambios',
     buyAndSave: (price: number) => `Comprar y guardar · ${price}`,
     purchased: (n: number): string =>
-      n === 1 ? '¡Comprado! Ya es tuyo y lo llevas puesto.' : '¡Comprados! Ya son tuyos y los llevas puestos.',
+      n === 1
+        ? '¡Comprado! Ya es tuyo y lo llevas puesto.'
+        : '¡Comprados! Ya son tuyos y los llevas puestos.',
     buyingOnSave: (names: string[]) =>
       `Al guardar se compra${names.length > 1 ? 'n' : ''} ${names.join(' y ')} y queda${names.length > 1 ? 'n' : ''} puesto${names.length > 1 ? 's' : ''}.`,
     notEnough: (missing: number) => `Te faltan ${missing} Polys para comprarlo.`,
@@ -115,8 +117,8 @@ export const editProfileStrings = defineStrings({
     photoA11y: 'Tu foto. Toca para volver a ella',
     removePhoto: 'Quitar foto',
     skinPhotoHint: 'Con una skin puesta, tu foto queda guardada: vuelve a ella cuando quieras.',
-    displayName: 'Nombre visible',
-    displayNameHint: 'Tu nombre de usuario y tu código no cambian.',
+    displayName: 'Tu nombre',
+    displayNameHint: 'Así te ven los demás en partidas, ranking y amigos.',
     titleCaps: 'TÍTULO',
     titleHint:
       'Aparece debajo de tu nombre. Se desbloquean subiendo de nivel; en Automático se muestra el más alto que tengas.',
@@ -159,6 +161,8 @@ export const editProfileStrings = defineStrings({
   en: {
     tabs: { avatar: 'Avatars', frame: 'Frames', background: 'Backgrounds', identity: 'Name' },
     nameEmpty: 'Your name can’t be empty.',
+    nameInvalid: 'Use 2 to 20 characters.',
+    nameTaken: 'That name is already taken.',
     tryingOn: (names: string[]) =>
       `You’re trying on ${names.join(' and ')}: ${
         names.length > 1 ? 'buy them to save them.' : 'buy it to save it.'
@@ -170,7 +174,9 @@ export const editProfileStrings = defineStrings({
     save: 'Save changes',
     buyAndSave: (price: number) => `Buy and save · ${price}`,
     purchased: (n: number): string =>
-      n === 1 ? "Bought! It's yours and you're wearing it." : "Bought! They're yours and you're wearing them.",
+      n === 1
+        ? "Bought! It's yours and you're wearing it."
+        : "Bought! They're yours and you're wearing them.",
     buyingOnSave: (names: string[]) =>
       `Saving buys ${names.join(' and ')} and puts ${names.length > 1 ? 'them' : 'it'} on.`,
     notEnough: (missing: number) => `You need ${missing} more Polys to buy it.`,
@@ -184,8 +190,8 @@ export const editProfileStrings = defineStrings({
     photoA11y: 'Your photo. Tap to switch back to it',
     removePhoto: 'Remove photo',
     skinPhotoHint: 'While a skin is on, your photo stays saved: switch back whenever you want.',
-    displayName: 'Display name',
-    displayNameHint: 'Your username and code don’t change.',
+    displayName: 'Your name',
+    displayNameHint: 'This is how others see you in matches, rankings and friends.',
     titleCaps: 'TITLE',
     titleHint:
       'It shows under your name. You unlock them by leveling up; Automatic shows the highest one you have.',
@@ -227,6 +233,8 @@ export const editProfileStrings = defineStrings({
   'pt-BR': {
     tabs: { avatar: 'Avatares', frame: 'Molduras', background: 'Fundos', identity: 'Nome' },
     nameEmpty: 'O nome não pode ficar vazio.',
+    nameInvalid: 'Use de 2 a 20 caracteres.',
+    nameTaken: 'Esse nome já está em uso.',
     tryingOn: (names: string[]) =>
       `Você está provando ${names.join(' e ')}: ${
         names.length > 1 ? 'compre os itens para salvá-los.' : 'compre o item para salvá-lo.'
@@ -238,7 +246,9 @@ export const editProfileStrings = defineStrings({
     save: 'Salvar alterações',
     buyAndSave: (price: number) => `Comprar e salvar · ${price}`,
     purchased: (n: number): string =>
-      n === 1 ? 'Comprado! Agora é seu e você já está usando.' : 'Comprados! Agora são seus e você já está usando.',
+      n === 1
+        ? 'Comprado! Agora é seu e você já está usando.'
+        : 'Comprados! Agora são seus e você já está usando.',
     buyingOnSave: (names: string[]) =>
       `Ao salvar, você compra e equipa ${names.join(' e ')}${names.length > 1 ? ' de uma vez' : ''}.`,
     notEnough: (missing: number) => `Faltam ${missing} Polys para comprar.`,
@@ -252,8 +262,8 @@ export const editProfileStrings = defineStrings({
     photoA11y: 'Sua foto. Toque para voltar a ela',
     removePhoto: 'Remover foto',
     skinPhotoHint: 'Com uma skin equipada, sua foto continua salva: volte para ela quando quiser.',
-    displayName: 'Nome de exibição',
-    displayNameHint: 'Seu nome de usuário e seu código não mudam.',
+    displayName: 'Seu nome',
+    displayNameHint: 'É assim que os outros veem você nas partidas, no ranking e nos amigos.',
     titleCaps: 'TÍTULO',
     titleHint:
       'Aparece embaixo do seu nome. Eles são desbloqueados ao subir de nível; no Automático aparece o mais alto que você tiver.',
@@ -295,6 +305,8 @@ export const editProfileStrings = defineStrings({
   it: {
     tabs: { avatar: 'Avatar', frame: 'Cornici', background: 'Sfondi', identity: 'Nome' },
     nameEmpty: 'Il nome non può restare vuoto.',
+    nameInvalid: 'Usa da 2 a 20 caratteri.',
+    nameTaken: 'Questo nome è già in uso.',
     tryingOn: (names: string[]) =>
       `Stai provando ${names.join(' e ')}: ${
         names.length > 1 ? 'comprali per salvarli.' : 'compralo per salvarlo.'
@@ -306,7 +318,9 @@ export const editProfileStrings = defineStrings({
     save: 'Salva modifiche',
     buyAndSave: (price: number) => `Compra e salva · ${price}`,
     purchased: (n: number): string =>
-      n === 1 ? 'Acquistato! Ora è tuo e lo stai già usando.' : 'Acquistati! Ora sono tuoi e li stai già usando.',
+      n === 1
+        ? 'Acquistato! Ora è tuo e lo stai già usando.'
+        : 'Acquistati! Ora sono tuoi e li stai già usando.',
     buyingOnSave: (names: string[]) =>
       `Salvando, compri ${names.join(' e ')} e ${names.length > 1 ? 'li equipaggi' : 'lo equipaggi'}.`,
     notEnough: (missing: number) => `Ti mancano ${missing} Polys per comprarlo.`,
@@ -320,8 +334,8 @@ export const editProfileStrings = defineStrings({
     photoA11y: 'La tua foto. Tocca per tornarci',
     removePhoto: 'Rimuovi foto',
     skinPhotoHint: 'Con una skin attiva, la tua foto resta salvata: tornaci quando vuoi.',
-    displayName: 'Nome visibile',
-    displayNameHint: 'Il tuo nome utente e il tuo codice non cambiano.',
+    displayName: 'Il tuo nome',
+    displayNameHint: 'È così che ti vedono gli altri in partite, classifica e amici.',
     titleCaps: 'TITOLO',
     titleHint:
       'Appare sotto il tuo nome. Si sbloccano salendo di livello; in Automatico viene mostrato il più alto che hai.',
@@ -363,6 +377,8 @@ export const editProfileStrings = defineStrings({
   fr: {
     tabs: { avatar: 'Avatars', frame: 'Cadres', background: 'Fonds', identity: 'Nom' },
     nameEmpty: 'Ton nom ne peut pas être vide.',
+    nameInvalid: 'Utilise 2 à 20 caractères.',
+    nameTaken: 'Ce nom est déjà pris.',
     tryingOn: (names: string[]) =>
       `Tu essaies ${names.join(' et ')} : ${
         names.length > 1
@@ -376,7 +392,9 @@ export const editProfileStrings = defineStrings({
     save: 'Enregistrer',
     buyAndSave: (price: number) => `Acheter et enregistrer · ${price}`,
     purchased: (n: number): string =>
-      n === 1 ? 'Acheté ! Il est à toi et tu le portes déjà.' : 'Achetés ! Ils sont à toi et tu les portes déjà.',
+      n === 1
+        ? 'Acheté ! Il est à toi et tu le portes déjà.'
+        : 'Achetés ! Ils sont à toi et tu les portes déjà.',
     buyingOnSave: (names: string[]) =>
       `En enregistrant, tu achètes et équipes ${names.join(' et ')}${names.length > 1 ? ' d’un coup' : ''}.`,
     notEnough: (missing: number) => `Il te manque ${missing} Polys pour l’acheter.`,
@@ -390,8 +408,9 @@ export const editProfileStrings = defineStrings({
     photoA11y: 'Ta photo. Touche pour y revenir',
     removePhoto: 'Retirer la photo',
     skinPhotoHint: 'Avec une skin équipée, ta photo reste enregistrée : reviens-y quand tu veux.',
-    displayName: 'Nom affiché',
-    displayNameHint: 'Ton nom d’utilisateur et ton code ne changent pas.',
+    displayName: 'Ton nom',
+    displayNameHint:
+      'C’est ainsi que les autres te voient en partie, au classement et dans les amis.',
     titleCaps: 'TITRE',
     titleHint:
       'Il s’affiche sous ton nom. Tu les débloques en montant de niveau ; en Automatique, c’est le plus élevé que tu as qui s’affiche.',

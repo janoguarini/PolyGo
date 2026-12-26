@@ -9,7 +9,7 @@ describe('toUserMessage', () => {
 
   it('traduce excepciones de las RPC', () => {
     expect(toUserMessage({ code: '23505', message: 'username_taken' })).toBe(
-      'Ese nombre de usuario ya está en uso.',
+      'Ese nombre ya está en uso.',
     );
   });
 

@@ -36,7 +36,8 @@ export const errorStrings = defineStrings({
     },
     // El orden importa: se busca la primera clave contenida en el mensaje del error.
     rpc: {
-      username_taken: 'Ese nombre de usuario ya está en uso.',
+      username_taken: 'Ese nombre ya está en uso.',
+      username_invalid: 'Usa de 2 a 20 caracteres.',
       language_unavailable: 'Ese idioma todavía no está disponible.',
       not_authenticated: 'Tu sesión expiró. Vuelve a iniciar sesión.',
       cannot_report_self: 'No puedes reportar tu propia foto.',
@@ -97,7 +98,8 @@ export const errorStrings = defineStrings({
         'This version of the app doesn’t support Apple sign-in yet. Update it or use your email.',
     },
     rpc: {
-      username_taken: 'That username is already taken.',
+      username_taken: 'That name is already taken.',
+      username_invalid: 'Use 2 to 20 characters.',
       language_unavailable: 'That language isn’t available yet.',
       not_authenticated: 'Your session expired. Sign in again.',
       cannot_report_self: 'You can’t report your own photo.',
@@ -161,7 +163,8 @@ export const errorStrings = defineStrings({
         'Esta versão do app ainda não permite entrar com a Apple. Atualize o app ou use seu e-mail.',
     },
     rpc: {
-      username_taken: 'Esse nome de usuário já está em uso.',
+      username_taken: 'Esse nome já está em uso.',
+      username_invalid: 'Use de 2 a 20 caracteres.',
       language_unavailable: 'Esse idioma ainda não está disponível.',
       not_authenticated: 'Sua sessão expirou. Entre de novo.',
       cannot_report_self: 'Você não pode denunciar sua própria foto.',
@@ -224,7 +227,8 @@ export const errorStrings = defineStrings({
         'Questa versione dell’app non permette ancora di accedere con Apple. Aggiornala o usa la tua email.',
     },
     rpc: {
-      username_taken: 'Questo nome utente è già in uso.',
+      username_taken: 'Questo nome è già in uso.',
+      username_invalid: 'Usa da 2 a 20 caratteri.',
       language_unavailable: 'Questa lingua non è ancora disponibile.',
       not_authenticated: 'La tua sessione è scaduta. Accedi di nuovo.',
       cannot_report_self: 'Non puoi segnalare la tua foto.',
@@ -289,7 +293,8 @@ export const errorStrings = defineStrings({
         'Cette version de l’appli ne permet pas encore de se connecter avec Apple. Mets-la à jour ou utilise ton e-mail.',
     },
     rpc: {
-      username_taken: 'Ce nom d’utilisateur est déjà pris.',
+      username_taken: 'Ce nom est déjà pris.',
+      username_invalid: 'Utilise 2 à 20 caractères.',
       language_unavailable: 'Cette langue n’est pas encore disponible.',
       not_authenticated: 'Ta session a expiré. Reconnecte-toi.',
       cannot_report_self: 'Tu ne peux pas signaler ta propre photo.',

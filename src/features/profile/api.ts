@@ -134,6 +134,7 @@ export async function updateSettings(
 }
 
 export interface ProfilePatch {
+  /** El nombre de jugador: la base lo copia a username (un solo nombre para todo). */
   display_name?: string;
   avatar_id?: string;
   daily_goal_minutes?: number;

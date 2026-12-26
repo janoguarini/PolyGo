@@ -47,7 +47,7 @@ test('complete_onboarding valida y guarda el perfil', async () => {
     const { rows } = await db.query(
       `select * from public.complete_onboarding('  Alice_01 ', 'crown', 'en', 'A1', 15::smallint)`,
     );
-    assert.equal(rows[0].username, 'alice_01');
+    assert.equal(rows[0].username, 'Alice_01');
     assert.equal(rows[0].avatar_id, 'crown');
     assert.equal(rows[0].daily_goal_minutes, 15);
     assert.ok(rows[0].onboarding_completed_at);
@@ -58,7 +58,7 @@ test('username único y con formato válido', async () => {
   await as(db, 'authenticated', bob, async () => {
     const taken = await db.query(`select public.is_username_available('ALICE_01') as ok`);
     assert.equal(taken.rows[0].ok, false);
-    const bad = await db.query(`select public.is_username_available('a!') as ok`);
+    const bad = await db.query(`select public.is_username_available('a') as ok`);
     assert.equal(bad.rows[0].ok, false);
     const free = await db.query(`select public.is_username_available('bob') as ok`);
     assert.equal(free.rows[0].ok, true);
@@ -69,7 +69,7 @@ test('username único y con formato válido', async () => {
     );
     await rejects(
       db.query(`select public.complete_onboarding('x', 'bolt', 'en', 'A1', 10::smallint)`),
-      /check constraint/,
+      /username_invalid/,
     );
     await rejects(
       db.query(`select public.complete_onboarding('bobby', 'bolt', 'fr', 'A1', 10::smallint)`),

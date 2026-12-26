@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
@@ -8,6 +8,7 @@ const mockBuy = jest.fn();
 const mockEquip = jest.fn();
 const mockUpdate = jest.fn();
 const mockBack = jest.fn();
+const mockAvailable = jest.fn();
 let mockBalance = 10_071;
 let mockOwned: string[] = [];
 
@@ -49,6 +50,9 @@ jest.mock('@/features/profile/hooks', () => ({
   useMyProfile: () => ({ data: { profile, rating: null }, isPending: false, isError: false }),
   useUpdateProfile: () => ({ mutateAsync: (...a: unknown[]) => mockUpdate(...a) }),
 }));
+jest.mock('@/features/profile/api', () => ({
+  isUsernameAvailable: (...a: unknown[]) => mockAvailable(...a),
+}));
 jest.mock('@/features/cosmetics/api', () => ({
   buyCosmetic: (...a: unknown[]) => mockBuy(...a),
   equipCosmetic: (...a: unknown[]) => mockEquip(...a),
@@ -83,6 +87,7 @@ beforeEach(() => {
   mockEquip.mockReset().mockResolvedValue(undefined);
   mockUpdate.mockReset().mockResolvedValue(undefined);
   mockBack.mockReset();
+  mockAvailable.mockReset().mockResolvedValue(true);
 });
 
 async function tryOn(name: string) {
@@ -123,5 +128,40 @@ describe('probar un avatar cambia sólo el avatar', () => {
       screen.getByText('Bosque no combina con Titán: al guardar vuelve al básico.'),
     ).toBeTruthy();
     expect(screen.getByText('Comprar y guardar · 2000')).toBeTruthy();
+  });
+});
+
+describe('cambiar el nombre', () => {
+  const type = async (name: string) => {
+    await render(<EditProfileScreen />, { wrapper });
+    await fireEvent.press(screen.getByText('Nombre'));
+    await fireEvent.changeText(screen.getByDisplayValue('janitogap'), name);
+  };
+
+  it('guarda el nombre tal cual, con mayúsculas, espacios y tildes', async () => {
+    await type('  Martín G ');
+    await waitFor(() => expect(mockAvailable).toHaveBeenCalledWith('Martín G'));
+    await fireEvent.press(screen.getByText('Guardar cambios'));
+    await waitFor(() =>
+      expect(mockUpdate).toHaveBeenCalledWith(
+        expect.objectContaining({ display_name: 'Martín G' }),
+      ),
+    );
+  });
+
+  it('si está ocupado, avisa y no guarda', async () => {
+    mockAvailable.mockResolvedValue(false);
+    await type('Jano');
+    expect(await screen.findByText('Ese nombre ya está en uso.')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Guardar cambios'));
+    expect(mockUpdate).not.toHaveBeenCalled();
+  });
+
+  it('una sola letra no alcanza', async () => {
+    await type('J');
+    expect(screen.getByText('Usa de 2 a 20 caracteres.')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Guardar cambios'));
+    expect(mockUpdate).not.toHaveBeenCalled();
+    expect(mockAvailable).not.toHaveBeenCalled();
   });
 });

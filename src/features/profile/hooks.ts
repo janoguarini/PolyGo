@@ -1,6 +1,7 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useAuth } from '@/features/auth/AuthProvider';
+import { metaRegistration } from '@/lib/metaEvents';
 
 import {
   MATCH_PAGE_SIZE,
@@ -133,8 +134,14 @@ export function useCompleteOnboarding() {
   const { session } = useAuth();
   return useMutation({
     mutationFn: (input: OnboardingInput) => completeOnboarding(input),
-    onSuccess: () =>
-      qc.invalidateQueries({ queryKey: profileKeys.me(session?.user.id ?? 'anonymous') }),
+    onSuccess: () => {
+      // Meta Ads, «registro completado»: acá y no en la pantalla, que se cierra sola al recargarse el
+      // perfil (y sus avisos se pierden con ella). Va antes de la recarga: apenas existe la cuenta.
+      void metaRegistration();
+      return qc.invalidateQueries({
+        queryKey: profileKeys.me(session?.user.id ?? 'anonymous'),
+      });
+    },
   });
 }
 
@@ -154,7 +161,7 @@ export function useUpdateProfile() {
   const userId = session?.user.id ?? 'anonymous';
   return useMutation({
     mutationFn: (patch: ProfilePatch) => updateProfile(userId, patch),
-    // El nombre y el avatar también se ven en la clasificación.
+    // El nombre y el avatar también se ven en la clasificación (la base iguala username).
     onSuccess: () =>
       Promise.all([
         qc.invalidateQueries({ queryKey: profileKeys.me(userId) }),
