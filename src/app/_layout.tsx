@@ -197,6 +197,11 @@ function RootNavigator() {
             name="placement/[code]"
             options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
           />
+          {/* Prueba para saltar de nivel: igual, salir a mitad se confirma con la X. */}
+          <Stack.Screen
+            name="skip-level/[level]"
+            options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
+          />
           <Stack.Screen name="add-friends" options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="challenge-friend" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="delete-account" options={{ animation: 'slide_from_right' }} />

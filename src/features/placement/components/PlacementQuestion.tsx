@@ -4,8 +4,8 @@ import { useEffect, useRef } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
-import { checkAnswer, serializeAnswer } from '@shared/answers';
-import type { UserAnswer } from '@shared/exercises';
+import { checkAnswer, serializeAnswer, type AnswerVerdict } from '@shared/answers';
+import type { Exercise, UserAnswer } from '@shared/exercises';
 import { currentItem } from '@shared/placement';
 
 import { calmEnter, Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
@@ -19,11 +19,7 @@ import { playSound } from '@/lib/sounds';
 import { questionNumber, type PlacementSession, type PlacementSessionAction } from '../session';
 import { placementStrings } from '../strings';
 
-/**
- * Una pregunta del test: el enunciado y la respuesta con los componentes de las lecciones (mismo
- * aspecto y la misma corrección, shared/answers.ts), y después un feedback corto (sin explicación:
- * el test mide, no enseña). Sin reintentos: cuenta la primera respuesta.
- */
+/** Pregunta actual del test de nivel, sacada del estado de la sesión. */
 export function PlacementQuestion({
   session,
   dispatch,
@@ -33,7 +29,6 @@ export function PlacementQuestion({
   dispatch: (action: PlacementSessionAction) => void;
   seed: string;
 }) {
-  const styles = useStyles();
   const t = useStrings(placementStrings);
   // Mientras se ve el feedback, la pregunta respondida es la última registrada.
   const answeredId =
@@ -45,18 +40,60 @@ export function PlacementQuestion({
     ? band?.items.find((i) => i.sourceId === answeredId)
     : currentItem(session.test);
   const level = band?.level ?? session.test.bank.bands[session.test.band]!.level;
+  if (!item) return null;
+  return (
+    <TestQuestion
+      exercise={item.exercise}
+      number={questionNumber(session)}
+      level={level}
+      seed={seed}
+      last={session.phase === 'feedback' ? session.last : null}
+      levelUp={session.levelUp}
+      continueLabel={session.test.finished ? t.seeResult : t.next}
+      onAnswer={(verdict, answer) => dispatch({ type: 'answer', verdict, answer })}
+      onContinue={() => dispatch({ type: 'continue' })}
+    />
+  );
+}
+
+/**
+ * Una pregunta de un test (el de nivel y el de saltar de nivel): el enunciado y la respuesta con los
+ * componentes de las lecciones (mismo aspecto y la misma corrección, shared/answers.ts), y después un
+ * feedback corto (sin explicación: el test mide, no enseña). Sin reintentos: cuenta la primera respuesta.
+ */
+export function TestQuestion({
+  exercise,
+  number,
+  level,
+  seed,
+  last,
+  levelUp = null,
+  continueLabel,
+  onAnswer,
+  onContinue,
+}: {
+  exercise: Exercise;
+  number: number;
+  level: string;
+  seed: string;
+  /** Ya respondida: su veredicto (se ve el feedback). */
+  last: { verdict: AnswerVerdict; answer: string } | null;
+  levelUp?: string | null;
+  continueLabel: string;
+  onAnswer: (verdict: AnswerVerdict, answer: string) => void;
+  onContinue: () => void;
+}) {
+  const styles = useStyles();
+  const t = useStrings(placementStrings);
   const submitted = useRef(false);
 
   useEffect(() => {
     submitted.current = false;
-  }, [item?.sourceId]);
-
-  if (!item) return null;
-  const exercise = item.exercise;
+  }, [exercise.id]);
 
   const submit = (answer: UserAnswer) => {
     // Doble toque en «Comprobar»: una sola respuesta por pregunta.
-    if (submitted.current || session.phase !== 'question') return;
+    if (submitted.current || last) return;
     submitted.current = true;
     const verdict = checkAnswer(exercise, answer);
     playSound(verdict.correct ? 'correct' : 'incorrect');
@@ -67,17 +104,15 @@ export function PlacementQuestion({
           : Haptics.NotificationFeedbackType.Error,
       );
     }
-    dispatch({ type: 'answer', verdict, answer: serializeAnswer(answer) });
+    onAnswer(verdict, serializeAnswer(answer));
   };
-
-  const last = session.phase === 'feedback' ? session.last : null;
 
   return (
     <View style={styles.wrapper}>
       <View style={styles.chips}>
         <View style={styles.chip}>
           <Text variant="caption" color="textStrong">
-            {t.questionChip(questionNumber(session))}
+            {t.questionChip(number)}
           </Text>
         </View>
         <View style={[styles.chip, { backgroundColor: levelColor(level) }]}>
@@ -109,19 +144,15 @@ export function PlacementQuestion({
                 {last.verdict.correct ? (last.verdict.typo ? t.typo : t.correct) : t.incorrect}
               </Text>
             </View>
-            {session.levelUp ? (
+            {levelUp ? (
               <Animated.View entering={calmEnter()} style={styles.levelUp}>
                 <TrendingUp color={colors.gold} size={18} />
                 <Text variant="bodyStrong" color="gold">
-                  {t.levelUp(session.levelUp)}
+                  {t.levelUp(levelUp)}
                 </Text>
               </Animated.View>
             ) : null}
-            <Button
-              label={session.test.finished ? t.seeResult : t.next}
-              size="lg"
-              onPress={() => dispatch({ type: 'continue' })}
-            />
+            <Button label={continueLabel} size="lg" onPress={onContinue} />
           </Animated.View>
         </View>
       ) : (
@@ -129,7 +160,7 @@ export function PlacementQuestion({
           key={exercise.id}
           exercise={exercise}
           seed={seed}
-          disabled={session.phase !== 'question'}
+          disabled={last !== null}
           onSubmit={submit}
         />
       )}

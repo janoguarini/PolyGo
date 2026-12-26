@@ -990,7 +990,8 @@ export const playerStrings = defineStrings({
     progress: 'Progreso de la sesión',
     mistakeReview: 'REPASO DE ERRORES',
     cantListen: 'Ahora no puedo escuchar',
-    cantListenHint: (minutes: number) => `Durante ${minutes} minutos no te tocan ejercicios de escuchar`,
+    cantListenHint: (minutes: number) =>
+      `Durante ${minutes} minutos no te tocan ejercicios de escuchar`,
     noAudioText: 'Sin audio por un rato: aquí tienes el texto.',
     showPinyin: 'Mostrar pinyin',
     pinyin: 'Pinyin',
@@ -1007,8 +1008,7 @@ export const playerStrings = defineStrings({
     progress: 'Session progress',
     mistakeReview: 'MISTAKE REVIEW',
     cantListen: 'I can’t listen right now',
-    cantListenHint: (minutes: number) =>
-      `For ${minutes} minutes you won’t get listening exercises`,
+    cantListenHint: (minutes: number) => `For ${minutes} minutes you won’t get listening exercises`,
     noAudioText: 'No audio for a while: here’s the text.',
     showPinyin: 'Show pinyin',
     pinyin: 'Pinyin',
@@ -1025,7 +1025,8 @@ export const playerStrings = defineStrings({
     progress: 'Progresso da sessão',
     mistakeReview: 'REVISÃO DE ERROS',
     cantListen: 'Não posso ouvir agora',
-    cantListenHint: (minutes: number) => `Por ${minutes} minutos você não recebe exercícios de ouvir`,
+    cantListenHint: (minutes: number) =>
+      `Por ${minutes} minutos você não recebe exercícios de ouvir`,
     noAudioText: 'Sem áudio por um tempo: aqui está o texto.',
     showPinyin: 'Mostrar pinyin',
     pinyin: 'Pinyin',
@@ -1059,8 +1060,7 @@ export const playerStrings = defineStrings({
     progress: 'Progression de la session',
     mistakeReview: 'RÉVISION DES ERREURS',
     cantListen: 'Je ne peux pas écouter maintenant',
-    cantListenHint: (minutes: number) =>
-      `Pendant ${minutes} minutes, pas d’exercices d’écoute`,
+    cantListenHint: (minutes: number) => `Pendant ${minutes} minutes, pas d’exercices d’écoute`,
     noAudioText: 'Pas d’audio pour un moment : voici le texte.',
     showPinyin: 'Afficher le pinyin',
     pinyin: 'Pinyin',

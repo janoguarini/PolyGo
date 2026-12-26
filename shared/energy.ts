@@ -2,7 +2,8 @@
  * Energía de las lecciones guiadas. Fuente única de los valores: la base los replica en
  * public.energy_config() (migración energy_plus) y un test compara ambos lados.
  *
- * Sólo completar una lección guiada gasta energía. Equivocarse, entrar o abandonar una lección,
+ * Gastan energía completar una lección guiada o una Práctica libre y empezar la prueba para saltar de
+ * nivel. Equivocarse, entrar o abandonar una lección,
  * ranked, los repasos y lo social nunca la usan. Con PolyGo Plus es ilimitada.
  * La autoridad es el servidor: la recarga se calcula con su reloj, no con el del teléfono.
  */

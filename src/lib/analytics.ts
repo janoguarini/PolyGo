@@ -78,6 +78,10 @@ export type AnalyticsEvent =
   | 'coach_session_completed'
   | 'ranked_training_started'
   | 'ranked_training_completed'
+  // Prueba para saltar al nivel siguiente (src/app/skip-level/[level].tsx).
+  | 'skip_level_started'
+  | 'skip_level_finished'
+  | 'skip_level_accepted'
   // Enlaces inteligentes y referidos (shared/smartLinks.ts, src/features/referrals/smartLinks.ts).
   // `kind` = invite | achievement | victory | challenge | party: qué contenido trae más invitados.
   | 'smart_link_created'

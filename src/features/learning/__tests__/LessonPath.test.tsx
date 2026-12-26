@@ -185,4 +185,28 @@ describe('ventana de dibujo (Android)', () => {
     for (const n of [1, 5, 6]) expect(screen.getByText(`👋 Unidad ${n}`)).toBeTruthy();
     expect(screen.getAllByTestId('lesson-map-path')).toHaveLength(units.length);
   });
+
+  it('al final del nivel ofrece la prueba para saltar, sólo si el siguiente ya existe', async () => {
+    const map = (nextLevel: { id: string; ready: boolean }, pendingUnits = 0) => (
+      <LessonPath
+        units={[unit]}
+        selected={null}
+        onSelectedChange={() => {}}
+        nextLevel={nextLevel}
+        pendingUnits={pendingUnits}
+      />
+    );
+    const name = '¿Ya sabes A1? Haz la prueba y salta a A2';
+    const view = await render(map({ id: 'A2', ready: true }));
+    await fireEvent.press(screen.getByRole('button', { name }));
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/skip-level/[level]',
+      params: { level: 'A1' },
+    });
+
+    await view.rerender(map({ id: 'A2', ready: false }));
+    expect(screen.queryByRole('button', { name })).toBeNull();
+    await view.rerender(map({ id: 'A2', ready: true }, 3));
+    expect(screen.queryByRole('button', { name })).toBeNull();
+  });
 });

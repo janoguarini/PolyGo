@@ -42,6 +42,7 @@ import { useTourTarget } from '@/features/onboarding/tourTargets';
 
 import { energyStatusText } from '@/features/plus/components/Energy';
 import { useEnergy } from '@/features/plus/api';
+import { SkipLevelCard } from '@/features/skip-level/components/SkipLevelCard';
 import { useStrings } from '@/i18n';
 
 import type { LessonStatus, UnitWithStatus } from '../curriculum';
@@ -342,6 +343,16 @@ export function LessonPath({
                   : t.nextPendingDescription
             }
           />
+          {/* Quien ya sabe este nivel puede rendir una prueba y pasar al siguiente. */}
+          {!pending && nextLevel?.ready ? (
+            <SkipLevelCard
+              level={thisLevel}
+              next={nextId}
+              onPress={() =>
+                router.push({ pathname: '/skip-level/[level]', params: { level: thisLevel } })
+              }
+            />
+          ) : null}
           <PathSection
             firstIndex={nextIndex}
             nodes={upcoming}
