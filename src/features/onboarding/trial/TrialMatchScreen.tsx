@@ -16,6 +16,8 @@ import { battleReducer, initialBattleState, type BattleAction } from '@/features
 import { useNow } from '@/features/battle/useBattleSession';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
 import { useStudyCourse } from '@/features/learning/hooks';
+import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
+import { TargetText } from '@/features/learning/readings';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useStrings } from '@/i18n';
 import { track } from '@/lib/analytics';
@@ -49,6 +51,10 @@ export function TrialMatchScreen({
   const course = useStudyCourse();
   const level = useLanguageStartLevel() ?? profile?.start_level ?? 'A1';
   const [state, dispatch] = useReducer(battleReducer, initialBattleState);
+  const beginner = level === 'A1';
+  const words = useMemo(() => (course ? trialWords(course, beginner) : []), [course, beginner]);
+  // Quien empieza de cero ve las palabras antes de jugar: si no, sería adivinar.
+  const [learning, setLearning] = useState(false);
   const [result, setResult] = useState<TrialResult | null>(null);
   const match = useRef<TrialMatch | null>(null);
   const now = useNow();
@@ -76,8 +82,8 @@ export function TrialMatchScreen({
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     track('trial_match_started', { course: course.code, level });
     match.current = createTrialMatch({
-      words: trialWords(course, level),
-      beginner: level === 'A1',
+      words,
+      beginner,
       languageCode: course.target,
       me,
       pictures: picturesSupported,
@@ -162,7 +168,31 @@ export function TrialMatchScreen({
             <RNText style={styles.skipText}>{t.skip}</RNText>
           </Pressable>
         </View>
-        {state.phase === 'idle' ? (
+        {state.phase === 'idle' && learning ? (
+          <View style={styles.intro}>
+            <View style={styles.introTexts}>
+              <RNText style={arcadeText.title} accessibilityRole="header">
+                {t.wordsTitle}
+              </RNText>
+              <RNText style={styles.body}>{t.wordsBody}</RNText>
+            </View>
+            {/* Con pinyin / romaji, como en la partida. */}
+            <SessionLanguageProvider>
+              <View style={styles.words}>
+                {words.map((w) => (
+                  <View key={w.id} style={styles.word} accessible>
+                    <RNText style={styles.wordEmoji}>{w.picture}</RNText>
+                    <TargetText style={arcadeText.option} align="center">
+                      {w.text}
+                    </TargetText>
+                    <RNText style={styles.wordTranslation}>{w.translationEs}</RNText>
+                  </View>
+                ))}
+              </View>
+            </SessionLanguageProvider>
+            <Button label={t.ready} size="lg" onPress={start} />
+          </View>
+        ) : state.phase === 'idle' ? (
           <View style={styles.intro}>
             <View style={styles.introTexts}>
               <RNText style={arcadeText.title} accessibilityRole="header">
@@ -182,7 +212,12 @@ export function TrialMatchScreen({
             </View>
             <View style={styles.introFooter}>
               <RNText style={styles.note}>{t.botNote}</RNText>
-              <Button label={t.play} size="lg" disabled={!course} onPress={start} />
+              <Button
+                label={t.play}
+                size="lg"
+                disabled={!course}
+                onPress={beginner ? () => setLearning(true) : start}
+              />
             </View>
           </View>
         ) : state.phase === 'playing' ? (
@@ -292,6 +327,20 @@ const useStyles = themedStyles(() =>
       textAlign: 'center',
     },
     versus: { gap: spacing.sm },
+    words: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+    word: {
+      flexGrow: 1,
+      flexBasis: '45%',
+      alignItems: 'center',
+      gap: spacing.xs,
+      paddingVertical: spacing.lg,
+      borderRadius: radii.xl,
+      borderWidth: 1.5,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+    },
+    wordEmoji: { fontSize: 48, lineHeight: 60 },
+    wordTranslation: { color: arcade.muted, fontSize: 15, lineHeight: 20, fontWeight: '600' },
     introFooter: { gap: spacing.md },
     note: { color: arcade.muted, fontSize: 13, lineHeight: 18, textAlign: 'center' },
     result: { flex: 1, justifyContent: 'center', gap: spacing.lg },

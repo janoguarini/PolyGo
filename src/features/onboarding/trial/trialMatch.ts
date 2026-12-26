@@ -54,7 +54,7 @@ export const NO_RATING = undefined as unknown as number;
 const rotation = (beginner: boolean): KindRotationConfig => ({
   ...KIND_ROTATION,
   weights: beginner
-    ? { swipe: 0.2, audio: 0, connect: 0.35, sentence: 0, picture: 0.45 }
+    ? { swipe: 0.25, audio: 0, connect: 0.25, sentence: 0, picture: 0.5 }
     : { swipe: 0.25, audio: 0.2, connect: 0.25, sentence: 0, picture: 0.3 },
   maxRun: { ...KIND_ROTATION.maxRun, picture: 2 },
   maxGap: Number.MAX_SAFE_INTEGER,
@@ -117,8 +117,11 @@ export interface TrialMatch {
 
 export function createTrialMatch(options: TrialMatchOptions): TrialMatch {
   const { emit, onFinish, beginner, random = Math.random } = options;
-  // Quien empieza de cero juega con 12 palabras: alcanzan para «Imagen».
-  const rules: ArcadeRules = { ...(options.rules ?? ARCADE), minPictures: 4 };
+  const base = options.rules ?? ARCADE;
+  // De cero: cuatro palabras (alcanzan para todo), dos opciones por imagen y tableros de tres parejas.
+  const rules: ArcadeRules = beginner
+    ? { ...base, minPictures: 4, minWords: 4, audioOptions: 2, connectPairs: 3 }
+    : { ...base, minPictures: 4 };
   const stream = createChallengeStream(options.words, [], random, rules, {
     rotation: rotation(beginner),
     pictures: options.pictures,

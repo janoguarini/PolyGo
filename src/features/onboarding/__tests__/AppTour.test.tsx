@@ -31,6 +31,6 @@ it('un solo cartel: el camino, con la primera lección y Ranked', async () => {
   expect(onLesson).toHaveBeenCalledTimes(1);
   await fireEvent.press(screen.getByText('Jugar una Ranked'));
   expect(onRanked).toHaveBeenCalledTimes(1);
-  await fireEvent.press(screen.getByText('Salir'));
+  await fireEvent.press(screen.getByText('Ahora no'));
   expect(onExit).toHaveBeenCalledTimes(1);
 });

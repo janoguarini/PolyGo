@@ -1,7 +1,7 @@
 import type { CourseDef } from '@shared/courses';
 import type { RushWord } from '@shared/wordRush';
 
-import { PICTURE_OBJECTS, type PictureLevel } from '../../../../content/ranked-bank/pictures';
+import { PICTURE_OBJECTS } from '../../../../content/ranked-bank/pictures';
 
 /**
  * Palabras de la partida de prueba del tutorial. Viajan con la app: la partida corre en el teléfono y
@@ -10,7 +10,7 @@ import { PICTURE_OBJECTS, type PictureLevel } from '../../../../content/ranked-b
  */
 
 /**
- * Los más fáciles, para quien empieza de cero. Alemán y japonés no están en la lista de Ranked: van acá
+ * Los más fáciles. La prueba es la misma para todos los niveles: sólo tiene que entenderse el juego. Alemán y japonés no están en la lista de Ranked: van acá
  * (en japonés, con kana, como el A1 del curso). [inglés, alemán, japonés]
  */
 const EASY: readonly (readonly [en: string, de: string, ja: string])[] = [
@@ -39,31 +39,28 @@ const EASY: readonly (readonly [en: string, de: string, ja: string])[] = [
   ['shoe', 'Schuh', 'くつ'],
 ];
 
-/** Con pocas palabras se repiten durante el minuto: quien no sabe nada las aprende jugando. */
-export const BEGINNER_WORDS = 12;
+/**
+ * Quien empieza de cero juega sólo con estas cuatro, y las ve antes de jugar (TrialMatchScreen): no puede
+ * saber ninguna. Cortas, muy distintas entre sí y con una imagen que no deja dudas.
+ */
+export const BEGINNER_WORDS: readonly string[] = ['dog', 'cat', 'house', 'sun'];
 
 const COLUMN: Record<string, number> = { en: 2, es: 3, pt: 4, it: 5, fr: 6, zh: 7 };
 const EASY_COLUMN: Record<string, number> = { de: 1, ja: 2 };
-const RANKED_LEVELS: Record<string, PictureLevel> = { A2: 'A2', B1: 'B1', B2: 'B2', C1: 'B2' };
 
 export function trialWords(
   course: Pick<CourseDef, 'target' | 'source'>,
-  level: string,
-  random: () => number = Math.random,
+  beginner: boolean,
 ): RushWord[] {
   const source = COLUMN[course.source]!;
-  const rankedLevel = RANKED_LEVELS[level];
   const target = COLUMN[course.target];
-  // Alemán y japonés sólo tienen los fáciles, en cualquier nivel.
-  const rows =
-    rankedLevel && target !== undefined
-      ? PICTURE_OBJECTS.filter((r) => r[1] === rankedLevel)
-      : PICTURE_OBJECTS.filter((r) => EASY.some(([en]) => en === r[2]));
-  const words = rows.map((row): RushWord => {
-    const easy = EASY.find(([en]) => en === row[2]);
-    const text = target !== undefined ? row[target]! : easy![EASY_COLUMN[course.target]!]!;
+  const ids = beginner ? BEGINNER_WORDS : EASY.map(([en]) => en);
+  return ids.map((id): RushWord => {
+    const row = PICTURE_OBJECTS.find((r) => r[2] === id)!;
+    const easy = EASY.find(([en]) => en === id)!;
+    const text = target !== undefined ? row[target]! : easy[EASY_COLUMN[course.target]!]!;
     return {
-      id: row[2],
+      id,
       // La primera alternativa es la que se muestra en el idioma que se aprende.
       text: text.split(' / ')[0]!,
       translationEs: row[source]!,
@@ -71,11 +68,4 @@ export function trialWords(
       level: row[1],
     };
   });
-  if (rankedLevel) return words;
-  const pool = [...words];
-  const picked: RushWord[] = [];
-  while (picked.length < BEGINNER_WORDS && pool.length > 0) {
-    picked.push(pool.splice(Math.floor(random() * pool.length), 1)[0]!);
-  }
-  return picked;
 }

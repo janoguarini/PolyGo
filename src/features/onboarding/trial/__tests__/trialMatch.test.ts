@@ -7,7 +7,7 @@ import { currentChallenge } from '@/features/battle/arcade/arcadeState';
 import { battleReducer, initialBattleState, type BattleState } from '@/features/battle/state';
 
 import { BOT_LOOK, createTrialMatch, type TrialResult } from '../trialMatch';
-import { BEGINNER_WORDS, trialWords } from '../words';
+import { trialWords } from '../words';
 
 /** Azar repetible (mulberry32). */
 function seeded(seed: number) {
@@ -24,7 +24,7 @@ const spanishToEnglish = { target: 'en', source: 'es' } as Parameters<typeof tri
 
 function setup(seed: number, beginner = true) {
   const random = seeded(seed);
-  const words = trialWords(spanishToEnglish, beginner ? 'A1' : 'B1', random);
+  const words = trialWords(spanishToEnglish, beginner);
   let state: BattleState = initialBattleState;
   const results: TrialResult[] = [];
   const match = createTrialMatch({
@@ -169,24 +169,44 @@ it('el bot usa una skin y un fondo que están en la tienda', () => {
 
 describe('palabras de la partida de prueba', () => {
   it.each(COURSES.map((c) => [c.code, c] as const))(
-    '%s: completas en todos los niveles',
+    '%s: fáciles y completas; de cero, sólo cuatro y alcanzan para los tres juegos',
     (_, c) => {
-      for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) {
-        const words = trialWords(c, level, seeded(7));
-        expect(words.length).toBeGreaterThanOrEqual(BEGINNER_WORDS);
-        if (level === 'A1') expect(words).toHaveLength(BEGINNER_WORDS);
+      for (const beginner of [true, false]) {
+        const words = trialWords(c, beginner);
+        expect(words).toHaveLength(beginner ? 4 : 23);
         for (const w of words) {
           expect(w.text).toBeTruthy();
           expect(w.translationEs).toBeTruthy();
           expect(w.picture).toBeTruthy();
+          expect(w.level).toBe('A1');
         }
         expect(new Set(words.map((w) => w.text)).size).toBe(words.length);
       }
+      const seen = new Map<string, number>();
+      let state: BattleState = initialBattleState;
+      const match = createTrialMatch({
+        words: trialWords(c, true),
+        beginner: true,
+        languageCode: c.target,
+        me: { username: 'ana', avatarId: 'skin-classic', rating: 0, gamesPlayed: 0 },
+        pictures: true,
+        random: seeded(1),
+        emit: (action) => {
+          state = battleReducer(state, action);
+          for (const v of Object.values(state.arcade?.challenges ?? {})) {
+            seen.set(
+              v.kind,
+              v.kind === 'connect' ? v.left.length : 'options' in v ? v.options.length : 0,
+            );
+          }
+        },
+        onFinish: () => {},
+      });
+      match.start();
+      jest.advanceTimersByTime(ARCADE.countdownMs + 1);
+      // La primera siempre es «Imagen», con sólo dos opciones.
+      expect(seen.get('picture')).toBe(2);
+      match.stop();
     },
   );
-
-  it('todas las palabras fáciles existen en la lista de Ranked', () => {
-    const many = trialWords({ target: 'de', source: 'es' } as never, 'B1');
-    expect(many).toHaveLength(23);
-  });
 });

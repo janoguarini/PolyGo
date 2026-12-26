@@ -51,6 +51,9 @@ jest.mock('@/features/learning/hooks', () => ({
   useStudyLanguage: () => undefined,
   useWordPool: () => ({ data: undefined }),
 }));
+jest.mock('@/features/learning/SessionLanguageProvider', () => ({
+  SessionLanguageProvider: ({ children }: { children: ReactNode }) => children,
+}));
 jest.mock('@/features/battle/arcade/ArcadeStage', () => ({ ArcadeStage: () => null }));
 
 beforeEach(() => {
@@ -60,12 +63,21 @@ beforeEach(() => {
 });
 afterEach(() => jest.useRealTimers());
 
+/** De cero (A1): antes de jugar se ven las cuatro palabras de la partida. */
+const play = async () => {
+  await fireEvent.press(screen.getByText('¡Jugar!'));
+  for (const text of ['dog', 'perro', 'cat', 'gato', 'house', 'casa', 'sun', 'sol']) {
+    expect(screen.getByText(text)).toBeTruthy();
+  }
+  await fireEvent.press(screen.getByText('¡Listo!'));
+};
+
 const wait = (ms: number) => act(async () => void (await jest.advanceTimersByTimeAsync(ms)));
 
 it('partida de 60 s contra un bot, Polys aunque pierda, y el cartel lleva a la lección', async () => {
   await render(<Tutorial userId="u1" />, { wrapper });
   expect(screen.getByText(/juegas contra un bot/)).toBeTruthy();
-  await fireEvent.press(screen.getByText('¡Jugar!'));
+  await play();
   await wait(64_000);
   expect(screen.getByText('Derrota')).toBeTruthy();
   expect(screen.getByText('+100 Polys de bienvenida')).toBeTruthy();
@@ -82,7 +94,7 @@ it('partida de 60 s contra un bot, Polys aunque pierda, y el cartel lleva a la l
 
 it('«Saltar» en plena partida pasa al cartel; Ranked abre su pestaña', async () => {
   await render(<Tutorial userId="u1" />, { wrapper });
-  await fireEvent.press(screen.getByText('¡Jugar!'));
+  await play();
   await wait(5_000);
   await fireEvent.press(screen.getByText('Saltar'));
   await wait(12_000);
@@ -91,11 +103,11 @@ it('«Saltar» en plena partida pasa al cartel; Ranked abre su pestaña', async 
   expect(mockNavigate).toHaveBeenCalledWith('/ranked');
 });
 
-it('«Salir» del cartel cierra el tutorial (con sus Polys) y se queda en el inicio', async () => {
+it('«Ahora no» del cartel cierra el tutorial (con sus Polys) y se queda en el inicio', async () => {
   await render(<Tutorial userId="u1" />, { wrapper });
   await fireEvent.press(screen.getByText('Saltar'));
   await wait(12_000);
-  await fireEvent.press(screen.getByText('Salir'));
+  await fireEvent.press(screen.getByText('Ahora no'));
   expect(mockFinish).toHaveBeenCalledWith(false);
   expect(mockPush).not.toHaveBeenCalled();
   expect(mockNavigate).not.toHaveBeenCalled();
@@ -104,7 +116,7 @@ it('«Salir» del cartel cierra el tutorial (con sus Polys) y se queda en el ini
 it('al rehacerlo no promete otra vez las Polys', async () => {
   mockDone = '2026-01-01T00:00:00Z';
   await render(<Tutorial userId="u1" />, { wrapper });
-  await fireEvent.press(screen.getByText('¡Jugar!'));
+  await play();
   await wait(64_000);
   expect(screen.getByText('Continuar')).toBeTruthy();
   expect(screen.queryByText('+100 Polys de bienvenida')).toBeNull();
