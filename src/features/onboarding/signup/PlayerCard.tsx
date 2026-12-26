@@ -12,14 +12,12 @@ export function PlayerCard({
   flag,
   languageName,
   level,
-  goal,
 }: {
   avatarId: string;
   username: string;
   flag: string;
   languageName: string;
   level: string;
-  goal: number;
 }) {
   const styles = useStyles();
   const t = useStrings(signupStrings);
@@ -44,11 +42,6 @@ export function PlayerCard({
             <View style={styles.chip}>
               <Text variant="caption" color="textStrong">
                 🎯 {level}
-              </Text>
-            </View>
-            <View style={styles.chip}>
-              <Text variant="caption" color="textStrong">
-                🔥 {goal} {t.minutes}
               </Text>
             </View>
           </View>

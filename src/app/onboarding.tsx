@@ -5,12 +5,11 @@ import { Pressable, StyleSheet, Text as RNText, View, useWindowDimensions } from
 import Animated from 'react-native-reanimated';
 
 import {
-  DAILY_GOALS,
+  DEFAULT_DAILY_GOAL,
   START_LEVELS,
   nextStartLevel,
   randomUsernames,
   usernameSchema,
-  type DailyGoalMinutes,
 } from '@shared/profile';
 import { courseByCode, courseLanguage, courseLevels } from '@shared/courses';
 import { DEFAULT_LANGUAGE } from '@shared/languages';
@@ -39,7 +38,6 @@ import { FormMessage } from '@/features/auth/FormMessage';
 import { MascotBubble } from '@/features/onboarding/signup/MascotBubble';
 import { OptionTile } from '@/features/onboarding/signup/OptionTile';
 import { PlayerCard } from '@/features/onboarding/signup/PlayerCard';
-import { STARTER_SKIN, SkinPicker } from '@/features/onboarding/signup/SkinPicker';
 import { UsernameField } from '@/features/onboarding/signup/UsernameField';
 import { WelcomeHero } from '@/features/onboarding/signup/WelcomeHero';
 import { CoursePicker } from '@/features/courses/CoursePicker';
@@ -56,7 +54,6 @@ import {
   INTERFACE_LANGUAGES,
   INTERFACE_LANGUAGE_FLAGS,
   INTERFACE_LANGUAGE_LABELS,
-  LOCALES,
   setInterfaceLanguage,
   useInterfaceLanguage,
   useStrings,
@@ -70,8 +67,11 @@ import { playSound } from '@/lib/sounds';
 
 /**
  * Registro gamificado: el zorro pregunta en un globito, cada opción es una tarjeta visual (banderas,
- * emojis, barras de nivel) que rebota y vibra al elegirla, y al final armás tu tarjeta de jugador. El
- * avatar va antes que el nombre para que la tarjeta se vea completa mientras escribís.
+ * emojis, barras de nivel) que rebota y vibra al elegirla, y al final ves tu tarjeta de jugador.
+ *
+ * Lo más corto posible (idioma → nivel → nombre): el objetivo es llegar a la primera lección, así que
+ * sólo se pregunta lo que cambia el curso. El objetivo diario y el look se sacaron el 2026-12-26: el
+ * primero queda en DEFAULT_DAILY_GOAL y las skins se descubren en la Tienda.
  *
  * Todo el texto sale de signupStrings en el idioma de la interfaz, que se puede cambiar en la
  * bienvenida (arranca con el del teléfono). El curso a aprender no viene elegido de antemano: se elige
@@ -81,14 +81,12 @@ import { playSound } from '@/lib/sounds';
  * En el paso del nivel se elige a mano o se hace el test de nivel del curso elegido (el mismo de los
  * cursos nuevos, docs/PLACEMENT_TEST.md), que ocupa la pantalla y deja puesto el nivel estimado.
  */
-const STEPS = ['welcome', 'language', 'level', 'goal', 'avatar', 'username'] as const;
+const STEPS = ['welcome', 'language', 'level', 'username'] as const;
 type Step = (typeof STEPS)[number];
 
 const POSES: Record<Exclude<Step, 'welcome'>, MascotPose> = {
   language: 'thinking',
   level: 'pointDown',
-  goal: 'pointUp',
-  avatar: 'wave',
   username: 'pointDown',
 };
 
@@ -110,16 +108,11 @@ const LEVEL_ART: Record<string, { emoji: string; accent: string }> = {
   C2: { emoji: '👑', accent: '#FACC15' },
 };
 
-const GOAL_ART: Record<DailyGoalMinutes, { emoji: string; accent: string }> = {
-  5: { emoji: '🐢', accent: '#4ADE80' },
-  10: { emoji: '🏃', accent: '#38BDF8' },
-  15: { emoji: '⚡', accent: '#C084FC' },
-  20: { emoji: '🔥', accent: '#FB923C' },
-};
-
-/** Skins del paso «look», precargadas en los tamaños de SkinPicker (grande y fichas). */
-const SKIN_SOURCES = Object.values(SKIN_IMAGES).filter((s) => s !== undefined);
-const SKIN_SIZES = [150, 64] as const;
+/** La skin gratis con la que arranca toda cuenta nueva (la base sólo deja poner skins tuyas). */
+const STARTER_SKIN = 'skin-classic';
+/** Precargada en el tamaño de PlayerCard: el último paso aparece completo. */
+const SKIN_SOURCES = [SKIN_IMAGES[STARTER_SKIN]].filter((s) => s !== undefined);
+const SKIN_SIZES = [84] as const;
 
 export default function OnboardingScreen() {
   const styles = useStyles();
@@ -134,7 +127,6 @@ export default function OnboardingScreen() {
   // Test de nivel abierto, y el nivel que dejó (null = elegido a mano).
   const [testing, setTesting] = useState(false);
   const [testedLevel, setTestedLevel] = useState<string | null>(null);
-  const [goal, setGoal] = useState<DailyGoalMinutes>(10);
   const [username, setUsername] = useState('');
   const [usernameError, setUsernameError] = useState<string | undefined>();
   const [checkingUsername, setCheckingUsername] = useState(false);
@@ -144,7 +136,6 @@ export default function OnboardingScreen() {
   // Nombre elegido al azar (y libre) antes de llegar al último paso: se puede terminar el registro
   // sin escribir nada. App Store 4: tras Sign in with Apple no se piden más datos.
   const [autoName, setAutoName] = useState<string | null>(null);
-  const avatar = STARTER_SKIN;
   const screenSize = useWindowDimensions();
   const scene = languageBackground(courseByCode(courseCode)?.target);
   const sceneSources = useMemo(() => (scene ? [scene] : []), [scene]);
@@ -176,16 +167,14 @@ export default function OnboardingScreen() {
         hint:
           step === 'level'
             ? t.bubbles.levelHint
-            : step === 'goal'
-              ? t.bubbles.goalHint
-              : step === 'username' && autoName !== null && username === autoName
-                ? t.bubbles.usernameHint
-                : undefined,
+            : step === 'username' && autoName !== null && username === autoName
+              ? t.bubbles.usernameHint
+              : undefined,
       };
 
-  // Desde el paso del look se busca un nombre libre al azar; si la red falla, queda vacío y se
+  // Desde el paso del nivel se busca un nombre libre al azar; si la red falla, queda vacío y se
   // escribe a mano como antes. Nunca pisa lo que la persona ya escribió.
-  const wantsAutoName = stepIndex >= STEPS.indexOf('avatar');
+  const wantsAutoName = stepIndex >= STEPS.indexOf('level');
   useEffect(() => {
     if (!wantsAutoName || autoName !== null) return;
     let cancelled = false;
@@ -246,10 +235,10 @@ export default function OnboardingScreen() {
       complete.mutate(
         {
           username: parsed.data,
-          avatarId: avatar,
+          avatarId: STARTER_SKIN,
           targetLanguage: chosen.target,
           startLevel: level,
-          dailyGoalMinutes: goal,
+          dailyGoalMinutes: DEFAULT_DAILY_GOAL,
           // Un curso que no es el por defecto de su idioma (p. ej. inglés para hablantes de portugués).
           ...(chosen.isDefault ? {} : { courseCode: chosen.code }),
         },
@@ -260,7 +249,6 @@ export default function OnboardingScreen() {
               course: chosen.code,
               level,
               level_from_test: testedLevel === level,
-              daily_goal_minutes: goal,
               suggested_username: usedSuggestion,
               auto_username: parsed.data === autoName,
               interface_language: ui,
@@ -292,7 +280,7 @@ export default function OnboardingScreen() {
       setLevel(id);
       setTestedLevel(fromTest ? id : null);
       setTesting(false);
-      setStepIndex(STEPS.indexOf('goal'));
+      setStepIndex(STEPS.indexOf('username'));
     };
     return (
       <PlacementTest
@@ -314,7 +302,7 @@ export default function OnboardingScreen() {
       contentStyle={isWelcome ? styles.welcomeContent : undefined}
       footer={
         <>
-          {/* Desde el primer paso: las skins quedan listas para «¡Elige tu look!» (aparecen al instante). */}
+          {/* Desde el primer paso: la skin inicial queda lista para la tarjeta de jugador. */}
           <WarmImages sources={SKIN_SOURCES} sizes={SKIN_SIZES} />
           {/* Elegido el idioma: su fondo de Aprender se prepara ya (al terminar, Aprender abre con él). */}
           {sceneSources.length > 0 ? (
@@ -496,52 +484,14 @@ export default function OnboardingScreen() {
           </View>
         )}
 
-        {step === 'goal' && (
-          <View style={styles.grid}>
-            {DAILY_GOALS.map((g, i) => {
-              const art = GOAL_ART[g];
-              const label = t.goals[g] ?? String(g);
-              return (
-                <Animated.View key={g} entering={calmEnter(i * 30)} style={styles.half}>
-                  <OptionTile
-                    accessibilityLabel={t.goalA11y(g, label)}
-                    selected={goal === g}
-                    accent={art.accent}
-                    onPress={() => setGoal(g)}
-                    contentStyle={styles.goalTile}
-                  >
-                    <RNText style={styles.goalEmoji}>{art.emoji}</RNText>
-                    <Text variant="stat" color="textStrong">
-                      {g}
-                      <Text variant="bodyStrong" color="textMuted">
-                        {' '}
-                        {t.minutes}
-                      </Text>
-                    </Text>
-                    <Text variant="overline" style={{ color: art.accent }}>
-                      {label.toLocaleUpperCase(LOCALES[ui])}
-                    </Text>
-                    <RNText style={styles.flames} accessible={false}>
-                      {'🔥'.repeat(i + 1)}
-                    </RNText>
-                  </OptionTile>
-                </Animated.View>
-              );
-            })}
-          </View>
-        )}
-
-        {step === 'avatar' && <SkinPicker selected={avatar} />}
-
         {step === 'username' && (
           <View style={styles.list}>
             <PlayerCard
-              avatarId={avatar}
+              avatarId={STARTER_SKIN}
               username={username}
               flag={lang.flag}
               languageName={chosen ? languageName(chosen.target) : ''}
               level={level}
-              goal={goal}
             />
             <UsernameField
               value={username}
@@ -591,8 +541,6 @@ const useStyles = themedStyles(() =>
     welcomeBody: { flexGrow: 1, justifyContent: 'center', gap: spacing.xl },
     progress: { flex: 1 },
     body: { gap: spacing.md },
-    grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-    half: { width: '47.5%', flexGrow: 1 },
     list: { gap: spacing.md },
     langTile: { alignItems: 'center', gap: spacing.xs, paddingVertical: spacing.xl },
     flag: { fontSize: 52, lineHeight: 62 },
@@ -622,9 +570,6 @@ const useStyles = themedStyles(() =>
     bars: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
     bar: { width: 10, borderRadius: 3 },
     barEmpty: { backgroundColor: colors.surfaceHighlight },
-    goalTile: { alignItems: 'center', gap: spacing.xxs, paddingVertical: spacing.xl },
-    goalEmoji: { fontSize: 44, lineHeight: 54 },
-    flames: { fontSize: 14, lineHeight: 18, marginTop: spacing.xs },
     uiLanguages: { gap: spacing.sm },
     // Los 5 idiomas en una sola fila: bandera grande y el nombre debajo.
     uiChips: { flexDirection: 'row', justifyContent: 'center', gap: spacing.xs },

@@ -65,12 +65,16 @@ export function suggestUsernames(raw: string, random: () => number = Math.random
 
 export const DAILY_GOALS = [5, 10, 15, 20] as const;
 export type DailyGoalMinutes = (typeof DAILY_GOALS)[number];
+/** El de toda cuenta nueva: el registro ya no lo pregunta. */
+export const DEFAULT_DAILY_GOAL: DailyGoalMinutes = 10;
 
 /** Países seleccionables (profiles.region, ISO 3166-1 alfa-2): todos, con el nombre en español. */
-export const COUNTRIES: readonly { code: CountryCode; name: string }[] = COUNTRY_ORDER.es.map((code) => ({
-  code,
-  name: countryNameIn('es', code)!,
-}));
+export const COUNTRIES: readonly { code: CountryCode; name: string }[] = COUNTRY_ORDER.es.map(
+  (code) => ({
+    code,
+    name: countryNameIn('es', code)!,
+  }),
+);
 
 /** Bandera emoji de un código de país de dos letras (indicadores regionales Unicode). */
 export function flagEmoji(code: string | null | undefined): string | null {

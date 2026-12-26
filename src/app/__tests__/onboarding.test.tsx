@@ -55,15 +55,15 @@ beforeEach(() => {
 
 const press = (label: string | RegExp) => fireEvent.press(screen.getByText(label));
 
-/** Bienvenida → Italiano → nivel → objetivo → avatar → nombre (con los textos en español). */
+/** Bienvenida → Italiano → nivel → nombre (con los textos en español). */
 async function toUsernameStep() {
   await press('¡Empecemos! 🚀');
   await fireEvent.press(screen.getByLabelText('Italiano, A1–B1'));
-  for (let i = 0; i < 4; i++) await press('Continuar');
+  for (let i = 0; i < 2; i++) await press('Continuar');
 }
 
 describe('registro gamificado', () => {
-  it('recorre los pasos con banderas, niveles con emoji y la colección nueva, y se registra', async () => {
+  it('recorre los pasos con banderas, niveles con emoji y la tarjeta de jugador, y se registra', async () => {
     await render(<OnboardingScreen />);
     expect(screen.getByText('¡Hola! 👋')).toBeTruthy();
     await press('¡Empecemos! 🚀');
@@ -95,17 +95,8 @@ describe('registro gamificado', () => {
     await fireEvent.press(screen.getByLabelText('A2, Sé lo básico'));
     await press('Continuar');
 
-    // Objetivo diario.
-    await fireEvent.press(screen.getByLabelText('15 minutos al día, Serio'));
-    await press('Continuar');
-
-    // Avatar: la skin Clásica gratis y la colección nueva bloqueada (nada de los avatares viejos).
-    expect(screen.getByText('✨ CLÁSICO · ¡GRATIS!')).toBeTruthy();
-    expect(screen.queryByLabelText('Zorro violeta')).toBeNull();
-    await fireEvent.press(screen.getByLabelText(/Dragón, .*bloqueada/));
-    expect(screen.getByText(/Dragón: desbloquéala con 1300 Polys/)).toBeTruthy();
-    await press('Continuar');
-
+    // Directo al nombre: ni objetivo diario ni look (2026-12-26). Tercer y último paso.
+    expect(screen.getByText('3/3')).toBeTruthy();
     // Nombre con la tarjeta de jugador en vivo.
     await fireEvent.changeText(screen.getByLabelText('Nombre de jugador'), 'polyfan');
     expect(screen.getByText('polyfan')).toBeTruthy();
@@ -121,7 +112,7 @@ describe('registro gamificado', () => {
         avatarId: 'skin-classic',
         targetLanguage: 'it',
         startLevel: 'A2',
-        dailyGoalMinutes: 15,
+        dailyGoalMinutes: 10,
       },
       expect.anything(),
     );
@@ -238,10 +229,6 @@ describe('registro en otros idiomas de interfaz', () => {
     await press('Continuar');
     expect(screen.getByLabelText(/^B2, .*EM BREVE/)).toBeTruthy();
     await press('Continuar');
-    expect(screen.getByLabelText('10 minutos por dia, Constante')).toBeTruthy();
-    await press('Continuar');
-    expect(screen.getByText('✨ CLÁSSICO · GRÁTIS!')).toBeTruthy();
-    await press('Continuar');
     await fireEvent.changeText(screen.getByLabelText('Nome de jogador'), 'brasuca');
     expect(screen.getByText('JOGADOR')).toBeTruthy();
     await act(async () => {
@@ -274,7 +261,7 @@ describe('registro en otros idiomas de interfaz', () => {
     expect(screen.queryByLabelText('English, A1–B2')).toBeNull();
     await fireEvent.press(sections[1]!);
     await fireEvent.press(screen.getByLabelText('English, A1–B2'));
-    for (let i = 0; i < 4; i++) await press('Continue');
+    for (let i = 0; i < 2; i++) await press('Continue');
     await fireEvent.changeText(screen.getByLabelText('Player name'), 'yankee');
     expect(screen.getByText('English')).toBeTruthy();
   });
@@ -369,7 +356,7 @@ describe('registro en otros idiomas de interfaz', () => {
     await render(<OnboardingScreen />);
     await press('Vamos lá! 🚀');
     await fireEvent.press(screen.getByLabelText('Inglês, A1–B2'));
-    for (let i = 0; i < 4; i++) await press('Continuar');
+    for (let i = 0; i < 2; i++) await press('Continuar');
     await fireEvent.changeText(screen.getByLabelText('Nome de jogador'), 'brasuca');
     await act(async () => {
       await press('Começar a jogar! 🎮');
@@ -393,7 +380,7 @@ describe('registro en otros idiomas de interfaz', () => {
     // C1 no lo publica ningún curso.
     expect(screen.getByLabelText(/^C1, /).props.accessibilityState?.disabled).toBe(true);
     await fireEvent.press(b1);
-    for (let i = 0; i < 3; i++) await press('Continuar');
+    await press('Continuar');
     await fireEvent.changeText(screen.getByLabelText('Nome de jogador'), 'brasuca');
     await act(async () => {
       await press('Começar a jogar! 🎮');
@@ -418,7 +405,7 @@ describe('registro en otros idiomas de interfaz', () => {
     // C1 no lo publica ningún curso.
     expect(screen.getByLabelText(/^C1, /).props.accessibilityState?.disabled).toBe(true);
     await fireEvent.press(b2);
-    for (let i = 0; i < 3; i++) await press('Continuar');
+    await press('Continuar');
     await fireEvent.changeText(screen.getByLabelText('Nombre de jugador'), 'hispano');
     await act(async () => {
       await press('¡Empezar a jugar! 🎮');
@@ -504,18 +491,18 @@ describe('test de nivel en el registro', () => {
     expect(screen.getByLabelText(/^C1, /)).toBeTruthy();
   });
 
-  it('el nivel estimado queda puesto, sigue en el objetivo y se registra con él', async () => {
+  it('el nivel estimado queda puesto, sigue en el nombre y se registra con él', async () => {
     await openTest();
     expect(screen.queryByText(/otros cursos/)).toBeNull();
     await reachA2();
     await press('Continuar');
-    expect(screen.getByText('¿Cuánto vas a entrenar por día?')).toBeTruthy();
+    expect(screen.getByText('¿Cómo te van a ver tus rivales?')).toBeTruthy();
     // Volver muestra el A2 elegido.
     await fireEvent.press(screen.getByLabelText('Paso anterior'));
     expect(screen.getByLabelText('A2, Sé lo básico').props.accessibilityState).toMatchObject({
       selected: true,
     });
-    for (let i = 0; i < 3; i++) await press('Continuar');
+    await press('Continuar');
     await fireEvent.changeText(screen.getByLabelText('Nombre de jugador'), 'nivelado');
     await act(async () => {
       await press('¡Empezar a jugar! 🎮');
