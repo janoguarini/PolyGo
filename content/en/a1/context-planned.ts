@@ -264,7 +264,7 @@ export const EN_A1_PLANNED_CONTEXT_LESSONS: ContextLessonDef[] = [
           kind: 'reading',
           id: 'en.stim.a1-u14-shop-prices',
           document: 'sign',
-          setting: 'Un cartel con precios en la vidriera de una tienda.',
+          setting: 'Un cartel con precios en el escaparate de una tienda.',
           title: 'Prices',
           lines: [
             'Big bags: $45',
@@ -277,7 +277,7 @@ export const EN_A1_PLANNED_CONTEXT_LESSONS: ContextLessonDef[] = [
         [
           {
             id: 'en.ex.nmshzbes22rde7',
-            question: '¿Cuánto cuesta una bolsa chica?',
+            question: '¿Cuánto cuesta una bolsa pequeña?',
             answer: '30 dólares',
             wrong: ['45 dólares', '8 dólares'],
             concepts: ['en-small', 'en-bag'],
@@ -295,7 +295,7 @@ export const EN_A1_PLANNED_CONTEXT_LESSONS: ContextLessonDef[] = [
             id: 'en.ex.8cm6u13rr55dtg',
             question: '¿Qué es lo más caro del cartel?',
             answer: 'Una bolsa grande',
-            wrong: ['Una bolsa chica', 'Dos tazas blancas'],
+            wrong: ['Una bolsa pequeña', 'Dos tazas blancas'],
             concepts: ['en-big', 'en-bag'],
             why: '«Big bags: $45» es el precio más alto del cartel.',
           },
@@ -334,8 +334,8 @@ export const EN_A1_PLANNED_CONTEXT_LESSONS: ContextLessonDef[] = [
           {
             id: 'en.ex.qj84cmdzctv365',
             question: '¿Qué compra Jack al final?',
-            answer: 'Una bolsa chica y una taza blanca',
-            wrong: ['Una bolsa grande y una taza blanca', 'Una bolsa chica y dos tazas blancas'],
+            answer: 'Una bolsa pequeña y una taza blanca',
+            wrong: ['Una bolsa grande y una taza blanca', 'Una bolsa pequeña y dos tazas blancas'],
             concepts: ['en-small', 'en-bag', 'en-white', 'en-cup'],
             why: "Pregunta por la bolsa grande, pero dice «I'd like the small bag, please. And a white cup».",
           },
@@ -345,7 +345,7 @@ export const EN_A1_PLANNED_CONTEXT_LESSONS: ContextLessonDef[] = [
             answer: '36 dólares',
             wrong: ['30 dólares', '45 dólares'],
             concepts: ['en-six', 'en-cup'],
-            why: 'Nina dice «thirty-six dollars»: 30 de la bolsa chica y 6 de la taza blanca.',
+            why: 'Nina dice «thirty-six dollars»: 30 de la bolsa pequeña y 6 de la taza blanca.',
           },
         ],
       ),

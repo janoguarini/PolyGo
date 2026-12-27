@@ -1089,18 +1089,26 @@
    ]
   },
   {
-   "id": "95320a4ed7",
-   "es": "Un cartel con precios en la vidriera de una tienda.",
+   "id": "ac1c67030c",
+   "es": "Un cartel con precios en el escaparate de una tienda.",
    "kinds": [
     "context.setting"
    ],
    "en": "en.stim.a1-u14-shop-prices"
   },
   {
-   "id": "c0a63bb1a7",
-   "es": "¿Cuánto cuesta una bolsa chica?",
+   "id": "8a5a3e0efd",
+   "es": "¿Cuánto cuesta una bolsa pequeña?",
    "kinds": [
     "context.question"
+   ],
+   "en": "en.stim.a1-u14-shop-prices"
+  },
+  {
+   "id": "dee3f45441",
+   "es": "30 dólares",
+   "kinds": [
+    "exercise.option"
    ],
    "en": "en.stim.a1-u14-shop-prices"
   },
@@ -1109,19 +1117,11 @@
    "es": "45 dólares",
    "kinds": [
     "exercise.option"
-   ],
-   "en": "en.stim.a1-u14-shop-prices"
+   ]
   },
   {
    "id": "66aca6cdf1",
    "es": "8 dólares",
-   "kinds": [
-    "exercise.option"
-   ]
-  },
-  {
-   "id": "dee3f45441",
-   "es": "30 dólares",
    "kinds": [
     "exercise.option"
    ]
@@ -1189,8 +1189,8 @@
    "en": "en.stim.a1-u14-shop-prices"
   },
   {
-   "id": "b82b27f9f4",
-   "es": "Una bolsa chica",
+   "id": "a2be58bc19",
+   "es": "Una bolsa pequeña",
    "kinds": [
     "exercise.option"
    ]
@@ -1289,15 +1289,15 @@
    "en": "en.stim.a1-u14-at-the-shop"
   },
   {
-   "id": "00f499fdbc",
-   "es": "Una bolsa chica y dos tazas blancas",
+   "id": "cb32cdd565",
+   "es": "Una bolsa pequeña y dos tazas blancas",
    "kinds": [
     "exercise.option"
    ]
   },
   {
-   "id": "906838f0b9",
-   "es": "Una bolsa chica y una taza blanca",
+   "id": "739c3b2eec",
+   "es": "Una bolsa pequeña y una taza blanca",
    "kinds": [
     "exercise.option"
    ]
@@ -1327,8 +1327,8 @@
    "en": "en.stim.a1-u14-at-the-shop"
   },
   {
-   "id": "f1a883d98f",
-   "es": "Nina dice «thirty-six dollars»: 30 de la bolsa chica y 6 de la taza blanca.",
+   "id": "f5b995597a",
+   "es": "Nina dice «thirty-six dollars»: 30 de la bolsa pequeña y 6 de la taza blanca.",
    "kinds": [
     "exercise.explanation"
    ],
@@ -1452,7 +1452,7 @@
  ],
  "stimuli": {
   "en.stim.a1-u14-shop-prices": {
-   "setting": "Un cartel con precios en la vidriera de una tienda.",
+   "setting": "Un cartel con precios en el escaparate de una tienda.",
    "lines": [
     "Big bags: $45",
     "Small bags: $30",

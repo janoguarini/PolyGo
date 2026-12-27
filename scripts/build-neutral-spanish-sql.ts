@@ -7,6 +7,10 @@
  *   2. Editar content/ y correr npm test.
  *   3. Generar:                   npm run content:neutral -- diff <antes.json> <migración.sql>
  *
+ * Con «en-src» al final (dump <antes.json> en-src · diff <antes.json> <migración.sql> en-src) compara
+ * el inglés desde portugués, italiano y francés (content/en-src), que comparte las respuestas en inglés
+ * con el inglés desde español.
+ *
  * Qué cambia y qué no (para conservar el progreso y el repaso espaciado):
  * - Unidades, lecciones, palabras y objetivos: UPDATE sólo de los campos de texto. Ids, posiciones,
  *   idioma, nivel, publicación y estado quedan igual.
@@ -28,6 +32,8 @@ import { B1_PATH } from '../content/b1';
 import { B2_PATH } from '../content/b2';
 import { COMPREHENSION_OBJECTIVES, COMPREHENSION_PATH } from '../content/comprehension';
 import { DE_B1_PATH, DE_PATH } from '../content/de-course';
+import { enSrcCourse } from '../content/en-src/course';
+import { EN_SOURCES } from '../content/en-src/localize';
 import { ES_B1_PATH, ES_PATH } from '../content/es-course';
 import { FR_B1_PATH, FR_PATH } from '../content/fr-course';
 import { IT_B1_PATH, IT_PATH } from '../content/it-course';
@@ -74,9 +80,21 @@ export const TRANCHES: Record<
 
 export type Snapshot = Record<string, ContentDocument>;
 
-export function snapshot(): Snapshot {
+/** El inglés localizado: un tramo por idioma de origen (cada uno con su espacio de ids). */
+export function enSrcTranches(): typeof TRANCHES {
   return Object.fromEntries(
-    Object.entries(TRANCHES).map(([name, t]) => [
+    EN_SOURCES.map((s) => {
+      const course = enSrcCourse(s);
+      if (course.problems.length || course.missing.length)
+        throw new Error([...course.problems, ...course.missing].join('\n'));
+      return [`en-from-${s}`, { path: course.path, objectives: [] }];
+    }),
+  );
+}
+
+export function snapshot(tranches = TRANCHES): Snapshot {
+  return Object.fromEntries(
+    Object.entries(tranches).map(([name, t]) => [
       name,
       contentDocument(t.path, t.objectives ? { objectives: t.objectives } : {}),
     ]),
@@ -300,13 +318,14 @@ $polygo_content$;
   return { sql, patch, versions, optionSets };
 }
 
-const [mode, a, b] = process.argv.slice(2);
+const [mode, a, b, c] = process.argv.slice(2);
+const scope = (name?: string) => (name === 'en-src' ? enSrcTranches() : TRANCHES);
 if (mode === 'dump' && a) {
-  writeFileSync(a, JSON.stringify(snapshot()), 'utf8');
+  writeFileSync(a, JSON.stringify(snapshot(scope(b))), 'utf8');
   console.log(`OK ${a}`);
 } else if (mode === 'diff' && a && b) {
   const before = JSON.parse(readFileSync(a, 'utf8')) as Snapshot;
-  const { sql, patch, versions } = neutralSql(before, snapshot());
+  const { sql, patch, versions } = neutralSql(before, snapshot(scope(c)));
   writeFileSync(b, sql, 'utf8');
   console.log(
     `OK ${b}: ${patch.units.length} unidades, ${patch.lessons.length} lecciones, ${patch.words.length} palabras, ` +
@@ -315,7 +334,7 @@ if (mode === 'dump' && a) {
   );
 } else if (mode) {
   console.error(
-    'Uso: npm run content:neutral -- dump <antes.json> | diff <antes.json> <archivo.sql>',
+    'Uso: npm run content:neutral -- dump <antes.json> | diff <antes.json> <archivo.sql> [en-src]',
   );
   process.exit(1);
 }

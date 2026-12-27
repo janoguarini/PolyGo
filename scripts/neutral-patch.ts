@@ -22,6 +22,10 @@ export const NEUTRAL_MIGRATIONS = [
   '20270320120000_de_content_fixes.sql',
   // «chao» → «chau» como traducción principal (pedido del dueño 2026-12-12); «chao» sigue aceptado.
   '20270403120000_chau_rioplatense.sql',
+  // Inglés A1 U14: respuestas correctas que faltaban y dos regionalismos; y las mismas respuestas en
+  // el inglés desde portugués, italiano y francés.
+  '20270408120000_en_a1_u14_fixes.sql',
+  '20270408120100_en_src_a1_u14_answers.sql',
 ] as const;
 
 type Row = { id: string } & Record<string, unknown>;

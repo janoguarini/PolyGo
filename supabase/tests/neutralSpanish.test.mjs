@@ -9,6 +9,7 @@ import { randomUUID } from 'node:crypto';
 import { gradeWithSpec } from '../../shared/grading.ts';
 import { SHUFFLE_V1, choiceSeed, shuffleOrderV1 } from '../../shared/shuffle.ts';
 import { createDb, createUser } from './harness.mjs';
+import { NEUTRAL_MIGRATIONS, withNeutralSpanish } from './neutralHistory.mjs';
 
 const NEUTRAL = [
   '20270104120000_neutral_spanish_content.sql',
@@ -284,7 +285,10 @@ test('reaplicada no cambia nada (idempotente)', async () => {
   const count = async () =>
     (await q(`select count(*)::int n from public.exercise_item_versions`))[0].n;
   const n = await count();
-  for (const f of after) await db.exec(migration(f));
+  // Una carga posterior corregida después (p. ej. el inglés localizado) se niega a repetirse tal cual,
+  // porque su texto ya cambió: se reaplica con las correcciones puestas en su documento.
+  for (const f of after)
+    await db.exec(NEUTRAL_MIGRATIONS.includes(f) ? migration(f) : withNeutralSpanish(migration(f)));
   assert.equal(await count(), n);
 });
 

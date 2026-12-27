@@ -383,7 +383,13 @@ export const EN_A1_U14: PlannedWrittenUnitDef = {
             ['en-dollar', 'en-milk'],
             {
               id: 'en.ex.wc8xqkmnt1a9lm',
-              acceptedAnswers: ['Milk is two dollars.', 'The milk is $2.'],
+              acceptedAnswers: [
+                'Milk is two dollars.',
+                'The milk is $2.',
+                'The milk costs two dollars.',
+                'Milk costs two dollars.',
+                'The milk costs $2.',
+              ],
               explanation: 'Para un precio alcanza con to be: The milk is two dollars.',
             },
           ),
@@ -492,7 +498,10 @@ export const EN_A1_U14: PlannedWrittenUnitDef = {
             '¿Cuánto cuesta la computadora?',
             'How much is the computer?',
             ['en-how-much', 'en-computer'],
-            { id: 'en.ex.aju45cyeo3ehw0' },
+            {
+              id: 'en.ex.aju45cyeo3ehw0',
+              acceptedAnswers: ['How much does the computer cost?'],
+            },
           ),
         ],
       },
@@ -731,7 +740,12 @@ export const EN_A1_U14: PlannedWrittenUnitDef = {
             ['en-thats-all', 'en-here-you-are'],
             {
               id: 'en.ex.odv3lqj6wapj2k',
-              acceptedAnswers: ["No, that's all, here you are.", 'No, that is all. Here you are.'],
+              acceptedAnswers: [
+                "No, that's all, here you are.",
+                'No, that is all. Here you are.',
+                "No, that's all. Here you go.",
+                'No, that is all. Here you go.',
+              ],
             },
           ),
         ],
