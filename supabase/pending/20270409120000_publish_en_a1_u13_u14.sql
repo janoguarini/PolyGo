@@ -10,7 +10,7 @@
 --   3. Pasa las cuentas de la v1 a la v3 (también las altas nuevas). No toca el progreso.
 --
 -- Todo o nada (un solo bloque) e idempotente. Marcha atrás: supabase/rollback/20270409120000_publish_en_a1_u13_u14.down.sql
--- ESTADO: escrita y probada en local (supabase/tests/a1Publish.test.mjs). NO aplicada en producción.
+-- ESTADO: escrita y probada en local (supabase/tests/a1Publish.test.mjs). APLICADA en producción el 2026-12-27.
 -- =====================================================================
 
 do $polygo_publish$
