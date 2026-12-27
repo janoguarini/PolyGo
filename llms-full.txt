@@ -3,7 +3,7 @@
 > PolyGo es una app gratuita para iPhone y Android para aprender un idioma nuevo jugando. Su diferencial son las partidas competitivas 1 contra 1 en vivo (Ranked · Word Rush, 60 segundos) contra rivales de todo el mundo, con ELO y rangos de Bronce a Gran Maestro; además tiene lecciones cortas, repaso con repetición espaciada y salas para jugar con amigos o con toda una clase.
 
 Datos clave:
-- Disponibilidad: Disponible gratis en Google Play (Android). En iPhone (App Store) todavía no está publicada: llega muy pronto.
+- Disponibilidad: Disponible gratis en App Store (iPhone) y Google Play (Android).
 - Idiomas: para hispanohablantes, inglés, francés, italiano, portugués (de Brasil), chino mandarín, alemán y japonés; para angloparlantes, español, francés, italiano, portugués, chino mandarín, alemán y japonés; para francohablantes, inglés, español, italiano, portugués, chino mandarín, alemán y japonés; para quienes hablan portugués o italiano, inglés. En total, 23 cursos explicados en el idioma de quien aprende.
 - Niveles (Marco Común Europeo): todos los cursos van desde cero (A1) hasta B1 (intermedio), pasando por A2; los de inglés llegan hasta B2 (intermedio alto). Hay un test de nivel para empezar en el punto justo.
 - Aprender: un camino de lecciones de unos 5 minutos (elegir, escuchar, escribir, unir parejas); sin errores la lección queda dorada con 3 estrellas.
