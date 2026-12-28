@@ -36,24 +36,24 @@ En la base: `ranked_rating_after()` (RPC viejas sin servidor), con los multiplic
 | Plata        | 400   | 350   | +21 (×1,3)      | −12 (×0,75)    | 37 %                         |
 | Oro          | 750   | 400   | +18 (×1,1)      | −15 (×0,95)    | 46 %                         |
 | Platino      | 1150  | 450   | +16 (×1)        | −17 (×1,05)    | 51 %                         |
-| Esmeralda    | 1600  | 500   | +15 (×0,95)     | −18 (×1,15)    | 55 %                         |
-| Diamante     | 2100  | 550   | +14 (×0,9)      | −20 (×1,25)    | 58 %                         |
-| Maestro      | 2650  | 600   | +14 (×0,85)     | −22 (×1,35)    | 61 %                         |
-| Gran Maestro | 3250  | —     | +13 (×0,8)      | −24 (×1,5)     | 65 %                         |
+| Esmeralda    | 1600  | 500   | +14 (×0,9)      | −22 (×1,4)     | 61 %                         |
+| Diamante     | 2100  | 550   | +12 (×0,75)     | −30 (×1,9)     | 72 %                         |
+| Maestro      | 2650  | 600   | +9 (×0,55)      | −35 (×2,2)     | 80 %                         |
+| Gran Maestro | 3250  | —     | +7 (×0,45)      | −36 (×2,25)    | 83 %                         |
 
 ¹ Desde el piso de 100.
 
 Partidas que hacen falta para pasar cada rango según el % de victorias (esperanza, sin rachas):
 
-| Rango     | 78 % | 72 % | 65 % | 55 %  | 35 % |
-| --------- | ---- | ---- | ---- | ----- | ---- |
-| Bronce    | 16   | 19   | 22   | 29    | 80   |
-| Plata     | 26   | 30   | 38   | 58    | baja |
-| Oro       | 39   | 48   | 65   | 141   | baja |
-| Platino   | 51   | 66   | 100  | 363   | baja |
-| Esmeralda | 64   | 86   | 145  | 6.250 | baja |
-| Diamante  | 81   | 115  | 233  | baja  | baja |
-| Maestro   | 102  | 160  | 469  | baja  | baja |
+| Rango     | 78 % | 72 %  | 65 % | 55 % | 35 % |
+| --------- | ---- | ----- | ---- | ---- | ---- |
+| Bronce    | 16   | 19    | 22   | 29   | 80   |
+| Plata     | 26   | 30    | 38   | 58   | baja |
+| Oro       | 39   | 48    | 65   | 141  | baja |
+| Platino   | 51   | 66    | 100  | 363  | baja |
+| Esmeralda | 79   | 122   | 329  | baja | baja |
+| Diamante  | 206  | 4.297 | baja | baja | baja |
+| Maestro   | baja | baja  | baja | baja | baja |
 
 ## Modo de juego: Word Rush
 
@@ -84,13 +84,14 @@ Con el servidor de partidas (`server/`), Ranked siempre se puede jugar:
 
 **Cómo juega el bot** (`shared/arcadeBot.ts`): forma del día, dificultad por formato (Swipe le resulta más fácil que Sentence Rush), rachas, errores que suelen tardar más, demora de feedback entre desafíos y nunca más rápido que lo que el servidor acepta de una persona. Las rachas están centradas en su precisión base: en promedio acierta lo de su rating (±2,5 puntos, verificado por simulación), así que el ELO contra el bot mide lo mismo que antes.
 
-**Rival a tu altura y vara por rango** (`shared/botPacing.ts`): con historial, el bot apunta a `max(mediana de tus últimas 10 partidas × factor del rango, piso del rango)`, con variación entre partidas.
+**Rival a tu altura y vara por rango** (`shared/botPacing.ts`): con historial, el bot apunta a la mediana de tus últimas 10 partidas × el factor del rango, entre el piso y el tope del rango, con variación entre partidas.
 
-- Piso (`tierFloorScore`, **provisorio**): ninguno en Bronce y Plata; Oro 5.500 · Platino 7.000 · Esmeralda 8.500 · Diamante 10.000 · Maestro 11.500 · GM 13.000 puntos. Sin historial, en un rango con piso el bot apunta al piso.
+- Piso (`tierFloorScore`): sólo en Oro, 5.500 puntos. Sin historial, en Oro el bot apunta al piso.
+- Tope (`tierCapScore`, provisorio): Platino 12.500 · Esmeralda 13.500 · Diamante 15.000 · Maestro 16.000 · GM 18.000 puntos. El bot apunta a tu puntaje habitual o al tope, lo que sea menor: nunca pide superarte y, si jugás mejor que tu rango, ganás más de la mitad. Sin tope, todos ganarían la mitad y nadie pasaría de Platino.
 - Sin el piso, el bot se adaptaba a cualquiera: si un A1 llegaba a Oro y su puntaje caía con el contenido difícil, el bot bajaba con él y volvía a dejarlo ganar. Con el piso, quien no tiene el nivel no se sostiene.
-- Factor por rango (2026-12-27): Bronce 0,65 · Plata 0,70 · Oro 0,85 · Platino 0,92 · Esmeralda 0,97 · Diamante 1 · Maestro 1,03 · Gran Maestro 1,06. En la tercera partida el factor es como mucho 0,45 y en la cuarta 0,55.
-- Simulación (`server/test/botPacing.test.ts`, motor real): con la variación real de las personas se gana ~86 % en Bronce y ~88 % en Plata; con el nivel justo del rango y juego parejo, ~73 % en Oro, ~71 % Platino, ~61 % Esmeralda, ~53 % Diamante, ~47 % Maestro y ~42 % GM; un jugador débil (≈ 3.500 puntos) gana ~95 % en Bronce y ~1 % en Oro.
-- Recalibrar los pisos con el puntaje mediano real por rango apenas haya datos.
+- Factor por rango (2026-12-28): Bronce 0,65 · Plata 0,70 · Oro 0,85 · Platino en adelante 1. En la tercera partida el factor es como mucho 0,45 y en la cuarta 0,55.
+- Simulación (`server/test/botPacing.test.ts`, motor real): con la variación real de las personas se gana ~86 % en Bronce y ~88 % en Plata. Desde Platino, quien hace 10.000 puntos gana ~55 % en todos los rangos; quien hace 20.000, ~94 % en Platino, ~90 % Esmeralda, ~87 % Diamante, ~83 % Maestro y ~76 % GM. Un jugador débil (≈ 3.500 puntos) gana ~95 % en Bronce y ~1 % en Oro.
+- Recalibrar los topes con el puntaje mediano real por rango apenas haya datos.
 
 Las builds anteriores (formato clásico, protocolo 2) también reciben el bot a los 3 s y la partida sin ELO fuera del cupo; la oferta «Practicar contra un bot» que tenían tras 30 s ya no llega a mostrarse. Sin servidor (flujo viejo, hasta revocar sus RPC: ver DEPLOYMENT.md), las partidas contra bots siguen moviendo el ELO sin cupo.
 
@@ -128,16 +129,16 @@ El rating mide desempeño en Word Rush. El progreso lingüístico (lecciones, pa
 
 Mezcla de niveles por rango (`RANKED_LEVEL_MIX` en `shared/wordRush.ts`; espejo SQL sin pesos: `public.rush_levels`, migración pendiente `20270117120000_ranked_level_mix`):
 
-| Rango        | Mezcla                          | Frases       | Distractores        |
-| ------------ | ------------------------------- | ------------ | ------------------- |
-| Bronce       | A1 100 %                        | 3–6 fichas   | cualquiera          |
-| Plata        | A1 60 % · A2 40 %               | 3–6          | cualquiera          |
-| Oro          | A1 10 % · A2 50 % · B1 40 %     | hasta 8      | mismo nivel/unidad  |
-| Platino      | A2 20 % · B1 50 % · B2 30 %     | hasta 8      | mismo nivel/unidad  |
-| Esmeralda    | B1 35 % · B2 50 % · C1 15 %     | hasta 8      | mismo nivel/unidad  |
-| Diamante     | B2 45 % · C1 40 % · dichos 15 % | hasta 8      | mismo nivel/unidad  |
-| Maestro      | B2 25 % · C1 55 % · dichos 20 % | hasta 8      | mismo nivel/unidad  |
-| Gran Maestro | B2 15 % · C1 55 % · dichos 30 % | hasta 8      | mismo nivel/unidad  |
+| Rango        | Mezcla                          | Frases     | Distractores       |
+| ------------ | ------------------------------- | ---------- | ------------------ |
+| Bronce       | A1 100 %                        | 3–6 fichas | cualquiera         |
+| Plata        | A1 60 % · A2 40 %               | 3–6        | cualquiera         |
+| Oro          | A1 10 % · A2 50 % · B1 40 %     | hasta 8    | mismo nivel/unidad |
+| Platino      | A2 20 % · B1 50 % · B2 30 %     | hasta 8    | mismo nivel/unidad |
+| Esmeralda    | B1 35 % · B2 50 % · C1 15 %     | hasta 8    | mismo nivel/unidad |
+| Diamante     | B2 45 % · C1 40 % · dichos 15 % | hasta 8    | mismo nivel/unidad |
+| Maestro      | B2 25 % · C1 55 % · dichos 20 % | hasta 8    | mismo nivel/unidad |
+| Gran Maestro | B2 15 % · C1 55 % · dichos 30 % | hasta 8    | mismo nivel/unidad |
 
 - **Pesos de verdad:** cada palabra o frase sale de un nivel elegido con esos pesos (`leveledDeck` en `shared/arcade.ts`), aunque haya muchas más palabras A1. Con un solo nivel (Bronce) es el mazo de siempre, sin pesos.
 - **Niveles que el idioma no tiene:** el peso pasa al nivel más cercano **de abajo** que sí tenga (`rushLevelMix`); nunca hacia arriba (un Bronce jamás recibe algo más difícil). Un nivel cuenta si tiene al menos 24 palabras / 8 frases (`RUSH_MIN_LEVEL_ITEMS`). Hoy: inglés llega a B2, español a B1, francés/italiano/portugués/chino a A2. **C1 y dichos todavía no existen en ningún idioma (fase 3):** hasta entonces, de Esmeralda arriba el contenido es el más alto que tenga cada idioma.

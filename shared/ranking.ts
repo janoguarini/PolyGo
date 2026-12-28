@@ -50,8 +50,9 @@ export interface TierDefinition {
 /**
  * Ordenados de menor a mayor. Cada rango es más ancho que el anterior (Bronce 300 → Maestro 600) y, a
  * medida que se sube, se gana menos y se pierde más: en Bronce una victoria pareja da +26 y una derrota
- * −8; en Gran Maestro, +13 y −24. El % de victorias para no bajar pasa de 24 % (Bronce) a 65 % (GM).
- * Espejos en SQL (supabase/pending/20270116120000_ranked_ladder_v2.sql): public.rank_tiers(),
+ * −8; en Gran Maestro, +7 y −36 (una derrota borra cinco victorias). El % de victorias para no bajar pasa
+ * de 24 % (Bronce) a 83 % (GM).
+ * Espejos en SQL (supabase/pending/20270116120000_ranked_ladder_v2.sql y 20270411120000_ranked_elo_curve.sql): public.rank_tiers(),
  * public.ranked_rating_after, admin.tier_index, public.rush_writing, recompensas y logros por rango.
  */
 export const TIERS: readonly TierDefinition[] = [
@@ -59,10 +60,10 @@ export const TIERS: readonly TierDefinition[] = [
   tier('silver', 'Plata', 400, true, 1.3, 0.75),
   tier('gold', 'Oro', 750, true, 1.1, 0.95),
   tier('platinum', 'Platino', 1150, true, 1, 1.05),
-  tier('emerald', 'Esmeralda', 1600, true, 0.95, 1.15),
-  tier('diamond', 'Diamante', 2100, true, 0.9, 1.25),
-  tier('master', 'Maestro', 2650, false, 0.85, 1.35),
-  tier('grandmaster', 'Gran Maestro', 3250, false, 0.8, 1.5),
+  tier('emerald', 'Esmeralda', 1600, true, 0.9, 1.4),
+  tier('diamond', 'Diamante', 2100, true, 0.75, 1.9),
+  tier('master', 'Maestro', 2650, false, 0.55, 2.2),
+  tier('grandmaster', 'Gran Maestro', 3250, false, 0.45, 2.25),
 ];
 
 function tier(

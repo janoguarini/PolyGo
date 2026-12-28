@@ -50,18 +50,18 @@ describe('escalera v2: rangos más anchos, ganar menos y perder más al subir', 
     expect(swing(550)).toEqual({ win: 21, loss: -12 });
     expect(swing(900)).toEqual({ win: 18, loss: -15 });
     expect(swing(1300)).toEqual({ win: 16, loss: -17 });
-    expect(swing(1800)).toEqual({ win: 15, loss: -18 });
-    expect(swing(2300)).toEqual({ win: 14, loss: -20 });
-    expect(swing(2900)).toEqual({ win: 14, loss: -22 });
-    expect(swing(3400)).toEqual({ win: 13, loss: -24 });
+    expect(swing(1800)).toEqual({ win: 14, loss: -22 });
+    expect(swing(2300)).toEqual({ win: 12, loss: -30 });
+    expect(swing(2900)).toEqual({ win: 9, loss: -35 });
+    expect(swing(3400)).toEqual({ win: 7, loss: -36 });
   });
 
-  it('el % de victorias para sostenerse sube con el rango (24 % en Bronce, 65 % en GM)', () => {
+  it('el % de victorias para sostenerse sube con el rango (24 % en Bronce, 83 % en GM)', () => {
     const breakEven = TIERS.map((t) => t.lossMultiplier / (t.winMultiplier + t.lossMultiplier));
     for (let i = 1; i < breakEven.length; i++)
       expect(breakEven[i]!).toBeGreaterThan(breakEven[i - 1]!);
     expect(breakEven[0]).toBeCloseTo(0.24, 2);
-    expect(breakEven.at(-1)).toBeCloseTo(0.65, 2);
+    expect(breakEven.at(-1)).toBeCloseTo(0.83, 2);
   });
 
   it('el multiplicador es el del rango de ANTES de la partida', () => {

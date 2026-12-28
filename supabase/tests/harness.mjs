@@ -133,6 +133,7 @@ export async function as(db, role, userId, fn) {
 export const SHARED_MIRROR_PENDING = [
   '20270116120000_ranked_ladder_v2.sql',
   '20270117120000_ranked_level_mix.sql',
+  '20270411120000_ranked_elo_curve.sql',
 ];
 
 export async function applySharedMirrorPending(db) {

@@ -15,6 +15,10 @@ const MIGRATION = readFileSync(
   new URL('pending/20270116120000_ranked_ladder_v2.sql', ROOT),
   'utf8',
 );
+const ELO_CURVE = readFileSync(
+  new URL('pending/20270411120000_ranked_elo_curve.sql', ROOT),
+  'utf8',
+);
 const ROLLBACK = readFileSync(
   new URL('rollback/20270116120000_ranked_ladder_v2.down.sql', ROOT),
   'utf8',
@@ -68,6 +72,7 @@ test('antes: la réplica local coincide con producción (salvo diferencias de fi
 test('la migración aplica, es idempotente y deja la escalera de shared/ranking.ts', async () => {
   await db.exec(MIGRATION);
   await db.exec(MIGRATION); // segunda vez: no falla ni cambia nada
+  await db.exec(ELO_CURVE); // multiplicadores vigentes desde Esmeralda
   const { rows } = await db.query('select * from public.rank_tiers() order by i');
   assert.deepEqual(
     rows.map((r) => [r.tier, r.min_rating, r.win_mult, r.loss_mult]),
