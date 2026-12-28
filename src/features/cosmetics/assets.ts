@@ -100,7 +100,7 @@ export const BACKGROUND_IMAGES: Record<string, ImageSourcePropType> = {
 };
 
 /**
- * Todas las escenas son panorámicas 3:1. Las nuevas van a 2172 × 724: la tarjeta en un teléfono 3x mide
+ * Todas las escenas son panorámicas 3:1. Van a 2172 × 724 (Plus a 2000 × 667; Templo sigue a 1200 × 400): la tarjeta en un teléfono 3x mide
  * ~1170 × 710 px, y a 1200 × 400 el arte se estira casi al doble.
  */
 export const BACKGROUND_ART_SIZE = { width: 1200, height: 400 } as const;
