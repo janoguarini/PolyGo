@@ -7,6 +7,8 @@ import { ErrorState, LoadingState, Screen } from '@/design-system';
 import { withPacedAd } from '@/features/ads';
 import { AdActivityRecorder } from '@/features/ads/AdActivity';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { useAffordableNotice } from '@/features/cosmetics/affordable';
+import { AffordableNotice } from '@/features/cosmetics/AffordableNotice';
 import type { AttemptInput, GradedAttemptInput, LearningSummary } from '@/features/learning/api';
 import { SessionPlayer } from '@/features/learning/components/SessionPlayer';
 import { SessionResults } from '@/features/learning/components/SessionResults';
@@ -109,6 +111,14 @@ function LessonScreen() {
     predictedGain,
     actions: { exit: exitResults },
   });
+
+  // «¡Ya te alcanza!»: con la lección guardada y nunca junto con subir de nivel o un logro nuevo.
+  const affordable = useAffordableNotice(
+    Boolean(finished) &&
+      submit.isSuccess &&
+      !submit.data.achievements_unlocked?.length &&
+      !levelUp.expected,
+  );
 
   // Sólo se usa si cubre exactamente los ejercicios cargados y con la misma versión: si el contenido
   // cambió entre la lectura y el registro, se pide reintentar (nada se corrige con otra versión).
@@ -273,6 +283,7 @@ function LessonScreen() {
             predictedGain={predictedGain}
           />
         }
+        notice={affordable ? <AffordableNotice item={affordable} /> : null}
         polys={finished.polys}
         primaryXp={xpBefore ? nextGain : undefined}
         primaryLabel={hasNext ? t.nextLesson : t.backToPath}

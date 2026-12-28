@@ -6,6 +6,7 @@ import {
   unlockHint,
   type CosmeticId,
   type CosmeticItem,
+  type CosmeticKind,
   type CosmeticRarity,
   type CosmeticSource,
 } from '@shared/cosmetics';
@@ -737,8 +738,12 @@ export const cosmeticStrings = defineStrings({
     buyHint: (price: number, balance: number) =>
       `Cuesta ${price} Polys. Tienes ${balance}. Queda equipado al comprarlo si combina con tu avatar.`,
     previewBuy: 'PREVIEW: comprar está deshabilitado.',
-    short: (missing: number) =>
-      `Te faltan ${missing} Polys. Gánalos con misiones, lecciones y rachas.`,
+    short: (balance: number, missing: number) => `Tienes ${balance} · te faltan ${missing}`,
+    getPolys: 'Conseguir Polys',
+    /** Aviso al terminar una lección: el saldo ya alcanza para algo de la tienda. */
+    affordable: '¡Ya te alcanza!',
+    affordableItem: (kind: CosmeticKind, name: string, price: number) =>
+      `${{ skin: `Zorro ${name}`, frame: `Marco ${name}`, background: `Fondo ${name}` }[kind]} por ${price} Polys`,
     plusExclusive: 'Exclusivo de PolyGo Plus',
     referralReward: 'Recompensa de invitación',
     plusBody: (name: string) =>
@@ -772,8 +777,12 @@ export const cosmeticStrings = defineStrings({
     buyHint: (price: number, balance: number) =>
       `Costs ${price} Polys. You have ${balance}. It gets equipped when you buy it if it matches your avatar.`,
     previewBuy: 'PREVIEW: buying is disabled.',
-    short: (missing: number) =>
-      `You need ${missing} more Polys. Earn them with missions, lessons and streaks.`,
+    short: (balance: number, missing: number) => `You have ${balance} · ${missing} to go`,
+    getPolys: 'Get Polys',
+    /** Aviso al terminar una lección: el saldo ya alcanza para algo de la tienda. */
+    affordable: 'You can get it now!',
+    affordableItem: (kind: CosmeticKind, name: string, price: number) =>
+      `${{ skin: `${name} fox`, frame: `${name} frame`, background: `${name} background` }[kind]} for ${price} Polys`,
     plusExclusive: 'PolyGo Plus exclusive',
     referralReward: 'Invite reward',
     plusBody: (name: string) =>
@@ -807,7 +816,12 @@ export const cosmeticStrings = defineStrings({
     buyHint: (price: number, balance: number) =>
       `Custa ${price} Polys. Você tem ${balance}. Ele é equipado ao comprar, se combinar com seu avatar.`,
     previewBuy: 'PREVIEW: comprar está desativado.',
-    short: (missing: number) => `Faltam ${missing} Polys. Ganhe com missões, lições e sequências.`,
+    short: (balance: number, missing: number) => `Você tem ${balance} · faltam ${missing}`,
+    getPolys: 'Conseguir Polys',
+    /** Aviso al terminar una lección: el saldo ya alcanza para algo de la tienda. */
+    affordable: 'Já dá para comprar!',
+    affordableItem: (kind: CosmeticKind, name: string, price: number) =>
+      `${{ skin: `Avatar ${name}`, frame: `Moldura ${name}`, background: `Fundo ${name}` }[kind]} por ${price} Polys`,
     plusExclusive: 'Exclusivo do PolyGo Plus',
     referralReward: 'Recompensa por convite',
     plusBody: (name: string) =>
@@ -841,8 +855,12 @@ export const cosmeticStrings = defineStrings({
     buyHint: (price: number, balance: number) =>
       `Costa ${price} Polys. Ne hai ${balance}. Se si abbina al tuo avatar, viene equipaggiato appena lo compri.`,
     previewBuy: 'PREVIEW: gli acquisti sono disattivati.',
-    short: (missing: number) =>
-      `Ti mancano ${missing} Polys. Guadagnali con missioni, lezioni e serie.`,
+    short: (balance: number, missing: number) => `Ne hai ${balance} · te ne mancano ${missing}`,
+    getPolys: 'Ottieni Polys',
+    /** Aviso al terminar una lección: el saldo ya alcanza para algo de la tienda. */
+    affordable: 'Ora puoi prenderlo!',
+    affordableItem: (kind: CosmeticKind, name: string, price: number) =>
+      `${{ skin: `Avatar ${name}`, frame: `Cornice ${name}`, background: `Sfondo ${name}` }[kind]} per ${price} Polys`,
     plusExclusive: 'Esclusiva PolyGo Plus',
     referralReward: 'Ricompensa per inviti',
     plusBody: (name: string) => `${name} è il look di chi impara con Plus, ed è tuo per sempre.`,
@@ -875,8 +893,12 @@ export const cosmeticStrings = defineStrings({
     buyHint: (price: number, balance: number) =>
       `Coûte ${price} Polys. Tu en as ${balance}. S’il va avec ton avatar, il est équipé dès l’achat.`,
     previewBuy: 'PREVIEW : les achats sont désactivés.',
-    short: (missing: number) =>
-      `Il te manque ${missing} Polys. Gagne-les avec les missions, les leçons et les séries.`,
+    short: (balance: number, missing: number) => `Tu en as ${balance} · il t’en manque ${missing}`,
+    getPolys: 'Obtenir des Polys',
+    /** Aviso al terminar una lección: el saldo ya alcanza para algo de la tienda. */
+    affordable: 'Tu peux te l’offrir !',
+    affordableItem: (kind: CosmeticKind, name: string, price: number) =>
+      `${{ skin: `Avatar ${name}`, frame: `Cadre ${name}`, background: `Fond ${name}` }[kind]} pour ${price} Polys`,
     plusExclusive: 'Exclusivité PolyGo Plus',
     referralReward: 'Récompense de parrainage',
     plusBody: (name: string) =>

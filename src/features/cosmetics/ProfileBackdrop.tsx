@@ -1,12 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState, type ReactNode } from 'react';
-import {
-  StyleSheet,
-  View,
-  type ImageStyle,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+import { StyleSheet, View, type ImageStyle, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 
 import { colors, radii, spacing, themedStyles } from '@/design-system';
@@ -15,11 +9,14 @@ import { BACKGROUND_ART_SIZE, BACKGROUND_FOCUS, BACKGROUND_IMAGES } from './asse
 import { DEFAULT_BACKGROUND, backgroundStyle, type BackgroundStyle } from './visuals';
 import { AppImage } from '@/design-system/components/AppImage';
 
+/** Alto del dibujo en la tarjeta del jugador (el nivel va debajo, fuera del arte). */
+export const PROFILE_ART_HEIGHT = 190;
+
 /**
- * Proporción de la tarjeta del perfil (ancho / alto, con el panel de XP). La ficha de cada fondo en
- * la tienda usa la misma, así se ve el mismo recorte que vas a tener puesto.
+ * Proporción del dibujo en la tarjeta del jugador (ancho / alto) en un teléfono común. La ficha de
+ * cada fondo en la tienda usa la misma, así se ve el mismo recorte que vas a tener puesto.
  */
-export const PROFILE_CARD_ASPECT = 1.65;
+export const PROFILE_CARD_ASPECT = 1.88;
 
 const DEFAULT_FOCUS = { x: 0.5, y: 0.5, zoom: 1 };
 // La tarjeta tiene borde de 1 px: lo de adentro mide 2 px menos por lado.
@@ -29,9 +26,10 @@ const BORDER = 1;
 function artFrame(
   box: { width: number; height: number },
   focus: { x: number; y: number; zoom: number },
+  border: number,
 ): ImageStyle {
-  const boxW = Math.max(0, box.width - BORDER * 2);
-  const boxH = Math.max(0, box.height - BORDER * 2);
+  const boxW = Math.max(0, box.width - border * 2);
+  const boxH = Math.max(0, box.height - border * 2);
   const scale =
     Math.max(boxW / BACKGROUND_ART_SIZE.width, boxH / BACKGROUND_ART_SIZE.height) *
     Math.max(1, focus.zoom);
@@ -72,9 +70,12 @@ export function ProfileBackdrop({
   backgroundId,
   children,
   style,
+  flush = false,
 }: {
   backgroundId: string | null | undefined;
   children: ReactNode;
+  /** Sin borde ni esquinas propias: va dentro de una tarjeta que ya los tiene. */
+  flush?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
   const styles = useStyles();
@@ -88,7 +89,7 @@ export function ProfileBackdrop({
     const focus = (backgroundId && BACKGROUND_FOCUS[backgroundId]) || DEFAULT_FOCUS;
     return (
       <View
-        style={[styles.card, styles.imageCard, style]}
+        style={[styles.card, styles.imageCard, flush && styles.flush, style]}
         onLayout={(e) => {
           const { width, height } = e.nativeEvent.layout;
           if (width !== box?.width || height !== box?.height) setBox({ width, height });
@@ -97,7 +98,7 @@ export function ProfileBackdrop({
         {box ? (
           <AppImage
             source={image}
-            style={artFrame(box, focus)}
+            style={artFrame(box, focus, flush ? 0 : BORDER)}
             resizeMode="stretch"
             fadeDuration={0}
             accessibilityIgnoresInvertColors
@@ -122,7 +123,7 @@ export function ProfileBackdrop({
       colors={bg.colors}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
-      style={[styles.card, !custom && styles.defaultCard, style]}
+      style={[styles.card, !custom && styles.defaultCard, flush && styles.flush, style]}
     >
       <BackdropPattern bg={bg} />
       {children}
@@ -194,6 +195,7 @@ const useStyles = themedStyles(() =>
       borderColor: colors.border,
       overflow: 'hidden',
     },
+    flush: { borderWidth: 0, borderRadius: 0 },
     defaultCard: { borderColor: 'rgba(167, 139, 250, 0.45)' },
     imageCard: { borderColor: 'rgba(196, 181, 253, 0.45)', backgroundColor: '#151036' },
   }),

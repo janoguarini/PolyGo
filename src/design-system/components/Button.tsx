@@ -14,8 +14,11 @@ import {
 import { colors, gradients, MIN_TOUCH, radii, spacing } from '../tokens';
 import { Text } from './Text';
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'gold';
 type Size = 'md' | 'lg';
+
+/** Texto sobre el dorado: oscuro en ambos temas. */
+const ON_GOLD = '#1C0A00';
 
 export interface ButtonProps {
   label: string;
@@ -59,7 +62,13 @@ export function Button({
     <View style={styles.row}>
       {loading ? (
         <ActivityIndicator
-          color={variant === 'primary' ? colors.onPrimary : colors.primaryBright}
+          color={
+            variant === 'primary'
+              ? colors.onPrimary
+              : variant === 'gold'
+                ? ON_GOLD
+                : colors.primaryBright
+          }
         />
       ) : (
         <>
@@ -67,7 +76,7 @@ export function Button({
           <Text
             variant="bodyStrong"
             color={variant === 'primary' ? 'onPrimary' : variant === 'danger' ? 'danger' : 'text'}
-            style={size === 'lg' ? styles.labelLg : undefined}
+            style={[size === 'lg' && styles.labelLg, variant === 'gold' && styles.labelGold]}
           >
             {label}
           </Text>
@@ -93,9 +102,9 @@ export function Button({
         style,
       ]}
     >
-      {variant === 'primary' ? (
+      {variant === 'primary' || variant === 'gold' ? (
         <LinearGradient
-          colors={gradients.primary}
+          colors={gradients[variant]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={[styles.fill, { minHeight: height }]}
@@ -120,6 +129,7 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   labelLg: { fontSize: 17, letterSpacing: 0.3 },
+  labelGold: { color: ON_GOLD, fontWeight: '800' },
 });
 
 const useVariantStyles = themedStyles(() =>

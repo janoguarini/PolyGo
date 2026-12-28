@@ -55,6 +55,8 @@ interface Props {
   polys?: number;
   /** XP que da lo que sigue: se ve en el botón principal («+20 XP»). */
   primaryXp?: number;
+  /** Aviso debajo de la recompensa («¡Ya te alcanza!»). */
+  notice?: ReactNode;
   /** Recompensa bajo las estadísticas (p. ej. la XP ganada: XpRewardCard). */
   reward?: ReactNode;
   primaryLabel: string;
@@ -114,9 +116,11 @@ export function SessionResults(props: Props) {
   const starSize = short ? 34 : 42;
   const lesson = splitLessonPart(props.title);
   const [showWords, setShowWords] = useState(false);
-  // Una sola línea de cierre para que todo entre: logro, palabras a repasar o lo aprendido.
+  // Una sola línea de cierre para que todo entre: aviso, logro, palabras a repasar o lo aprendido.
   const takeaway =
-    !short && !props.achievements.length && !mistakeWords.length ? props.takeaways?.[0] : undefined;
+    !short && !props.notice && !props.achievements.length && !mistakeWords.length
+      ? props.takeaways?.[0]
+      : undefined;
 
   // Una vibración y un «ding» por estrella, al ritmo en que aparecen; la última, con acorde. Sin
   // estrellas, el arpegio de sesión terminada. Con movimiento reducido, un solo sonido al aparecer.
@@ -264,6 +268,7 @@ export function SessionResults(props: Props) {
       </View>
 
       {props.reward}
+      {props.notice}
 
       {takeaway ? (
         <View

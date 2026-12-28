@@ -1,11 +1,15 @@
 import * as Haptics from 'expo-haptics';
-import { router, type Href } from 'expo-router';
+import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { Check, Paintbrush, PlusCircle, ScanFace, Smile } from 'lucide-react-native';
 import { memo, useCallback, useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
 
-import { visibleCosmetics, type CosmeticItem, type CosmeticKind } from '@shared/cosmetics';
+import {
+  cosmeticById,
+  visibleCosmetics,
+  type CosmeticItem,
+  type CosmeticKind,
+} from '@shared/cosmetics';
 
 import {
   Button,
@@ -22,8 +26,6 @@ import {
   themedStyles,
 } from '@/design-system';
 import { FormMessage } from '@/features/auth/FormMessage';
-import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
-import { ProfileBackdrop } from '@/features/cosmetics/ProfileBackdrop';
 import {
   CosmeticAction,
   ItemTile,
@@ -32,8 +34,10 @@ import {
 } from '@/features/cosmetics/CosmeticTiles';
 import { useEquipCosmetic, useOwnedCosmetics } from '@/features/cosmetics/api';
 import { cosmeticStatus, type CosmeticStatus } from '@/features/cosmetics/state';
+import { cosmeticStrings } from '@/features/cosmetics/strings';
 import { RARITY_COLORS } from '@/features/cosmetics/visuals';
 import { useDailyMissions } from '@/features/missions/api';
+import { MyPlayerCard } from '@/features/profile/components/MyPlayerCard';
 import { useMyProfile } from '@/features/profile/hooks';
 import { DailyEarningsCard } from '@/features/polys/DailyEarningsCard';
 import { usePolys, useStreakRepair } from '@/features/polys/api';
@@ -55,7 +59,8 @@ const TABS: { kind: CosmeticKind; label: TabLabel; Icon: typeof ScanFace }[] = [
 
 /**
  * Tienda de Polys: cuidar la racha (recuperarla o comprar protectores) y cosméticos. Tocar un ítem
- * lo prueba arriba sobre tu propio avatar; recién el botón lo compra o lo pone.
+ * lo prueba arriba, en tu misma tarjeta del Perfil; recién el botón lo compra o lo pone. Con `?item=`
+ * (aviso «¡Ya te alcanza!») abre con ese ítem elegido y la vista previa arriba de todo.
  */
 export default function ShopScreen() {
   const styles = useStyles();
@@ -66,8 +71,10 @@ export default function ShopScreen() {
   const polys = usePolys();
   const missions = useDailyMissions();
   const repair = useStreakRepair();
-  const [kind, setKind] = useState<CosmeticKind>('skin');
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const { item: itemParam } = useLocalSearchParams<{ item?: string }>();
+  const [linked] = useState(() => cosmeticById(itemParam));
+  const [kind, setKind] = useState<CosmeticKind>(linked?.kind ?? 'skin');
+  const [selectedId, setSelectedId] = useState<string | null>(linked?.id ?? null);
   const ownedSet = useMemo(() => new Set(owned.data ?? []), [owned.data]);
   const ctx = useCosmeticContext(ownedSet);
   // Primer dibujo sin la grilla (abre al instante); React la agrega enseguida con prioridad baja.
@@ -97,6 +104,16 @@ export default function ShopScreen() {
     items.find((c) => c.id === selectedId) ?? items.find((c) => c.id === equippedId) ?? items[0]!;
   const statusOf = (item: CosmeticItem) => cosmeticStatus(item, ctx, equippedId);
   const photoUrl = avatarPhotoUrl(me.avatar_path);
+  const care = (
+    <>
+      {/* Polys de hoy (sólo con la economía v2 encendida: si no, no dibuja nada). */}
+      <DailyEarningsCard />
+      {repair.data ? <StreakRepairCard offer={repair.data} /> : null}
+      {missions.data ? (
+        <FreezeCard freezes={missions.data.freezes} max={missions.data.max_freezes} />
+      ) : null}
+    </>
+  );
 
   return (
     <Screen
@@ -129,12 +146,7 @@ export default function ShopScreen() {
         </Pressable>
       </View>
 
-      {/* Polys de hoy (sólo con la economía v2 encendida: si no, no dibuja nada). */}
-      <DailyEarningsCard />
-      {repair.data ? <StreakRepairCard offer={repair.data} /> : null}
-      {missions.data ? (
-        <FreezeCard freezes={missions.data.freezes} max={missions.data.max_freezes} />
-      ) : null}
+      {linked ? null : care}
 
       <View style={styles.tabs} accessibilityRole="tablist">
         {TABS.map(({ kind: k, label, Icon }) => {
@@ -159,16 +171,28 @@ export default function ShopScreen() {
         })}
       </View>
 
-      <FittingRoom
+      {/* La misma tarjeta del Perfil, al mismo tamaño, con el ítem elegido puesto. */}
+      <MyPlayerCard
+        preview
+        profile={{
+          ...me,
+          avatar_id: kind === 'skin' && selected.available ? selected.id : me.avatar_id,
+          frame_id: kind === 'frame' ? selected.id : me.frame_id,
+          background_id: kind === 'background' ? selected.id : me.background_id,
+        }}
+        // El marco de rango sin rango todavía: el de Bronce como muestra.
+        rating={
+          ctx.rating !== null
+            ? profile.data.rating
+            : selected.id === 'frame_rank'
+              ? { rating: 200, wins: 1 }
+              : null
+        }
+      />
+      <ItemCard
         key={selected.id}
         item={selected}
         status={statusOf(selected)}
-        avatarId={kind === 'skin' && selected.available ? selected.id : me.avatar_id}
-        photoUrl={photoUrl}
-        name={me.display_name ?? me.username ?? ''}
-        frameId={kind === 'frame' ? selected.id : me.frame_id}
-        backgroundId={kind === 'background' ? selected.id : me.background_id}
-        rating={ctx.rating}
         balance={polys.data?.balance ?? 0}
       />
 
@@ -193,6 +217,7 @@ export default function ShopScreen() {
       )}
 
       {kind === 'frame' && gridReady ? <RankLadder rating={ctx.rating} /> : null}
+      {linked ? care : null}
 
       <Text variant="caption" align="center">
         {t.footer}
@@ -223,30 +248,19 @@ const ShopTile = memo(
     JSON.stringify(a.status) === JSON.stringify(b.status),
 );
 
-/** Vista previa grande del ítem elegido sobre tu perfil, con la acción que corresponda. */
-function FittingRoom({
+/** El ítem elegido: nombre, rareza y la acción que corresponda. */
+function ItemCard({
   item,
   status,
-  avatarId,
-  photoUrl,
-  name,
-  frameId,
-  backgroundId,
-  rating,
   balance,
 }: {
   item: CosmeticItem;
   status: CosmeticStatus;
-  avatarId: string;
-  photoUrl: string | null;
-  name: string;
-  frameId: string | null;
-  backgroundId: string | null;
-  rating: number | null;
   balance: number;
 }) {
   const styles = useStyles();
   const t = useStrings(shopStrings);
+  const names = useStrings(cosmeticStrings);
   const equip = useEquipCosmetic();
   const rarity = RARITY_COLORS[item.rarity];
   const done = () => {
@@ -281,26 +295,10 @@ function FittingRoom({
 
   return (
     <Card style={[styles.room, { borderColor: rarity }]}>
-      <Animated.View key={item.id} entering={FadeIn.duration(200)}>
-        <ProfileBackdrop backgroundId={backgroundId} style={styles.preview}>
-          <FramedAvatar
-            avatarId={avatarId}
-            photoUrl={photoUrl}
-            size={96}
-            frameId={frameId}
-            rating={frameId === 'frame_rank' ? (rating ?? 200) : rating}
-            fallbackRing={colors.primary}
-            animated
-          />
-          <Text variant="heading" color="textStrong" numberOfLines={1}>
-            {name}
-          </Text>
-        </ProfileBackdrop>
-      </Animated.View>
       <View style={styles.roomInfo}>
         <View style={styles.flex}>
           <Text variant="heading" color="textStrong">
-            {item.name}
+            {names.name(item)}
           </Text>
           <Text variant="caption" style={{ color: rarity }}>
             {t.rarity[item.rarity]} · {t.source[item.source]}
@@ -351,14 +349,6 @@ const useStyles = themedStyles(() =>
     },
     tabActive: { backgroundColor: colors.primary },
     room: { gap: spacing.md, borderWidth: 2 },
-    preview: {
-      alignItems: 'center',
-      gap: spacing.sm,
-      paddingVertical: spacing.lg,
-      borderRadius: radii.lg,
-      minHeight: 170,
-      justifyContent: 'center',
-    },
     roomInfo: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
     gridPlaceholder: { minHeight: 240 },

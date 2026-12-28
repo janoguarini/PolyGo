@@ -22,6 +22,8 @@ jest.mock('@/lib/metaEvents', () => ({ metaFirstLesson: jest.fn() }));
 jest.mock('@/features/ads', () => ({ withPacedAd: jest.fn() }));
 jest.mock('@/features/ads/AdActivity', () => ({ AdActivityRecorder: () => null }));
 jest.mock('@/features/auth/AuthProvider', () => ({ useAuth: () => ({ session: null }) }));
+jest.mock('@/features/cosmetics/affordable', () => ({ useAffordableNotice: () => null }));
+jest.mock('@/features/cosmetics/AffordableNotice', () => ({ AffordableNotice: () => null }));
 jest.mock('@/features/learning/hooks', () => ({
   useCurriculum: () => mockPending,
   useLessonContent: () => mockPending,

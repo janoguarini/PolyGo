@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import {
   Ban,
   BookOpen,
@@ -28,9 +28,11 @@ import {
   Avatar,
   Button,
   PolyCoin,
+  ProgressBar,
   Text,
   colors,
   elevation,
+  gradients,
   radii,
   spacing,
   themedStyles,
@@ -343,13 +345,35 @@ export function CosmeticAction({
     );
   }
   if (status.kind === 'buy') {
-    const short = balance < status.price;
+    if (balance < status.price) {
+      // No alcanza: cuánto tenés, cuánto falta y cómo conseguirlo (antes era un botón apagado).
+      return (
+        <View style={styles.buy}>
+          <ProgressBar
+            value={balance / status.price}
+            height={10}
+            colors={gradients.gold}
+            accessibilityLabel={t.short(balance, status.price - balance)}
+          />
+          <Text variant="bodyStrong" color="text">
+            {t.short(balance, status.price - balance)}
+          </Text>
+          <Button
+            label={t.getPolys}
+            variant="gold"
+            icon={<PolyCoin size={20} />}
+            onPress={() => router.push('/buy-polys' as Href)}
+          />
+          {combos}
+        </View>
+      );
+    }
     return (
       <View style={styles.buy}>
         <Button
           label={t.unlockFor(status.price)}
           icon={<PolyCoin size={20} />}
-          disabled={short || qaReadOnly}
+          disabled={qaReadOnly}
           loading={buy.isPending}
           accessibilityHint={t.buyHint(status.price, balance)}
           onPress={() =>
@@ -366,11 +390,6 @@ export function CosmeticAction({
         {qaReadOnly ? (
           <Text variant="caption" align="center">
             {t.previewBuy}
-          </Text>
-        ) : null}
-        {short ? (
-          <Text variant="caption" align="center">
-            {t.short(status.price - balance)}
           </Text>
         ) : null}
         {buy.error ? <FormMessage tone="error" message={toUserMessage(buy.error)} /> : null}
@@ -561,7 +580,7 @@ const useStyles = themedStyles(() =>
     chipRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xxs },
     tabular: { fontVariant: ['tabular-nums'] },
     pressed: { opacity: 0.8 },
-    buy: { gap: spacing.xs },
+    buy: { gap: spacing.sm },
     locked: {
       flexDirection: 'row',
       alignItems: 'center',

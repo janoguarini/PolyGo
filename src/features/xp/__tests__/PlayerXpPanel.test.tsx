@@ -27,13 +27,12 @@ describe('PlayerXpPanel', () => {
     expect(screen.queryByText(/XP/)).toBeNull();
   });
 
-  it('nivel a la izquierda; XP, barra y lo que falta a la derecha', async () => {
+  it('nivel, barra y un solo número: lo que falta', async () => {
     await render(<PlayerXpPanel xp={xp()} />);
     expect(screen.getByText('11')).toBeTruthy();
-    expect(screen.getByText('NIVEL')).toBeTruthy();
-    expect(screen.getByText('Experiencia')).toBeTruthy();
-    expect(screen.getByText('340 / 520 XP')).toBeTruthy();
-    expect(screen.getByText('Faltan 180 XP para el nivel 12')).toBeTruthy();
+    expect(screen.getByText('Nivel 11')).toBeTruthy();
+    expect(screen.getByText('Faltan 180 XP')).toBeTruthy();
+    expect(screen.queryByText(/340/)).toBeNull();
     expect(screen.getByLabelText(/Nivel 11\. 340 de 520 XP/)).toBeTruthy();
     expect(screen.queryByText('PREVIEW')).toBeNull();
   });

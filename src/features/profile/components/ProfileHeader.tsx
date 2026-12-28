@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Info, Pencil } from 'lucide-react-native';
 import type { ReactNode } from 'react';
@@ -21,7 +22,7 @@ import {
 import { useProfileFlair } from '@/features/cosmetics/api';
 import { BADGE_IMAGES } from '@/features/cosmetics/assets';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
-import { ProfileBackdrop } from '@/features/cosmetics/ProfileBackdrop';
+import { PROFILE_ART_HEIGHT, ProfileBackdrop } from '@/features/cosmetics/ProfileBackdrop';
 import { PlusSubscriberBadge } from '@/features/plus/components/PlusSubscriberBadge';
 import { useRankLabels } from '@/features/ranked/rankNames';
 import { useStrings } from '@/i18n';
@@ -48,13 +49,12 @@ export interface HeaderRating {
 }
 
 /**
- * Encabezado de perfil: avatar con su marco, nombre con bandera y tarjeta de rango, sobre el fondo
- * elegido. Es el mismo para el perfil propio y el de otro jugador (`readonly`: sin editar).
- * Con `preview` es la vista previa de Editar perfil: sin toques y con la foto que se está eligiendo
- * (`photoUrl`).
- * `footer` va dentro de la tarjeta, debajo de la identidad (el perfil propio pone ahí el nivel y la
- * barra de XP). Los fondos son siempre oscuros: el texto de la tarjeta usa colores claros fijos, así
- * se lee igual en tema claro y oscuro.
+ * Tarjeta del jugador: arriba el fondo elegido, despejado, con el avatar y el nombre abajo a la
+ * izquierda; debajo, fuera del dibujo, la franja de `footer` (el nivel y la barra de XP). En la línea
+ * del título van, sólo como íconos, Plus, las insignias y la bandera: el nombre tiene todo el ancho.
+ * Es la misma en el perfil propio, el de otro jugador (`readonly`), Editar perfil y la Tienda.
+ * Con `preview` es una vista previa: sin toques y con la foto que se está eligiendo (`photoUrl`).
+ * Los fondos son siempre oscuros: el texto usa colores claros fijos en ambos temas.
  */
 export function ProfileHeader({
   profile,
@@ -74,7 +74,7 @@ export function ProfileHeader({
   readonly?: boolean;
   /** Tarjeta de rango debajo (la vista previa de Personalizar la omite). */
   showRank?: boolean;
-  /** Contenido extra dentro de la tarjeta, debajo de la identidad. */
+  /** Franja de la tarjeta debajo del dibujo. */
   footer?: ReactNode;
   /**
    * Línea debajo del nombre en lugar de «@usuario» (el perfil propio pone el título por nivel). Sin
@@ -116,83 +116,90 @@ export function ProfileHeader({
     </View>
   );
   const plus = flair.data?.plus === true;
+  // Los nombres van de 2 a 20 letras: los largos, en letra más chica para que entren enteros.
+  const name = profile.display_name ?? profile.username ?? '';
   return (
     <View style={styles.stack}>
-      <ProfileBackdrop backgroundId={profile.background_id} style={styles.identityCard}>
-        <View style={styles.identityRow}>
-          {editable ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t.customizeA11y}
-              onPress={() => router.push('/edit-profile')}
-            >
-              {avatar}
-            </Pressable>
-          ) : (
-            avatar
-          )}
-          <View style={styles.identity}>
-            <View style={styles.nameRow}>
-              <Text variant="title" numberOfLines={1} style={[styles.name, styles.onDark]}>
-                {profile.display_name ?? profile.username}
+      <View style={styles.playerCard}>
+        <ProfileBackdrop backgroundId={profile.background_id} flush style={styles.art}>
+          {/* Sólo se oscurece abajo, donde va el nombre: el resto del dibujo queda limpio. */}
+          <LinearGradient
+            colors={['rgba(8,6,24,0)', 'rgba(8,6,24,0.85)']}
+            style={styles.shade}
+            pointerEvents="none"
+          />
+          <View style={styles.identityRow}>
+            {editable ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t.customizeA11y}
+                onPress={() => router.push('/edit-profile')}
+              >
+                {avatar}
+              </Pressable>
+            ) : (
+              avatar
+            )}
+            <View style={styles.identity}>
+              <Text
+                variant="title"
+                numberOfLines={1}
+                style={[
+                  styles.name,
+                  styles.onDark,
+                  name.length > 15 ? styles.nameLong : name.length > 11 ? styles.nameMid : null,
+                ]}
+              >
+                {name}
               </Text>
-              {flag ? (
-                <Text style={styles.flag} accessibilityLabel={t.countryA11y(profile.region ?? '')}>
-                  {flag}
-                </Text>
-              ) : null}
-              {editable ? (
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t.editProfile}
-                  hitSlop={8}
-                  onPress={() => router.push('/edit-profile')}
-                  style={({ pressed }) => [styles.pencil, pressed && styles.pressed]}
-                >
-                  <Pencil color={colors.textStrong} size={16} strokeWidth={2.5} />
-                </Pressable>
-              ) : null}
-            </View>
-            {subtitle !== undefined ? subtitle : null}
-            {/* El @usuario sólo si agrega algo: con un nombre visible distinto (si no, repetiría el nombre). */}
-            {subtitle === undefined && showHandle ? (
-              // Pastilla oscura detrás: se lee sobre cualquier fondo ilustrado (cielos y montañas claros).
-              <View style={styles.handle}>
-                <Text style={styles.handleText} numberOfLines={1}>
-                  @{profile.username}
-                </Text>
-              </View>
-            ) : null}
-            {plus || badges.length > 0 ? (
-              <View style={styles.badges}>
-                {plus ? <PlusSubscriberBadge label={t.plusSubscriber} /> : null}
+              <View style={styles.metaRow}>
+                {subtitle !== undefined ? subtitle : null}
+                {/* El @usuario sólo si agrega algo: con un nombre visible distinto (si no, repetiría el nombre). */}
+                {subtitle === undefined && showHandle ? (
+                  <Text style={styles.handleText} numberOfLines={1}>
+                    @{profile.username}
+                  </Text>
+                ) : null}
+                {plus ? <PlusSubscriberBadge label={t.plusSubscriber} iconOnly /> : null}
                 {badges.map((b) => (
+                  // Insignia ilustrada (assets/profile/badges); el nombre lo dice el lector de pantalla.
                   <View
                     key={b}
-                    style={[styles.badge, b === 'elite_inviter' && styles.badgeElite]}
+                    accessible
                     accessibilityLabel={t.badgeA11y(t.badgeName(b, BADGES[b].name))}
                   >
-                    {/* Insignia ilustrada (assets/profile/badges) junto a su nombre. */}
                     <AppImage
                       source={BADGE_IMAGES[b]}
                       style={styles.badgeImage}
                       resizeMode="contain"
                     />
-                    <Text
-                      variant="caption"
-                      style={b === 'elite_inviter' ? styles.onDarkGold : styles.onDark}
-                      numberOfLines={1}
-                    >
-                      {t.badgeName(b, BADGES[b].name)}
-                    </Text>
                   </View>
                 ))}
+                {flag ? (
+                  <Text
+                    style={styles.flag}
+                    accessibilityLabel={t.countryA11y(profile.region ?? '')}
+                  >
+                    {flag}
+                  </Text>
+                ) : null}
               </View>
-            ) : null}
+            </View>
           </View>
-        </View>
+          {editable ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t.editProfile}
+              hitSlop={8}
+              onPress={() => router.push('/edit-profile')}
+              style={({ pressed }) => [styles.pencil, pressed && styles.pressed]}
+            >
+              <Pencil color="#FFFFFF" size={16} strokeWidth={2.5} />
+            </Pressable>
+          ) : null}
+        </ProfileBackdrop>
         {footer ? <View style={styles.footer}>{footer}</View> : null}
-      </ProfileBackdrop>
+      </View>
       {rating && showRank ? <RankSummaryCard rating={rating} interactive={!preview} /> : null}
     </View>
   );
@@ -270,47 +277,42 @@ export function RankSummaryCard({
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     stack: { gap: spacing.md },
-    identityCard: { gap: spacing.sm },
-    identityRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-    footer: {
-      padding: spacing.sm,
-      borderRadius: radii.lg,
-      backgroundColor: 'rgba(12, 8, 32, 0.55)',
+    playerCard: {
+      borderRadius: radii.xl,
+      overflow: 'hidden',
       borderWidth: 1,
-      borderColor: 'rgba(196, 181, 253, 0.28)',
+      borderColor: 'rgba(196, 181, 253, 0.45)',
+      // Oscura fija, como los fondos: el nivel usa colores claros en ambos temas.
+      backgroundColor: '#120E26',
     },
+    // minHeight: con letra muy grande la tarjeta crece en vez de cortar el nombre.
+    art: { minHeight: PROFILE_ART_HEIGHT, justifyContent: 'flex-end', padding: spacing.md },
+    shade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 100 },
+    identityRow: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md },
+    footer: { paddingVertical: spacing.md, paddingHorizontal: spacing.lg },
     // Texto sobre el fondo del perfil (siempre oscuro), igual en ambos temas.
     onDark: { color: '#FFFFFF' },
-    onDarkMuted: { color: '#C4B5FD' },
-    handle: {
-      alignSelf: 'flex-start',
-      maxWidth: '100%',
-      paddingHorizontal: spacing.sm,
-      paddingVertical: 2,
-      borderRadius: radii.pill,
-      backgroundColor: 'rgba(12, 8, 30, 0.55)',
+    handleText: { flexShrink: 1, color: '#EDE9FE', fontWeight: '600' },
+    identity: { flex: 1, minWidth: 0, gap: spacing.xxs, paddingBottom: spacing.xs },
+    metaRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      columnGap: spacing.sm,
+      rowGap: spacing.xxs,
     },
-    handleText: {
-      color: '#EDE9FE',
-      fontWeight: '600',
-      textShadowColor: 'rgba(0,0,0,0.6)',
-      textShadowOffset: { width: 0, height: 1 },
-      textShadowRadius: 4,
-    },
-    onDarkGold: { color: '#FACC15' },
-    identity: { flex: 1, gap: spacing.xs, justifyContent: 'center' },
     pressed: { opacity: 0.75 },
     pencil: {
+      position: 'absolute',
+      top: spacing.md,
+      right: spacing.md,
       width: 32,
       height: 32,
-      borderRadius: radii.md,
+      borderRadius: 16,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.inset,
-      borderWidth: 1,
-      borderColor: colors.brandBorder,
+      backgroundColor: 'rgba(12, 8, 32, 0.6)',
     },
-    nameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     tabular: { fontVariant: ['tabular-nums'] },
     rankCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     rankInfo: { flex: 1, minWidth: 0, gap: spacing.xxs },
@@ -324,20 +326,7 @@ const useStyles = themedStyles(() =>
     rankHint: { lineHeight: 17 },
     eloUnit: { fontWeight: '800' },
     info: { position: 'absolute', top: spacing.sm, right: spacing.sm },
-    badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.xxs },
     badgeImage: { width: 22, height: 22 },
-    badge: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 4,
-      paddingHorizontal: spacing.sm,
-      paddingVertical: 2,
-      borderRadius: 999,
-      backgroundColor: 'rgba(139,92,246,0.28)',
-      borderWidth: 1,
-      borderColor: 'rgba(196,181,253,0.5)',
-    },
-    badgeElite: { backgroundColor: 'rgba(250,204,21,0.16)', borderColor: 'rgba(250,204,21,0.7)' },
     aura: {
       position: 'absolute',
       left: '10%',
@@ -352,14 +341,15 @@ const useStyles = themedStyles(() =>
       shadowOffset: { width: 0, height: 0 },
       elevation: 12,
     },
-    // Sombra suave: el fondo ilustrado ya no lleva un velo oscuro en el centro.
+    // Sombra suave: se lee aunque el dibujo tenga una zona clara detrás.
     name: {
-      flexShrink: 1,
       textShadowColor: 'rgba(0,0,0,0.55)',
       textShadowOffset: { width: 0, height: 1 },
       textShadowRadius: 6,
     },
-    flag: { fontSize: 22, lineHeight: 28 },
+    nameMid: { fontSize: 20, lineHeight: 26 },
+    nameLong: { fontSize: 16, lineHeight: 22 },
+    flag: { fontSize: 18, lineHeight: 24 },
     eloRow: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.xs },
   }),
 );

@@ -114,6 +114,8 @@ export const xpStrings = defineStrings({
     sampleData: 'Datos de ejemplo',
     maxReached: 'Nivel máximo alcanzado',
     remaining: (xp: string, nextLevel: number) => `Faltan ${xp} XP para el nivel ${nextLevel}`,
+    /** Corto, al lado de «Nivel 12». */
+    toGo: (xp: string) => `Faltan ${xp} XP`,
     toastA11y: (preview: boolean, total: number, label: string) =>
       `${preview ? 'Vista previa: ' : ''}Ganaste ${total} de experiencia: ${label}`,
     levelUp: (preview: boolean): string =>
@@ -145,6 +147,8 @@ export const xpStrings = defineStrings({
     sampleData: 'Sample data',
     maxReached: 'Max level reached',
     remaining: (xp: string, nextLevel: number) => `${xp} XP to level ${nextLevel}`,
+    /** Corto, al lado de «Nivel 12». */
+    toGo: (xp: string) => `${xp} XP to go`,
     toastA11y: (preview: boolean, total: number, label: string) =>
       `${preview ? 'Preview: ' : ''}You earned ${total} experience: ${label}`,
     levelUp: (preview: boolean) => (preview ? 'PREVIEW · LEVEL UP!' : 'LEVEL UP!'),
@@ -174,6 +178,8 @@ export const xpStrings = defineStrings({
     sampleData: 'Dados de exemplo',
     maxReached: 'Nível máximo alcançado',
     remaining: (xp: string, nextLevel: number) => `Faltam ${xp} XP para o nível ${nextLevel}`,
+    /** Corto, al lado de «Nivel 12». */
+    toGo: (xp: string) => `Faltam ${xp} XP`,
     toastA11y: (preview: boolean, total: number, label: string) =>
       `${preview ? 'Prévia: ' : ''}Você ganhou ${total} de experiência: ${label}`,
     levelUp: (preview: boolean) =>
@@ -204,6 +210,8 @@ export const xpStrings = defineStrings({
     sampleData: 'Dati di esempio',
     maxReached: 'Livello massimo raggiunto',
     remaining: (xp: string, nextLevel: number) => `Mancano ${xp} XP al livello ${nextLevel}`,
+    /** Corto, al lado de «Nivel 12». */
+    toGo: (xp: string) => `Mancano ${xp} XP`,
     toastA11y: (preview: boolean, total: number, label: string) =>
       `${preview ? 'Anteprima: ' : ''}Hai guadagnato ${total} di esperienza: ${label}`,
     levelUp: (preview: boolean) =>
@@ -234,6 +242,8 @@ export const xpStrings = defineStrings({
     sampleData: 'Données d’exemple',
     maxReached: 'Niveau max atteint',
     remaining: (xp: string, nextLevel: number) => `Encore ${xp} XP avant le niveau ${nextLevel}`,
+    /** Corto, al lado de «Nivel 12». */
+    toGo: (xp: string) => `Encore ${xp} XP`,
     toastA11y: (preview: boolean, total: number, label: string) =>
       `${preview ? 'Aperçu : ' : ''}Tu as gagné ${total} d’expérience : ${label}`,
     levelUp: (preview: boolean) =>
