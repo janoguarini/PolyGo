@@ -86,10 +86,10 @@ Con el servidor de partidas (`server/`), Ranked siempre se puede jugar:
 
 **Rival a tu altura y vara por rango** (`shared/botPacing.ts`): con historial, el bot apunta a `max(mediana de tus últimas 10 partidas × factor del rango, piso del rango)`, con variación entre partidas.
 
-- Factor: Bronce 0,87 · Plata 0,92 · Oro 0,97 · Platino 1 · Esmeralda 1,03 · Diamante 1,06 · Maestro 1,09 · GM 1,12.
 - Piso (`tierFloorScore`, **provisorio**): ninguno en Bronce y Plata; Oro 5.500 · Platino 7.000 · Esmeralda 8.500 · Diamante 10.000 · Maestro 11.500 · GM 13.000 puntos. Sin historial, en un rango con piso el bot apunta al piso.
 - Sin el piso, el bot se adaptaba a cualquiera: si un A1 llegaba a Oro y su puntaje caía con el contenido difícil, el bot bajaba con él y volvía a dejarlo ganar. Con el piso, quien no tiene el nivel no se sostiene.
-- Simulación (`server/test/botPacing.test.ts`, motor real): jugador típico gana ~81 % en Bronce y ~68 % en Plata; con el nivel justo del rango, ~62 % en Oro, ~55 % Platino, ~51 % Esmeralda, ~45 % Diamante y ~33–36 % en Maestro/GM; un jugador débil (≈ 3.500 puntos) gana 75 % en Bronce y ~1 % en Oro.
+- Factor por rango (2026-12-27): Bronce 0,65 · Plata 0,70 · Oro 0,85 · Platino 0,92 · Esmeralda 0,97 · Diamante 1 · Maestro 1,03 · Gran Maestro 1,06. En la tercera partida el factor es como mucho 0,45 y en la cuarta 0,55.
+- Simulación (`server/test/botPacing.test.ts`, motor real): con la variación real de las personas se gana ~86 % en Bronce y ~88 % en Plata; con el nivel justo del rango y juego parejo, ~73 % en Oro, ~71 % Platino, ~61 % Esmeralda, ~53 % Diamante, ~47 % Maestro y ~42 % GM; un jugador débil (≈ 3.500 puntos) gana ~95 % en Bronce y ~1 % en Oro.
 - Recalibrar los pisos con el puntaje mediano real por rango apenas haya datos.
 
 Las builds anteriores (formato clásico, protocolo 2) también reciben el bot a los 3 s y la partida sin ELO fuera del cupo; la oferta «Practicar contra un bot» que tenían tras 30 s ya no llega a mostrarse. Sin servidor (flujo viejo, hasta revocar sus RPC: ver DEPLOYMENT.md), las partidas contra bots siguen moviendo el ELO sin cupo.
