@@ -185,6 +185,21 @@ export function metaPurchase(purchase: {
   }
 }
 
+/** Empezó la prueba gratis: sin importe, no es una compra. */
+export function metaTrial(productId: string): void {
+  const m = ready();
+  if (!m) return;
+  try {
+    m.AppEventsLogger.logEvent(m.AppEventsLogger.AppEvents.StartTrial, {
+      fb_content_id: productId,
+      fb_content_type: 'subscription',
+    });
+    m.AppEventsLogger.flush();
+  } catch {
+    // Ídem.
+  }
+}
+
 /** Sólo para tests. */
 export function __resetMeta(next?: FbSdk | null): void {
   sdk = next;

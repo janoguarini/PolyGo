@@ -6,7 +6,10 @@ import { useEffect } from 'react';
 import { track } from '@/lib/analytics';
 
 import { useLearningSummary } from '@/features/learning/hooks';
-import { useInterfaceLanguage } from '@/i18n';
+import { trialNoticeAt, type ActiveTrial } from '@/features/plus/trial';
+import { useActiveTrial } from '@/features/plus/useTrial';
+import { getStrings, useInterfaceLanguage, useLocale } from '@/i18n';
+import { plusTrialStrings } from '@/i18n/screens/plusTrial';
 
 import {
   cancelReminders,
@@ -19,7 +22,7 @@ import {
   type PushData,
 } from './notifications';
 import { useSmartInput } from './smartContext';
-import type { ReminderPrefs } from './schedule';
+import type { PlannedReminder, ReminderPrefs } from './schedule';
 
 const prefsKey = ['reminders', 'prefs'] as const;
 export const permissionKey = ['reminders', 'permission'] as const;
@@ -62,6 +65,15 @@ export function useSetReminderPrefs() {
   });
 }
 
+/** «Tu prueba termina el…», 2 días antes del cobro. null si canceló o ya pasó la hora. */
+function trialReminder(trial: ActiveTrial | null, locale: string): PlannedReminder | null {
+  const date = trialNoticeAt(trial, new Date());
+  if (!trial || !date) return null;
+  const t = getStrings(plusTrialStrings);
+  const ends = new Date(trial.endsAt).toLocaleDateString(locale, { day: 'numeric', month: 'long' });
+  return { date, title: t.pushTitle(ends), body: t.pushBody };
+}
+
 /**
  * Mantiene programados los recordatorios según la racha de hoy: se reprograma al abrir la app,
  * al terminar una sesión (el resumen se refresca) y al cambiar la preferencia. Al cerrar sesión
@@ -81,6 +93,8 @@ export function useReminderSync() {
   const language = useInterfaceLanguage();
   // Push inteligente: horario de oro + el mensaje más fuerte del día (smart.ts).
   const smart = useSmartInput(streakDays, activeToday);
+  const trial = useActiveTrial().data ?? null;
+  const locale = useLocale();
 
   useEffect(() => {
     if (!p || streakDays === undefined || activeToday === undefined) return;
@@ -88,10 +102,22 @@ export function useReminderSync() {
       p,
       { streakDays, activeToday, streakFreezes, freezePending },
       smart ?? null,
+      trialReminder(trial, locale),
     ).catch(() => {
       // Un recordatorio que no se programa nunca debe romper la app.
     });
-  }, [p, streakDays, activeToday, streakFreezes, freezePending, language, smart, granted]);
+  }, [
+    p,
+    streakDays,
+    activeToday,
+    streakFreezes,
+    freezePending,
+    language,
+    smart,
+    granted,
+    trial,
+    locale,
+  ]);
 
   useEffect(() => () => void cancelReminders().catch(() => {}), []);
 }
@@ -105,7 +131,8 @@ export function usePushOpen() {
     if (!last) return;
     const id = last.notification.request.identifier;
     const data = last.notification.request.content.data as Partial<PushData> | undefined;
-    if (opened.has(id) || !data?.kind || !['daily', 'smart', 'streak'].includes(data.kind)) return;
+    if (opened.has(id) || !data?.kind || !['daily', 'smart', 'streak', 'trial'].includes(data.kind))
+      return;
     opened.add(id);
     track('push_opened', { kind: data.kind, type: data.type, variant: data.variant });
     if (data.route && data.route !== '/') router.navigate(data.route as Href);

@@ -8,6 +8,7 @@ import { plusHref } from '@/features/plus/plusLink';
 import type { CoachHomeOn } from './api';
 import { dayReason, dayTitle, nextTitle, PLAN_MINUTES, todayOf, usePlanCopy } from './copy';
 import { DayBars } from './DayBars';
+import { trackCoach, useSeen } from './events';
 
 export const openDay = (day: number) =>
   router.push({ pathname: '/coach-day', params: { day: String(day) } });
@@ -19,6 +20,7 @@ export function TodayCard({ home }: { home: CoachHomeOn }) {
   const day = todayOf(home);
   const done = home.plan?.days.filter((d) => d.done_on).length ?? 0;
   const { status, canAdvance } = home.today;
+  useSeen('plus_offer_shown', day && status === 'locked' ? { place: 'today' } : null);
   if (!day) return null;
   const bars = <DayBars done={done} current={day.day} label={`${done} / 7`} />;
 
@@ -59,7 +61,10 @@ export function TodayCard({ home }: { home: CoachHomeOn }) {
           variant="gold"
           size="lg"
           icon={<Lock color="#1C0A00" size={18} />}
-          onPress={() => router.push(plusHref('coach_day'))}
+          onPress={() => {
+            trackCoach('plus_offer_tapped', { place: 'today' });
+            router.push(plusHref('coach_today'));
+          }}
         />
       ) : (
         <Button

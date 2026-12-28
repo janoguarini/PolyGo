@@ -35,13 +35,19 @@ import {
   syncEntitlementsWithServer,
   type RetentionOffer,
 } from '@/features/plus/purchases';
-import { plusSource } from '@/features/plus/plusLink';
+import type { CoachDay } from '@/features/coach/plan/api';
+import { useCoachOn } from '@/features/coach/plan/api';
+import { dayTitle, usePlanCopy } from '@/features/coach/plan/copy';
+import { fromCoach, plusSource } from '@/features/plus/plusLink';
+import { simulatedOffer, simulatingTrial, useTrialSimulation } from '@/features/plus/simulateTrial';
+import { trialTimeline } from '@/features/plus/trial';
 import { PlusWelcomeCelebration } from '@/features/plus/components/PlusWelcomeCelebration';
 import { RetentionOfferSheet } from '@/features/plus/components/RetentionOfferSheet';
 import { plusRetentionStrings } from '@/i18n/screens/plusRetention';
 import {
   annualSavings,
   formatPerMonth,
+  type OfferState,
   type PlusPlanId,
   type PurchaseOutcome,
   type RestoreOutcome,
@@ -51,8 +57,9 @@ import { GoldButton, PLUS_INK as INK } from '@/features/plus/components/GoldButt
 import { APPLE_STANDARD_EULA } from '@/features/plus/storeConfig';
 import { useLocale, useStrings } from '@/i18n';
 import { track } from '@/lib/analytics';
-import { metaPurchase } from '@/lib/metaEvents';
+import { metaPurchase, metaTrial } from '@/lib/metaEvents';
 import { plusStrings } from '@/i18n/screens/plus';
+import { plusTrialStrings } from '@/i18n/screens/plusTrial';
 import { env } from '@/lib/env';
 import { AppImage } from '@/design-system/components/AppImage';
 
@@ -100,29 +107,24 @@ const MAX_WIDTH = 480;
 /** Tope del agrandado de letra por accesibilidad en la tabla y los planes (después se desplaza). */
 const MAX_FONT_SCALE = 1.25;
 
-type FeatureKey = 'lessons' | 'ranked' | 'party' | 'coach' | 'energy' | 'topic' | 'ads';
+type FeatureKey = 'coach' | 'analysis' | 'energy' | 'ads' | 'topic';
 
 /**
- * Gratis vs. Plus (lo mismo que docs/PLUS.md), en el orden que vende: primero lo que ya tenés gratis,
- * después los diferenciales de Plus, empezando por el Coach (prueba vs. ilimitado, destacado).
- * Ranked nunca es una ventaja. free: true = incluido, false = no, 'trial' = sesiones de prueba.
- * plus: '∞' = ilimitado.
+ * Lo que suma Plus (docs/PLUS.md), empezando por el Coach. Ranked nunca es una ventaja.
+ * free: false = no, 'trial' = sesiones de prueba, 'daily' = una por día. plus: '∞' = ilimitado.
  */
 const FEATURES: {
   key: FeatureKey;
   emoji: string;
-  free: boolean | 'trial';
+  free: false | 'trial' | 'daily';
   plus?: '∞';
   star?: boolean;
 }[] = [
-  { key: 'lessons', emoji: '📚', free: true },
-  { key: 'ranked', emoji: '🏆', free: true },
   { key: 'coach', emoji: '🤖', free: 'trial', plus: '∞', star: true },
-  // Crear salas tipo Kahoot (hasta 50); unirse es gratis.
-  { key: 'party', emoji: '🎉', free: false },
+  { key: 'analysis', emoji: '🔍', free: 'daily', plus: '∞' },
   { key: 'energy', emoji: '⚡', free: false, plus: '∞' },
-  { key: 'topic', emoji: '🎯', free: false },
   { key: 'ads', emoji: '🚫', free: false },
+  { key: 'topic', emoji: '🎯', free: false },
 ];
 
 type Busy = null | 'purchase' | 'restore' | 'manage' | 'retention';
@@ -132,7 +134,8 @@ type Notice =
   | { kind: 'retention'; outcome: 'success' };
 
 /**
- * PolyGo Plus en una sola pantalla: qué tenés gratis, qué suma Plus, los dos planes y la compra.
+ * PolyGo Plus en una sola pantalla: qué suma, los dos planes, los días gratis y la compra. Desde el
+ * Coach, en lugar de la tabla van los días que le faltan de su semana.
  * Precios: los de la tienda (RevenueCat), en la moneda del usuario; nada de importes fijos.
  * Plus se activa recién cuando el servidor lo confirma (get_energy / get_entitlements).
  */
@@ -140,7 +143,7 @@ export default function PlusScreen() {
   const styles = useStyles();
   const t = useStrings(plusStrings);
   const locale = useLocale();
-  const layout = usePlusLayout();
+  const base = usePlusLayout();
   const energy = useEnergy();
   const ent = useEntitlementsQuery();
   const { session } = useAuth();
@@ -149,9 +152,17 @@ export default function PlusScreen() {
   const offer = useQuery(plusOfferQuery(userId));
   const params = useLocalSearchParams<{ source?: string; focus?: string }>();
   const source = plusSource(params.source);
-  // Desde «sin energía» (prueba plus-sin-energia): el mensual elegido y la energía primero.
+  // Desde «sin energía» (prueba plus-sin-energia): la energía primero.
   const energyFirst = params.focus === 'energy';
-  const [plan, setPlan] = useState<PlusPlanId>(energyFirst ? 'monthly' : 'annual');
+  const [plan, setPlan] = useState<PlusPlanId>('monthly');
+  const tt = useStrings(plusTrialStrings);
+  const coach = useCoachOn();
+  const daysLeft =
+    fromCoach(source) && coach?.plan ? coach.plan.days.filter((d) => !d.done_on) : [];
+  // Con la semana a la vista el zorro se achica: el botón de compra tiene que verse sin desplazar.
+  const layout = daysLeft.length > 0 ? { ...base, fox: Math.min(base.fox, 77) } : base;
+  // Panel interno: la prueba simulada no abre la tienda ni manda eventos.
+  const sim = useTrialSimulation();
   const [busy, setBusy] = useState<Busy>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const tr = useStrings(plusRetentionStrings);
@@ -161,7 +172,7 @@ export default function PlusScreen() {
   const [celebrate, setCelebrate] = useState(false);
   // Analítica: cuánta gente llega al paywall (y cuánta compra).
   useEffect(() => {
-    track('plus_viewed', { source });
+    if (!simulatingTrial()) track('plus_viewed', { source });
   }, [source]);
 
   if (energy.isPending) return <LoadingState />;
@@ -173,7 +184,7 @@ export default function PlusScreen() {
       </Screen>
     );
   }
-  const isPlus = energy.view.plus;
+  const isPlus = energy.view.plus && !sim;
   const adFree = ent.data?.adFree === true;
   const detail = ent.data?.detail ?? null;
   const expired =
@@ -183,10 +194,15 @@ export default function PlusScreen() {
     // Con la hora del servidor: adelantar el reloj del teléfono no cambia nada.
     Date.parse(detail.expiresAt) <= Date.parse(ent.data.serverNow);
 
-  const offerState = storeSupported()
-    ? (offer.data ??
-      (offer.isError ? { status: 'error' as const, reason: 'store' as const } : null))
-    : { status: 'unavailable' as const };
+  const offerState: OfferState | null = sim
+    ? {
+        status: 'available',
+        offer: simulatedOffer(offer.data?.status === 'available' ? offer.data.offer : null, sim),
+      }
+    : storeSupported()
+      ? (offer.data ??
+        (offer.isError ? { status: 'error' as const, reason: 'store' as const } : null))
+      : { status: 'unavailable' as const };
   const available = offerState?.status === 'available' ? offerState.offer : null;
   const monthly = available?.monthly ?? null;
   const annual = available?.annual ?? null;
@@ -206,10 +222,31 @@ export default function PlusScreen() {
         formatPerMonth(savings.perMonth, annual.currencyCode, locale))
       : null;
 
+  const now = new Date();
+  const timeline = selected ? trialTimeline(selected, now) : null;
+  const planPrice = (p: StorePlan) =>
+    p === annual ? t.perYear(p.priceString) : t.perMonth(p.priceString);
+  /** Debajo del precio: los días gratis y la fecha del cobro, sólo si la tienda los da en ese plan. */
+  const trialDetails = (p: StorePlan): string[] | null => {
+    const line = trialTimeline(p, now);
+    return line
+      ? [
+          tt.freeDays(line.days),
+          tt.firstCharge(
+            line.chargeOn.toLocaleDateString(locale, { day: 'numeric', month: 'short' }),
+          ),
+        ]
+      : null;
+  };
+
   // Plus queda activo en todas las pantallas al instante (Coach, energía…), sin salir y volver.
   const refreshEntitlements = (confirmed: boolean) => applyPlusNow(queryClient, userId, confirmed);
   const runPurchase = (item: StorePlan, wants: 'plus' | 'ad_free') => {
     if (busy) return;
+    if (sim) {
+      setCelebrate(true);
+      return;
+    }
     setBusy('purchase');
     setNotice(null);
     const product = {
@@ -221,22 +258,27 @@ export default function PlusScreen() {
     };
     track('purchase_started', product);
     void purchase(item, wants)
-      .then((outcome) => {
-        track(
-          outcome === 'success' || outcome === 'confirming'
-            ? 'purchase_completed'
-            : 'purchase_failed',
-          { ...product, outcome },
-        );
-        if (outcome === 'success' || outcome === 'confirming') {
-          metaPurchase({
-            price: item.price,
-            currency: item.currencyCode,
-            productId: item.productId,
-            kind: wants,
-          });
-        }
+      .then(({ outcome, trial }) => {
         const paid = outcome === 'success' || outcome === 'confirming';
+        if (paid && trial) {
+          // Todavía no se cobró nada: no es una venta para PostHog ni para Meta.
+          track('trial_started', {
+            product_id: item.productId,
+            plan: item === annual ? 'annual' : 'monthly',
+            source,
+          });
+          metaTrial(item.productId);
+        } else {
+          track(paid ? 'purchase_completed' : 'purchase_failed', { ...product, outcome });
+          if (paid) {
+            metaPurchase({
+              price: item.price,
+              currency: item.currencyCode,
+              productId: item.productId,
+              kind: wants,
+            });
+          }
+        }
         if (paid && wants === 'plus') setCelebrate(true);
         else setNotice({ kind: 'purchase', outcome });
         if (paid) refreshEntitlements(outcome === 'success' && wants === 'plus');
@@ -346,7 +388,12 @@ export default function PlusScreen() {
               accessible={false}
             />
           </View>
-          <View style={[styles.heroText, { marginTop: -Math.round(layout.fox * 0.24) }]}>
+          <View
+            style={[
+              styles.heroText,
+              { marginTop: isPlus ? -Math.round(layout.fox * 0.24) : spacing.xs },
+            ]}
+          >
             <View style={styles.titleBox}>
               <Text
                 style={[
@@ -355,12 +402,13 @@ export default function PlusScreen() {
                 ]}
                 color="textStrong"
                 accessibilityRole="header"
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                minimumFontScale={0.7}
                 maxFontSizeMultiplier={MAX_FONT_SCALE}
               >
-                {isPlus ? t.titleActive1 : t.title1}
+                {isPlus
+                  ? t.titleActive1
+                  : daysLeft.length > 0 && daysLeft.length < 7
+                    ? tt.titleWeek
+                    : tt.title}
               </Text>
               {isPlus ? (
                 <Text
@@ -376,21 +424,21 @@ export default function PlusScreen() {
                 >
                   {t.titleActive2}
                 </Text>
-              ) : (
-                <Text
-                  style={styles.subtitle}
-                  color="primarySoft"
-                  numberOfLines={2}
-                  maxFontSizeMultiplier={MAX_FONT_SCALE}
-                >
-                  {t.title2}
-                </Text>
-              )}
+              ) : null}
             </View>
           </View>
         </View>
 
-        <Comparison layout={layout} energyFirst={energyFirst} />
+        {!isPlus && daysLeft.length > 0 ? (
+          <>
+            <WeekLeft days={daysLeft} />
+            <Text variant="caption" color="text" align="center">
+              {tt.also}
+            </Text>
+          </>
+        ) : (
+          <Comparison layout={layout} energyFirst={energyFirst} />
+        )}
 
         {noticeText ? (
           <View
@@ -489,7 +537,7 @@ export default function PlusScreen() {
                       selected={selectedId === 'monthly'}
                       title={t.monthly}
                       price={t.perMonth(monthly.priceString)}
-                      detail={t.billedMonthly}
+                      details={trialDetails(monthly) ?? [t.billedMonthly]}
                       onPress={() => setPlan('monthly')}
                     />
                   ) : null}
@@ -502,16 +550,34 @@ export default function PlusScreen() {
                       // Apple 3.1.2(c): lo que se cobra (el precio anual) va grande; el equivalente
                       // por mes, chico y debajo.
                       price={t.perYear(annual.priceString)}
-                      detail={annualPerMonth ? `≈ ${t.perMonth(annualPerMonth)}` : t.annualNote}
+                      details={
+                        trialDetails(annual) ?? [
+                          annualPerMonth ? `≈ ${t.perMonth(annualPerMonth)}` : t.annualNote,
+                        ]
+                      }
                       onPress={() => setPlan('annual')}
                     />
                   ) : null}
                 </View>
 
+                {timeline && selected ? (
+                  <Timeline
+                    steps={[
+                      [tt.today, tt.free],
+                      ...(timeline.remindIn
+                        ? [[tt.inDays(timeline.remindIn), tt.remind] as const]
+                        : []),
+                      [tt.inDays(timeline.days), planPrice(selected)],
+                    ]}
+                  />
+                ) : null}
+
                 {selected ? (
                   <GoldButton
-                    label={busy === 'purchase' ? t.purchasing : t.cta}
-                    sublabel={t.ctaSub}
+                    label={
+                      busy === 'purchase' ? t.purchasing : timeline ? tt.cta(timeline.days) : t.cta
+                    }
+                    sublabel={timeline ? tt.ctaSub(planPrice(selected)) : t.ctaSub}
                     disabled={busy !== null}
                     onPress={() => runPurchase(selected, 'plus')}
                   />
@@ -549,7 +615,10 @@ export default function PlusScreen() {
               ) : null}
             </View>
             <Text style={styles.fine} color="textMuted" align="center">
-              {t.renewalTerms(Platform.OS === 'ios' ? 'App Store' : 'Google Play')}
+              {`${tt.renews} ${Platform.OS === 'ios' ? tt.cancelIos : tt.cancelAndroid}`}
+            </Text>
+            <Text style={styles.fine} color="textMuted" align="center">
+              {t.fairPlay}
             </Text>
           </>
         )}
@@ -628,7 +697,12 @@ function Comparison({ layout, energyFirst }: { layout: PlusLayout; energyFirst: 
   const rowH = { height: layout.rowH };
   const headH = { height: layout.headH - 1 };
   const t = useStrings(plusStrings);
-  const trial = t.trialCell(FREE_LIMITS.coachTrialSessions);
+  const tt = useStrings(plusTrialStrings);
+  const freeCell = {
+    trial: t.trialCell(FREE_LIMITS.coachTrialSessions),
+    daily: tt.analysisFree,
+  };
+  const name = (key: FeatureKey) => (key === 'analysis' ? tt.analysis : t.features[key]);
   const features = energyFirst
     ? [...FEATURES].sort((a, b) => Number(b.key === 'energy') - Number(a.key === 'energy'))
     : FEATURES;
@@ -643,11 +717,7 @@ function Comparison({ layout, energyFirst }: { layout: PlusLayout; energyFirst: 
                 key={f.key}
                 style={[styles.featureRow, rowH, i > 0 && styles.rowLine]}
                 accessible
-                accessibilityLabel={t.rowA11y(
-                  t.features[f.key],
-                  f.free === 'trial' ? trial : f.free,
-                  true,
-                )}
+                accessibilityLabel={t.rowA11y(name(f.key), f.free ? freeCell[f.free] : false, true)}
               >
                 <Text style={styles.featureEmoji}>{f.emoji}</Text>
                 <Text
@@ -658,7 +728,7 @@ function Comparison({ layout, energyFirst }: { layout: PlusLayout; energyFirst: 
                   minimumFontScale={0.75}
                   maxFontSizeMultiplier={MAX_FONT_SCALE}
                 >
-                  {t.features[f.key]}
+                  {name(f.key)}
                 </Text>
               </View>
             );
@@ -677,12 +747,18 @@ function Comparison({ layout, energyFirst }: { layout: PlusLayout; energyFirst: 
         </View>
         {features.map((f, i) => (
           <View key={f.key} style={[styles.cell, rowH, i > 0 && styles.rowLine]}>
-            {f.free === 'trial' ? (
-              <Text color="text" style={styles.trialCell}>
-                {trial}
+            {f.free ? (
+              <Text
+                color="text"
+                style={styles.trialCell}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                maxFontSizeMultiplier={MAX_FONT_SCALE}
+              >
+                {freeCell[f.free]}
               </Text>
             ) : (
-              <Mark ok={f.free} />
+              <Mark ok={false} />
             )}
           </View>
         ))}
@@ -715,6 +791,49 @@ function Comparison({ layout, energyFirst }: { layout: PlusLayout; energyFirst: 
   );
 }
 
+/** Los días que le faltan de su semana, con sus temas. */
+function WeekLeft({ days }: { days: CoachDay[] }) {
+  const styles = useStyles();
+  const t = usePlanCopy();
+  return (
+    <View style={styles.week}>
+      {days.map((d) => (
+        <View key={d.day} style={styles.weekRow} accessible>
+          <View style={styles.weekDot}>
+            <Text style={styles.weekDay} color="gold" maxFontSizeMultiplier={MAX_FONT_SCALE}>
+              {d.day}
+            </Text>
+          </View>
+          <Text color="textStrong" style={styles.weekTitle} numberOfLines={2}>
+            {dayTitle(t, d)}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Hoy gratis → te avisamos → el cobro. */
+function Timeline({ steps }: { steps: (readonly [string, string])[] }) {
+  const styles = useStyles();
+  return (
+    <View style={styles.timeline}>
+      <View style={styles.timelineBar} />
+      {steps.map(([when, what], i) => (
+        <View key={when} style={styles.timelineStep} accessible>
+          <View style={[styles.timelineDot, i === 0 && styles.timelineDotOn]} />
+          <Text variant="caption" color="textStrong" align="center" style={styles.timelineWhen}>
+            {when}
+          </Text>
+          <Text variant="caption" color="text" align="center">
+            {what}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 function Mark({ ok, plus = false }: { ok: boolean; plus?: boolean }) {
   return ok ? (
     <Check color={plus ? colors.gold : colors.success} size={22} strokeWidth={3.5} />
@@ -728,7 +847,7 @@ function PlanCard(props: {
   selected: boolean;
   title: string;
   price: string;
-  detail: string;
+  details: string[];
   badge?: string;
   onPress: () => void;
 }) {
@@ -754,13 +873,16 @@ function PlanCard(props: {
       >
         {props.price}
       </Text>
-      <Text
-        color={props.selected ? 'textStrong' : 'text'}
-        style={styles.planDetail}
-        numberOfLines={1}
-      >
-        {props.detail}
-      </Text>
+      {props.details.map((line) => (
+        <Text
+          key={line}
+          color={props.selected ? 'textStrong' : 'text'}
+          style={styles.planDetail}
+          numberOfLines={2}
+        >
+          {line}
+        </Text>
+      ))}
     </>
   );
   return (
@@ -769,7 +891,7 @@ function PlanCard(props: {
       accessibilityState={{ selected: props.selected }}
       accessibilityLabel={t.planA11y(
         props.title,
-        `${props.price}, ${props.detail}`,
+        [props.price, ...props.details].join(', '),
         props.selected,
       )}
       onPress={props.onPress}
@@ -873,13 +995,46 @@ const useStyles = themedStyles(() =>
       letterSpacing: -0.4,
       textAlign: 'center',
     },
-    subtitle: {
-      marginTop: 4,
-      fontSize: 15,
-      lineHeight: 20,
-      fontWeight: '700',
-      textAlign: 'center',
+    week: {
+      gap: spacing.sm,
+      padding: spacing.md,
+      borderRadius: radii.lg,
+      backgroundColor: 'rgba(139,92,246,0.10)',
+      borderWidth: 1,
+      borderColor: colors.brandBorder,
     },
+    weekRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    weekDot: {
+      width: 26,
+      height: 26,
+      borderRadius: 13,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 1.5,
+      borderColor: colors.gold,
+    },
+    weekDay: { fontSize: 13, lineHeight: 16, fontWeight: '900' },
+    weekTitle: { flex: 1, fontSize: 15, lineHeight: 19, fontWeight: '700' },
+    timeline: { flexDirection: 'row', marginTop: spacing.xs },
+    timelineBar: {
+      position: 'absolute',
+      top: 5,
+      left: '16%',
+      right: '16%',
+      height: 2,
+      backgroundColor: colors.brandBorder,
+    },
+    timelineStep: { flex: 1, alignItems: 'center', gap: 2 },
+    timelineDot: {
+      width: 12,
+      height: 12,
+      borderRadius: 6,
+      backgroundColor: colors.surfaceRaised,
+      borderWidth: 2,
+      borderColor: colors.gold,
+    },
+    timelineDotOn: { backgroundColor: colors.gold },
+    timelineWhen: { fontWeight: '800' },
     table: { flexDirection: 'row', alignItems: 'flex-start' },
     featureCard: {
       borderTopLeftRadius: radii.lg,

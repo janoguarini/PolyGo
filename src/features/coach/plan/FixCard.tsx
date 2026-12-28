@@ -7,12 +7,14 @@ import { BrandCard, Button, calmEnter, Text, colors, spacing } from '@/design-sy
 import { useStrings } from '@/i18n';
 import { coachMomentsStrings } from '@/i18n/screens/coachMoments';
 
+import { trackCoach, useSeen } from './events';
 import { useBattleFix } from './fix';
 
 /** En el resultado de la partida: un error para arreglar ahí mismo, siempre gratis. */
 export function FixCard({ battleId }: { battleId: string }) {
   const t = useStrings(coachMomentsStrings);
   const fix = useBattleFix(battleId).data;
+  useSeen('ranked_fix_shown', fix?.phase === 'fix' ? {} : null);
   if (!fix || fix.phase === 'none') return null;
   if (fix.phase === 'fixed') {
     return (
@@ -37,7 +39,10 @@ export function FixCard({ battleId }: { battleId: string }) {
         <Text color="text">{item?.given ? t.fixPut(item.given) : item?.prompt}</Text>
         <Button
           label={t.fixCta}
-          onPress={() => router.push({ pathname: '/coach-fix', params: { battleId } })}
+          onPress={() => {
+            trackCoach('ranked_fix_started');
+            router.push({ pathname: '/coach-fix', params: { battleId } });
+          }}
         />
       </BrandCard>
     </Animated.View>

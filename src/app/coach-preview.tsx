@@ -4,6 +4,7 @@ import { Button } from '@/design-system';
 import { usePlanCopy } from '@/features/coach/plan/copy';
 import { DayFinal } from '@/features/coach/plan/DayFinal';
 import type { DayPhrase, DayResult } from '@/features/coach/plan/result';
+import { sampleReview } from '@/features/coach/plan/simulate';
 import { WeekFinal } from '@/features/coach/plan/WeekFinal';
 import { forceAllowed } from '@/features/experiments/force';
 
@@ -46,29 +47,9 @@ export default function CoachPreviewScreen() {
   if (!forceAllowed()) return <Redirect href="/" />;
   const close = () => router.back();
   if (state.startsWith('week')) {
-    const good = state === 'week';
     return (
       <WeekFinal
-        review={{
-          phrases: good
-            ? [
-                { key: 'a', given: 'Nice to meet you', now: 'Nice to meet you too' },
-                { key: 'b', given: 'He is doctor', now: 'He is a doctor' },
-                { key: 'c', given: 'I have a car red', now: 'I have a red car' },
-              ]
-            : [],
-          topics: [
-            ['1', 'Te falta el artículo «a»', good ? 2 : 0, good ? 6 : 3],
-            ['2', '«my» en lugar de «mi»', 0, 3],
-          ].map(([key, title, st, correct]) => ({
-            key: String(key),
-            title: String(title),
-            topic: { battle_id: '', opponent: null },
-            state: st as 0 | 2,
-            correct: Number(correct),
-            total: 6,
-          })),
-        }}
+        review={sampleReview(state === 'week')}
         footer={<Button label={t.nextWeek} size="lg" onPress={close} />}
       />
     );
@@ -81,6 +62,7 @@ export default function CoachPreviewScreen() {
       planDay={2}
       practiced={'Te falta el artículo «a»'}
       tomorrow={t.tomorrow(t.check('«my» en lugar de «mi»'))}
+      offer={state === 'offer'}
       onDone={close}
     />
   );

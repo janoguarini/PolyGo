@@ -20,7 +20,10 @@ jest.mock('../api', () => ({ useCoachHome: () => mockHome }));
 jest.mock('@/features/auth/AuthProvider', () => ({
   useAuth: () => ({ session: { user: { id: 'u1' } } }),
 }));
-jest.mock('expo-router', () => ({ router: { dismissTo: jest.fn() } }));
+jest.mock('expo-router', () => ({
+  router: { dismissTo: jest.fn() },
+  useIsFocused: () => true,
+}));
 jest.mock('@/lib/secureStorage', () => {
   const data = new Map<string, string>();
   return {

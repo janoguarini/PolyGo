@@ -7,6 +7,9 @@ import { forceAllowed } from '@/features/experiments/force';
 import { env } from '@/lib/env';
 import { requireSupabase } from '@/lib/supabase';
 
+import { plusHref } from '@/features/plus/plusLink';
+import { setTrialSimulation } from '@/features/plus/simulateTrial';
+
 import { setSimulation, type Simulation } from './simulate';
 
 const SIMULATIONS: { label: string; sim: Simulation }[] = [
@@ -24,6 +27,7 @@ export const PREVIEWS = [
   ['none', 'Final: sin mejora'],
   ['mastered', 'Final: Superado'],
   ['escaped', 'Final: se le escapó'],
+  ['offer', 'Final: segundo día gratis, con oferta'],
   ['clean', 'Final: preguntas sin fallos'],
   ['week', 'Antes y ahora'],
   ['week_empty', 'Antes y ahora, sin mejora'],
@@ -46,6 +50,7 @@ export function CoachDevPanel() {
   if (!forceAllowed()) return null;
   const show = (sim: Simulation | null) => {
     setSimulation(sim);
+    if (!sim) setTrialSimulation(null);
     router.navigate('/practice');
   };
   return (
@@ -68,6 +73,27 @@ export function CoachDevPanel() {
         {SIMULATIONS.map((s) => (
           <Button key={s.label} label={s.label} variant="secondary" onPress={() => show(s.sim)} />
         ))}
+        <Button
+          label="Prueba: disponible (7 días)"
+          variant="secondary"
+          onPress={() => {
+            setTrialSimulation('available');
+            router.push(plusHref('coach_day_two'));
+          }}
+        />
+        <Button
+          label="Prueba: no disponible"
+          variant="secondary"
+          onPress={() => {
+            setTrialSimulation('unavailable');
+            router.push(plusHref('coach_day_two'));
+          }}
+        />
+        <Button
+          label="Prueba: por cobrar (2 días)"
+          variant="secondary"
+          onPress={() => router.push({ pathname: '/trial-reminder', params: { sim: '1' } })}
+        />
         {PREVIEWS.map(([state, label]) => (
           <Button
             key={state}

@@ -21,6 +21,7 @@ import { useDetectedCountry } from '@/features/profile/useDetectedCountry';
 import { usePushOpen, useReminderSync } from '@/features/reminders/hooks';
 import { PushOfferPrompt } from '@/features/reminders/PushOfferPrompt';
 import { useStoreReviewPrompt } from '@/features/storeReview/useStoreReviewPrompt';
+import { useTrialNotice } from '@/features/plus/useTrial';
 import { useWelcomeAutoOpen } from '@/features/welcomeRewards/useWelcomeAutoOpen';
 import { useStreakAlertSync } from '@/features/widgets/useStreakAlertSync';
 import { useStreakWidgetSync } from '@/features/widgets/useStreakWidgetSync';
@@ -59,6 +60,8 @@ export default function TabsLayout() {
   useSalesAlertChannel();
   // Recompensa diaria: se abre sola tras la primera lección o Ranked del día (una vez por sesión).
   useWelcomeAutoOpen(Boolean(me.data));
+  // Dos días antes del primer cobro de Plus, su Antes y ahora con la fecha (una sola vez).
+  useTrialNotice(Boolean(me.data));
   const tourPending = useTourPending(userId);
   // Tocar un aviso abre su pantalla (el permiso se ofrece abajo, en PushOfferPrompt).
   usePushOpen();

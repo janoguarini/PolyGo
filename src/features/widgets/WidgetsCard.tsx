@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Check, ChevronRight, Crown, Lock, Plus } from 'lucide-react-native';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
@@ -15,6 +15,7 @@ import { useLearningSummary, useWordOfTheDay } from '@/features/learning/hooks';
 import { usePlus } from '@/features/plus/api';
 import { PLUS_INK } from '@/features/plus/components/GoldButton';
 import { useStrings } from '@/i18n';
+import { track } from '@/lib/analytics';
 
 import { WIDGET_CONTENT_OPTIONS } from './content';
 import { useSetWidgetContent, useWidgetContentPref } from './preferences';
@@ -291,11 +292,17 @@ export function GuideSheet({
   const styles = useStyles();
   const t = useStrings(widgetStrings);
   const plus = usePlus() === true;
+  // Completa: se elige un widget tocándolo y se ven sus pasos.
+  const [picked, setPicked] = useState<'word' | 'streak'>('word');
+  useEffect(() => {
+    if (visible && full) track('widget_guide_opened', { widget: picked });
+  }, [visible, full, picked]);
+  const streakBlock = { title: `${t.streakName} · ${t.placeHome}`, steps: t.guide.ios.streak };
+  const wordBlock = { title: `${t.wordName} · ${t.placeLock}`, steps: t.guide.ios.word };
   const blocks = WORD_ON_LOCK_SCREEN
-    ? [
-        { title: `${t.streakName} · ${t.placeHome}`, steps: t.guide.ios.streak },
-        { title: `${t.wordName} · ${t.placeLock}`, steps: t.guide.ios.word },
-      ]
+    ? full
+      ? [picked === 'word' ? wordBlock : streakBlock]
+      : [streakBlock, wordBlock]
     : [{ title: `${t.streakName} + ${t.wordName} · ${t.placeHome}`, steps: t.guide.android }];
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -307,8 +314,18 @@ export function GuideSheet({
             </Text>
             {full ? (
               <View style={styles.previews}>
-                <WordPreview plus={plus} />
-                <StreakPreview />
+                {(['word', 'streak'] as const).map((id) => (
+                  <Pressable
+                    key={id}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: picked === id }}
+                    accessibilityLabel={id === 'word' ? t.wordName : t.streakName}
+                    onPress={() => setPicked(id)}
+                    style={[styles.pick, picked === id && styles.picked]}
+                  >
+                    {id === 'word' ? <WordPreview plus={plus} /> : <StreakPreview />}
+                  </Pressable>
+                ))}
               </View>
             ) : null}
             {full && !widgetsSupported ? (
@@ -362,6 +379,14 @@ const useStyles = themedStyles(() =>
     },
     header: { gap: 2 },
     previews: { flexDirection: 'row', gap: spacing.md },
+    pick: {
+      flex: 1,
+      padding: spacing.xs,
+      borderRadius: 28,
+      borderWidth: 2,
+      borderColor: 'transparent',
+    },
+    picked: { borderColor: colors.gold },
     previewCol: { flex: 1, gap: spacing.xs },
     tile: {
       width: '100%',

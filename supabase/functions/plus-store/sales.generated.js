@@ -49,7 +49,8 @@ function saleAlertFromWebhook(body) {
       body: "Así te va a sonar cada venta de PolyGo."
     };
   }
-  if (type !== "INITIAL_PURCHASE" && type !== "NON_RENEWING_PURCHASE") return null;
+  const converted = type === "RENEWAL" && event.is_trial_conversion === true;
+  if (type !== "INITIAL_PURCHASE" && type !== "NON_RENEWING_PURCHASE" && !converted) return null;
   const productId = typeof event.product_id === "string" ? event.product_id.split(":")[0] : "";
   const paid = money(event.price_in_purchased_currency, event.currency) || money(event.price, "USD");
   const where = flag(event.country_code);
@@ -69,12 +70,18 @@ function saleAlertFromWebhook(body) {
       body: `${sandbox}Compra única${tail ? ` · ${tail}` : ""}`
     };
   }
-  const trial = event.period_type === "TRIAL" ? " (prueba gratis)" : "";
   const plan = PLAN_NAMES[productId] ?? "PolyGo Plus";
+  if (event.period_type === "TRIAL") {
+    return {
+      kind: "trial",
+      title: "🎁 Empezó una prueba gratis",
+      body: `${sandbox}${plan} · Todavía no se cobró nada${where ? ` · ${where}` : ""}`
+    };
+  }
   return {
     kind: "subscription",
-    title: "💸 Nueva suscripción",
-    body: `${sandbox}${plan}${trial}${tail && !trial ? ` · ${tail}` : where ? ` · ${where}` : ""}`
+    title: converted ? "💸 Una prueba pasó a pago" : "💸 Nueva suscripción",
+    body: `${sandbox}${plan}${tail ? ` · ${tail}` : ""}`
   };
 }
 export {

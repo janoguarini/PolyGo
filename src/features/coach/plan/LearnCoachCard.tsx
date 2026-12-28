@@ -9,6 +9,7 @@ import { coachMomentsStrings } from '@/i18n/screens/coachMoments';
 import { useCoachOn } from './api';
 import { dayTitle, nextTitle, PLAN_MINUTES, todayOf, usePlanCopy } from './copy';
 import { DayBars } from './DayBars';
+import { trackCoach, useSeen } from './events';
 import { learnCardReady } from './moments';
 import { openDay } from './TodayCard';
 
@@ -26,9 +27,16 @@ export function LearnCoachCard({
   const plan = usePlanCopy();
   const home = useCoachOn();
   const day = home ? todayOf(home) : null;
-  if (!home || !day || !learnCardReady(home, lessonsDone)) return null;
+  const visible = Boolean(home && day && learnCardReady(home, lessonsDone));
+  useSeen('coach_card_shown', visible ? { place: 'learn', status: home!.today.status } : null);
+  if (!home || !day || !visible) return null;
 
   const { status } = home.today;
+  const open = () => {
+    trackCoach('coach_card_tapped', { place: 'learn', status });
+    if (status === 'ready') openDay(day.day);
+    else router.navigate('/practice');
+  };
   const ready = status === 'ready';
   if (!ready || slim) {
     const done = status === 'done';
@@ -40,7 +48,7 @@ export function LearnCoachCard({
     return (
       <Pressable
         accessibilityRole="button"
-        onPress={() => (ready ? openDay(day.day) : router.navigate('/practice'))}
+        onPress={open}
         style={({ pressed }) => [styles.line, pressed && styles.pressed]}
       >
         {done ? (
@@ -62,7 +70,7 @@ export function LearnCoachCard({
   return (
     <BrandCard
       highlight
-      onPress={() => openDay(day.day)}
+      onPress={open}
       accessibilityLabel={`${t.learnTitle(PLAN_MINUTES)}. ${title}`}
       contentStyle={styles.card}
     >

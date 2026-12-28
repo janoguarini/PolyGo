@@ -11,6 +11,7 @@ import {
   DEFAULT_REMINDER,
   planNotifications,
   type NotificationKind,
+  type PlannedReminder,
   type ReminderPrefs,
   type StreakState,
 } from './schedule';
@@ -27,6 +28,7 @@ const STREAK_CHANNEL_ID = 'streak-alert';
 const STREAK_ALERT_ID = 'streak-alert';
 const SMART_CHANNEL_ID = 'smart-push';
 const SMART_PREFIX = 'smart-push-';
+const TRIAL_ID = 'trial-ending';
 /** El último plan programado: al reprogramar, lo que ya pasó se informa a PostHog. */
 const PLAN_KEY = 'polygo.push-plan';
 
@@ -124,7 +126,8 @@ export async function cancelReminders() {
         (n) =>
           n.identifier.startsWith(ID_PREFIX) ||
           n.identifier.startsWith(SMART_PREFIX) ||
-          n.identifier === STREAK_ALERT_ID,
+          n.identifier === STREAK_ALERT_ID ||
+          n.identifier === TRIAL_ID,
       )
       .map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)),
   );
@@ -157,6 +160,7 @@ const CHANNEL_BY_KIND: Record<NotificationKind, string> = {
   daily: CHANNEL_ID,
   smart: SMART_CHANNEL_ID,
   streak: STREAK_CHANNEL_ID,
+  trial: CHANNEL_ID,
 };
 
 /** El push inteligente: contexto del usuario, prácticas (horario de oro) y prioridad de PostHog. */
@@ -175,6 +179,7 @@ export async function syncReminders(
   prefs: ReminderPrefs,
   state: StreakState,
   smart: SmartInput | null = null,
+  trial: PlannedReminder | null = null,
 ) {
   if (!remindersSupported) return;
   const now = new Date();
@@ -190,6 +195,7 @@ export async function syncReminders(
     ...state,
     // Siempre activos: quien acepta las notificaciones de la app recibe también los inteligentes.
     smart: smart ? { enabled: true, ...smart } : null,
+    trial,
   });
   let daily = 0;
   let smartN = 0;
@@ -199,9 +205,11 @@ export async function syncReminders(
       const identifier =
         r.kind === 'streak'
           ? STREAK_ALERT_ID
-          : r.kind === 'smart'
-            ? `${SMART_PREFIX}${smartN++}`
-            : `${ID_PREFIX}${daily++}`;
+          : r.kind === 'trial'
+            ? TRIAL_ID
+            : r.kind === 'smart'
+              ? `${SMART_PREFIX}${smartN++}`
+              : `${ID_PREFIX}${daily++}`;
       const data: PushData = { kind: r.kind, type: r.type, variant: r.variant, route: r.route };
       saved.push({ ...data, at: r.date.getTime() });
       return Notifications.scheduleNotificationAsync({

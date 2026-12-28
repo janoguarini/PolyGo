@@ -15,10 +15,13 @@
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { Linking, Platform } from 'react-native';
 import Purchases, {
+  INTRO_ELIGIBILITY_STATUS,
   type PurchasesPackage,
   type PurchasesPromotionalOffer,
   type PurchasesStoreProduct,
 } from 'react-native-purchases';
+
+import { STORE_ENTITLEMENTS } from '@shared/storeEntitlements';
 
 import { track } from '@/lib/analytics';
 import { requireSupabase } from '@/lib/supabase';
@@ -29,6 +32,7 @@ import {
   storeErrorDetails,
   type OfferState,
   type PurchaseOutcome,
+  type PurchaseResult,
   type RestoreOutcome,
   type StorePlan,
 } from './store';
@@ -38,6 +42,7 @@ import {
   REVENUECAT_PUBLIC_KEYS,
   STORE_PRODUCTS,
 } from './storeConfig';
+import { activeTrialOf, trialDaysOf, type ActiveTrial } from './trial';
 
 function publicKey(): string | undefined {
   if (Platform.OS === 'ios') return REVENUECAT_PUBLIC_KEYS.ios;
@@ -151,7 +156,10 @@ export async function purchaserReady(): Promise<boolean> {
   return signedIn && configuredFor !== null;
 }
 
-function planOf(pkg: PurchasesPackage | null | undefined): StorePlan | null {
+function planOf(
+  pkg: PurchasesPackage | null | undefined,
+  eligible: ReadonlySet<string> = new Set(),
+): StorePlan | null {
   if (!pkg) return null;
   return {
     packageId: pkg.identifier,
@@ -160,7 +168,24 @@ function planOf(pkg: PurchasesPackage | null | undefined): StorePlan | null {
     price: pkg.product.price,
     currencyCode: pkg.product.currencyCode,
     pricePerMonthString: pkg.product.pricePerMonthString ?? null,
+    trialDays: trialDaysOf(pkg.product, Platform.OS, eligible.has(pkg.product.identifier)),
   };
+}
+
+/** iOS: a qué planes les corresponde la prueba para esta cuenta de App Store. Si no se sabe, a ninguno. */
+async function trialEligible(plans: (PurchasesPackage | null)[]): Promise<ReadonlySet<string>> {
+  const ids = plans.flatMap((p) => (p?.product.introPrice ? [p.product.identifier] : []));
+  if (Platform.OS !== 'ios' || ids.length === 0) return new Set();
+  try {
+    const found = await Purchases.checkTrialOrIntroductoryPriceEligibility(ids);
+    return new Set(
+      ids.filter(
+        (id) => found[id]?.status === INTRO_ELIGIBILITY_STATUS.INTRO_ELIGIBILITY_STATUS_ELIGIBLE,
+      ),
+    );
+  } catch {
+    return new Set();
+  }
 }
 
 const packages = new Map<string, PurchasesPackage>();
@@ -196,9 +221,10 @@ export async function getPlusOffer(): Promise<OfferState> {
       annual: Boolean(annual),
       remove_ads: Boolean(removeAds),
     });
+    const eligible = await trialEligible([monthly, annual]);
     const offer = {
-      monthly: planOf(monthly),
-      annual: planOf(annual),
+      monthly: planOf(monthly, eligible),
+      annual: planOf(annual, eligible),
       removeAds: planOf(removeAds),
     };
     if (!offer.monthly && !offer.annual && !offer.removeAds) return { status: 'unavailable' };
@@ -238,29 +264,38 @@ export async function syncEntitlementsWithServer(): Promise<{
 export async function purchase(
   plan: StorePlan,
   wants: 'plus' | 'ad_free',
-): Promise<PurchaseOutcome> {
+): Promise<PurchaseResult> {
+  const failed = (outcome: PurchaseOutcome): PurchaseResult => ({ outcome, trial: false });
   // Nunca comprar mientras el SDK cambia de cuenta (logIn en curso) o sin sesión: la compra quedaría a
   // nombre de la cuenta anterior. Se espera a que termine; si no quedó lista, no se abre la tienda.
   if (!(await purchaserReady())) {
     track('store_purchase_error', { product_id: plan.productId, code: 'sdk_not_ready' });
-    return 'error';
+    return failed('error');
   }
   const pkg = packages.get(plan.packageId);
   if (!pkg) {
     track('store_purchase_error', { product_id: plan.productId, code: 'package_not_loaded' });
-    return 'error';
+    return failed('error');
   }
+  let trial = false;
   try {
-    await Purchases.purchasePackage(pkg);
+    const { customerInfo } = await Purchases.purchasePackage(pkg);
+    trial = wants === 'plus' && activeTrialOf(customerInfo, STORE_ENTITLEMENTS.plus) !== null;
   } catch (e) {
     track('store_purchase_error', { product_id: plan.productId, ...storeErrorDetails(e) });
-    return outcomeOfError(e);
+    return failed(outcomeOfError(e));
   }
-  // La tienda ya cobró y RevenueCat lo validó: desde acá nunca se informa un fallo. Si el servidor no
+  // La tienda ya la aceptó y RevenueCat lo validó: desde acá nunca se informa un fallo. Si el servidor no
   // responde, queda «confirmando» (el webhook y confirmPlusSoon lo completan).
   const confirmed = await syncEntitlementsWithServer();
   if (!confirmed) track('store_sync_failed', { product_id: plan.productId, wants });
-  return confirmed?.[wants] ? 'success' : 'confirming';
+  return { outcome: confirmed?.[wants] ? 'success' : 'confirming', trial };
+}
+
+/** La prueba gratis en curso de la cuenta (fecha del cobro y si sigue en pie), o null. */
+export async function getActiveTrial(): Promise<ActiveTrial | null> {
+  if (!(await purchaserReady())) return null;
+  return activeTrialOf(await Purchases.getCustomerInfo(), STORE_ENTITLEMENTS.plus);
 }
 
 /** Restaurar compras (cambio de teléfono, reinstalación). */
@@ -323,6 +358,8 @@ export async function getRetentionOffer(productId: string | null): Promise<Reten
   // Sólo App Store: Google Play no deja volver a comprar la misma suscripción activa con descuento.
   if (!offerId || !productId || Platform.OS !== 'ios' || !(await purchaserReady())) return null;
   try {
+    // En la prueba gratis no se ofrece: todavía no pagó nada.
+    if (await getActiveTrial()) return null;
     const { data, error } = await requireSupabase().rpc('get_plus_retention_offer');
     if (error || (data as { eligible?: unknown } | null)?.eligible !== true) return null;
     const [product] = await Purchases.getProducts([productId]);

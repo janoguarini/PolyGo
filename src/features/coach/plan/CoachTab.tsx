@@ -21,6 +21,7 @@ import { useTabPressScroll } from '@/lib/useTabPressScroll';
 
 import type { CoachHomeOn } from './api';
 import { usePlanCopy } from './copy';
+import { useSeen } from './events';
 import { PlanIntro } from './PlanIntro';
 import { TodayCard } from './TodayCard';
 import { WeekList } from './WeekList';
@@ -40,6 +41,18 @@ export function CoachTab({
   const t = usePlanCopy();
   const scrollRef = useRef<ScrollViewInstance>(null);
   useTabPressScroll(scrollRef);
+  useSeen(
+    'plan_viewed',
+    home.plan && !home.plan.intro
+      ? {
+          day: home.today.day,
+          status: home.today.status,
+          week: home.plan.week,
+          free_left: home.trial_remaining,
+          plus: home.plus,
+        }
+      : null,
+  );
   if (home.plan?.intro) return <PlanIntro planId={home.plan.id} intro={home.plan.intro} />;
 
   const { counts, plan, started } = home;

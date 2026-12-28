@@ -7,6 +7,7 @@ import { plusHref } from '@/features/plus/plusLink';
 
 import type { CoachDay, CoachHomeOn } from './api';
 import { dayTitle, usePlanCopy } from './copy';
+import { trackCoach } from './events';
 
 /** Tu semana: los 7 días con sus temas reales. Tocar uno abre su tema; con candado, Plus. */
 export function WeekList({ home }: { home: CoachHomeOn }) {
@@ -14,8 +15,10 @@ export function WeekList({ home }: { home: CoachHomeOn }) {
   const t = usePlanCopy();
   if (!home.plan) return null;
   const open = (d: CoachDay) => {
-    if (d.locked) router.push(plusHref('coach_day'));
-    else if (d.topic_key) {
+    if (d.locked) {
+      trackCoach('plus_offer_tapped', { place: 'locked_day', day: d.day });
+      router.push(plusHref('coach_locked_day'));
+    } else if (d.topic_key) {
       router.push({
         pathname: '/coach-topic',
         params: { key: d.topic_key, title: d.title ?? '', explain: d.explain ?? '' },

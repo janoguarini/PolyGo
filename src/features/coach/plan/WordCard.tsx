@@ -10,6 +10,7 @@ import { GuideSheet } from '@/features/widgets/WidgetsCard';
 import { useStrings } from '@/i18n';
 import { coachMomentsStrings } from '@/i18n/screens/coachMoments';
 
+import { trackCoach } from './events';
 import { wordReason } from './moments';
 
 /** Palabra del día, compacta: la misma en la app, el widget y el aviso. */
@@ -35,7 +36,7 @@ export function WordCard() {
           {reading ? <Text variant="caption">{reading}</Text> : null}
           <Text color="text">{word.translation_es}</Text>
         </View>
-        <SpeakButton text={word.text} />
+        <SpeakButton text={word.text} onPlay={() => trackCoach('word_card_played')} />
       </View>
       <WordExample word={word} />
       {reason ? (

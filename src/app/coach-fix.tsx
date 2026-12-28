@@ -22,6 +22,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { coachFinishInput, finishCoachSession } from '@/features/coach/coachFinish';
 import { usePlanCopy } from '@/features/coach/plan/copy';
 import { NewPhrase, useOnceCheer } from '@/features/coach/plan/DayFinal';
+import { trackCoach } from '@/features/coach/plan/events';
 import { useBattleFix, useMarkFixed, type BattleFix } from '@/features/coach/plan/fix';
 import { SessionPlayer, type RemoteGrader } from '@/features/learning/components/SessionPlayer';
 import { invalidateLearningProgress } from '@/features/learning/invalidate';
@@ -103,6 +104,9 @@ function FixScreen({
       onFinished={(state) => {
         onOpen();
         markFixed();
+        trackCoach('ranked_fix_completed', {
+          first_try: state.attempts.some((a) => a.firstTry && a.correct),
+        });
         setDone(true);
         if (userId) {
           // Se guarda en segundo plano, con reintentos: sin conexión también queda.

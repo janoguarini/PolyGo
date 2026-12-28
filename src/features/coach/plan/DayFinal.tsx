@@ -20,6 +20,7 @@ import { playSound } from '@/lib/sounds';
 
 import { usePlanCopy, type PlanCopy } from './copy';
 import { DayBars } from './DayBars';
+import { PlusOffer } from './PlusOffer';
 import { daysBetween, newParts, type DayPhrase, type DayResult } from './result';
 
 /** Sonido corto y vibración suave, una sola vez por pantalla final. */
@@ -68,6 +69,7 @@ export function DayFinal({
   planDay,
   practiced,
   tomorrow,
+  offer = false,
   onDone,
 }: {
   result: DayResult;
@@ -78,6 +80,8 @@ export function DayFinal({
   /** El tema del día, para decir qué practicó cuando no hay una mejora que mostrar. */
   practiced: string | null;
   tomorrow: string | null;
+  /** Usó sus días gratis: después de lo que mejoró, seguir con Plus. Nunca con Plus. */
+  offer?: boolean;
   onDone: () => void;
 }) {
   const styles = useStyles();
@@ -100,7 +104,13 @@ export function DayFinal({
     <Screen
       edges={['top', 'bottom']}
       contentStyle={styles.content}
-      footer={<Button label={t.finish} size="lg" onPress={onDone} />}
+      footer={
+        offer ? (
+          <PlusOffer onLater={onDone} />
+        ) : (
+          <Button label={t.finish} size="lg" onPress={onDone} />
+        )
+      }
     >
       {mastered ? (
         <MasteredCenter phrase={mastered} result={result} today={today}>

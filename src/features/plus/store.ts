@@ -16,6 +16,8 @@ export interface StorePlan {
   currencyCode: string;
   /** Precio por mes calculado y formateado por la tienda (con el mismo formato que priceString). */
   pricePerMonthString?: string | null;
+  /** Días gratis que la tienda le da a esta persona en este plan; sin dato, no se promete nada. */
+  trialDays?: number | null;
 }
 
 export interface StoreOffer {
@@ -65,6 +67,12 @@ export function formatPerMonth(
   } catch {
     return null;
   }
+}
+
+/** Cómo terminó una compra y si lo que empezó es la prueba gratis (todavía no se cobró nada). */
+export interface PurchaseResult {
+  outcome: PurchaseOutcome;
+  trial: boolean;
 }
 
 export type PurchaseOutcome =

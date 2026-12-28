@@ -18,7 +18,8 @@ import { widgetStrings } from './strings';
  */
 
 export const WIDGET_LINKS = {
-  word: 'polygo://practice',
+  // from=widget: cuenta cuántos entran desde ahí (src/app/(tabs)/practice.tsx).
+  word: 'polygo://practice?from=widget',
   quiz: 'polygo://review',
 } as const;
 

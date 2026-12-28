@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 import { forceAllowed } from '@/features/experiments/force';
 
-import type { CoachDay, CoachHomeOn, PlanDayKind } from './api';
+import type { CoachDay, CoachHomeOn, PlanDayKind, WeekReview } from './api';
 
 /**
  * Estados simulados del Coach para mirarlos en el teléfono (panel interno, sólo development y preview).
@@ -38,6 +38,35 @@ export function useSimulatedHome(): CoachHomeOn | null {
     () => null,
   );
 }
+
+/** Un Antes y ahora de ejemplo, con y sin mejora. */
+export const sampleReview = (improved: boolean): WeekReview => ({
+  phrases: improved
+    ? [
+        { key: 'a', given: 'Nice to meet you', now: 'Nice to meet you too' },
+        { key: 'b', given: 'He is doctor', now: 'He is a doctor' },
+        { key: 'c', given: 'I have a car red', now: 'I have a red car' },
+      ]
+    : [],
+  topics: [
+    {
+      key: '1',
+      title: 'Te falta el artículo «a»',
+      topic: { battle_id: '', opponent: null },
+      state: improved ? 2 : 0,
+      correct: improved ? 6 : 3,
+      total: 6,
+    },
+    {
+      key: '2',
+      title: '«my» en lugar de «mi»',
+      topic: { battle_id: '', opponent: null },
+      state: 0,
+      correct: 3,
+      total: 6,
+    },
+  ],
+});
 
 const KINDS: PlanDayKind[] = [
   'topic',

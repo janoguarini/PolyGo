@@ -12,6 +12,7 @@ import {
 } from '@/design-system';
 import { useCoachTopic } from '@/features/coach/plan/api';
 import { usePlanCopy } from '@/features/coach/plan/copy';
+import { useSeen } from '@/features/coach/plan/events';
 import { ErrorRow, shortDate, StateChip } from '@/features/coach/plan/ErrorRow';
 
 /** Un tema: su estado, dónde lo fallaste y cómo te va cada día. */
@@ -27,6 +28,7 @@ export default function CoachTopicScreen() {
     explain: string;
   }>();
   const topic = useCoachTopic(key);
+  useSeen('topic_history_viewed', topic.data ? { state: topic.data.state } : null);
   return (
     <Screen
       edges={['top', 'bottom']}

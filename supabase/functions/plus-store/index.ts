@@ -154,8 +154,10 @@ Deno.serve(async (req: Request) => {
             title: alert.title,
             body: alert.body,
             data: { type: 'sale', kind: alert.kind },
-            sound: SALES_SOUND,
-            channelId: SALES_CHANNEL_ID,
+            // El inicio de una prueba no es una venta: suena como un aviso común.
+            ...(alert.kind === 'trial'
+              ? { sound: 'default' }
+              : { sound: SALES_SOUND, channelId: SALES_CHANNEL_ID }),
             priority: 'high',
           })),
         ),

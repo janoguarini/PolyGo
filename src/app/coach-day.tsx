@@ -17,6 +17,7 @@ import {
 import { CoachPatternsError } from '@/features/coach/patterns';
 import { startPlan, useCoachHome } from '@/features/coach/plan/api';
 import { dayTitle, usePlanCopy } from '@/features/coach/plan/copy';
+import { trackCoach } from '@/features/coach/plan/events';
 import { DayFinal } from '@/features/coach/plan/DayFinal';
 import { sessionBadges } from '@/features/coach/plan/origin';
 import { dayResult, type DayResult } from '@/features/coach/plan/result';
@@ -66,6 +67,7 @@ function CoachDayScreen() {
   const qc = useQueryClient();
   const day = Number(useLocalSearchParams<{ day?: string }>().day);
   const home = useCoachHome().data;
+  const plus = home?.enabled === true && home.plus;
   const level = useLanguageStartLevel();
   const userId = useAuth().session?.user.id;
   const [sessionId] = useState(uuid);
@@ -91,9 +93,11 @@ function CoachDayScreen() {
           new Promise<null>((done) => setTimeout(() => done(null), SAVE_WAIT_MS)),
         ]);
       }
-      setPhase({ kind: 'final', session, result: dayResult(session, attempts, today, saved) });
+      const result = dayResult(session, attempts, today, saved);
+      trackDayDone(session, result, plus);
+      setPhase({ kind: 'final', session, result });
     },
-    [userId, qc, today],
+    [userId, qc, today, plus],
   );
 
   // Reintentar usa el mismo id: el servidor devuelve la misma sesión, sin contarla dos veces.
@@ -111,7 +115,14 @@ function CoachDayScreen() {
       }
       void qc.invalidateQueries({ queryKey: ['learning', 'coach'] });
       if (res.phase === 'clean') await finish(res, res.session_id, []);
-      else setPhase({ kind: 'session', session: res, id: res.session_id });
+      else {
+        trackCoach('plan_day_started', {
+          day: res.plan.day,
+          type: res.plan.kind,
+          exercises: res.exercises.length,
+        });
+        setPhase({ kind: 'session', session: res, id: res.session_id });
+      }
     } catch (e) {
       const code = e instanceof CoachPatternsError ? e.code : null;
       if (code === 'coach_trial_exhausted') {
@@ -226,9 +237,24 @@ function CoachDayScreen() {
       planDay={plan.day}
       practiced={plan.title}
       tomorrow={next ? t.tomorrow(dayTitle(t, next)) : null}
+      offer={!plus && next?.locked === true}
       onDone={leave}
     />
   );
+}
+
+/** Sin frases ni nombres: qué día, de qué tipo y si gastó una gratis. */
+function trackDayDone(session: PlanSession, result: DayResult, plus: boolean) {
+  const { day, kind } = session.plan;
+  trackCoach('plan_day_completed', {
+    day,
+    type: kind,
+    exercises: result.total,
+    right: result.right,
+    used_free: !plus && result.total > 0,
+  });
+  for (const p of result.mastered) trackCoach('item_mastered', { origin: p.item.origin, day });
+  if (day === 7) trackCoach('plan_week_completed', { mastered: result.masteredNow });
 }
 
 /** Suma a la semana lo que acaba de salir hoy (la sesión se armó antes de responder). */

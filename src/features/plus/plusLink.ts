@@ -10,6 +10,10 @@ export const PLUS_SOURCES = [
   'coach_session',
   'coach_result',
   'coach_day',
+  // El plan: final del segundo día gratis, un día con candado y la tarjeta de hoy cerrada.
+  'coach_day_two',
+  'coach_locked_day',
+  'coach_today',
   'ranked_analysis',
   'ranked_training',
   'review_topics',
@@ -19,6 +23,9 @@ export const PLUS_SOURCES = [
   'widgets',
 ] as const;
 export type PlusSource = (typeof PLUS_SOURCES)[number];
+
+/** Viene del Coach: la pantalla habla de la semana que empezó. */
+export const fromCoach = (source: string) => source.startsWith('coach');
 
 /** `focus: 'energy'`: abre con el plan mensual elegido y la energía primera en la tabla. */
 export function plusHref(source: PlusSource, focus?: 'energy') {

@@ -12,10 +12,12 @@ export function SpeakButton({
   text,
   size = 'md',
   slow = false,
+  onPlay,
 }: {
   text: string;
   size?: 'md' | 'lg';
   slow?: boolean;
+  onPlay?: () => void;
 }) {
   const styles = useStyles();
   const t = useStrings(speakStrings);
@@ -25,7 +27,10 @@ export function SpeakButton({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={slow ? t.slow : t.normal}
-      onPress={() => speak(text, { slow })}
+      onPress={() => {
+        speak(text, { slow });
+        onPlay?.();
+      }}
       hitSlop={8}
       style={({ pressed }) => [
         styles.button,

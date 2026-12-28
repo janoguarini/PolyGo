@@ -10,6 +10,7 @@ import { useStrings } from '@/i18n';
 import { coachMomentsStrings } from '@/i18n/screens/coachMoments';
 
 import { useCoachHome } from './api';
+import { trackCoach, useSeen } from './events';
 import { loadNotice, noticeAllowed, noticeApplies, saveNotice, type NoticeSeen } from './moments';
 
 /**
@@ -41,6 +42,8 @@ export function LessonCoachNotice({ saved, children }: { saved: boolean; childre
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shown === null]);
 
+  useSeen('coach_card_shown', shown === null ? null : { place: 'lesson_result' });
+
   if (shown === null) return children;
   return (
     <Animated.View entering={calmEnter()}>
@@ -54,6 +57,7 @@ export function LessonCoachNotice({ saved, children }: { saved: boolean; childre
           variant="secondary"
           onPress={() => {
             if (userId && seen) void saveNotice(userId, { day: today, ignored: seen.ignored });
+            trackCoach('coach_card_tapped', { place: 'lesson_result' });
             router.dismissTo('/practice');
           }}
         />

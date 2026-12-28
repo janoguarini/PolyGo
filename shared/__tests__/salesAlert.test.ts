@@ -54,7 +54,7 @@ describe('aviso de venta (¡ka-ching!)', () => {
     });
   });
 
-  it('prueba gratis: lo dice y no muestra monto', () => {
+  it('empieza una prueba gratis: avisa, pero no dice que es una venta', () => {
     expect(
       saleAlertFromWebhook(
         hook({
@@ -64,8 +64,32 @@ describe('aviso de venta (¡ka-ching!)', () => {
           price: 0,
           country_code: 'US',
         }),
-      )?.body,
-    ).toBe('PolyGo Plus mensual (prueba gratis) · 🇺🇸');
+      ),
+    ).toEqual({
+      kind: 'trial',
+      title: '🎁 Empezó una prueba gratis',
+      body: 'PolyGo Plus mensual · Todavía no se cobró nada · 🇺🇸',
+    });
+  });
+
+  it('la prueba se cobra por primera vez: es una venta, con su monto', () => {
+    expect(
+      saleAlertFromWebhook(
+        hook({
+          type: 'RENEWAL',
+          is_trial_conversion: true,
+          period_type: 'NORMAL',
+          product_id: 'polygo_plus_monthly',
+          price_in_purchased_currency: 4.99,
+          currency: 'USD',
+          country_code: 'US',
+        }),
+      ),
+    ).toEqual({
+      kind: 'subscription',
+      title: '💸 Una prueba pasó a pago',
+      body: 'PolyGo Plus mensual · USD 4,99 · 🇺🇸',
+    });
   });
 
   it('«Sin publicidad» y el evento de prueba de RevenueCat', () => {

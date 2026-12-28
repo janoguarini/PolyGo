@@ -1,7 +1,11 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect } from 'react';
+
 import { LoadingState } from '@/design-system';
 import { useCoachHome } from '@/features/coach/plan/api';
 import { CoachTab } from '@/features/coach/plan/CoachTab';
 import { ReviewTab } from '@/features/learning/ReviewTab';
+import { track } from '@/lib/analytics';
 
 /**
  * La pestaña Coach (antes, Repaso; la ruta es la misma para no romper widgets, avisos ni enlaces). Con el
@@ -9,6 +13,13 @@ import { ReviewTab } from '@/features/learning/ReviewTab';
  */
 export default function PracticeScreen() {
   const home = useCoachHome();
+  const { from } = useLocalSearchParams<{ from?: string }>();
+  useEffect(() => {
+    if (from !== 'widget') return;
+    track('widget_link_opened', { widget: 'word' });
+    // La pestaña sigue montada: sin esto, el próximo toque en el widget no se contaría.
+    router.setParams({ from: undefined });
+  }, [from]);
   if (home.isPending) return <LoadingState />;
   return home.data?.enabled ? (
     <CoachTab

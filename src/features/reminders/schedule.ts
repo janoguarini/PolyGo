@@ -114,7 +114,7 @@ export function planReminders(
 export const formatReminderTime = ({ hour, minute }: Pick<ReminderPrefs, 'hour' | 'minute'>) =>
   `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
 
-export type NotificationKind = 'daily' | 'smart' | 'streak';
+export type NotificationKind = 'daily' | 'smart' | 'streak' | 'trial';
 
 /** Un aviso del plan, con lo que hace falta para medirlo en PostHog y abrir la pantalla justa. */
 export interface PlannedNotification extends PlannedReminder {
@@ -163,6 +163,7 @@ function coachItemMessage(ctx: SmartContext, date: Date, picked: SmartMessage) {
  * El plan completo de los próximos días, con un máximo de {@link MAX_PER_DAY} por día:
  * - el recordatorio a la hora que elegiste (`daily`);
  * - el push inteligente a tu horario de oro (`smart`), con el mensaje más fuerte del día;
+ * - el aviso de que termina la prueba de Plus (`trial`): ese día es el único;
  * - el aviso de racha (`streak`) sólo si ese día ningún otro aviso cae a la noche; si con él serían
  *   tres, se deja el aviso de racha y se saca el inteligente.
  */
@@ -176,6 +177,7 @@ export function planNotifications(
       practiceTimes: readonly number[];
       priority?: readonly SmartType[];
     } | null;
+    trial?: PlannedReminder | null;
   } & StreakState,
 ): PlannedNotification[] {
   const { now, prefs, smart } = input;
@@ -230,5 +232,18 @@ export function planNotifications(
       plan.push({ ...alert, kind: 'streak', type: 'streak_alert', variant: 'a', route: '/' });
     }
   }
-  return plan.sort((a, b) => a.date.getTime() - b.date.getTime());
+  const { trial } = input;
+  const all = trial
+    ? [
+        ...plan.filter((p) => p.date.toDateString() !== trial.date.toDateString()),
+        {
+          ...trial,
+          kind: 'trial' as const,
+          type: 'trial_ending',
+          variant: 'a',
+          route: '/trial-reminder',
+        },
+      ]
+    : plan;
+  return all.sort((a, b) => a.date.getTime() - b.date.getTime());
 }

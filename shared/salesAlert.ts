@@ -4,8 +4,9 @@
  * webhook de RevenueCat (sólo después de sincronizar bien la cuenta) y la manda a los teléfonos de
  * SALES_ALERT_USER_IDS. Lógica pura: la prueban los tests y la usa la Edge Function (store.generated.js).
  *
- * Sólo cuentan las ventas nuevas: INITIAL_PURCHASE (suscripción nueva, también si empieza con prueba
- * gratis) y NON_RENEWING_PURCHASE (Polys o «Sin publicidad»). Las renovaciones, cancelaciones y
+ * Cuentan las ventas nuevas: INITIAL_PURCHASE (suscripción pagada), NON_RENEWING_PURCHASE (Polys o «Sin
+ * publicidad») y la primera vez que se cobra una prueba (RENEWAL con is_trial_conversion). El inicio de
+ * una prueba avisa, pero dice que todavía no se cobró. Las demás renovaciones, cancelaciones y
  * vencimientos no suenan. TEST (el botón «Send test event» de RevenueCat) manda una de prueba.
  */
 import { polysForProduct } from './polyPacks';
@@ -19,7 +20,7 @@ export const SALES_CHANNEL_ID = 'sales-kching';
 export const SALES_SOUND = 'kching.wav';
 
 export interface SaleAlert {
-  kind: 'subscription' | 'polys' | 'remove_ads' | 'test';
+  kind: 'subscription' | 'trial' | 'polys' | 'remove_ads' | 'test';
   title: string;
   body: string;
 }
@@ -65,7 +66,8 @@ export function saleAlertFromWebhook(body: unknown): SaleAlert | null {
       body: 'Así te va a sonar cada venta de PolyGo.',
     };
   }
-  if (type !== 'INITIAL_PURCHASE' && type !== 'NON_RENEWING_PURCHASE') return null;
+  const converted = type === 'RENEWAL' && event.is_trial_conversion === true;
+  if (type !== 'INITIAL_PURCHASE' && type !== 'NON_RENEWING_PURCHASE' && !converted) return null;
 
   // Android manda «producto:plan base»; nos quedamos con el producto.
   const productId = typeof event.product_id === 'string' ? event.product_id.split(':')[0]! : '';
@@ -89,11 +91,17 @@ export function saleAlertFromWebhook(body: unknown): SaleAlert | null {
       body: `${sandbox}Compra única${tail ? ` · ${tail}` : ''}`,
     };
   }
-  const trial = event.period_type === 'TRIAL' ? ' (prueba gratis)' : '';
   const plan = PLAN_NAMES[productId] ?? 'PolyGo Plus';
+  if (event.period_type === 'TRIAL') {
+    return {
+      kind: 'trial',
+      title: '🎁 Empezó una prueba gratis',
+      body: `${sandbox}${plan} · Todavía no se cobró nada${where ? ` · ${where}` : ''}`,
+    };
+  }
   return {
     kind: 'subscription',
-    title: '💸 Nueva suscripción',
-    body: `${sandbox}${plan}${trial}${tail && !trial ? ` · ${tail}` : where ? ` · ${where}` : ''}`,
+    title: converted ? '💸 Una prueba pasó a pago' : '💸 Nueva suscripción',
+    body: `${sandbox}${plan}${tail ? ` · ${tail}` : ''}`,
   };
 }
