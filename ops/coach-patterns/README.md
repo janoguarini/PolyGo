@@ -1,11 +1,19 @@
-# coach-patterns: versión de producción guardada
+# coach-patterns: qué hay en producción y cómo volver atrás
 
-**Producción (verificado el 2026-12-28) = `v8/`**: versión 8 de Supabase, desplegada el 2026-12-02. Descargada con
-`supabase functions download` y guardada byte a byte (`v8/SHA256SUMS`). `index.ts` es el del commit
-44ac664 y `patterns.generated.js`, el del commit af784dc.
+**Producción = la versión con `start`** (versión 10 de Supabase), desplegada el 2026-12-28 20:56 UTC desde el
+commit d54fd55 (`supabase/functions/coach-patterns/`). Descargada después del deploy: idéntica.
 
-La versión nueva (acción `start`, commit d54fd55) está en `supabase/functions/coach-patterns/`, **sin
-desplegar**.
+```text
+e3eeb04e2d6fbed228cbd95d8af230f4329a5c1f0ec00ba9a5698948b77e6078  index.ts
+f5a10a3736d65c24332d1a60d4e8980fb66fceaa70ce5430f9fecd7a1ba5343d  patterns.generated.js
+```
+
+Necesita la migración 20270420120000_coach_results (aplicada el 2026-12-28 20:42 UTC). Para las apps 1.0.0 y
+1.0.1 responde igual que la v8.
+
+**Anterior = `v8/`**, guardada byte a byte (`v8/SHA256SUMS`): `index.ts` del commit 44ac664 y
+`patterns.generated.js` del af784dc. El 2026-12-28 20:55 UTC se volvió a desplegar tal cual con los pasos de
+abajo (versión 9 de Supabase) y quedó idéntica: la vuelta atrás está probada.
 
 ## Volver a la v8
 
