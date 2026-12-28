@@ -46,7 +46,7 @@ export function NewPhrase({ phrase }: { phrase: Pick<DayPhrase, 'given' | 'text'
       {phrase.meaning ? (
         <Text style={styles.phrase} color="text">
           {' = '}
-          {phrase.meaning}
+          <Text style={[styles.phrase, styles.isNew]}>{phrase.meaning}</Text>
         </Text>
       ) : null}
     </Text>

@@ -297,6 +297,24 @@ export function buildWordTimeline(
   return entries;
 }
 
+/**
+ * Widget gratis con el Coach: la palabra de cada día es la de la app (la misma del aviso), ya elegida por
+ * el servidor. Así no cambia aunque la persona no abra la app. null: no hay para hoy.
+ */
+export function buildWeekTimeline(
+  week: readonly { day: string; word: WordRow }[],
+  now: Date,
+): { date: Date; props: WordCardProps }[] | null {
+  const byDay = new Map(week.map((d) => [d.day, d.word]));
+  const entries: { date: Date; props: WordCardProps }[] = [];
+  for (let at = now, i = 0; i < WORD_TIMELINE_DAYS; i++, at = nextLocalDay(at)) {
+    const word = byDay.get(dayKey(at));
+    if (!word) break;
+    entries.push({ date: at, props: toWordCard(word, 'daily') });
+  }
+  return entries.length > 0 ? entries : null;
+}
+
 export type RankedWord = { word: WordRow; kind: WordCardKind };
 
 /**

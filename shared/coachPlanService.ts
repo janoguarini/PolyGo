@@ -73,6 +73,8 @@ export type CoachHome =
       started: boolean;
       counts: CoachCounts;
       today: PlanToday;
+      /** La frase para el aviso «¿Todavía te sale?». Nula con su interruptor apagado. */
+      push_item?: { text: string; on: string } | null;
       plan: {
         id: string;
         week: number;
@@ -194,6 +196,10 @@ export async function coachHome(
 ): Promise<CoachHome> {
   if ((await db('coach_plan_enabled', { p_user: userId })) !== true) return { enabled: false };
   const ctx = await syncPlan(db, userId, timeZone);
+  const pushItem = (await db('coach_push_item', { p_user: userId, p_tz: timeZone })) as {
+    text: string;
+    on: string;
+  } | null;
   const supported = hasPlan(ctx);
   const course = courseOf(ctx);
   const states = new Map(ctx.topics.map((t) => [t.key, t.state]));
@@ -209,6 +215,7 @@ export async function coachHome(
     started: ctx.started,
     counts: ctx.counts,
     today: planToday(ctx),
+    push_item: supported ? pushItem : null,
     plan:
       plan && supported
         ? {

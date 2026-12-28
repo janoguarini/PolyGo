@@ -18,6 +18,7 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import type { WordRow } from '@/features/learning/api';
 import { SpeakButton } from '@/features/learning/components/SpeakButton';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useCoachStatus } from '@/features/coach/api';
@@ -152,19 +153,33 @@ export function ReviewTab() {
   );
 }
 
+/** Chino: pinyin siempre visible en la palabra del día y su ejemplo (diccionario del curso). */
+function useWordReadings(word: WordRow | null | undefined): ReadingDictionary | null {
+  const studyLanguage = useStudyLanguage();
+  const pool = useWordPool();
+  return useMemo(() => {
+    if (studyLanguage.script !== 'han') return null;
+    return readingDictionary([...(pool.data ?? []), ...(word ? [word] : [])]);
+  }, [studyLanguage.script, pool.data, word]);
+}
+
+/** El ejemplo de una palabra, con ella resaltada (y pinyin en chino). */
+export function WordExample({ word }: { word: WordRow }) {
+  const readings = useWordReadings(word);
+  if (!word.example_en) return null;
+  return readings ? (
+    <ChineseExample sentence={word.example_en} word={word.text} readings={readings} />
+  ) : (
+    <HighlightedExample sentence={word.example_en} word={word.text} />
+  );
+}
+
 /** La palabra del día, grande y con su ejemplo. */
-export function WordOfDayCard() {
+function WordOfDayCard() {
   const styles = useStyles();
   const t = useStrings(practiceStrings);
   const wordOfDay = useWordOfTheDay();
-  // Chino: pinyin siempre visible en la palabra del día y su ejemplo (diccionario del curso).
-  const studyLanguage = useStudyLanguage();
-  const pool = useWordPool();
-  const readings = useMemo(() => {
-    if (studyLanguage.script !== 'han') return null;
-    const w = wordOfDay.data;
-    return readingDictionary([...(pool.data ?? []), ...(w ? [w] : [])]);
-  }, [studyLanguage.script, pool.data, wordOfDay.data]);
+  const readings = useWordReadings(wordOfDay.data);
   if (!wordOfDay.data) return null;
   return (
     <BrandCard glow contentStyle={styles.wordCard}>
@@ -197,15 +212,7 @@ export function WordOfDayCard() {
       {wordOfDay.data.example_en ? (
         <>
           <View style={styles.divider} />
-          {readings ? (
-            <ChineseExample
-              sentence={wordOfDay.data.example_en}
-              word={wordOfDay.data.text}
-              readings={readings}
-            />
-          ) : (
-            <HighlightedExample sentence={wordOfDay.data.example_en} word={wordOfDay.data.text} />
-          )}
+          <WordExample word={wordOfDay.data} />
         </>
       ) : null}
     </BrandCard>

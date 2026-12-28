@@ -16,7 +16,6 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
-import { WordOfDayCard } from '@/features/learning/ReviewTab';
 import { useNextLessonId } from '@/features/onboarding/tour';
 import { useTabPressScroll } from '@/lib/useTabPressScroll';
 
@@ -25,6 +24,7 @@ import { usePlanCopy } from './copy';
 import { PlanIntro } from './PlanIntro';
 import { TodayCard } from './TodayCard';
 import { WeekList } from './WeekList';
+import { WordCard } from './WordCard';
 
 /** La pestaña Coach: hoy, la palabra del día, la semana, el avance y el repaso libre. */
 export function CoachTab({
@@ -62,7 +62,7 @@ export function CoachTab({
 
       {!started ? <NoLessons /> : plan ? <TodayCard home={home} /> : <ClassicToday />}
 
-      <WordOfDayCard />
+      <WordCard />
 
       {plan ? (
         <Section title={t.week}>

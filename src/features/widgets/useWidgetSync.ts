@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 
 import { localDateString } from '@/features/learning/api';
-import { useMyWords, useWordOfTheDay, useWordPool } from '@/features/learning/hooks';
+import { useMyWords, useWordOfTheDay, useWordPool, useWordWeek } from '@/features/learning/hooks';
 import { usePlus } from '@/features/plus/api';
 import { useInterfaceLanguage } from '@/i18n';
 
@@ -23,6 +23,7 @@ function useWidgetSyncNative(): void {
   const myWords = useMyWords();
   const pool = useWordPool();
   const wordOfDay = useWordOfTheDay();
+  const week = useWordWeek().data;
   const [foregroundAt, setForegroundAt] = useState(() => Date.now());
   // Elegir el contenido es de Plus: sin Plus (o si venció) el widget vuelve a «Variado».
   const plus = usePlus();
@@ -49,6 +50,7 @@ function useWidgetSyncNative(): void {
         myWords: myWords.data,
         pool: pool.data,
         wordOfDay: wordOfDay.data ?? null,
+        week,
         localDate: localDateString(new Date(foregroundAt)),
         now: new Date(foregroundAt),
         content,
@@ -65,6 +67,7 @@ function useWidgetSyncNative(): void {
     pool.data,
     wordOfDay.data,
     wordOfDay.isPending,
+    week,
     foregroundAt,
     content,
     plus,

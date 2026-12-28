@@ -33,8 +33,8 @@ describe('caché por curso (learningKeys)', () => {
     expect(learningKeys.words('u', 'en-from-pt')).not.toEqual(
       learningKeys.words('u', 'en-from-es'),
     );
-    expect(learningKeys.wordOfDay('2026-11-27', 'en-from-pt')).not.toEqual(
-      learningKeys.wordOfDay('2026-11-27', 'en-from-es'),
+    expect(learningKeys.wordWeek('2026-11-27', 'u', 'en-from-pt')).not.toEqual(
+      learningKeys.wordWeek('2026-11-27', 'u', 'en-from-es'),
     );
     expect(learningKeys.mastery('u', 'en-from-pt')).not.toEqual(
       learningKeys.mastery('u', 'en-from-es'),

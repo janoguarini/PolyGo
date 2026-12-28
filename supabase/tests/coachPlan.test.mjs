@@ -1,169 +1,38 @@
 // Coach, etapa 2: el plan de la semana (20270421120000_coach_plan.sql + shared/coachPlan.ts +
 // shared/coachPlanService.ts). Ejecuta lo mismo que la Edge Function coach-patterns.
-import { test, before } from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
 
-import { createDb, createUser, as } from './harness.mjs';
-import { helpers, answerAll, rightAnswer, wrongAnswer, TZ, j } from './learningHelpers.mjs';
-import {
-  assertFreeSession,
-  coachHome,
-  startPlanDay,
-  weekReview,
-} from '../../shared/coachPlanService.ts';
+import { as } from './harness.mjs';
+import { TZ } from './learningHelpers.mjs';
+import { coachWorld, readMigration, readRollback } from './coachHelpers.mjs';
+import { assertFreeSession, weekReview } from '../../shared/coachPlanService.ts';
 
-const at = (path) => new URL(path, import.meta.url);
-const read = (file) =>
-  readFileSync(
-    existsSync(at(`../pending/${file}`)) ? at(`../pending/${file}`) : at(`../migrations/${file}`),
-    'utf8',
-  );
 const FILE = '20270421120000_coach_plan.sql';
-const DOWN = readFileSync(at(`../rollback/${FILE.replace('.sql', '.down.sql')}`), 'utf8');
+// La función coach-patterns ya usa lo de la etapa 3: se prueban juntas, como van a salir.
+const MOMENTS = '20270422120000_coach_moments.sql';
 
-let db;
-let h;
-before(async () => {
-  db = await createDb();
-  await db.exec(read('20270420120000_coach_results.sql'));
-  await db.exec(read(FILE));
-  // El reloj de prueba del entorno de desarrollo: corre los datos de la persona hacia atrás.
-  const dev = readFileSync(at('../../tools/dev-local/dev.sql'), 'utf8');
-  await db.exec('create schema if not exists dev');
-  await db.exec(dev.match(/create or replace function dev\.next_day[\s\S]*?\n\$\$;/)[0]);
-  h = helpers(db);
-  await mode('on');
-});
-
-const mode = (m) => db.query('update public.coach_settings set mode = $1', [m]);
-const JSONB = new Set(['p_rows', 'p_payload', 'p_items', 'p_days', 'p_summary']);
-/** Como admin.rpc de supabase-js. */
-const rpc = (fn, args) =>
-  h.service(async () => {
-    const keys = Object.keys(args);
-    const list = keys.map((k, i) => `${k} => $${i + 1}${JSONB.has(k) ? '::jsonb' : ''}`).join(', ');
-    const values = keys.map((k) => (JSONB.has(k) ? j(args[k]) : args[k]));
-    const sql =
-      fn === 'coach_course'
-        ? `select to_jsonb(r) as r from public.${fn}(${list}) r`
-        : `select public.${fn}(${list}) as r`;
-    return (await db.query(sql, values)).rows[0].r;
-  });
-
-let n = 0;
-const learner = () => createUser(db, `coach-plan-${++n}-${randomUUID()}@test.dev`);
-const grantPlus = (user) =>
-  db.query(
-    `insert into public.user_entitlements (user_id, entitlement, source) values ($1, 'plus', 'manual')`,
-    [user],
-  );
-const home = (user, tz = TZ) => coachHome(rpc, user, tz);
-const start = async (user, { day, id = randomUUID(), tz = TZ, diagnostic } = {}) => {
-  const d = day ?? (await home(user, tz)).today.day;
-  return startPlanDay(rpc, user, { sessionId: id, day: d, timeZone: tz, level: 'A1', diagnostic });
-};
-const finish = (user, s, right = () => true, tz = TZ, when = new Date()) =>
-  as(db, 'authenticated', user, () =>
-    h.call('coach_finish_session', [
-      s.session_id,
-      j(s.exercises.map((e, i) => ({ id: e.id, first: right(e, i), solved: true }))),
-      when.toISOString(),
-      tz,
-    ]),
-  );
-const nextDay = (user, days = 1) => db.query('select dev.next_day($1, $2)', [user, days]);
-const used = async (user) =>
-  Number(
-    (
-      await h.one('select count(*) n from public.coach_sessions where user_id = $1 and trial', [
-        user,
-      ])
-    ).n,
-  );
-const diagnosticAnswers = (plan, correct) =>
-  plan.exercises.map((e) => {
-    const value = correct ? e.answer : (e.payload.options?.find((o) => o !== e.answer) ?? 'zzz');
-    return {
-      exerciseId: e.id,
-      correct,
-      response: { kind: e.payload.options ? 'option' : 'text', value },
-    };
-  });
-
-/** Una lección hecha de verdad, bien o mal. */
-/** Un error de persona: en ordenar, dos palabras cambiadas (al revés entera no cuenta como error claro). */
-function missed(s) {
-  const answer = rightAnswer(s);
-  if (answer.kind !== 'tokens' || answer.value.length < 3) return wrongAnswer(s);
-  const [last, before, ...rest] = [...answer.value].reverse();
-  return { ...answer, value: [...rest.reverse(), last, before] };
-}
-
-async function lesson(user, wrong = 0, skip = 0) {
-  const { lesson_id: id } = await h.one(
-    `select l.id as lesson_id from public.lessons l join public.curriculum_units u on u.id = l.unit_id
-      where u.language_code = 'en' and l.is_published and u.course_code = (select active_course_code from public.profiles where id = $1)
-      order by u.id, l.id offset $2 limit 1`,
-    [user, skip],
-  );
-  await db.query(
-    `insert into public.user_lesson_progress (user_id, lesson_id, times_completed, best_accuracy, last_accuracy,
-       first_completed_at, last_completed_at) values ($1, $2, 1, 0.5, 0.5, now(), now())`,
-    [user, id],
-  );
-  const session = randomUUID();
-  await h.startLesson(user, session, id);
-  const snaps = await h.snapshotsOf(user, session);
-  let left = wrong;
-  await h.submitLesson(
-    user,
-    session,
-    id,
-    answerAll(snaps, (s) =>
-      left > 0 && (s.payload.options || s.payload.type === 'order_words') && left-- > 0
-        ? missed(s)
-        : rightAnswer(s),
-    ),
-  );
-  return id;
-}
-
-/** Errores de una partida; `rows`: [kind, item, prompt, expected, given]. */
-async function battle(user, rows, { opponent = 'Lucía', access = 'free' } = {}) {
-  const id = randomUUID();
-  for (const [kind, item, prompt, expected, given] of rows) {
-    await db.query(
-      `insert into public.battle_mistakes (user_id, battle_id, language_code, opponent_name, kind, item_id, prompt,
-         expected, given) values ($1, $2, 'en', $3, $4, $5, $6, $7, $8)`,
-      [user, id, opponent, kind, item, prompt, expected, given],
-    );
-  }
-  if (access) {
-    await db.query(
-      `insert into public.battle_analyses (user_id, battle_id, access, local_date) values ($1, $2, $3, current_date)`,
-      [user, id, access],
-    );
-  }
-  return id;
-}
-const S = (item, prompt, expected, given) => ['sentence', item, prompt, expected, given];
-/** Tres temas distintos: artículos, my/mi y verbo to be. */
-const MANY = [
-  S('s1', 'Es un médico', 'He is a doctor', 'He is doctor'),
-  S('s2', 'Soy un estudiante', 'I am a student', 'I am student'),
-  S('s3', 'Ella es una profesora', 'She is a teacher', 'She is teacher'),
-  S('s4', 'Mi hermana es alta', 'My sister is tall', 'Mi sister is tall'),
-  S('s5', 'Mi casa es grande', 'My house is big', 'Mi house is big'),
-  S('s6', 'Tengo un auto rojo', 'I have a red car', 'I have a car red'),
-  ['swipe', 'w-house', 'house', 'casa', null],
-  ['swipe', 'w-dog', 'dog', 'perro', null],
-];
-async function many(user) {
-  await lesson(user, 0);
-  await battle(user, MANY);
-}
+const {
+  db,
+  h,
+  mode,
+  rpc,
+  n,
+  learner,
+  grantPlus,
+  home,
+  start,
+  finish,
+  nextDay,
+  used,
+  diagnosticAnswers,
+  lesson,
+  battle,
+  S,
+  MANY,
+  many,
+} = await coachWorld(['20270420120000_coach_results.sql', FILE, MOMENTS]);
 
 test('apagado: no hay plan, y no se escribe nada', async () => {
   const user = await learner();
@@ -602,11 +471,16 @@ test('un error bloqueado de Ranked no muestra sus palabras ni da tema', async ()
   await battle(user, MANY, { access: null });
   const view = await home(user);
   assert.equal(view.counts.to_train, 8);
-  assert.ok(view.plan.days.every((d) => d.title === null));
+  // Sólo puede dar tema el primero de la partida, que es el que se ofrece arreglar gratis.
+  assert.ok(new Set(view.plan.days.map((d) => d.topic_key).filter(Boolean)).size <= 1);
   const list = await as(db, 'authenticated', user, () => h.call('coach_errors', []));
   assert.equal(list.items.length, 8);
-  for (const i of list.items) {
-    assert.equal(i.locked, true);
+  const open = list.items.filter((i) => !i.locked);
+  assert.deepEqual(
+    open.map((i) => i.expected),
+    ['He is a doctor'],
+  );
+  for (const i of list.items.filter((x) => x.locked)) {
     assert.equal(i.opponent, 'Lucía');
     assert.equal(i.given ?? i.expected ?? i.prompt ?? i.topic, null);
     assert.ok(!JSON.stringify(i).includes('s1'));
@@ -651,13 +525,15 @@ test('vuelta atrás y otra vez adelante: las gratis gastadas y los resultados qu
   await many(user);
   const s = await start(user);
   await finish(user, s);
-  await db.exec(DOWN);
+  await db.exec(readRollback(MOMENTS));
+  await db.exec(readRollback(FILE));
   assert.equal(await used(user), 1);
   assert.ok(
     (await h.all('select 1 from public.coach_item_results where user_id = $1', [user])).length > 0,
   );
   await as(db, 'authenticated', user, () => h.call('get_coach_status', []));
-  await db.exec(read(FILE));
+  await db.exec(readMigration(FILE));
+  await db.exec(readMigration(MOMENTS));
   await mode('on');
   // Los números se rearman solos con los resultados guardados.
   assert.ok((await home(user)).counts.got_it > 0);

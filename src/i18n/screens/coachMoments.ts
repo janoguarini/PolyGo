@@ -1,0 +1,165 @@
+import { defineStrings } from '..';
+
+/** El Coach fuera de su pestaña: al terminar una Ranked, en Aprender, en una lección, la palabra y el aviso. */
+export const coachMomentsStrings = defineStrings({
+  es: {
+    fixTitle: 'Se te escapó una',
+    fixPut: (given: string) => `Pusiste «${given}»`,
+    fixCta: 'Arreglarla ahora',
+    fixed: 'Arreglada',
+    fixedNext: 'Mañana vemos si se quedó',
+    seeWeek: 'Ver mi semana',
+    notNow: 'Ahora no',
+    fixError: 'No pudimos abrirla. Revisa tu conexión.',
+    learnTitle: (min: number) => `Hoy con tu Coach, ${min} min`,
+    learnDone: 'Listo por hoy',
+    learnLocked: 'Tu plan te espera donde quedó',
+    lessonTitle: (n: number) =>
+      n === 1 ? 'Ya tienes 1 error para entrenar' : `Ya tienes ${n} errores para entrenar`,
+    lessonBody: 'Tu Coach te armó un plan de la semana con ellos.',
+    lessonCta: 'Ver mi plan',
+    word: 'Palabra del día',
+    wordChose: (rival: string | null, given: string) =>
+      `${rival ? `Contra ${rival}` : 'En una Ranked'} elegiste «${given}»`,
+    wordMissed: (rival: string | null) =>
+      rival ? `Se te escapó contra ${rival}` : 'Se te escapó en una Ranked',
+    wordLesson: (title: string | null, given: string | null) =>
+      given
+        ? `En una lección pusiste «${given}»`
+        : title
+          ? `Se te escapó en «${title}»`
+          : 'Se te escapó en una lección',
+    wordNew: 'Palabra nueva para ti',
+    pin: 'Ponla en tu pantalla',
+    pushTitle: '¿Todavía te sale?',
+    pushBody: (text: string) => `Ayer arreglaste «${text}». Compruébalo en 5 minutos.`,
+  },
+  en: {
+    fixTitle: 'One got away',
+    fixPut: (given: string) => `You put “${given}”`,
+    fixCta: 'Fix it now',
+    fixed: 'Fixed',
+    fixedNext: 'Tomorrow we’ll see if it stuck',
+    seeWeek: 'See my week',
+    notNow: 'Not now',
+    fixError: 'We couldn’t open it. Check your connection.',
+    learnTitle: (min: number) => `Today with your Coach, ${min} min`,
+    learnDone: 'Done for today',
+    learnLocked: 'Your plan is waiting where you left it',
+    lessonTitle: (n: number) =>
+      n === 1 ? 'You have 1 mistake to train' : `You have ${n} mistakes to train`,
+    lessonBody: 'Your Coach built you a week’s plan with them.',
+    lessonCta: 'See my plan',
+    word: 'Word of the day',
+    wordChose: (rival: string | null, given: string) =>
+      `${rival ? `Against ${rival}` : 'In a Ranked match'} you chose “${given}”`,
+    wordMissed: (rival: string | null) =>
+      rival ? `It got away against ${rival}` : 'It got away in a Ranked match',
+    wordLesson: (title: string | null, given: string | null) =>
+      given
+        ? `In a lesson you put “${given}”`
+        : title
+          ? `It got away in “${title}”`
+          : 'It got away in a lesson',
+    wordNew: 'A new word for you',
+    pin: 'Put it on your screen',
+    pushTitle: 'Do you still get it?',
+    pushBody: (text: string) => `Yesterday you fixed “${text}”. Check it in 5 minutes.`,
+  },
+  'pt-BR': {
+    fixTitle: 'Uma escapou',
+    fixPut: (given: string) => `Você colocou «${given}»`,
+    fixCta: 'Corrigir agora',
+    fixed: 'Corrigida',
+    fixedNext: 'Amanhã vemos se ficou',
+    seeWeek: 'Ver minha semana',
+    notNow: 'Agora não',
+    fixError: 'Não conseguimos abrir. Verifique sua conexão.',
+    learnTitle: (min: number) => `Hoje com seu Coach, ${min} min`,
+    learnDone: 'Pronto por hoje',
+    learnLocked: 'Seu plano espera você onde parou',
+    lessonTitle: (n: number) =>
+      n === 1 ? 'Você já tem 1 erro para treinar' : `Você já tem ${n} erros para treinar`,
+    lessonBody: 'Seu Coach montou um plano da semana com eles.',
+    lessonCta: 'Ver meu plano',
+    word: 'Palavra do dia',
+    wordChose: (rival: string | null, given: string) =>
+      `${rival ? `Contra ${rival}` : 'Em uma Ranked'} você escolheu «${given}»`,
+    wordMissed: (rival: string | null) =>
+      rival ? `Escapou contra ${rival}` : 'Escapou em uma Ranked',
+    wordLesson: (title: string | null, given: string | null) =>
+      given
+        ? `Em uma lição você colocou «${given}»`
+        : title
+          ? `Escapou em «${title}»`
+          : 'Escapou em uma lição',
+    wordNew: 'Palavra nova para você',
+    pin: 'Coloque na sua tela',
+    pushTitle: 'Você ainda acerta?',
+    pushBody: (text: string) => `Ontem você corrigiu «${text}». Confira em 5 minutos.`,
+  },
+  it: {
+    fixTitle: 'Una ti è sfuggita',
+    fixPut: (given: string) => `Hai messo «${given}»`,
+    fixCta: 'Correggila ora',
+    fixed: 'Corretta',
+    fixedNext: 'Domani vediamo se è rimasta',
+    seeWeek: 'Vedi la mia settimana',
+    notNow: 'Non ora',
+    fixError: 'Non siamo riusciti ad aprirla. Controlla la connessione.',
+    learnTitle: (min: number) => `Oggi con il tuo Coach, ${min} min`,
+    learnDone: 'Fatto per oggi',
+    learnLocked: 'Il tuo piano ti aspetta dove l’hai lasciato',
+    lessonTitle: (n: number) =>
+      n === 1 ? 'Hai già 1 errore da allenare' : `Hai già ${n} errori da allenare`,
+    lessonBody: 'Il tuo Coach ti ha preparato un piano della settimana.',
+    lessonCta: 'Vedi il mio piano',
+    word: 'Parola del giorno',
+    wordChose: (rival: string | null, given: string) =>
+      `${rival ? `Contro ${rival}` : 'In una Ranked'} hai scelto «${given}»`,
+    wordMissed: (rival: string | null) =>
+      rival ? `Ti è sfuggita contro ${rival}` : 'Ti è sfuggita in una Ranked',
+    wordLesson: (title: string | null, given: string | null) =>
+      given
+        ? `In una lezione hai messo «${given}»`
+        : title
+          ? `Ti è sfuggita in «${title}»`
+          : 'Ti è sfuggita in una lezione',
+    wordNew: 'Parola nuova per te',
+    pin: 'Mettila sul tuo schermo',
+    pushTitle: 'Ti riesce ancora?',
+    pushBody: (text: string) => `Ieri hai corretto «${text}». Verificalo in 5 minuti.`,
+  },
+  fr: {
+    fixTitle: 'Une t’a échappé',
+    fixPut: (given: string) => `Tu as mis « ${given} »`,
+    fixCta: 'La corriger maintenant',
+    fixed: 'Corrigée',
+    fixedNext: 'Demain, on verra si c’est resté',
+    seeWeek: 'Voir ma semaine',
+    notNow: 'Pas maintenant',
+    fixError: 'Impossible de l’ouvrir. Vérifie ta connexion.',
+    learnTitle: (min: number) => `Aujourd’hui avec ton Coach, ${min} min`,
+    learnDone: 'C’est fait pour aujourd’hui',
+    learnLocked: 'Ton plan t’attend là où tu l’as laissé',
+    lessonTitle: (n: number) =>
+      n === 1 ? 'Tu as déjà 1 erreur à travailler' : `Tu as déjà ${n} erreurs à travailler`,
+    lessonBody: 'Ton Coach t’a préparé un plan de la semaine avec elles.',
+    lessonCta: 'Voir mon plan',
+    word: 'Mot du jour',
+    wordChose: (rival: string | null, given: string) =>
+      `${rival ? `Contre ${rival}` : 'Dans une Ranked'}, tu as choisi « ${given} »`,
+    wordMissed: (rival: string | null) =>
+      rival ? `Il t’a échappé contre ${rival}` : 'Il t’a échappé dans une Ranked',
+    wordLesson: (title: string | null, given: string | null) =>
+      given
+        ? `Dans une leçon, tu as mis « ${given} »`
+        : title
+          ? `Il t’a échappé dans « ${title} »`
+          : 'Il t’a échappé dans une leçon',
+    wordNew: 'Un mot nouveau pour toi',
+    pin: 'Mets-le sur ton écran',
+    pushTitle: 'Tu y arrives encore ?',
+    pushBody: (text: string) => `Hier, tu as corrigé « ${text} ». Vérifie-le en 5 minutes.`,
+  },
+});

@@ -219,6 +219,11 @@ function RootNavigator() {
             name="coach-day"
             options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
           />
+          {/* Arreglar un error al terminar una Ranked. */}
+          <Stack.Screen
+            name="coach-fix"
+            options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
+          />
           {/* Finales de ejemplo (panel interno): sólo development y preview. */}
           <Stack.Screen name="coach-preview" options={{ animation: 'fade' }} />
           <Stack.Screen name="coach-topic" options={{ animation: 'slide_from_right' }} />

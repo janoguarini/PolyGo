@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { getRank, isPlaced } from '@shared/ranking';
 
+import { useCoachOn } from '@/features/coach/plan/api';
 import { useCurriculum, useStudyLanguage, useWordOfTheDay } from '@/features/learning/hooks';
 import { useDailyMissions } from '@/features/missions/api';
 import { useMyProfile } from '@/features/profile/hooks';
@@ -28,6 +29,7 @@ export function useSmartInput(
   const rating = useMyProfile().data?.rating;
   const curriculum = useCurriculum().data;
   const wordOfDay = useWordOfTheDay().data;
+  const coachItem = useCoachOn()?.push_item ?? null;
   const study = useStudyLanguage();
   const languageName = useLanguageName();
   const ui = useInterfaceLanguage();
@@ -72,6 +74,7 @@ export function useSmartInput(
             : null,
         nextLesson: lesson?.title ?? null,
         wordOfDay: wordOfDay?.text ?? null,
+        coachItem,
         language: { name, flag },
       },
       practiceTimes,
@@ -84,6 +87,7 @@ export function useSmartInput(
     rating,
     curriculum,
     wordOfDay,
+    coachItem,
     name,
     flag,
     practiceTimes,

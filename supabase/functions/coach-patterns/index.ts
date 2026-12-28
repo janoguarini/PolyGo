@@ -21,6 +21,9 @@
 //   POST {action: 'home', time_zone}  → la pestaña Coach (shared/coachPlanService.ts).
 //   POST {action: 'start', kind: 'plan', session_id, day, time_zone, level?, diagnostic?}
 //     → el día del plan. Gasta una gratis al entregarlo, una sola vez por día del plan.
+//   POST {action: 'start', kind: 'fix', session_id, battle_id}
+//     → un error de esa partida para arreglarlo ahí mismo, siempre gratis (shared/coachFix.ts).
+//       {phase: 'none'} si no hay nada para ofrecer.
 //
 // Separada de learning-session a propósito: si algo falla acá, sólo se ve afectado el Coach; las
 // lecciones y los repasos no pasan por esta función.
@@ -36,6 +39,7 @@ import {
   loadCoachPatterns,
   startCoachSession,
   startPlanDay,
+  startRankedFix,
   weekReview,
 } from './patterns.generated.js';
 
@@ -150,11 +154,12 @@ Deno.serve(async (req: Request) => {
 
     // Empezar una sesión armada por el servidor.
     if (body?.action === 'start') {
-      const { session_id: sessionId, kind, level, diagnostic, day } = body;
+      const { session_id: sessionId, kind, level, diagnostic, day, battle_id: battleId } = body;
       if (
         typeof sessionId !== 'string' ||
         !UUID.test(sessionId) ||
-        (kind !== 'patterns' && kind !== 'ranked' && kind !== 'plan') ||
+        !['patterns', 'ranked', 'plan', 'fix'].includes(kind as string) ||
+        (kind === 'fix' && !(typeof battleId === 'string' && UUID.test(battleId))) ||
         (kind === 'plan' && !(Number.isInteger(day) && Number(day) >= 1 && Number(day) <= 7)) ||
         !(
           level === undefined ||
@@ -175,8 +180,16 @@ Deno.serve(async (req: Request) => {
           };
           return json(await startPlanDay(db, userId, request));
         }
+        if (kind === 'fix') {
+          return json(await startRankedFix(db, userId, { sessionId, battleId: String(battleId) }));
+        }
         await assertFreeSession(db, userId);
-        const request = { sessionId, kind, level: level ?? null, diagnostic };
+        const request = {
+          sessionId,
+          kind: kind as 'patterns' | 'ranked',
+          level: level ?? null,
+          diagnostic,
+        };
         return json(
           await startCoachSession(db, userId, request, () => loadCoachPatterns(db, userId)),
         );

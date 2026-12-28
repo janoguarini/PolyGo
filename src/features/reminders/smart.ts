@@ -62,6 +62,8 @@ export interface SmartContext {
   /** Título de la próxima lección. */
   nextLesson: string | null;
   wordOfDay: string | null;
+  /** La última frase que le salió con su Coach y qué día (YYYY-MM-DD). Nula con su interruptor apagado. */
+  coachItem?: { text: string; on: string } | null;
   /** Idioma que estudia: nombre (en minúscula, para el texto) y bandera. */
   language: { name: string; flag: string };
 }

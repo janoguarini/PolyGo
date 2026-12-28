@@ -2,7 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Check, ChevronRight, Crown, Lock, Plus } from 'lucide-react-native';
 import { useState } from 'react';
-import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import {
@@ -212,14 +212,17 @@ function PreviewCaption({
 }
 
 /** Sin Plus: una sola línea que cuenta el diferencial y lleva a Plus. */
-function PlusPitch() {
+function PlusPitch({ onOpen }: { onOpen?: () => void }) {
   const styles = useStyles();
   const t = useStrings(widgetStrings);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t.plusPitch}
-      onPress={() => router.push(plusHref('widgets'))}
+      onPress={() => {
+        onOpen?.();
+        router.push(plusHref('widgets'));
+      }}
       style={({ pressed }) => [styles.pitch, pressed && styles.pressed]}
     >
       <View style={styles.pitchIcon}>
@@ -272,10 +275,22 @@ function ContentChips() {
   );
 }
 
-/** Guía corta: en iOS, dos bloques (Racha en inicio, Palabra en bloqueo); en Android, uno. */
-function GuideSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+/**
+ * Guía corta: en iOS, dos bloques (Racha en inicio, Palabra en bloqueo); en Android, uno. `full`
+ * (pestaña Coach): además cómo se ve cada uno y, con Plus, qué palabras muestra.
+ */
+export function GuideSheet({
+  visible,
+  onClose,
+  full = false,
+}: {
+  visible: boolean;
+  onClose: () => void;
+  full?: boolean;
+}) {
   const styles = useStyles();
   const t = useStrings(widgetStrings);
+  const plus = usePlus() === true;
   const blocks = WORD_ON_LOCK_SCREEN
     ? [
         { title: `${t.streakName} · ${t.placeHome}`, steps: t.guide.ios.streak },
@@ -286,26 +301,40 @@ function GuideSheet({ visible, onClose }: { visible: boolean; onClose: () => voi
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose}>
         <Pressable style={styles.sheet} onPress={() => undefined}>
-          <Text variant="heading" color="textStrong" accessibilityRole="header">
-            {t.guideTitle}
-          </Text>
-          {blocks.map((block) => (
-            <View key={block.title} style={styles.guideBlock}>
-              <Text variant="caption" color="primary" style={styles.bold}>
-                {block.title}
+          <ScrollView style={styles.sheetScroll} contentContainerStyle={styles.sheetContent}>
+            <Text variant="heading" color="textStrong" accessibilityRole="header">
+              {t.guideTitle}
+            </Text>
+            {full ? (
+              <View style={styles.previews}>
+                <WordPreview plus={plus} />
+                <StreakPreview />
+              </View>
+            ) : null}
+            {full && !widgetsSupported ? (
+              <Text variant="caption" color="streak" align="center" style={styles.bold}>
+                {t.unavailable}
               </Text>
-              {block.steps.map((step, i) => (
-                <View key={i} style={styles.step}>
-                  <View style={styles.stepNumber}>
-                    <Text style={styles.stepNumberText}>{i + 1}</Text>
+            ) : null}
+            {blocks.map((block) => (
+              <View key={block.title} style={styles.guideBlock}>
+                <Text variant="caption" color="primary" style={styles.bold}>
+                  {block.title}
+                </Text>
+                {block.steps.map((step, i) => (
+                  <View key={i} style={styles.step}>
+                    <View style={styles.stepNumber}>
+                      <Text style={styles.stepNumberText}>{i + 1}</Text>
+                    </View>
+                    <Text color="textStrong" style={styles.stepText}>
+                      {step}
+                    </Text>
                   </View>
-                  <Text color="textStrong" style={styles.stepText}>
-                    {step}
-                  </Text>
-                </View>
-              ))}
-            </View>
-          ))}
+                ))}
+              </View>
+            ))}
+            {full ? plus ? <ContentChips /> : <PlusPitch onOpen={onClose} /> : null}
+          </ScrollView>
           <Button label={t.guideDone} onPress={onClose} />
         </Pressable>
       </Pressable>
@@ -437,6 +466,7 @@ const useStyles = themedStyles(() =>
     // Guía
     backdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.6)' },
     sheet: {
+      maxHeight: '90%',
       gap: spacing.md,
       padding: spacing.xl,
       paddingBottom: spacing.xl * 1.5,
@@ -446,6 +476,8 @@ const useStyles = themedStyles(() =>
       borderWidth: 1,
       borderColor: colors.brandBorder,
     },
+    sheetScroll: { flexShrink: 1 },
+    sheetContent: { gap: spacing.md },
     guideBlock: { gap: spacing.sm },
     step: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     stepNumber: {

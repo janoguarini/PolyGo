@@ -20,6 +20,7 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import { FixCard } from '@/features/coach/plan/FixCard';
 import { TierBadge } from '@/features/profile/components/AchievementBadge';
 import { useRankLabels } from '@/features/ranked/strings';
 import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
@@ -145,6 +146,9 @@ export function BattleResult({
       )}
 
       {reward}
+
+      {/* Un error de esta partida para arreglar ahora (gratis; sólo con el Coach nuevo encendido). */}
+      {result.mistakeCount ? <FixCard battleId={result.battleId} /> : null}
 
       {result.mistakeCount ? (
         // Con errores: el marcador y «Analiza tus N errores» (la puerta a Plus) en una sola tarjeta.

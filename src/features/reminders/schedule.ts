@@ -1,11 +1,13 @@
 import { daysLabel } from '@/features/learning/streak';
 import { getStrings } from '@/i18n';
+import { coachMomentsStrings } from '@/i18n/screens/coachMoments';
 
 import {
   goldenHour,
   pickSmartMessage,
   smartSendTime,
   type SmartContext,
+  type SmartMessage,
   type SmartType,
 } from './smart';
 import { reminderStrings } from './strings';
@@ -138,6 +140,26 @@ const dayIndex = (now: Date, date: Date) =>
   );
 
 /**
+ * «¿Todavía te sale?»: al día siguiente de arreglar una frase, en lugar del aviso inteligente de ese día
+ * (no suma otro). Nunca le gana al de la racha.
+ */
+function coachItemMessage(ctx: SmartContext, date: Date, picked: SmartMessage) {
+  const item = ctx.coachItem;
+  if (!item || picked.type === 'streak') return null;
+  const [y, m, d] = item.on.split('-').map(Number);
+  const next = new Date(y!, m! - 1, d! + 1);
+  if (next.toDateString() !== date.toDateString()) return null;
+  const t = getStrings(coachMomentsStrings);
+  return {
+    type: 'coach_item',
+    variant: 'a',
+    title: t.pushTitle,
+    body: t.pushBody(item.text),
+    route: '/practice',
+  };
+}
+
+/**
  * El plan completo de los próximos días, con un máximo de {@link MAX_PER_DAY} por día:
  * - el recordatorio a la hora que elegiste (`daily`);
  * - el push inteligente a tu horario de oro (`smart`), con el mensaje más fuerte del día;
@@ -180,8 +202,9 @@ export function planNotifications(
         at.minute,
       );
       if (date.getTime() <= now.getTime()) continue;
-      const msg = pickSmartMessage({ ctx: smart.ctx, day: k, date, priority: smart.priority });
-      if (!msg) continue;
+      const picked = pickSmartMessage({ ctx: smart.ctx, day: k, date, priority: smart.priority });
+      if (!picked) continue;
+      const msg = coachItemMessage(smart.ctx, date, picked) ?? picked;
       plan.push({
         date,
         title: msg.title,

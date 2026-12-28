@@ -9,6 +9,7 @@ import { getInterfaceLanguage, getStrings } from '@/i18n';
 import {
   WIDGET_LINKS,
   buildQuiz,
+  buildWeekTimeline,
   buildWordTimeline,
   planHourlyTimeline,
   withExamplePinyin,
@@ -65,6 +66,8 @@ export interface WidgetSyncInput {
   myWords: readonly WordProgressEntry[];
   pool: readonly WordRow[];
   wordOfDay: WordRow | null;
+  /** Las palabras de los próximos días (Coach nuevo); con una sola o ninguna, la agenda de siempre. */
+  week?: readonly { day: string; word: WordRow }[];
   /** Fecha local (YYYY-MM-DD): la ronda de preguntas cambia una vez por día. */
   localDate: string;
   now?: Date;
@@ -124,7 +127,8 @@ export function syncWidgets(input: WidgetSyncInput): boolean {
     timeline = planned.timeline;
     input.onHourlyPlan?.(planned.plan);
   } else {
-    timeline = buildWordTimeline(ranked, now, input.cadence ?? 'daily');
+    const week = input.week && input.week.length > 1 ? buildWeekTimeline(input.week, now) : null;
+    timeline = week ?? buildWordTimeline(ranked, now, input.cadence ?? 'daily');
   }
   timeline = withExamplePinyin(timeline, input.pool);
   if (Platform.OS === 'ios') {

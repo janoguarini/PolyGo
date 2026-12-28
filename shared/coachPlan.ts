@@ -666,7 +666,7 @@ export function buildPlanDay(
   );
   const fill = ctx.words.map((w) => ({ text: w.text, translation: w.translation }));
   const rankedById = new Map(
-    rankedExercises(fresh.map(asMistake), seed, text, fresh.length, fill).map((b) => [
+    rankedExercises(fresh.map(asMistake), seed, text, fresh.length, fill, true).map((b) => [
       b.mistakeId,
       b.exercise,
     ]),
@@ -756,7 +756,8 @@ export function buildPlanDay(
       .sort((a, b) => a.state - b.state || byRecent(a, b));
 
   // 1. Lo de antes.
-  if (dayNumber > 1 || plan.week > 1) for (const item of reviewItems(ctx)) pushItem(item, true);
+  // También el día 1, si ayer arregló algo al terminar una Ranked: se le prometió que volvía.
+  for (const item of reviewItems(ctx)) pushItem(item, true);
   const reviewed = exercises.length;
 
   // 2. Lo del día.

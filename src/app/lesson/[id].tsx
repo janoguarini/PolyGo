@@ -8,6 +8,7 @@ import { withPacedAd } from '@/features/ads';
 import { AdActivityRecorder } from '@/features/ads/AdActivity';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useAffordableNotice } from '@/features/cosmetics/affordable';
+import { LessonCoachNotice } from '@/features/coach/plan/LessonCoachNotice';
 import { AffordableNotice } from '@/features/cosmetics/AffordableNotice';
 import type { AttemptInput, GradedAttemptInput, LearningSummary } from '@/features/learning/api';
 import { SessionPlayer } from '@/features/learning/components/SessionPlayer';
@@ -283,7 +284,11 @@ function LessonScreen() {
             predictedGain={predictedGain}
           />
         }
-        notice={affordable ? <AffordableNotice item={affordable} /> : null}
+        notice={
+          <LessonCoachNotice saved={submit.isSuccess}>
+            {affordable ? <AffordableNotice item={affordable} /> : null}
+          </LessonCoachNotice>
+        }
         polys={finished.polys}
         primaryXp={xpBefore ? nextGain : undefined}
         primaryLabel={hasNext ? t.nextLesson : t.backToPath}

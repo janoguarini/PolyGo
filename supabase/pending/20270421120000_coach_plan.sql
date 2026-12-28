@@ -298,8 +298,8 @@ as $$
    group by k.topic_key
 $$;
 
--- ¿Puede ver el texto de un error de Ranked sin pagar? Misma regla que ranked_mistakes_trace, y también
--- si ya lo practicó o lo arregló al terminar la partida.
+-- ¿Puede ver el texto de un error de Ranked sin pagar? Lo que ya vio en un análisis completo, lo que ya
+-- practicó, y siempre el primero de cada partida: es el que se le ofrece arreglar gratis al terminarla.
 create or replace function public.coach_item_visible(p_user uuid, p_plus boolean, i public.coach_items)
 returns boolean
 language sql
@@ -312,12 +312,9 @@ as $$
                 where r.user_id = p_user and r.target_language = i.target_language
                   and r.source_language = i.source_language and r.item_key = i.item_key)
     or exists (select 1 from public.battle_analyses a
-                where a.user_id = p_user and a.battle_id = i.battle_id
-                  and (a.access in ('plus', 'free')
-                       or (a.access = 'partial' and i.item_key = (
-                             select m.kind || ':' || m.item_id from public.battle_mistakes m
-                              where m.user_id = p_user and m.battle_id = i.battle_id
-                              order by m.id limit 1))))
+                where a.user_id = p_user and a.battle_id = i.battle_id and a.access in ('plus', 'free'))
+    or i.item_key = (select m.kind || ':' || m.item_id from public.battle_mistakes m
+                      where m.user_id = p_user and m.battle_id = i.battle_id order by m.id limit 1)
 $$;
 
 -- Un error listo para mostrar. Bloqueado: ni sus palabras ni su tema, sólo contra quién fue.

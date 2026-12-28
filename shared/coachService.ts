@@ -7,3 +7,4 @@ export {
   startPlanDay,
   weekReview,
 } from './coachPlanService';
+export { startRankedFix } from './coachFix';

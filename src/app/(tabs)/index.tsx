@@ -29,6 +29,7 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import { LearnCoachCard } from '@/features/coach/plan/LearnCoachCard';
 import { LearnHero } from '@/features/learning/components/LearnHero';
 import { LessonPath, type PathViewport } from '@/features/learning/components/LessonPath';
 import { PathScenery } from '@/features/learning/components/PathScenery';
@@ -281,6 +282,11 @@ export default function HomeScreen() {
           <ChevronRight color={colors.info} size={20} />
         </Pressable>
       ) : null}
+      {/* Fija arriba del camino: la pantalla abre centrada en tu lección y, si scrolleara, no se vería. */}
+      <LearnCoachCard
+        lessonsDone={summary.data?.lessons_completed ?? 0}
+        slim={atRisk || outOfEnergy || claimable || Boolean(streakRepair.data)}
+      />
     </View>
   );
 

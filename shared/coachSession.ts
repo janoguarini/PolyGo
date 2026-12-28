@@ -407,6 +407,8 @@ export function rankedExercises(
   max: number = RANKED_IN_SESSION,
   /** Palabras del curso para completar opciones sólo cuando sus errores no alcanzan para dos. */
   fill: readonly { text: string; translation: string }[] = [],
+  /** El plan y el arreglo: siempre 4 opciones. Con 2, acertar de casualidad contaría como «le salió». */
+  complete = false,
 ): { exercise: Exercise; mistakeId: number; badge: string }[] {
   const out: { exercise: Exercise; mistakeId: number; badge: string }[] = [];
   const seen = new Set<string>();
@@ -449,9 +451,12 @@ export function rankedExercises(
         if (options.length >= 4) break;
         if (other !== m && answerSide(other.kind) === side) add(other.expected);
       }
-      for (const w of options.length < 2 && side !== 'sentence' ? fill : []) {
-        if (options.length >= 3) break;
+      const short = options.length < (complete ? 4 : 2) && side !== 'sentence';
+      for (const w of !short ? [] : complete ? shuffled(fill, `${seed}:${id}:fill`) : fill) {
+        if (options.length >= (complete ? 4 : 3)) break;
         if (norm(w.text) === norm(m.prompt) || norm(w.translation) === norm(m.expected)) continue;
+        // «negación (is not, am not)» no es una opción creíble al lado de una palabra.
+        if (complete && /[(（]/.test(w.translation)) continue;
         add(side === 'target' ? w.text : w.translation);
       }
       if (options.length >= 2) {

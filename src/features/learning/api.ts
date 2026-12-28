@@ -414,7 +414,40 @@ export async function fetchActivityDays(
   };
 }
 
-export async function fetchWordOfTheDay(languageCode: string): Promise<WordRow | null> {
+export interface WordDay {
+  /** Fecha local (YYYY-MM-DD). */
+  day: string;
+  word: WordRow;
+  /** De dónde salió: algo que falló. Nulo: una palabra del curso. */
+  reason: {
+    origin: 'lesson' | 'ranked' | 'word';
+    opponent: string | null;
+    lesson: string | null;
+    given: string | null;
+  } | null;
+  /** Ya la vio en alguna sesión. */
+  seen: boolean;
+}
+
+/**
+ * La palabra de hoy y las de los 6 días que siguen: las mismas en la app, el widget y el aviso. Con el
+ * Coach nuevo apagado (o sin su función en la base), sólo la de hoy, la de siempre.
+ */
+export async function fetchWordWeek(languageCode: string): Promise<WordDay[]> {
+  const { data, error } = await requireSupabase().rpc(
+    'coach_word_week' as never,
+    { p_time_zone: userTimeZone() } as never,
+  );
+  // PGRST202: la función todavía no existe. Cualquier otro error se reintenta: caer a la de siempre
+  // mostraría una palabra distinta de la del widget.
+  if (error && error.code !== 'PGRST202') throw error;
+  const week = error ? null : (data as unknown as WordDay[] | null);
+  if (week) return week;
+  const word = await fetchWordOfTheDay(languageCode);
+  return word ? [{ day: localDateString(), word, reason: null, seen: true }] : [];
+}
+
+async function fetchWordOfTheDay(languageCode: string): Promise<WordRow | null> {
   const { data, error } = await requireSupabase()
     .rpc('word_of_the_day', { p_date: localDateString(), p_language: languageCode })
     .maybeSingle();

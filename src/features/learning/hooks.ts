@@ -14,7 +14,7 @@ import {
   fetchLessonProgress,
   fetchMyWords,
   fetchSeenWordIds,
-  fetchWordOfTheDay,
+  fetchWordWeek,
   fetchWordPool,
   localDateString,
   startLessonPresentation,
@@ -23,6 +23,7 @@ import {
   submitServerReview,
   type ReviewFocus,
   type ServerReviewAttempt,
+  type WordDay,
 } from './api';
 import { withStatusCached } from './curriculum';
 import { invalidateLearningProgress } from './invalidate';
@@ -50,8 +51,8 @@ export const learningKeys = {
   summary: (userId: string) => ['learning', 'summary', userId] as const,
   words: (userId: string, courseCode: string) => ['learning', 'words', userId, courseCode] as const,
   pool: (courseCode: string) => ['learning', 'pool', courseCode] as const,
-  wordOfDay: (date: string, courseCode: string) =>
-    ['learning', 'word-of-day', date, courseCode] as const,
+  wordWeek: (date: string, userId: string, courseCode: string) =>
+    ['learning', 'word-week', date, userId, courseCode] as const,
   mastery: (userId: string, courseCode: string) =>
     ['learning', 'mastery', userId, courseCode] as const,
   activity: (userId: string, from: string, to: string) =>
@@ -162,16 +163,28 @@ export function useActivityDays(from: string, to: string, enabled = true) {
   });
 }
 
-export function useWordOfTheDay() {
+function useWordWeekQuery<T>(select: (week: WordDay[]) => T) {
   const date = localDateString();
-  const { language, courseCode } = useIdentity();
+  const { userId, language, courseCode } = useIdentity();
   return useQuery({
-    queryKey: learningKeys.wordOfDay(date, courseCode ?? 'none'),
-    queryFn: () => fetchWordOfTheDay(language!),
-    enabled: Boolean(language),
+    queryKey: learningKeys.wordWeek(date, userId ?? 'anonymous', courseCode ?? 'none'),
+    queryFn: () => fetchWordWeek(language!),
+    enabled: Boolean(userId && language),
     staleTime: 60 * 60_000,
+    select,
   });
 }
+
+const allWeek = (week: WordDay[]) => week;
+const todayEntry = (week: WordDay[]) =>
+  week.find((d) => d.day === localDateString()) ?? week[0] ?? null;
+const todayWord = (week: WordDay[]) => todayEntry(week)?.word ?? null;
+
+/** La palabra de hoy y las que siguen (con el Coach apagado, sólo la de hoy). */
+export const useWordWeek = () => useWordWeekQuery(allWeek);
+/** La de hoy, con de dónde salió. */
+export const useWordDay = () => useWordWeekQuery(todayEntry);
+export const useWordOfTheDay = () => useWordWeekQuery(todayWord);
 
 export function useMyWords() {
   const { userId, language, courseCode } = useIdentity();

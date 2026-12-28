@@ -9967,7 +9967,7 @@ function patternExercises(p, index, seed, exclude, course, kit, text, extra = nu
   ];
 }
 var answerSide = (kind) => kind === "picture" ? "target" : kind === "sentence" ? "sentence" : "support";
-function rankedExercises(mistakes, seed, text, max = RANKED_IN_SESSION, fill = []) {
+function rankedExercises(mistakes, seed, text, max = RANKED_IN_SESSION, fill = [], complete = false) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   for (const m of mistakes) {
@@ -10006,9 +10006,11 @@ function rankedExercises(mistakes, seed, text, max = RANKED_IN_SESSION, fill = [
         if (options.length >= 4) break;
         if (other !== m && answerSide(other.kind) === side) add(other.expected);
       }
-      for (const w of options.length < 2 && side !== "sentence" ? fill : []) {
-        if (options.length >= 3) break;
+      const short = options.length < (complete ? 4 : 2) && side !== "sentence";
+      for (const w of !short ? [] : complete ? shuffled(fill, `${seed}:${id}:fill`) : fill) {
+        if (options.length >= (complete ? 4 : 3)) break;
         if (norm(w.text) === norm(m.prompt) || norm(w.translation) === norm(m.expected)) continue;
+        if (complete && /[(（]/.test(w.translation)) continue;
         add(side === "target" ? w.text : w.translation);
       }
       if (options.length >= 2) {
@@ -10745,7 +10747,7 @@ function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
   );
   const fill = ctx.words.map((w) => ({ text: w.text, translation: w.translation }));
   const rankedById = new Map(
-    rankedExercises(fresh.map(asMistake), seed, text, fresh.length, fill).map((b) => [
+    rankedExercises(fresh.map(asMistake), seed, text, fresh.length, fill, true).map((b) => [
       b.mistakeId,
       b.exercise
     ])
@@ -10823,7 +10825,7 @@ function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
   };
   const toTrain = ctx.items.filter((i) => i.state === 0 && i.failed_at).sort(byRecent);
   const ofTopic = (key) => ctx.items.filter((i) => i.topic_key === key && i.state < 2 && i.failed_at).sort((a, b) => a.state - b.state || byRecent(a, b));
-  if (dayNumber > 1 || plan.week > 1) for (const item of reviewItems(ctx)) pushItem(item, true);
+  for (const item of reviewItems(ctx)) pushItem(item, true);
   const reviewed = exercises.length;
   if (day.topic_key && day.topic) {
     pushItems(ofTopic(day.topic_key), day.kind === "check" ? 3 : 4);
@@ -10991,6 +10993,7 @@ async function syncPlan(db, userId, timeZone) {
 async function coachHome(db, userId, timeZone) {
   if (await db("coach_plan_enabled", { p_user: userId }) !== true) return { enabled: false };
   const ctx = await syncPlan(db, userId, timeZone);
+  const pushItem = await db("coach_push_item", { p_user: userId, p_tz: timeZone });
   const supported = hasPlan(ctx);
   const course = courseOf(ctx);
   const states = new Map(ctx.topics.map((t) => [t.key, t.state]));
@@ -11006,6 +11009,7 @@ async function coachHome(db, userId, timeZone) {
     started: ctx.started,
     counts: ctx.counts,
     today: planToday(ctx),
+    push_item: supported ? pushItem : null,
     plan: plan && supported ? {
       id: plan.id,
       week: plan.week,
@@ -11123,6 +11127,70 @@ async function weekReview(db, userId) {
   });
   return withTitles(review, courseOf(ctx));
 }
+
+// shared/coachFix.ts
+var ID = "fix-1";
+function buildFix(mistakes, fill, seed, source) {
+  const text = coachText(source);
+  const order = [
+    ...mistakes.filter((m2) => m2.kind === "sentence"),
+    ...mistakes.filter((m2) => m2.kind !== "sentence")
+  ];
+  const [built] = rankedExercises(order, seed, text, 1, fill, true);
+  const m = order.find((x) => x.id === built?.mistakeId);
+  if (!built || !m) return null;
+  const key = m.key ?? `${m.kind}:${m.item_id}`;
+  return {
+    phase: "fix",
+    exercises: [{ ...built.exercise, id: ID, position: 1 }],
+    items: {
+      [ID]: {
+        key,
+        unit: m.unit ?? key,
+        origin: "ranked",
+        word_ids: m.word_ids ?? [],
+        prompt: m.prompt,
+        given: m.given,
+        expected: m.expected,
+        battle_id: m.battle_id,
+        opponent: m.opponent,
+        failed_at: m.failed_at,
+        fails: m.fails ?? 1
+      }
+    },
+    topicOf: m.topic_key ? { [ID]: m.topic_key } : {},
+    topics: m.topic_key && m.topic ? { [m.topic_key]: m.topic } : {},
+    rankedOf: { [ID]: m.id }
+  };
+}
+async function startRankedFix(db, userId, request) {
+  const { sessionId, battleId } = request;
+  if (await db("coach_plan_enabled", { p_user: userId }) !== true) return { phase: "none" };
+  const found = await db("coach_course", { p_user: userId });
+  const course = Array.isArray(found) ? found[0] : found;
+  if (!PATTERN_COURSES.includes(courseKey(course))) return { phase: "none" };
+  await classifyPendingRanked(db, userId, course);
+  await db("coach_save_items", {
+    p_user: userId,
+    p_version: CLASSIFIER_VERSION,
+    p_last: 0,
+    p_items: []
+  });
+  const data = await db("coach_battle_fix", { p_user: userId, p_battle: battleId });
+  if ("session_id" in data) {
+    return data.payload ? { ...data.payload, session_id: data.session_id } : { phase: "none" };
+  }
+  const payload = buildFix(data.mistakes, data.fill, sessionId, course.source);
+  if (!payload) return { phase: "none" };
+  const saved = await db("coach_start_fix", {
+    p_user: userId,
+    p_session_id: sessionId,
+    p_battle: battleId,
+    p_payload: payload
+  });
+  if (!saved.payload) throw new CoachStartError("session_closed", 409);
+  return { ...saved.payload, session_id: saved.session_id };
+}
 export {
   CoachStartError,
   assertFreeSession,
@@ -11130,5 +11198,6 @@ export {
   loadCoachPatterns,
   startCoachSession,
   startPlanDay,
+  startRankedFix,
   weekReview
 };
