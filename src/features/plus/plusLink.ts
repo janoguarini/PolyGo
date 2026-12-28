@@ -9,6 +9,7 @@ export const PLUS_SOURCES = [
   'coach',
   'coach_session',
   'coach_result',
+  'coach_day',
   'ranked_analysis',
   'ranked_training',
   'review_topics',

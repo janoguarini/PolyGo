@@ -22,7 +22,7 @@ export class CoachPatternsError extends Error {
 
 const TIMEOUT_MS = 15_000;
 
-async function invokeCoachPatterns<T>(body: Record<string, unknown>): Promise<T> {
+export async function invokeCoachPatterns<T>(body: Record<string, unknown>): Promise<T> {
   const call = () =>
     requireSupabase().functions.invoke('coach-patterns', { body, timeout: TIMEOUT_MS });
   let { data, error } = await call();

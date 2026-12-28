@@ -18,6 +18,10 @@
 //     → arma la sesión acá, la cuenta y recién después la entrega (shared/coachStart.ts): sólo gasta una
 //       de prueba con 8 ejercicios o más, y reintentar devuelve la misma sesión.
 //
+//   POST {action: 'home', time_zone}  → la pestaña Coach (shared/coachPlanService.ts).
+//   POST {action: 'start', kind: 'plan', session_id, day, time_zone, level?, diagnostic?}
+//     → el día del plan. Gasta una gratis al entregarlo, una sola vez por día del plan.
+//
 // Separada de learning-session a propósito: si algo falla acá, sólo se ve afectado el Coach; las
 // lecciones y los repasos no pasan por esta función.
 //
@@ -26,11 +30,13 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 import {
-  buildCoachPatterns,
-  classificationRow,
-  CLASSIFIER_VERSION,
+  assertFreeSession,
+  coachHome,
   CoachStartError,
+  loadCoachPatterns,
   startCoachSession,
+  startPlanDay,
+  weekReview,
 } from './patterns.generated.js';
 
 const CORS = {
@@ -62,40 +68,14 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  */
 const PATTERN_SESSION_UNIT = 'coach-patterns';
 
-/** Cuántos errores pendientes se clasifican por llamada y cuántos recientes se resumen. */
-const PENDING_LIMIT = 300;
-const RECENT_LIMIT = 300;
-const TOP_PATTERNS = 5;
-
-/** Clasifica lo pendiente y arma los patrones del curso activo; null si no se pudieron leer. */
-async function loadPatterns(admin: ReturnType<typeof createClient>, userId: string) {
-  // 1–3. Clasificar lo pendiente. Si falla, se sigue con lo que ya estaba clasificado: el Coach
-  // muestra lo que puede, nunca un error por esto.
-  const pending = await admin.rpc('coach_pending_errors', {
-    p_user: userId,
-    p_version: CLASSIFIER_VERSION,
-    p_limit: PENDING_LIMIT,
-  });
-  if (pending.error) {
-    console.error('coach-patterns: coach_pending_errors:', pending.error.message);
-  } else if (Array.isArray(pending.data) && pending.data.length > 0) {
-    const rows = pending.data.map(classificationRow);
-    const saved = await admin.rpc('coach_save_classifications', { p_user: userId, p_rows: rows });
-    if (saved.error)
-      console.error('coach-patterns: coach_save_classifications:', saved.error.message);
-  }
-
-  // 4. Los patrones del curso activo.
-  const recent = await admin.rpc('coach_recent_classifications', {
-    p_user: userId,
-    p_limit: RECENT_LIMIT,
-  });
-  if (recent.error) {
-    console.error('coach-patterns: coach_recent_classifications:', recent.error.message);
-    return null;
-  }
-  return buildCoachPatterns(recent.data, TOP_PATTERNS);
-}
+/** Errores de la base que la app reconoce por su código. */
+const KNOWN: Record<string, number> = {
+  coach_trial_exhausted: 403,
+  session_conflict: 409,
+  session_closed: 409,
+  plan_changed: 409,
+  plan_wait: 409,
+};
 
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
@@ -123,6 +103,12 @@ Deno.serve(async (req: Request) => {
   if (authError || !auth.user) return json({ error: 'unauthorized' }, 401);
   const userId = auth.user.id;
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+  const db = async (fn: string, args: Record<string, unknown>) => {
+    const { data, error } = await admin.rpc(fn, args);
+    if (error) throw new Error(error.message);
+    return data;
+  };
+  const timeZone = typeof body?.time_zone === 'string' ? body.time_zone.slice(0, 64) : null;
 
   try {
     // Empezar una sesión de patrones: la cuenta el servidor como cualquier sesión del Coach (Plus o
@@ -157,13 +143,19 @@ Deno.serve(async (req: Request) => {
       return json({ claimed: claimed.data === true, session_id: sessionId });
     }
 
+    // La pestaña Coach: el día de hoy, la semana y los números. Con el interruptor apagado,
+    // {enabled: false} y la app queda como antes.
+    if (body?.action === 'home') return json(await coachHome(db, userId, timeZone));
+    if (body?.action === 'week_review') return json({ review: await weekReview(db, userId) });
+
     // Empezar una sesión armada por el servidor.
     if (body?.action === 'start') {
-      const { session_id: sessionId, kind, level, diagnostic } = body;
+      const { session_id: sessionId, kind, level, diagnostic, day } = body;
       if (
         typeof sessionId !== 'string' ||
         !UUID.test(sessionId) ||
-        (kind !== 'patterns' && kind !== 'ranked') ||
+        (kind !== 'patterns' && kind !== 'ranked' && kind !== 'plan') ||
+        (kind === 'plan' && !(Number.isInteger(day) && Number(day) >= 1 && Number(day) <= 7)) ||
         !(
           level === undefined ||
           level === null ||
@@ -172,33 +164,32 @@ Deno.serve(async (req: Request) => {
       ) {
         return json({ error: 'invalid_request' }, 400);
       }
-      const db = async (fn: string, args: Record<string, unknown>) => {
-        const { data, error } = await admin.rpc(fn, args);
-        if (error) throw new Error(error.message);
-        return data;
-      };
-      const patterns = async () => {
-        const loaded = await loadPatterns(admin, userId);
-        if (!loaded) throw new Error('coach_recent_classifications');
-        return loaded;
-      };
       try {
+        if (kind === 'plan') {
+          const request = {
+            sessionId,
+            day: Number(day),
+            timeZone,
+            level: level ?? null,
+            diagnostic,
+          };
+          return json(await startPlanDay(db, userId, request));
+        }
+        await assertFreeSession(db, userId);
         const request = { sessionId, kind, level: level ?? null, diagnostic };
-        return json(await startCoachSession(db, userId, request, patterns));
+        return json(
+          await startCoachSession(db, userId, request, () => loadCoachPatterns(db, userId)),
+        );
       } catch (e) {
         if (e instanceof CoachStartError) return json({ error: e.code }, e.status);
         const code = e instanceof Error ? e.message : String(e);
-        if (code === 'coach_trial_exhausted') return json({ error: code }, 403);
-        if (code === 'session_conflict' || code === 'session_closed') {
-          return json({ error: code }, 409);
-        }
+        if (KNOWN[code]) return json({ error: code }, KNOWN[code]);
         console.error('coach-patterns: start:', code);
         return json({ error: 'server_error' }, 500);
       }
     }
 
-    const loaded = await loadPatterns(admin, userId);
-    return loaded ? json(loaded) : json({ error: 'server_error' }, 500);
+    return json(await loadCoachPatterns(db, userId));
   } catch (err) {
     console.error('coach-patterns:', err instanceof Error ? err.message : err);
     return json({ error: 'server_error' }, 500);

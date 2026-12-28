@@ -122,6 +122,8 @@ interface Props {
   newWordHints?: ReadonlySet<string>;
   /** Festejo del zorro (con «¡wujuu!») cada N respuestas correctas. Sólo lecciones. */
   cheerEvery?: number;
+  /** Título del acierto en la repetición de un error (el Coach: «Ahora sí»). */
+  retryPraise?: string;
 }
 
 export function SessionPlayer({
@@ -140,6 +142,7 @@ export function SessionPlayer({
   badges,
   newWordHints,
   cheerEvery,
+  retryPraise,
 }: Props) {
   const styles = useStyles();
   // Con el teclado abierto (respuestas escritas) los espacios se achican: «Comprobar» queda a la
@@ -511,6 +514,7 @@ export function SessionPlayer({
                 word={word}
                 answer={state.lastAnswer}
                 onContinue={() => dispatch({ type: 'continue' })}
+                praise={attemptNumber > 1 ? retryPraise : undefined}
               />
             </View>
           ) : (

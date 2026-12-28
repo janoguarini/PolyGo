@@ -21,7 +21,14 @@
  */
 import { checkAnswer, TEXT_RULES, verdictForText, type AnswerVerdict } from './answers';
 import type { CoachPattern } from './coachPatterns';
-import { coachKit, type Build, type CoachCourse, type CoachKit, type Duel } from './coachKits';
+import {
+  coachKit,
+  type Build,
+  type CoachCourse,
+  type CoachKit,
+  type DrillSet,
+  type Duel,
+} from './coachKits';
 import { coachText, type CoachText } from './coachText';
 import type { Exercise, UserAnswer } from './exercises';
 import { HAN } from './languages';
@@ -83,11 +90,11 @@ function shortLabel(p: CoachPattern, kit: CoachKit | null, text: CoachText): str
 }
 
 /** Mezcla determinista. */
-function shuffled<T>(items: readonly T[], seed: string): T[] {
+export function shuffled<T>(items: readonly T[], seed: string): T[] {
   return shuffleOrderV1(items.length, seed).map((i) => items[i]!);
 }
 
-const norm = (s: string) =>
+export const norm = (s: string) =>
   s
     .toLowerCase()
     .replace(/[.,!?¿¡;:]/g, '')
@@ -113,7 +120,7 @@ function base(
   };
 }
 
-type Built = { exercise: Exercise; kind: BadgeKind; badge?: string };
+export type Built = { exercise: Exercise; kind: BadgeKind; badge?: string };
 
 /** Recorta un texto para la etiqueta («🎯 Antes: mi name is ama»). */
 const clip = (s: string, max = 32) => (s.length > max ? `${s.slice(0, max - 1)}…` : s);
@@ -351,7 +358,7 @@ function personalExercises(p: CoachPattern, id: string, seed: string, text: Coac
 }
 
 /** Todo lo que se puede practicar de un patrón, en el orden en que conviene. */
-function candidates(
+export function patternExercises(
   p: CoachPattern,
   index: number,
   seed: string,
@@ -359,11 +366,13 @@ function candidates(
   course: CoachCourse,
   kit: CoachKit | null,
   text: CoachText,
+  /** Frases para un tema sin banco propio (coachPairs.ts). */
+  extra: DrillSet | null = null,
 ): Built[] {
   const id = `coach-${index}`;
   const fix = fixExercise(p, id, course.target, text);
   const own = personalExercises(p, id, seed, text);
-  const bank = kit?.drills[p.pattern];
+  const bank = kit?.drills[p.pattern] ?? extra;
   const duels = shuffled(
     (bank?.duels ?? []).filter((x) => !exclude.has(norm(x.sentence))),
     `${seed}:${p.key}:duels`,
@@ -509,7 +518,10 @@ export function buildCoachSession(
   const size = Math.max(0, total0 - ranked.length);
   const exclude = new Set((options.exclude ?? []).map(norm));
   const pools = patterns
-    .map((p, i) => ({ pattern: p, items: candidates(p, i, seed, exclude, course, kit, text) }))
+    .map((p, i) => ({
+      pattern: p,
+      items: patternExercises(p, i, seed, exclude, course, kit, text),
+    }))
     .filter((x) => x.items.length > 0)
     .slice(0, MAX_PATTERNS);
 

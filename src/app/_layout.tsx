@@ -214,6 +214,15 @@ function RootNavigator() {
             name="coach-session"
             options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
           />
+          {/* El día del plan: igual, salir se confirma con la X. */}
+          <Stack.Screen
+            name="coach-day"
+            options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
+          />
+          {/* Finales de ejemplo (panel interno): sólo development y preview. */}
+          <Stack.Screen name="coach-preview" options={{ animation: 'fade' }} />
+          <Stack.Screen name="coach-topic" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="coach-errors" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen
             name="ranked-analysis/[battleId]"
             options={{ animation: 'slide_from_right' }}

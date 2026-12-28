@@ -25,6 +25,7 @@ import { signOut } from '@/features/auth/api';
 import { FormMessage } from '@/features/auth/FormMessage';
 import { BlockedUsersSection } from '@/features/blocks/BlockedUsersSection';
 import { useChangeInterfaceLanguage } from '@/features/courses/hooks';
+import { CoachDevPanel } from '@/features/coach/plan/CoachDevPanel';
 import { ExperimentsPanel } from '@/features/experiments/ExperimentsPanel';
 import { forceAllowed } from '@/features/experiments/force';
 import { useEnablePush, usePushPermission } from '@/features/friends/components/PushPromptCard';
@@ -198,6 +199,11 @@ export default function SettingsScreen() {
       {forceAllowed() ? (
         <Section title="Pruebas A/B">
           <ExperimentsPanel />
+        </Section>
+      ) : null}
+      {forceAllowed() ? (
+        <Section title="Coach (interno)">
+          <CoachDevPanel />
         </Section>
       ) : null}
 

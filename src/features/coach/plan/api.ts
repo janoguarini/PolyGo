@@ -1,0 +1,148 @@
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback } from 'react';
+
+import type { DiagnosticAnswer } from '@shared/coachDiagnostic';
+import type { CoachCounts, CoachState, PlanDayKind } from '@shared/coachPlan';
+import type { CoachHome, PlanStartResponse, WeekReview } from '@shared/coachPlanService';
+
+import { useAuth } from '@/features/auth/AuthProvider';
+import { userTimeZone } from '@/features/learning/api';
+import { requireSupabase } from '@/lib/supabase';
+
+import { invokeCoachPatterns } from '../patterns';
+import { useSimulatedHome } from './simulate';
+
+export type CoachHomeOn = Extract<CoachHome, { enabled: true }>;
+export type CoachDay = NonNullable<CoachHomeOn['plan']>['days'][number];
+
+/** Dentro de ['learning']: terminar una lección, una sesión o una Ranked lo vuelve a pedir. */
+export const coachPlanKeys = {
+  home: (userId: string) => ['learning', 'coach-home', userId] as const,
+  errors: (userId: string) => ['learning', 'coach-errors', userId] as const,
+  topic: (userId: string, key: string) => ['learning', 'coach-topic', userId, key] as const,
+};
+
+const OFF: CoachHome = { enabled: false };
+
+/** El interruptor lo decide el servidor. Una función vieja no conoce «home»: apagado. */
+export async function fetchCoachHome(): Promise<CoachHome> {
+  const data = await invokeCoachPatterns<Partial<CoachHomeOn>>({
+    action: 'home',
+    time_zone: userTimeZone(),
+  });
+  return data?.enabled === true && data.counts && data.today ? (data as CoachHomeOn) : OFF;
+}
+
+export const coachHomeQuery = (userId: string | undefined) => ({
+  queryKey: coachPlanKeys.home(userId ?? 'anonymous'),
+  queryFn: fetchCoachHome,
+  enabled: Boolean(userId),
+  staleTime: 60_000,
+  gcTime: 24 * 60 * 60_000,
+  // Sin red, la pestaña no puede quedar esperando: muestra lo guardado o la de siempre.
+  retry: 1,
+});
+
+/** Lo que muestra la pestaña Coach. En development y preview puede ser un estado simulado. */
+export function useCoachHome() {
+  const userId = useAuth().session?.user.id;
+  const query = useQuery(coachHomeQuery(userId));
+  const simulated = useSimulatedHome();
+  return simulated ? { ...query, data: simulated, isPending: false as const } : query;
+}
+
+/** El Coach nuevo, sólo si está encendido para esta persona. */
+export function useCoachOn(): CoachHomeOn | null {
+  const { data } = useCoachHome();
+  return data?.enabled ? data : null;
+}
+
+/** Cursos con plan, sin Plus: la única sesión es la del día. */
+export const planIsOnlyDoor = (home: CoachHomeOn | null) =>
+  Boolean(home?.supported && home.plan && !home.plus);
+
+export function startPlan(request: {
+  sessionId: string;
+  day: number;
+  level: string | null;
+  diagnostic?: DiagnosticAnswer[];
+}): Promise<PlanStartResponse> {
+  const { sessionId, ...rest } = request;
+  return invokeCoachPatterns<PlanStartResponse>({
+    action: 'start',
+    kind: 'plan',
+    session_id: sessionId,
+    time_zone: userTimeZone(),
+    ...rest,
+  });
+}
+
+export const fetchWeekReview = () =>
+  invokeCoachPatterns<{ review: WeekReview | null }>({ action: 'week_review' }).then(
+    (r) => r.review,
+  );
+
+/** Funciones nuevas (20270421120000): todavía no están en los tipos generados. */
+async function rpc<T>(name: string, args?: Record<string, unknown>): Promise<T> {
+  const { data, error } = await requireSupabase().rpc(name as never, args as never);
+  if (error) throw error;
+  return data as T;
+}
+
+/** «Miré tus 33 errores»: vista una vez, no vuelve a salir (tampoco en otro teléfono). */
+export function useIntroSeen() {
+  const qc = useQueryClient();
+  const userId = useAuth().session?.user.id ?? 'anonymous';
+  return useCallback(
+    (planId: string) => {
+      qc.setQueryData<CoachHome>(coachPlanKeys.home(userId), (old) =>
+        old?.enabled && old.plan ? { ...old, plan: { ...old.plan, intro: null } } : old,
+      );
+      void rpc('coach_intro_seen', { p_plan: planId }).catch(() => {});
+    },
+    [qc, userId],
+  );
+}
+
+export interface CoachError {
+  key: string;
+  state: CoachState;
+  origin: 'lesson' | 'ranked' | 'word' | 'coach';
+  kind: string | null;
+  /** Ranked sin Plus: no trae sus palabras, sólo contra quién fue. */
+  locked: boolean;
+  given?: string | null;
+  expected?: string | null;
+  prompt?: string | null;
+  topic_key?: string | null;
+  lesson_title?: string | null;
+  opponent?: string | null;
+  failed_at?: string | null;
+  fails: number;
+}
+
+export function useCoachErrors() {
+  const userId = useAuth().session?.user.id;
+  return useQuery({
+    queryKey: coachPlanKeys.errors(userId ?? 'anonymous'),
+    queryFn: () => rpc<{ counts: CoachCounts; items: CoachError[] }>('coach_errors'),
+    enabled: Boolean(userId),
+  });
+}
+
+export interface CoachTopicDetail {
+  state: CoachState;
+  items: CoachError[];
+  days: { on: string; correct: number; total: number }[];
+}
+
+export function useCoachTopic(key: string) {
+  const userId = useAuth().session?.user.id;
+  return useQuery({
+    queryKey: coachPlanKeys.topic(userId ?? 'anonymous', key),
+    queryFn: () => rpc<CoachTopicDetail>('coach_topic_detail', { p_topic_key: key }),
+    enabled: Boolean(userId && key),
+  });
+}
+
+export type { CoachCounts, CoachState, PlanDayKind, WeekReview };

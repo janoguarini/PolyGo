@@ -1,0 +1,244 @@
+import { useQueryClient } from '@tanstack/react-query';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Alert } from 'react-native';
+
+import type { DiagnosticAnswer, DiagnosticPlan } from '@shared/coachDiagnostic';
+import type { PlanSession, WeekReview } from '@shared/coachPlanService';
+import { coachCheckAnswer } from '@shared/coachSession';
+
+import { Button, ErrorState, LoadingState, Screen } from '@/design-system';
+import { useAuth } from '@/features/auth/AuthProvider';
+import {
+  coachFinishInput,
+  finishCoachSession,
+  type CoachFinishResult,
+} from '@/features/coach/coachFinish';
+import { CoachPatternsError } from '@/features/coach/patterns';
+import { startPlan, useCoachHome } from '@/features/coach/plan/api';
+import { dayTitle, usePlanCopy } from '@/features/coach/plan/copy';
+import { DayFinal } from '@/features/coach/plan/DayFinal';
+import { sessionBadges } from '@/features/coach/plan/origin';
+import { dayResult, type DayResult } from '@/features/coach/plan/result';
+import { simulating } from '@/features/coach/plan/simulate';
+import { WeekFinal } from '@/features/coach/plan/WeekFinal';
+import { useLanguageStartLevel } from '@/features/courses/hooks';
+import { SessionPlayer, type RemoteGrader } from '@/features/learning/components/SessionPlayer';
+import { invalidateLearningProgress } from '@/features/learning/invalidate';
+import type { PlayerState } from '@/features/learning/player';
+import { uuid } from '@/features/learning/random';
+import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
+import { localDateString } from '@/features/learning/api';
+import { plusHref } from '@/features/plus/plusLink';
+
+/**
+ * El día del plan: la arma y la cuenta el servidor (shared/coachPlanService.ts). Con pocos errores
+ * empieza por las 6 preguntas. Salir a la mitad no gasta otra: hoy vuelve la misma sesión.
+ */
+export default function CoachDayRoute() {
+  return (
+    <SessionLanguageProvider>
+      <CoachDayScreen />
+    </SessionLanguageProvider>
+  );
+}
+
+type Phase =
+  | { kind: 'loading' }
+  | { kind: 'error' }
+  | { kind: 'quiz'; plan: DiagnosticPlan }
+  | { kind: 'session'; session: PlanSession; id: string }
+  | { kind: 'final'; session: PlanSession; result: DayResult };
+
+/** Cuánto se espera al servidor antes de mostrar el final con lo que ya sabe el teléfono. */
+const SAVE_WAIT_MS = 1800;
+
+const grade: RemoteGrader = (exercise, answer, context) =>
+  Promise.resolve({
+    verdict: coachCheckAnswer(exercise, answer),
+    response: answer,
+    responseMs: context.responseMs,
+    explanation: exercise.explanation,
+  });
+
+function CoachDayScreen() {
+  const t = usePlanCopy();
+  const qc = useQueryClient();
+  const day = Number(useLocalSearchParams<{ day?: string }>().day);
+  const home = useCoachHome().data;
+  const level = useLanguageStartLevel();
+  const userId = useAuth().session?.user.id;
+  const [sessionId] = useState(uuid);
+  const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
+  const started = useRef(false);
+  const diagnostic = useRef<DiagnosticAnswer[] | undefined>(undefined);
+  const today = localDateString();
+
+  const leave = useCallback(() => {
+    void invalidateLearningProgress(qc);
+    if (router.canGoBack()) router.back();
+    else router.replace('/practice');
+  }, [qc]);
+
+  const finish = useCallback(
+    async (session: PlanSession, id: string, attempts: PlayerState['attempts']) => {
+      let saved: CoachFinishResult | null = null;
+      if (userId) {
+        const sending = finishCoachSession(userId, coachFinishInput(id, attempts));
+        void sending.then(() => invalidateLearningProgress(qc));
+        saved = await Promise.race([
+          sending,
+          new Promise<null>((done) => setTimeout(() => done(null), SAVE_WAIT_MS)),
+        ]);
+      }
+      setPhase({ kind: 'final', session, result: dayResult(session, attempts, today, saved) });
+    },
+    [userId, qc, today],
+  );
+
+  // Reintentar usa el mismo id: el servidor devuelve la misma sesión, sin contarla dos veces.
+  const start = useCallback(async () => {
+    try {
+      const res = await startPlan({
+        sessionId,
+        day,
+        level: level ?? null,
+        diagnostic: diagnostic.current,
+      });
+      if (res.phase === 'diagnostic') {
+        setPhase({ kind: 'quiz', plan: res.plan });
+        return;
+      }
+      void qc.invalidateQueries({ queryKey: ['learning', 'coach'] });
+      if (res.phase === 'clean') await finish(res, res.session_id, []);
+      else setPhase({ kind: 'session', session: res, id: res.session_id });
+    } catch (e) {
+      const code = e instanceof CoachPatternsError ? e.code : null;
+      if (code === 'coach_trial_exhausted') {
+        router.replace(plusHref('coach_day'));
+        return;
+      }
+      // Cambió en otro teléfono, ya lo hizo, o se apagó: la pestaña muestra lo que toca.
+      if (code && /^(plan_|session_closed|nothing_to_train)/.test(code)) {
+        leave();
+        return;
+      }
+      setPhase({ kind: 'error' });
+    }
+  }, [sessionId, day, level, qc, finish, leave]);
+
+  const retry = () => {
+    setPhase({ kind: 'loading' });
+    void start();
+  };
+
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    // Un estado simulado no abre sesiones de verdad.
+    if (simulating() || !(day >= 1 && day <= 7)) leave();
+    else void start();
+  }, [start, day, leave]);
+
+  const confirmExit = useCallback(
+    () =>
+      Alert.alert(t.exitTitle, t.exitBody, [
+        { text: t.stay, style: 'cancel' },
+        { text: t.leave, style: 'destructive', onPress: leave },
+      ]),
+    [t, leave],
+  );
+
+  const session = phase.kind === 'session' ? phase.session : null;
+  const badges = useMemo(
+    () => (session ? sessionBadges(t, session, today) : undefined),
+    [session, t, today],
+  );
+
+  if (phase.kind === 'loading') return <LoadingState label={t.preparing} />;
+  if (phase.kind === 'error') {
+    return (
+      <Screen edges={['top', 'bottom']} scroll={false}>
+        <ErrorState message={t.startError} onRetry={retry} />
+        <Button label={t.leave} variant="secondary" onPress={leave} />
+      </Screen>
+    );
+  }
+  if (phase.kind === 'quiz') {
+    return (
+      <SessionPlayer
+        key="quiz"
+        exercises={phase.plan.exercises}
+        words={{}}
+        seed={`${sessionId}:quiz`}
+        grade={grade}
+        maxRetries={0}
+        onClose={confirmExit}
+        onFinished={(state) => {
+          diagnostic.current = state.attempts
+            .filter((a) => a.firstTry && a.response)
+            .map((a) => ({
+              exerciseId: a.exerciseId,
+              correct: a.correct,
+              response: a.response!,
+            }));
+          retry();
+        }}
+      />
+    );
+  }
+  if (phase.kind === 'session') {
+    return (
+      <SessionPlayer
+        key="session"
+        exercises={phase.session.exercises}
+        words={{}}
+        seed={phase.id}
+        grade={grade}
+        badges={badges}
+        // Lo fallado vuelve una vez al final; acertar así no cuenta como primer intento.
+        maxRetries={1}
+        retryPraise={t.nowYes}
+        onClose={confirmExit}
+        onFinished={(state) => {
+          setPhase({ kind: 'loading' });
+          void finish(phase.session, phase.id, state.attempts);
+        }}
+      />
+    );
+  }
+
+  const { plan, review } = phase.session;
+  if (plan.kind === 'before_after' && review) {
+    return (
+      <WeekFinal
+        review={withToday(review, phase.session, phase.result)}
+        footer={<Button label={t.nextWeek} size="lg" onPress={leave} />}
+      />
+    );
+  }
+  const next = home?.enabled ? home.plan?.days.find((d) => d.day === plan.day + 1) : undefined;
+  return (
+    <DayFinal
+      result={phase.result}
+      today={today}
+      daysDone={plan.day}
+      planDay={plan.day}
+      practiced={plan.title}
+      tomorrow={next ? t.tomorrow(dayTitle(t, next)) : null}
+      onDone={leave}
+    />
+  );
+}
+
+/** Suma a la semana lo que acaba de salir hoy (la sesión se armó antes de responder). */
+function withToday(review: WeekReview, session: PlanSession, result: DayResult): WeekReview {
+  const fresh = result.improved;
+  const known = new Set(review.phrases.map((p) => p.key));
+  const missed = new Set(result.escaped ? [result.escaped.item.key] : []);
+  const phrases = review.phrases.filter((p) => !missed.has(p.key));
+  if (fresh?.given && !fresh.meaning && !known.has(fresh.item.key)) {
+    phrases.unshift({ key: fresh.item.key, given: fresh.given, now: fresh.text });
+  }
+  return { ...review, phrases };
+}

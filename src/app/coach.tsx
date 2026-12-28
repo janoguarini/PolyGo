@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import {
   BookOpen,
   ChevronLeft,
@@ -40,6 +40,7 @@ import {
 import { useCoachStatus, useImprovedThisMonth, type CoachStatus } from '@/features/coach/api';
 import { AllErrorsCard, type LessonErrorRow } from '@/features/coach/AllErrorsCard';
 import { PATTERN_SESSION_UNIT, patternCourse, useCoachPatterns } from '@/features/coach/patterns';
+import { useCoachOn } from '@/features/coach/plan/api';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { coachProgress, sessionAccuracy } from '@/features/coach/progress';
 import { useRankedTrace } from '@/features/battle/analysis/trace';
@@ -69,7 +70,14 @@ const PRIORITY = ['#FB7185', '#FB923C', '#A78BFA'] as const;
  * desbloquea al completar una unidad. Diagnóstico, plan e historial son gratis; empezar una sesión
  * requiere Plus o una de las 2 de prueba (las cuenta el servidor).
  */
-export default function CoachScreen() {
+export default function CoachRoute() {
+  // Con el Coach nuevo, en los cursos con plan todo está en la pestaña.
+  const home = useCoachOn();
+  if (home?.supported) return <Redirect href="/practice" />;
+  return <CoachScreen />;
+}
+
+function CoachScreen() {
   const styles = useStyles();
   const t = useStrings(coachStrings);
   const ui = useInterfaceLanguage();

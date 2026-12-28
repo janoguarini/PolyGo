@@ -157,6 +157,10 @@ function CoachSessionScreen() {
         router.replace(plusHref('coach_session'));
         return;
       }
+      if (e instanceof CoachPatternsError && e.code === 'plan_only') {
+        router.replace('/practice');
+        return;
+      }
       if (e instanceof CoachPatternsError && e.code === 'course_unsupported') {
         router.back();
         return;

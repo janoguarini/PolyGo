@@ -57,7 +57,7 @@ export { coachText } from './coachText';
  * Versión del clasificador. Subirla cuando cambien las reglas: coach_pending_errors devuelve otra vez
  * lo clasificado con otra versión y se reclasifica solo.
  */
-export const CLASSIFIER_VERSION = 'patterns.1.5.0';
+export const CLASSIFIER_VERSION = 'patterns.1.6.0';
 
 /** Una fila de coach_pending_errors. */
 export interface PendingErrorRow {

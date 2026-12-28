@@ -5,6 +5,7 @@ export const tabsStrings = defineStrings({
   es: {
     learn: 'Aprender',
     review: 'Repaso',
+    coach: 'Coach',
     ranked: 'Ranked',
     friends: 'Amigos',
     profile: 'Perfil',
@@ -12,6 +13,7 @@ export const tabsStrings = defineStrings({
   en: {
     learn: 'Learn',
     review: 'Review',
+    coach: 'Coach',
     ranked: 'Ranked',
     friends: 'Friends',
     profile: 'Profile',
@@ -19,6 +21,7 @@ export const tabsStrings = defineStrings({
   'pt-BR': {
     learn: 'Aprender',
     review: 'Revisão',
+    coach: 'Coach',
     ranked: 'Ranked',
     friends: 'Amigos',
     profile: 'Perfil',
@@ -26,6 +29,7 @@ export const tabsStrings = defineStrings({
   it: {
     learn: 'Impara',
     review: 'Ripasso',
+    coach: 'Coach',
     ranked: 'Ranked',
     friends: 'Amici',
     profile: 'Profilo',
@@ -33,6 +37,7 @@ export const tabsStrings = defineStrings({
   fr: {
     learn: 'Apprendre',
     review: 'Révision',
+    coach: 'Coach',
     ranked: 'Ranked',
     friends: 'Amis',
     profile: 'Profil',

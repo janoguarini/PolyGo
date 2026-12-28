@@ -123,6 +123,9 @@ function RankedTrainingScreen() {
       setPhase({ kind: 'trace' });
       if (e instanceof CoachPatternsError && e.code === 'coach_trial_exhausted') {
         router.push(plusHref('ranked_training'));
+      } else if (e instanceof CoachPatternsError && e.code === 'plan_only') {
+        // Coach nuevo sin Plus: la única sesión es la del día.
+        router.replace('/practice');
       } else {
         Alert.alert(t.error);
       }

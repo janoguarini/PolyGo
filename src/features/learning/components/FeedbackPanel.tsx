@@ -22,6 +22,8 @@ interface Props {
   /** Respuesta del usuario tal como se registró (serializeAnswer). */
   answer: string | null;
   onContinue: () => void;
+  /** Título al acertar (el Coach: «Ahora sí» cuando sale en la repetición). */
+  praise?: string;
 }
 
 /**
@@ -31,7 +33,7 @@ interface Props {
  * - La explicación, al equivocarte o con otra forma aceptada (ahí aclara la diferencia), y siempre
  *   en comprensión en contexto.
  */
-export function FeedbackPanel({ exercise, verdict, word, answer, onContinue }: Props) {
+export function FeedbackPanel({ exercise, verdict, word, answer, onContinue, praise }: Props) {
   const styles = useStyles();
   const t = useStrings(feedbackStrings);
   const correct = verdict.correct;
@@ -60,7 +62,7 @@ export function FeedbackPanel({ exercise, verdict, word, answer, onContinue }: P
           <XCircle color={colors.danger} size={26} />
         )}
         <Text variant="heading" color={correct ? 'success' : 'danger'}>
-          {correct ? (verdict.typo ? t.typo : t.correct) : t.incorrect}
+          {correct ? (praise ?? (verdict.typo ? t.typo : t.correct)) : t.incorrect}
         </Text>
       </View>
 

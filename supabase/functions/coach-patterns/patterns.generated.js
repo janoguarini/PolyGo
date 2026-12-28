@@ -1,4 +1,19 @@
 // GENERADO por scripts/build-functions.ts desde shared/ (npm run functions:build). No editar.
+// shared/coachKits.ts
+var courseKey = (c) => `${c.target}<${c.source}`;
+var duel = (sentence, answer, wrong, help) => ({
+  sentence,
+  answer,
+  options: [answer, ...wrong],
+  help
+});
+var KITS = {};
+function registerCoachKit(target, source, kit) {
+  KITS[`${target}<${source}`] = kit;
+}
+var coachKit = (c) => KITS[courseKey(c)] ?? null;
+var kitCourses = () => Object.keys(KITS);
+
 // shared/languages.ts
 var LANGUAGES = [
   {
@@ -577,6 +592,15 @@ function editDistance(a, b) {
 var apostropheOnly = (a, b) => a !== b && a.replace(/'/g, "") === b.replace(/'/g, "");
 var TEXT_RULES_V1 = { apostropheTypo: false };
 var TEXT_RULES = { apostropheTypo: true, flexible: true, wordTypos: true };
+var isGermanContent = (id) => !!id && /^de[efip]?[.-]/.test(id);
+var isJapaneseContent = (id) => !!id && /^(?:ja[efi]?|jpt)[.-]/.test(id);
+function rulesForContent(rules, id) {
+  const { germanSpelling: _g, japanese: _j, ...rest } = rules;
+  if (!rules.flexible) return rest;
+  if (isGermanContent(id)) return { ...rest, germanSpelling: true };
+  if (isJapaneseContent(id)) return { ...rest, japanese: true };
+  return rest;
+}
 var germanFold = (s) => s.replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
 var SWAPPABLE = [
   /* @__PURE__ */ new Set(["his", "her", "their"]),
@@ -595,7 +619,7 @@ function containsRun(hay, needle) {
   return false;
 }
 var BARE_CONTRACTIONS = Object.fromEntries(
-  Object.keys(CONTRACTIONS).map((c) => [c.replace(/'/g, ""), c]).filter(([bare]) => !["its", "were", "well", "ill", "hell", "shell"].includes(bare))
+  Object.keys(CONTRACTIONS).map((c) => [c.replace(/'/g, ""), c]).filter(([bare2]) => !["its", "were", "well", "ill", "hell", "shell"].includes(bare2))
 );
 function repairContractions(given) {
   let repaired = false;
@@ -658,13 +682,13 @@ function flexibleVerdict(given, expected, allowTypo, options, rules) {
   const fixed = allowTypo ? repairContractions(given) : { text: given, repaired: false };
   const ok = fixed.repaired ? "typo" : "correct";
   const words2 = canonicalForm(fixed.text).split(" ");
-  const candidates2 = expected.map((e) => canonicalForm(e).split(" "));
-  if (candidates2.some((c) => sameUpToPronouns(words2, c))) return ok;
+  const candidates = expected.map((e) => canonicalForm(e).split(" "));
+  if (candidates.some((c) => sameUpToPronouns(words2, c))) return ok;
   const open = (w, c) => containsRun(w, c) || w.length >= 3 && w.length < c.length && sameUpToPronouns(c.slice(0, w.length), w);
-  if (options.open && candidates2.some((c) => open(words2, c))) return ok;
+  if (options.open && candidates.some((c) => open(words2, c))) return ok;
   if (rules.germanSpelling) {
     const folded = germanFold(words2.join(" "));
-    if (candidates2.some((c) => germanFold(c.join(" ")) === folded)) return ok;
+    if (candidates.some((c) => germanFold(c.join(" ")) === folded)) return ok;
   }
   if (rules.japanese) {
     const folded = jaFold(given);
@@ -701,19 +725,48 @@ function verdictForText(given, expected, allowTypo, rules = TEXT_RULES_V1, optio
   const canonical = canonicalForm(given);
   const display2 = expected[0] ?? "";
   if (canonical.length === 0) return { correct: false, expected: display2 };
-  const candidates2 = expected.map(canonicalForm);
-  if (candidates2.includes(canonical)) return { correct: true, typo: false, expected: display2 };
+  const candidates = expected.map(canonicalForm);
+  if (candidates.includes(canonical)) return { correct: true, typo: false, expected: display2 };
   if (rules.flexible) {
     const flexible = flexibleVerdict(given, expected, allowTypo, options, rules);
     if (flexible) return { correct: true, typo: flexible === "typo", expected: display2 };
   }
   if (allowTypo && !rules.wordTypos) {
-    const close = candidates2.some(
+    const close = candidates.some(
       (c) => c.length >= TYPO_MIN_LENGTH && editDistance(c, canonical) === 1 && (rules.apostropheTypo || !apostropheOnly(c, canonical))
     );
     if (close) return { correct: true, typo: true, expected: display2 };
   }
   return { correct: false, expected: display2 };
+}
+function checkAnswer(exercise, answer) {
+  const expected = [exercise.answer, ...exercise.acceptedAnswers];
+  const display2 = exercise.answer;
+  switch (answer.kind) {
+    case "option":
+      return answer.value === exercise.answer ? { correct: true, typo: false, expected: display2 } : { correct: false, expected: display2 };
+    case "tokens":
+      return verdictForText(
+        answer.value.join(" "),
+        expected,
+        false,
+        rulesForContent(TEXT_RULES, exercise.id)
+      );
+    case "text":
+      return verdictForText(
+        answer.value,
+        expected,
+        exercise.type !== "complete_word",
+        rulesForContent(TEXT_RULES, exercise.id),
+        { open: exercise.type === "short_answer" }
+      );
+    case "pairs": {
+      if (exercise.payload.type !== "match_pairs") return { correct: false, expected: display2 };
+      const solution = new Map(exercise.payload.pairs.map((p) => [p.left, p.right]));
+      const ok = answer.value.length === solution.size && answer.value.every((p) => solution.get(p.left) === p.right);
+      return ok ? { correct: true, typo: false, expected: display2 } : { correct: false, expected: display2 };
+    }
+  }
 }
 
 // shared/pinyinSyllables.ts
@@ -759,14 +812,14 @@ function toneOf(syllable) {
   return 0;
 }
 var hasToneMark = (s) => [...s].some((ch) => toneOf(ch) > 0);
-function splitPlain(plain, marked) {
-  const n = plain.length;
+function splitPlain(plain2, marked) {
+  const n = plain2.length;
   const best = Array.from({ length: n + 1 }, () => Infinity);
   const cut = Array.from({ length: n + 1 }, () => 0);
   best[n] = 0;
   for (let i = n - 1; i >= 0; i--) {
     for (let len = Math.min(7, n - i); len >= 1; len--) {
-      const piece = plain.slice(i, i + len);
+      const piece = plain2.slice(i, i + len);
       if (i > 0 && /^[aoe]/.test(piece)) continue;
       const atEnd = i + len === n;
       const erhua = atEnd && piece.length > 1 && piece.endsWith("r") && PINYIN_SYLLABLES.has(piece.slice(0, -1)) && marked(i, i + len - 1);
@@ -789,10 +842,10 @@ function splitPinyin(word) {
   const out = [];
   for (const part of text.split("'")) {
     if (!part) continue;
-    const plain = [...part].map(plainChar).join("");
-    if (plain.length !== part.length || !/^[a-zü]+$/.test(plain)) return null;
+    const plain2 = [...part].map(plainChar).join("");
+    if (plain2.length !== part.length || !/^[a-zü]+$/.test(plain2)) return null;
     const marked = (from, to) => hasToneMark(part.slice(from, to));
-    const lengths = splitPlain(plain, marked);
+    const lengths = splitPlain(plain2, marked);
     if (!lengths) return null;
     let at = 0;
     for (const len of lengths) {
@@ -907,11 +960,11 @@ function align(given, expected) {
   return ops.reverse();
 }
 var opCost = (ops) => ops.filter((o) => o.op !== "eq").length;
-function closestExpected(given, candidates2, target) {
+function closestExpected(given, candidates, target) {
   const g = words(given, target);
-  let best = candidates2[0] ?? "";
+  let best = candidates[0] ?? "";
   let bestCost = Infinity;
-  for (const c of candidates2) {
+  for (const c of candidates) {
     const cost = opCost(align(g, words(c, target)));
     if (cost < bestCost) {
       best = c;
@@ -4109,9 +4162,9 @@ function countedTones(ctx, pairs) {
 function toneTag(ctx, counted) {
   if (counted.length === 0) return [];
   const pinyin = ctx.given.filter(isPinyinUnit);
-  const bare = pinyin.length >= 2 && pinyin.every((u) => toneOf(u) === 0);
-  const given = bare ? display(ctx.givenText) : counted.map((p) => p.g).join(" ");
-  const expected = bare ? display(ctx.expectedText) : counted.map((p) => p.e).join(" ");
+  const bare2 = pinyin.length >= 2 && pinyin.every((u) => toneOf(u) === 0);
+  const given = bare2 ? display(ctx.givenText) : counted.map((p) => p.g).join(" ");
+  const expected = bare2 ? display(ctx.expectedText) : counted.map((p) => p.e).join(" ");
   return [{ pattern: "zh.tone", given, expected, pair: [given, expected], confidence: "high" }];
 }
 function timeAt(units, i) {
@@ -4807,21 +4860,6 @@ registerRulePack(
   englishRulePack({ falseFriends: FALSE_FRIENDS4, leak: PORTUGUESE_ONLY })
 );
 var falseFriendSourcePt = (word) => FALSE_FRIENDS4[word]?.word ?? null;
-
-// shared/coachKits.ts
-var courseKey = (c) => `${c.target}<${c.source}`;
-var duel = (sentence, answer, wrong, help) => ({
-  sentence,
-  answer,
-  options: [answer, ...wrong],
-  help
-});
-var KITS = {};
-function registerCoachKit(target, source, kit) {
-  KITS[`${target}<${source}`] = kit;
-}
-var coachKit = (c) => KITS[courseKey(c)] ?? null;
-var kitCourses = () => Object.keys(KITS);
 
 // shared/coachText.ts
 var pairOf = (s) => {
@@ -9445,7 +9483,7 @@ var STIMULUS_VISUAL_LIMITS = {
 };
 
 // shared/coachPatterns.ts
-var CLASSIFIER_VERSION = "patterns.1.5.0";
+var CLASSIFIER_VERSION = "patterns.1.6.0";
 var isType = (t) => typeof t === "string" && EXERCISE_TYPES.includes(t);
 function parseAnswer(raw) {
   if (!raw || typeof raw !== "object") return null;
@@ -9597,7 +9635,7 @@ function buildDiagnostic(course, level, seed) {
   if (probes.length === 0) return null;
   const text = coachText(course.source);
   const exercises = probes.map((p, i) => {
-    const common = {
+    const common2 = {
       id: `coach-diag-${i}`,
       lessonId: null,
       position: i + 1,
@@ -9609,7 +9647,7 @@ function buildDiagnostic(course, level, seed) {
     if (p.kind === "choice") {
       const options = [p.answer, ...p.wrong];
       return {
-        ...common,
+        ...common2,
         type: "fill_blank",
         skill: "grammar",
         prompt: text.pick,
@@ -9624,7 +9662,7 @@ function buildDiagnostic(course, level, seed) {
       };
     }
     return {
-      ...common,
+      ...common2,
       type: "translate_write",
       skill: "translation",
       prompt: text.writeIn(course.target),
@@ -9695,6 +9733,7 @@ function diagnosticPatterns(plan, answers, limit = 3) {
 
 // shared/coachSession.ts
 var COACH_PATTERN_SESSION = 12;
+var COACH_MIN_PATTERN_SESSION = 8;
 var MAX_PATTERNS = 3;
 var QUOTAS = [5, 4, 3];
 var RANKED_IN_SESSION = 4;
@@ -9906,11 +9945,11 @@ function personalExercises(p, id, seed, text) {
   }
   return [];
 }
-function candidates(p, index, seed, exclude, course, kit, text) {
+function patternExercises(p, index, seed, exclude, course, kit, text, extra = null) {
   const id = `coach-${index}`;
   const fix = fixExercise(p, id, course.target, text);
   const own = personalExercises(p, id, seed, text);
-  const bank = kit?.drills[p.pattern];
+  const bank = kit?.drills[p.pattern] ?? extra;
   const duels = shuffled(
     (bank?.duels ?? []).filter((x) => !exclude.has(norm(x.sentence))),
     `${seed}:${p.key}:duels`
@@ -10018,7 +10057,10 @@ function buildCoachSession(patterns, seed, options) {
   const ranked = rankedExercises(options.ranked ?? [], seed, text, RANKED_IN_SESSION, options.fill);
   const size = Math.max(0, total0 - ranked.length);
   const exclude = new Set((options.exclude ?? []).map(norm));
-  const pools = patterns.map((p, i) => ({ pattern: p, items: candidates(p, i, seed, exclude, course, kit, text) })).filter((x) => x.items.length > 0).slice(0, MAX_PATTERNS);
+  const pools = patterns.map((p, i) => ({
+    pattern: p,
+    items: patternExercises(p, i, seed, exclude, course, kit, text)
+  })).filter((x) => x.items.length > 0).slice(0, MAX_PATTERNS);
   const taken = pools.map((x, i) => x.items.slice(0, QUOTAS[i] ?? 2));
   let total = taken.reduce((n, t) => n + t.length, 0);
   for (let round = 0; total < size && round < size; round++) {
@@ -10035,12 +10077,12 @@ function buildCoachSession(patterns, seed, options) {
     if (!added) break;
   }
   const exercises = [];
-  const patternOf = {};
+  const patternOf2 = {};
   const badges = {};
   const rankedOf2 = {};
   for (const r of ranked) {
     exercises.push({ ...r.exercise, position: exercises.length + 1 });
-    patternOf[r.exercise.id] = RANKED_KEY;
+    patternOf2[r.exercise.id] = RANKED_KEY;
     rankedOf2[r.exercise.id] = r.mistakeId;
     badges[r.exercise.id] = { kind: "ranked", label: r.badge };
   }
@@ -10050,7 +10092,7 @@ function buildCoachSession(patterns, seed, options) {
     for (const { exercise, kind, badge } of list) {
       if (exercises.length >= limit) break;
       exercises.push({ ...exercise, position: exercises.length + 1 });
-      patternOf[exercise.id] = p.key;
+      patternOf2[exercise.id] = p.key;
       badges[exercise.id] = {
         kind,
         label: badge ?? (kind === "error" ? text.badgeError : `⚔️ ${shortLabel(p, kit, text)}`)
@@ -10060,7 +10102,7 @@ function buildCoachSession(patterns, seed, options) {
   return {
     patterns: pools.map((x) => x.pattern),
     exercises,
-    patternOf,
+    patternOf: patternOf2,
     badges,
     rankedOf: rankedOf2,
     rankedTitle: text.rankedTitle
@@ -10090,10 +10132,10 @@ var COACH = {
 var battleTopicKey = (battleId) => `ranked:${battleId}`;
 function classifyRanked(row, course) {
   if (!PATTERN_COURSES.includes(courseKey(course)) || !row.given) return [];
-  const common = { target: course.target, source: course.source, accepted: [] };
+  const common2 = { target: course.target, source: course.source, accepted: [] };
   if (row.kind === "sentence") {
     return classifyError({
-      ...common,
+      ...common2,
       type: "order_words",
       stimulus: row.prompt,
       expected: row.expected,
@@ -10103,7 +10145,7 @@ function classifyRanked(row, course) {
   const [given, expected] = row.kind === "picture" ? [row.given, row.expected] : [row.given_word, row.prompt];
   if (!given || given.trim().toLowerCase() === expected.trim().toLowerCase()) return [];
   return classifyError({
-    ...common,
+    ...common2,
     type: "image_choice",
     stimulus: null,
     expected,
@@ -10276,7 +10318,7 @@ async function startCoachSession(db, userId, request, loadPatterns) {
     reused: started.reused
   };
 }
-async function rankedOf(db, userId, course) {
+async function classifyPendingRanked(db, userId, course) {
   const where = { p_user: userId, p_source: course.source };
   try {
     const pending = await db("coach_pending_ranked", {
@@ -10289,19 +10331,804 @@ async function rankedOf(db, userId, course) {
       await db("coach_save_ranked_topics", {
         ...where,
         p_version: CLASSIFIER_VERSION,
-        p_rows: pending.map((r) => ({ id: r.id, tags: classifyRanked(r, course) }))
+        // Con la clave del tema: la base la necesita para agrupar (coach_save_items).
+        p_rows: pending.map((r) => ({
+          id: r.id,
+          tags: classifyRanked(r, course).map((t) => ({ ...t, key: topicKeyOf(t) }))
+        }))
       });
     }
   } catch (e) {
     console.error("coach-patterns: temas de Ranked:", e instanceof Error ? e.message : e);
   }
-  const found = await db("coach_ranked_candidates", { ...where, p_lang: course.target });
+}
+async function rankedOf(db, userId, course) {
+  await classifyPendingRanked(db, userId, course);
+  const found = await db("coach_ranked_candidates", {
+    p_user: userId,
+    p_source: course.source,
+    p_lang: course.target
+  });
   return found;
 }
+
+// shared/coachPairs.ts
+var PAIR_PATTERNS = /* @__PURE__ */ new Set([
+  "confusion",
+  "sound_alike",
+  "vocab_meaning"
+]);
+var plain = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[¿?¡!.,;:«»"“”]/g, " ").replace(/\s+/g, " ").trim();
+var bare = (s) => s.replace(
+  /^(?:(?:the|an?|to|el|la|los|las|una?|le|les|une|il|lo|gli|i|uno|os?|as?|um|uma)\s+|[ld]['’])(?=\S)/iu,
+  ""
+);
+var escape2 = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+var wordIn = (word, flags = "iu") => HAN.test(word) ? new RegExp(escape2(word), flags) : new RegExp(`(?<![\\p{L}'’])${escape2(word)}(?![\\p{L}'’])`, flags);
+var meaningsOf = (raw) => [
+  ...new Set(
+    raw.flatMap((m) => m.replace(/\([^)]*\)/g, "").split(/[/,;]/)).map(plain).filter(Boolean)
+  )
+];
+function sidesOf(pattern, pair, data) {
+  const words2 = data.words.map((w) => ({
+    text: bare(w.text),
+    meanings: meaningsOf(w.meanings).map(bare)
+  }));
+  const byText = (t) => {
+    const same5 = words2.filter((w) => plain(bare(w.text)) === plain(bare(t)));
+    return same5[0] ? { text: same5[0].text, meanings: [...new Set(same5.flatMap((w) => w.meanings))] } : null;
+  };
+  if (pattern === "vocab_meaning") {
+    const [word, chosen] = pair;
+    const meaning = bare(meaningsOf([chosen])[0] ?? "");
+    const other = words2.find((w) => plain(w.text) !== plain(word) && w.meanings.includes(meaning));
+    return [byText(word), other ? byText(other.text) : null];
+  }
+  return [byText(pair[1]), byText(pair[0])];
+}
+function pairDrills(pattern, pair, data) {
+  if (!pair || !data || !PAIR_PATTERNS.has(pattern)) return null;
+  const [right, wrong] = sidesOf(pattern, pair, data);
+  if (!right || !wrong || right.meanings.some((m) => wrong.meanings.includes(m))) return null;
+  const seen = /* @__PURE__ */ new Set();
+  const make = (answer, other) => {
+    const says = (list, translation) => list.some((m) => wordIn(m).test(translation));
+    return data.phrases.flatMap(({ text, translation }) => {
+      const found = [...text.matchAll(wordIn(answer.text, "giu"))];
+      const help = plain(translation);
+      if (found.length !== 1 || text.includes("=") || seen.has(plain(text)) || plain(text) === plain(answer.text) || wordIn(other.text).test(text) || !says(answer.meanings, help) || says(other.meanings, help))
+        return [];
+      seen.add(plain(text));
+      const [match] = found[0];
+      const upper = match[0] !== match[0].toLowerCase();
+      const trap = upper ? other.text[0].toUpperCase() + other.text.slice(1) : other.text;
+      return [duel(text.replace(wordIn(answer.text), "___"), match, [trap], translation)];
+    });
+  };
+  const [a, b] = [make(right, wrong), make(wrong, right)];
+  const duels = [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (a[i]) duels.push(a[i]);
+    if (b[i]) duels.push(b[i]);
+  }
+  return duels.length > 0 ? { duels: duels.slice(0, 24), builds: [] } : null;
+}
+
+// shared/coachPlan.ts
+var PLAN_DAYS = 7;
+var PLAN_SESSION = 10;
+var CHECK_OF = { 3: 1, 5: 2, 7: 6 };
+var MAX_DAYS_PER_DATE = 2;
+var REPEATABLE = new Set(
+  EXERCISE_TYPES.filter((t) => t !== "match_pairs" && t !== "context_choice")
+);
+function targetText(e) {
+  const p = e.payload;
+  if (p.type === "translation_choice") return p.word;
+  if (p.type === "listen_choice") return p.audioText;
+  if (p.type === "fill_blank") return p.sentence.replace(/_{2,}/, e.answer);
+  return e.answer;
+}
+function unitOf(e, wordIds) {
+  const words2 = norm(targetText(e)).split(" ").filter(Boolean).length;
+  return wordIds.length === 1 && words2 <= 2 && e.type !== "fill_blank" ? `word:${wordIds[0]}` : coachItemKey(e);
+}
+var topicOfTag = (tag) => ({
+  pattern: tag.pattern,
+  pair: tag.pair ?? null,
+  example: { given: tag.given, expected: tag.expected }
+});
+var unique = (list) => [...new Set(list)];
+function lessonItems(rows) {
+  const out = /* @__PURE__ */ new Map();
+  for (const row of [...rows].sort((a, b) => a.attempt_id - b.attempt_id)) {
+    const type = row.payload?.type;
+    const response = parseAnswer(row.response);
+    if (!response || !REPEATABLE.has(type)) continue;
+    const accepted = unique([
+      ...row.accepted_answers ?? [],
+      ...row.current_answer ? [row.current_answer] : [],
+      ...row.current_accepted ?? []
+    ]).filter((a) => a && a !== row.answer);
+    const exercise = {
+      id: "",
+      lessonId: null,
+      position: 0,
+      type,
+      skill: type === "listen_choice" ? "listening" : "vocabulary",
+      prompt: row.prompt,
+      payload: row.payload,
+      answer: row.answer,
+      acceptedAnswers: accepted,
+      explanation: row.explanation,
+      difficulty: 2,
+      recommendedSeconds: 25,
+      wordIds: row.word_ids
+    };
+    const valid = row.ignored === "possibly_valid" || checkAnswer(exercise, response).correct;
+    if (!valid && row.ignored) continue;
+    const key = coachItemKey(exercise);
+    const before = out.get(key);
+    if (valid) {
+      if (!before) {
+        out.set(key, {
+          ...common(row, exercise, key),
+          failed_at: null,
+          fails: 0,
+          excused: true
+        });
+      }
+      continue;
+    }
+    const tag = parseTags(row.tags)[0];
+    out.set(key, {
+      ...common(row, exercise, key),
+      topic_key: tag ? topicKeyOf(tag) : null,
+      topic: tag ? topicOfTag(tag) : null,
+      failed_at: row.graded_at,
+      fails: (before?.fails ?? 0) + 1,
+      excused: false
+    });
+  }
+  return [...out.values()];
+}
+function common(row, exercise, key) {
+  const response = parseAnswer(row.response);
+  const picked = response?.kind === "option" ? response.value : row.given_text;
+  return {
+    item_key: key,
+    unit_key: unitOf(exercise, row.word_ids),
+    topic_key: null,
+    topic: null,
+    exercise,
+    kind: exercise.type,
+    prompt: "word" in row.payload ? row.payload.word : "audioText" in row.payload ? row.payload.audioText : row.prompt,
+    given: (exercise.type === "fill_blank" ? row.given_text : picked) || null,
+    expected: row.expected_text || row.answer,
+    word_ids: row.word_ids,
+    lesson_id: row.lesson_id,
+    lesson_title: row.lesson_title
+  };
+}
+var isPattern = (t) => Boolean(t && "pattern" in t);
+function topicsOfItems(items) {
+  const groups = /* @__PURE__ */ new Map();
+  for (const item of items) {
+    if (!item.topic_key || !isPattern(item.topic) || !item.visible || !item.failed_at) continue;
+    if (item.state === 2) continue;
+    const times = Math.max(1, item.fails);
+    const g = groups.get(item.topic_key) ?? {
+      key: item.topic_key,
+      topic: item.topic,
+      reason: { times: 0, lessons: 0, ranked: 0, opponent: null },
+      score: 0,
+      items: []
+    };
+    g.reason.times += times;
+    if (item.origin === "ranked") {
+      g.reason.ranked += times;
+      g.reason.opponent ??= item.opponent;
+    } else g.reason.lessons += times;
+    g.score += (PATTERN_WEIGHT[item.topic.pattern] ?? 1.2) * times * (item.state === 0 ? 1 : 0.5);
+    g.items.push(item);
+    groups.set(item.topic_key, g);
+  }
+  return [...groups.values()].sort(
+    (a, b) => b.score - a.score || b.reason.times - a.reason.times || a.key.localeCompare(b.key)
+  );
+}
+var KINDS = [
+  "topic",
+  "topic",
+  "check",
+  "topic",
+  "check",
+  "mistakes",
+  "before_after"
+];
+var draft = (day, topic) => ({
+  day,
+  kind: KINDS[day - 1],
+  topic_key: topic?.key ?? null,
+  topic: topic?.topic ?? null,
+  reason: topic?.reason ?? null
+});
+function orderTopics(ctx) {
+  const states = new Map(ctx.topics.map((t) => [t.key, t]));
+  const last = new Set((ctx.plan?.days ?? []).map((d) => d.topic_key).filter(Boolean));
+  const topics = topicsOfItems(ctx.items).filter((t) => states.get(t.key)?.state !== 2);
+  const struggling = (t) => last.has(t.key) && states.get(t.key)?.state === 0;
+  return [...topics.filter(struggling), ...topics.filter((t) => !struggling(t))];
+}
+function buildWeek(ctx) {
+  const [a = null, b = null, c = null] = orderTopics(ctx);
+  return [
+    draft(1, a),
+    draft(2, b),
+    draft(3, a),
+    draft(4, c),
+    draft(5, b),
+    draft(6, null),
+    draft(7, null)
+  ];
+}
+function refreshWeek(ctx) {
+  const plan = ctx.plan;
+  if (!plan || plan.completed) return null;
+  const next = plan.days.find((d) => !d.done_on)?.day ?? PLAN_DAYS + 1;
+  const topics = orderTopics(ctx);
+  const days = plan.days.map(({ day, kind, topic_key, topic, reason }) => ({
+    day,
+    kind,
+    topic_key,
+    topic,
+    reason
+  }));
+  const at = (n) => days[n - 1];
+  const open = (n) => !plan.days[n - 1].done_on && !plan.days[n - 1].charged;
+  for (const n of [1, 2, 4]) {
+    const movable = n === 4 && next + 1 < 4;
+    if (!open(n) || at(n).topic_key && !movable) continue;
+    const taken = new Set(
+      [1, 2, 4].filter((m) => m !== n).map((m) => at(m).topic_key).filter(Boolean)
+    );
+    const topic = topics.find((t) => !taken.has(t.key)) ?? null;
+    if (topic) days[n - 1] = draft(n, topic);
+  }
+  for (const [check, base2] of [
+    [3, 1],
+    [5, 2]
+  ]) {
+    if (!open(check)) continue;
+    const { topic_key, topic, reason } = at(base2);
+    days[check - 1] = { ...at(check), topic_key, topic, reason };
+  }
+  return days.some((d, i) => d.topic_key !== plan.days[i].topic_key) ? days : null;
+}
+function planToday(ctx) {
+  const days = ctx.plan?.days ?? [];
+  const next = ctx.plan?.completed ? void 0 : days.find((d) => !d.done_on);
+  if (!next) return { status: "done", day: null, canAdvance: false };
+  const locked = !ctx.plus && !next.charged && ctx.trial_remaining <= 0;
+  const base2 = CHECK_OF[next.day];
+  const waits = base2 !== void 0 && (days[base2 - 1]?.done_on ?? "") >= ctx.today;
+  const allowed = ctx.done_today < MAX_DAYS_PER_DATE && !waits;
+  if (ctx.done_today > 0 || !allowed) {
+    return { status: "done", day: next.day, canAdvance: allowed && !locked };
+  }
+  return { status: locked ? "locked" : "ready", day: next.day, canAdvance: false };
+}
+function lockedDays(ctx) {
+  if (ctx.plus) return /* @__PURE__ */ new Set();
+  let left = ctx.trial_remaining;
+  return new Set(
+    (ctx.plan?.days ?? []).filter((d) => !d.done_on && !d.charged && left-- <= 0).map((d) => d.day)
+  );
+}
+var summaryOf = (key, topic) => ({
+  key,
+  pattern: topic.pattern,
+  count: 1,
+  score: 1,
+  examples: topic.example ? [{ ...topic.example, givenText: topic.example.given, expectedText: topic.example.expected }] : [],
+  ...topic.pair ? { pair: topic.pair } : {}
+});
+var topicCopy = (key, topic, course) => describePattern(summaryOf(key, topic), course);
+function patternOf(key, topic, course) {
+  const s = summaryOf(key, topic);
+  const copy = topicCopy(key, topic, course);
+  return {
+    key,
+    pattern: s.pattern,
+    count: s.count,
+    title: copy.title,
+    explain: copy.explain,
+    pair: topic.pair,
+    examples: s.examples
+  };
+}
+var TEXT_TYPES = /* @__PURE__ */ new Set(["translate_write", "short_answer", "complete_word"]);
+function repeat(item, seed) {
+  const e = item.exercise;
+  if (!e) return null;
+  const p = e.payload;
+  const payload = p.type === "order_words" ? { ...p, tokens: shuffled(p.tokens, `${seed}:${item.key}`) } : "options" in p ? { ...p, options: shuffled(p.options, `${seed}:${item.key}`) } : p;
+  return { ...e, payload };
+}
+var asMistake = (i) => ({
+  id: i.mistake_id ?? 0,
+  kind: i.kind,
+  prompt: i.prompt ?? "",
+  expected: i.expected ?? "",
+  given: i.given,
+  opponent: i.opponent
+});
+var meanings = (t) => t.split(/[/,;]/).map((x) => norm(x)).filter(Boolean);
+function wordExercise(word, pool, seed, course, listen) {
+  const mine = new Set(meanings(word.translation));
+  const others = shuffled(pool, `${seed}:${word.id}`).filter(
+    (w) => w.id !== word.id && !meanings(w.translation).some((m) => mine.has(m))
+  );
+  const wrong = [];
+  for (const w of others) {
+    if (wrong.length === 3) break;
+    if (!wrong.some((x) => meanings(x).some((m) => meanings(w.translation).includes(m)))) {
+      wrong.push(w.translation);
+    }
+  }
+  if (wrong.length < 2) return null;
+  const text = coachText(course.source);
+  const options = shuffled([word.translation, ...wrong], `${seed}:${word.id}:options`);
+  return {
+    id: "",
+    lessonId: null,
+    position: 0,
+    type: listen ? "listen_choice" : "translation_choice",
+    skill: listen ? "listening" : "vocabulary",
+    prompt: listen ? text.hear : text.meaning(word.text),
+    payload: listen ? { type: "listen_choice", audioText: word.text, options } : { type: "translation_choice", word: word.text, options },
+    answer: word.translation,
+    acceptedAnswers: [],
+    explanation: null,
+    difficulty: 1,
+    recommendedSeconds: 15,
+    wordIds: [word.id]
+  };
+}
+var byRecent = (a, b) => (b.failed_at ?? "").localeCompare(a.failed_at ?? "") || a.key.localeCompare(b.key);
+function reviewItems(ctx) {
+  const before = ctx.items.filter(
+    (i) => i.practiced && i.state < 2 && i.last_ok_on !== null && i.last_ok_on < ctx.today
+  );
+  const ready = before.filter((i) => i.state === 1).sort((a, b) => a.last_ok_on.localeCompare(b.last_ok_on) || a.key.localeCompare(b.key));
+  const phrase = ready.find((i) => (i.expected ?? "").trim().includes(" "));
+  if (ready.length > 0) {
+    return [.../* @__PURE__ */ new Set([...phrase ? [phrase] : [], ...ready])].slice(0, 2);
+  }
+  return ctx.items.filter(
+    (i) => i.practiced && i.fixed && i.state < 2 && (i.last_fail_at ?? "").slice(0, 10) < ctx.today
+  ).sort(byRecent).slice(0, 2);
+}
+function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
+  const course = { target: ctx.target_language, source: ctx.source_language };
+  const plan = ctx.plan;
+  const day = plan.days[dayNumber - 1];
+  const text = coachText(course.source);
+  const kit = coachKit(course);
+  const exercises = [];
+  const items = {};
+  const topicOf = {};
+  const topics = {};
+  const rankedIds = {};
+  const usedKeys = /* @__PURE__ */ new Set();
+  const usedUnits = /* @__PURE__ */ new Set();
+  const full = (max = PLAN_SESSION) => exercises.length >= max;
+  const push = (exercise, item, topicKey, topic) => {
+    const unit = item.unit ?? item.key;
+    if (usedKeys.has(item.key) || usedUnits.has(unit)) return false;
+    usedKeys.add(item.key);
+    usedUnits.add(unit);
+    const n = exercises.length + 1;
+    const own2 = item.origin === "lesson" && TEXT_TYPES.has(exercise.type);
+    const id = own2 ? `plan-${n}-fix-0` : `plan-${n}`;
+    exercises.push({ ...exercise, id, position: n });
+    items[id] = item;
+    if (topicKey && topic) {
+      topicOf[id] = topicKey;
+      topics[topicKey] ??= topic;
+    }
+    return true;
+  };
+  const fresh = ctx.items.filter(
+    (i) => i.origin === "ranked" && !i.exercise && i.prompt && i.expected
+  );
+  const fill = ctx.words.map((w) => ({ text: w.text, translation: w.translation }));
+  const rankedById = new Map(
+    rankedExercises(fresh.map(asMistake), seed, text, fresh.length, fill).map((b) => [
+      b.mistakeId,
+      b.exercise
+    ])
+  );
+  const pushItem = (item, review = false) => {
+    const exercise = repeat(item, seed) ?? (item.mistake_id !== null ? rankedById.get(item.mistake_id) : null);
+    if (!exercise) return false;
+    const done = push(
+      exercise,
+      {
+        key: item.key,
+        unit: item.unit,
+        origin: item.origin,
+        word_ids: item.word_ids,
+        prompt: item.prompt,
+        given: item.given,
+        expected: item.expected,
+        lesson_id: item.lesson_id,
+        lesson_title: item.lesson_title,
+        battle_id: item.battle_id,
+        opponent: item.opponent,
+        failed_at: item.failed_at,
+        fails: item.fails,
+        state: item.state,
+        last_ok_on: item.last_ok_on,
+        ...review ? { review: true } : {}
+      },
+      item.topic_key,
+      item.topic
+    );
+    if (done && item.mistake_id !== null) {
+      rankedIds[exercises[exercises.length - 1].id] = item.mistake_id;
+    }
+    return done;
+  };
+  const pushItems = (list, max) => {
+    let added = 0;
+    for (const item of list) {
+      if (full() || added >= max) break;
+      if (pushItem(item)) added++;
+    }
+  };
+  const seen = new Set(ctx.seen);
+  const pushDrills = (key, topic, index, max) => {
+    const pattern = diagnostic?.patterns.find((p) => p.key === key) ?? patternOf(key, topic, course);
+    const built = patternExercises(
+      pattern,
+      index,
+      seed,
+      new Set((diagnostic?.plan.sentences ?? []).map(norm)),
+      course,
+      kit,
+      text,
+      pairDrills(topic.pattern, topic.pair, pairs)
+    ).map((b) => b.exercise);
+    const isNew = (e) => !seen.has(coachItemKey(e));
+    let added = 0;
+    for (const e of [...built.filter(isNew), ...built.filter((x) => !isNew(x))]) {
+      if (full() || added >= max) break;
+      const mine = !isBankExercise(e) && diagnostic?.patterns.includes(pattern);
+      const example = pattern.examples[0];
+      const ok = push(
+        e,
+        {
+          key: coachItemKey(e),
+          origin: "coach",
+          // Lo falló recién, en las 6 preguntas.
+          ...mine && example ? { given: example.givenText, expected: example.expectedText, failed_at: ctx.today } : {}
+        },
+        key,
+        topic
+      );
+      if (ok) added++;
+    }
+  };
+  const toTrain = ctx.items.filter((i) => i.state === 0 && i.failed_at).sort(byRecent);
+  const ofTopic = (key) => ctx.items.filter((i) => i.topic_key === key && i.state < 2 && i.failed_at).sort((a, b) => a.state - b.state || byRecent(a, b));
+  if (dayNumber > 1 || plan.week > 1) for (const item of reviewItems(ctx)) pushItem(item, true);
+  const reviewed = exercises.length;
+  if (day.topic_key && day.topic) {
+    pushItems(ofTopic(day.topic_key), day.kind === "check" ? 3 : 4);
+    pushDrills(day.topic_key, day.topic, 0, PLAN_SESSION - 2 - (exercises.length - reviewed));
+  }
+  if (diagnostic) {
+    diagnostic.patterns.slice(0, 3).forEach((p, i) => {
+      const example = p.examples[0];
+      pushDrills(
+        p.key,
+        {
+          pattern: p.pattern,
+          pair: p.pair,
+          example: example ? { given: example.given, expected: example.expected } : null
+        },
+        i + 1,
+        4
+      );
+    });
+  }
+  if (day.kind === "mistakes") {
+    pushItems(
+      toTrain.filter((i) => (i.failed_at ?? "") >= plan.created_at),
+      PLAN_SESSION
+    );
+  }
+  if (day.kind === "before_after") {
+    pushItems(
+      ctx.items.filter(
+        (i) => i.practiced && i.given && (i.last_ok_on ?? i.failed_at ?? "") >= plan.created_at.slice(0, 10)
+      ).sort((a, b) => a.state - b.state || byRecent(a, b)),
+      PLAN_SESSION - 2
+    );
+  }
+  pushItems(
+    toTrain.filter((i) => i.origin === "ranked"),
+    PLAN_SESSION
+  );
+  pushItems(
+    toTrain.filter((i) => i.origin !== "ranked"),
+    PLAN_SESSION
+  );
+  const own = exercises.length;
+  const pool = ctx.words;
+  for (const failed of [true, false]) {
+    for (const word of pool.filter((w) => w.failed === failed)) {
+      if (full(failed ? PLAN_SESSION : COACH_MIN_PATTERN_SESSION)) break;
+      const e = wordExercise(word, pool, seed, course, exercises.length % 2 === 1);
+      if (!e) continue;
+      push(
+        e,
+        {
+          key: coachItemKey({ ...e, answer: word.text }),
+          unit: `word:${word.id}`,
+          origin: "word",
+          word_ids: [word.id],
+          prompt: word.text,
+          expected: word.translation,
+          failed_at: failed ? word.last_at : null,
+          fails: failed ? 1 : 0,
+          state: failed ? word.state : null
+        },
+        null,
+        null
+      );
+    }
+  }
+  const title = day.topic_key && day.topic ? topicCopy(day.topic_key, day.topic, course).title : null;
+  return {
+    own,
+    payload: {
+      patterns: [],
+      exercises,
+      patternOf: {},
+      badges: {},
+      rankedOf: rankedIds,
+      rankedTitle: text.rankedTitle,
+      phase: "session",
+      course,
+      topicOf,
+      topics,
+      items,
+      mistakes: [],
+      plan: { id: plan.id, week: plan.week, day: dayNumber, kind: day.kind, title },
+      counts: ctx.counts
+    }
+  };
+}
+
+// shared/coachPlanService.ts
+var PENDING_LIMIT = 300;
+var RECENT_LIMIT = 300;
+var TOP_PATTERNS = 5;
+var MAX_EXERCISE = 7500;
+async function classifyPendingErrors(db, userId) {
+  try {
+    const pending = await db("coach_pending_errors", {
+      p_user: userId,
+      p_version: CLASSIFIER_VERSION,
+      p_limit: PENDING_LIMIT
+    });
+    if (!pending?.length) return;
+    await db("coach_save_classifications", {
+      p_user: userId,
+      p_rows: pending.map((row) => classificationRow(row))
+    });
+  } catch (e) {
+    console.error("coach-patterns: clasificar:", e instanceof Error ? e.message : e);
+  }
+}
+async function loadCoachPatterns(db, userId) {
+  await classifyPendingErrors(db, userId);
+  const recent = await db("coach_recent_classifications", {
+    p_user: userId,
+    p_limit: RECENT_LIMIT
+  });
+  return buildCoachPatterns(recent, TOP_PATTERNS);
+}
+var courseOf = (ctx) => ({
+  target: ctx.target_language,
+  source: ctx.source_language
+});
+var hasPlan = (ctx) => PATTERN_COURSES.includes(courseKey(courseOf(ctx)));
+var context = (db, userId, timeZone) => db("coach_plan_context", {
+  p_user: userId,
+  p_tz: timeZone,
+  p_materials: true
+});
+async function syncPlan(db, userId, timeZone) {
+  await classifyPendingErrors(db, userId);
+  const where = { p_user: userId, p_version: CLASSIFIER_VERSION };
+  const rows = await db("coach_unsynced_errors", {
+    ...where,
+    p_limit: PENDING_LIMIT
+  });
+  const course = await db("coach_course", { p_user: userId });
+  const active = Array.isArray(course) ? course[0] : course;
+  await classifyPendingRanked(db, userId, active);
+  await db("coach_save_items", {
+    ...where,
+    p_last: Math.max(0, ...rows.map((r) => r.attempt_id)),
+    p_items: lessonItems(rows).filter(
+      (i) => i.item_key.length <= 400 && JSON.stringify(i.exercise).length <= MAX_EXERCISE
+    )
+  });
+  const ctx = await context(db, userId, timeZone);
+  if (!hasPlan(ctx) || !ctx.started) return ctx;
+  const fresh = !ctx.plan || ctx.plan.completed;
+  const days = fresh ? buildWeek(ctx) : refreshWeek(ctx);
+  if (!days) return ctx;
+  await db("coach_save_plan", {
+    p_user: userId,
+    p_week: fresh ? (ctx.plan?.week ?? 0) + 1 : ctx.plan.week,
+    p_summary: {
+      errors: ctx.counts.to_train,
+      lessons: ctx.counts.from_lessons,
+      ranked: ctx.counts.from_ranked,
+      // Los de esta semana: los que más le cuestan.
+      topics: new Set(days.map((d) => d.topic_key).filter(Boolean)).size
+    },
+    p_days: days
+  });
+  return context(db, userId, timeZone);
+}
+async function coachHome(db, userId, timeZone) {
+  if (await db("coach_plan_enabled", { p_user: userId }) !== true) return { enabled: false };
+  const ctx = await syncPlan(db, userId, timeZone);
+  const supported = hasPlan(ctx);
+  const course = courseOf(ctx);
+  const states = new Map(ctx.topics.map((t) => [t.key, t.state]));
+  const locked = lockedDays(ctx);
+  const { plan } = ctx;
+  const errors = plan?.summary.errors ?? 0;
+  return {
+    enabled: true,
+    supported,
+    plus: ctx.plus,
+    trial_limit: ctx.trial_limit,
+    trial_remaining: ctx.trial_remaining,
+    started: ctx.started,
+    counts: ctx.counts,
+    today: planToday(ctx),
+    plan: plan && supported ? {
+      id: plan.id,
+      week: plan.week,
+      intro: plan.week === 1 && !plan.intro_seen && errors > 0 && !plan.days.some((d) => d.done_on) ? {
+        errors,
+        lessons: plan.summary.lessons ?? 0,
+        ranked: plan.summary.ranked ?? 0,
+        topics: plan.summary.topics ?? 0
+      } : null,
+      days: plan.days.map((d) => {
+        const copy = d.topic_key && d.topic ? topicCopy(d.topic_key, d.topic, course) : null;
+        return {
+          day: d.day,
+          kind: d.kind,
+          topic_key: d.topic_key,
+          title: copy?.title ?? null,
+          explain: copy?.explain ?? null,
+          reason: d.reason,
+          state: d.topic_key && states.get(d.topic_key) || 0,
+          done_on: d.done_on,
+          correct: d.correct,
+          total: d.total,
+          locked: locked.has(d.day)
+        };
+      })
+    } : null
+  };
+}
+async function assertFreeSession(db, userId) {
+  if (await db("coach_plan_enabled", { p_user: userId }) !== true) return;
+  const ctx = await db("coach_plan_context", {
+    p_user: userId,
+    p_tz: null,
+    p_materials: false
+  });
+  if (hasPlan(ctx) && !ctx.plus) throw new CoachStartError("plan_only", 409);
+}
+async function startPlanDay(db, userId, request) {
+  const { sessionId, day, timeZone } = request;
+  const answers = parseDiagnostic(request.diagnostic);
+  if (await db("coach_plan_enabled", { p_user: userId }) !== true) {
+    throw new CoachStartError("plan_off", 409);
+  }
+  const open = await db("coach_open_plan_session", {
+    p_user: userId,
+    p_session_id: sessionId,
+    p_tz: timeZone
+  });
+  if (open) return { ...open.payload, session_id: open.session_id, reused: true };
+  const ctx = await syncPlan(db, userId, timeZone);
+  const today = planToday(ctx);
+  if (!ctx.plan || !hasPlan(ctx) || today.day !== day)
+    throw new CoachStartError("plan_changed", 409);
+  if (lockedDays(ctx).has(day)) throw new CoachStartError("coach_trial_exhausted", 403);
+  if (today.status === "done" && !today.canAdvance) throw new CoachStartError("plan_wait", 409);
+  const course = courseOf(ctx);
+  const quiz = buildDiagnostic(course, diagnosticLevel(request.level), sessionId);
+  const found = quiz && answers ? { plan: quiz, patterns: diagnosticPatterns(quiz, answers) } : null;
+  const topic = ctx.plan.days[day - 1].topic;
+  const pairs = topic?.pair && PAIR_PATTERNS.has(topic.pattern) ? await db("coach_pair_phrases", {
+    p_target: course.target,
+    p_source: course.source,
+    p_words: topic.pair
+  }) : null;
+  const { payload, own } = buildPlanDay(ctx, day, sessionId, found, pairs);
+  const few = day === 1 ? !ctx.plan.days[0].topic_key || own < COACH_MIN_PATTERN_SESSION : false;
+  if (quiz && !answers && (few || payload.exercises.length < COACH_MIN_PATTERN_SESSION)) {
+    return { phase: "diagnostic", session_id: sessionId, plan: quiz, base: [] };
+  }
+  const clean = payload.exercises.length === 0 || found && found.patterns.length === 0 && own === 0;
+  if (clean && !answers) throw new CoachStartError("nothing_to_train", 409);
+  const review = ctx.plan.days[day - 1].kind === "before_after" ? withTitles(
+    await db("coach_week_review", { p_user: userId, p_plan: ctx.plan.id }),
+    course
+  ) : null;
+  const session = clean ? {
+    ...payload,
+    phase: "clean",
+    exercises: [],
+    items: {},
+    topicOf: {},
+    topics: {},
+    rankedOf: {},
+    review
+  } : { ...payload, review };
+  const started = await db("coach_start_plan_day", {
+    p_user: userId,
+    p_session_id: sessionId,
+    p_plan: ctx.plan.id,
+    p_day: day,
+    p_tz: timeZone,
+    p_diagnostic: answers?.length ?? 0,
+    p_payload: session
+  });
+  return { ...started.payload, session_id: started.session_id, reused: started.reused };
+}
+function withTitles(review, course) {
+  return {
+    ...review,
+    topics: review.topics.map(
+      (t) => "pattern" in t.topic ? { ...t, title: topicCopy(t.key, t.topic, course).title } : t
+    )
+  };
+}
+async function weekReview(db, userId) {
+  const ctx = await db("coach_plan_context", {
+    p_user: userId,
+    p_tz: null,
+    p_materials: false
+  });
+  if (!ctx.plan || !hasPlan(ctx)) return null;
+  const review = await db("coach_week_review", {
+    p_user: userId,
+    p_plan: ctx.plan.id
+  });
+  return withTitles(review, courseOf(ctx));
+}
 export {
-  CLASSIFIER_VERSION,
   CoachStartError,
-  buildCoachPatterns,
-  classificationRow,
-  startCoachSession
+  assertFreeSession,
+  coachHome,
+  loadCoachPatterns,
+  startCoachSession,
+  startPlanDay,
+  weekReview
 };

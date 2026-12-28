@@ -1,9 +1,10 @@
 import { Tabs } from 'expo-router';
-import { BookOpen, Dumbbell, Swords, User, Users } from 'lucide-react-native';
+import { BookOpen, Dumbbell, Sparkles, Swords, User, Users } from 'lucide-react-native';
 import { Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { colors, useTheme } from '@/design-system';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { useCoachOn } from '@/features/coach/plan/api';
 import { useFriends } from '@/features/friends/api';
 import { BattleInviteBanner } from '@/features/friends/components/BattleInviteBanner';
 import { useBattleInvitePush } from '@/features/friends/push';
@@ -46,6 +47,7 @@ export default function TabsLayout() {
   useBattleInvitePush();
   // Tutorial (partida de prueba) para cuentas recién creadas.
   const userId = useAuth().session?.user.id;
+  const coachOn = useCoachOn() !== null;
   // La voz sintetizada habla en el idioma que estudiás.
   const me = useMyProfile();
   useSpeechLanguage(me.data?.profile.target_language);
@@ -118,8 +120,14 @@ export default function TabsLayout() {
         <Tabs.Screen
           name="practice"
           options={{
-            title: t.review,
-            tabBarIcon: ({ color, size }) => <Dumbbell color={color} size={size} />,
+            // Mismo lugar y misma ruta: con el Coach nuevo encendido sólo cambia el nombre.
+            title: coachOn ? t.coach : t.review,
+            tabBarIcon: ({ color, size }) =>
+              coachOn ? (
+                <Sparkles color={color} size={size} />
+              ) : (
+                <Dumbbell color={color} size={size} />
+              ),
           }}
         />
         <Tabs.Screen

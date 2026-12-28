@@ -225,7 +225,7 @@ export type CoachDb = (fn: string, args: Record<string, unknown>) => Promise<unk
 const RANKED_PENDING_LIMIT = 100;
 const MAX_DIAGNOSTIC = 10;
 
-function parseDiagnostic(raw: unknown): DiagnosticAnswer[] | null {
+export function parseDiagnostic(raw: unknown): DiagnosticAnswer[] | null {
   if (raw === undefined || raw === null) return null;
   if (!Array.isArray(raw) || raw.length === 0 || raw.length > MAX_DIAGNOSTIC) {
     throw new CoachStartError('invalid_request', 400);
@@ -354,8 +354,8 @@ export async function startCoachSession(
   };
 }
 
-/** Los errores de Ranked pendientes, clasificados. Si algo falla, la sesión sigue sin ellos. */
-async function rankedOf(db: CoachDb, userId: string, course: CoachCourse) {
+/** Une a un tema los errores de Ranked nuevos. Si algo falla, la sesión sigue sin ellos. */
+export async function classifyPendingRanked(db: CoachDb, userId: string, course: CoachCourse) {
   const where = { p_user: userId, p_source: course.source };
   try {
     const pending = (await db('coach_pending_ranked', {
@@ -368,13 +368,26 @@ async function rankedOf(db: CoachDb, userId: string, course: CoachCourse) {
       await db('coach_save_ranked_topics', {
         ...where,
         p_version: CLASSIFIER_VERSION,
-        p_rows: pending.map((r) => ({ id: r.id, tags: classifyRanked(r, course) })),
+        // Con la clave del tema: la base la necesita para agrupar (coach_save_items).
+        p_rows: pending.map((r) => ({
+          id: r.id,
+          tags: classifyRanked(r, course).map((t) => ({ ...t, key: topicKeyOf(t) })),
+        })),
       });
     }
   } catch (e) {
     console.error('coach-patterns: temas de Ranked:', e instanceof Error ? e.message : e);
   }
-  const found = (await db('coach_ranked_candidates', { ...where, p_lang: course.target })) as {
+}
+
+/** Los errores de Ranked pendientes, clasificados. */
+async function rankedOf(db: CoachDb, userId: string, course: CoachCourse) {
+  await classifyPendingRanked(db, userId, course);
+  const found = (await db('coach_ranked_candidates', {
+    p_user: userId,
+    p_source: course.source,
+    p_lang: course.target,
+  })) as {
     rows: RankedCandidate[];
     fill: Fill;
   };

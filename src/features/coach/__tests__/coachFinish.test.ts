@@ -59,7 +59,7 @@ describe('terminar una sesión del Coach', () => {
 
   it('sin conexión: queda en el teléfono y sale igual al volver, sólo con su cuenta', async () => {
     rpc.mockRejectedValueOnce(new TypeError('Network request failed'));
-    await expect(finishCoachSession('u1', input)).resolves.toBeUndefined();
+    await expect(finishCoachSession('u1', input)).resolves.toBeNull();
     expect(await coachOutbox.pending()).toEqual(['s1']);
     rpc.mockResolvedValue({ data: { saved: true }, error: null });
     const later = Date.now() + 10 * 60_000;
