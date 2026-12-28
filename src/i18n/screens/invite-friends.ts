@@ -43,7 +43,9 @@ export const inviteFriendsStrings = defineStrings({
     invitedBySomeone: '¿Te invitó alguien?',
     inviteCodeLabel: 'Código de invitación',
     inviteCodeHint: 'Sólo se puede cargar una vez, en los primeros días de tu cuenta.',
-    claimed: (username: string) => `¡Listo! Te sumaste con la invitación de @${username}.`,
+    inviteCodeOptional: 'Código de invitación (opcional)',
+    claimed: (username: string, friends?: boolean) =>
+      `¡Listo! Te sumaste con la invitación de @${username}.${friends ? ' ¡Ya son amigos!' : ''}`,
     useCode: 'Usar código',
   },
   en: {
@@ -87,7 +89,9 @@ export const inviteFriendsStrings = defineStrings({
     invitedBySomeone: 'Did someone invite you?',
     inviteCodeLabel: 'Invite code',
     inviteCodeHint: 'You can only enter one once, during your account’s first few days.',
-    claimed: (username: string) => `Done! You joined with @${username}’s invite.`,
+    inviteCodeOptional: 'Invite code (optional)',
+    claimed: (username: string, friends?: boolean) =>
+      `Done! You joined with @${username}’s invite.${friends ? ' You’re now friends!' : ''}`,
     useCode: 'Use code',
   },
   'pt-BR': {
@@ -131,7 +135,9 @@ export const inviteFriendsStrings = defineStrings({
     invitedBySomeone: 'Alguém te convidou?',
     inviteCodeLabel: 'Código de convite',
     inviteCodeHint: 'Só dá para usar uma vez, nos primeiros dias da sua conta.',
-    claimed: (username: string) => `Pronto! Você entrou com o convite de @${username}.`,
+    inviteCodeOptional: 'Código de convite (opcional)',
+    claimed: (username: string, friends?: boolean) =>
+      `Pronto! Você entrou com o convite de @${username}.${friends ? ' Agora vocês são amigos!' : ''}`,
     useCode: 'Usar código',
   },
   it: {
@@ -175,7 +181,9 @@ export const inviteFriendsStrings = defineStrings({
     invitedBySomeone: 'Ti ha invitato qualcuno?',
     inviteCodeLabel: 'Codice di invito',
     inviteCodeHint: 'Puoi inserirlo solo una volta, nei primi giorni del tuo account.',
-    claimed: (username: string) => `Fatto! Ti sei iscritto con l’invito di @${username}.`,
+    inviteCodeOptional: 'Codice invito (facoltativo)',
+    claimed: (username: string, friends?: boolean) =>
+      `Fatto! Ti sei iscritto con l’invito di @${username}.${friends ? ' Ora siete amici!' : ''}`,
     useCode: 'Usa codice',
   },
   fr: {
@@ -219,8 +227,9 @@ export const inviteFriendsStrings = defineStrings({
     invitedBySomeone: 'Quelqu’un t’a invité ?',
     inviteCodeLabel: 'Code d’invitation',
     inviteCodeHint: 'Tu ne peux le saisir qu’une fois, dans les premiers jours de ton compte.',
-    claimed: (username: string) =>
-      `C’est fait ! Tu as rejoint PolyGo avec l’invitation de @${username}.`,
+    inviteCodeOptional: 'Code d’invitation (facultatif)',
+    claimed: (username: string, friends?: boolean) =>
+      `C’est fait ! Tu as rejoint PolyGo avec l’invitation de @${username}.${friends ? ' Vous êtes maintenant amis !' : ''}`,
     useCode: 'Utiliser le code',
   },
 });

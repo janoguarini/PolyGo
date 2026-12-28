@@ -22,7 +22,10 @@ export function ReferralBootstrap() {
       if (running) return;
       running = true;
       try {
-        await processPendingReferral();
+        // Quien invitó y quien llegó quedan amigos: la lista se vuelve a pedir.
+        if (await processPendingReferral()) {
+          void qc.invalidateQueries({ queryKey: ['friends'] });
+        }
         await syncMyReferral().catch(() => null);
         const res = await syncCosmetics().catch(() => null);
         if (res && (res.suspended.length || res.restored.length)) {

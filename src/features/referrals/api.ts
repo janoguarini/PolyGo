@@ -103,10 +103,12 @@ export function useMyReferral() {
 }
 
 export async function claimReferral(code: string) {
-  return callPendingRpc<{ referrer_username: string; status: ReferralInvite['status'] }>(
-    'claim_referral',
-    { p_code: code },
-  );
+  return callPendingRpc<{
+    referrer_username: string;
+    status: ReferralInvite['status'];
+    /** Quedaron amigos (20270410120000_referral_friendship); ausente en un servidor anterior. */
+    friends?: boolean;
+  }>('claim_referral', { p_code: code });
 }
 
 export function useClaimReferral() {
@@ -115,9 +117,16 @@ export function useClaimReferral() {
     mutationFn: claimReferral,
     onSuccess: async (res) => {
       // Código cargado a mano (el camino de iOS para quien instaló desde un enlace).
-      track('referral_validated', { kind: 'manual', source: 'manual', status: res?.status ?? null });
+      track('referral_validated', {
+        kind: 'manual',
+        source: 'manual',
+        status: res?.status ?? null,
+      });
       await clearPendingInviteCode();
-      await qc.invalidateQueries({ queryKey: ['referrals'] });
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ['referrals'] }),
+        qc.invalidateQueries({ queryKey: ['friends'] }),
+      ]);
     },
   });
 }
@@ -130,8 +139,11 @@ export interface PendingReferral {
   code: string;
   /** Tipo de enlace: invite, achievement, victory, challenge (o 'legacy' para polygo://invite/…). */
   kind: string;
-  /** link = se abrió un enlace con la app instalada; install_referrer = vino por Google Play. */
-  source: 'link' | 'install_referrer';
+  /**
+   * link = se abrió un enlace con la app instalada; install_referrer = vino por Google Play;
+   * manual = escrito en el registro.
+   */
+  source: 'link' | 'install_referrer' | 'manual';
   savedAt: string;
 }
 
@@ -171,7 +183,10 @@ export async function readPendingReferral(): Promise<PendingReferral | null> {
       return {
         code: parsed.code,
         kind: typeof parsed.kind === 'string' ? parsed.kind : 'legacy',
-        source: parsed.source === 'install_referrer' ? 'install_referrer' : 'link',
+        source:
+          parsed.source === 'install_referrer' || parsed.source === 'manual'
+            ? parsed.source
+            : 'link',
         savedAt: typeof parsed.savedAt === 'string' ? parsed.savedAt : '',
       };
     }

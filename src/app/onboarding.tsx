@@ -50,6 +50,7 @@ import { placementMinutes } from '@/features/placement/strings';
 import { isUsernameAvailable } from '@/features/profile/api';
 import { useCompleteOnboarding } from '@/features/profile/hooks';
 import { useUsernameCheck } from '@/features/profile/useUsernameCheck';
+import { InviteCodeField, useInviteCode } from '@/features/referrals/InviteCodeField';
 import {
   INTERFACE_LANGUAGES,
   INTERFACE_LANGUAGE_FLAGS,
@@ -141,7 +142,8 @@ export default function OnboardingScreen() {
   const scene = languageBackground(courseByCode(courseCode)?.target);
   const sceneSources = useMemo(() => (scene ? [scene] : []), [scene]);
   const complete = useCompleteOnboarding();
-  // Escribiendo el nombre: sólo el campo, arriba de todo, para que el teclado nunca lo tape.
+  const invite = useInviteCode();
+  // Escribiendo el nombre (o el código): sólo los campos, arriba, para que el teclado nunca los tape.
   const typingName = useKeyboardVisible() && STEPS[stepIndex] === 'username';
 
   const step = STEPS[stepIndex]!;
@@ -234,6 +236,8 @@ export default function OnboardingScreen() {
       } finally {
         setCheckingUsername(false);
       }
+      // Antes de registrar: ReferralBootstrap lo lee apenas se entra a la app.
+      await invite.keepForLater();
       // Al completarse, el perfil se invalida y el guard del layout lleva a las tabs.
       complete.mutate(
         {
@@ -519,6 +523,8 @@ export default function OnboardingScreen() {
               submitError={usernameError}
               onSubmit={() => void next()}
             />
+            {/* Opcional. Se esconde mientras se escribe el nombre: el teclado deja poco lugar. */}
+            {typingName && !invite.focused ? null : <InviteCodeField invite={invite} />}
           </View>
         )}
       </Animated.View>

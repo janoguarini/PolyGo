@@ -61,35 +61,37 @@ export async function captureInstallReferrerOnce(): Promise<void> {
   }
 }
 
-let processing: Promise<void> | null = null;
+let processing: Promise<boolean> | null = null;
 
 /**
  * Canjea el código guardado (con la cuenta lista: registro terminado). Idempotente y sin
  * reintentos dobles: dos llamadas a la vez comparten la misma. Un rechazo del servidor (código
  * inválido, autorreferido, cuenta ya atribuida o vieja) descarta el código; un error de red lo deja
- * para la próxima.
+ * para la próxima. Devuelve si se canjeó un código (cambian los amigos).
  */
-export function processPendingReferral(): Promise<void> {
+export function processPendingReferral(): Promise<boolean> {
   processing ??= run().finally(() => {
     processing = null;
   });
   return processing;
 }
 
-async function run(): Promise<void> {
+async function run(): Promise<boolean> {
   const pending = await readPendingReferral();
-  if (!pending) return;
+  if (!pending) return false;
   const props = (p: PendingReferral) => ({ kind: p.kind, source: p.source });
   try {
     const res = await claimReferral(pending.code);
     await clearPendingInviteCode();
     track('referral_validated', { ...props(pending), status: res?.status ?? null });
+    return true;
   } catch (error) {
     const err = error as { code?: string; message?: string } | null;
     if (err?.code) {
       await clearPendingInviteCode();
       track('referral_rejected', { ...props(pending), reason: rejectionReason(err.message) });
     }
+    return false;
   }
 }
 

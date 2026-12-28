@@ -46,11 +46,44 @@ jest.mock('@/features/profile/hooks', () => ({
   useCompleteOnboarding: () => ({ mutate: mockMutate, isPending: false, isError: false }),
 }));
 
+const mockClaim = jest.fn();
+const mockPending = jest.fn();
+const mockSaveCode = jest.fn();
+jest.mock('@/features/referrals/api', () => {
+  const { useState } = jest.requireActual('react');
+  return {
+    readPendingReferral: () => mockPending(),
+    savePendingInviteCode: (...args: unknown[]) => mockSaveCode(...args),
+    referralErrorMessage: () => 'No encontramos ese código.',
+    // Como useMutation: guarda el resultado o el error de mockClaim.
+    useClaimReferral: () => {
+      const [state, setState] = useState({});
+      return {
+        isSuccess: 'data' in state,
+        isError: 'error' in state,
+        isPending: false,
+        ...state,
+        reset: () => setState({}),
+        mutate: (code: string) => {
+          try {
+            setState({ data: mockClaim(code) });
+          } catch (error) {
+            setState({ error });
+          }
+        },
+      };
+    },
+  };
+});
+
 let mockKeyboard = false;
 jest.mock('@/lib/useKeyboardVisible', () => ({ useKeyboardVisible: () => mockKeyboard }));
 
 beforeEach(() => {
   mockKeyboard = false;
+  mockClaim.mockReset();
+  mockPending.mockReset().mockResolvedValue(null);
+  mockSaveCode.mockReset().mockResolvedValue(undefined);
   mockMutate.mockReset();
   mockAvailable.mockReset().mockResolvedValue(true);
   mockSaveUi.mockReset().mockResolvedValue('saved');
@@ -181,6 +214,90 @@ describe('registro gamificado', () => {
     });
     expect(screen.getByText('Ese nombre ya está en uso.')).toBeTruthy();
     expect(mockMutate).not.toHaveBeenCalled();
+  });
+});
+
+describe('¿Te invitó alguien? (opcional)', () => {
+  const FIELD = 'Código de invitación (opcional)';
+  const finish = () =>
+    act(async () => {
+      await press('¡Empezar a jugar! 🎮');
+    });
+
+  it('plegado: no estorba y sin código se registra igual', async () => {
+    await render(<OnboardingScreen />);
+    await toUsernameStep();
+    expect(screen.getByText('¿Te invitó alguien?')).toBeTruthy();
+    expect(screen.queryByLabelText(FIELD)).toBeNull();
+    await fireEvent.changeText(screen.getByLabelText('Nombre de jugador'), 'polyfan');
+    await finish();
+    expect(mockMutate).toHaveBeenCalled();
+    expect(mockSaveCode).not.toHaveBeenCalled();
+  });
+
+  it('usar el código confirma quién invitó y que ya son amigos', async () => {
+    mockClaim.mockReturnValue({ referrer_username: 'karina', status: 'pending', friends: true });
+    await render(<OnboardingScreen />);
+    await toUsernameStep();
+    await press('¿Te invitó alguien?');
+    await fireEvent.changeText(screen.getByLabelText(FIELD), 'abc123');
+    await press('Usar código');
+    expect(mockClaim).toHaveBeenCalledWith('PG-ABC123');
+    expect(
+      screen.getByText('¡Listo! Te sumaste con la invitación de @karina. ¡Ya son amigos!'),
+    ).toBeTruthy();
+    await finish();
+    expect(mockSaveCode).not.toHaveBeenCalled();
+  });
+
+  it('escrito sin tocar «Usar código»: se guarda antes de registrar', async () => {
+    await render(<OnboardingScreen />);
+    await toUsernameStep();
+    await press('¿Te invitó alguien?');
+    await fireEvent.changeText(screen.getByLabelText(FIELD), 'PG-ABC123');
+    await finish();
+    expect(mockSaveCode).toHaveBeenCalledWith('PG-ABC123', { kind: 'invite', source: 'manual' });
+    expect(mockSaveCode.mock.invocationCallOrder[0]!).toBeLessThan(
+      mockMutate.mock.invocationCallOrder[0]!,
+    );
+  });
+
+  it('un código rechazado se avisa, no se guarda y no traba el registro', async () => {
+    mockClaim.mockImplementation(() => {
+      throw Object.assign(new Error('invalid_code'), { code: '22023' });
+    });
+    await render(<OnboardingScreen />);
+    await toUsernameStep();
+    await press('¿Te invitó alguien?');
+    await fireEvent.changeText(screen.getByLabelText(FIELD), 'PG-ZZZZZZ');
+    await press('Usar código');
+    expect(screen.getByText('No encontramos ese código.')).toBeTruthy();
+    await finish();
+    expect(mockSaveCode).not.toHaveBeenCalled();
+    expect(mockMutate).toHaveBeenCalled();
+  });
+
+  it('si llegó por un enlace, el código ya aparece cargado', async () => {
+    mockPending.mockResolvedValue({ code: 'PG-ABC123', kind: 'invite', source: 'link' });
+    await render(<OnboardingScreen />);
+    await toUsernameStep();
+    expect(screen.getByLabelText(FIELD).props.value).toBe('PG-ABC123');
+    await finish();
+    // Sigue guardado como estaba: no se pisa de dónde vino.
+    expect(mockSaveCode).not.toHaveBeenCalled();
+    expect(mockMutate).toHaveBeenCalled();
+  });
+
+  it('con el teclado abierto: escondido al escribir el nombre, visible al escribir el código', async () => {
+    await render(<OnboardingScreen />);
+    await toUsernameStep();
+    await press('¿Te invitó alguien?');
+    await fireEvent(screen.getByLabelText(FIELD), 'focus');
+    mockKeyboard = true;
+    await fireEvent.changeText(screen.getByLabelText(FIELD), 'PG-ABC');
+    expect(screen.getByLabelText(FIELD).props.value).toBe('PG-ABC');
+    await fireEvent(screen.getByLabelText(FIELD), 'blur');
+    expect(screen.queryByLabelText(FIELD)).toBeNull();
   });
 });
 

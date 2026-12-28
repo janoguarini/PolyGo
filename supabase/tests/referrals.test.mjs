@@ -211,10 +211,11 @@ test('hitos 3, 5 y 10: premios exactos, una sola vez y persistentes', async () =
   await validInvite(ref);
   s = await status(ref);
   assert.equal(await balance(ref), start + 750);
+  // Sólo los de invitación: los días de Plus también dejan sus ítems (20270213120000).
   const owned = async () =>
     (
       await db.query(
-        `select item_id from public.user_cosmetics where user_id = $1 order by item_id`,
+        `select item_id from public.user_cosmetics where user_id = $1 and source = 'referral' order by item_id`,
         [ref],
       )
     ).rows.map((r) => r.item_id);

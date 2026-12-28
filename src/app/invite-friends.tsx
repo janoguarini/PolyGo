@@ -16,14 +16,7 @@ import {
   Zap,
 } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
-import {
-  AccessibilityInfo,
-  Animated,
-  Pressable,
-  Share,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { AccessibilityInfo, Animated, Pressable, Share, StyleSheet, View } from 'react-native';
 
 import { cosmeticById } from '@shared/cosmetics';
 import { REFERRAL_GOAL, inviteLink, nextMilestone, parseInviteCode } from '@shared/referrals';
@@ -478,7 +471,10 @@ function ClaimCodeCard() {
         <FormMessage tone="error" message={referralErrorMessage(claim.error)} />
       ) : null}
       {claim.isSuccess ? (
-        <FormMessage tone="success" message={s.claimed(claim.data.referrer_username)} />
+        <FormMessage
+          tone="success"
+          message={s.claimed(claim.data.referrer_username, claim.data.friends)}
+        />
       ) : null}
       <Button
         label={s.useCode}
