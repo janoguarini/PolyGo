@@ -24,7 +24,7 @@
 --
 -- Rollback: supabase/rollback/20270420120000_coach_results.down.sql (antes, volver a la versión
 -- anterior de la Edge Function coach-patterns).
--- ESTADO: PENDIENTE, sin aplicar.
+-- ESTADO: APLICADA en producción el 2026-12-28 20:42 UTC (historial 333).
 
 -- ---------- 1. configuración ----------
 create or replace function public.coach_config()
