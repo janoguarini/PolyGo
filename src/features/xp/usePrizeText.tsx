@@ -1,9 +1,11 @@
-import { Crown, Gem, Image as ImageIcon, Medal, Zap } from 'lucide-react-native';
+import { Crown, Gem, Medal, Zap } from 'lucide-react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { cosmeticById } from '@shared/cosmetics';
 
-import { PolyCoin, colors } from '@/design-system';
+import { PolyCoin, colors, radii } from '@/design-system';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
+import { ProfileBackdrop } from '@/features/cosmetics/ProfileBackdrop';
 import { cosmeticStrings } from '@/features/cosmetics/strings';
 import { useStrings } from '@/i18n';
 
@@ -56,7 +58,16 @@ export function PrizeIcon({
     case 'title':
       return <Crown color={colors.gold} fill={colors.gold} size={size} />;
     case 'item':
-      if (prize.id.startsWith('bg_')) return <ImageIcon color={colors.primarySoft} size={size} />;
+      if (prize.id.startsWith('bg_')) {
+        return (
+          <ProfileBackdrop
+            backgroundId={prize.id}
+            style={[styles.background, { width: size * 2.6, height: size * 1.6 }]}
+          >
+            <View />
+          </ProfileBackdrop>
+        );
+      }
       return avatarId ? (
         <FramedAvatar avatarId={avatarId} size={Math.round(size * 1.3)} frameId={prize.id} />
       ) : (
@@ -68,3 +79,5 @@ export function PrizeIcon({
       return <PolyCoin size={size} />;
   }
 }
+
+const styles = StyleSheet.create({ background: { padding: 0, borderRadius: radii.sm } });

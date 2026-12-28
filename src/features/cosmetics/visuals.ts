@@ -106,20 +106,6 @@ export const DEFAULT_BACKGROUND: BackgroundStyle = {
 
 export const BACKGROUND_STYLES: Record<string, BackgroundStyle> = {
   bg_solid: DEFAULT_BACKGROUND,
-  // Premios por nivel.
-  bg_level_15: {
-    colors: ['#7C3AED', '#3B0F7A', '#14082E'],
-    pattern: 'sparkles',
-    accent: '#E9D5FF',
-  },
-  bg_level_25: { colors: ['#0891B2', '#0B3B5C', '#081526'], pattern: 'waves', accent: '#67E8F9' },
-  bg_level_45: {
-    colors: ['#EA580C', '#9F1239', '#2A0A12'],
-    pattern: 'sparkles',
-    accent: '#FED7AA',
-  },
-  bg_level_65: { colors: ['#059669', '#064E3B', '#04201A'], pattern: 'stars', accent: '#A7F3D0' },
-  bg_level_85: { colors: ['#C026D3', '#5B21B6', '#0F0B1E'], pattern: 'stars', accent: '#F5D0FE' },
   // ---- retirados ----
   bg_ocean: { colors: ['#075985', '#0A1A33'], pattern: 'waves', accent: '#38BDF8' },
   bg_wine: { colors: ['#881337', '#2A0E1A'] },

@@ -91,9 +91,18 @@ export const BACKGROUND_IMAGES: Record<string, ImageSourcePropType> = {
   bg_dimension: require('../../../assets/profile/backgrounds/dimension.webp'),
   bg_temple: require('../../../assets/profile/backgrounds/temple.webp'),
   bg_plus_diamond: require('../../../assets/profile/backgrounds/plus-diamond.webp'),
+  // Premios por nivel (shared/levelRewards.ts).
+  bg_level_15: require('../../../assets/profile/backgrounds/amethyst.webp'),
+  bg_level_25: require('../../../assets/profile/backgrounds/lagoon.webp'),
+  bg_level_45: require('../../../assets/profile/backgrounds/ember.webp'),
+  bg_level_65: require('../../../assets/profile/backgrounds/jungle.webp'),
+  bg_level_85: require('../../../assets/profile/backgrounds/nebula.webp'),
 };
 
-/** Todas las escenas de fondo miden lo mismo (panorámicas 3:1). */
+/**
+ * Todas las escenas son panorámicas 3:1. Las nuevas van a 2172 × 724: la tarjeta en un teléfono 3x mide
+ * ~1170 × 710 px, y a 1200 × 400 el arte se estira casi al doble.
+ */
 export const BACKGROUND_ART_SIZE = { width: 1200, height: 400 } as const;
 
 /**
@@ -121,6 +130,16 @@ export const BACKGROUND_FOCUS: Record<string, { x: number; y: number; zoom: numb
   bg_temple: { x: 0.5, y: 0.5, zoom: 1.16 },
   // La corona de diamante centrada (el arte tiene el brillo bajado para que el nombre se lea encima).
   bg_plus_diamond: { x: 0.76, y: 0.45, zoom: 1 },
+  // El cristal grande, en el centro.
+  bg_level_15: { x: 0.53, y: 0.5, zoom: 1 },
+  // La cascada con la luna.
+  bg_level_25: { x: 0.58, y: 0.5, zoom: 1 },
+  // El volcán y el río de lava.
+  bg_level_45: { x: 0.56, y: 0.5, zoom: 1 },
+  // El portal con la luna.
+  bg_level_65: { x: 0.53, y: 0.5, zoom: 1 },
+  // La cabeza de la ballena, su ojo y la galaxia.
+  bg_level_85: { x: 0.62, y: 0.5, zoom: 1 },
 };
 
 /** Insignias ilustradas del perfil (assets/profile/badges, 256 × 256). */
