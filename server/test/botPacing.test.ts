@@ -9,7 +9,7 @@ import { test } from 'node:test';
 
 import { io as connect, type Socket } from 'socket.io-client';
 
-import { ARCADE, createChallengeStream } from '../../shared/arcade';
+import { ARCADE, CHALLENGE_KINDS, createChallengeStream } from '../../shared/arcade';
 import { TIERS } from '../../shared/ranking';
 import {
   BOT_PACING,
@@ -96,14 +96,17 @@ test('objetivo: mediana de las últimas partidas × factor del rango, con variac
   assert.equal(a, b);
   // Sólo mira las últimas `historySize`.
   const many = Array.from({ length: 30 }, (_, i) => (i < BOT_PACING.historySize ? 5000 : 50_000));
-  assert.equal(botTargetScore(many, BRONZE, fixed), botTargetScore([5000, 5000], BRONZE, fixed));
+  assert.equal(
+    botTargetScore(many, BRONZE, fixed),
+    botTargetScore(Array<number>(10).fill(5000), BRONZE, fixed),
+  );
   // Ignora puntajes inválidos.
   assert.equal(botTargetScore([0, -5, Number.NaN, 4000], BRONZE, fixed), null);
 });
 
-test('objetivo por rango: en Bronce un 13 % menos y cada rango más exigente', () => {
+test('objetivo por rango: Bronce 65 %, Plata 70 % y cada rango más exigente', () => {
   const factors = TIERS.map((t) => BOT_PACING.targetFactorByTier[t.id]);
-  assert.equal(factors[0], 0.87);
+  assert.deepEqual(factors.slice(0, 2), [0.65, 0.7]);
   for (let i = 1; i < factors.length; i++) assert.ok(factors[i]! > factors[i - 1]!);
   // Vara absoluta: sin piso en Bronce y Plata; desde Oro, cada rango más alto que el anterior.
   const floors = TIERS.map((t) => BOT_PACING.tierFloorScore[t.id]);
@@ -118,7 +121,7 @@ test('objetivo por rango: en Bronce un 13 % menos y cada rango más exigente', (
   for (const tier of TIERS) {
     const rating = Math.max(tier.minRating, 150);
     assert.equal(
-      botTargetScore([20_000, 20_000], rating, noSpread),
+      botTargetScore(Array<number>(5).fill(20_000), rating, noSpread),
       Math.round(20_000 * BOT_PACING.targetFactorByTier[tier.id]),
       tier.id,
     );
@@ -134,7 +137,7 @@ test('vara absoluta: desde Oro el objetivo nunca baja del piso del rango', () =>
   for (const tier of TIERS) {
     const rating = Math.max(tier.minRating, 150);
     const floor = BOT_PACING.tierFloorScore[tier.id];
-    const low = botTargetScore([2_000, 2_000], rating, noSpread);
+    const low = botTargetScore(Array<number>(5).fill(2_000), rating, noSpread);
     const none = botTargetScore([], rating, noSpread);
     if (floor > 0) {
       // Un puntaje bajo (no sabe lo de su rango) no arrastra al rival hacia abajo.
@@ -144,6 +147,39 @@ test('vara absoluta: desde Oro el objetivo nunca baja del piso del rango', () =>
     } else {
       assert.equal(low, Math.round(2_000 * BOT_PACING.targetFactorByTier[tier.id]), tier.id);
       assert.equal(none, null, tier.id);
+    }
+  }
+});
+
+test('primeras partidas: el objetivo sube de a poco (45 %, 55 % y el del rango), sin tocar el piso', () => {
+  const noSpread = (() => {
+    const seq = [1, 0.25];
+    let i = 0;
+    return () => seq[i++ % 2]!;
+  })();
+  const at = (games: number, rating: number) =>
+    botTargetScore(Array<number>(games).fill(10_000), rating, noSpread);
+  assert.deepEqual(
+    [1, 2, 3, 4, 10].map((n) => at(n, BRONZE)),
+    [null, 4_500, 5_500, 6_500, 6_500],
+  );
+  // En Oro la subida no baja de la vara absoluta.
+  assert.equal(at(2, 800), BOT_PACING.tierFloorScore.gold);
+});
+
+test('todos los formatos tienen tiempo: el bot nunca responde al instante (tampoco en «Imagen»)', () => {
+  const random = seededRandom(7);
+  for (const kind of CHALLENGE_KINDS) {
+    for (let i = 0; i < 200; i++) {
+      const { delayMs } = pacedBotMove({
+        target: 9_000,
+        score: 0,
+        elapsedMs: 50_000,
+        kind,
+        rules: ARCADE,
+        random,
+      });
+      assert.ok(Number.isFinite(delayMs) && delayMs >= 350, `${kind}: ${delayMs}`);
     }
   }
 });
@@ -217,6 +253,8 @@ async function playerWinRate(
   games = 200,
   // El jugador de la prueba de producción: 8048, 9132, 11554…
   history: readonly number[] = [9132, 8048, 8600, 8900, 8300],
+  /** Cuánto varía el puntaje de la persona entre partidas (log-normal). */
+  humanSpread = 0.12,
 ): Promise<number> {
   const playerMedian = median([...history]);
   const random = seededRandom(99);
@@ -227,7 +265,7 @@ async function playerWinRate(
     const u = Math.max(random(), 1e-9);
     const v = random();
     const z = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-    const human = playerMedian * Math.exp(0.12 * z);
+    const human = playerMedian * Math.exp(humanSpread * z);
     if (human > bot) playerWins++;
   }
   return playerWins / games;
@@ -240,12 +278,13 @@ const tierRating = (id: string) => {
   return Math.round((Math.max(TIERS[i]!.minRating, 150) + next) / 2);
 };
 
-test('simulación: en Bronce se gana al menos 7 de cada 10 (con margen: ≥ 75 %)', async (t) => {
-  const bronze = await playerWinRate(BRONZE);
-  const silver = await playerWinRate(tierRating('silver'));
+test('simulación: con la variación real de las personas, Bronce y Plata se ganan ≥ 75 %', async (t) => {
+  // Variación medida en producción (diciembre 2026): 42 % en Bronce y 28 % en Plata.
+  const bronze = await playerWinRate(BRONZE, 200, undefined, 0.42);
+  const silver = await playerWinRate(tierRating('silver'), 200, undefined, 0.28);
   t.diagnostic(`Bronce: el jugador ganó ${pct(bronze)}; Plata: ${pct(silver)}`);
   assert.ok(bronze >= 0.75, `Bronce ${pct(bronze)}`);
-  assert.ok(silver >= 0.6 && silver < bronze, `Plata ${pct(silver)}`);
+  assert.ok(silver >= 0.75, `Plata ${pct(silver)}`);
 });
 
 test('simulación: quien tiene el nivel sube cada vez más despacio; arriba, menos de la mitad', async (t) => {

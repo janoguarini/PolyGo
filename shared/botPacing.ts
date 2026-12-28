@@ -4,7 +4,7 @@
  * El bot de siempre (botArcadeMove) juega según el RATING: con poco ELO juega flojo. Pero un jugador
  * nuevo tiene poco ELO aunque juegue bien, y en el modo de 60 s con combos la diferencia se multiplica
  * (8000 a 900). Acá el bot apunta a un PUNTAJE: la mediana de las últimas partidas del jugador, ajustada
- * por su rango (en Bronce un 13 % menos; cada rango, más exigente) y con variación entre partidas, y
+ * por su rango (en Bronce un 35 % menos; cada rango, más exigente) y con variación entre partidas, y
  * regula precisión y ritmo durante la partida para terminar cerca de ese objetivo. No mira al rival:
  * sólo su propio puntaje contra su propio plan. Desde Oro hay además una vara absoluta
  * (tierFloorScore): el rival nunca apunta por debajo de lo que saca alguien con el nivel del rango, así
@@ -23,21 +23,27 @@ export const BOT_PACING = {
   /** Con menos que esto no hay objetivo: se usa el bot de siempre. */
   minHistory: 2,
   /**
-   * El objetivo es la mediana × el factor del rango del jugador: en Bronce el rival apunta un 10 %
-   * por debajo de tu nivel y cada rango se pone más difícil (en los rangos altos, por encima). Así
-   * subir de los primeros rangos es accesible y los altos cuestan. Ver la simulación por rango en
-   * server/test/botPacing.test.ts.
+   * El objetivo es la mediana × el factor del rango del jugador. Bronce y Plata son para motivarse y
+   * llegar a Oro: el rival apunta bien por debajo de tu nivel (2026-12-27, con partidas reales: con
+   * 0,87 y 0,92 se ganaba el 71 % y el 57 %, porque el puntaje de una persona varía 28–42 % entre
+   * partidas, no 12 %). La exigencia empieza en Oro. Ver server/test/botPacing.test.ts.
    */
   targetFactorByTier: {
-    bronze: 0.87,
-    silver: 0.92,
-    gold: 0.97,
-    platinum: 1,
-    emerald: 1.03,
-    diamond: 1.06,
-    master: 1.09,
-    grandmaster: 1.12,
+    bronze: 0.65,
+    silver: 0.7,
+    gold: 0.85,
+    platinum: 0.92,
+    emerald: 0.97,
+    diamond: 1,
+    master: 1.03,
+    grandmaster: 1.06,
   } as Readonly<Record<TierId, number>>,
+  /**
+   * Subida gradual en las primeras partidas con objetivo: factor máximo según cuántas partidas hay en
+   * el historial (2 → la tercera partida, 3 → la cuarta). Sin esto se pasa de golpe del bot de siempre,
+   * que casi no suma, a uno del nivel del jugador. No toca la vara absoluta (tierFloorScore).
+   */
+  rampFactorByHistory: { 2: 0.45, 3: 0.55 } as Readonly<Record<number, number>>,
   /**
    * Vara absoluta desde Oro: el rival nunca apunta por debajo de lo que saca alguien que de verdad
    * tiene el nivel de ese rango. Sin esto el bot se adapta a cualquiera: si un A1 llega a Oro y su
@@ -87,9 +93,15 @@ export const BOT_PACING = {
   /** Mira un poco adelante para corregir antes de quedar lejos. */
   lookaheadMs: 1_500,
   /** Tiempo medio por formato cuando va en su plan (ms). */
-  baseMs: { swipe: 1_350, connect: 1_150, audio: 1_900, sentence: 4_200 } as Readonly<
-    Record<ChallengeKind, number>
-  >,
+  baseMs: {
+    swipe: 1_350,
+    connect: 1_150,
+    audio: 1_900,
+    sentence: 4_200,
+    picture: 1_600,
+    // `satisfies` y no `as`: si se agrega un formato sin su tiempo, no compila (sin tiempo, la demora
+    // da NaN y el bot responde al instante).
+  } satisfies Readonly<Record<ChallengeKind, number>>,
   /** Dispersión log-normal de cada tiempo. */
   timeSpread: 0.25,
 } as const;
@@ -130,7 +142,11 @@ export function botTargetScore(
     const sorted = [...scores].sort((a, b) => a - b);
     const mid = Math.floor(sorted.length / 2);
     const median = sorted.length % 2 === 1 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
-    base = Math.max(median * config.targetFactorByTier[tierId], floor);
+    const factor = Math.min(
+      config.targetFactorByTier[tierId],
+      config.rampFactorByHistory[scores.length] ?? Infinity,
+    );
+    base = Math.max(median * factor, floor);
   }
   const spread = Math.exp(config.targetSpread * gaussian(random));
   return Math.max(1, Math.round(base * spread));
