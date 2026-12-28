@@ -2,13 +2,13 @@ import { useQueryClient } from '@tanstack/react-query';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Check, Lock, X } from 'lucide-react-native';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import type { ChallengeKind } from '@shared/arcade';
-import { coachCheckAnswer, rankedExercises, type RankedMistake } from '@shared/coachSession';
-import { coachText } from '@shared/coachText';
+import { coachCheckAnswer, type RankedMistake } from '@shared/coachSession';
+import type { CoachStartPayload } from '@shared/coachStart';
 import type { Exercise, UserAnswer } from '@shared/exercises';
 
 import {
@@ -36,17 +36,12 @@ import {
 import { analysisStrings } from '@/features/battle/analysis/strings';
 import { elapsed, useRankedTrace, type TraceItem } from '@/features/battle/analysis/trace';
 import { KIND_EMOJI, trainingStrings } from '@/features/battle/analysis/trainingStrings';
-import {
-  claimCoachPatternSession,
-  CoachPatternsError,
-  completeCoachSession,
-} from '@/features/coach/patterns';
-import {
-  fetchRankedTrainingMistakes,
-  markRankedMistakesTrained,
-} from '@/features/coach/rankedMistakes';
+import { useAuth } from '@/features/auth/AuthProvider';
+import { coachFinishInput, finishCoachSession } from '@/features/coach/coachFinish';
+import { CoachPatternsError, startCoachSession } from '@/features/coach/patterns';
 import { SessionPlayer, type RemoteGrader } from '@/features/learning/components/SessionPlayer';
 import { useStudyCourse } from '@/features/learning/hooks';
+import { invalidateLearningProgress } from '@/features/learning/invalidate';
 import type { PlayerState } from '@/features/learning/player';
 import { uuid } from '@/features/learning/random';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
@@ -56,15 +51,16 @@ import { useStrings } from '@/i18n';
 import { coachPatternStrings } from '@/i18n/screens/coachPatterns';
 import { track } from '@/lib/analytics';
 
-/** Ejercicios por entrenamiento (lo que devuelve ranked_training_mistakes como mucho). */
+/** Ejercicios por entrenamiento, como mucho (shared/coachStart.ts). */
 const TRAINING_MAX = 12;
 
 /**
  * «Entrena tus errores de Ranked»: el Coach de Ranked en una pantalla aparte.
  *   1. Trazabilidad (ranked_mistakes_trace): cada error pendiente con contra quién, cuándo, en qué
  *      formato y cuántas veces lo falló. Lo que todavía no se le mostró llega bloqueado (Plus).
- *   2. «Practicar mis errores»: se cuenta como una sesión del Coach (Plus o una prueba; sin pruebas, a
- *      Plus) y se arma una lección con hasta 12 (rankedExercises), con el corrector del Coach.
+ *   2. «Practicar mis errores»: el servidor arma una lección con hasta 12 (shared/coachStart.ts). Con 8 o
+ *      más cuenta como una sesión del Coach (Plus o una prueba; sin pruebas, a Plus); con menos es
+ *      gratis, sólo con los errores que ya se pueden ver.
  *   3. Resultado: cuántos dominó; los que resolvió quedan entrenados (y salen de la lista).
  * No toca el repaso espaciado.
  */
@@ -79,16 +75,7 @@ export default function RankedTrainingRoute() {
 type Phase =
   | { kind: 'trace' }
   | { kind: 'claiming' }
-  | {
-      kind: 'session';
-      sessionId: string;
-      exercises: Exercise[];
-      /** Ejercicio → el error que entrena. */
-      mistakeOf: Record<string, RankedMistake>;
-      badges: Record<string, { label: string; color: string }>;
-      /** Todos los errores leídos (para marcar también las repeticiones del mismo ítem). */
-      all: RankedMistake[];
-    }
+  | { kind: 'session'; sessionId: string; plan: CoachStartPayload }
   | { kind: 'results'; rows: { mistake: RankedMistake; right: boolean }[]; left: number };
 
 const grade: RemoteGrader = (exercise: Exercise, answer: UserAnswer, context) =>
@@ -99,9 +86,6 @@ const grade: RemoteGrader = (exercise: Exercise, answer: UserAnswer, context) =>
     explanation: exercise.explanation,
   });
 
-const sameItem = (a: RankedMistake, b: RankedMistake) =>
-  a.kind === b.kind && a.prompt.trim().toLowerCase() === b.prompt.trim().toLowerCase();
-
 function RankedTrainingScreen() {
   const tt = useStrings(trainingStrings);
   const t = useStrings(analysisStrings);
@@ -111,12 +95,30 @@ function RankedTrainingScreen() {
   const trace = useRankedTrace(course?.target);
   const [phase, setPhase] = useState<Phase>({ kind: 'trace' });
 
+  const userId = useAuth().session?.user.id;
+  /** El mismo id hasta que la sesión llega: reintentar no gasta otra. */
+  const requestId = useRef<string | null>(null);
+
   const start = useCallback(async () => {
     if (!course) return;
-    const sessionId = uuid();
+    requestId.current ??= uuid();
     setPhase({ kind: 'claiming' });
     try {
-      await claimCoachPatternSession(sessionId);
+      const res = await startCoachSession({ sessionId: requestId.current, kind: 'ranked' });
+      if (res.phase === 'session') {
+        requestId.current = null;
+        void qc.invalidateQueries({ queryKey: ['learning', 'coach'] });
+        track('ranked_training_started', {
+          mistakes: res.mistakes.length,
+          exercises: res.exercises.length,
+        });
+        setPhase({ kind: 'session', sessionId: res.session_id, plan: res });
+        return;
+      }
+      setPhase({ kind: 'trace' });
+      // Todo lo que queda está bloqueado: se abre con Plus.
+      if (res.phase === 'locked') router.push(plusHref('ranked_training'));
+      else void trace.refetch();
     } catch (e) {
       setPhase({ kind: 'trace' });
       if (e instanceof CoachPatternsError && e.code === 'coach_trial_exhausted') {
@@ -124,66 +126,33 @@ function RankedTrainingScreen() {
       } else {
         Alert.alert(t.error);
       }
-      return;
     }
-    void qc.invalidateQueries({ queryKey: ['learning', 'coach'] });
-    const all = await fetchRankedTrainingMistakes(sessionId, course.target);
-    const built = rankedExercises(all, sessionId, coachText(course.source), TRAINING_MAX);
-    track('ranked_training_started', { mistakes: all.length, exercises: built.length });
-    if (built.length === 0) {
-      setPhase({ kind: 'trace' });
-      void trace.refetch();
-      return;
-    }
-    const byId = new Map(all.map((m) => [m.id, m]));
-    setPhase({
-      kind: 'session',
-      sessionId,
-      exercises: built.map((b) => b.exercise),
-      mistakeOf: Object.fromEntries(
-        built.flatMap((b) => {
-          const m = byId.get(b.mistakeId);
-          return m ? [[b.exercise.id, m]] : [];
-        }),
-      ),
-      badges: Object.fromEntries(
-        built.map((b) => [b.exercise.id, { label: b.badge, color: colors.primarySoft }]),
-      ),
-      all,
-    });
   }, [course, qc, t.error, trace]);
 
   const finish = useCallback(
-    (session: Extract<Phase, { kind: 'session' }>, state: PlayerState) => {
-      void completeCoachSession(session.sessionId);
-      const solved = new Set(
-        state.attempts.filter((a) => a.correct).map((a) => session.mistakeOf[a.exerciseId]),
-      );
-      const firstTry = new Set(
-        state.attempts
-          .filter((a) => a.firstTry && a.correct)
-          .map((a) => session.mistakeOf[a.exerciseId]),
-      );
-      // Lo resuelto queda entrenado, con sus repeticiones (el mismo ítem fallado en otras partidas).
-      const ids = session.all
-        .filter((m) => [...solved].some((s) => s && sameItem(s, m)))
-        .map((m) => m.id);
-      void markRankedMistakesTrained(ids).then(() =>
-        qc.invalidateQueries({ queryKey: ['learning'] }),
-      );
-      const rows = Object.values(session.mistakeOf).map((mistake) => ({
+    ({ plan, sessionId }: Extract<Phase, { kind: 'session' }>, state: PlayerState) => {
+      const input = coachFinishInput(sessionId, state.attempts);
+      if (userId) {
+        void finishCoachSession(userId, input).then(() => invalidateLearningProgress(qc));
+      }
+      const results = new Map(input.results.map((r) => [plan.rankedOf[r.id], r]));
+      const rows = plan.mistakes.map((mistake) => ({
         mistake,
-        right: firstTry.has(mistake),
+        right: results.get(mistake.id)?.first ?? false,
       }));
-      const left = Math.max(0, (trace.data?.pending ?? 0) - ids.length);
+      // Lo resuelto queda entrenado, con sus repeticiones (el mismo ítem fallado en otras partidas).
+      const trained = plan.mistakes
+        .filter((m) => results.get(m.id)?.solved)
+        .reduce((n, m) => n + m.times, 0);
+      const left = Math.max(0, (trace.data?.pending ?? 0) - trained);
       track('ranked_training_completed', {
         exercises: rows.length,
         first_try: rows.filter((r) => r.right).length,
-        trained: ids.length,
+        trained,
       });
       setPhase({ kind: 'results', rows, left });
     },
-    [qc, trace.data?.pending],
+    [qc, trace.data?.pending, userId],
   );
 
   const confirmExit = useCallback(
@@ -200,11 +169,16 @@ function RankedTrainingScreen() {
     return (
       <SessionPlayer
         key={phase.sessionId}
-        exercises={phase.exercises}
+        exercises={phase.plan.exercises}
         words={{}}
         seed={phase.sessionId}
         grade={grade}
-        badges={phase.badges}
+        badges={Object.fromEntries(
+          Object.entries(phase.plan.badges).map(([id, b]) => [
+            id,
+            { label: b.label, color: colors.primarySoft },
+          ]),
+        )}
         onClose={confirmExit}
         onFinished={(state) => finish(phase, state)}
       />

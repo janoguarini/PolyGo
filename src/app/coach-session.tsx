@@ -6,21 +6,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 
 import {
-  buildDiagnostic,
-  diagnosticLevel,
   diagnosticPatterns,
+  type DiagnosticAnswer,
   type DiagnosticPlan,
 } from '@shared/coachDiagnostic';
-import type { CoachCourse, CoachPattern } from '@shared/coachPatterns';
-import {
-  buildCoachSession,
-  COACH_MIN_PATTERN_SESSION,
-  coachCheckAnswer,
-  coachProgress,
-  type CoachSessionPlan,
-  type PatternProgress,
-  type RankedMistake,
-} from '@shared/coachSession';
+import type { CoachPattern } from '@shared/coachPatterns';
+import { coachCheckAnswer, coachProgress, type PatternProgress } from '@shared/coachSession';
+import type { CoachStartPayload } from '@shared/coachStart';
 import type { Exercise, UserAnswer } from '@shared/exercises';
 
 import {
@@ -35,17 +27,18 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import { useAuth } from '@/features/auth/AuthProvider';
+import { coachFinishInput, finishCoachSession } from '@/features/coach/coachFinish';
 import { PatternCard } from '@/features/coach/PatternCard';
 import {
-  claimCoachPatternSession,
   CoachPatternsError,
-  completeCoachSession,
   patternCourse,
+  startCoachSession,
   useCoachPatterns,
 } from '@/features/coach/patterns';
-import { fetchRankedMistakes, markRankedMistakesTrained } from '@/features/coach/rankedMistakes';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
 import { SessionPlayer, type RemoteGrader } from '@/features/learning/components/SessionPlayer';
+import { invalidateLearningProgress } from '@/features/learning/invalidate';
 import type { PlayerState } from '@/features/learning/player';
 import { uuid } from '@/features/learning/random';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
@@ -66,14 +59,15 @@ const BADGE_COLORS = {
 
 /**
  * Sesión del Coach por patrones (fase 4, sin IA):
- *   1. Se cuenta en el servidor (Plus o una prueba) ANTES de mostrar nada: si no quedan pruebas, a Plus.
- *   2. Sin patrones guardados: diagnóstico exprés (6 preguntas trampa) → patrones.
+ *   1. La arma y la cuenta el servidor (shared/coachStart.ts): con 8 ejercicios o más gasta Plus o una
+ *      prueba; con menos es corta y gratis. Sin pruebas, a Plus.
+ *   2. Con pocos errores: diagnóstico exprés (6 preguntas trampa) y se vuelve a pedir con las respuestas.
  *   3. «Encontré esto en tus errores»: los patrones con tu ejemplo real.
  *   4. La sesión (shared/coachSession.ts), con tus errores de Ranked pendientes primero (hasta 4,
  *      «⚔️ Fallada en Ranked vs. X»; al terminar, los que practicaste quedan entrenados) en el reproductor de siempre; «Corrige tu error» se corrige
  *      estricto (coachCheckAnswer).
  *   5. Antes / después por patrón.
- * La sesión se arma en el teléfono y no se guarda como repaso: no cambia el SRS.
+ * Al terminar se guarda el resultado por tema y suma el día de racha (coachFinish). No cambia el SRS.
  */
 export default function CoachSessionRoute() {
   return (
@@ -86,10 +80,9 @@ export default function CoachSessionRoute() {
 type Phase =
   | { kind: 'claiming' }
   | { kind: 'claim_error' }
-  /** base: los patrones que ya tenía (pocos): el diagnóstico los completa. */
-  | { kind: 'diag'; plan: DiagnosticPlan; base: CoachPattern[] }
-  | { kind: 'reveal'; patterns: CoachPattern[]; exclude: string[] }
-  | { kind: 'session'; plan: CoachSessionPlan }
+  | { kind: 'diag'; plan: DiagnosticPlan }
+  | { kind: 'reveal'; plan: CoachStartPayload; sessionId: string }
+  | { kind: 'session'; plan: CoachStartPayload; sessionId: string }
   | { kind: 'results'; progress: PatternProgress[] };
 
 /** Corrector del reproductor: inmediato, en el teléfono (la sesión no se registra en el servidor). */
@@ -108,14 +101,24 @@ function CoachSessionScreen() {
   const level = useLanguageStartLevel();
   const [sessionId] = useState(uuid);
   const [phase, setPhase] = useState<Phase>({ kind: 'claiming' });
-  const claimed = useRef(false);
-  /** Errores de Ranked pendientes (se leen después de contar la sesión). */
-  const ranked = useRef<RankedMistake[]>([]);
+  const started = useRef(false);
+  /** Respuestas del diagnóstico: reintentar las vuelve a mandar. */
+  const diagnostic = useRef<DiagnosticAnswer[] | undefined>(undefined);
+  const userId = useAuth().session?.user.id;
   const course = useMemo(() => patternCourse(patterns.data), [patterns.data]);
 
-  // Con los patrones cargados: se cuenta la sesión y se decide si va el diagnóstico.
+  const finish = useCallback(
+    (id: string, attempts: PlayerState['attempts']) => {
+      if (!userId) return;
+      void finishCoachSession(userId, coachFinishInput(id, attempts)).then(() =>
+        invalidateLearningProgress(qc),
+      );
+    },
+    [userId, qc],
+  );
+
+  // Pide la sesión. Reintentar usa el mismo id: el servidor devuelve la misma, sin contarla dos veces.
   const start = useCallback(async () => {
-    if (!patterns.data) return;
     // Curso sin Coach por patrones (o sin kit en esta versión): no se cuenta nada, vuelve al Coach.
     if (!course) {
       router.back();
@@ -123,43 +126,48 @@ function CoachSessionScreen() {
     }
     setPhase({ kind: 'claiming' });
     try {
-      await claimCoachPatternSession(sessionId);
+      const res = await startCoachSession({
+        sessionId,
+        kind: 'patterns',
+        level,
+        diagnostic: diagnostic.current,
+      });
+      if (res.phase === 'diagnostic') {
+        // Directo a las preguntas: sin pantalla de «Diagnóstico exprés» antes.
+        setPhase({ kind: 'diag', plan: res.plan });
+        return;
+      }
+      if (res.phase !== 'session' && res.phase !== 'clean')
+        throw new Error('invalid_coach_session');
+      // Pruebas restantes: se vuelven a leer al volver al Coach.
+      void qc.invalidateQueries({ queryKey: ['learning', 'coach'] });
+      track('coach_session_started', {
+        patterns: res.patterns.length,
+        diagnostic: Boolean(diagnostic.current),
+        ranked: Object.keys(res.rankedOf).length,
+        exercises: res.exercises.length,
+      });
+      // Diagnóstico sin errores: no hay más ejercicios, la sesión termina acá.
+      if (res.phase === 'clean') finish(res.session_id, []);
+      // Sólo errores de Ranked: no hay patrones que presentar, directo a practicar.
+      const next = res.phase === 'session' && res.patterns.length === 0 ? 'session' : 'reveal';
+      setPhase({ kind: next, plan: res, sessionId: res.session_id });
     } catch (e) {
       if (e instanceof CoachPatternsError && e.code === 'coach_trial_exhausted') {
         router.replace(plusHref('coach_session'));
         return;
       }
+      if (e instanceof CoachPatternsError && e.code === 'course_unsupported') {
+        router.back();
+        return;
+      }
       setPhase({ kind: 'claim_error' });
-      return;
     }
-    // Con la sesión contada, los errores de Ranked pendientes (si falla, la sesión sigue sin ellos).
-    ranked.current = await fetchRankedMistakes(sessionId);
-    // Pruebas restantes y patrones: se vuelven a leer al volver al Coach.
-    void qc.invalidateQueries({ queryKey: ['learning', 'coach'] });
-    const found = patterns.data.patterns;
-    track('coach_session_started', {
-      patterns: found.length,
-      diagnostic: found.length === 0,
-      ranked: ranked.current.length,
-    });
-    const base = found.slice(0, 3);
-    // Con pocos errores la sesión quedaría corta: primero el diagnóstico exprés, y se suman.
-    const enough =
-      base.length > 0 &&
-      buildCoachSession(base, sessionId, { course, ranked: ranked.current }).exercises.length >=
-        COACH_MIN_PATTERN_SESSION;
-    const diagnostic = enough ? null : buildDiagnostic(course, diagnosticLevel(level), sessionId);
-    if (diagnostic) {
-      // Directo a las preguntas: sin pantalla de «Diagnóstico exprés» antes.
-      setPhase({ kind: 'diag', plan: diagnostic, base });
-    } else {
-      setPhase({ kind: 'reveal', patterns: base, exclude: [] });
-    }
-  }, [patterns.data, course, sessionId, level, qc]);
+  }, [course, sessionId, level, qc, finish]);
 
   useEffect(() => {
-    if (patterns.data && !claimed.current) {
-      claimed.current = true;
+    if (patterns.data && !started.current) {
+      started.current = true;
       void start();
     }
   }, [patterns.data, start]);
@@ -174,43 +182,25 @@ function CoachSessionScreen() {
   );
 
   const finishDiagnostic = useCallback(
-    (plan: DiagnosticPlan, base: CoachPattern[], state: PlayerState) => {
+    (plan: DiagnosticPlan, state: PlayerState) => {
       const answers = state.attempts
         .filter((a) => a.firstTry && a.response)
         .map((a) => ({ exerciseId: a.exerciseId, correct: a.correct, response: a.response! }));
-      const found = diagnosticPatterns(plan, answers);
       track('coach_diagnostic_completed', {
         level: plan.level,
         wrong: answers.filter((a) => !a.correct).length,
-        patterns: found.length,
+        patterns: diagnosticPatterns(plan, answers).length,
       });
-      // Primero lo que ya traía (sus errores reales), después lo que encontró el diagnóstico.
-      const merged = [...base, ...found.filter((f) => !base.some((b) => b.key === f.key))].slice(
-        0,
-        3,
-      );
-      // Diagnóstico sin errores: no hay más ejercicios, la sesión termina acá.
-      if (merged.length === 0) void completeCoachSession(sessionId);
-      setPhase({ kind: 'reveal', patterns: merged, exclude: plan.sentences });
+      diagnostic.current = answers;
+      void start();
     },
-    [sessionId],
+    [start],
   );
 
   const finishSession = useCallback(
-    (plan: CoachSessionPlan, state: PlayerState) => {
-      void completeCoachSession(sessionId);
+    (plan: CoachStartPayload, id: string, state: PlayerState) => {
+      finish(id, state.attempts);
       const progress = coachProgress(plan, state.attempts);
-      // Los errores de Ranked que resolvió bien (en algún intento) quedan entrenados.
-      const trained = [
-        ...new Set(
-          state.attempts
-            .filter((a) => a.correct && plan.rankedOf[a.exerciseId] !== undefined)
-            .map((a) => plan.rankedOf[a.exerciseId]!),
-        ),
-      ];
-      void markRankedMistakesTrained(trained).then(() =>
-        qc.invalidateQueries({ queryKey: ['learning', 'ranked-pending'] }),
-      );
       const right = progress.reduce((n, p) => n + p.right, 0);
       const total = progress.reduce((n, p) => n + p.total, 0);
       track('coach_session_completed', {
@@ -220,7 +210,7 @@ function CoachSessionScreen() {
       });
       setPhase({ kind: 'results', progress });
     },
-    [qc, sessionId],
+    [finish],
   );
 
   if (patterns.isError) {
@@ -251,28 +241,17 @@ function CoachSessionScreen() {
         grade={grade}
         maxRetries={0}
         onClose={confirmExit}
-        onFinished={(state) => finishDiagnostic(phase.plan, phase.base, state)}
+        onFinished={(state) => finishDiagnostic(phase.plan, state)}
       />
     );
   }
 
   if (phase.kind === 'reveal') {
-    // El curso siempre está: sin curso, start() vuelve atrás antes de llegar acá.
-    if (!course) return null;
     return (
       <Reveal
-        patterns={phase.patterns}
-        course={course}
-        onGo={() =>
-          setPhase({
-            kind: 'session',
-            plan: buildCoachSession(phase.patterns, sessionId, {
-              course,
-              exclude: phase.exclude,
-              ranked: ranked.current,
-            }),
-          })
-        }
+        patterns={phase.plan.patterns}
+        exercises={phase.plan.exercises.length}
+        onGo={() => setPhase({ ...phase, kind: 'session' })}
       />
     );
   }
@@ -283,7 +262,7 @@ function CoachSessionScreen() {
         key="session"
         exercises={phase.plan.exercises}
         words={{}}
-        seed={sessionId}
+        seed={phase.sessionId}
         grade={grade}
         badges={Object.fromEntries(
           Object.entries(phase.plan.badges).map(([id, b]) => [
@@ -292,7 +271,7 @@ function CoachSessionScreen() {
           ]),
         )}
         onClose={confirmExit}
-        onFinished={(state) => finishSession(phase.plan, state)}
+        onFinished={(state) => finishSession(phase.plan, phase.sessionId, state)}
       />
     );
   }
@@ -303,11 +282,11 @@ function CoachSessionScreen() {
 /** «Encontré esto en tus errores»: el momento que tiene que enganchar. */
 function Reveal({
   patterns,
-  course,
+  exercises,
   onGo,
 }: {
   patterns: CoachPattern[];
-  course: CoachCourse;
+  exercises: number;
   onGo: () => void;
 }) {
   const styles = useStyles();
@@ -332,7 +311,6 @@ function Reveal({
       </Screen>
     );
   }
-  const exercises = buildCoachSession(patterns, 'preview', { course }).exercises.length;
   return (
     <Screen edges={['top', 'bottom']}>
       <View style={styles.revealHead}>

@@ -145,8 +145,8 @@ stand stood stood; steal stole stolen; swim swam swum; take took taken; teach ta
 tear tore torn; tell told told; think thought thought; throw threw thrown; understand understood understood;
 wake woke woken; wear wore worn; win won won; write wrote written
 `;
-var VERBS = IRREGULAR.split(";").map((v) => v.trim().split(/\s+/)).filter((p) => p.length === 3).map(([base, past, participle]) => ({
-  base,
+var VERBS = IRREGULAR.split(";").map((v) => v.trim().split(/\s+/)).filter((p) => p.length === 3).map(([base2, past, participle]) => ({
+  base: base2,
   past: past.split("/"),
   participle: participle.split("/")
 }));
@@ -658,13 +658,13 @@ function flexibleVerdict(given, expected, allowTypo, options, rules) {
   const fixed = allowTypo ? repairContractions(given) : { text: given, repaired: false };
   const ok = fixed.repaired ? "typo" : "correct";
   const words2 = canonicalForm(fixed.text).split(" ");
-  const candidates = expected.map((e) => canonicalForm(e).split(" "));
-  if (candidates.some((c) => sameUpToPronouns(words2, c))) return ok;
+  const candidates2 = expected.map((e) => canonicalForm(e).split(" "));
+  if (candidates2.some((c) => sameUpToPronouns(words2, c))) return ok;
   const open = (w, c) => containsRun(w, c) || w.length >= 3 && w.length < c.length && sameUpToPronouns(c.slice(0, w.length), w);
-  if (options.open && candidates.some((c) => open(words2, c))) return ok;
+  if (options.open && candidates2.some((c) => open(words2, c))) return ok;
   if (rules.germanSpelling) {
     const folded = germanFold(words2.join(" "));
-    if (candidates.some((c) => germanFold(c.join(" ")) === folded)) return ok;
+    if (candidates2.some((c) => germanFold(c.join(" ")) === folded)) return ok;
   }
   if (rules.japanese) {
     const folded = jaFold(given);
@@ -701,14 +701,14 @@ function verdictForText(given, expected, allowTypo, rules = TEXT_RULES_V1, optio
   const canonical = canonicalForm(given);
   const display2 = expected[0] ?? "";
   if (canonical.length === 0) return { correct: false, expected: display2 };
-  const candidates = expected.map(canonicalForm);
-  if (candidates.includes(canonical)) return { correct: true, typo: false, expected: display2 };
+  const candidates2 = expected.map(canonicalForm);
+  if (candidates2.includes(canonical)) return { correct: true, typo: false, expected: display2 };
   if (rules.flexible) {
     const flexible = flexibleVerdict(given, expected, allowTypo, options, rules);
     if (flexible) return { correct: true, typo: flexible === "typo", expected: display2 };
   }
   if (allowTypo && !rules.wordTypos) {
-    const close = candidates.some(
+    const close = candidates2.some(
       (c) => c.length >= TYPO_MIN_LENGTH && editDistance(c, canonical) === 1 && (rules.apostropheTypo || !apostropheOnly(c, canonical))
     );
     if (close) return { correct: true, typo: true, expected: display2 };
@@ -907,11 +907,11 @@ function align(given, expected) {
   return ops.reverse();
 }
 var opCost = (ops) => ops.filter((o) => o.op !== "eq").length;
-function closestExpected(given, candidates, target) {
+function closestExpected(given, candidates2, target) {
   const g = words(given, target);
-  let best = candidates[0] ?? "";
+  let best = candidates2[0] ?? "";
   let bestCost = Infinity;
-  for (const c of candidates) {
+  for (const c of candidates2) {
     const cost = opCost(align(g, words(c, target)));
     if (cost < bestCost) {
       best = c;
@@ -1017,7 +1017,7 @@ function classifyError(input) {
   if (!texts) return { tags: [], ignored: "not_an_answer", givenText: "", expectedText: "" };
   const given = words(texts.given, input.target);
   const expected = words(texts.expected, input.target);
-  const base = {
+  const base2 = {
     givenText: texts.given,
     expectedText: texts.expected,
     context: contextOf(input)
@@ -1026,10 +1026,10 @@ function classifyError(input) {
     const g = given.join("");
     const e = expected.join("");
     if (g.length > 0 && g.length < e.length / 2 && e.includes(g)) {
-      return { tags: [], ignored: "not_an_answer", ...base };
+      return { tags: [], ignored: "not_an_answer", ...base2 };
     }
   }
-  if (given.length === 0) return { tags: [], ignored: "not_an_answer", ...base };
+  if (given.length === 0) return { tags: [], ignored: "not_an_answer", ...base2 };
   const ops = align(given, expected);
   const ctx = {
     input,
@@ -1041,25 +1041,25 @@ function classifyError(input) {
     properNouns: properNounsOf(texts.expected)
   };
   const pack = RULE_PACKS[`${input.target}<${input.source}`];
-  if (pack?.possiblyValid?.(ctx)) return { tags: [], ignored: "possibly_valid", ...base };
+  if (pack?.possiblyValid?.(ctx)) return { tags: [], ignored: "possibly_valid", ...base2 };
   const whole = pack?.wholeAnswer?.(ctx);
-  if (whole && whole.length > 0) return { tags: whole.slice(0, MAX_TAGS), ...base };
+  if (whole && whole.length > 0) return { tags: whole.slice(0, MAX_TAGS), ...base2 };
   const ignored = pack?.ignore?.(ctx);
-  if (ignored) return { tags: [], ignored, ...base };
+  if (ignored) return { tags: [], ignored, ...base2 };
   if (input.response.kind !== "option") {
     const near = ops.filter(
       (o) => o.op === "eq" || o.op === "sub" && looksLikeTypo(o.given, o.expected)
     ).length;
     if (near < Math.ceil(expected.length * 0.4)) {
-      return { tags: [], ignored: "off_target", ...base };
+      return { tags: [], ignored: "off_target", ...base2 };
     }
     const missing = ops.filter((o) => o.op === "del").length;
     if (expected.length >= 3 && missing * 2 >= expected.length) {
-      return { tags: [], ignored: "off_target", ...base };
+      return { tags: [], ignored: "off_target", ...base2 };
     }
     const last = ops.filter((o) => o.op !== "ins").at(-1);
     if (last?.op === "sub" && last.at === expected.length - 1 && last.given.length * 2 <= last.expected.length && last.expected.startsWith(last.given)) {
-      return { tags: [], ignored: "not_an_answer", ...base };
+      return { tags: [], ignored: "not_an_answer", ...base2 };
     }
   }
   if (input.type === "listen_choice" && input.response.kind === "option" && expected.length > 1) {
@@ -1073,13 +1073,13 @@ function classifyError(input) {
           confidence: "high"
         }
       ],
-      ...base
+      ...base2
     };
   }
   const fromPack = pack?.classify(ctx) ?? { tags: [], used: /* @__PURE__ */ new Set() };
   const tags = [...fromPack.tags];
   tags.push(...retagged(genericTags(ctx, fromPack.used), input));
-  return { tags: dedupe(tags).slice(0, MAX_TAGS), ...base };
+  return { tags: dedupe(tags).slice(0, MAX_TAGS), ...base2 };
 }
 function genericTags(ctx, used) {
   const tags = [];
@@ -1131,7 +1131,7 @@ var PATTERN_WEIGHT = {
 };
 var weightOf = (pattern) => PATTERN_WEIGHT[pattern] ?? 1.2;
 var BY_PAIR = /* @__PURE__ */ new Set(["confusion", "sound_alike", "vocab_meaning", "spelling", "missing_word"]);
-function groupKey(t) {
+function topicKeyOf(t) {
   if (!BY_PAIR.has(t.pattern)) return t.pattern;
   const pair = t.pair ? [...t.pair].sort().join("↔") : t.expected;
   return `${t.pattern}:${pair}`;
@@ -1141,7 +1141,7 @@ function summarizePatterns(errors) {
   for (const c of errors) {
     if (c.ignored) continue;
     for (const t of c.tags) {
-      const key = groupKey(t);
+      const key = topicKeyOf(t);
       const g = groups.get(key) ?? {
         key,
         pattern: t.pattern,
@@ -1517,10 +1517,10 @@ var IRREGULAR_STEMS = {
 };
 var participleBase = (w) => /[oaie]$/.test(w) ? `${w.slice(0, -1)}o` : w;
 function participleLemma(w) {
-  const base = participleBase(w);
-  if (IRREGULAR_PARTICIPLES2[base]) return IRREGULAR_PARTICIPLES2[base];
-  const m = /^(\p{L}{2,})(at|ut|it)o$/u.exec(base);
-  if (!m || base.length < 5) return null;
+  const base2 = participleBase(w);
+  if (IRREGULAR_PARTICIPLES2[base2]) return IRREGULAR_PARTICIPLES2[base2];
+  const m = /^(\p{L}{2,})(at|ut|it)o$/u.exec(base2);
+  if (!m || base2.length < 5) return null;
   return `${m[1]}${m[2] === "at" ? "are" : m[2] === "ut" ? "ere" : "ire"}`;
 }
 var isParticiple2 = (w) => participleLemma(w) !== null;
@@ -2063,9 +2063,9 @@ var IRREGULAR_STEMS2 = {
 };
 var participleBase2 = (w) => w.replace(/(e?s|e)$/, "");
 function participleLemma2(w) {
-  for (const base of [w, participleBase2(w)]) {
-    if (IRREGULAR_PARTICIPLES3[base]) return IRREGULAR_PARTICIPLES3[base];
-    if (base.length >= 3 && base.endsWith("é")) return `${base.slice(0, -1)}er`;
+  for (const base2 of [w, participleBase2(w)]) {
+    if (IRREGULAR_PARTICIPLES3[base2]) return IRREGULAR_PARTICIPLES3[base2];
+    if (base2.length >= 3 && base2.endsWith("é")) return `${base2.slice(0, -1)}er`;
   }
   return null;
 }
@@ -9411,7 +9411,6 @@ function describePattern(s, course) {
   const copy = coachKit(course)?.catalog[s.pattern] ?? coachText(course.source).generic[s.pattern];
   return copy ? copy(s, course.target) : { title: coachText(course.source).fallbackTitle, explain: "" };
 }
-var timesLabel = (n, source) => coachText(source).times(n);
 
 // shared/exercises.ts
 var EXERCISE_TYPES = [
@@ -9558,18 +9557,751 @@ function buildCoachPatterns(recent, limit = 5) {
     classifier_version: CLASSIFIER_VERSION
   };
 }
+
+// shared/shuffle.ts
+function fnv1a(input) {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function mulberry32(seed) {
+  let a = fnv1a(seed);
+  return () => {
+    a = a + 1831565813 >>> 0;
+    let t = a;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffleOrderV1(n, seed) {
+  if (!Number.isInteger(n) || n < 0) throw new Error(`shuffleOrderV1: n inválido (${n})`);
+  const random = mulberry32(seed);
+  const order = Array.from({ length: n }, (_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+// shared/coachDiagnostic.ts
+var diagnosticLevel = (cefr) => !cefr || cefr.toUpperCase().startsWith("A1") ? "basic" : "intermediate";
+var BLANK2 = /_{2,}/;
+var probesOf = (course, level) => coachKit(course)?.probes[level] ?? [];
+function buildDiagnostic(course, level, seed) {
+  const probes = probesOf(course, level);
+  if (probes.length === 0) return null;
+  const text = coachText(course.source);
+  const exercises = probes.map((p, i) => {
+    const common = {
+      id: `coach-diag-${i}`,
+      lessonId: null,
+      position: i + 1,
+      explanation: null,
+      difficulty: 2,
+      recommendedSeconds: 25,
+      wordIds: []
+    };
+    if (p.kind === "choice") {
+      const options = [p.answer, ...p.wrong];
+      return {
+        ...common,
+        type: "fill_blank",
+        skill: "grammar",
+        prompt: text.pick,
+        payload: {
+          type: "fill_blank",
+          sentence: p.sentence,
+          translation: p.help,
+          options: shuffleOrderV1(options.length, `${seed}:${i}`).map((k) => options[k])
+        },
+        answer: p.answer,
+        acceptedAnswers: []
+      };
+    }
+    return {
+      ...common,
+      type: "translate_write",
+      skill: "translation",
+      prompt: text.writeIn(course.target),
+      payload: { type: "translate_write", source: p.source },
+      answer: p.answer,
+      acceptedAnswers: p.accepted
+    };
+  });
+  return {
+    course,
+    level,
+    exercises,
+    sentences: probes.map((p) => p.kind === "choice" ? p.sentence : p.answer)
+  };
+}
+function diagnosticPatterns(plan, answers, limit = 3) {
+  const probes = probesOf(plan.course, plan.level);
+  const classifications = [];
+  for (const a of answers) {
+    if (a.correct) continue;
+    const i = plan.exercises.findIndex((e) => e.id === a.exerciseId);
+    const probe = probes[i];
+    if (!probe) continue;
+    if (probe.kind === "choice") {
+      if (a.response.kind !== "option") continue;
+      const chosen = a.response.value;
+      classifications.push({
+        tags: [
+          {
+            pattern: probe.pattern,
+            given: chosen,
+            expected: probe.answer,
+            pair: [chosen, probe.answer],
+            confidence: "high"
+          }
+        ],
+        givenText: probe.sentence.replace(BLANK2, chosen),
+        expectedText: probe.sentence.replace(BLANK2, probe.answer),
+        context: { exerciseType: "fill_blank", stimulus: probe.sentence, accepted: [probe.answer] }
+      });
+    } else {
+      classifications.push(
+        classifyError({
+          target: plan.course.target,
+          source: plan.course.source,
+          type: "translate_write",
+          stimulus: probe.source,
+          expected: probe.answer,
+          accepted: probe.accepted,
+          response: a.response
+        })
+      );
+    }
+  }
+  return summarizePatterns(classifications).slice(0, limit).map((s) => {
+    const copy = describePattern(s, plan.course);
+    return {
+      key: s.key,
+      pattern: s.pattern,
+      count: s.count,
+      title: copy.title,
+      explain: copy.explain,
+      pair: s.pair ?? null,
+      examples: s.examples
+    };
+  });
+}
+
+// shared/coachSession.ts
+var COACH_PATTERN_SESSION = 12;
+var MAX_PATTERNS = 3;
+var QUOTAS = [5, 4, 3];
+var RANKED_IN_SESSION = 4;
+var RANKED_KEY = "ranked";
+function shortLabel(p, kit, text) {
+  const short = kit?.short[p.pattern] ?? text.short[p.pattern];
+  if (short) return short;
+  if (p.pair) return `${p.pair[0]} / ${p.pair[1]}`;
+  return text.yourPattern;
+}
+function shuffled(items, seed) {
+  return shuffleOrderV1(items.length, seed).map((i) => items[i]);
+}
+var norm = (s) => s.toLowerCase().replace(/[.,!?¿¡;:]/g, "").replace(/\s+/g, " ").trim();
+var wordCount = (s) => norm(s).split(" ").filter(Boolean).length;
+function base(id, explanation) {
+  return {
+    id,
+    lessonId: null,
+    position: 0,
+    acceptedAnswers: [],
+    explanation: explanation || null,
+    difficulty: 2,
+    recommendedSeconds: 25,
+    wordIds: []
+  };
+}
+var clip = (s, max = 32) => s.length > max ? `${s.slice(0, max - 1)}…` : s;
+function fixExercise(p, id, target, text) {
+  if (["vocab_meaning", "sound_alike"].includes(p.pattern)) return [];
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const ex of p.examples) {
+    const ctx = ex.context;
+    const given = ex.givenText.trim();
+    const expected = ex.expectedText.trim();
+    if (!ctx?.stimulus || !given || !expected || norm(given) === norm(expected)) continue;
+    if (seen.has(norm(ctx.stimulus))) continue;
+    const accepted = ctx.accepted.filter((a) => a !== expected);
+    const fixId = `${id}-fix-${out.length}`;
+    let built = null;
+    if (ctx.exerciseType === "short_answer") {
+      built = {
+        kind: "error",
+        badge: text.badgeError,
+        exercise: {
+          ...base(fixId, p.explain),
+          type: "short_answer",
+          skill: "grammar",
+          prompt: text.answerIn(target),
+          payload: {
+            type: "short_answer",
+            question: ctx.stimulus,
+            translation: text.youAnswered(given)
+          },
+          answer: expected,
+          acceptedAnswers: accepted
+        }
+      };
+    } else if (ctx.exerciseType === "translate_write") {
+      built = {
+        kind: "error",
+        badge: text.badgeBefore(clip(given)),
+        exercise: {
+          ...base(fixId, p.explain),
+          type: "translate_write",
+          skill: "grammar",
+          prompt: text.writeFixIn(target),
+          payload: { type: "translate_write", source: ctx.stimulus },
+          answer: expected,
+          acceptedAnswers: accepted
+        }
+      };
+    } else if (ctx.exerciseType === "fill_blank" && ex.given && ex.expected && ex.given !== ex.expected) {
+      built = {
+        kind: "error",
+        badge: text.badgeChose(clip(ex.given, 20)),
+        exercise: {
+          ...base(fixId, p.explain),
+          type: "fill_blank",
+          skill: "grammar",
+          prompt: text.pick,
+          payload: {
+            type: "fill_blank",
+            sentence: ctx.stimulus,
+            translation: "",
+            options: [ex.expected, ex.given]
+          },
+          answer: ex.expected
+        }
+      };
+    }
+    if (!built) continue;
+    seen.add(norm(ctx.stimulus));
+    out.push(built);
+    if (out.length === 2) break;
+  }
+  return out;
+}
+function duelExercise(duel2, id, explain, seed, text) {
+  return {
+    kind: "pattern",
+    exercise: {
+      ...base(id, explain),
+      type: "fill_blank",
+      skill: "grammar",
+      prompt: text.pick,
+      payload: {
+        type: "fill_blank",
+        sentence: duel2.sentence,
+        translation: duel2.help,
+        options: shuffled(duel2.options, `${seed}:${id}`)
+      },
+      answer: duel2.answer
+    }
+  };
+}
+function buildExercise(build, id, explain, seed, text) {
+  const tokens = build.sentence.replace(/[.,!?。？！，、]/g, "").split(/\s+/).filter(Boolean);
+  return {
+    kind: "pattern",
+    exercise: {
+      ...base(id, explain),
+      type: "order_words",
+      skill: "sentence_building",
+      prompt: text.build,
+      payload: {
+        type: "order_words",
+        tokens: shuffled(tokens, `${seed}:${id}`),
+        translation: build.help
+      },
+      // Chino: la frase se escribe con espacios entre fichas y la respuesta va sin ellos.
+      answer: joinHan(build.sentence),
+      acceptedAnswers: (build.accepted ?? []).map(joinHan)
+    }
+  };
+}
+function joinHan(sentence) {
+  return sentence.replace(
+    /\s+/g,
+    (space, at, all) => HAN.test(all[at - 1] ?? "") || HAN.test(all[at + space.length] ?? "") ? "" : space
+  );
+}
+var escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function personalExercises(p, id, seed, text) {
+  const ex = p.examples[0];
+  if (!ex) return [];
+  if ((p.pattern === "confusion" || p.pattern === "sound_alike") && ex.given && ex.expected) {
+    const han = HAN.test(ex.expected);
+    const re = han ? new RegExp(escape(ex.expected), "u") : new RegExp(`(?<!\\p{L})${escape(ex.expected)}(?!\\p{L})`, "iu");
+    const match = ex.expectedText.match(re);
+    const long = han ? [...ex.expectedText].filter((c) => HAN.test(c)).length >= 2 : wordCount(ex.expectedText) >= 2;
+    if (match && long) {
+      return [
+        duelExercise(
+          {
+            sentence: ex.expectedText.replace(re, "___"),
+            answer: match[0],
+            options: [match[0], ex.given],
+            help: ""
+          },
+          `${id}-own`,
+          p.explain,
+          seed,
+          text
+        )
+      ];
+    }
+    return [];
+  }
+  if (p.pattern === "vocab_meaning" && p.pair) {
+    const [word, chosen] = p.pair;
+    const right = ex.expected;
+    if (!word || !right || right === chosen) return [];
+    return [
+      {
+        kind: "error",
+        exercise: {
+          ...base(`${id}-meaning`, p.explain),
+          type: "translation_choice",
+          skill: "vocabulary",
+          prompt: text.meaning(word),
+          payload: {
+            type: "translation_choice",
+            word,
+            options: shuffled([right, chosen], `${seed}:${id}`)
+          },
+          answer: right
+        }
+      }
+    ];
+  }
+  if (p.pattern === "spelling" && ex.given && ex.expected && /^[\p{L}'-]+$/u.test(ex.expected)) {
+    const w = ex.expected;
+    const masked = w.split("").map((c, i) => i > 0 && i < w.length - 1 && (ex.given[i] !== c || i % 2 === 1) ? "_" : c).join("");
+    return [
+      {
+        kind: "error",
+        exercise: {
+          ...base(`${id}-spell`, p.explain),
+          type: "complete_word",
+          skill: "vocabulary",
+          prompt: text.spell,
+          payload: { type: "complete_word", masked, hint: text.spellHint(ex.given) },
+          answer: w
+        }
+      }
+    ];
+  }
+  return [];
+}
+function candidates(p, index, seed, exclude, course, kit, text) {
+  const id = `coach-${index}`;
+  const fix = fixExercise(p, id, course.target, text);
+  const own = personalExercises(p, id, seed, text);
+  const bank = kit?.drills[p.pattern];
+  const duels = shuffled(
+    (bank?.duels ?? []).filter((x) => !exclude.has(norm(x.sentence))),
+    `${seed}:${p.key}:duels`
+  ).map((x, i) => duelExercise(x, `${id}-duel-${i}`, p.explain, seed, text));
+  const builds = shuffled(bank?.builds ?? [], `${seed}:${p.key}:builds`).map(
+    (x, i) => buildExercise(x, `${id}-build-${i}`, p.explain, seed, text)
+  );
+  return [
+    ...fix,
+    ...own,
+    ...duels.slice(0, 2),
+    ...builds.slice(0, 1),
+    ...duels.slice(2),
+    ...builds.slice(1)
+  ];
+}
+var answerSide = (kind) => kind === "picture" ? "target" : kind === "sentence" ? "sentence" : "support";
+function rankedExercises(mistakes, seed, text, max = RANKED_IN_SESSION, fill = []) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const m of mistakes) {
+    if (out.length >= max) break;
+    const key = `${m.kind}:${norm(m.prompt)}`;
+    if (seen.has(key) || !m.prompt.trim() || !m.expected.trim()) continue;
+    const id = `coach-ranked-${out.length}`;
+    const badge = text.badgeRanked(m.opponent);
+    let exercise = null;
+    if (m.kind === "sentence") {
+      const tokens = m.expected.replace(/[.,!?。？！，、]/g, "").split(/\s+/).filter(Boolean);
+      if (tokens.length >= 2) {
+        exercise = {
+          ...base(id, ""),
+          type: "order_words",
+          skill: "sentence_building",
+          prompt: text.build,
+          payload: {
+            type: "order_words",
+            tokens: shuffled(tokens, `${seed}:${id}`),
+            translation: m.prompt
+          },
+          answer: joinHan(m.expected)
+        };
+      }
+    } else {
+      const side = answerSide(m.kind);
+      const options = [];
+      const add = (o) => {
+        const v = o?.trim();
+        if (v && !options.some((x) => norm(x) === norm(v))) options.push(v);
+      };
+      add(m.expected);
+      add(m.given);
+      for (const other of shuffled(mistakes, `${seed}:${id}:others`)) {
+        if (options.length >= 4) break;
+        if (other !== m && answerSide(other.kind) === side) add(other.expected);
+      }
+      for (const w of options.length < 2 && side !== "sentence" ? fill : []) {
+        if (options.length >= 3) break;
+        if (norm(w.text) === norm(m.prompt) || norm(w.translation) === norm(m.expected)) continue;
+        add(side === "target" ? w.text : w.translation);
+      }
+      if (options.length >= 2) {
+        const shuffledOptions = shuffled(options, `${seed}:${id}:options`);
+        if (m.kind === "picture") {
+          exercise = {
+            ...base(id, ""),
+            type: "image_choice",
+            skill: "vocabulary",
+            prompt: text.sayIt,
+            payload: { type: "image_choice", emoji: m.prompt, options: shuffledOptions },
+            answer: m.expected.trim()
+          };
+        } else if (m.kind === "audio") {
+          exercise = {
+            ...base(id, ""),
+            type: "listen_choice",
+            skill: "listening",
+            prompt: text.hear,
+            payload: { type: "listen_choice", audioText: m.prompt, options: shuffledOptions },
+            answer: m.expected.trim()
+          };
+        } else {
+          exercise = {
+            ...base(id, ""),
+            type: "translation_choice",
+            skill: "vocabulary",
+            prompt: text.meaning(m.prompt),
+            payload: { type: "translation_choice", word: m.prompt, options: shuffledOptions },
+            answer: m.expected.trim()
+          };
+        }
+      }
+    }
+    if (!exercise) continue;
+    seen.add(key);
+    out.push({ exercise, mistakeId: m.id, badge });
+  }
+  return out;
+}
+function buildCoachSession(patterns, seed, options) {
+  const { course } = options;
+  const kit = coachKit(course);
+  const text = coachText(course.source);
+  const total0 = options.size ?? COACH_PATTERN_SESSION;
+  const ranked = rankedExercises(options.ranked ?? [], seed, text, RANKED_IN_SESSION, options.fill);
+  const size = Math.max(0, total0 - ranked.length);
+  const exclude = new Set((options.exclude ?? []).map(norm));
+  const pools = patterns.map((p, i) => ({ pattern: p, items: candidates(p, i, seed, exclude, course, kit, text) })).filter((x) => x.items.length > 0).slice(0, MAX_PATTERNS);
+  const taken = pools.map((x, i) => x.items.slice(0, QUOTAS[i] ?? 2));
+  let total = taken.reduce((n, t) => n + t.length, 0);
+  for (let round = 0; total < size && round < size; round++) {
+    let added = false;
+    pools.forEach((x, i) => {
+      if (total >= size) return;
+      const next = x.items[taken[i].length];
+      if (next) {
+        taken[i].push(next);
+        total++;
+        added = true;
+      }
+    });
+    if (!added) break;
+  }
+  const exercises = [];
+  const patternOf = {};
+  const badges = {};
+  const rankedOf2 = {};
+  for (const r of ranked) {
+    exercises.push({ ...r.exercise, position: exercises.length + 1 });
+    patternOf[r.exercise.id] = RANKED_KEY;
+    rankedOf2[r.exercise.id] = r.mistakeId;
+    badges[r.exercise.id] = { kind: "ranked", label: r.badge };
+  }
+  const limit = exercises.length + size;
+  taken.forEach((list, i) => {
+    const p = pools[i].pattern;
+    for (const { exercise, kind, badge } of list) {
+      if (exercises.length >= limit) break;
+      exercises.push({ ...exercise, position: exercises.length + 1 });
+      patternOf[exercise.id] = p.key;
+      badges[exercise.id] = {
+        kind,
+        label: badge ?? (kind === "error" ? text.badgeError : `⚔️ ${shortLabel(p, kit, text)}`)
+      };
+    }
+  });
+  return {
+    patterns: pools.map((x) => x.pattern),
+    exercises,
+    patternOf,
+    badges,
+    rankedOf: rankedOf2,
+    rankedTitle: text.rankedTitle
+  };
+}
+var isBankExercise = (e) => /-(duel|build)-\d+$/.test(e.id);
+function coachItemKey(e) {
+  const p = e.payload;
+  const text = p.type === "fill_blank" ? p.sentence.replace(/_{2,}/, e.answer) : p.type === "short_answer" ? `${p.question} ${e.answer}` : p.type === "translation_choice" ? p.word : e.answer;
+  return `${p.type}:${norm(text)}`.slice(0, 400);
+}
+
+// shared/plus.ts
+var COACH = {
+  sessionSize: 12,
+  /** Mínimo de ejercicios para ofrecer una sesión (con menos, el Coach pide practicar más). */
+  minSession: 10,
+  /** Áreas débiles que trabaja una sesión (y que muestra el plan de mejora). */
+  maxAreas: 3,
+  /** Una sesión gasta una de las gratis sólo con estos ejercicios o más; con menos es corta y gratis. */
+  chargeMin: 8,
+  /** Ejercicios respondidos para que una sesión sume el día de racha. */
+  streakMin: 5
+};
+
+// shared/coachStart.ts
+var battleTopicKey = (battleId) => `ranked:${battleId}`;
+function classifyRanked(row, course) {
+  if (!PATTERN_COURSES.includes(courseKey(course)) || !row.given) return [];
+  const common = { target: course.target, source: course.source, accepted: [] };
+  if (row.kind === "sentence") {
+    return classifyError({
+      ...common,
+      type: "order_words",
+      stimulus: row.prompt,
+      expected: row.expected,
+      response: { kind: "tokens", value: row.given.split(/\s+/).filter(Boolean) }
+    }).tags;
+  }
+  const [given, expected] = row.kind === "picture" ? [row.given, row.expected] : [row.given_word, row.prompt];
+  if (!given || given.trim().toLowerCase() === expected.trim().toLowerCase()) return [];
+  return classifyError({
+    ...common,
+    type: "image_choice",
+    stimulus: null,
+    expected,
+    response: { kind: "option", value: given }
+  }).tags;
+}
+function topicsOf(plan, ranked, own) {
+  const topicOf = {};
+  const topics = {};
+  const items = {};
+  const byId = new Map(ranked.map((m) => [m.id, m]));
+  for (const exercise of plan.exercises) {
+    const { id } = exercise;
+    const mistake = plan.rankedOf[id] === void 0 ? void 0 : byId.get(plan.rankedOf[id]);
+    if (mistake) {
+      const tag = parseTags(mistake.tags)[0];
+      const key = tag ? topicKeyOf(tag) : battleTopicKey(mistake.battle_id);
+      topicOf[id] = key;
+      items[id] = { key: `${mistake.kind}:${mistake.item_id}`, origin: "ranked" };
+      topics[key] ??= tag ? {
+        pattern: tag.pattern,
+        pair: tag.pair ?? null,
+        example: { given: tag.given, expected: tag.expected }
+      } : { battle_id: mistake.battle_id, opponent: mistake.opponent };
+      continue;
+    }
+    const pattern = plan.patterns.find((p) => p.key === plan.patternOf[id]);
+    if (!pattern) continue;
+    const example = pattern.examples[0];
+    topicOf[id] = pattern.key;
+    items[id] = {
+      key: coachItemKey(exercise),
+      origin: own.has(pattern.key) && !isBankExercise(exercise) ? "lesson" : "coach"
+    };
+    topics[pattern.key] ??= {
+      pattern: pattern.pattern,
+      pair: pattern.pair,
+      example: example ? { given: example.given, expected: example.expected } : null
+    };
+  }
+  return { topicOf, topics, items };
+}
+var mistakeOf = ({ id, kind, prompt, expected, given, opponent, times }) => ({
+  id,
+  kind,
+  prompt,
+  expected,
+  given,
+  opponent,
+  times
+});
+function rankedPlan(rows, seed, course, fill) {
+  const text = coachText(course.source);
+  const built = rankedExercises(rows, seed, text, COACH_PATTERN_SESSION, fill);
+  return {
+    patterns: [],
+    exercises: built.map((b, i) => ({ ...b.exercise, position: i + 1 })),
+    patternOf: {},
+    badges: Object.fromEntries(
+      built.map((b) => [b.exercise.id, { label: b.badge, kind: "ranked" }])
+    ),
+    rankedOf: Object.fromEntries(built.map((b) => [b.exercise.id, b.mistakeId])),
+    rankedTitle: text.rankedTitle
+  };
+}
+var CoachStartError = class extends Error {
+  constructor(code, status) {
+    super(code);
+    this.code = code;
+    this.status = status;
+  }
+  code;
+  status;
+};
+var RANKED_PENDING_LIMIT = 100;
+var MAX_DIAGNOSTIC = 10;
+function parseDiagnostic(raw) {
+  if (raw === void 0 || raw === null) return null;
+  if (!Array.isArray(raw) || raw.length === 0 || raw.length > MAX_DIAGNOSTIC) {
+    throw new CoachStartError("invalid_request", 400);
+  }
+  return raw.map((a) => {
+    const response = parseAnswer(a?.response);
+    if (typeof a?.exerciseId !== "string" || typeof a.correct !== "boolean" || !response) {
+      throw new CoachStartError("invalid_request", 400);
+    }
+    return { exerciseId: a.exerciseId, correct: a.correct, response };
+  });
+}
+async function startCoachSession(db, userId, request, loadPatterns) {
+  const { sessionId, kind } = request;
+  const answers = kind === "patterns" ? parseDiagnostic(request.diagnostic) : null;
+  const ctx = await db("coach_start_context", {
+    p_user: userId,
+    p_session_id: sessionId,
+    p_kind: kind
+  });
+  if (ctx.open) {
+    const { session_id, free, payload: payload2 } = ctx.open;
+    return { ...payload2, session_id, free, reused: true };
+  }
+  const course = { target: ctx.target_language, source: ctx.source_language };
+  const exhausted = !ctx.plus && ctx.trial_remaining === 0;
+  let patterns = [];
+  if (kind === "patterns") {
+    const loaded = await loadPatterns();
+    if (!loaded.supported) throw new CoachStartError("course_unsupported", 409);
+    patterns = loaded.patterns.slice(0, 3);
+  }
+  const own = new Set(patterns.map((p) => p.key));
+  const { rows, fill } = await rankedOf(db, userId, course);
+  if (kind === "ranked") {
+    rows.sort(
+      (a, b) => b.times - a.times || b.created_at.localeCompare(a.created_at) || a.id - b.id
+    );
+  }
+  const diagnostic = kind === "patterns" ? buildDiagnostic(course, diagnosticLevel(request.level), sessionId) : null;
+  if (diagnostic && answers) {
+    const base2 = patterns;
+    const found = diagnosticPatterns(diagnostic, answers);
+    patterns = [...base2, ...found.filter((f) => !base2.some((b) => b.key === f.key))].slice(0, 3);
+  }
+  const build = (ranked) => {
+    const seen = /* @__PURE__ */ new Set();
+    const mistakes = ranked.filter((m) => {
+      const key = `${m.kind}:${m.item_id}`;
+      return !seen.has(key) && seen.add(key);
+    }).slice(0, COACH_PATTERN_SESSION).map(mistakeOf);
+    const plan = kind === "ranked" ? rankedPlan(mistakes, sessionId, course, fill) : buildCoachSession(patterns, sessionId, {
+      course,
+      ranked: mistakes,
+      fill,
+      exclude: answers && diagnostic ? diagnostic.sentences : []
+    });
+    const used = new Set(Object.values(plan.rankedOf));
+    return {
+      ...plan,
+      ...topicsOf(plan, ranked, own),
+      phase: "session",
+      course,
+      mistakes: kind === "ranked" ? mistakes.filter((m) => used.has(m.id)) : []
+    };
+  };
+  let payload = build(rows);
+  const charged = payload.exercises.length >= COACH.chargeMin;
+  if (kind === "patterns" && !answers && (!charged || patterns.length === 0)) {
+    if (!exhausted && diagnostic) {
+      return { phase: "diagnostic", session_id: sessionId, plan: diagnostic, base: patterns };
+    }
+  }
+  if (!charged && !ctx.plus) payload = build(rows.filter((r) => r.visible));
+  if (payload.exercises.length === 0) {
+    if (kind === "ranked") return { phase: rows.length > 0 && !ctx.plus ? "locked" : "empty" };
+    if (exhausted && !answers) throw new CoachStartError("coach_trial_exhausted", 403);
+    payload = { ...payload, phase: "clean" };
+  }
+  const started = await db("coach_start_session", {
+    p_user: userId,
+    p_session_id: sessionId,
+    p_kind: kind,
+    p_lang: course.target,
+    p_source: course.source,
+    p_diagnostic: answers?.length ?? 0,
+    p_payload: payload
+  });
+  return {
+    ...started.payload,
+    session_id: started.session_id,
+    free: started.free,
+    reused: started.reused
+  };
+}
+async function rankedOf(db, userId, course) {
+  const where = { p_user: userId, p_source: course.source };
+  try {
+    const pending = await db("coach_pending_ranked", {
+      ...where,
+      p_lang: course.target,
+      p_version: CLASSIFIER_VERSION,
+      p_limit: RANKED_PENDING_LIMIT
+    });
+    if (pending.length > 0) {
+      await db("coach_save_ranked_topics", {
+        ...where,
+        p_version: CLASSIFIER_VERSION,
+        p_rows: pending.map((r) => ({ id: r.id, tags: classifyRanked(r, course) }))
+      });
+    }
+  } catch (e) {
+    console.error("coach-patterns: temas de Ranked:", e instanceof Error ? e.message : e);
+  }
+  const found = await db("coach_ranked_candidates", { ...where, p_lang: course.target });
+  return found;
+}
 export {
   CLASSIFIER_VERSION,
-  PATTERN_COURSES,
+  CoachStartError,
   buildCoachPatterns,
-  classificationFromRow,
   classificationRow,
-  classifyError,
-  coachKit,
-  coachText,
-  courseKey,
-  describePattern,
-  errorInputFromRow,
-  summarizePatterns,
-  timesLabel
+  startCoachSession
 };

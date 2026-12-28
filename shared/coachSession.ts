@@ -396,6 +396,8 @@ export function rankedExercises(
   seed: string,
   text: CoachText,
   max: number = RANKED_IN_SESSION,
+  /** Palabras del curso para completar opciones sólo cuando sus errores no alcanzan para dos. */
+  fill: readonly { text: string; translation: string }[] = [],
 ): { exercise: Exercise; mistakeId: number; badge: string }[] {
   const out: { exercise: Exercise; mistakeId: number; badge: string }[] = [];
   const seen = new Set<string>();
@@ -437,6 +439,11 @@ export function rankedExercises(
       for (const other of shuffled(mistakes, `${seed}:${id}:others`)) {
         if (options.length >= 4) break;
         if (other !== m && answerSide(other.kind) === side) add(other.expected);
+      }
+      for (const w of options.length < 2 && side !== 'sentence' ? fill : []) {
+        if (options.length >= 3) break;
+        if (norm(w.text) === norm(m.prompt) || norm(w.translation) === norm(m.expected)) continue;
+        add(side === 'target' ? w.text : w.translation);
       }
       if (options.length >= 2) {
         const shuffledOptions = shuffled(options, `${seed}:${id}:options`);
@@ -490,13 +497,15 @@ export function buildCoachSession(
     exclude?: readonly string[];
     /** Errores de Ranked pendientes: van primero. */
     ranked?: readonly RankedMistake[];
+    /** Palabras del curso para las opciones de un error de Ranked suelto (rankedExercises). */
+    fill?: readonly { text: string; translation: string }[];
   },
 ): CoachSessionPlan {
   const { course } = options;
   const kit = coachKit(course);
   const text = coachText(course.source);
   const total0 = options.size ?? COACH_PATTERN_SESSION;
-  const ranked = rankedExercises(options.ranked ?? [], seed, text);
+  const ranked = rankedExercises(options.ranked ?? [], seed, text, RANKED_IN_SESSION, options.fill);
   const size = Math.max(0, total0 - ranked.length);
   const exclude = new Set((options.exclude ?? []).map(norm));
   const pools = patterns
@@ -560,6 +569,26 @@ export function buildCoachSession(
 
 /** «Corrige tu error» (ids …-fix-N). */
 export const isFixExercise = (e: Exercise) => /-fix-\d+$/.test(e.id);
+
+/** Frase del banco del Coach (duelos y armar la frase): no es un error propio de la persona. */
+export const isBankExercise = (e: Exercise) => /-(duel|build)-\d+$/.test(e.id);
+
+/**
+ * Clave de lo que practica un ejercicio: la misma en cualquier sesión (los ids cambian con el orden),
+ * para saber si una frase salió bien en dos días distintos. No depende del idioma de la app.
+ */
+export function coachItemKey(e: Exercise): string {
+  const p = e.payload;
+  const text =
+    p.type === 'fill_blank'
+      ? p.sentence.replace(/_{2,}/, e.answer)
+      : p.type === 'short_answer'
+        ? `${p.question} ${e.answer}`
+        : p.type === 'translation_choice'
+          ? p.word
+          : e.answer;
+  return `${p.type}:${norm(text)}`.slice(0, 400);
+}
 
 /**
  * Corrector de la sesión del Coach (el reproductor lo recibe como `grade`). En «Corrige tu error»

@@ -96,15 +96,24 @@ repasos Plus y Coach (`learning_start_focus_review`).
   `coach`: palabras con errores de esas unidades, hasta 8, por turnos entre unidades) con ítems ya
   publicados del catálogo; se corrige y se guarda como cualquier repaso.
 - Pruebas: `learning_start_focus_review` llama a `coach_claim_session` en la misma transacción que crea la
-  sesión. Sin Plus, descuenta una de las 2 (de por vida de la cuenta; `coach_sessions.trial`). Si la
+  sesión. Sin Plus y con 8 ejercicios o más (`COACH.chargeMin`), descuenta una de las 2 (de por vida de la cuenta; `coach_sessions.trial`). Si la
   sesión no se crea, no descuenta; repetir el inicio de la misma sesión no descuenta otra; dos teléfonos
   a la vez se serializan con un candado por cuenta. `get_coach_status()` informa usadas, restantes e
   historial (resultado = `learning_sessions` del mismo id).
-- Cierre: las sesiones por patrones y el entrenamiento de Ranked corren en el teléfono; al terminar, la
-  app llama a `coach_complete_session` y queda la hora en `coach_sessions.completed_at`.
-- Límite conocido: **Ranked no guarda qué palabra se respondió** (sólo totales en `battle_players`), así que
-  el Coach todavía no analiza partidas. Hacerlo requiere que el Battle Server registre el id de palabra
-  de cada respuesta (cambio en el servidor de partidas, fuera de esta fase).
+- Sesiones por patrones y entrenamiento de Ranked (`shared/coachStart.ts`, `coach-patterns` con
+  `action: 'start'`; migración `20270420120000_coach_results`): las arma el servidor, que cuenta los
+  ejercicios antes de entregarlas. Con 8 o más gastan Plus o una prueba; con menos son cortas y gratis, y
+  sin Plus sólo llevan errores de Ranked que la persona ya podía ver. El diagnóstico no gasta. Reintentar,
+  o volver a entrar con una prueba sin terminar, devuelve la misma sesión.
+- Cierre: `coach_finish_session` guarda, una sola vez, los aciertos al primer intento por tema
+  (`coach_topic_results`) y por ejercicio (`coach_item_results`, con una clave que no cambia entre
+  sesiones), marca entrenados los errores de Ranked resueltos y, con 5 ejercicios o más
+  (`COACH.streakMin`), suma el día de racha sin mover misiones ni Polys. La app lo guarda antes en el
+  teléfono (`src/features/coach/coachFinish.ts`) y lo reenvía si no hubo conexión.
+- Las apps 1.0.x siguen con `action: 'claim'` + `coach_complete_session`: descuentan al empezar y no
+  suman racha.
+- Errores de Ranked: `battle_mistakes` pasa por el mismo clasificador (`battle_mistake_topics`). Si no se
+  puede unir a un tema, es un tema propio de esa partida (`ranked:<battle_id>`).
 
 ## Pendiente
 

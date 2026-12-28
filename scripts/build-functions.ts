@@ -35,7 +35,7 @@ export const FUNCTION_BUNDLES = [
     out: 'supabase/functions/plus-store/sales.generated.js',
   },
   {
-    entry: 'shared/coachPatterns.ts',
+    entry: 'shared/coachService.ts',
     out: 'supabase/functions/coach-patterns/patterns.generated.js',
   },
   {

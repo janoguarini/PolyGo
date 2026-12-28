@@ -3,12 +3,13 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
 import { useAuth } from '@/features/auth/AuthProvider';
+import { coachOutbox, sendCoachFinish } from '@/features/coach/coachFinish';
 
 import { invalidateLearningProgress } from './invalidate';
 import { lessonOutbox } from './lessonOutbox';
 
 /**
- * Reenvía las lecciones que quedaron sin guardar (lessonOutbox) al abrir la app y cada vez que vuelve
+ * Reenvía las lecciones (lessonOutbox) y las sesiones del Coach (coachOutbox) sin guardar al abrir la app y cada vez que vuelve
  * a primer plano. Si alguna se guardó, refresca progreso, racha y logros.
  */
 export function useLessonOutboxReplay(): void {
@@ -18,10 +19,9 @@ export function useLessonOutboxReplay(): void {
   useEffect(() => {
     if (!userId) return;
     const run = () => {
-      void lessonOutbox
-        .replay(userId)
-        .then((sent) => {
-          if (sent === 0) return;
+      void Promise.all([lessonOutbox.replay(userId), coachOutbox.replay(userId, sendCoachFinish)])
+        .then(([lessons, coach]) => {
+          if (lessons + coach === 0) return;
           void invalidateLearningProgress(qc);
           void qc.invalidateQueries({ queryKey: ['profile', 'achievements'] });
           void qc.invalidateQueries({ queryKey: ['profile', 'player'] });

@@ -92,7 +92,7 @@ export interface ClassifiedRow {
 const isType = (t: unknown): t is ExerciseType =>
   typeof t === 'string' && (EXERCISE_TYPES as readonly string[]).includes(t);
 
-function parseAnswer(raw: unknown): UserAnswer | null {
+export function parseAnswer(raw: unknown): UserAnswer | null {
   if (!raw || typeof raw !== 'object') return null;
   const { kind, value } = raw as { kind?: unknown; value?: unknown };
   if ((kind === 'text' || kind === 'option') && typeof value === 'string') return { kind, value };
@@ -177,7 +177,7 @@ export function classificationRow(row: PendingErrorRow) {
 
 const IGNORE_REASONS = new Set(['not_an_answer', 'off_target', 'possibly_valid']);
 
-function parseTags(raw: unknown): ErrorTag[] {
+export function parseTags(raw: unknown): ErrorTag[] {
   if (!Array.isArray(raw)) return [];
   return raw.filter(
     (t): t is ErrorTag =>

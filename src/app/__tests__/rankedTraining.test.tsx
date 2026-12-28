@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
+import { Alert } from 'react-native';
 
 import { elapsed, parseTrace } from '@/features/battle/analysis/trace';
 import { __setInterfaceLanguageForTests } from '@/i18n';
@@ -45,10 +46,10 @@ jest.mock('@/features/learning/hooks', () => ({
 }));
 jest.mock('@/design-system/components/Mascot', () => ({ Mascot: () => null }));
 jest.mock('@/lib/analytics', () => ({ track: jest.fn() }));
-jest.mock('@/features/learning/random', () => ({ uuid: () => 'sess-1' }));
+jest.mock('@/features/learning/random', () => ({ uuid: jest.fn(() => 'sess-1') }));
 
-const mockClaim = jest.fn();
-const mockComplete = jest.fn();
+const mockStart = jest.fn();
+const mockFinish = jest.fn().mockResolvedValue(undefined);
 jest.mock('@/features/coach/patterns', () => {
   class CoachPatternsError extends Error {
     code: string;
@@ -59,15 +60,12 @@ jest.mock('@/features/coach/patterns', () => {
   }
   return {
     CoachPatternsError,
-    claimCoachPatternSession: (...args: unknown[]) => mockClaim(...args),
-    completeCoachSession: (...args: unknown[]) => mockComplete(...args),
+    startCoachSession: (...args: unknown[]) => mockStart(...args),
   };
 });
-const mockFetchTraining = jest.fn();
-const mockMarkTrained = jest.fn().mockResolvedValue(undefined);
-jest.mock('@/features/coach/rankedMistakes', () => ({
-  fetchRankedTrainingMistakes: (...args: unknown[]) => mockFetchTraining(...args),
-  markRankedMistakesTrained: (...args: unknown[]) => mockMarkTrained(...args),
+jest.mock('@/features/coach/coachFinish', () => ({
+  ...jest.requireActual('@/features/coach/coachFinish'),
+  finishCoachSession: (...args: unknown[]) => mockFinish(...args),
 }));
 // El reproductor: un botón que termina la sesión con todo bien de entrada.
 jest.mock('@/features/learning/components/SessionPlayer', () => {
@@ -195,43 +193,99 @@ describe('entrenamiento de errores de Ranked', () => {
     expect(screen.getByText('💎 Con Plus, entrenamiento ilimitado')).toBeTruthy();
   });
 
-  it('practicar: cuenta la sesión, arma la lección, marca entrenados y muestra el resultado', async () => {
+  /** Lo que devuelve el servidor (shared/coachStart.ts). */
+  const session = {
+    phase: 'session',
+    session_id: 'sess-1',
+    free: true,
+    reused: false,
+    exercises: [{ id: 'r1' }, { id: 'r2' }, { id: 'r3' }],
+    badges: { r1: { label: '⚔️ Fallada en Ranked vs. Fede', kind: 'ranked' } },
+    rankedOf: { r1: 1, r2: 3, r3: 4 },
+    mistakes: [
+      {
+        id: 1,
+        kind: 'swipe',
+        prompt: 'house',
+        expected: 'casa',
+        given: null,
+        opponent: 'Fede',
+        times: 2,
+      },
+      {
+        id: 3,
+        kind: 'picture',
+        prompt: '🍎',
+        expected: 'apple',
+        given: 'pear',
+        opponent: 'Kiko',
+        times: 1,
+      },
+      {
+        id: 4,
+        kind: 'audio',
+        prompt: 'dog',
+        expected: 'perro',
+        given: 'gato',
+        opponent: 'Kiko',
+        times: 1,
+      },
+    ],
+  };
+
+  it('practicar: pide la sesión al servidor, guarda el resultado y lo muestra', async () => {
     mockTrace(trace);
-    mockClaim.mockResolvedValue(undefined);
-    mockFetchTraining.mockResolvedValue([
-      { id: 1, kind: 'swipe', prompt: 'house', expected: 'casa', given: null, opponent: 'Fede' },
-      { id: 2, kind: 'swipe', prompt: 'House', expected: 'casa', given: null, opponent: 'Ana' },
-      { id: 3, kind: 'picture', prompt: '🍎', expected: 'apple', given: 'pear', opponent: 'Kiko' },
-      { id: 4, kind: 'audio', prompt: 'dog', expected: 'perro', given: 'gato', opponent: 'Kiko' },
-    ]);
+    mockStart.mockResolvedValue(session);
     await render(<RankedTrainingRoute />, { wrapper });
     await fireEvent.press(await screen.findByTestId('ranked-training-start'));
-    expect(mockClaim).toHaveBeenCalledWith('sess-1');
-    expect(mockFetchTraining).toHaveBeenCalledWith('sess-1', 'en');
-    expect(mockComplete).not.toHaveBeenCalled();
-    // house (repetida en 2 partidas) va una sola vez.
+    expect(mockStart).toHaveBeenCalledWith({ sessionId: 'sess-1', kind: 'ranked' });
+    expect(mockFinish).not.toHaveBeenCalled();
     await fireEvent.press(await screen.findByText('player:3:⚔️ Fallada en Ranked vs. Fede'));
     expect(await screen.findByText('¡Entrenamiento completo!')).toBeTruthy();
     expect(screen.getByText('errores dominados', { exact: false })).toBeTruthy();
-    expect(mockComplete).toHaveBeenCalledWith('sess-1');
-    // Lo resuelto queda entrenado, con la repetición del mismo ítem.
-    expect(mockMarkTrained).toHaveBeenCalledWith([1, 2, 3, 4]);
+    expect(mockFinish).toHaveBeenCalledTimes(1);
+    expect(mockFinish).toHaveBeenCalledWith(
+      'u1',
+      expect.objectContaining({
+        sessionId: 'sess-1',
+        results: ['r1', 'r2', 'r3'].map((id) => ({ id, first: true, solved: true })),
+      }),
+    );
+    // Eran 5 y resolvió 4 (house la había fallado dos veces).
     expect(screen.getByText('Te queda 1 por entrenar')).toBeTruthy();
   });
 
-  it('sin pruebas del Coach: a Plus, sin empezar', async () => {
+  it('sin conexión: avisa, y reintentar manda el mismo id', async () => {
+    mockTrace(trace);
+    const { uuid } = jest.requireMock('@/features/learning/random') as { uuid: jest.Mock };
+    uuid.mockReturnValueOnce('id-1').mockReturnValueOnce('id-2');
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    mockStart.mockRejectedValueOnce(new Error('sin red')).mockResolvedValueOnce(session);
+    await render(<RankedTrainingRoute />, { wrapper });
+    await fireEvent.press(await screen.findByTestId('ranked-training-start'));
+    await fireEvent.press(await screen.findByTestId('ranked-training-start'));
+    expect(alert).toHaveBeenCalledTimes(1);
+    expect(mockStart.mock.calls.map(([r]) => r.sessionId)).toEqual(['id-1', 'id-1']);
+  });
+
+  it('todo bloqueado, o sin pruebas del Coach: a Plus, sin empezar', async () => {
     mockTrace(trace);
     const { CoachPatternsError } = jest.requireMock('@/features/coach/patterns') as {
       CoachPatternsError: new (code: string) => Error;
     };
-    mockClaim.mockRejectedValue(new CoachPatternsError('coach_trial_exhausted'));
+    mockStart
+      .mockResolvedValueOnce({ phase: 'locked' })
+      .mockRejectedValueOnce(new CoachPatternsError('coach_trial_exhausted'));
     await render(<RankedTrainingRoute />, { wrapper });
-    await fireEvent.press(await screen.findByTestId('ranked-training-start'));
-    expect(router.push).toHaveBeenCalledWith({
-      pathname: '/plus',
-      params: { source: 'ranked_training' },
-    });
-    expect(mockFetchTraining).not.toHaveBeenCalled();
+    for (let i = 1; i <= 2; i++) {
+      await fireEvent.press(await screen.findByTestId('ranked-training-start'));
+      expect(router.push).toHaveBeenCalledTimes(i);
+      expect(router.push).toHaveBeenLastCalledWith({
+        pathname: '/plus',
+        params: { source: 'ranked_training' },
+      });
+    }
+    expect(mockFinish).not.toHaveBeenCalled();
     expect(await screen.findByText('Tus errores, uno por uno')).toBeTruthy();
   });
 

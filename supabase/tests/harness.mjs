@@ -135,6 +135,7 @@ export const SHARED_MIRROR_PENDING = [
   '20270117120000_ranked_level_mix.sql',
   '20270411120000_ranked_elo_curve.sql',
   '20270412120000_level_rewards.sql',
+  '20270420120000_coach_results.sql',
 ];
 
 export async function applySharedMirrorPending(db) {

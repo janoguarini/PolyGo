@@ -5,7 +5,7 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 
-import { createDb, as } from './harness.mjs';
+import { applySharedMirrorPending, createDb, as } from './harness.mjs';
 import { helpers, answerAll, wrongAnswer, TZ, j } from './learningHelpers.mjs';
 import { buildFocusPlan } from '../../shared/focusReview.ts';
 import { reviewPresentationOrders } from '../../shared/learningSession.ts';
@@ -18,6 +18,7 @@ let lesson;
 
 before(async () => {
   db = await createDb();
+  await applySharedMirrorPending(db);
   h = helpers(db);
   lesson = await h.lessonWith('translation_choice', 'translate_write');
   await h.setEnabled(false);
@@ -39,19 +40,36 @@ const grantPlus = (user, expires = null) =>
 const iso = (ms) => new Date(Date.now() + ms).toISOString();
 const DAY = 86_400_000;
 
-/** Alumno con una lección con errores (palabras con incorrect_count > 0). */
+/**
+ * Alumno con todas las lecciones de una unidad con errores (palabras con incorrect_count > 0): alcanza
+ * para sesiones de 8 ejercicios o más, las que gastan una prueba.
+ */
 async function struggling() {
   const user = await h.learner(lesson);
-  const s = randomUUID();
-  await h.startLesson(user, s, lesson);
-  const snaps = await h.snapshotsOf(user, s);
-  await h.submitLesson(
-    user,
-    s,
-    lesson,
-    answerAll(snaps, wrongAnswer),
-    new Date(Date.now() - 5 * 60000),
+  const lessons = await h.all(
+    `select l.id from public.lessons l
+     where l.is_published and l.unit_id = (select unit_id from public.lessons where id = $1)
+     order by l.id <> $1, l.position limit 3`,
+    [lesson],
   );
+  for (const { id } of lessons) {
+    await db.query(
+      `insert into public.user_lesson_progress (user_id, lesson_id, times_completed, best_accuracy,
+         last_accuracy, first_completed_at, last_completed_at)
+       values ($1, $2, 1, 0.5, 0.5, now(), now()) on conflict do nothing`,
+      [user, id],
+    );
+    const s = randomUUID();
+    await h.startLesson(user, s, id);
+    const snaps = await h.snapshotsOf(user, s);
+    await h.submitLesson(
+      user,
+      s,
+      id,
+      answerAll(snaps, wrongAnswer),
+      new Date(Date.now() - 5 * 60000),
+    );
+  }
   return user;
 }
 
@@ -61,6 +79,7 @@ async function startCoach(user, session, unitIds) {
     const cand = await h.call('learning_focus_candidates', [user, 'en', new Date().toISOString()]);
     const plan = buildFocusPlan({ ...cand, seed: session }, { kind: 'coach', unit_ids: unitIds });
     if (plan.items.length === 0) return { plan };
+    assert.ok(plan.items.length >= COACH.chargeMin, 'con menos ejercicios no gasta una prueba');
     const r = await h.call('learning_start_focus_review', [
       user,
       session,
@@ -86,6 +105,8 @@ test('coach_config() replica shared/plus.ts', async () => {
     free_trial_sessions: FREE_LIMITS.coachTrialSessions,
     session_size: COACH.sessionSize,
     max_areas: COACH.maxAreas,
+    charge_min: COACH.chargeMin,
+    streak_min: COACH.streakMin,
   });
 });
 

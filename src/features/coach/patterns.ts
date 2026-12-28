@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 
+import type { DiagnosticAnswer } from '@shared/coachDiagnostic';
 import { coachKit, type CoachCourse, type CoachPatternsResponse } from '@shared/coachPatterns';
+import type { CoachStartKind, CoachStartResponse } from '@shared/coachStart';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { isUnauthorizedFunctionError, recoverSession } from '@/lib/sessionGuard';
@@ -43,30 +45,23 @@ export async function fetchCoachPatterns(): Promise<CoachPatternsResponse> {
 }
 
 /**
- * Descuenta la sesión de patrones en el servidor (Plus o una de las de prueba). Idempotente por
- * sessionId. Sin pruebas: CoachPatternsError('coach_trial_exhausted').
+ * Empieza una sesión del Coach o un entrenamiento de Ranked: la arma y la cuenta el servidor
+ * (shared/coachStart.ts). Con 8 ejercicios o más gasta una de las gratis (o Plus); con menos, no.
+ * Repetir con el mismo sessionId devuelve la misma sesión sin gastar otra. Sin gratis:
+ * CoachPatternsError('coach_trial_exhausted').
  */
-export async function claimCoachPatternSession(sessionId: string): Promise<void> {
-  await invokeCoachPatterns<{ claimed: boolean }>({ action: 'claim', session_id: sessionId });
-}
-
-/**
- * Guarda en el servidor que la sesión terminó (coach_sessions.completed_at). Idempotente; reintenta una
- * vez y nunca lanza: si falla, la persona ve su resultado igual.
- */
-export async function completeCoachSession(sessionId: string): Promise<void> {
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      // Función nueva (20270406120000): todavía no está en los tipos generados.
-      const { error } = await requireSupabase().rpc(
-        'coach_complete_session' as never,
-        { p_session_id: sessionId } as never,
-      );
-      if (!error) return;
-    } catch {
-      // Sin red: se intenta de nuevo.
-    }
-  }
+export function startCoachSession(request: {
+  sessionId: string;
+  kind: CoachStartKind;
+  level?: string | null;
+  diagnostic?: DiagnosticAnswer[];
+}): Promise<CoachStartResponse> {
+  const { sessionId, ...rest } = request;
+  return invokeCoachPatterns<CoachStartResponse>({
+    action: 'start',
+    session_id: sessionId,
+    ...rest,
+  });
 }
 
 /** Dentro de ['learning']: terminar una lección o un repaso los vuelve a pedir. */

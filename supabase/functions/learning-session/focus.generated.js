@@ -5,7 +5,11 @@ var COACH = {
   /** Mínimo de ejercicios para ofrecer una sesión (con menos, el Coach pide practicar más). */
   minSession: 10,
   /** Áreas débiles que trabaja una sesión (y que muestra el plan de mejora). */
-  maxAreas: 3
+  maxAreas: 3,
+  /** Una sesión gasta una de las gratis sólo con estos ejercicios o más; con menos es corta y gratis. */
+  chargeMin: 8,
+  /** Ejercicios respondidos para que una sesión sume el día de racha. */
+  streakMin: 5
 };
 
 // shared/coach.ts

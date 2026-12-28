@@ -27,6 +27,10 @@ export const COACH = {
   minSession: 10,
   /** Áreas débiles que trabaja una sesión (y que muestra el plan de mejora). */
   maxAreas: 3,
+  /** Una sesión gasta una de las gratis sólo con estos ejercicios o más; con menos es corta y gratis. */
+  chargeMin: 8,
+  /** Ejercicios respondidos para que una sesión sume el día de racha. */
+  streakMin: 5,
 } as const;
 
 /** Lo que el servidor dice del usuario. undefined = todavía no se sabe. */

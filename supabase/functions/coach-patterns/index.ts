@@ -12,7 +12,11 @@
 //   POST {action: 'claim', session_id}  (fase 4)
 //     → descuenta la sesión con coach_claim_session (Plus o una de las de prueba) antes de empezar
 //       una sesión de patrones, que se arma en la app. {claimed, session_id}; sin pruebas → 403
-//       coach_trial_exhausted.
+//       coach_trial_exhausted. Lo usan las apps 1.0.x; las nuevas, 'start'.
+//
+//   POST {action: 'start', session_id, kind: 'patterns' | 'ranked', level?, diagnostic?}
+//     → arma la sesión acá, la cuenta y recién después la entrega (shared/coachStart.ts): sólo gasta una
+//       de prueba con 8 ejercicios o más, y reintentar devuelve la misma sesión.
 //
 // Separada de learning-session a propósito: si algo falla acá, sólo se ve afectado el Coach; las
 // lecciones y los repasos no pasan por esta función.
@@ -21,7 +25,13 @@
 // SQL que llama sólo las puede ejecutar service_role.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-import { buildCoachPatterns, classificationRow, CLASSIFIER_VERSION } from './patterns.generated.js';
+import {
+  buildCoachPatterns,
+  classificationRow,
+  CLASSIFIER_VERSION,
+  CoachStartError,
+  startCoachSession,
+} from './patterns.generated.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -56,6 +66,36 @@ const PATTERN_SESSION_UNIT = 'coach-patterns';
 const PENDING_LIMIT = 300;
 const RECENT_LIMIT = 300;
 const TOP_PATTERNS = 5;
+
+/** Clasifica lo pendiente y arma los patrones del curso activo; null si no se pudieron leer. */
+async function loadPatterns(admin: ReturnType<typeof createClient>, userId: string) {
+  // 1–3. Clasificar lo pendiente. Si falla, se sigue con lo que ya estaba clasificado: el Coach
+  // muestra lo que puede, nunca un error por esto.
+  const pending = await admin.rpc('coach_pending_errors', {
+    p_user: userId,
+    p_version: CLASSIFIER_VERSION,
+    p_limit: PENDING_LIMIT,
+  });
+  if (pending.error) {
+    console.error('coach-patterns: coach_pending_errors:', pending.error.message);
+  } else if (Array.isArray(pending.data) && pending.data.length > 0) {
+    const rows = pending.data.map(classificationRow);
+    const saved = await admin.rpc('coach_save_classifications', { p_user: userId, p_rows: rows });
+    if (saved.error)
+      console.error('coach-patterns: coach_save_classifications:', saved.error.message);
+  }
+
+  // 4. Los patrones del curso activo.
+  const recent = await admin.rpc('coach_recent_classifications', {
+    p_user: userId,
+    p_limit: RECENT_LIMIT,
+  });
+  if (recent.error) {
+    console.error('coach-patterns: coach_recent_classifications:', recent.error.message);
+    return null;
+  }
+  return buildCoachPatterns(recent.data, TOP_PATTERNS);
+}
 
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
@@ -117,32 +157,48 @@ Deno.serve(async (req: Request) => {
       return json({ claimed: claimed.data === true, session_id: sessionId });
     }
 
-    // 1–3. Clasificar lo pendiente. Si falla, se sigue con lo que ya estaba clasificado: el Coach
-    // muestra lo que puede, nunca un error por esto.
-    const pending = await admin.rpc('coach_pending_errors', {
-      p_user: userId,
-      p_version: CLASSIFIER_VERSION,
-      p_limit: PENDING_LIMIT,
-    });
-    if (pending.error) {
-      console.error('coach-patterns: coach_pending_errors:', pending.error.message);
-    } else if (Array.isArray(pending.data) && pending.data.length > 0) {
-      const rows = pending.data.map(classificationRow);
-      const saved = await admin.rpc('coach_save_classifications', { p_user: userId, p_rows: rows });
-      if (saved.error)
-        console.error('coach-patterns: coach_save_classifications:', saved.error.message);
+    // Empezar una sesión armada por el servidor.
+    if (body?.action === 'start') {
+      const { session_id: sessionId, kind, level, diagnostic } = body;
+      if (
+        typeof sessionId !== 'string' ||
+        !UUID.test(sessionId) ||
+        (kind !== 'patterns' && kind !== 'ranked') ||
+        !(
+          level === undefined ||
+          level === null ||
+          (typeof level === 'string' && level.length <= 10)
+        )
+      ) {
+        return json({ error: 'invalid_request' }, 400);
+      }
+      const db = async (fn: string, args: Record<string, unknown>) => {
+        const { data, error } = await admin.rpc(fn, args);
+        if (error) throw new Error(error.message);
+        return data;
+      };
+      const patterns = async () => {
+        const loaded = await loadPatterns(admin, userId);
+        if (!loaded) throw new Error('coach_recent_classifications');
+        return loaded;
+      };
+      try {
+        const request = { sessionId, kind, level: level ?? null, diagnostic };
+        return json(await startCoachSession(db, userId, request, patterns));
+      } catch (e) {
+        if (e instanceof CoachStartError) return json({ error: e.code }, e.status);
+        const code = e instanceof Error ? e.message : String(e);
+        if (code === 'coach_trial_exhausted') return json({ error: code }, 403);
+        if (code === 'session_conflict' || code === 'session_closed') {
+          return json({ error: code }, 409);
+        }
+        console.error('coach-patterns: start:', code);
+        return json({ error: 'server_error' }, 500);
+      }
     }
 
-    // 4. Los patrones del curso activo.
-    const recent = await admin.rpc('coach_recent_classifications', {
-      p_user: userId,
-      p_limit: RECENT_LIMIT,
-    });
-    if (recent.error) {
-      console.error('coach-patterns: coach_recent_classifications:', recent.error.message);
-      return json({ error: 'server_error' }, 500);
-    }
-    return json(buildCoachPatterns(recent.data, TOP_PATTERNS));
+    const loaded = await loadPatterns(admin, userId);
+    return loaded ? json(loaded) : json({ error: 'server_error' }, 500);
   } catch (err) {
     console.error('coach-patterns:', err instanceof Error ? err.message : err);
     return json({ error: 'server_error' }, 500);

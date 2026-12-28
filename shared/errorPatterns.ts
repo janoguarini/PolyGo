@@ -559,7 +559,8 @@ export interface PatternSummary {
 /** Patrones de los que el resumen agrupa por par (cada par es un patrón distinto). */
 const BY_PAIR = new Set(['confusion', 'sound_alike', 'vocab_meaning', 'spelling', 'missing_word']);
 
-function groupKey(t: ErrorTag): string {
+/** La clave del tema de una etiqueta: la misma con la que agrupa summarizePatterns. */
+export function topicKeyOf(t: Pick<ErrorTag, 'pattern' | 'expected' | 'pair'>): string {
   if (!BY_PAIR.has(t.pattern)) return t.pattern;
   const pair = t.pair ? [...t.pair].sort().join('↔') : t.expected;
   return `${t.pattern}:${pair}`;
@@ -574,7 +575,7 @@ export function summarizePatterns(errors: readonly Classification[]): PatternSum
   for (const c of errors) {
     if (c.ignored) continue;
     for (const t of c.tags) {
-      const key = groupKey(t);
+      const key = topicKeyOf(t);
       const g =
         groups.get(key) ??
         ({
