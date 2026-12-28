@@ -2,7 +2,8 @@
 -- Premios por nivel de XP (2 al 100): Polys, energía completa, marcos y fondos exclusivos.
 -- Espejo de shared/levelRewards.ts y shared/cosmetics.ts (supabase/tests/levelRewards.test.mjs).
 --
--- ESTADO: PREPARADA, NO APLICADA.
+-- ESTADO: APLICADA en producción el 2026-12-28 (sigue en pending/: levelRewards.test.mjs prueba el
+-- pase de quienes ya tenían nivel antes de aplicarla).
 --
 --   * sync_level_rewards() entrega lo que falte según player_xp.level (que sólo escribe sync_xp), una
 --     vez por nivel (clave primaria de player_level_rewards y clave única de poly_transactions).
