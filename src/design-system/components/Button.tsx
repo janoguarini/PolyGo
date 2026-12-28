@@ -25,6 +25,8 @@ export interface ButtonProps {
   loading?: boolean;
   disabled?: boolean;
   icon?: ReactNode;
+  /** Detalle a la derecha del texto (p. ej. «+20 XP»). */
+  trailing?: ReactNode;
   style?: ViewStyle;
   accessibilityHint?: string;
   testID?: string;
@@ -38,6 +40,7 @@ export function Button({
   loading = false,
   disabled = false,
   icon,
+  trailing,
   style,
   accessibilityHint,
   testID,
@@ -68,6 +71,7 @@ export function Button({
           >
             {label}
           </Text>
+          {trailing}
         </>
       )}
     </View>

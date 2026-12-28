@@ -1096,6 +1096,12 @@ export const resultsStrings = defineStrings({
     unlocked: (n: number): string => (n === 1 ? 'LOGRO DESBLOQUEADO' : 'LOGROS DESBLOQUEADOS'),
     wordsToReview: 'PALABRAS PARA REPASAR',
     mistakesHint: 'Van a aparecer en tus repasos para que las fijes.',
+    correctOf: (n: number, total: number) => `${n} de ${total}`,
+    part: (n: number, total: number) => `parte ${n} de ${total}`,
+    reviewWords: (n: number): string =>
+      n === 1 ? `${n} palabra para repasar` : `${n} palabras para repasar`,
+    show: 'Ver',
+    hide: 'Ocultar',
     starsA11y: (n: number) => (n === 1 ? '1 estrella de 3' : `${n} estrellas de 3`),
   },
   en: {
@@ -1118,6 +1124,11 @@ export const resultsStrings = defineStrings({
     unlocked: (n: number): string => (n === 1 ? 'ACHIEVEMENT UNLOCKED' : 'ACHIEVEMENTS UNLOCKED'),
     wordsToReview: 'WORDS TO REVIEW',
     mistakesHint: 'They’ll show up in your reviews so they stick.',
+    correctOf: (n: number, total: number) => `${n} of ${total}`,
+    part: (n: number, total: number) => `part ${n} of ${total}`,
+    reviewWords: (n: number): string => (n === 1 ? `${n} word to review` : `${n} words to review`),
+    show: 'Show',
+    hide: 'Hide',
     starsA11y: (n: number) => (n === 1 ? '1 star out of 3' : `${n} stars out of 3`),
   },
   'pt-BR': {
@@ -1141,6 +1152,12 @@ export const resultsStrings = defineStrings({
       n === 1 ? 'CONQUISTA DESBLOQUEADA' : 'CONQUISTAS DESBLOQUEADAS',
     wordsToReview: 'PALAVRAS PARA REVISAR',
     mistakesHint: 'Elas vão aparecer nas suas revisões para você fixar.',
+    correctOf: (n: number, total: number) => `${n} de ${total}`,
+    part: (n: number, total: number) => `parte ${n} de ${total}`,
+    reviewWords: (n: number): string =>
+      n === 1 ? `${n} palavra para revisar` : `${n} palavras para revisar`,
+    show: 'Ver',
+    hide: 'Ocultar',
     starsA11y: (n: number) => (n === 1 ? '1 estrela de 3' : `${n} estrelas de 3`),
   },
   it: {
@@ -1163,6 +1180,12 @@ export const resultsStrings = defineStrings({
     unlocked: (n: number): string => (n === 1 ? 'TRAGUARDO SBLOCCATO' : 'TRAGUARDI SBLOCCATI'),
     wordsToReview: 'PAROLE DA RIPASSARE',
     mistakesHint: 'Compariranno nei tuoi ripassi, così le fissi bene.',
+    correctOf: (n: number, total: number) => `${n} su ${total}`,
+    part: (n: number, total: number) => `parte ${n} di ${total}`,
+    reviewWords: (n: number): string =>
+      n === 1 ? `${n} parola da ripassare` : `${n} parole da ripassare`,
+    show: 'Vedi',
+    hide: 'Nascondi',
     starsA11y: (n: number) => (n === 1 ? '1 stella su 3' : `${n} stelle su 3`),
   },
   fr: {
@@ -1185,6 +1208,11 @@ export const resultsStrings = defineStrings({
     unlocked: (n: number): string => (n <= 1 ? 'SUCCÈS DÉBLOQUÉ' : 'SUCCÈS DÉBLOQUÉS'),
     wordsToReview: 'MOTS À RÉVISER',
     mistakesHint: 'Ils reviendront dans tes révisions pour que tu les retiennes.',
+    correctOf: (n: number, total: number) => `${n} sur ${total}`,
+    part: (n: number, total: number) => `partie ${n} sur ${total}`,
+    reviewWords: (n: number): string => (n <= 1 ? `${n} mot à réviser` : `${n} mots à réviser`),
+    show: 'Voir',
+    hide: 'Masquer',
     starsA11y: (n: number) => (n <= 1 ? `${n} étoile sur 3` : `${n} étoiles sur 3`),
   },
 });

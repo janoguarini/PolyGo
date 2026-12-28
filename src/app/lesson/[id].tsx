@@ -78,6 +78,8 @@ function LessonScreen() {
     attempts: AttemptInput[];
     graded?: GradedAttemptInput[];
     endedAt: Date;
+    /** Polys acreditados al instante (0: ninguno o todavía no se sabe). */
+    polys: number;
   } | null>(null);
   // XP de antes de la lección (para mostrar cuánto ganaste y llenar la barra desde ahí). Se toma
   // mientras se juega, antes de enviar: después el servidor ya la acreditó.
@@ -158,8 +160,8 @@ function LessonScreen() {
         ? qc.getQueryData<LearningSummary>(learningKeys.summary(userId))
         : undefined;
       if (userId && before && before.lessons_completed === 0) void metaFirstLesson(userId, id);
-      if (userId && firstTime) grantLessonPolysInstantly(qc, userId, id);
-      setFinished({ state, attempts, graded, endedAt: new Date() });
+      const polys = userId && firstTime ? grantLessonPolysInstantly(qc, userId, id) : 0;
+      setFinished({ state, attempts, graded, endedAt: new Date(), polys });
       save(attempts, graded);
     },
     [save, presented, id, startedAt, userId, qc, firstTime],
@@ -221,6 +223,13 @@ function LessonScreen() {
   const following = ordered[ordered.findIndex((l) => l.id === id) + 1];
   const next = current && current.id !== id ? current : following;
   const hasNext = Boolean(next && next.id !== id);
+  // Lo que va a dar la siguiente: se ve en el botón y como tramo claro en la barra de nivel.
+  const nextGain =
+    hasNext && next
+      ? next.status === 'completed'
+        ? XP.amounts.lesson_repeat
+        : XP.amounts.lesson_first
+      : undefined;
 
   return (
     <>
@@ -244,6 +253,7 @@ function LessonScreen() {
           <XpRewardCard
             before={xpBefore}
             saved={submit.isSuccess}
+            nextGain={nextGain}
             predictedGain={
               firstTime === undefined
                 ? undefined
@@ -253,6 +263,8 @@ function LessonScreen() {
             }
           />
         }
+        polys={finished.polys}
+        primaryXp={xpBefore ? nextGain : undefined}
         primaryLabel={hasNext ? t.nextLesson : t.backToPath}
         onPrimary={withPacedAd(
           celebration.guard(() =>

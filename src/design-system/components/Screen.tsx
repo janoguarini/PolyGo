@@ -19,6 +19,8 @@ import { colors, gradients, spacing } from '../tokens';
 export interface ScreenProps {
   children: ReactNode;
   scroll?: boolean;
+  /** false: si el contenido entra entero, la pantalla queda fija (iOS no rebota). */
+  bounceWhenFits?: boolean;
   /** Bordes con safe area; las pantallas con tab bar no necesitan 'bottom'. */
   edges?: Edge[];
   contentStyle?: ViewStyle;
@@ -47,6 +49,7 @@ const webColumn =
 export function Screen({
   children,
   scroll = true,
+  bounceWhenFits,
   edges = ['top'],
   contentStyle,
   footer,
@@ -68,6 +71,7 @@ export function Screen({
       // El SafeAreaView ya aplica el margen superior; sin esto iOS lo suma otra vez dentro del scroll.
       contentInsetAdjustmentBehavior="never"
       automaticallyAdjustContentInsets={false}
+      alwaysBounceVertical={bounceWhenFits}
       onScroll={onScroll}
       onScrollBeginDrag={onScrollBeginDrag}
       onTouchStart={onTouchStart}

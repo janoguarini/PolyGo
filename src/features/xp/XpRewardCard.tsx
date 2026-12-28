@@ -62,6 +62,7 @@ export function XpRewardCard({
   saved,
   compact = false,
   predictedGain,
+  nextGain,
 }: {
   /** XP antes de la sesión (null: el servidor todavía no tiene XP; undefined: no se leyó). */
   before: XpState | null | undefined;
@@ -75,6 +76,8 @@ export function XpRewardCard({
    * tope diario), se corrige a lo real.
    */
   predictedGain?: number;
+  /** XP de la próxima lección: tramo claro en la barra y «3 lecciones más y llegas al nivel 10». */
+  nextGain?: number;
 }) {
   const styles = useStyles();
   const t = useStrings(xpStrings);
@@ -157,6 +160,16 @@ export function XpRewardCard({
   const current = after ?? before;
   const maxed = current.need === 0;
 
+  // Hasta dónde llegarías con una lección más (no se muestra mientras la barra está subiendo de nivel).
+  const settled = Boolean(after) && (!up || levelUp !== null);
+  const ghost =
+    settled && nextGain && !maxed ? Math.min(1, (current.into + nextGain) / current.need) : 0;
+  const caption = maxed
+    ? t.maxReached
+    : nextGain
+      ? t.rewardLessonsLeft(Math.ceil(current.remaining / nextGain), current.level + 1)
+      : t.remaining(nf.format(current.remaining), current.level + 1);
+
   const badge = (size: number) => (
     <Animated.View key={shownLevel} entering={levelUp && !reduceMotion ? calmEnter() : undefined}>
       <LevelBadge level={shownLevel} size={size} />
@@ -164,6 +177,7 @@ export function XpRewardCard({
   );
   const track = (
     <View style={[styles.track, compact && styles.trackCompact]}>
+      {ghost > 0 ? <View style={[styles.ghost, { width: `${ghost * 100}%` }]} /> : null}
       <Animated.View style={[styles.fill, bar]}>
         <LinearGradient
           colors={XP_BAR_COLORS}
@@ -224,42 +238,39 @@ export function XpRewardCard({
     >
       <Card style={styles.card}>
         <View style={styles.top}>
-          <View style={styles.flex}>
-            <Text variant="overline" color="gold">
-              {t.rewardTitle}
+          {after ? (
+            <Text style={styles.gain}>+{nf.format(shownGain)} XP</Text>
+          ) : (
+            <View style={styles.gainRow}>
+              <ActivityIndicator color={colors.gold} size="small" />
+              <Text variant="caption" color="text">
+                {t.rewardAdding}
+              </Text>
+            </View>
+          )}
+          {settled && !maxed ? (
+            <Text variant="bodyStrong" color="text" style={styles.tabular}>
+              {t.rewardMissing(nf.format(current.remaining))}
             </Text>
-            {after ? (
-              <View style={styles.gainRow}>
-                <Sparkles color={colors.gold} size={22} />
-                <Text style={styles.gain}>+{nf.format(shownGain)} XP</Text>
-              </View>
-            ) : (
-              <View style={styles.gainRow}>
-                <ActivityIndicator color={colors.gold} size="small" />
-                <Text variant="caption" color="text">
-                  {t.rewardAdding}
-                </Text>
-              </View>
-            )}
-          </View>
-          {badge(54)}
+          ) : null}
         </View>
 
-        {track}
-        <View style={styles.bottom}>
-          <Text variant="caption" color="textStrong" style={styles.tabular}>
-            {t.level(shownLevel)}
-          </Text>
-          <Text variant="caption" color="text" style={styles.tabular}>
-            {progress}
-          </Text>
+        {/* Del nivel de hoy al que viene: se ve de dónde a dónde vas. */}
+        <View style={styles.road}>
+          {badge(40)}
+          <View style={styles.flex}>{track}</View>
+          {maxed ? null : <LevelBadge level={shownLevel + 1} size={40} locked />}
         </View>
 
         {levelUp ? (
           <Animated.View entering={reduceMotion ? undefined : calmEnter()} style={styles.levelUp}>
             <Text style={styles.levelUpText}>{t.rewardLevelUp(levelUp)}</Text>
           </Animated.View>
-        ) : null}
+        ) : (
+          <Text variant="caption" color="text" align="center" style={styles.tabular}>
+            {settled ? caption : ' '}
+          </Text>
+        )}
       </Card>
     </Animated.View>
   );
@@ -267,14 +278,20 @@ export function XpRewardCard({
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
-    card: { gap: spacing.sm, borderColor: colors.goldStrong },
-    top: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    card: { gap: spacing.sm, paddingVertical: spacing.md, borderColor: colors.goldStrong },
+    top: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: spacing.md,
+    },
+    road: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     flex: { flex: 1, gap: spacing.xxs },
-    gainRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, minHeight: 40 },
+    gainRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, minHeight: 36 },
     gain: {
       color: colors.gold,
-      fontSize: 34,
-      lineHeight: 40,
+      fontSize: 30,
+      lineHeight: 36,
       fontWeight: '900',
       fontVariant: ['tabular-nums'],
     },
@@ -301,7 +318,14 @@ const useStyles = themedStyles(() =>
       overflow: 'hidden',
     },
     fill: { height: '100%', borderRadius: 999, overflow: 'hidden' },
-    bottom: { flexDirection: 'row', justifyContent: 'space-between' },
+    ghost: {
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      bottom: 0,
+      borderRadius: 999,
+      backgroundColor: '#4A3A8C',
+    },
     tabular: { fontVariant: ['tabular-nums'] },
     levelUp: {
       alignSelf: 'center',

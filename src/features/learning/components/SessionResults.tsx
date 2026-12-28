@@ -1,8 +1,9 @@
 import * as Haptics from 'expo-haptics';
-import { CheckCircle2, CloudOff, RotateCcw, Star, Trophy } from 'lucide-react-native';
-import { useEffect, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, useReducedMotion, ZoomIn } from 'react-native-reanimated';
+import { CheckCircle2, Clock, CloudOff, RotateCcw, Star } from 'lucide-react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated, { useReducedMotion, ZoomIn } from 'react-native-reanimated';
+import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 
 import type { Exercise } from '@shared/exercises';
 
@@ -11,13 +12,16 @@ import {
   Card,
   Screen,
   calmEnter,
-  StatTile,
   Text,
   colors,
+  MIN_TOUCH,
+  radii,
   spacing,
   themedStyles,
 } from '@/design-system';
-import { Confetti } from '@/features/battle/components/Confetti';
+import { AppImage } from '@/design-system/components/AppImage';
+import { PolyCoin } from '@/design-system/components/PolyCoin';
+import { mascotCelebrate } from '@/design-system/imageData.generated';
 import { TierBadge } from '@/features/profile/components/AchievementBadge';
 import { useStrings } from '@/i18n';
 import { toUserMessage } from '@/lib/errors';
@@ -27,7 +31,6 @@ import type { WordRow } from '../api';
 import { lessonStars } from '../path';
 import type { SessionStats } from '../player';
 import { resultsStrings } from '../strings';
-import { useCountUp } from '../useCountUp';
 import { useAchievementTitle } from '@/features/profile/strings';
 
 interface Props {
@@ -47,6 +50,10 @@ interface Props {
   mistakesHint?: string;
   /** Contenido adicional al final (p. ej. AL17: volver a la explicación de la lección). */
   extra?: ReactNode;
+  /** Polys que dio la sesión (0 o sin valor: no se muestran). */
+  polys?: number;
+  /** XP que da lo que sigue: se ve en el botón principal («+20 XP»). */
+  primaryXp?: number;
   /** Recompensa bajo las estadísticas (p. ej. la XP ganada: XpRewardCard). */
   reward?: ReactNode;
   primaryLabel: string;
@@ -73,6 +80,19 @@ export function sessionStars(accuracy: number): 0 | 1 | 2 | 3 {
   return lessonStars(accuracy) as 1 | 2 | 3;
 }
 
+/** «Leer entre líneas · 1/3» (lecciones en partes): el título y la parte, por separado. */
+export function splitLessonPart(
+  title: string,
+): { name: string; part: number; total: number } | null {
+  const m = /^(.*\S)\s*·\s*(\d)\/(\d)$/.exec(title);
+  return m ? { name: m[1]!, part: Number(m[2]), total: Number(m[3]) } : null;
+}
+
+/** Ancho / alto del zorro que festeja (assets/mascot/celebrate.webp). */
+const FOX_ASPECT = 480 / 510;
+/** Por debajo de este alto (iPhone SE y mini, Android de 800) todo se compacta para que entre sin scroll. */
+const SHORT_SCREEN = 820;
+
 const STAR_STEP_MS = 280;
 const STAR_START_MS = 350;
 
@@ -84,11 +104,15 @@ export function SessionResults(props: Props) {
   const { stats, words } = props;
   const mistakeWords = uniqueWords(stats.mistakes, words);
   const stars = sessionStars(stats.accuracy);
-  const pct = Math.round(stats.accuracy * 100);
-  // Los números suben contando, uno detrás del otro.
-  const shownPct = useCountUp(pct, { delay: 500, duration: 900 });
-  const shownCorrect = useCountUp(stats.firstTryCorrect, { delay: 650, duration: 700 });
-  const shownSeconds = useCountUp(props.durationSeconds, { delay: 800, duration: 700 });
+  const { height } = useWindowDimensions();
+  const short = height < SHORT_SCREEN;
+  const foxHeight = Math.round(Math.min(200, Math.max(96, height * (short ? 0.16 : 0.21))));
+  const starSize = short ? 34 : 42;
+  const lesson = splitLessonPart(props.title);
+  const [showWords, setShowWords] = useState(false);
+  // Una sola línea de cierre para que todo entre: logro, palabras a repasar o lo aprendido.
+  const takeaway =
+    !short && !props.achievements.length && !mistakeWords.length ? props.takeaways?.[0] : undefined;
 
   // Una vibración y un «ding» por estrella, al ritmo en que aparecen; la última, con acorde. Sin
   // estrellas, el arpegio de sesión terminada. Con movimiento reducido, un solo sonido al aparecer.
@@ -119,98 +143,128 @@ export function SessionResults(props: Props) {
   return (
     <Screen
       edges={['top', 'bottom']}
+      bounceWhenFits={false}
+      contentStyle={short ? styles.contentShort : styles.content}
       footer={
         <>
           {/* No espera al guardado: se guarda en segundo plano (con reintentos, sin duplicar). */}
-          <Button label={props.primaryLabel} size="lg" onPress={props.onPrimary} />
-          <Button label={t.back} variant="ghost" onPress={props.onExit} />
+          <Button
+            label={props.primaryLabel}
+            size="lg"
+            onPress={props.onPrimary}
+            trailing={
+              props.primaryXp ? (
+                <View style={styles.xpPill}>
+                  <Text style={styles.xpPillText}>+{props.primaryXp} XP</Text>
+                </View>
+              ) : undefined
+            }
+          />
+          <Button label={t.back} variant="ghost" onPress={props.onExit} style={styles.back} />
         </>
       }
     >
       <View style={styles.hero}>
-        <Animated.View
-          entering={reduceMotion ? undefined : ZoomIn.springify().damping(11)}
-          style={[styles.trophy, stats.accuracy >= 0.8 && styles.trophyGlow]}
-        >
-          <Trophy color={stats.accuracy >= 0.8 ? colors.gold : colors.primaryBright} size={64} />
+        <Animated.View entering={reduceMotion ? undefined : calmEnter()} style={styles.fox}>
+          {/* Resplandor detrás del zorro. */}
+          <Svg
+            width={foxHeight * 1.6}
+            height={foxHeight * 1.1}
+            viewBox="0 0 160 110"
+            style={styles.glow}
+          >
+            <Defs>
+              <RadialGradient id="results-glow" cx="50%" cy="50%" r="50%">
+                <Stop offset="0" stopColor={colors.gold} stopOpacity={0.4} />
+                <Stop offset="0.55" stopColor={colors.primary} stopOpacity={0.24} />
+                <Stop offset="1" stopColor={colors.primary} stopOpacity={0} />
+              </RadialGradient>
+            </Defs>
+            <Ellipse cx="80" cy="55" rx="80" ry="55" fill="url(#results-glow)" />
+          </Svg>
+          <AppImage
+            source={mascotCelebrate}
+            style={{ width: Math.round(foxHeight * FOX_ASPECT), height: foxHeight }}
+            resizeMode="contain"
+            fadeDuration={0}
+            accessible={false}
+          />
         </Animated.View>
         <View style={styles.stars} accessible accessibilityLabel={t.starsA11y(stars)}>
           {[0, 1, 2].map((i) => {
             const earned = i < stars;
+            const size = i === 1 ? starSize + 12 : starSize;
+            // El hueco es fijo: la estrella aparece adentro sin mover a las otras.
             return (
-              <Animated.View
-                key={i}
-                entering={
-                  reduceMotion || !earned
-                    ? undefined
-                    : ZoomIn.delay(STAR_START_MS + i * STAR_STEP_MS)
-                        .springify()
-                        .damping(8)
-                }
-                style={i === 1 && styles.starMiddle}
-              >
-                <Star
-                  size={i === 1 ? 46 : 36}
-                  color={earned ? colors.gold : colors.border}
-                  fill={earned ? colors.gold : 'transparent'}
-                  strokeWidth={2}
-                />
-              </Animated.View>
+              <View key={i} style={[{ width: size, height: size }, i === 1 && styles.starMiddle]}>
+                <Animated.View
+                  entering={
+                    reduceMotion || !earned
+                      ? undefined
+                      : ZoomIn.delay(STAR_START_MS + i * STAR_STEP_MS).duration(260)
+                  }
+                >
+                  <Star
+                    size={size}
+                    color={earned ? colors.gold : colors.textSubtle}
+                    fill={earned ? colors.gold : colors.surfaceRaised}
+                    strokeWidth={2}
+                  />
+                </Animated.View>
+              </View>
             );
           })}
         </View>
-        <Animated.View entering={reduceMotion ? undefined : FadeInDown.delay(250).duration(350)}>
-          <Text variant="display" align="center">
-            {headline(stats.accuracy, t)}
-          </Text>
-          <Text color="textMuted" align="center">
-            {props.title}
-          </Text>
-        </Animated.View>
+        <Text variant="display" align="center">
+          {headline(stats.accuracy, t)}
+        </Text>
+        <Text color="textMuted" align="center">
+          {lesson ? `${lesson.name} · ${t.part(lesson.part, lesson.total)}` : props.title}
+        </Text>
+        {lesson ? (
+          <View style={styles.parts}>
+            {Array.from({ length: lesson.total }, (_, i) => (
+              <View key={i} style={[styles.partBar, i < lesson.part && styles.partDone]} />
+            ))}
+          </View>
+        ) : null}
       </View>
 
-      <Animated.View
-        entering={reduceMotion ? undefined : FadeInDown.delay(400).duration(400)}
-        style={styles.grid}
-      >
-        <StatTile label={t.accuracy} value={`${shownPct}%`} hint={t.firstTry} />
-        <StatTile label={t.correct} value={`${shownCorrect}/${stats.total}`} />
-        <StatTile label={t.time} value={formatDuration(shownSeconds)} />
-      </Animated.View>
+      <View style={styles.chips}>
+        <Chip
+          icon={<CheckCircle2 color={colors.success} size={18} />}
+          label={t.correctOf(stats.firstTryCorrect, stats.total)}
+          a11y={`${t.correct}: ${t.correctOf(stats.firstTryCorrect, stats.total)}`}
+        />
+        <Chip
+          icon={<Clock color={colors.primarySoft} size={18} />}
+          label={formatDuration(props.durationSeconds)}
+          a11y={`${t.time}: ${formatDuration(props.durationSeconds)}`}
+        />
+        {props.polys ? (
+          <Chip
+            icon={<PolyCoin size={18} />}
+            label={`+${props.polys}`}
+            a11y={`+${props.polys} Polys`}
+          />
+        ) : null}
+      </View>
 
       {props.reward}
 
-      {props.takeaways?.length ? (
-        <Animated.View entering={reduceMotion ? undefined : FadeInDown.delay(650).duration(400)}>
-          <Card style={styles.gap} accessibilityLabel={t.learnedLabel}>
-            <Text variant="overline" color="primarySoft">
-              {t.learned}
-            </Text>
-            {props.takeaways.map((takeaway, i) => (
-              <Animated.View
-                key={takeaway}
-                entering={
-                  reduceMotion
-                    ? undefined
-                    : ZoomIn.delay(900 + i * 160)
-                        .springify()
-                        .damping(12)
-                }
-                style={styles.takeaway}
-              >
-                <CheckCircle2 color={colors.success} size={18} />
-                <Text style={styles.flex}>{takeaway}</Text>
-              </Animated.View>
-            ))}
-          </Card>
-        </Animated.View>
+      {takeaway ? (
+        <View
+          style={styles.takeaway}
+          accessible
+          accessibilityLabel={`${t.learnedLabel}: ${takeaway}`}
+        >
+          <CheckCircle2 color={colors.success} size={18} />
+          <Text variant="bodyStrong" color="text" numberOfLines={2} style={styles.takeawayText}>
+            {takeaway}
+          </Text>
+        </View>
       ) : null}
 
-      {props.saving ? (
-        <Text variant="caption" align="center">
-          {t.saving}
-        </Text>
-      ) : null}
       {props.saveError ? (
         <Card style={styles.error}>
           <View style={styles.row}>
@@ -234,16 +288,18 @@ export function SessionResults(props: Props) {
       {props.achievements.length > 0 ? (
         // Aparece quieto (sólo se funde): sin rebote ni zoom.
         <Animated.View entering={reduceMotion ? undefined : calmEnter()}>
-          <Card style={[styles.gap, styles.achievements]} accessibilityLabel={t.newAchievements}>
-            <Text variant="overline" color="gold">
-              {t.unlocked(props.achievements.length)}
-            </Text>
+          <Card style={styles.achievements} accessibilityLabel={t.newAchievements}>
             {props.achievements.map((a) => (
               <View key={a.id} style={styles.row}>
-                <TierBadge id={a.id} size={40} />
-                <Text variant="bodyStrong" color="textStrong">
-                  {achievementTitle(a.id, a.title)}
-                </Text>
+                <TierBadge id={a.id} size={36} />
+                <View style={styles.flex}>
+                  <Text variant="overline" color="gold">
+                    {t.unlocked(1)}
+                  </Text>
+                  <Text variant="bodyStrong" color="textStrong" numberOfLines={1}>
+                    {achievementTitle(a.id, a.title)}
+                  </Text>
+                </View>
               </View>
             ))}
           </Card>
@@ -251,22 +307,57 @@ export function SessionResults(props: Props) {
       ) : null}
 
       {mistakeWords.length > 0 ? (
-        <Card style={styles.gap}>
-          <Text variant="overline">{t.wordsToReview}</Text>
-          {mistakeWords.map((w) => (
-            <Text key={w.id}>
-              <Text variant="bodyStrong" color="textStrong">
-                {w.text}
-              </Text>{' '}
-              · {w.translation_es}
+        <View style={styles.words}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ expanded: showWords }}
+            onPress={() => setShowWords((v) => !v)}
+            style={styles.wordsRow}
+          >
+            <Text variant="bodyStrong" color="textStrong" style={styles.flex}>
+              {t.reviewWords(mistakeWords.length)}
             </Text>
-          ))}
-          <Text variant="caption">{props.mistakesHint ?? t.mistakesHint}</Text>
-        </Card>
+            <Text variant="bodyStrong" color="primarySoft">
+              {showWords ? t.hide : t.show}
+            </Text>
+          </Pressable>
+          {showWords ? (
+            <View style={styles.wordsList}>
+              {mistakeWords.map((w) => (
+                <Text key={w.id}>
+                  <Text variant="bodyStrong" color="textStrong">
+                    {w.text}
+                  </Text>{' '}
+                  · {w.translation_es}
+                </Text>
+              ))}
+              <Text variant="caption">{props.mistakesHint ?? t.mistakesHint}</Text>
+            </View>
+          ) : null}
+        </View>
       ) : null}
       {props.extra}
-      {stars >= 2 ? <Confetti /> : null}
     </Screen>
+  );
+}
+
+/** Dato corto con ícono: «3 de 3», «36 s», «+10». */
+function Chip({ icon, label, a11y }: { icon: ReactNode; label: string; a11y: string }) {
+  const styles = useStyles();
+  return (
+    <View style={styles.chip} accessible accessibilityLabel={a11y}>
+      {icon}
+      <Text
+        variant="bodyStrong"
+        color="textStrong"
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}
+        style={styles.chipText}
+      >
+        {label}
+      </Text>
+    </View>
   );
 }
 
@@ -283,30 +374,72 @@ function uniqueWords(exercises: Exercise[], words: Record<string, WordRow>): Wor
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
-    hero: { alignItems: 'center', gap: spacing.sm, paddingTop: spacing.xl },
-    trophy: {
-      width: 104,
-      height: 104,
-      borderRadius: 52,
+    content: { gap: spacing.md },
+    contentShort: { gap: spacing.sm, paddingVertical: spacing.md },
+    // Ocupa lo que sobra: en teléfonos altos el festejo queda centrado y lo demás, abajo.
+    hero: {
+      flexGrow: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.inset,
+      gap: spacing.xs,
     },
-    trophyGlow: {
-      shadowColor: colors.gold,
-      shadowOpacity: 0.7,
-      shadowRadius: 22,
-      shadowOffset: { width: 0, height: 0 },
-      elevation: 10,
+    fox: { alignItems: 'center', justifyContent: 'center' },
+    glow: { position: 'absolute' },
+    stars: {
+      flexDirection: 'row',
+      alignItems: 'flex-end',
+      gap: spacing.xs,
+      marginTop: -spacing.xl,
     },
-    stars: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
-    starMiddle: { marginBottom: spacing.xs },
-    grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+    starMiddle: { marginBottom: spacing.sm },
+    parts: { flexDirection: 'row', gap: spacing.xs, marginTop: spacing.xs },
+    partBar: { width: 44, height: 6, borderRadius: 999, backgroundColor: colors.borderStrong },
+    partDone: { backgroundColor: colors.gold },
+    chips: { flexDirection: 'row', gap: spacing.sm },
+    chip: {
+      flex: 1,
+      minHeight: MIN_TOUCH,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.xs,
+      paddingHorizontal: spacing.sm,
+      borderRadius: radii.md,
+      backgroundColor: colors.surfaceRaised,
+    },
+    chipText: { flexShrink: 1, fontWeight: '800', fontVariant: ['tabular-nums'] },
+    xpPill: {
+      paddingHorizontal: spacing.sm,
+      paddingVertical: spacing.xxs,
+      borderRadius: 999,
+      backgroundColor: '#4C1D95',
+    },
+    xpPillText: { color: '#FFE38A', fontSize: 14, lineHeight: 18, fontWeight: '800' },
+    back: { marginBottom: -spacing.sm },
+    words: {
+      borderRadius: radii.md,
+      borderWidth: 1,
+      borderColor: colors.borderStrong,
+      backgroundColor: colors.surfaceRaised,
+    },
+    wordsRow: {
+      minHeight: 48,
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: spacing.lg,
+      gap: spacing.sm,
+    },
+    wordsList: { gap: spacing.xs, paddingHorizontal: spacing.lg, paddingBottom: spacing.md },
     error: { gap: spacing.sm, borderColor: colors.dangerStrong },
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    gap: { gap: spacing.sm },
-    takeaway: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+    takeaway: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.sm,
+    },
+    takeawayText: { flexShrink: 1 },
     flex: { flex: 1 },
-    achievements: { borderColor: colors.goldStrong },
+    achievements: { gap: spacing.sm, paddingVertical: spacing.sm, borderColor: colors.goldStrong },
   }),
 );

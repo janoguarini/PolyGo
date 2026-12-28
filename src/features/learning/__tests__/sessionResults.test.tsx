@@ -5,7 +5,7 @@ import { resetXpAnnouncements, xpAnnouncementsSuppressed } from '@/features/xp/a
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { __setInterfaceLanguageForTests } from '@/i18n';
 
-import { SessionResults, sessionStars } from '../components/SessionResults';
+import { SessionResults, sessionStars, splitLessonPart } from '../components/SessionResults';
 import type { SessionStats } from '../player';
 
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
@@ -121,8 +121,7 @@ describe('resultados de la sesión', () => {
     );
     expect(screen.getByText('¡Perfecto!')).toBeTruthy();
     expect(screen.getByLabelText('3 estrellas de 3')).toBeTruthy();
-    expect(screen.getByText('100%')).toBeTruthy();
-    expect(screen.getByText('8/8')).toBeTruthy();
+    expect(screen.getByText('8 de 8')).toBeTruthy();
     expect(screen.getByText('32 s')).toBeTruthy();
     const next = screen.getByRole('button', { name: 'Siguiente lección' });
     expect(next).not.toBeDisabled();
@@ -131,13 +130,33 @@ describe('resultados de la sesión', () => {
   });
 });
 
+describe('lecciones en partes', () => {
+  it('separa el título de la parte; las demás quedan igual', () => {
+    expect(splitLessonPart('Leer entre líneas · 1/3')).toEqual({
+      name: 'Leer entre líneas',
+      part: 1,
+      total: 3,
+    });
+    expect(splitLessonPart('Per favore y grazie')).toBeNull();
+  });
+});
+
 describe('XP ganada en los resultados', () => {
+  it('con la próxima lección: cuántas faltan para el nivel que viene', async () => {
+    const before = xpState({});
+    mockXp = before;
+    await render(<XpRewardCard before={before} saved={false} predictedGain={20} nextGain={20} />);
+    expect(screen.getByText('+20 XP')).toBeTruthy();
+    expect(screen.getByText('Te faltan 60')).toBeTruthy();
+    expect(screen.getByText('3 lecciones más y llegas al nivel 4')).toBeTruthy();
+  });
+
   it('mientras se guarda: «Sumando experiencia…» con el nivel de antes; y tapa el aviso global', async () => {
     const before = xpState({});
     mockXp = before;
     const view = await render(<XpRewardCard before={before} saved={false} />);
     expect(screen.getByText('Sumando experiencia…')).toBeTruthy();
-    expect(screen.getByText('Nivel 3')).toBeTruthy();
+    expect(screen.getByLabelText('Nivel 3')).toBeTruthy();
     expect(xpAnnouncementsSuppressed()).toBe(true);
     await view.unmount();
     expect(xpAnnouncementsSuppressed()).toBe(false);
@@ -147,10 +166,10 @@ describe('XP ganada en los resultados', () => {
     const before = xpState({});
     mockXp = before;
     const view = await render(<XpRewardCard before={before} saved={false} />);
-    mockXp = xpState({ total: 120, into: 40, granted_total: 20 });
+    mockXp = xpState({ total: 120, into: 40, remaining: 40, granted_total: 20 });
     await view.rerender(<XpRewardCard before={before} saved />);
     expect(screen.getByText('+20 XP')).toBeTruthy();
-    expect(screen.getByText('40 / 80 XP')).toBeTruthy();
+    expect(screen.getByText('Te faltan 40')).toBeTruthy();
     expect(screen.getByLabelText('Ganaste 20 de experiencia. Nivel 3')).toBeTruthy();
   });
 
@@ -161,7 +180,7 @@ describe('XP ganada en los resultados', () => {
     mockXp = xpState({ total: 190, level: 4, into: 10, need: 95, level_before: 3 });
     await view.rerender(<XpRewardCard before={before} saved />);
     expect(screen.getByText('¡SUBISTE AL NIVEL 4!')).toBeTruthy();
-    expect(screen.getByText('Nivel 4')).toBeTruthy();
+    expect(screen.getByLabelText('Nivel 4')).toBeTruthy();
     expect(screen.getByText('+20 XP')).toBeTruthy();
   });
 

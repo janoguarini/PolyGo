@@ -18,20 +18,26 @@ function localDay(now = new Date()): string {
  * misma ganancia (reason 'lesson', ref = id de la lección) el aviso no se repite, y el saldo queda el
  * real.
  *
+ * Devuelve los Polys acreditados (0 si no corresponde o no se sabe): los resultados los muestran.
+ *
  * Sólo con la economía v2 (daily presente) y presupuestos de hoy: si no, no adivina y espera al
  * servidor como antes.
  */
-export function grantLessonPolysInstantly(qc: QueryClient, userId: string, lessonId: string) {
+export function grantLessonPolysInstantly(
+  qc: QueryClient,
+  userId: string,
+  lessonId: string,
+): number {
   const key = polysKeys.wallet(userId);
   const state = qc.getQueryData<PolysState>(key);
   const daily = state?.daily;
-  if (!state || !daily || daily.day !== localDay()) return;
+  if (!state || !daily || daily.day !== localDay()) return 0;
   const amount = Math.min(
     POLYS_DAILY.lessons.newLesson,
     Math.max(0, daily.lessons.cap - daily.lessons.earned),
     Math.max(0, daily.total.cap - daily.total.earned),
   );
-  if (amount <= 0) return;
+  if (amount <= 0) return 0;
   // Saldo y presupuestos del día ya con la ganancia (si completa el tope, el aviso lo dice).
   qc.setQueryData<PolysState>(key, {
     ...state,
@@ -44,4 +50,5 @@ export function grantLessonPolysInstantly(qc: QueryClient, userId: string, lesso
     },
   });
   announcePolys([{ reason: 'lesson', ref: lessonId, amount }]);
+  return amount;
 }
