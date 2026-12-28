@@ -16,6 +16,7 @@
  */
 
 import { COURSE_FOR, STREAK_DAYS_FOR } from './cosmeticRewards';
+import { levelForItem } from './levelRewards';
 import { VISIBLE_LANGUAGES } from './languages';
 
 export type CosmeticKind = 'skin' | 'frame' | 'background';
@@ -34,7 +35,9 @@ export type CosmeticSource =
   /** Hito de racha (shared/cosmeticRewards.ts). */
   | 'streak'
   /** Nivel de idioma completado (shared/cosmeticRewards.ts). */
-  | 'course';
+  | 'course'
+  /** Nivel de XP alcanzado (shared/levelRewards.ts). */
+  | 'level';
 
 export interface CosmeticItem {
   id: string;
@@ -120,6 +123,22 @@ const ROWS = [
   ['skin-german', 'skin', 'exclusive', 'Zorro Alemán', null, 'course'],
   // Posición 49 (20270311120000_japanese_fox_skin): Japonés A2. Oculta mientras el japonés esté oculto.
   ['skin-japanese', 'skin', 'exclusive', 'Zorro Japonés', null, 'course'],
+  // ---------- premios por nivel de XP (posiciones 50–64; shared/levelRewards.ts). No se venden. ----------
+  ['frame_level_10', 'frame', 'exclusive', 'Violeta', null, 'level'],
+  ['frame_level_20', 'frame', 'exclusive', 'Turquesa', null, 'level'],
+  ['frame_level_30', 'frame', 'exclusive', 'Rosa', null, 'level'],
+  ['frame_level_40', 'frame', 'exclusive', 'Rubí', null, 'level'],
+  ['frame_level_50', 'frame', 'exclusive', 'Ónix', null, 'level'],
+  ['frame_level_60', 'frame', 'exclusive', 'Jade', null, 'level'],
+  ['frame_level_70', 'frame', 'exclusive', 'Zafiro', null, 'level'],
+  ['frame_level_80', 'frame', 'exclusive', 'Orquídea', null, 'level'],
+  ['frame_level_90', 'frame', 'exclusive', 'Perla', null, 'level'],
+  ['frame_level_100', 'frame', 'exclusive', 'Políglota', null, 'level'],
+  ['bg_level_15', 'background', 'exclusive', 'Amatista', null, 'level'],
+  ['bg_level_25', 'background', 'exclusive', 'Laguna', null, 'level'],
+  ['bg_level_45', 'background', 'exclusive', 'Brasa', null, 'level'],
+  ['bg_level_65', 'background', 'exclusive', 'Jungla', null, 'level'],
+  ['bg_level_85', 'background', 'exclusive', 'Nebulosa', null, 'level'],
   // ---------- catálogo anterior: retirado, lo conserva quien lo tiene ----------
   ['frame_mint', 'frame', 'common', 'Menta', 150, 'polys', 'retired'],
   ['frame_coral', 'frame', 'common', 'Coral', 150, 'polys', 'retired'],
@@ -221,6 +240,8 @@ export function cosmeticSourceLabel(source: CosmeticSource): string {
       return 'Recompensa de racha';
     case 'course':
       return 'Recompensa de idioma';
+    case 'level':
+      return 'Recompensa de nivel';
   }
 }
 
@@ -275,6 +296,8 @@ export function unlockHint(item: CosmeticItem): string {
       return `Alcanza una racha de ${STREAK_DAYS_FOR(item.id) ?? 30} días.`;
     case 'course':
       return `Completa 12 unidades de ${courseLabel(item.id)}.`;
+    case 'level':
+      return `Llega al nivel ${levelForItem(item.id) ?? 10}.`;
     case 'premium':
       return 'Edición especial.';
   }

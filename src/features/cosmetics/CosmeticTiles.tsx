@@ -248,7 +248,7 @@ function StatusChip({ status }: { status: CosmeticStatus }) {
                   ? Flame
                   : status.reason === 'course'
                     ? BookOpen
-                    : status.reason === 'season'
+                    : status.reason === 'season' || status.reason === 'level'
                       ? Trophy
                       : Lock;
       return (

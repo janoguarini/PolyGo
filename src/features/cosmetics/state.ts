@@ -52,6 +52,7 @@ export type LockReason =
   | 'season'
   | 'streak'
   | 'course'
+  | 'level'
   | 'missing_art';
 
 export interface CosmeticContext {
@@ -98,6 +99,8 @@ export function cosmeticStatus(
       return { kind: 'locked', reason: 'event', hint };
     case 'rank':
       return { kind: 'locked', reason: 'rank', hint };
+    case 'level':
+      return { kind: 'locked', reason: 'level', hint };
     case 'streak':
     case 'course':
       return { kind: 'locked', reason: item.source, hint, progress: rewardProgress(item, ctx.progress) };

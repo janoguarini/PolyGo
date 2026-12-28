@@ -1,19 +1,19 @@
 import { useQueryClient } from '@tanstack/react-query';
-import * as Haptics from 'expo-haptics';
+import { usePathname } from 'expo-router';
 import { Sparkles } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeOutUp, useReducedMotion } from 'react-native-reanimated';
+import Animated, { FadeOutUp, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { calmEnter, Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { calmEnter, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
-import { playSound } from '@/lib/sounds';
 
 import { nextXpAnnouncement, xpAnnouncementsSuppressed } from './announce';
 import { useXp, type XpState } from './api';
-import { LevelBadge } from './LevelBadge';
-import { LevelProgress } from './LevelProgress';
+import { useLevelRewards, useRefreshOnLevelReward } from './levelRewards';
+import { isBusyRoute, onLevelUpRequest, type LevelUpRequest } from './levelUpBus';
+import { LevelUpMoment } from './LevelUpMoment';
 import { xpPreview } from './previewGate';
 import { xpStrings } from './strings';
 
@@ -21,16 +21,17 @@ const TOAST_MS = 2400;
 
 /**
  * Va en el layout raíz (como el aviso de Polys) para verse también sobre lecciones y partidas:
- * «+20 XP» al completar una actividad y, si subiste de nivel, una celebración que hay que cerrar.
+ * «+20 XP» al completar una actividad y, si subiste de nivel, el rombo que se rompe, lo que ganaste y «Tu camino» (LevelUpMoment).
  */
 export function XpCelebration() {
   const styles = useStyles();
   const t = useStrings(xpStrings);
   const xp = useXp();
   const insets = useSafeAreaInsets();
+  const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const [toast, setToast] = useState<{ id: number; total: number; label: string } | null>(null);
-  const [levelUp, setLevelUp] = useState<{ level: number; gained: number } | null>(null);
+  const [levelUp, setLevelUp] = useState<LevelUpRequest | null>(null);
   const counter = useRef(0);
 
   const data = xp.data;
@@ -45,9 +46,7 @@ export function XpCelebration() {
       if (!next || xpAnnouncementsSuppressed()) return;
       if (next.kind === 'level') {
         // El modal tapa cualquier aviso de +XP que siga visible.
-        setLevelUp({ level: next.level, gained: next.gained });
-        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-        playSound('complete');
+        setLevelUp({ from: state.level_before, to: next.level, now: false });
       } else {
         counter.current += 1;
         setToast({ id: counter.current, total: next.total, label: next.label });
@@ -63,6 +62,13 @@ export function XpCelebration() {
       if (state) announce(state);
     });
   }, [qc]);
+
+  // Los resultados de una lección o partida la piden cuando su barra ya llegó al nivel nuevo.
+  useEffect(() => onLevelUpRequest(setLevelUp), []);
+  // En medio de una partida o lección no se interrumpe: espera a que la persona salga de ahí.
+  const shown = levelUp && (levelUp.now || !isBusyRoute(pathname)) ? levelUp : null;
+  useRefreshOnLevelReward();
+  useLevelRewards();
 
   useEffect(() => {
     if (!toast) return;
@@ -98,43 +104,20 @@ export function XpCelebration() {
         </View>
       ) : null}
       <Modal
-        visible={levelUp !== null}
-        transparent
+        visible={shown !== null}
         animationType={reduceMotion ? 'none' : 'fade'}
         statusBarTranslucent
+        navigationBarTranslucent
         onRequestClose={() => setLevelUp(null)}
       >
-        {levelUp ? (
-          <View style={styles.overlay}>
-            <Animated.View
-              entering={reduceMotion ? undefined : FadeIn.duration(250)}
-              style={styles.card}
-              accessibilityViewIsModal
-              accessibilityLiveRegion="assertive"
-            >
-              <Text variant="overline" color="gold" align="center">
-                {t.levelUp(!!data?.preview)}
-              </Text>
-              <Animated.View entering={reduceMotion ? undefined : calmEnter()}>
-                <LevelBadge level={levelUp.level} size={112} />
-              </Animated.View>
-              <Text variant="display" color="textStrong" align="center">
-                {t.level(levelUp.level)}
-              </Text>
-              {levelUp.gained > 0 ? (
-                <Text variant="heading" color="gold" align="center" style={styles.tabular}>
-                  +{levelUp.gained} XP
-                </Text>
-              ) : null}
-              <View style={styles.next}>
-                <LevelProgress xp={data ?? null} compact />
-              </View>
-              <Text variant="caption" color="text" align="center">
-                {t.levelUpHint}
-              </Text>
-              <Button label={t.continue} size="lg" onPress={() => setLevelUp(null)} />
-            </Animated.View>
-          </View>
+        {shown ? (
+          <LevelUpMoment
+            key={shown.to}
+            from={shown.from}
+            to={shown.to}
+            xp={data}
+            onClose={() => setLevelUp(null)}
+          />
         ) : null}
       </Modal>
     </>
@@ -169,24 +152,5 @@ const useStyles = themedStyles(() =>
       elevation: 7,
     },
     toastLabel: { flexShrink: 1 },
-    overlay: {
-      flex: 1,
-      backgroundColor: colors.overlay,
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: spacing.lg,
-    },
-    card: {
-      width: '100%',
-      maxWidth: 380,
-      alignItems: 'center',
-      gap: spacing.md,
-      padding: spacing.xl,
-      borderRadius: radii.xl,
-      backgroundColor: colors.surface,
-      borderWidth: 1.5,
-      borderColor: colors.brandBorder,
-    },
-    next: { alignSelf: 'stretch' },
   }),
 );

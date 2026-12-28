@@ -9,6 +9,7 @@ import {
   type CosmeticRarity,
   type CosmeticSource,
 } from '@shared/cosmetics';
+import { levelForItem } from '@shared/levelRewards';
 
 import { defineStrings } from '@/i18n';
 
@@ -66,6 +67,21 @@ const deFr = (label: string) => (/^[AEIOUÉ]/i.test(label) ? `d’${label}` : `d
  * test compara ambos lados): sus nombres quedan en español y acá se traducen por id estable.
  */
 const NAMES_EN: Record<CosmeticId, string> = {
+  frame_level_10: 'Violet',
+  frame_level_20: 'Turquoise',
+  frame_level_30: 'Rose',
+  frame_level_40: 'Ruby',
+  frame_level_50: 'Onyx',
+  frame_level_60: 'Jade',
+  frame_level_70: 'Sapphire',
+  frame_level_80: 'Orchid',
+  frame_level_90: 'Pearl',
+  frame_level_100: 'Polyglot',
+  bg_level_15: 'Amethyst',
+  bg_level_25: 'Lagoon',
+  bg_level_45: 'Ember',
+  bg_level_65: 'Jungle',
+  bg_level_85: 'Nebula',
   'skin-classic': 'Classic',
   'skin-ninja': 'Ninja',
   'skin-explorer': 'Explorer',
@@ -133,6 +149,21 @@ const NAMES_EN: Record<CosmeticId, string> = {
 };
 
 const NAMES_PT: Record<CosmeticId, string> = {
+  frame_level_10: 'Violeta',
+  frame_level_20: 'Turquesa',
+  frame_level_30: 'Rosa',
+  frame_level_40: 'Rubi',
+  frame_level_50: 'Ônix',
+  frame_level_60: 'Jade',
+  frame_level_70: 'Safira',
+  frame_level_80: 'Orquídea',
+  frame_level_90: 'Pérola',
+  frame_level_100: 'Poliglota',
+  bg_level_15: 'Ametista',
+  bg_level_25: 'Lagoa',
+  bg_level_45: 'Brasa',
+  bg_level_65: 'Selva',
+  bg_level_85: 'Nebulosa',
   'skin-classic': 'Clássico',
   'skin-ninja': 'Ninja',
   'skin-explorer': 'Explorador',
@@ -200,6 +231,21 @@ const NAMES_PT: Record<CosmeticId, string> = {
 };
 
 const NAMES_IT: Record<CosmeticId, string> = {
+  frame_level_10: 'Viola',
+  frame_level_20: 'Turchese',
+  frame_level_30: 'Rosa',
+  frame_level_40: 'Rubino',
+  frame_level_50: 'Onice',
+  frame_level_60: 'Giada',
+  frame_level_70: 'Zaffiro',
+  frame_level_80: 'Orchidea',
+  frame_level_90: 'Perla',
+  frame_level_100: 'Poliglotta',
+  bg_level_15: 'Ametista',
+  bg_level_25: 'Laguna',
+  bg_level_45: 'Brace',
+  bg_level_65: 'Giungla',
+  bg_level_85: 'Nebulosa',
   'skin-classic': 'Classico',
   'skin-ninja': 'Ninja',
   'skin-explorer': 'Esploratore',
@@ -289,6 +335,7 @@ const RARITY_IT: Record<CosmeticRarity, string> = {
 };
 
 const SOURCE_PT: Record<CosmeticSource, string> = {
+  level: 'Recompensa de nível',
   free: 'Grátis',
   polys: 'Na loja',
   season: 'Recompensa de temporada',
@@ -302,6 +349,7 @@ const SOURCE_PT: Record<CosmeticSource, string> = {
 };
 
 const SOURCE_IT: Record<CosmeticSource, string> = {
+  level: 'Ricompensa di livello',
   free: 'Gratis',
   polys: 'Nel negozio',
   season: 'Ricompensa stagionale',
@@ -337,6 +385,8 @@ function unlockHintPt(item: CosmeticItem): string {
       return `Alcance uma sequência de ${STREAK_DAYS_FOR(item.id) ?? 30} dias.`;
     case 'course':
       return `Conclua 12 unidades de ${courseLabel(item.id, LANGUAGE_NAMES_PT)}.`;
+    case 'level':
+      return `Chegue ao nível ${levelForItem(item.id) ?? 10}.`;
     case 'premium':
       return 'Edição especial.';
   }
@@ -365,6 +415,8 @@ function unlockHintIt(item: CosmeticItem): string {
       return `Raggiungi una serie di ${STREAK_DAYS_FOR(item.id) ?? 30} giorni.`;
     case 'course':
       return `Completa 12 unità di ${courseLabel(item.id, LANGUAGE_NAMES_IT)}.`;
+    case 'level':
+      return `Raggiungi il livello ${levelForItem(item.id) ?? 10}.`;
     case 'premium':
       return 'Edizione speciale.';
   }
@@ -393,6 +445,7 @@ const RARITY_EN: Record<CosmeticRarity, string> = {
 };
 
 const SOURCE_EN: Record<CosmeticSource, string> = {
+  level: 'Level reward',
   free: 'Free',
   polys: 'In the shop',
   season: 'Season reward',
@@ -428,6 +481,8 @@ function unlockHintEn(item: CosmeticItem): string {
       return `Reach a ${STREAK_DAYS_FOR(item.id) ?? 30}-day streak.`;
     case 'course':
       return `Complete 12 units of ${courseLabel(item.id, LANGUAGE_NAMES_EN)}.`;
+    case 'level':
+      return `Reach level ${levelForItem(item.id) ?? 10}.`;
     case 'premium':
       return 'Special edition.';
   }
@@ -442,6 +497,7 @@ const nameEnFromEs = (name: string) => {
 };
 
 const STATUS_ES = {
+  level: 'Nivel',
   equipped: 'Equipado',
   unlocked: 'Desbloqueado',
   plus: 'Exclusivo Plus',
@@ -455,6 +511,7 @@ const STATUS_ES = {
 } as const;
 
 const STATUS_EN: Record<keyof typeof STATUS_ES, string> = {
+  level: 'Level',
   equipped: 'Equipped',
   unlocked: 'Unlocked',
   plus: 'Plus exclusive',
@@ -468,6 +525,7 @@ const STATUS_EN: Record<keyof typeof STATUS_ES, string> = {
 };
 
 const STATUS_PT: Record<keyof typeof STATUS_ES, string> = {
+  level: 'Nível',
   equipped: 'Equipado',
   unlocked: 'Desbloqueado',
   plus: 'Exclusivo Plus',
@@ -481,6 +539,7 @@ const STATUS_PT: Record<keyof typeof STATUS_ES, string> = {
 };
 
 const STATUS_IT: Record<keyof typeof STATUS_ES, string> = {
+  level: 'Livello',
   equipped: 'Equipaggiato',
   unlocked: 'Sbloccato',
   plus: 'Esclusiva Plus',
@@ -494,6 +553,21 @@ const STATUS_IT: Record<keyof typeof STATUS_ES, string> = {
 };
 
 const NAMES_FR: Record<CosmeticId, string> = {
+  frame_level_10: 'Violet',
+  frame_level_20: 'Turquoise',
+  frame_level_30: 'Rose',
+  frame_level_40: 'Rubis',
+  frame_level_50: 'Onyx',
+  frame_level_60: 'Jade',
+  frame_level_70: 'Saphir',
+  frame_level_80: 'Orchidée',
+  frame_level_90: 'Perle',
+  frame_level_100: 'Polyglotte',
+  bg_level_15: 'Améthyste',
+  bg_level_25: 'Lagon',
+  bg_level_45: 'Braise',
+  bg_level_65: 'Jungle',
+  bg_level_85: 'Nébuleuse',
   'skin-classic': 'Classique',
   'skin-ninja': 'Ninja',
   'skin-explorer': 'Explorateur',
@@ -572,6 +646,7 @@ const RARITY_FR: Record<CosmeticRarity, string> = {
 };
 
 const SOURCE_FR: Record<CosmeticSource, string> = {
+  level: 'Récompense de niveau',
   free: 'Gratuit',
   polys: 'En boutique',
   season: 'Récompense de saison',
@@ -607,6 +682,8 @@ function unlockHintFr(item: CosmeticItem): string {
       return `Atteins une série de ${STREAK_DAYS_FOR(item.id) ?? 30} jours.`;
     case 'course':
       return `Termine 12 unités ${deFr(courseLabel(item.id, LANGUAGE_NAMES_FR))}.`;
+    case 'level':
+      return `Atteins le niveau ${levelForItem(item.id) ?? 10}.`;
     case 'premium':
       return 'Édition spéciale.';
   }
@@ -615,6 +692,7 @@ function unlockHintFr(item: CosmeticItem): string {
 const nameFr = nameIn(NAMES_FR);
 
 const STATUS_FR: Record<keyof typeof STATUS_ES, string> = {
+  level: 'Niveau',
   equipped: 'Équipé',
   unlocked: 'Débloqué',
   plus: 'Exclusivité Plus',

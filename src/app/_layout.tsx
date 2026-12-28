@@ -177,6 +177,7 @@ function RootNavigator() {
           <Stack.Screen name="matches" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="leaderboard" options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="achievements" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="levels" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="missions" options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="shop" options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="buy-polys" options={{ animation: 'slide_from_right' }} />

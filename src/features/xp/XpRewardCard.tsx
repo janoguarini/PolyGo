@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Sparkles } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
@@ -23,12 +23,15 @@ import { playSound } from '@/lib/sounds';
 import { suppressXpAnnouncements } from './announce';
 import { useXp, type XpState } from './api';
 import { LevelBadge } from './LevelBadge';
+import { requestLevelUp } from './levelUpBus';
 import { XP_BAR_COLORS } from './LevelProgress';
 import { xpStrings } from './strings';
 
 /** Si el servidor tarda, se muestra lo que haya (nunca se queda «sumando» para siempre). */
 const SETTLE_FALLBACK_MS = 6_000;
 const FILL_MS = 1_300;
+/** Desde que se sabe la ganancia hasta abrir la subida de nivel: la barra llega y se ve el nivel. */
+const LEVEL_UP_AT_MS = 2_000;
 
 const ratioOf = (xp: XpState) => (xp.need > 0 ? Math.min(1, xp.into / xp.need) : 1);
 
@@ -151,6 +154,31 @@ export function XpRewardCard({
     }, 1_100);
     return () => clearTimeout(timer);
   }, [after, before, fill, reduceMotion, up]);
+
+  // La subida de nivel a pantalla completa, recién cuando el servidor la confirmó (nunca por una
+  // previsión). Si la persona sigue antes, queda pedida para después.
+  const levelFrom = before?.level ?? 0;
+  const levelTo = xp.data && before && xp.data.level > before.level ? xp.data.level : 0;
+  const celebrate = useRef<{ from: number; to: number } | null>(null);
+  useEffect(() => {
+    if (!levelTo || !after) return;
+    celebrate.current = { from: levelFrom, to: levelTo };
+    const timer = setTimeout(
+      () => {
+        if (celebrate.current) requestLevelUp({ ...celebrate.current, now: true });
+        celebrate.current = null;
+      },
+      reduceMotion ? 900 : LEVEL_UP_AT_MS,
+    );
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `after` sólo marca que ya hay ganancia
+  }, [levelFrom, levelTo, Boolean(after), reduceMotion]);
+  useEffect(
+    () => () => {
+      if (celebrate.current) requestLevelUp({ ...celebrate.current, now: false });
+    },
+    [],
+  );
 
   const gained = after && before ? Math.max(0, after.total - before.total) : 0;
   const shownGain = useCountUp(gained, { enabled: Boolean(after), delay: 150, duration: 900 });

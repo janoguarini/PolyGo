@@ -7,16 +7,18 @@ import { useLocale, useStrings } from '@/i18n';
 import { useXp } from './api';
 import { LevelBadge } from './LevelBadge';
 import { XP_BAR_COLORS } from './LevelProgress';
+import { roadStrings } from './roadStrings';
 import { xpOrStart } from './startingXp';
 import { xpStrings } from './strings';
 
 /**
  * El nivel global siempre a la vista en Aprender: tu rombo, la barra hasta el próximo y cuánto falta.
- * Fino a propósito (no le saca lugar al camino). Al tocarlo abre el perfil.
+ * Fino a propósito (no le saca lugar al camino). Al tocarlo abre «Tu camino».
  */
 export function XpStrip() {
   const styles = useStyles();
   const t = useStrings(xpStrings);
+  const r = useStrings(roadStrings);
   const nf = new Intl.NumberFormat(useLocale());
   const xp = xpOrStart(useXp().data);
   // Cargando: reserva el alto para que el camino no salte.
@@ -28,8 +30,9 @@ export function XpStrip() {
       accessibilityLabel={
         maxed ? t.levelMaxA11y(xp.level) : t.levelA11y(xp.level, xp.into, xp.need, xp.remaining)
       }
+      accessibilityHint={r.openHint}
       hitSlop={6}
-      onPress={() => router.navigate('/profile')}
+      onPress={() => router.push('/levels')}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
       <LevelBadge level={xp.level} size={32} />

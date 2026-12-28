@@ -40,6 +40,7 @@ export const shopStrings = defineStrings({
       rank: 'Progresión competitiva',
       streak: 'Recompensa de racha',
       course: 'Recompensa de idioma',
+      level: 'Recompensa de nivel',
     } satisfies Record<CosmeticSource, string>,
   },
   en: {
@@ -75,6 +76,7 @@ export const shopStrings = defineStrings({
       rank: 'Competitive progression',
       streak: 'Streak reward',
       course: 'Language reward',
+      level: 'Level reward',
     },
   },
   'pt-BR': {
@@ -111,6 +113,7 @@ export const shopStrings = defineStrings({
       rank: 'Progressão competitiva',
       streak: 'Recompensa de sequência',
       course: 'Recompensa de idioma',
+      level: 'Recompensa de nível',
     },
   },
   it: {
@@ -147,6 +150,7 @@ export const shopStrings = defineStrings({
       rank: 'Progressione competitiva',
       streak: 'Ricompensa della serie',
       course: 'Ricompensa di lingua',
+      level: 'Ricompensa di livello',
     },
   },
   fr: {
@@ -183,6 +187,7 @@ export const shopStrings = defineStrings({
       rank: 'Progression compétitive',
       streak: 'Récompense de série',
       course: 'Récompense de langue',
+      level: 'Récompense de niveau',
     },
   },
 });

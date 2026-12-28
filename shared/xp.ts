@@ -10,8 +10,8 @@
  * - Cada ganancia tiene una clave única (source, ref): acreditar dos veces lo mismo es imposible.
  * - Los topes diarios se cuentan en el propio registro de XP (no dependen de la zona horaria que
  *   mande la app), así que repetir actividades no genera XP infinito.
- * - No da Polys, no cambia el ELO ni el emparejamiento. Las recompensas por nivel están previstas
- *   (`levelRewards`) pero vacías hasta que se aprueben.
+ * - No cambia el ELO ni el emparejamiento. Los premios por nivel viven aparte, en
+ *   shared/levelRewards.ts (`levelRewards` queda vacía: es el espejo de xp_config()).
  */
 
 export type XpSource =
@@ -56,7 +56,7 @@ export const XP = {
   curve: { base: 50, factor: 9, exponent: 1.2 },
   /** Nivel máximo calculable (techo técnico, inalcanzable en la práctica: ~2,4 M de XP). */
   maxLevel: 500,
-  /** Premios por nivel: previstos, sin definir. No agregar sin aprobación. */
+  /** Vacía a propósito: los premios están en shared/levelRewards.ts. */
   levelRewards: [] as readonly { level: number }[],
 } as const;
 

@@ -29,6 +29,8 @@ export type PendingRpc =
   // Colección 3 (20270121120000_catalog_rewards).
   | 'sync_cosmetic_rewards'
   | 'claim_event_item'
+  // Premios por nivel (20270412120000_level_rewards).
+  | 'sync_level_rewards'
   // Idiomas del perfil público (20270122130000_public_profile_languages).
   | 'get_public_languages';
 

@@ -76,7 +76,9 @@ export type PolyReason =
   /** Economía v2 (shared/polysDaily.ts): lección nueva, repaso y partida Ranked válida. */
   | 'lesson'
   | 'review'
-  | 'ranked_match';
+  | 'ranked_match'
+  /** Subir de nivel de XP (shared/levelRewards.ts). */
+  | 'level_up';
 
 /** Texto corto de cada movimiento, para el aviso de "+5 Polys". */
 export function polyReasonLabel(reason: PolyReason): string {
@@ -121,5 +123,7 @@ export function polyReasonLabel(reason: PolyReason): string {
       return 'Repaso';
     case 'ranked_match':
       return 'Partida Ranked';
+    case 'level_up':
+      return 'Subida de nivel';
   }
 }

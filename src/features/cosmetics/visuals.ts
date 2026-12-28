@@ -27,6 +27,57 @@ export interface BackgroundStyle {
 export const FRAME_STYLES: Record<string, FrameStyle> = {
   // Gratis: aro violeta limpio.
   frame_basic: { colors: ['#C4B5FD', '#7C3AED', '#4C1D95'] },
+  // Premios por nivel (shared/levelRewards.ts): el color del rombo de esa etapa.
+  frame_level_10: {
+    colors: ['#C4A1FF', '#8B4DF0', '#4C1D95'],
+    ornament: 'dots',
+    accent: '#FDE68A',
+  },
+  frame_level_20: {
+    colors: ['#A5F3FC', '#22B8D3', '#0E7490'],
+    ornament: 'stars',
+    accent: '#FDE68A',
+  },
+  frame_level_30: {
+    colors: ['#FBCFE8', '#DB2777', '#831843'],
+    ornament: 'gems',
+    accent: '#FBCFE8',
+  },
+  frame_level_40: {
+    colors: ['#FDBA74', '#DC2626', '#7F1D1D'],
+    ornament: 'flames',
+    accent: '#F97316',
+  },
+  frame_level_50: {
+    colors: ['#FDE68A', '#2B2540', '#F5C542'],
+    ornament: 'laurel',
+    accent: '#F5C542',
+  },
+  frame_level_60: {
+    colors: ['#A7F3D0', '#10B981', '#065F46'],
+    ornament: 'stars',
+    accent: '#FDE68A',
+  },
+  frame_level_70: {
+    colors: ['#BFDBFE', '#2563EB', '#1E3A8A'],
+    ornament: 'gems',
+    accent: '#BFDBFE',
+  },
+  frame_level_80: {
+    colors: ['#F5D0FE', '#D946EF', '#86198F'],
+    ornament: 'flames',
+    accent: '#E879F9',
+  },
+  frame_level_90: {
+    colors: ['#FFFFFF', '#CBD5E1', '#F5C542'],
+    ornament: 'laurel',
+    accent: '#F8FAFC',
+  },
+  frame_level_100: {
+    colors: ['#FDE68A', '#F472B6', '#8B5CF6', '#22D3EE'],
+    ornament: 'crown',
+    accent: '#FACC15',
+  },
   // ---- retirados ----
   frame_mint: { colors: ['#6EE7B7', '#059669'] },
   frame_coral: { colors: ['#FDA4AF', '#E11D48'] },
@@ -55,6 +106,20 @@ export const DEFAULT_BACKGROUND: BackgroundStyle = {
 
 export const BACKGROUND_STYLES: Record<string, BackgroundStyle> = {
   bg_solid: DEFAULT_BACKGROUND,
+  // Premios por nivel.
+  bg_level_15: {
+    colors: ['#7C3AED', '#3B0F7A', '#14082E'],
+    pattern: 'sparkles',
+    accent: '#E9D5FF',
+  },
+  bg_level_25: { colors: ['#0891B2', '#0B3B5C', '#081526'], pattern: 'waves', accent: '#67E8F9' },
+  bg_level_45: {
+    colors: ['#EA580C', '#9F1239', '#2A0A12'],
+    pattern: 'sparkles',
+    accent: '#FED7AA',
+  },
+  bg_level_65: { colors: ['#059669', '#064E3B', '#04201A'], pattern: 'stars', accent: '#A7F3D0' },
+  bg_level_85: { colors: ['#C026D3', '#5B21B6', '#0F0B1E'], pattern: 'stars', accent: '#F5D0FE' },
   // ---- retirados ----
   bg_ocean: { colors: ['#075985', '#0A1A33'], pattern: 'waves', accent: '#38BDF8' },
   bg_wine: { colors: ['#881337', '#2A0E1A'] },
