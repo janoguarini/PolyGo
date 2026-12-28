@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es" class="no-js">
   <head>
-    <script>(function(){try{var ua=navigator.userAgent||'';if(navigator.webdriver||/bot|crawl|spider|slurp|scrape|fetcher|headless|lighthouse|preview|google-|googleother|mediapartners|adsbot|facebookexternalhit|meta-external|gptbot|chatgpt|oai-search|claude|anthropic|perplexity|bytespider|amazonbot|applebot|petalbot|yandex|baidu|duckduck|bing|semrush|ahrefs|whatsapp|embedly|cohere|diffbot|youbot|mistral|timpibot|ccbot|ia_archiver/i.test(ua))return;if(/[?&]web(=|&|$)/.test(location.search))return;var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;try{if(sessionStorage.getItem('pgWeb'))return;sessionStorage.setItem('pgWeb','1')}catch(e){}var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);var t=ios?"https://apps.apple.com/app/id6835429486":/Android/.test(ua)?"https://play.google.com/store/apps/details?id=com.polygoidioma.app&hl=es":'';if(t)location.replace(t)}catch(e){}})();</script>
+    <script>(function(){try{var ua=navigator.userAgent||'';if(navigator.webdriver||/bot|crawl|spider|slurp|scrape|fetcher|headless|lighthouse|preview|google-|googleother|mediapartners|adsbot|facebookexternalhit|meta-external|gptbot|chatgpt|oai-search|claude|anthropic|perplexity|bytespider|amazonbot|applebot|petalbot|yandex|baidu|duckduck|bing|semrush|ahrefs|whatsapp|embedly|cohere|diffbot|youbot|mistral|timpibot|ccbot|ia_archiver/i.test(ua))return;if(/[?&]web(=|&|$)/.test(location.search))return;var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;var m={"es":["","https://play.google.com/store/apps/details?id=com.polygoidioma.app&hl=es"],"pt":["pt/","https://play.google.com/store/apps/details?id=com.polygoidioma.app&hl=pt-BR"],"it":["it/","https://play.google.com/store/apps/details?id=com.polygoidioma.app&hl=it"],"fr":["fr/","https://play.google.com/store/apps/details?id=com.polygoidioma.app&hl=fr"],"en":["en/","https://play.google.com/store/apps/details?id=com.polygoidioma.app&hl=en"]},k='',i,b;try{k=localStorage.getItem('pgLang')||''}catch(e){}if(!Object.prototype.hasOwnProperty.call(m,k)){k='';var n=navigator.languages;n=n&&n.length?n:navigator.language?[navigator.language]:[];for(i=0;i<n.length&&!k;i++){b=String(n[i]).toLowerCase().split('-')[0];if(Object.prototype.hasOwnProperty.call(m,b))k=b}if(!k)k=n.length?'en':'es'}var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),t=ios?"https://apps.apple.com/app/id6835429486":/Android/.test(ua)?m[k][1]:'';if(t){try{if(sessionStorage.getItem('pgWeb'))t='';else sessionStorage.setItem('pgWeb','1')}catch(e){}}if(t){location.replace(t);return}if(!m[k][0])return;var s=document.documentElement.style;s.visibility='hidden';setTimeout(function(){s.visibility=''},2000);try{location.replace(m[k][0]+location.search+location.hash)}catch(e){s.visibility=''}}catch(e){}})();</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PolyGo · Aprende idiomas jugando y compite en vivo 1 contra 1</title>
@@ -429,11 +429,11 @@
           <a href="borrar-cuenta">Borrar cuenta</a>
         </nav>
         <nav class="lang-switch" aria-label="Idioma del sitio">
-          <a href="./" hreflang="es" lang="es" aria-current="page">Español</a>
-          <a href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a>
-          <a href="it/" hreflang="it" lang="it">Italiano</a>
-          <a href="fr/" hreflang="fr" lang="fr">Français</a>
-          <a href="en/" hreflang="en" lang="en">English</a>
+          <a href="./" hreflang="es" lang="es" aria-current="page" onclick="try{localStorage.setItem('pgLang','es')}catch(e){}">Español</a>
+          <a href="pt/" hreflang="pt-BR" lang="pt-BR" onclick="try{localStorage.setItem('pgLang','pt')}catch(e){}">Português</a>
+          <a href="it/" hreflang="it" lang="it" onclick="try{localStorage.setItem('pgLang','it')}catch(e){}">Italiano</a>
+          <a href="fr/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('pgLang','fr')}catch(e){}">Français</a>
+          <a href="en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('pgLang','en')}catch(e){}">English</a>
         </nav>
         <p>© 2026 PolyGo · Aprende idiomas jugando</p>
       </div>
