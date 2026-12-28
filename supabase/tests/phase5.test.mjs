@@ -728,7 +728,7 @@ test('C: idiomas separados, sin mezclar contenido ni tocar el progreso de otro i
   assert.ok(g.length > 0 && g.every((x) => x.language_code === 'it'));
 });
 
-test('C: cobertura de repasos por idioma (sin contenido = no disponible, nunca «al día»)', async () => {
+test('C: cobertura de repasos por idioma (sin contenido o sin abrir = no disponible, nunca «al día»)', async () => {
   const cov = async (l) => h.service(() => h.call('learning_review_coverage', [l]));
   for (const l of ['en', 'it', 'pt', 'zh']) {
     const c = await cov(l);
@@ -737,11 +737,16 @@ test('C: cobertura de repasos por idioma (sin contenido = no disponible, nunca �
     assert.ok(c.multi_concept_items > 0, `${l}: ítems de varios conceptos`);
     assert.ok(c.by_dimension.vocabulary > 0 && c.by_dimension.production > 0, l);
   }
-  for (const l of ['es', 'fr']) {
-    const c = await cov(l);
-    assert.equal(c.available, false, l);
-    assert.equal(c.reviewable_items, 0, l);
-  }
+  // Francés: contenido publicado, pero en esta base el idioma no está abierto (en producción se abrió
+  // aparte, sin migración). Con ejercicios y sin abrir, tampoco se ofrece.
+  const fr = await cov('fr');
+  assert.notEqual(fr.content_status, 'available');
+  assert.ok(fr.reviewable_items > 0, 'fr');
+  assert.equal(fr.available, false, 'fr');
+  // Español: cargado sin publicar.
+  const es = await cov('es');
+  assert.equal(es.available, false, 'es');
+  assert.equal(es.reviewable_items, 0, 'es');
   assert.equal(await cov('xx'), null);
   await assert.rejects(
     as(db, 'authenticated', null, () => h.call('learning_review_coverage', ['en'])),
