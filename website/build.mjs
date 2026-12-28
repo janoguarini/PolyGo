@@ -442,7 +442,10 @@ function render(page) {
     title: escape(page.title),
     description: escape(page.description),
     canonical,
-    ogImage: page.ogImage ?? `${config.siteUrl}/assets/img/og.png`,
+    // La imagen del enlace compartido, en el idioma de la página (los cursos traen la suya).
+    ogImage:
+      page.ogImage ??
+      `${config.siteUrl}/assets/img/og-${(page.lang ?? locale.lang).slice(0, 2)}.jpg`,
     siteUrl: config.siteUrl,
     year: String(new Date().getFullYear()),
     jsonLd: jsonLd(page),
