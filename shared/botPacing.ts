@@ -6,12 +6,12 @@
  * (8000 a 900). Acá el bot apunta a un PUNTAJE: la mediana de las últimas partidas del jugador, ajustada
  * por su rango (en Bronce un 35 % menos; cada rango, más exigente) y con variación entre partidas, y
  * regula precisión y ritmo durante la partida para terminar cerca de ese objetivo. No mira al rival:
- * sólo su propio puntaje contra su propio plan. Desde Oro hay además una vara absoluta
- * (tierFloorScore): el rival nunca apunta por debajo de lo que saca alguien con el nivel del rango, así
- * que quien no sabe lo suficiente no se sostiene arriba aunque el bot "se adapte".
+ * sólo su propio puntaje contra su propio plan. En Oro hay además un piso (tierFloorScore) y desde Platino
+ * el bot apunta al 100 % del puntaje del jugador con un tope por rango (tierCapScore): nunca pide más de
+ * lo que el jugador hace, y quien juega mejor que su rango gana más de la mitad y sube.
  *
- * Sin historial suficiente (las primeras partidas), botTargetScore devuelve el piso del rango o, en
- * Bronce/Plata, null y se usa el bot de siempre. Ver BOT_PACING y server/test/botPacing.test.ts.
+ * Sin historial suficiente (las primeras partidas), botTargetScore devuelve el piso del rango o, si no
+ * tiene, null y se usa el bot de siempre. Ver BOT_PACING y server/test/botPacing.test.ts.
  */
 import { KIND_RULES, type ArcadeRules, type ChallengeKind } from './arcade';
 import { BOT_CONFIG } from './bots';
@@ -26,44 +26,45 @@ export const BOT_PACING = {
    * El objetivo es la mediana × el factor del rango del jugador. Bronce y Plata son para motivarse y
    * llegar a Oro: el rival apunta bien por debajo de tu nivel (2026-12-27, con partidas reales: con
    * 0,87 y 0,92 se ganaba el 71 % y el 57 %, porque el puntaje de una persona varía 28–42 % entre
-   * partidas, no 12 %). La exigencia empieza en Oro. Ver server/test/botPacing.test.ts.
+   * partidas, no 12 %). Desde Platino, 100 % y nunca más: si no, el rival siempre pediría superarse. Lo
+   * que endurece los rangos altos es el ELO (TIERS). Ver server/test/botPacing.test.ts.
    */
   targetFactorByTier: {
     bronze: 0.65,
     silver: 0.7,
     gold: 0.85,
-    platinum: 0.92,
-    emerald: 0.97,
+    platinum: 1,
+    emerald: 1,
     diamond: 1,
-    master: 1.03,
-    grandmaster: 1.06,
+    master: 1,
+    grandmaster: 1,
   } as Readonly<Record<TierId, number>>,
   /**
    * Subida gradual en las primeras partidas con objetivo: factor máximo según cuántas partidas hay en
    * el historial (2 → la tercera partida, 3 → la cuarta). Sin esto se pasa de golpe del bot de siempre,
-   * que casi no suma, a uno del nivel del jugador. No toca la vara absoluta (tierFloorScore).
+   * que casi no suma, a uno del nivel del jugador. No toca el piso de Oro (tierFloorScore).
    */
   rampFactorByHistory: { 2: 0.45, 3: 0.55 } as Readonly<Record<number, number>>,
   /**
-   * Vara absoluta desde Oro: el rival nunca apunta por debajo de lo que saca alguien que de verdad
-   * tiene el nivel de ese rango. Sin esto el bot se adapta a cualquiera: si un A1 llega a Oro y su
-   * puntaje cae con el contenido difícil, su mediana baja, el bot baja con ella y vuelve a ganar el
-   * 70 %. En Bronce y Plata no hay piso (el rival se adapta a vos y subir es accesible).
-   *
-   * PROVISORIO: puntajes de referencia de un jugador del nivel del rango con el contenido del rango,
-   * estimados con la única referencia real (≈ 8.000–11.500 de un jugador fuerte con contenido A1).
-   * Recalibrar con datos reales (puntaje mediano por rango) antes de que haya volumen.
+   * Piso en Oro: el rival nunca apunta por debajo de esto. Sin el piso, si un A1 llega a Oro y su puntaje
+   * cae con el contenido difícil, el bot baja con él y vuelve a dejarlo ganar.
    */
-  tierFloorScore: {
-    bronze: 0,
-    silver: 0,
-    gold: 5_500,
-    platinum: 7_000,
-    emerald: 8_500,
-    diamond: 10_000,
-    master: 11_500,
-    grandmaster: 13_000,
-  } as Readonly<Record<TierId, number>>,
+  tierFloorScore: { gold: 5_500 } as Readonly<Partial<Record<TierId, number>>>,
+  /**
+   * Tope desde Platino: el rival apunta a min(mediana del jugador, tope). Quien está por debajo se
+   * enfrenta a un igual (gana ~50 % y, con el ELO de esos rangos, no se sostiene); quien está por encima
+   * gana más. Sin tope todos ganarían la mitad y nadie pasaría de Platino, juegue como juegue.
+   *
+   * Elegidos por el dueño (2026-12-28) con los puntajes reales de Plata (medianas de 5.000 a 16.300, casi
+   * nadie pasa de 20.000). Revisar cuando haya partidas en Oro y Platino.
+   */
+  tierCapScore: {
+    platinum: 12_500,
+    emerald: 13_500,
+    diamond: 15_000,
+    master: 16_000,
+    grandmaster: 18_000,
+  } as Readonly<Partial<Record<TierId, number>>>,
   /** Variación del objetivo entre partidas (log-normal): unas veces el rival está mejor, otras peor. */
   targetSpread: 0.15,
   /** Precisión cuando va justo en su plan, y sus límites. */
@@ -119,7 +120,7 @@ const clamp = (x: number, min: number, max: number) => Math.min(max, Math.max(mi
 
 /**
  * Puntaje objetivo del bot para esta partida, a partir de los puntajes recientes del jugador (más
- * nuevos primero): max(mediana × factor del rango, piso del rango) con variación. Sin historial
+ * nuevos primero): mediana × factor del rango, entre el piso y el tope del rango, con variación. Sin historial
  * suficiente: el piso del rango si lo tiene, si no null (bot de siempre).
  */
 export function botTargetScore(
@@ -133,7 +134,8 @@ export function botTargetScore(
     .filter((n) => Number.isFinite(n) && n > 0)
     .slice(0, config.historySize);
   const tierId = getRank(playerRating).tier.id;
-  const floor = config.tierFloorScore[tierId];
+  const floor = config.tierFloorScore[tierId] ?? 0;
+  const cap = config.tierCapScore[tierId] ?? Infinity;
   let base: number;
   if (scores.length < config.minHistory) {
     if (floor <= 0) return null;
@@ -146,7 +148,7 @@ export function botTargetScore(
       config.targetFactorByTier[tierId],
       config.rampFactorByHistory[scores.length] ?? Infinity,
     );
-    base = Math.max(median * factor, floor);
+    base = Math.min(Math.max(median * factor, floor), cap);
   }
   const spread = Math.exp(config.targetSpread * gaussian(random));
   return Math.max(1, Math.round(base * spread));
