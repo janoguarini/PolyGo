@@ -81,6 +81,7 @@ import { consumePracticeEnergy, useEnergy } from '@/features/plus/api';
 import { NoEnergyState } from '@/features/plus/components/NoEnergyState';
 import { plusHref } from '@/features/plus/plusLink';
 import { useXp, type XpState } from '@/features/xp/api';
+import { useLevelUpGate } from '@/features/xp/useLevelUpGate';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { useStrings } from '@/i18n';
 import { coachStrings } from '@/i18n/screens/coach';
@@ -232,6 +233,12 @@ function ServerReviewScreen({ mode, focus }: { mode: ReviewMode; focus?: ReviewF
   const xp = useXp();
   const [xpBefore, setXpBefore] = useState<XpState | null | undefined>(undefined);
   if (xpBefore === undefined && xp.data !== undefined && !finished) setXpBefore(xp.data);
+
+  const exitResults = withPacedAd(celebration.guard(() => router.back()));
+  const levelUp = useLevelUpGate({
+    before: finished ? xpBefore : undefined,
+    actions: { exit: exitResults },
+  });
 
   const { reset: finalizeReset } = finalize;
   // Se olvida la sesión guardada y, recién después, se empieza otra.
@@ -521,6 +528,7 @@ function ServerReviewScreen({ mode, focus }: { mode: ReviewMode; focus?: ReviewF
   }
 
   if (celebration.screen) return celebration.screen;
+  if (levelUp.screen) return levelUp.screen;
 
   return (
     <>
@@ -553,8 +561,13 @@ function ServerReviewScreen({ mode, focus }: { mode: ReviewMode; focus?: ReviewF
         }
         reward={<XpRewardCard before={xpBefore} saved={submit.isSuccess} />}
         primaryLabel={t.done}
-        onPrimary={withPacedAd(celebration.guard(() => router.back()))}
-        onExit={withPacedAd(celebration.guard(() => router.back()))}
+        onPrimary={exitResults}
+        onExit={exitResults}
+        levelUp={
+          levelUp.expected
+            ? { onNext: levelUp.guard('exit'), waiting: levelUp.waiting }
+            : undefined
+        }
       />
     </>
   );

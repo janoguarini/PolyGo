@@ -43,12 +43,15 @@ jest.mock('@/features/learning/speakingPause', () => ({ loadSpeakingPause: jest.
 jest.mock('@/features/learning/SessionLanguageProvider', () => ({
   SessionLanguageProvider: ({ children }: { children: React.ReactNode }) => children,
 }));
-jest.mock('@/features/learning/useCelebrationGate', () => ({ useCelebrationGate: () => ({}) }));
+jest.mock('@/features/learning/useCelebrationGate', () => ({
+  useCelebrationGate: () => ({ guard: (action: () => void) => action }),
+}));
 jest.mock('@/features/plus/api', () => ({ useEnergy: () => mockEnergy }));
 jest.mock('@/features/plus/components/NoEnergyState', () => ({ NoEnergyState: () => null }));
 jest.mock('@/features/polys/instantLessonPolys', () => ({ grantLessonPolysInstantly: jest.fn() }));
 jest.mock('@/features/xp/api', () => ({ useXp: () => ({ data: undefined }) }));
 jest.mock('@/features/xp/XpRewardCard', () => ({ XpRewardCard: () => null }));
+jest.mock('@/features/xp/useLevelUpGate', () => ({ useLevelUpGate: () => ({}) }));
 
 const started = () => mockTrack.mock.calls.filter(([e]) => e === 'lesson_started');
 beforeEach(() => mockTrack.mockClear());

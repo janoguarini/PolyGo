@@ -35,6 +35,7 @@ import { useCelebrationGate } from '@/features/learning/useCelebrationGate';
 import { useEnergy } from '@/features/plus/api';
 import { grantLessonPolysInstantly } from '@/features/polys/instantLessonPolys';
 import { useXp, type XpState } from '@/features/xp/api';
+import { useLevelUpGate } from '@/features/xp/useLevelUpGate';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { NoEnergyState } from '@/features/plus/components/NoEnergyState';
 import { useStrings } from '@/i18n';
@@ -94,6 +95,20 @@ function LessonScreen() {
     const lesson = curriculum.data.units.flatMap((u) => u.lessons).find((l) => l.id === id);
     if (lesson) setFirstTime(lesson.status !== 'completed');
   }
+
+  const predictedGain =
+    firstTime === undefined
+      ? undefined
+      : firstTime
+        ? XP.amounts.lesson_first
+        : XP.amounts.lesson_repeat;
+  // Si subiste de nivel: resultados → «Nivel 10» → «Tu camino» → el mapa, cada una con «Siguiente».
+  const exitResults = withPacedAd(celebration.guard(() => router.back()));
+  const levelUp = useLevelUpGate({
+    before: finished ? xpBefore : undefined,
+    predictedGain,
+    actions: { exit: exitResults },
+  });
 
   // Sólo se usa si cubre exactamente los ejercicios cargados y con la misma versión: si el contenido
   // cambió entre la lectura y el registro, se pide reintentar (nada se corrige con otra versión).
@@ -211,6 +226,7 @@ function LessonScreen() {
   }
 
   if (celebration.screen) return celebration.screen;
+  if (levelUp.screen) return levelUp.screen;
 
   // La siguiente lección es la que toca en el mismo nivel que la que terminaste. Se sabe sin esperar
   // al guardado: si la que toca es otra (repetiste una vieja), esa; si era ésta, la que sigue en el
@@ -254,13 +270,7 @@ function LessonScreen() {
             before={xpBefore}
             saved={submit.isSuccess}
             nextGain={nextGain}
-            predictedGain={
-              firstTime === undefined
-                ? undefined
-                : firstTime
-                  ? XP.amounts.lesson_first
-                  : XP.amounts.lesson_repeat
-            }
+            predictedGain={predictedGain}
           />
         }
         polys={finished.polys}
@@ -273,7 +283,10 @@ function LessonScreen() {
               : router.dismissTo('/'),
           ),
         )}
-        onExit={withPacedAd(celebration.guard(() => router.back()))}
+        onExit={exitResults}
+        levelUp={
+          levelUp.expected ? { onNext: levelUp.guard('exit'), waiting: levelUp.waiting } : undefined
+        }
       />
     </>
   );

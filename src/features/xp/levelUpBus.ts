@@ -1,12 +1,10 @@
 /**
- * Pide la pantalla de subida de nivel (XpCelebration, en el layout raíz) desde los resultados de una
- * lección o una partida. `now: false` = la persona ya siguió de largo: se muestra al volver a un lugar
- * tranquilo, nunca encima de una partida o lección en curso.
+ * Pide las pantallas de nivel (XpCelebration, en el layout raíz) para quien salió de los resultados sin
+ * verlas: se muestran al volver a un lugar tranquilo, nunca encima de una partida o lección en curso.
  */
 export interface LevelUpRequest {
   from: number;
   to: number;
-  now: boolean;
 }
 
 const listeners = new Set<(request: LevelUpRequest) => void>();

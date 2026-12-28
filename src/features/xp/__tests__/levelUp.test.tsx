@@ -67,10 +67,10 @@ describe('premios de cada nivel', () => {
       expect(levelPrizes(l, on).length).toBeGreaterThan(0);
   });
 
-  it('nivel 10: rombo nuevo, título, marco y 50 Polys; con Plus, la energía se vuelve Polys', () => {
+  it('nivel 10: rombo nuevo, título, marco y 20 Polys; el 11 suma energía y, con Plus, 20 Polys más', () => {
     expect(levelPrizes(10, on).map((p) => p.kind)).toEqual(['badge', 'title', 'item', 'polys']);
-    expect(levelPrizes(11, on)).toEqual([{ kind: 'energy' }]);
-    expect(levelPrizes(11, { rewards: true, plus: true })).toEqual([{ kind: 'polys', amount: 20 }]);
+    expect(levelPrizes(11, on)).toEqual([{ kind: 'energy' }, { kind: 'polys', amount: 20 }]);
+    expect(levelPrizes(11, { rewards: true, plus: true })).toEqual([{ kind: 'polys', amount: 40 }]);
   });
 
   it('si salta varios niveles suma los Polys; sin premios en la base no promete ninguno', () => {
@@ -87,41 +87,32 @@ describe('premios de cada nivel', () => {
 });
 
 describe('subida de nivel', () => {
-  beforeEach(() => jest.useFakeTimers());
-  afterEach(() => jest.useRealTimers());
-
-  it('se rompe al tocar, muestra los premios, después el camino y al final cierra', async () => {
+  it('dos pantallas con un solo botón, «Siguiente»: el premio y el camino', async () => {
     const onClose = jest.fn();
     await render(<LevelUpMoment from={9} to={10} xp={xpAt(10)} onClose={onClose} />);
-    await fireEvent.press(screen.getByRole('button', { name: 'Toca para romperlo' }));
-    await act(async () => jest.advanceTimersByTime(600));
     expect(screen.getByText('Nivel 10')).toBeTruthy();
     expect(screen.getByText('Tu rombo ahora es violeta')).toBeTruthy();
     expect(screen.getByText('Título «Aprendiz»')).toBeTruthy();
     expect(screen.getByText('Marco Violeta')).toBeTruthy();
-    expect(screen.getByText('+50 Polys')).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: 'Ver mi camino' }));
+    expect(screen.getByText('+20 Polys')).toBeTruthy();
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    await fireEvent.press(screen.getByRole('button', { name: 'Siguiente' }));
     expect(screen.getByText('Tu camino')).toBeTruthy();
     expect(onClose).not.toHaveBeenCalled();
-    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Siguiente' }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('sin tocar se rompe solo, también en un nivel común', async () => {
-    await render(<LevelUpMoment from={12} to={13} xp={xpAt(13)} onClose={jest.fn()} />);
-    await act(async () => jest.advanceTimersByTime(1_900));
-    await act(async () => jest.advanceTimersByTime(600));
-    expect(screen.getByText('Nivel 13')).toBeTruthy();
-    expect(screen.getByText('Tu rombo cambia en el nivel 20')).toBeTruthy();
+  it('un nivel común: 20 Polys, y nada avanza solo', async () => {
+    jest.useFakeTimers();
+    const onClose = jest.fn();
+    await render(<LevelUpMoment from={7} to={8} xp={xpAt(8)} onClose={onClose} />);
+    await act(async () => jest.advanceTimersByTime(60_000));
+    expect(screen.getByText('Nivel 8')).toBeTruthy();
     expect(screen.getByText('+20 Polys')).toBeTruthy();
+    expect(onClose).not.toHaveBeenCalled();
+    jest.useRealTimers();
   });
-});
-
-it('con «Reducir movimiento» va directo al premio', async () => {
-  mockReduceMotion = true;
-  await render(<LevelUpMoment from={9} to={10} xp={xpAt(10)} onClose={jest.fn()} />);
-  expect(screen.queryByRole('button', { name: 'Toca para romperlo' })).toBeNull();
-  expect(screen.getByText('Nivel 10')).toBeTruthy();
 });
 
 describe('Tu camino', () => {
@@ -129,7 +120,9 @@ describe('Tu camino', () => {
     mockInfo = { available: true, legacyLevel: 10 };
     await render(<LevelRoad xp={xpAt(11)} />);
     expect(screen.getByLabelText(/^Nivel 10\. .*Alcanzado$/)).toBeTruthy();
-    expect(screen.getByLabelText(/^Nivel 11\. Energía completa\. Cobrado$/)).toBeTruthy();
+    expect(
+      screen.getByLabelText(/^Nivel 11\. Energía completa\. \+20 Polys\. Cobrado$/),
+    ).toBeTruthy();
     expect(screen.getByLabelText(/^Nivel 12\. \+20 Polys\. Tu próximo premio$/)).toBeTruthy();
   });
 

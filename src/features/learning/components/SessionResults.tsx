@@ -22,6 +22,7 @@ import {
 import { AppImage } from '@/design-system/components/AppImage';
 import { PolyCoin } from '@/design-system/components/PolyCoin';
 import { mascotCelebrate } from '@/design-system/imageData.generated';
+import { roadStrings } from '@/features/xp/roadStrings';
 import { TierBadge } from '@/features/profile/components/AchievementBadge';
 import { useStrings } from '@/i18n';
 import { toUserMessage } from '@/lib/errors';
@@ -59,6 +60,8 @@ interface Props {
   primaryLabel: string;
   onPrimary: () => void;
   onExit: () => void;
+  /** Subiste de nivel: el único botón es «Siguiente» y lleva a las pantallas de nivel. */
+  levelUp?: { onNext: () => void; waiting: boolean };
 }
 
 function headline(accuracy: number, t: (typeof resultsStrings)['es']) {
@@ -99,6 +102,7 @@ const STAR_START_MS = 350;
 export function SessionResults(props: Props) {
   const styles = useStyles();
   const t = useStrings(resultsStrings);
+  const road = useStrings(roadStrings);
   const achievementTitle = useAchievementTitle();
   const reduceMotion = useReducedMotion();
   const { stats, words } = props;
@@ -146,22 +150,31 @@ export function SessionResults(props: Props) {
       bounceWhenFits={false}
       contentStyle={short ? styles.contentShort : styles.content}
       footer={
-        <>
-          {/* No espera al guardado: se guarda en segundo plano (con reintentos, sin duplicar). */}
+        props.levelUp ? (
           <Button
-            label={props.primaryLabel}
+            label={road.next}
             size="lg"
-            onPress={props.onPrimary}
-            trailing={
-              props.primaryXp ? (
-                <View style={styles.xpPill}>
-                  <Text style={styles.xpPillText}>+{props.primaryXp} XP</Text>
-                </View>
-              ) : undefined
-            }
+            loading={props.levelUp.waiting}
+            onPress={props.levelUp.onNext}
           />
-          <Button label={t.back} variant="ghost" onPress={props.onExit} style={styles.back} />
-        </>
+        ) : (
+          <>
+            {/* No espera al guardado: se guarda en segundo plano (con reintentos, sin duplicar). */}
+            <Button
+              label={props.primaryLabel}
+              size="lg"
+              onPress={props.onPrimary}
+              trailing={
+                props.primaryXp ? (
+                  <View style={styles.xpPill}>
+                    <Text style={styles.xpPillText}>+{props.primaryXp} XP</Text>
+                  </View>
+                ) : undefined
+              }
+            />
+            <Button label={t.back} variant="ghost" onPress={props.onExit} style={styles.back} />
+          </>
+        )
       }
     >
       <View style={styles.hero}>

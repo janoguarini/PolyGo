@@ -80,6 +80,7 @@ import { useSpeechLanguage } from '@/features/learning/speech';
 import { useMyProfile, usePublicProfile } from '@/features/profile/hooks';
 import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { useXp, type XpState } from '@/features/xp/api';
+import { useLevelUpGate } from '@/features/xp/useLevelUpGate';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { useRankLabels } from '@/features/ranked/strings';
 import { getStrings, useInterfaceLanguage, useStrings } from '@/i18n';
@@ -353,7 +354,18 @@ function BattleView({
     return () => sub.remove();
   }, [exit]);
 
+  // Si subiste de nivel, las pantallas de nivel van antes de jugar otra o de salir.
+  const levelUp = useLevelUpGate({
+    before: finish && xpBefore?.battleId === finish.battleId ? xpBefore.xp : undefined,
+    actions: {
+      again: celebration.guard(() => onStart(state.mode, true), { staysHere: true }),
+      exit: celebration.guard(exit),
+    },
+    staysHere: 'again',
+  });
+
   if (celebration.screen) return celebration.screen;
+  if (levelUp.screen) return levelUp.screen;
 
   // Word Rush: desde el rival encontrado hasta el «¡Tiempo!», pantalla completa oscura (la misma
   // identidad que el juego, sin saltos de tema). La práctica sola entra directo a la cuenta regresiva.
@@ -438,8 +450,8 @@ function BattleView({
         now={now}
         onReady={session.ready}
         onAnswer={session.answer}
-        onRetry={celebration.guard(() => onStart(state.mode, true), { staysHere: true })}
-        onExit={celebration.guard(exit)}
+        onRetry={levelUp.guard('again')}
+        onExit={levelUp.guard('exit')}
         inviteeName={inviteeName}
         xpBefore={xpBefore}
         onUpdateChallenge={session.updateChallenge}

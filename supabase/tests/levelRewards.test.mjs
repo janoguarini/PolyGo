@@ -62,14 +62,14 @@ test('jugador nuevo: varios niveles juntos, una sola vez cada uno', async () => 
   const r = await sync(u);
   assert.equal(r.legacy_level, 1);
   assert.deepEqual(r.granted.map((g) => g.level), [2, 3, 4, 5, 6, 7, 8, 9, 10]);
-  assert.equal(await polys(u), 7 * 20 + 40 + 50);
+  assert.equal(await polys(u), 9 * 20);
   assert.deepEqual(await items(u), ['frame_level_10']);
   assert.deepEqual((await sync(u)).granted, []);
-  assert.equal(await polys(u), 230);
+  assert.equal(await polys(u), 180);
   await as(db, 'authenticated', u, () => db.query(`select public.equip_cosmetic('frame', 'frame_level_10')`));
 });
 
-test('energía: la llena; con Plus da 20 Polys', async () => {
+test('energía: la llena además de los 20 Polys; con Plus, 20 Polys más', async () => {
   const u = await player(10);
   await sync(u);
   await db.query(
@@ -78,20 +78,20 @@ test('energía: la llena; con Plus da 20 Polys', async () => {
     [u],
   );
   await setLevel(u, 11);
-  assert.equal((await sync(u)).granted[0].energy, true);
+  assert.deepEqual((await sync(u)).granted, [{ level: 11, polys: 20, energy: true, item: null }]);
   assert.equal((await one('select out_units n from public.energy_now($1, now())', [u])).n, 5);
 
   const p = await player(10);
   await sync(p);
   await db.query(`insert into public.user_entitlements (user_id, entitlement, source) values ($1, 'plus', 'manual')`, [p]);
   await setLevel(p, 11);
-  assert.deepEqual((await sync(p)).granted, [{ level: 11, polys: 20, energy: false, item: null }]);
+  assert.deepEqual((await sync(p)).granted, [{ level: 11, polys: 40, energy: false, item: null }]);
 });
 
 test('arriba del 100 no hay más premios; sin XP no falla', async () => {
   const u = await player(130);
   assert.equal((await sync(u)).granted.length, 99);
-  assert.equal(await polys(u), 2100);
+  assert.equal(await polys(u), 99 * 20);
   const fresh = await createUser(db, 'sinxp@test.dev');
   assert.deepEqual(await sync(fresh), { legacy_level: 1, granted: [] });
 });

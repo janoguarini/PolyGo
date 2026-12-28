@@ -21,7 +21,8 @@ const TOAST_MS = 2400;
 
 /**
  * Va en el layout raíz (como el aviso de Polys) para verse también sobre lecciones y partidas:
- * «+20 XP» al completar una actividad y, si subiste de nivel, el rombo que se rompe, lo que ganaste y «Tu camino» (LevelUpMoment).
+ * «+20 XP» al completar una actividad y, si subiste de nivel, las pantallas de nivel (LevelUpMoment). Al terminar
+ * una lección o partida las muestran los resultados (useLevelUpGate); acá, si se salió sin verlas.
  */
 export function XpCelebration() {
   const styles = useStyles();
@@ -33,6 +34,7 @@ export function XpCelebration() {
   const [toast, setToast] = useState<{ id: number; total: number; label: string } | null>(null);
   const [levelUp, setLevelUp] = useState<LevelUpRequest | null>(null);
   const counter = useRef(0);
+  const lastLevel = useRef(0);
 
   const data = xp.data;
   const qc = useQueryClient();
@@ -46,7 +48,8 @@ export function XpCelebration() {
       if (!next || xpAnnouncementsSuppressed()) return;
       if (next.kind === 'level') {
         // El modal tapa cualquier aviso de +XP que siga visible.
-        setLevelUp({ from: state.level_before, to: next.level, now: false });
+        lastLevel.current = next.level;
+        setLevelUp({ from: state.level_before, to: next.level });
       } else {
         counter.current += 1;
         setToast({ id: counter.current, total: next.total, label: next.label });
@@ -63,10 +66,18 @@ export function XpCelebration() {
     });
   }, [qc]);
 
-  // Los resultados de una lección o partida la piden cuando su barra ya llegó al nivel nuevo.
-  useEffect(() => onLevelUpRequest(setLevelUp), []);
+  // Una sola vez por nivel: el pedido puede llegar después del anuncio de sync_xp.
+  useEffect(
+    () =>
+      onLevelUpRequest((request) => {
+        if (request.to <= lastLevel.current) return;
+        lastLevel.current = request.to;
+        setLevelUp(request);
+      }),
+    [],
+  );
   // En medio de una partida o lección no se interrumpe: espera a que la persona salga de ahí.
-  const shown = levelUp && (levelUp.now || !isBusyRoute(pathname)) ? levelUp : null;
+  const shown = levelUp && !isBusyRoute(pathname) ? levelUp : null;
   useRefreshOnLevelReward();
   useLevelRewards();
 

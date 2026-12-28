@@ -86,7 +86,9 @@ export function LevelRoad({ xp }: { xp: XpState }) {
               {first ? text(first) : t.level(item)}
             </Text>
             <Text variant="caption" color={next ? 'gold' : 'text'} numberOfLines={big ? 2 : 1}>
-              {rest.length && (big || !done) ? rest.map(text).join(' · ') : state}
+              {rest.length && (big || !done)
+                ? [...(next ? [state] : []), ...rest.map(text)].join(' · ')
+                : state}
             </Text>
           </View>
           {done ? (

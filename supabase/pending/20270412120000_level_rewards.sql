@@ -84,14 +84,14 @@ as $$
   select case
     when p_level is null or p_level < 2 or p_level > 100 then
       jsonb_build_object('polys', 0, 'energy', false, 'item', null)
-    when p_level % 10 = 0 then
-      jsonb_build_object('polys', 50, 'energy', false, 'item', 'frame_level_' || p_level)
-    when p_level in (15, 25, 45, 65, 85) then
-      jsonb_build_object('polys', 0, 'energy', false, 'item', 'bg_level_' || p_level)
-    when p_level % 10 = 1 then
-      jsonb_build_object('polys', 0, 'energy', true, 'item', null)
     else
-      jsonb_build_object('polys', case when p_level % 5 = 0 then 40 else 20 end, 'energy', false, 'item', null)
+      jsonb_build_object(
+        'polys', 20,
+        'energy', p_level > 10 and p_level % 10 = 1,
+        'item', case
+          when p_level % 10 = 0 then 'frame_level_' || p_level
+          when p_level in (15, 25, 45, 65, 85) then 'bg_level_' || p_level
+        end)
   end;
 $$;
 
@@ -160,10 +160,10 @@ begin
     rule := public.level_reward(lvl);
     v_polys := (rule ->> 'polys')::int;
     v_energy := (rule ->> 'energy')::boolean;
-    -- Con Plus la energía no se gasta: Polys en su lugar.
+    -- Con Plus la energía no se gasta: 20 Polys más en su lugar.
     if v_energy and public.has_plus(uid) then
       v_energy := false;
-      v_polys := 20;
+      v_polys := v_polys + 20;
     end if;
     insert into public.player_level_rewards (user_id, level, polys, energy, item_id)
     values (uid, lvl, v_polys, v_energy, rule ->> 'item');
