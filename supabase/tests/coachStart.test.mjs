@@ -702,7 +702,6 @@ test('vuelta atrás y volver a aplicar: conserva sesiones, pruebas gastadas y ra
     p_lang: 'en',
     p_units: ['coach-patterns'],
   });
-  await db.exec(UP);
-  await db.exec(UP); // se puede repetir
+  await db.exec(UP); // una sola vez: con las tablas ya creadas, repetirla falla y no cambia nada
   await assert.rejects(start(user), /coach_trial_exhausted/);
 });

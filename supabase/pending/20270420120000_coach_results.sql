@@ -103,14 +103,12 @@ create index if not exists coach_item_results_user_idx
 alter table public.coach_item_results enable row level security;
 revoke all on public.coach_item_results from public, anon, authenticated;
 grant select on public.coach_item_results to authenticated;
-drop policy if exists "coach item results readable by owner" on public.coach_item_results;
 create policy "coach item results readable by owner" on public.coach_item_results
   for select to authenticated using (user_id = (select auth.uid()));
 
 alter table public.coach_topic_results enable row level security;
 revoke all on public.coach_topic_results from public, anon, authenticated;
 grant select on public.coach_topic_results to authenticated;
-drop policy if exists "coach topic results readable by owner" on public.coach_topic_results;
 create policy "coach topic results readable by owner" on public.coach_topic_results
   for select to authenticated using (user_id = (select auth.uid()));
 
