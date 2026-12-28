@@ -79,10 +79,10 @@ Cómo funciona:
 
 Hoy polygoidiomas.com lo sirve GitHub Pages desde la rama `gh-pages` del repo, que tiene **sólo** el contenido de `website/dist` (sin historial del código). Nunca tocar `main`.
 
-1. `npm run website:check` (build + revisión).
-2. Copiar `website/dist` a una carpeta temporal fuera del repo, `git init` ahí, y hacer el commit con una identidad genérica (usuario «Polygo Web», email `web@polygoidiomas.com`).
-3. Traer la rama publicada y ponerse encima (GitHub a veces agrega commits «Create CNAME»): `git fetch https://github.com/janoguarini/PolyGo.git gh-pages` y `git rebase FETCH_HEAD` (o publicar forzado si hace falta).
-4. `git push https://github.com/janoguarini/PolyGo.git HEAD:gh-pages`. Pages redespliega solo; el dominio sale del archivo `CNAME` que genera el build.
+1. Estar en `i18n/neutral-spanish`, con todo lo de `website/` en commits y subido. La web se publica **siempre** desde esa rama.
+2. `npm run website:publish`: arma el sitio, lo revisa y muestra qué cambiaría, sin publicar. Frena con un aviso si la rama es otra o si le faltan commits de `website/` que ya están publicados.
+3. `npm run website:publish -- --push`: publica, sin forzar. Pages redespliega solo; el dominio sale del archivo `CNAME` que genera el build. Conserva el `status.json` en vivo (mantenimiento de la app).
+4. `node website/indexnow.mjs` para avisar a los buscadores.
 5. Después de publicar traducciones nuevas: en Google Search Console, volver a enviar `https://polygoidiomas.com/sitemap.xml`.
 
 ## Netlify y GitHub Pages

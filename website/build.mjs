@@ -633,7 +633,7 @@ if (existsSync(join(src, 'app-ads.txt')))
 
 // Interruptor de la pantalla de mantenimiento de la app (shared/maintenance.ts). Lo cambia
 // scripts/maintenance.ts directo en gh-pages; acá va apagado para que publicar el sitio nunca lo prenda.
-// OJO: publicar el sitio DURANTE un mantenimiento lo apaga (vuelve a este archivo).
+// publish.mjs conserva el que esté en vivo: publicar durante un mantenimiento no lo apaga.
 if (existsSync(join(src, 'status.json')))
   cpSync(join(src, 'status.json'), join(out, 'status.json'));
 // Enlaces inteligentes (shared/smartLinks.ts): /invitar, /logro, /victoria y /jugar. Una página por

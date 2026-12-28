@@ -34,6 +34,12 @@ Run lint and typecheck before declaring any task done.
 Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
 Docs: https://docs.expo.dev/eas/index.md
 
+## Website (polygoidiomas.com)
+
+- The website is **always** published from `i18n/neutral-spanish`, never from another branch. If you changed `website/` elsewhere, cherry-pick those commits (`git cherry-pick -x`) onto that branch and push it first.
+- Publish only with `npm run website:publish` (dry run) and then `npm run website:publish -- --push`. Never push to `gh-pages` by hand. It stops if the branch is wrong or is missing `website/` commits that are already live: bring those commits over, do not bypass the check.
+- Publishing needs the owner's explicit OK each time.
+
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
