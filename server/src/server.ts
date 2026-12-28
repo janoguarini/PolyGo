@@ -289,6 +289,7 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
     rating: p.rating,
     gamesPlayed: p.gamesPlayed,
     country: p.country ?? null,
+    level: p.level ?? null,
   });
 
   const challengeLobbyFor = (w: WaitingHost, userId: string): ChallengeLobby => ({

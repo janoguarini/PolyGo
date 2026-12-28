@@ -19,6 +19,8 @@ import { getRank } from '@shared/ranking';
 import { TIER_COLORS } from '@/design-system';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { ProfileBackdrop } from '@/features/cosmetics/ProfileBackdrop';
+import { LevelBadge } from '@/features/xp/LevelBadge';
+import { xpStrings } from '@/features/xp/strings';
 import { useRankLabels } from '@/features/ranked/strings';
 import { useStrings } from '@/i18n';
 import { battleScreenStrings } from '@/i18n/screens/battle';
@@ -282,6 +284,7 @@ export function PlayerBanner({
 }) {
   const t = useStrings(battleScreenStrings);
   const ranks = useRankLabels();
+  const xpT = useStrings(xpStrings);
   const look = resolveLook(player, override);
   const e = useStrings(editProfileStrings);
   // País: el que manda el servidor; si no lo manda (servidor viejo) y es un bot, uno por partida.
@@ -296,20 +299,35 @@ export function PlayerBanner({
   const placed = Boolean(player?.isBot) || (player?.gamesPlayed ?? 0) > 0;
   const rating = player?.rating;
   const rank = rating !== undefined ? getRank(rating) : null;
-  const a11y = `${t.playerA11y(name, placed ? String(rating ?? '') : null)}${countryLabel ? `, ${countryLabel}` : ''}`;
+  const level = override?.level ?? player?.level ?? null;
+  const a11y = [
+    t.playerA11y(name, placed ? String(rating ?? '') : null),
+    countryLabel,
+    level ? xpT.level(level) : null,
+  ]
+    .filter(Boolean)
+    .join(', ');
   return (
     <ProfileBackdrop
       backgroundId={look.backgroundId}
       style={[styles.banner, compact && styles.bannerCompact, height ? { height } : null]}
     >
       <View style={styles.bannerContent} accessible accessibilityLabel={a11y}>
-        <FramedAvatar
-          avatarId={look.avatarId}
-          photoUrl={avatarPhotoUrl(player?.avatarPath)}
-          size={compact ? (look.frameId ? 60 : 64) : look.frameId ? 84 : 90}
-          frameId={look.frameId}
-          rating={rating}
-        />
+        <View>
+          <FramedAvatar
+            avatarId={look.avatarId}
+            photoUrl={avatarPhotoUrl(player?.avatarPath)}
+            size={compact ? (look.frameId ? 60 : 64) : look.frameId ? 84 : 90}
+            frameId={look.frameId}
+            rating={rating}
+          />
+          {/* Nivel global: el rombo apoyado en el borde de abajo del avatar. */}
+          {level ? (
+            <View style={styles.level} pointerEvents="none">
+              <LevelBadge level={level} size={compact ? 28 : 38} />
+            </View>
+          ) : null}
+        </View>
         <View style={styles.bannerText}>
           <Text style={styles.bannerName} numberOfLines={1}>
             {name}
@@ -361,6 +379,8 @@ export interface MyLook {
   avatarId?: string | null;
   frameId?: string | null;
   backgroundId?: string | null;
+  /** Nivel global de XP. */
+  level?: number | null;
 }
 
 const styles = StyleSheet.create({
@@ -412,6 +432,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 0 },
   },
   waitingSpinner: { alignSelf: 'flex-start' },
+  level: { position: 'absolute', bottom: -12, left: 0, right: 0, alignItems: 'center' },
   bannerText: { flex: 1, gap: 4 },
   bannerContent: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 4 },
   bannerName: { color: arcade.text, fontSize: 26, fontWeight: '900' },

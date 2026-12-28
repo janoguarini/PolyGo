@@ -123,6 +123,22 @@ describe('Word Rush antes de jugar (identidad oscura, un solo modo)', () => {
     expect(allText()).not.toMatch(/arcade/i);
   });
 
+  it('cada jugador lleva su nivel sobre el avatar; sin dato (servidor viejo o bot) no se muestra', async () => {
+    const base = snapshot();
+    const state = fromSnapshot(
+      snapshot({ players: [base.players[0]!, { ...base.players[1]!, isBot: false, level: 23 }] }),
+    );
+    const view = await render(
+      <ArcadeLobby state={state} now={100_000} onReady={jest.fn()} myLook={{ level: 9 }} />,
+    );
+    expect(allText()).toContain('Nivel 9');
+    expect(allText()).toContain('Nivel 23');
+    await view.rerender(
+      <ArcadeLobby state={fromSnapshot(snapshot())} now={100_000} onReady={jest.fn()} />,
+    );
+    expect(allText()).not.toMatch(/Nivel \d/);
+  });
+
   it('después de confirmar espera al rival (el botón queda deshabilitado)', async () => {
     const state = { ...fromSnapshot(snapshot()), iAmReady: true };
     await render(<ArcadeLobby state={state} now={100_000} onReady={jest.fn()} />);
@@ -321,7 +337,9 @@ describe('resultado de Word Rush', () => {
 
   it('victoria: «Compartir victoria» manda el enlace con el código de invitación', async () => {
     const { Share } = jest.requireActual<typeof import('react-native')>('react-native');
-    const spy = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction', activityType: undefined });
+    const spy = jest
+      .spyOn(Share, 'share')
+      .mockResolvedValue({ action: 'sharedAction', activityType: undefined });
     await render(
       <BattleResult
         result={finish({}, {})}

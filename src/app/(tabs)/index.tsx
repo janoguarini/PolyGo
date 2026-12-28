@@ -56,6 +56,7 @@ import { StreakWidgetPrompt } from '@/features/widgets/StreakWidgetPrompt';
 import { CourseMenu } from '@/features/courses/CourseMenu';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
 import { useMyProfile } from '@/features/profile/hooks';
+import { XpStrip } from '@/features/xp/XpStrip';
 import { useStrings } from '@/i18n';
 import { learnStrings } from '@/i18n/screens/learn';
 
@@ -224,6 +225,7 @@ export default function HomeScreen() {
           </Pressable>
         </View>
       </View>
+      <XpStrip />
       <StreakCalendar
         visible={calendarOpen}
         onClose={() => setCalendarOpen(false)}

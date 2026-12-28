@@ -260,6 +260,11 @@ export interface PublicPlayer {
    * la identidad si es un bot. Servidores viejos no lo mandan.
    */
   country?: string | null;
+  /**
+   * Nivel global de XP (public.player_xp), para el rombo sobre su avatar. null: sin XP todavía o es un
+   * bot (no se inventa). Servidores viejos no lo mandan.
+   */
+  level?: number | null;
 }
 
 /** Lo único que el cliente ve de una pregunta antes de responder: nunca la respuesta correcta. */

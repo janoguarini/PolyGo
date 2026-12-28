@@ -401,6 +401,7 @@ function BattleView({
                 avatarId: myProfile?.avatar_id,
                 frameId: myProfile?.frame_id,
                 backgroundId: myProfile?.background_id,
+                level: xp.data?.level,
               }}
             />
           ) : (
@@ -746,6 +747,7 @@ function ChallengeWaiting({
   const profile = useMyProfile().data;
   const me = profile?.profile;
   const myRating = profile?.rating;
+  const myLevel = useXp().data?.level;
   const studied = me?.target_language;
   // Código de invitación de quien comparte: el enlace lo lleva para atribuir a quien se instale.
   const myRef = me?.public_code ?? null;
@@ -783,6 +785,7 @@ function ChallengeWaiting({
         avatarId: me?.avatar_id,
         frameId: me?.frame_id,
         backgroundId: me?.background_id,
+        level: myLevel,
       }}
     />
   );
