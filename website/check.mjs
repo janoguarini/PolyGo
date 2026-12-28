@@ -5,12 +5,15 @@
 // - el sitemap lista todas las páginas (salvo la 404) y nada que no exista;
 // - en francés, espacio fino/duro antes de ? ! : ; y dentro de « » (no un espacio común);
 // - la lista de espera: casilla de consentimiento, enlace a la política, etiquetas y aria-live.
+// - la redirección de las portadas (redirect.mjs): idioma, tiendas, bots, elección a mano y parámetros.
 // Sale con código 1 si encuentra algún problema.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 
 import { LOCALES } from './i18n.mjs';
+import { LANG_KEY, rootRedirect, storeRedirect } from './redirect.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dist = join(root, 'dist');
@@ -210,6 +213,124 @@ for (const [, href] of sitemap.matchAll(/<xhtml:link [^>]*href="([^"]+)"/g)) {
   if (!fileFor(href.slice(siteUrl.length))) fail('sitemap.xml', `alternate ${href} no existe`);
 }
 
+// Redirección de las portadas: se corre el script de verdad con un navegador simulado.
+const DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/143.0 Safari/537.36';
+const ANDROID = 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36';
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1';
+const GOOGLEBOT = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
+const codeOf = (tag) => tag.replace(/^<script>|<\/script>$/g, '');
+const storage = (data) => ({
+  getItem: (k) => data[k] ?? null,
+  setItem: (k, v) => {
+    data[k] = String(v);
+  },
+});
+/** Corre `tag` como si alguien abriera `path`; devuelve a dónde lo manda (null: se queda). */
+function visit(tag, { langs, ua = DESKTOP, path = '/', referrer = '', local = {}, session = {}, blocked = false }) {
+  const url = new URL(path, siteUrl);
+  const jumps = [];
+  const window = {
+    navigator: { userAgent: ua, languages: langs, language: langs?.[0], maxTouchPoints: 0 },
+    location: { host: url.host, search: url.search, hash: url.hash, replace: (to) => jumps.push(new URL(to, url).href) },
+    document: { referrer, documentElement: { style: {} } },
+    setTimeout: () => 0,
+  };
+  // Cookies bloqueadas: hasta leer window.localStorage tira error.
+  for (const [name, data] of [['localStorage', local], ['sessionStorage', session]])
+    Object.defineProperty(window, name, {
+      get: () => {
+        if (blocked) throw new Error('SecurityError');
+        return storage(data);
+      },
+    });
+  vm.runInNewContext(codeOf(tag), window);
+  if (jumps.length > 1) throw new Error(`${jumps.length} saltos: ${jumps.join(' → ')}`);
+  return jumps[0]?.replace(siteUrl, '') ?? null;
+}
+let redirectCases = 0;
+function expectVisit(name, tag, opts, expected) {
+  redirectCases += 1;
+  let got;
+  try {
+    got = visit(tag, opts);
+  } catch (e) {
+    got = `error: ${e.message}`;
+  }
+  if (got !== expected) fail('redirección', `${name}: va a ${got} y se esperaba ${expected}`);
+}
+const headScripts = (html) => html.match(/<script>\(function\(\)\{try\{[\s\S]*?<\/script>/g) ?? [];
+
+// En dist: la detección está sólo en «/», en un único script al principio del <head>.
+for (const [file, html] of pages) {
+  const detects = headScripts(html).filter((s) => s.includes('navigator.languages')).length;
+  if (detects !== (file === 'index.html' ? 1 : 0)) fail(file, `${detects} scripts de detección de idioma`);
+}
+const rootHtml = pages.get('index.html') ?? '';
+const rootScripts = headScripts(rootHtml);
+if (rootScripts.length !== 1) fail('index.html', `${rootScripts.length} scripts de redirección (tiene que haber uno)`);
+if (!/<head>\s*<script>\(function/.test(rootHtml)) fail('index.html', 'la redirección no es lo primero del <head>');
+const rootScript = rootScripts[0] ?? '';
+
+// Computadora, con el script publicado.
+for (const [name, opts, expected] of [
+  ['en-US', { langs: ['en-US', 'en'] }, '/en/'],
+  ['pt-BR', { langs: ['pt-BR', 'pt'] }, '/pt/'],
+  ['pt-PT', { langs: ['pt-PT'] }, '/pt/'],
+  ['fr-CA', { langs: ['fr-CA'] }, '/fr/'],
+  ['it-IT', { langs: ['it-IT'] }, '/it/'],
+  ['es-AR', { langs: ['es-AR', 'es', 'en'] }, null],
+  ['de-DE', { langs: ['de-DE', 'de'] }, '/en/'],
+  ['de-DE y después español', { langs: ['de-DE', 'es'] }, null],
+  ['sin idiomas informados', { langs: [] }, null],
+  ['Googlebot', { langs: ['en-US'], ua: GOOGLEBOT }, null],
+  ['?web', { langs: ['en-US'], path: '/?web' }, null],
+  ['?utm&web=1', { langs: ['en-US'], path: '/?utm_source=x&web=1' }, null],
+  ['utm y #', { langs: ['en-US'], path: '/?utm_source=ig&utm_medium=bio#faq' }, '/en/?utm_source=ig&utm_medium=bio#faq'],
+  ['navegando dentro del sitio', { langs: ['en-US'], referrer: `${siteUrl}/blog/` }, null],
+  ['desde Google', { langs: ['en-US'], referrer: 'https://www.google.com/' }, '/en/'],
+  ['elegido español, navegador en inglés', { langs: ['en-US'], local: { [LANG_KEY]: 'es' } }, null],
+  ['elegido francés, navegador en español', { langs: ['es-AR'], local: { [LANG_KEY]: 'fr' } }, '/fr/'],
+  ['elección guardada inválida', { langs: ['en-US'], local: { [LANG_KEY]: 'constructor' } }, '/en/'],
+  ['almacenamiento bloqueado', { langs: ['pt-BR'], blocked: true }, '/pt/'],
+])
+  expectVisit(name, rootScript, opts, expected);
+
+// Selector del pie: en cada página, tocar un idioma lo guarda. De /en/ a Español no vuelve a /en/.
+for (const [file, html] of pages) {
+  const nav = html.match(/<nav class="lang-switch"[\s\S]*?<\/nav>/)?.[0];
+  if (!nav) continue;
+  for (const l of LOCALES) {
+    const local = {};
+    const link = nav.match(new RegExp(`<a [^>]*hreflang="${l.lang}"[^>]*>`))?.[0] ?? '';
+    vm.runInNewContext(link.match(/onclick="([^"]*)"/)?.[1] ?? '', { localStorage: storage(local) });
+    const base = l.lang.split('-')[0];
+    if (local[LANG_KEY] !== base) fail(file, `selector: ${l.name} guarda ${local[LANG_KEY]} y se esperaba ${base}`);
+    if (file === 'en/index.html')
+      expectVisit(`de /en/ a ${l.name}, sin referrer`, rootScript, { langs: ['en-US'], local }, l.dir ? `/${l.dir}/` : null);
+  }
+}
+
+// Celular: con las tiendas forzadas, para que no dependa de si el build tuvo internet.
+const APP_STORE = 'https://apps.apple.com/app/id1';
+const play = (hl) => `https://play.google.com/store/apps/details?id=x&hl=${hl}`;
+const withStores = rootRedirect({ locales: LOCALES, appStore: APP_STORE, playFor: (l) => play(l.lang) });
+const noStores = rootRedirect({ locales: LOCALES, appStore: '', playFor: () => '' });
+for (const [name, tag, opts, expected] of [
+  ['Android en inglés', withStores, { ua: ANDROID, langs: ['en-US'] }, play('en')],
+  ['Android en español', withStores, { ua: ANDROID, langs: ['es-AR'] }, play('es')],
+  ['Android en portugués', withStores, { ua: ANDROID, langs: ['pt-BR'] }, play('pt-BR')],
+  ['Android en alemán', withStores, { ua: ANDROID, langs: ['de-DE'] }, play('en')],
+  ['Android en inglés, eligió español', withStores, { ua: ANDROID, langs: ['en-US'], local: { [LANG_KEY]: 'es' } }, play('es')],
+  ['Android en inglés, segunda vez en la visita', withStores, { ua: ANDROID, langs: ['en-US'], session: { pgWeb: '1' } }, '/en/'],
+  ['Android en español, segunda vez en la visita', withStores, { ua: ANDROID, langs: ['es-AR'], session: { pgWeb: '1' } }, null],
+  ['Android con ?web', withStores, { ua: ANDROID, langs: ['en-US'], path: '/?web' }, null],
+  ['iPhone en inglés', withStores, { ua: IPHONE, langs: ['en-US'] }, APP_STORE],
+  ['Android sin la app publicada', noStores, { ua: ANDROID, langs: ['en-US'] }, '/en/'],
+  ['/en/ en Android', storeRedirect({ appStore: APP_STORE, play: play('en') }), { ua: ANDROID, langs: ['es-AR'], path: '/en/' }, play('en')],
+  ['/en/ en computadora, navegador en español', storeRedirect({ appStore: APP_STORE, play: play('en') }), { langs: ['es-AR'], path: '/en/' }, null],
+])
+  expectVisit(name, tag, opts, expected);
+
 if (!existsSync(join(dist, 'index.html'))) fail('dist', 'no hay index.html: ¿corriste el build?');
 for (const p of problems) console.error(`✗ ${p}`);
 if (storePlaceholders.size) {
@@ -220,6 +341,6 @@ if (storePlaceholders.size) {
 console.log(
   problems.length
     ? `${problems.length} problema(s) en ${pages.size} páginas`
-    : `✓ ${pages.size} páginas: lang, canonical, hreflang, enlaces internos y sitemap en orden`,
+    : `✓ ${pages.size} páginas: lang, canonical, hreflang, enlaces internos y sitemap en orden; ${redirectCases} casos de redirección`,
 );
 process.exit(problems.length ? 1 : 0);

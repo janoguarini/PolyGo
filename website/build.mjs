@@ -19,6 +19,7 @@ import {
 } from './blog.mjs';
 import { courseBox, coursePages, coursesLlms, loadCatalog, loadCourses } from './courses.mjs';
 import { LOCALES, PAGE_META, pageFile, pagePath } from './i18n.mjs';
+import { rememberLang, rootRedirect, storeRedirect } from './redirect.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const src = join(root, 'src');
@@ -421,7 +422,7 @@ function render(page) {
   const langSwitch = LOCALES.map((l) => {
     const target = alternates.find((p) => p.locale === l)?.path ?? pagePath(l, 'home');
     const current = l === locale && alternates.length > 0;
-    return `<a href="${link(target)}" hreflang="${l.lang}" lang="${l.lang}"${current ? ' aria-current="page"' : ''}>${l.name}</a>`;
+    return `<a href="${link(target)}" hreflang="${l.lang}" lang="${l.lang}"${current ? ' aria-current="page"' : ''}${rememberLang(l)}>${l.name}</a>`;
   }).join('\n          ');
   const t = Object.fromEntries(Object.entries(locale.t).map(([k, v]) => [`t.${k}`, v]));
   // Con la lista de espera, el botón del menú invita a anotarse (lleva al mismo #descargar).
@@ -505,20 +506,13 @@ const live =
   file.launch?.redirectMobile === false || showWaitlist ? { ios: false, android: false } : await storesLive();
 if (!live.ios) warnings.push('App Store sin la app publicada: el iPhone ve la web (sin redirección)');
 if (!live.android) warnings.push('Google Play sin la app publicada: Android ve la web (sin redirección)');
-const BOTS =
-  'bot|crawl|spider|slurp|scrape|fetcher|headless|lighthouse|preview|google-|googleother|mediapartners|adsbot|' +
-  'facebookexternalhit|meta-external|gptbot|chatgpt|oai-search|claude|anthropic|perplexity|bytespider|' +
-  'amazonbot|applebot|petalbot|yandex|baidu|duckduck|bing|semrush|ahrefs|whatsapp|' +
-  'embedly|cohere|diffbot|youbot|mistral|timpibot|ccbot|ia_archiver';
-const mobileRedirect = (locale) =>
-  live.ios || live.android
-    ? `<script>(function(){try{var ua=navigator.userAgent||'';if(navigator.webdriver||/${BOTS}/i.test(ua))return;` +
-      `if(/[?&]web(=|&|$)/.test(location.search))return;var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;` +
-      `try{if(sessionStorage.getItem('pgWeb'))return;sessionStorage.setItem('pgWeb','1')}catch(e){}` +
-      `var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);` +
-      `var t=ios?${JSON.stringify(live.ios ? config.appStoreUrl : '')}:/Android/.test(ua)?${JSON.stringify(live.android ? playUrlFor(locale) : '')}:'';` +
-      `if(t)location.replace(t)}catch(e){}})();</script>`
-    : '';
+// «/» además manda a cada persona a la portada de su idioma (redirect.mjs); las demás portadas, sólo a la tienda.
+const appStoreLive = live.ios ? config.appStoreUrl : '';
+const playLiveFor = (locale) => (live.android ? playUrlFor(locale) : '');
+const homeRedirect = (locale) =>
+  locale === ES
+    ? rootRedirect({ locales: LOCALES, appStore: appStoreLive, playFor: playLiveFor })
+    : storeRedirect({ appStore: appStoreLive, play: playLiveFor(locale) });
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -530,7 +524,7 @@ for (const page of PAGES) {
   const file = join(out, page.out ?? page.file);
   mkdirSync(dirname(file), { recursive: true });
   let html = render(page);
-  const redirect = page.key === 'home' ? mobileRedirect(page.locale ?? ES) : '';
+  const redirect = page.key === 'home' ? homeRedirect(page.locale ?? ES) : '';
   if (redirect) html = html.replace('<head>', `<head>\n    ${redirect}`);
   writeFileSync(file, html);
 }
