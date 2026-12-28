@@ -371,6 +371,7 @@ export class Battle {
         rating: s.info.rating,
         gamesPlayed: s.info.gamesPlayed,
         country: s.info.country ?? null,
+        level: s.info.level ?? null,
       })),
       serverNow: this.clock.now(),
       readyDeadline: this.readyDeadline,

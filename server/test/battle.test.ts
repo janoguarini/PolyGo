@@ -44,6 +44,35 @@ async function startPlaying(s: ReturnType<typeof setup>) {
   s.clock.advance(WORD_RUSH.countdownMs);
 }
 
+test('el nivel de XP viaja al rival; sin XP va null (no se inventa un nivel 1)', () => {
+  const sent: unknown[] = [];
+  const battle = new Battle(
+    'b-level',
+    'ranked',
+    'en',
+    [{ ...player('alice'), level: 23 }, player('bob')],
+    QUESTIONS,
+    new ManualClock(),
+    {
+      send: (userId, event, ...args) => {
+        if (userId === 'bob' && event === 'match:found') sent.push(args[0]);
+      },
+      onStart: () => Promise.resolve(),
+      onFinish: () => {},
+      onCancel: () => {},
+    },
+  );
+  battle.begin();
+  const found = sent[0] as { players: { username: string; level: number | null }[] };
+  assert.deepEqual(
+    found.players.map((p) => [p.username, p.level]),
+    [
+      ['alice', 23],
+      ['bob', null],
+    ],
+  );
+});
+
 test('anuncia la partida a ambos con fecha límite para confirmar', () => {
   const s = setup();
   s.battle.begin();

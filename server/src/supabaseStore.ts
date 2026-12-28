@@ -162,6 +162,17 @@ export function createSupabaseStore(
         else if (settings?.show_region !== false) country = profile.region;
       }
 
+      // Nivel global de XP, para el rombo que ve el rival. Si falla, se juega sin él: nunca impide
+      // entrar a la cola.
+      let level: number | null = null;
+      const { data: xp, error: xpError } = await db
+        .from('player_xp')
+        .select('level, initialized')
+        .eq('user_id', userId)
+        .maybeSingle();
+      if (xpError) logger.warn('player_level_unavailable', { userId, err: xpError.message });
+      else if (xp?.initialized) level = xp.level;
+
       const { data: rating, error: ratingError } = await db
         .from('player_ratings')
         .select('rating, games_played, wins')
@@ -220,6 +231,7 @@ export function createSupabaseStore(
         avatarPath: profile.avatar_path,
         frameId: profile.frame_id,
         country,
+        level,
         languageCode: language,
         rating: rating?.rating ?? RATING_CONFIG.initialRating,
         gamesPlayed: rating?.games_played ?? 0,

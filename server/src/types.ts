@@ -13,6 +13,8 @@ export interface PlayerInfo {
   isBot?: boolean;
   /** País que ve el rival (null si no lo eligió o lo oculta). */
   country?: string | null;
+  /** Nivel global de XP que ve el rival (null sin XP; los bots no tienen). */
+  level?: number | null;
   languageCode: string;
   rating: number;
   gamesPlayed: number;
