@@ -2,7 +2,15 @@ import { getStrings } from '@/i18n';
 import { coachMomentsStrings } from '@/i18n/screens/coachMoments';
 
 import type { CoachHomeOn } from '../api';
-import { learnCardReady, MAX_IGNORED, noticeAllowed, noticeApplies, wordReason } from '../moments';
+import {
+  cardHidden,
+  closeCard,
+  learnCardReady,
+  MAX_IGNORED,
+  noticeAllowed,
+  noticeApplies,
+  wordReason,
+} from '../moments';
 
 const home = (over: { to_train?: number; done?: boolean; week?: number; status?: string } = {}) =>
   ({
@@ -20,6 +28,33 @@ describe('tarjeta en Aprender', () => {
     expect(learnCardReady(home({ to_train: 3 }), 1)).toBe(true);
     expect(learnCardReady(home({ done: true }), 1)).toBe(true);
     expect(learnCardReady({ ...home(), plan: null }, 9)).toBe(false);
+  });
+
+  it('sólo si hoy hay algo para hacer', () => {
+    expect(learnCardReady(home({ to_train: 9, status: 'done' }), 9)).toBe(false);
+    expect(learnCardReady(home({ to_train: 9, status: 'locked' }), 9)).toBe(false);
+  });
+
+  it('cerrada: vuelve al día siguiente', () => {
+    const never = { day: null, paused: false };
+    expect(cardHidden(never, '2026-12-29')).toBe(false);
+    const once = closeCard(never, '2026-12-29');
+    expect(once.paused).toBe(false);
+    expect(cardHidden(once, '2026-12-29')).toBe(true);
+    expect(cardHidden(once, '2026-12-30')).toBe(false);
+  });
+
+  it('cerrada dos días seguidos (también de un año al otro): 7 días sin verla', () => {
+    const twice = closeCard({ day: '2026-12-31', paused: false }, '2027-01-01');
+    expect(twice.paused).toBe(true);
+    expect(cardHidden(twice, '2027-01-08')).toBe(true);
+    expect(cardHidden(twice, '2027-01-09')).toBe(false);
+    // Al volver, la cuenta empieza de nuevo.
+    expect(closeCard(twice, '2027-01-09').paused).toBe(false);
+  });
+
+  it('con un día en el medio no se pausa', () => {
+    expect(closeCard({ day: '2026-12-27', paused: false }, '2026-12-29').paused).toBe(false);
   });
 });
 

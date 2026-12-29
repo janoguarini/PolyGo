@@ -1,0 +1,55 @@
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+
+import { useAuth } from '@/features/auth/AuthProvider';
+import { localDateString } from '@/features/learning/api';
+
+import { useCoachOn } from './api';
+import {
+  cardHidden,
+  closeCard,
+  learnCardReady,
+  loadCard,
+  saveCard,
+  type CardClosed,
+} from './moments';
+import { simulating } from './simulate';
+
+const cardKey = (userId: string | undefined) => ['coach', 'learn-card', userId] as const;
+
+function useCardClosed() {
+  const userId = useAuth().session?.user.id;
+  const { data } = useQuery({
+    queryKey: cardKey(userId),
+    queryFn: () => loadCard(userId!),
+    enabled: Boolean(userId),
+    staleTime: Infinity,
+    // Se lee del teléfono: también sin conexión.
+    networkMode: 'always',
+  });
+  return { userId, closed: data };
+}
+
+/** La tarjeta de Aprender. `close` devuelve si con esta vez queda en pausa. */
+export function useLearnCard(lessonsDone: number) {
+  const qc = useQueryClient();
+  const home = useCoachOn();
+  const { userId, closed } = useCardClosed();
+  const visible = Boolean(
+    home && closed && learnCardReady(home, lessonsDone) && !cardHidden(closed, localDateString()),
+  );
+  const close = () => {
+    const next = closeCard(closed!, localDateString());
+    qc.setQueryData<CardClosed>(cardKey(userId), next);
+    // Con un estado simulado se cierra en pantalla y no se guarda nada.
+    if (userId && !simulating()) void saveCard(userId, next);
+    return next.paused;
+  };
+  return { visible, close };
+}
+
+/** Punto en la pestaña Coach: cerró la tarjeta y el día sigue sin hacer. */
+export function useCoachDot(): boolean {
+  const home = useCoachOn();
+  const { closed } = useCardClosed();
+  return Boolean(home?.today.status === 'ready' && closed && cardHidden(closed, localDateString()));
+}

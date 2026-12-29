@@ -10,6 +10,7 @@ import { requireSupabase } from '@/lib/supabase';
 import { plusHref } from '@/features/plus/plusLink';
 import { setTrialSimulation } from '@/features/plus/simulateTrial';
 
+import { ageMoments } from './moments';
 import { setSimulation, type Simulation } from './simulate';
 
 const SIMULATIONS: { label: string; sim: Simulation }[] = [
@@ -44,6 +45,8 @@ export function CoachDevPanel() {
         headers: { authorization: `Bearer ${data.session?.access_token}` },
       });
       if (!res.ok) throw new Error(String(res.status));
+      // Lo que se recuerda en el teléfono también es un día más viejo.
+      if (data.session) await ageMoments(data.session.user.id);
       await qc.invalidateQueries();
     },
   });

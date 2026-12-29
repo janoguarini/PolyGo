@@ -20,8 +20,7 @@ export const coachMomentsStrings = defineStrings({
     notNow: 'Ahora no',
     fixError: 'No pudimos abrirla. Revisa tu conexión.',
     learnTitle: (min: number) => `Hoy con tu Coach, ${min} min`,
-    learnDone: 'Listo por hoy',
-    learnLocked: 'Tu plan te espera donde quedó',
+    learnClose: 'Cerrar el aviso de tu Coach',
     lessonTitle: (n: number) =>
       n === 1 ? 'Ya tienes 1 error para entrenar' : `Ya tienes ${n} errores para entrenar`,
     lessonBody: 'Tu Coach te armó un plan de la semana con ellos.',
@@ -60,8 +59,7 @@ export const coachMomentsStrings = defineStrings({
     notNow: 'Not now',
     fixError: 'We couldn’t open it. Check your connection.',
     learnTitle: (min: number) => `Today with your Coach, ${min} min`,
-    learnDone: 'Done for today',
-    learnLocked: 'Your plan is waiting where you left it',
+    learnClose: 'Close your Coach reminder',
     lessonTitle: (n: number) =>
       n === 1 ? 'You have 1 mistake to train' : `You have ${n} mistakes to train`,
     lessonBody: 'Your Coach built you a week’s plan with them.',
@@ -100,8 +98,7 @@ export const coachMomentsStrings = defineStrings({
     notNow: 'Agora não',
     fixError: 'Não conseguimos abrir. Verifique sua conexão.',
     learnTitle: (min: number) => `Hoje com seu Coach, ${min} min`,
-    learnDone: 'Pronto por hoje',
-    learnLocked: 'Seu plano espera você onde parou',
+    learnClose: 'Fechar o aviso do seu Coach',
     lessonTitle: (n: number) =>
       n === 1 ? 'Você já tem 1 erro para treinar' : `Você já tem ${n} erros para treinar`,
     lessonBody: 'Seu Coach montou um plano da semana com eles.',
@@ -140,8 +137,7 @@ export const coachMomentsStrings = defineStrings({
     notNow: 'Non ora',
     fixError: 'Non siamo riusciti ad aprirla. Controlla la connessione.',
     learnTitle: (min: number) => `Oggi con il tuo Coach, ${min} min`,
-    learnDone: 'Fatto per oggi',
-    learnLocked: 'Il tuo piano ti aspetta dove l’hai lasciato',
+    learnClose: 'Chiudi l’avviso del tuo Coach',
     lessonTitle: (n: number) =>
       n === 1 ? 'Hai già 1 errore da allenare' : `Hai già ${n} errori da allenare`,
     lessonBody: 'Il tuo Coach ti ha preparato un piano della settimana.',
@@ -180,8 +176,7 @@ export const coachMomentsStrings = defineStrings({
     notNow: 'Pas maintenant',
     fixError: 'Impossible de l’ouvrir. Vérifie ta connexion.',
     learnTitle: (min: number) => `Aujourd’hui avec ton Coach, ${min} min`,
-    learnDone: 'C’est fait pour aujourd’hui',
-    learnLocked: 'Ton plan t’attend là où tu l’as laissé',
+    learnClose: 'Fermer le rappel de ton Coach',
     lessonTitle: (n: number) =>
       n === 1 ? 'Tu as déjà 1 erreur à travailler' : `Tu as déjà ${n} erreurs à travailler`,
     lessonBody: 'Ton Coach t’a préparé un plan de la semaine avec elles.',

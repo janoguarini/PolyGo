@@ -283,10 +283,7 @@ export default function HomeScreen() {
         </Pressable>
       ) : null}
       {/* Fija arriba del camino: la pantalla abre centrada en tu lección y, si scrolleara, no se vería. */}
-      <LearnCoachCard
-        lessonsDone={summary.data?.lessons_completed ?? 0}
-        slim={atRisk || outOfEnergy || claimable || Boolean(streakRepair.data)}
-      />
+      <LearnCoachCard lessonsDone={summary.data?.lessons_completed ?? 0} />
     </View>
   );
 

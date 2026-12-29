@@ -645,8 +645,6 @@ export const ORDER_VARIANTS: Record<string, Readonly<Record<string, readonly str
       'A gente vai amanhã ao cinema.',
     ],
     'Cabe ressaltar que o prazo terminou.': ['Cabe ressaltar que terminou o prazo.'],
-    'Com licença, o ponto de ônibus fica longe?': ['O ponto de ônibus fica longe com licença?'],
-    'Com licença, onde fica a escola?': ['Onde fica a escola com licença?'],
     'De manhã eu acordo e tomo café da manhã.': [
       'Eu acordo e tomo café da manhã de manhã.',
       'Eu acordo de manhã e tomo café da manhã.',
@@ -908,7 +906,7 @@ export const ORDER_VARIANTS: Record<string, Readonly<Record<string, readonly str
       'Wir sind am Meer zwei Wochen geblieben.',
       'Am Meer sind wir zwei Wochen geblieben.',
     ],
-    'Wir sprechen auch Deutsch.': ['Deutsch sprechen wir auch.', 'Auch wir sprechen Deutsch.'],
+    'Wir sprechen auch Deutsch.': ['Deutsch sprechen wir auch.'],
     'Wir treffen uns hinter dem Kino.': ['Hinter dem Kino treffen wir uns.'],
     'Wir wandern am Samstag gemeinsam zum See.': [
       'Am Samstag wandern wir gemeinsam zum See.',

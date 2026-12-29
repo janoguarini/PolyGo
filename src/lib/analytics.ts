@@ -98,6 +98,7 @@ export type AnalyticsEvent =
   | 'ranked_fix_completed'
   | 'coach_card_shown'
   | 'coach_card_tapped'
+  | 'coach_card_closed'
   | 'word_card_played'
   | 'widget_guide_opened'
   | 'widget_link_opened'

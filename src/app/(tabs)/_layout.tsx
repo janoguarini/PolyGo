@@ -5,6 +5,7 @@ import { Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { colors, useTheme } from '@/design-system';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useCoachOn } from '@/features/coach/plan/api';
+import { useCoachDot } from '@/features/coach/plan/learnCard';
 import { useFriends } from '@/features/friends/api';
 import { BattleInviteBanner } from '@/features/friends/components/BattleInviteBanner';
 import { useBattleInvitePush } from '@/features/friends/push';
@@ -49,6 +50,8 @@ export default function TabsLayout() {
   // Tutorial (partida de prueba) para cuentas recién creadas.
   const userId = useAuth().session?.user.id;
   const coachOn = useCoachOn() !== null;
+  // Cerró la tarjeta de Aprender y le falta el día: queda un punto en la pestaña.
+  const coachDot = useCoachDot();
   // La voz sintetizada habla en el idioma que estudiás.
   const me = useMyProfile();
   useSpeechLanguage(me.data?.profile.target_language);
@@ -125,9 +128,13 @@ export default function TabsLayout() {
           options={{
             // Mismo lugar y misma ruta: con el Coach nuevo encendido sólo cambia el nombre.
             title: coachOn ? t.coach : t.review,
+            tabBarAccessibilityLabel: coachDot ? t.coachPending : undefined,
             tabBarIcon: ({ color, size }) =>
               coachOn ? (
-                <Sparkles color={color} size={size} />
+                <View>
+                  <Sparkles color={color} size={size} />
+                  {coachDot ? <View testID="coach-dot" style={styles.dot} /> : null}
+                </View>
               ) : (
                 <Dumbbell color={color} size={size} />
               ),
@@ -169,4 +176,13 @@ const NO_INVITES: PresenceInvites = { battle: [], party: [] };
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  dot: {
+    position: 'absolute',
+    top: -2,
+    right: -4,
+    width: 9,
+    height: 9,
+    borderRadius: 5,
+    backgroundColor: colors.gold,
+  },
 });
