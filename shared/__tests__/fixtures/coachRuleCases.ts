@@ -545,7 +545,7 @@ export const RULE_CASES: RuleCaseRow[] = [
     'zh<es',
     'zh.tone',
     'mǎ → mā',
-    'El tono cambia la palabra: «mā» es «mamá» y «mǎ» es «caballo».',
+    'El tono de «mǎ» baja y sube.',
     'mǎ → nǎ',
   ),
   row(

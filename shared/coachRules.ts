@@ -21,6 +21,7 @@ import { falseFriendOf as esFalseFriend } from './errorPatternsEsEn';
 import { FR_FALSE_FRIENDS } from './errorPatternsFrEs';
 import { IT_FALSE_FRIENDS } from './errorPatternsItEs';
 import { PT_GENDER_ES, falseFriendOf as ptFalseFriend } from './errorPatternsPtEs';
+import { toneless, toneOf, zhUnits } from './pinyinSyllables';
 
 /** Más largo que esto no es una línea. */
 export const RULE_MAX = 84;
@@ -727,6 +728,14 @@ const ZH_MEASURE: Record<string, { word: string; measure: string; means: string 
 };
 const ZH_LEAK: Record<string, string> = { y: '和', pero: '但是', muy: '很' };
 
+/** Cómo suena cada tono (1 a 4). El neutro no lleva marca: no se explica. */
+const ZH_TONES: Record<number, string> = {
+  1: 'es alto y parejo',
+  2: 'sube',
+  3: 'baja y sube',
+  4: 'cae',
+};
+
 const chineseRules: Record<string, Rule> = {
   'zh.measure_word': ({ tag: { expected: e }, expected }) => {
     const i = expected.findIndex((w, k) => ZH_MEASURE[expected[k + 1] ?? '']?.measure === w);
@@ -754,10 +763,17 @@ const chineseRules: Record<string, Rule> = {
       ? `${expected[i]} va antes del verbo: «${expected.slice(Math.max(0, i - 1), i + 2).join('')}».`
       : null;
   },
-  'zh.tone': ({ tag: { given: g, expected: e } }) =>
-    /[a-zǖǘǚǜüāáǎàēéěèīíǐìōóǒòūúǔù]/i.test(`${g}${e}`)
-      ? 'El tono cambia la palabra: «mā» es «mamá» y «mǎ» es «caballo».'
-      : null,
+  'zh.tone': ({ tag: { given: g, expected: e } }) => {
+    // La primera sílaba que cambió de tono: el de esa sílaba, no un ejemplo cualquiera.
+    const [a, b] = [g, e].map((x) => x.toLowerCase().split(' ').flatMap(zhUnits)) as [
+      string[],
+      string[],
+    ];
+    if (a.length !== b.length) return null;
+    const syllable = b.find((x, i) => x !== a[i] && toneless(x) === toneless(a[i]!));
+    const tone = syllable ? ZH_TONES[toneOf(syllable)] : null;
+    return tone ? `El tono de «${syllable}» ${tone}.` : null;
+  },
   'zh.spanish_leak': ({ tag }) =>
     ZH_LEAK[tag.given] === tag.expected ? isSpanish(tag.given, tag.expected, 'chino') : null,
 };

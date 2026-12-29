@@ -236,3 +236,33 @@ describe('la marca', () => {
     expect(answerText({ kind: 'tokens', value: ['a', 'b'] })).toBe('a b');
   });
 });
+
+describe('los tonos del chino', () => {
+  it.each([
+    ['mā → mǎ', 'El tono de «mā» es alto y parejo.'],
+    ['chá → chā', 'El tono de «chá» sube.'],
+    ['nǐ hǎo → nǐ háo', 'El tono de «hǎo» baja y sube.'],
+    ['shì → shǐ', 'El tono de «shì» cae.'],
+  ])('%s', (short, text) => {
+    // Eligiendo: al escribir, el corrector ya da por buenos algunos tonos.
+    const [answer, value] = short.split(' → ') as [string, string];
+    const e = {
+      ...base,
+      type: 'listen_choice',
+      payload: { type: 'listen_choice', audioText: answer, options: [answer, value] },
+      answer,
+    } as unknown as Exercise;
+    expect(
+      whyWrong({
+        exercise: e,
+        answer: { kind: 'option', value },
+        fromLesson: false,
+        course: { target: 'zh', source: 'es' },
+        gloss: NO_GLOSS,
+      }).text,
+    ).toBe(text);
+  });
+  it('el neutro no se explica', () => {
+    expect(why('zh<es', 'ma → mā').text).toBeNull();
+  });
+});
