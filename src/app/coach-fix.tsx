@@ -22,7 +22,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { coachFinishInput, finishCoachSession } from '@/features/coach/coachFinish';
 import { useCoachHome } from '@/features/coach/plan/api';
 import { usePlanCopy } from '@/features/coach/plan/copy';
-import { NewPhrase } from '@/features/coach/plan/DayFinal';
+import { NewPhrase } from '@/features/coach/plan/BeforeNow';
 import { useOnceCheer } from '@/features/coach/plan/useOnceCheer';
 import { trackCoach } from '@/features/coach/plan/events';
 import { useBattleFix, useMarkFixed, type BattleFix } from '@/features/coach/plan/fix';

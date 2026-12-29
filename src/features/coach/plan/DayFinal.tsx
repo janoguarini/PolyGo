@@ -24,37 +24,15 @@ import { coachGameStrings } from '@/i18n/screens/coachGame';
 import { playCorrectRising, playSound } from '@/lib/sounds';
 import { useScreenReader } from '@/lib/useScreenReader';
 
+import { BeforeNow } from './BeforeNow';
 import { usePlanCopy, type PlanCopy } from './copy';
 import { useSeen } from './events';
 import { Piles } from './Piles';
 import { PlusOffer } from './PlusOffer';
-import { daysBetween, newParts, type DayPhrase, type DayResult } from './result';
+import { daysBetween, type DayPhrase, type DayResult } from './result';
 import { Says } from './Says';
-import { Shatter } from './Shatter';
 import { ShareDay } from './ShareDay';
 import { finalLine } from './voice';
-
-/** La frase, con lo que antes faltaba en verde. */
-export function NewPhrase({ phrase }: { phrase: Pick<DayPhrase, 'given' | 'text' | 'meaning'> }) {
-  const styles = useStyles();
-  // De una palabra, `given` es la traducción que eligió: no hay nada que comparar.
-  const parts = newParts(phrase.meaning ? null : phrase.given, phrase.text);
-  return (
-    <Text style={styles.phrase} color="textStrong" align="center" accessibilityLabel={phrase.text}>
-      {parts.map((p, i) => (
-        <Text key={i} style={[styles.phrase, p.isNew && styles.isNew]} color="textStrong">
-          {p.text}
-        </Text>
-      ))}
-      {phrase.meaning ? (
-        <Text style={styles.phrase} color="text">
-          {' = '}
-          <Text style={[styles.phrase, styles.isNew]}>{phrase.meaning}</Text>
-        </Text>
-      ) : null}
-    </Text>
-  );
-}
 
 const missedLine = (t: PlanCopy, p: DayPhrase) =>
   p.item.origin === 'ranked'
@@ -66,16 +44,16 @@ const missedLine = (t: PlanCopy, p: DayPhrase) =>
 /** Con el servidor confirmado se muestra lo ganado; sin conexión, que se suma después. */
 export type SaveState = 'saving' | 'saved' | 'later' | 'rejected';
 
-/** Cuántos errores se rompen a la vista. El número los cuenta a todos. */
-const MAX_BREAKS = Platform.OS === 'android' ? 3 : 4;
-/** Lo que tarda cada uno: se lee, se parte y cae. */
-const BREAK_MS = 860;
+/** Cuántos errores pasan a la vista. El número los cuenta a todos. */
+const MAX_SHOWN = 4;
+/** Lo que se ve cada uno, con su correcta al lado. */
+const EACH_MS = 1100;
 const REVEAL_MS = 380;
-/** Después de romperlos: el resultado y la barra, los premios, el Coach y mañana. */
+/** Después: el resultado y la barra, los premios, el Coach y mañana. */
 const REVEALS = 3;
 
 /**
- * El final del día, en una pantalla: sus errores se rompen uno por uno, el número sube, la barra se llena y
+ * El final del día, en una pantalla: sus errores pasan uno por uno con la correcta, el número sube, la barra se llena y
  * aparece el resto. Tocar salta al final. El día ya está guardado: nada de esto hace falta para no perderlo.
  */
 export function DayFinal({
@@ -123,36 +101,33 @@ export function DayFinal({
   const clean = result.total === 0;
   // Si algo quedó Superado, ese es el centro. Si no, lo que hoy salió. Si nada salió, no se inventa.
   const own = beaten ? result.mastered : result.got;
-  const hero = own[0] ?? null;
-  // El del centro se rompe último y su frase queda.
-  const breaks = own
+  // El del centro pasa último y queda, con sus dos líneas.
+  const pairs = own
     .filter((p) => p.given)
-    .slice(0, MAX_BREAKS)
+    .slice(0, MAX_SHOWN)
     .reverse();
-  const end = breaks.length + REVEALS;
+  const hero = pairs.at(-1) ?? own[0] ?? null;
+  const end = pairs.length + REVEALS;
   const [step, setStep] = useState(0);
   const at = calm ? end : step;
   const total = beaten ? result.masteredNow : own.length;
-  const shown = total - Math.max(0, breaks.length - at);
+  const shown = total - Math.max(0, pairs.length - 1 - at);
+  const pair = pairs[Math.min(at, pairs.length - 1)] ?? hero;
   const label = beaten ? t.total : f.got(total);
 
   useEffect(() => {
     if (at >= end) return;
-    const breaking = at < breaks.length;
-    const timer = setTimeout(
-      () => {
-        setStep(at + 1);
-        if (!breaking) return;
-        playCorrectRising(at + 1);
-        if (Platform.OS !== 'web') void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-      },
-      breaking ? BREAK_MS : REVEAL_MS,
-    );
+    const passing = at < pairs.length;
+    if (passing) {
+      playCorrectRising(at + 1);
+      if (Platform.OS !== 'web') void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    }
+    const timer = setTimeout(() => setStep(at + 1), passing ? EACH_MS : REVEAL_MS);
     return () => clearTimeout(timer);
-  }, [at, end, breaks.length]);
+  }, [at, end, pairs.length]);
 
   // El sonido de cierre, una vez, cuando ya está el resultado.
-  const landed = at >= breaks.length;
+  const landed = at >= pairs.length;
   useEffect(() => {
     if (landed) playSound('complete');
   }, [landed]);
@@ -163,7 +138,9 @@ export function DayFinal({
     if (!reader || said.current) return;
     said.current = true;
     AccessibilityInfo.announceForAccessibility(
-      hero ? `${total} ${label}. ${hero.text}` : `${title}. ${practiced ?? ''}`,
+      hero
+        ? `${total} ${label}. ${hero.text}${hero.meaning ? ` = ${hero.meaning}` : ''}`
+        : `${title}. ${practiced ?? ''}`,
     );
   }, [reader, hero, total, label, title, practiced]);
 
@@ -174,7 +151,7 @@ export function DayFinal({
 
   const says = clean ? null : finalLine(voice, result, tomorrow !== null && !offer);
   const chest = 7 - planDay;
-  const after = (n: number) => at >= breaks.length + n;
+  const after = (n: number) => at >= pairs.length + n;
 
   return (
     <Screen
@@ -211,36 +188,19 @@ export function DayFinal({
                   {label}
                 </Text>
               </View>
-              <View style={styles.zone}>
-                {at < breaks.length ? (
-                  <Shatter key={at} text={breaks[at]!.given!} />
-                ) : (
-                  <Animated.View entering={calm ? undefined : calmEnter()} style={styles.now}>
-                    {hero.given ? (
-                      <Text
-                        style={styles.struck}
-                        align="center"
-                        accessibilityLabel={beforeOf(t, hero)}
-                      >
-                        {hero.given}
-                      </Text>
-                    ) : null}
-                    <NewPhrase phrase={hero} />
-                    {beaten ? (
-                      <Text variant="caption" color="text" align="center">
-                        {[
-                          missedLine(t, hero),
-                          ...(hero.item.last_ok_on
-                            ? [t.storyThen(daysBetween(hero.item.last_ok_on, today))]
-                            : []),
-                          t.storyToday,
-                        ].join('. ')}
-                        .
-                      </Text>
-                    ) : null}
-                  </Animated.View>
-                )}
-              </View>
+              <BeforeNow key={pair!.item.key} phrase={pair!} />
+              {beaten && landed ? (
+                <Text variant="caption" color="text" align="center">
+                  {[
+                    missedLine(t, hero),
+                    ...(hero.item.last_ok_on
+                      ? [t.storyThen(daysBetween(hero.item.last_ok_on, today))]
+                      : []),
+                    t.storyToday,
+                  ].join('. ')}
+                  .
+                </Text>
+              ) : null}
             </>
           ) : (
             <View style={styles.now}>
@@ -316,9 +276,6 @@ export function DayFinal({
   );
 }
 
-const beforeOf = (t: PlanCopy, p: DayPhrase) =>
-  p.meaning ? t.beforeWord(p.given!) : t.before(p.given!);
-
 /** Ocupa su lugar desde el principio: al aparecer, nada de lo de arriba se mueve. */
 function Reveal({ on, calm, children }: { on: boolean; calm: boolean; children: ReactNode }) {
   const styles = useStyles();
@@ -369,11 +326,8 @@ const useStyles = themedStyles(() =>
       color: colors.gold,
       fontVariant: ['tabular-nums'],
     },
-    zone: { minHeight: 76, justifyContent: 'center' },
     now: { alignItems: 'center', gap: spacing.xs },
-    phrase: { fontSize: 22, lineHeight: 30, fontWeight: '800' },
     isNew: { color: colors.success },
-    struck: { color: colors.danger, textDecorationLine: 'line-through', fontWeight: '700' },
     reveal: { gap: spacing.md },
     hidden: { opacity: 0 },
     next: {

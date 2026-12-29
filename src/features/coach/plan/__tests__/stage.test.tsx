@@ -191,16 +191,23 @@ it('a las 5 seguidas festeja una vez por sesión, y el tono sube con cada una', 
   expect(jest.mocked(playSound).mock.calls.filter(([n]) => n === 'correct')).toEqual([]);
 });
 
-it('con «reducir movimiento» no hay festejo a pantalla completa, y el error queda tachado', async () => {
+it('con «reducir movimiento» no hay festejo a pantalla completa, y el error queda junto a la correcta', async () => {
   jest.spyOn(Reanimated, 'useReducedMotion').mockReturnValue(true);
   const items = Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`e${i}`, mine]));
   await render(<Player s={session(items)} />);
   for (let i = 0; i < 6; i++) {
     await answer('hola');
     expect(screen.queryByText('¡5 seguidas!')).toBeNull();
-    expect(screen.getByText('chau')).toBeTruthy();
+    expect(screen.getByLabelText(`Antes: chau. Ahora: palabra e${i} = hola`)).toBeTruthy();
     await next();
   }
+});
+
+it('al fallar: lo que puso y la correcta, sin «Antes»', async () => {
+  await render(<Player s={session({ a: mine })} />);
+  await answer('sí');
+  expect(screen.getByLabelText('Tu respuesta: sí. La correcta: palabra a = hola')).toBeTruthy();
+  expect(screen.queryByText('Antes')).toBeNull();
 });
 
 const blank = (sentence: string, answerIs: string, other: string) => {

@@ -48,7 +48,8 @@ export interface DayResult {
 const isWord = (e: Exercise) => e.type === 'translation_choice' || e.type === 'listen_choice';
 
 export function phraseOf(exercise: Exercise, item: SessionItem): DayPhrase {
-  const word = isWord(exercise);
+  // Escuchar y elegir la misma palabra escrita no habla de significado.
+  const word = isWord(exercise) && plain(targetText(exercise)) !== plain(exercise.answer);
   return {
     text: word ? targetText(exercise) : (item.expected ?? exercise.answer),
     meaning: word ? exercise.answer : null,

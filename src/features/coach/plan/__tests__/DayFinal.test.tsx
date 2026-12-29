@@ -65,24 +65,30 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-it('sus errores se rompen uno por uno y el número sube', async () => {
+const ONE = 'Antes: I have a car red. Ahora: I have a red car';
+const TWO = 'Antes: He is doctor. Ahora: He is a doctor';
+
+it('sus errores pasan uno por uno, cada uno con la correcta desde el primer cuadro, y el número sube', async () => {
   moving();
   await show();
-  expect(screen.getByText('0')).toBeTruthy();
-  expect(screen.queryByLabelText('He is a doctor')).toBeNull();
-  await act(async () => jest.advanceTimersByTime(900));
   expect(screen.getByText('1')).toBeTruthy();
-  await act(async () => jest.advanceTimersByTime(900));
-  // Queda la frase, con el error tachado al lado.
-  expect(screen.getByLabelText('I have a red car')).toBeTruthy();
-  expect(screen.getByText('I have a car red')).toBeTruthy();
+  const seen = new Set<string>();
+  for (let ms = 0; ms <= 4000; ms += 50) {
+    // Nunca uno sin la otra, ni dos a la vez.
+    const now = [ONE, TWO].filter((l) => screen.queryByLabelText(l));
+    expect(now).toHaveLength(1);
+    seen.add(now[0]!);
+    await act(async () => jest.advanceTimersByTime(50));
+  }
+  expect([...seen]).toEqual([TWO, ONE]);
+  expect(screen.getByText('2')).toBeTruthy();
 });
 
 it('tocar salta al final', async () => {
   moving();
   await show();
   await fireEvent.press(screen.getByTestId('final-skip'));
-  expect(screen.getByLabelText('I have a red car')).toBeTruthy();
+  expect(screen.getByLabelText(ONE)).toBeTruthy();
   expect(screen.getByText('Mañana: «am» o «are»')).toBeTruthy();
   expect(screen.getByText('Faltan 6 días para tu cofre')).toBeTruthy();
   expect(screen.getByText('Compartir mi día')).toBeTruthy();
@@ -90,7 +96,7 @@ it('tocar salta al final', async () => {
 
 it('con «reducir movimiento» se ve el resultado desde el principio', async () => {
   await show();
-  expect(screen.getByLabelText('I have a red car')).toBeTruthy();
+  expect(screen.getByLabelText(ONE)).toBeTruthy();
   expect(screen.getByText('5 días de racha')).toBeTruthy();
   expect(screen.getByText('Mañana empezamos por algo que hoy se te escapó.')).toBeTruthy();
 });
@@ -101,8 +107,8 @@ it('lo Superado es el centro, con el total', async () => {
     masteredNow: 17,
   });
   expect(screen.getByText('17')).toBeTruthy();
-  expect(screen.getByLabelText('He is a doctor')).toBeTruthy();
-  expect(screen.queryByLabelText('I have a red car')).toBeNull();
+  expect(screen.getByLabelText(TWO)).toBeTruthy();
+  expect(screen.queryByLabelText(ONE)).toBeNull();
   expect(screen.getByText(/Te salió ayer. Te salió otra vez hoy/)).toBeTruthy();
 });
 

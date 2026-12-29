@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { countsAfter, masters, revengeOf } from '@shared/coachPlan';
 import type { PlanSession } from '@shared/coachPlanService';
@@ -13,11 +13,12 @@ import { useStrings } from '@/i18n';
 import { coachGameStrings } from '@/i18n/screens/coachGame';
 import { useScreenReader } from '@/lib/useScreenReader';
 
+import { BeforeNow } from './BeforeNow';
+import { phraseOf } from './result';
 import { RevengeIntro } from './RevengeIntro';
 import { useRivalAvatars } from './rivals';
-import { Shatter, SHATTER_HOLD_MS } from './Shatter';
 import { useGloss } from './useGloss';
-import { sentenceMarks, WhyNote } from './Why';
+import { WhyNote } from './Why';
 
 /** Cómo salió cada ejercicio la primera vez. */
 export function firstTries(attempts: readonly Attempt[]): Map<string, boolean> {
@@ -104,48 +105,36 @@ export function useCoachStage(
         if (revengeWon(session, exercise.id, attempts)) return t.revengeWon;
         return item?.failed_at ? t.yes : undefined;
       },
-      recap: (a, recap) => (
-        <Broken a={a} given={brokenText(session, a.exercise.id)} recap={recap} />
-      ),
-      marks: ({ exercise, verdict, answer }) => sentenceMarks(exercise, verdict, answer),
+      recap: (a, recap) => <Recap a={a} session={session} recap={recap} />,
       note: (a) => <WhyNote a={a} session={session} gloss={gloss} />,
     };
   }, [session, badges, today, t, avatars, reduced, reader, gloss]);
 }
 
-/** Acertó a la primera algo que antes había puesto mal: eso se rompe y aparece lo correcto. */
-function Broken({
-  a,
-  given,
+/** Lo que va en el centro: el error de antes con la correcta de ahora, o lo que puso con la que era. */
+function Recap({
+  a: { exercise, verdict, answer, firstTry },
+  session,
   recap,
 }: {
   a: StageAnswer;
-  given: string | null;
+  session: PlanSession;
   recap: React.ReactNode;
 }) {
-  const styles = useStyles();
-  const t = useStrings(coachGameStrings);
-  const reduced = useReducedMotion();
-  if (!given || !a.verdict.correct || !a.firstTry) return recap;
-  if (reduced) {
-    return (
-      <View style={styles.still}>
-        <Text style={styles.struck} align="center">
-          {given}
-        </Text>
-        {recap}
-      </View>
-    );
-  }
+  if (exercise.payload.type === 'match_pairs') return recap;
+  const { correct, expected } = verdict;
+  const before = correct && firstTry ? brokenText(session, exercise.id) : null;
+  if (correct && !before) return recap;
+  const item = session.items[exercise.id] ?? { key: exercise.id, origin: 'coach' };
+  const phrase = phraseOf(exercise, correct ? item : { ...item, expected });
+  // En «elige la traducción» y en comprensión la respuesta está en su idioma: se escucha la palabra.
+  const speak = exercise.type === 'context_choice' ? undefined : phrase.text;
   return (
-    <View accessibilityLabel={t.was(given)}>
-      <Animated.View entering={FadeIn.delay(SHATTER_HOLD_MS + 160).duration(260)}>
-        {recap}
-      </Animated.View>
-      <View style={styles.over} pointerEvents="none">
-        <Shatter text={given} />
-      </View>
-    </View>
+    <BeforeNow
+      phrase={{ ...phrase, given: correct ? before : answer?.trim() || null }}
+      missed={!correct}
+      speak={speak}
+    />
   );
 }
 
@@ -168,13 +157,6 @@ function PileCounter({ value, label, up }: { value: number; label: string; up: b
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
-    still: { gap: 8 },
-    struck: { color: colors.danger, textDecorationLine: 'line-through', fontWeight: '700' },
-    over: {
-      ...StyleSheet.absoluteFill,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
     counter: { alignItems: 'flex-end', minWidth: 72 },
     value: {
       color: colors.gold,

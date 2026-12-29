@@ -16,7 +16,8 @@ export const coachGameStrings = defineStrings({
     cheer: '¡5 seguidas!',
     yes: '¡Te salió!',
     beaten: '¡Superado!',
-    was: (given: string) => `Antes: «${given}»`,
+    /** Lo que puso y la correcta, siempre juntas. */
+    pair: { before: 'Antes', now: 'Ahora', yours: 'Tu respuesta', right: 'La correcta' },
     round: {
       title: '30 segundos con tus errores de hoy',
       body: 'Toca la correcta. Los últimos 10 segundos valen doble.',
@@ -75,7 +76,8 @@ export const coachGameStrings = defineStrings({
     cheer: '5 in a row!',
     yes: 'You got it!',
     beaten: 'Beaten!',
-    was: (given: string) => `Before: “${given}”`,
+    /** Lo que puso y la correcta, siempre juntas. */
+    pair: { before: 'Before', now: 'Now', yours: 'Your answer', right: 'The right one' },
     round: {
       title: '30 seconds with today’s mistakes',
       body: 'Tap the right one. The last 10 seconds count double.',
@@ -134,7 +136,7 @@ export const coachGameStrings = defineStrings({
     cheer: '5 seguidas!',
     yes: 'Você acertou!',
     beaten: 'Superado!',
-    was: (given: string) => `Antes: «${given}»`,
+    pair: { before: 'Antes', now: 'Agora', yours: 'Sua resposta', right: 'A correta' },
     round: {
       title: '30 segundos com seus erros de hoje',
       body: 'Toque na correta. Os últimos 10 segundos valem o dobro.',
@@ -194,7 +196,7 @@ export const coachGameStrings = defineStrings({
     cheer: '5 di fila!',
     yes: 'Ti è riuscita!',
     beaten: 'Superato!',
-    was: (given: string) => `Prima: «${given}»`,
+    pair: { before: 'Prima', now: 'Ora', yours: 'La tua risposta', right: 'Quella giusta' },
     round: {
       title: '30 secondi con i tuoi errori di oggi',
       body: 'Tocca quella giusta. Gli ultimi 10 secondi valgono doppio.',
@@ -256,7 +258,7 @@ export const coachGameStrings = defineStrings({
     cheer: '5 d’affilée !',
     yes: 'Tu l’as eue !',
     beaten: 'Surmontée !',
-    was: (given: string) => `Avant : « ${given} »`,
+    pair: { before: 'Avant', now: 'Maintenant', yours: 'Ta réponse', right: 'La bonne' },
     round: {
       title: '30 secondes avec tes erreurs du jour',
       body: 'Touche la bonne. Les 10 dernières secondes comptent double.',
