@@ -6,16 +6,12 @@ import { randomUUID } from 'node:crypto';
 
 import { as } from './harness.mjs';
 import { TZ } from './learningHelpers.mjs';
-import { coachWorld, readMigration, readRollback } from './coachHelpers.mjs';
+import { coachWorld, redoFrom, undoTo } from './coachHelpers.mjs';
 
 const FILE = '20270424120000_coach_ranked_hits.sql';
-const w = await coachWorld([
-  '20270420120000_coach_results.sql',
-  '20270421120000_coach_plan.sql',
-  '20270422120000_coach_moments.sql',
-  FILE,
-]);
-const { db, h, mode, learner, home, start, finish, nextDay, used, lesson, battle, S, MANY } = w;
+const w = await coachWorld();
+const { db, h, rpc, mode, learner, home, start, finish, nextDay, used, lesson, battle, S, MANY } =
+  w;
 
 const hit = (user, items, { id = randomUUID(), opponent = 'Lucas', lang = 'en' } = {}) =>
   h
@@ -134,10 +130,12 @@ test('apagado no guarda ni muestra; otro idioma tampoco; nadie ve ni escribe lo 
 
 test('vuelta atrás y otra vez adelante: los estados vuelven a los de antes', async () => {
   const user = await ready();
-  const before = (await home(user)).counts;
+  // Con la base sola: la función nueva ya no está cuando se vuelve atrás.
+  const counts = () => rpc('coach_counts', { p_user: user, p_lang: 'en', p_source: 'es' });
+  const before = await counts();
   await hit(user, [['sentence', 's1']]);
-  await db.exec(readRollback(FILE));
-  assert.deepEqual((await home(user)).counts, before);
-  await db.exec(readMigration(FILE));
-  assert.deepEqual((await home(user)).counts, before);
+  await undoTo(db, FILE);
+  assert.deepEqual(await counts(), before);
+  await redoFrom(db, FILE);
+  assert.deepEqual(await counts(), before);
 });

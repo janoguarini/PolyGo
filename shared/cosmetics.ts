@@ -37,7 +37,9 @@ export type CosmeticSource =
   /** Nivel de idioma completado (shared/cosmeticRewards.ts). */
   | 'course'
   /** Nivel de XP alcanzado (shared/levelRewards.ts). */
-  | 'level';
+  | 'level'
+  /** Semana terminada con el Coach (coach_week_reward, 20270427120000). */
+  | 'coach';
 
 export interface CosmeticItem {
   id: string;
@@ -139,6 +141,7 @@ const ROWS = [
   ['bg_level_45', 'background', 'exclusive', 'Brasa', null, 'level'],
   ['bg_level_65', 'background', 'exclusive', 'Jungla', null, 'level'],
   ['bg_level_85', 'background', 'exclusive', 'Nebulosa', null, 'level'],
+  ['frame_coach_week_1', 'frame', 'exclusive', 'Semana 1', null, 'coach'],
   // ---------- catálogo anterior: retirado, lo conserva quien lo tiene ----------
   ['frame_mint', 'frame', 'common', 'Menta', 150, 'polys', 'retired'],
   ['frame_coral', 'frame', 'common', 'Coral', 150, 'polys', 'retired'],
@@ -206,10 +209,15 @@ export function isHiddenCourseItem(item: Pick<CosmeticItem, 'id' | 'source'>): b
 }
 
 /** Lo que se muestra en Personalizar: lo vigente y, de lo retirado o de un idioma oculto, sólo lo propio. */
-export function visibleCosmetics(kind: CosmeticKind, owned: ReadonlySet<string>): CosmeticItem[] {
-  return COSMETICS.filter(
-    (c) => c.kind === kind && ((!c.retired && !isHiddenCourseItem(c)) || owned.has(c.id)),
-  );
+export function visibleCosmetics(
+  kind: CosmeticKind,
+  owned: ReadonlySet<string>,
+  /** El Coach nuevo está encendido para esta persona: si no, su marco no se podría ganar. */
+  coach = false,
+): CosmeticItem[] {
+  const shown = (c: CosmeticItem) =>
+    !c.retired && !isHiddenCourseItem(c) && (c.source !== 'coach' || coach);
+  return COSMETICS.filter((c) => c.kind === kind && (shown(c) || owned.has(c.id)));
 }
 
 /** Se gana, no se compra: Plus, invitaciones, eventos, rango o temporada. */
@@ -242,6 +250,8 @@ export function cosmeticSourceLabel(source: CosmeticSource): string {
       return 'Recompensa de idioma';
     case 'level':
       return 'Recompensa de nivel';
+    case 'coach':
+      return 'Recompensa del Coach';
   }
 }
 
@@ -298,6 +308,8 @@ export function unlockHint(item: CosmeticItem): string {
       return `Completa 12 unidades de ${courseLabel(item.id)}.`;
     case 'level':
       return `Llega al nivel ${levelForItem(item.id) ?? 10}.`;
+    case 'coach':
+      return 'Termina tu primera semana con el Coach.';
     case 'premium':
       return 'Edición especial.';
   }

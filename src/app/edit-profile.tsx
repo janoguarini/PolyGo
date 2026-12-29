@@ -41,6 +41,7 @@ import {
   RankLadder,
   useCosmeticContext,
 } from '@/features/cosmetics/CosmeticTiles';
+import { useCoachOn } from '@/features/coach/plan/api';
 import { buyCosmetic, equipCosmetic, useOwnedCosmetics } from '@/features/cosmetics/api';
 import { cosmeticStatus, isUnlocked } from '@/features/cosmetics/state';
 import { cosmeticStrings } from '@/features/cosmetics/strings';
@@ -614,7 +615,7 @@ function CosmeticPicker({
   const ct = useStrings(cosmeticStrings);
   // Marcos y fondos: sólo los que combinan con el avatar elegido (también los bloqueados que
   // combinan, para que se vea qué se puede conseguir). Cambia al instante al cambiar de avatar.
-  const catalog = visibleCosmetics(kind, ctx.owned);
+  const catalog = visibleCosmetics(kind, ctx.owned, useCoachOn() !== null);
   const all = catalog.filter((c) => kind === 'skin' || isCosmeticCompatible(avatarId, c.id));
   // Cuántos quedan ocultos: así se entiende que no desaparecieron, sino que combinan con otro avatar.
   const hidden = catalog.length - all.length;

@@ -6,15 +6,11 @@ import { randomUUID } from 'node:crypto';
 
 import { as } from './harness.mjs';
 import { TZ } from './learningHelpers.mjs';
-import { coachWorld, readMigration, readRollback } from './coachHelpers.mjs';
+import { coachWorld, redoFrom, undoTo } from './coachHelpers.mjs';
 import { startRankedFix } from '../../shared/coachFix.ts';
 
 const FILE = '20270422120000_coach_moments.sql';
-const w = await coachWorld([
-  '20270420120000_coach_results.sql',
-  '20270421120000_coach_plan.sql',
-  FILE,
-]);
+const w = await coachWorld();
 const { db, h, rpc, mode, learner, grantPlus, home, start, finish, nextDay, used } = w;
 const { lesson, battle, S, MANY } = w;
 
@@ -214,8 +210,8 @@ test('vuelta atrás y otra vez adelante', async () => {
   await lesson(user, 0);
   const id = await missed(user, [S('s1', 'Es un médico', 'He is a doctor', 'He is doctor')]);
   await finish(user, await fix(user, id));
-  await db.exec(readRollback(FILE));
-  await db.exec(readMigration(FILE));
+  await undoTo(db, FILE);
+  await redoFrom(db, FILE);
   assert.equal(
     await count('select count(*) n from public.coach_item_results where user_id = $1', [user]),
     1,

@@ -7,6 +7,7 @@ import { localDateString } from '@/features/learning/api';
 import { plusHref } from '@/features/plus/plusLink';
 import { useStrings } from '@/i18n';
 import { coachGameStrings } from '@/i18n/screens/coachGame';
+import { coachWeekStrings } from '@/i18n/screens/coachWeek';
 
 import type { CoachHomeOn } from './api';
 import { dayReason, dayTitle, nextTitle, PLAN_MINUTES, todayOf, usePlanCopy } from './copy';
@@ -25,10 +26,20 @@ export function TodayCard({ home }: { home: CoachHomeOn }) {
   const t = usePlanCopy();
   const day = todayOf(home);
   const { voice } = useStrings(coachGameStrings);
-  const { status, canAdvance } = home.today;
+  const w = useStrings(coachWeekStrings);
+  const { status, canAdvance, plusToday } = home.today;
   const door = trainDoor({ data: home, isLoading: false });
   const free = door?.kind === 'day' ? door.free : null;
-  useSeen('plus_offer_shown', day && status === 'locked' ? { place: 'today' } : null);
+  useSeen(
+    'plus_offer_shown',
+    !day
+      ? null
+      : status === 'locked'
+        ? { place: 'today' }
+        : status === 'done' && plusToday
+          ? { place: 'continue_today' }
+          : null,
+  );
   if (!day) return null;
   const piles = <Piles counts={home.counts} />;
 
@@ -47,6 +58,15 @@ export function TodayCard({ home }: { home: CoachHomeOn }) {
         {piles}
         {canAdvance ? (
           <Button label={t.advance(day.day)} variant="secondary" onPress={() => openDay(day.day)} />
+        ) : plusToday ? (
+          <Button
+            label={w.plusToday}
+            variant="gold"
+            onPress={() => {
+              trackCoach('plus_offer_tapped', { place: 'continue_today' });
+              router.push(plusHref('coach_continue_today'));
+            }}
+          />
         ) : null}
       </BrandCard>
     );

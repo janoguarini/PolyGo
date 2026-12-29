@@ -16,11 +16,34 @@ export const readMigration = (file) =>
 export const readRollback = (file) =>
   readFileSync(at(`../rollback/${file.replace('.sql', '.down.sql')}`), 'utf8');
 
-export async function coachWorld(files) {
+/** Las del Coach 1.1.0, en orden, tal como van a salir juntas. */
+export const COACH_FILES = [
+  '20270420120000_coach_results.sql',
+  '20270421120000_coach_plan.sql',
+  '20270422120000_coach_moments.sql',
+  '20270424120000_coach_ranked_hits.sql',
+  '20270425120000_coach_day_xp.sql',
+  '20270426120000_coach_one_day.sql',
+  '20270427120000_coach_chest.sql',
+];
+/** Vuelve atrás hasta `file` inclusive, de la más nueva a la más vieja. */
+export async function undoTo(db, file) {
+  for (const f of [...COACH_FILES].reverse().filter((f) => f >= file))
+    await db.exec(readRollback(f));
+}
+export async function redoFrom(db, file) {
+  for (const f of COACH_FILES.filter((f) => f >= file)) await db.exec(readMigration(f));
+}
+
+export async function coachWorld() {
   const db = await createDb();
-  // Los bancos de Ranked (en producción; siguen en pending/): de ahí salen los órdenes que valen.
-  const banks = ['20261227120000_word_rush_bank.sql', '20270118120000_ranked_bank.sql'];
-  for (const file of [...banks, ...files]) await db.exec(readMigration(file));
+  // En producción aunque sigan en pending/: los bancos de Ranked (los órdenes que valen) y los premios por nivel.
+  const live = [
+    '20261227120000_word_rush_bank.sql',
+    '20270118120000_ranked_bank.sql',
+    '20270412120000_level_rewards.sql',
+  ];
+  for (const file of [...live, ...COACH_FILES]) await db.exec(readMigration(file));
   // El reloj de prueba del entorno de desarrollo: corre los datos de la persona hacia atrás.
   const dev = readFileSync(at('../../tools/dev-local/dev.sql'), 'utf8');
   await db.exec('create schema if not exists dev');

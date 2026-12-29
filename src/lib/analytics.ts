@@ -103,6 +103,9 @@ export type AnalyticsEvent =
   | 'coach_round_skipped'
   | 'coach_final_seen'
   | 'coach_day_shared'
+  // El cofre de la semana (qué semana y si trajo el marco) y el informe.
+  | 'coach_chest_opened'
+  | 'coach_report_seen'
   | 'coach_card_shown'
   | 'coach_card_tapped'
   | 'coach_card_closed'

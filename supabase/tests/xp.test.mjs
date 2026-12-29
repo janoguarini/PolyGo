@@ -13,11 +13,7 @@ let lessons;
 
 before(async () => {
   // Con el XP del Coach (coachXp.test.mjs), que cambia xp_config y sync_xp: lo de siempre sigue igual.
-  ({ db } = await coachWorld([
-    '20270420120000_coach_results.sql',
-    '20270421120000_coach_plan.sql',
-    '20270425120000_coach_day_xp.sql',
-  ]));
+  ({ db } = await coachWorld());
   lessons = (await db.query(`select id from public.lessons order by id limit 12`)).rows.map(
     (r) => r.id,
   );

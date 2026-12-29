@@ -10,10 +10,12 @@ export const PLUS_SOURCES = [
   'coach_session',
   'coach_result',
   'coach_day',
-  // El plan: final del segundo día gratis, un día con candado y la tarjeta de hoy cerrada.
+  // El plan: final del segundo día gratis, un día con candado, la tarjeta de hoy cerrada
+  // y «Seguir hoy con Plus».
   'coach_day_two',
   'coach_locked_day',
   'coach_today',
+  'coach_continue_today',
   'ranked_analysis',
   'ranked_training',
   'review_topics',

@@ -9,12 +9,8 @@ import { coachWorld, readRollback } from './coachHelpers.mjs';
 import { XP, totalXpForLevel } from '../../shared/xp.ts';
 
 const XP_FILE = '20270425120000_coach_day_xp.sql';
-const { db, h, mode, learner, grantPlus, start, finish, nextDay, lesson, many } = await coachWorld([
-  '20270420120000_coach_results.sql',
-  '20270421120000_coach_plan.sql',
-  '20270422120000_coach_moments.sql',
-  XP_FILE,
-]);
+const { db, h, mode, learner, grantPlus, start, finish, nextDay, lesson, many } =
+  await coachWorld();
 
 const sync = (user) => as(db, 'authenticated', user, () => h.call('sync_xp', []));
 const coachDays = (user) =>

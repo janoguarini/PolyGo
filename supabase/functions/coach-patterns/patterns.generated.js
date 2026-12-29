@@ -10533,7 +10533,7 @@ function pairDrills(pattern, pair, data) {
 var PLAN_DAYS = 7;
 var PLAN_SESSION = 10;
 var CHECK_OF = { 3: 1, 5: 2, 7: 6 };
-var MAX_DAYS_PER_DATE = 2;
+var daysPerDate = (plus) => plus ? 2 : 1;
 var REPEATABLE = new Set(
   EXERCISE_TYPES.filter((t) => t !== "match_pairs" && t !== "context_choice")
 );
@@ -10727,9 +10727,14 @@ function planToday(ctx) {
   const locked = !ctx.plus && !next.charged && ctx.trial_remaining <= 0;
   const base2 = CHECK_OF[next.day];
   const waits = base2 !== void 0 && (days[base2 - 1]?.done_on ?? "") >= ctx.today;
-  const allowed = ctx.done_today < MAX_DAYS_PER_DATE && !waits;
-  if (ctx.done_today > 0 || !allowed) {
-    return { status: "done", day: next.day, canAdvance: allowed && !locked };
+  const allowed = (plus) => ctx.done_today < daysPerDate(plus) && !waits;
+  if (ctx.done_today > 0 || !allowed(ctx.plus)) {
+    return {
+      status: "done",
+      day: next.day,
+      canAdvance: allowed(ctx.plus) && !locked,
+      plusToday: !ctx.plus && allowed(true)
+    };
   }
   return { status: locked ? "locked" : "ready", day: next.day, canAdvance: false };
 }
@@ -10858,7 +10863,7 @@ function byBattle(exercises, items) {
 }
 var revengeOf = (i) => i?.origin === "ranked" && !i.review ? i.battle_id ?? null : null;
 function checkOn(ctx) {
-  const days = reviewParts(ctx).ready.filter((i) => i.state === 1 || i.fixed).map((i) => i.last_ok_on ?? i.last_fail_on ?? "");
+  const days = reviewItems(ctx).filter((i) => i.state === 1 || i.fixed).map((i) => i.last_ok_on ?? i.last_fail_on ?? "");
   return days.sort().at(-1) || null;
 }
 function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
@@ -11151,6 +11156,11 @@ async function coachHome(db, userId, timeZone) {
   const pushItem = await db("coach_push_item", { p_user: userId, p_tz: timeZone });
   const supported = hasPlan(ctx);
   const course = courseOf(ctx);
+  const chest = supported ? await db("coach_chest", {
+    p_user: userId,
+    p_target: course.target,
+    p_source: course.source
+  }) : null;
   const states = new Map(ctx.topics.map((t) => [t.key, t.state]));
   const locked = lockedDays(ctx);
   const { plan } = ctx;
@@ -11167,6 +11177,7 @@ async function coachHome(db, userId, timeZone) {
     check_on: supported ? checkOn(ctx) : null,
     voice: supported && ctx.started ? coachVoice(ctx) : null,
     push_item: supported ? pushItem : null,
+    chest,
     plan: plan && supported ? {
       id: plan.id,
       week: plan.week,
@@ -11272,7 +11283,7 @@ function withTitles(review, course) {
     )
   };
 }
-async function weekReview(db, userId) {
+async function weekReview(db, userId, planId) {
   const ctx = await db("coach_plan_context", {
     p_user: userId,
     p_tz: null,
@@ -11281,8 +11292,9 @@ async function weekReview(db, userId) {
   if (!ctx.plan || !hasPlan(ctx)) return null;
   const review = await db("coach_week_review", {
     p_user: userId,
-    p_plan: ctx.plan.id
+    p_plan: planId ?? ctx.plan.id
   });
+  if (planId && !review.week) return null;
   return withTitles(review, courseOf(ctx));
 }
 

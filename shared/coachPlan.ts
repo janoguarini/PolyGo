@@ -43,7 +43,7 @@ export const PLAN_SESSION = 10;
 /** Los días de comprobar y el día que comprueban: tienen que ser de otra fecha. */
 export const CHECK_OF: Readonly<Record<number, number>> = { 3: 1, 5: 2, 7: 6 };
 /** Días del plan por fecha: el de hoy y, si quiere, uno adelantado. */
-export const MAX_DAYS_PER_DATE = 2;
+export const daysPerDate = (plus: boolean) => (plus ? 2 : 1);
 
 export interface PlanReason {
   times: number;
@@ -428,6 +428,8 @@ export interface PlanToday {
   day: number | null;
   /** Hizo el de hoy y puede adelantar el que sigue. */
   canAdvance: boolean;
+  /** Hizo el de hoy: con Plus podría seguir ahora mismo con el que viene. */
+  plusToday?: boolean;
 }
 
 export function planToday(ctx: PlanContext): PlanToday {
@@ -437,9 +439,14 @@ export function planToday(ctx: PlanContext): PlanToday {
   const locked = !ctx.plus && !next.charged && ctx.trial_remaining <= 0;
   const base = CHECK_OF[next.day];
   const waits = base !== undefined && (days[base - 1]?.done_on ?? '') >= ctx.today;
-  const allowed = ctx.done_today < MAX_DAYS_PER_DATE && !waits;
-  if (ctx.done_today > 0 || !allowed) {
-    return { status: 'done', day: next.day, canAdvance: allowed && !locked };
+  const allowed = (plus: boolean) => ctx.done_today < daysPerDate(plus) && !waits;
+  if (ctx.done_today > 0 || !allowed(ctx.plus)) {
+    return {
+      status: 'done',
+      day: next.day,
+      canAdvance: allowed(ctx.plus) && !locked,
+      plusToday: !ctx.plus && allowed(true),
+    };
   }
   return { status: locked ? 'locked' : 'ready', day: next.day, canAdvance: false };
 }
@@ -739,8 +746,8 @@ export const revengeOf = (i: SessionItem | undefined): string | null =>
 
 /** El último día que le salió algo que hoy se comprueba. null = hoy no hay nada de otro día. */
 export function checkOn(ctx: PlanMaterials): string | null {
-  const days = reviewParts(ctx)
-    .ready.filter((i) => i.state === 1 || i.fixed)
+  const days = reviewItems(ctx)
+    .filter((i) => i.state === 1 || i.fixed)
     .map((i) => i.last_ok_on ?? i.last_fail_on ?? '');
   return days.sort().at(-1) || null;
 }

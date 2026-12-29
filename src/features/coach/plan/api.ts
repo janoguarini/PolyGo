@@ -83,10 +83,12 @@ export function startPlan(request: {
   });
 }
 
-export const fetchWeekReview = () =>
-  invokeCoachPatterns<{ review: WeekReview | null }>({ action: 'week_review' }).then(
-    (r) => r.review,
-  );
+/** El informe de una semana terminada, o sin `plan` el de la que está haciendo. */
+export const fetchWeekReview = (plan?: string) =>
+  invokeCoachPatterns<{ review: WeekReview | null }>({
+    action: 'week_review',
+    ...(plan ? { plan_id: plan } : {}),
+  }).then((r) => r.review);
 
 /** Funciones nuevas (20270421120000): todavía no están en los tipos generados. */
 async function rpc<T>(name: string, args?: Record<string, unknown>): Promise<T> {
@@ -94,6 +96,19 @@ async function rpc<T>(name: string, args?: Record<string, unknown>): Promise<T> 
   if (error) throw error;
   return data as T;
 }
+
+export interface OpenedChest {
+  week: number;
+  polys: number;
+  /** El marco, sólo la primera vez. */
+  item: string | null;
+  /** Ya lo había abierto (otro teléfono): lo mismo, sin entregar nada más. */
+  duplicate: boolean;
+}
+
+/** El servidor comprueba de quién es y que la semana esté terminada, y decide qué entrega. */
+export const openCoachChest = (plan: string) =>
+  rpc<OpenedChest>('open_coach_chest', { p_plan: plan });
 
 /** «Miré tus 33 errores»: vista una vez, no vuelve a salir (tampoco en otro teléfono). */
 export function useIntroSeen() {

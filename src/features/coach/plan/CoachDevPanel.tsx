@@ -20,6 +20,7 @@ const SIMULATIONS: { label: string; sim: Simulation }[] = [
     sim: { day: i + 1, doneToday: false, free: (i < 2 ? 2 - i : 0) as 0 | 1 | 2, plus: i > 1 },
   })),
   { label: 'Día 2, hecho hoy el 1', sim: { day: 2, doneToday: true, free: 1, plus: false } },
+  { label: 'Cofre sin abrir', sim: { day: 1, doneToday: false, free: 0, plus: true, chest: true } },
   { label: 'Día 3 · 0 gratis', sim: { day: 3, doneToday: false, free: 0, plus: false } },
   { label: 'Día 1 · 0 gratis', sim: { day: 1, doneToday: false, free: 0, plus: false } },
 ];
@@ -31,8 +32,10 @@ export const PREVIEWS = [
   ['escaped', 'Final: se le escapó'],
   ['offer', 'Final: segundo día gratis, con oferta'],
   ['clean', 'Final: preguntas sin fallos'],
-  ['week', 'Antes y ahora'],
-  ['week_empty', 'Antes y ahora, sin mejora'],
+  ['chest', 'Cofre: Polys y marco'],
+  ['chest_two', 'Cofre: segunda semana'],
+  ['week', 'Informe de la semana'],
+  ['week_empty', 'Informe, sin mejora'],
 ] as const;
 
 /** Herramienta interna (sin traducir). Nada de esto toca datos reales ni manda eventos. */

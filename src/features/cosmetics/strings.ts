@@ -83,6 +83,7 @@ const NAMES_EN: Record<CosmeticId, string> = {
   bg_level_45: 'Ember',
   bg_level_65: 'Jungle',
   bg_level_85: 'Nebula',
+  frame_coach_week_1: 'Week 1',
   'skin-classic': 'Classic',
   'skin-ninja': 'Ninja',
   'skin-explorer': 'Explorer',
@@ -165,6 +166,7 @@ const NAMES_PT: Record<CosmeticId, string> = {
   bg_level_45: 'Brasa',
   bg_level_65: 'Selva',
   bg_level_85: 'Nebulosa',
+  frame_coach_week_1: 'Semana 1',
   'skin-classic': 'Clássico',
   'skin-ninja': 'Ninja',
   'skin-explorer': 'Explorador',
@@ -247,6 +249,7 @@ const NAMES_IT: Record<CosmeticId, string> = {
   bg_level_45: 'Brace',
   bg_level_65: 'Giungla',
   bg_level_85: 'Nebulosa',
+  frame_coach_week_1: 'Settimana 1',
   'skin-classic': 'Classico',
   'skin-ninja': 'Ninja',
   'skin-explorer': 'Esploratore',
@@ -337,6 +340,7 @@ const RARITY_IT: Record<CosmeticRarity, string> = {
 
 const SOURCE_PT: Record<CosmeticSource, string> = {
   level: 'Recompensa de nível',
+  coach: 'Recompensa do Coach',
   free: 'Grátis',
   polys: 'Na loja',
   season: 'Recompensa de temporada',
@@ -351,6 +355,7 @@ const SOURCE_PT: Record<CosmeticSource, string> = {
 
 const SOURCE_IT: Record<CosmeticSource, string> = {
   level: 'Ricompensa di livello',
+  coach: 'Ricompensa del Coach',
   free: 'Gratis',
   polys: 'Nel negozio',
   season: 'Ricompensa stagionale',
@@ -388,6 +393,8 @@ function unlockHintPt(item: CosmeticItem): string {
       return `Conclua 12 unidades de ${courseLabel(item.id, LANGUAGE_NAMES_PT)}.`;
     case 'level':
       return `Chegue ao nível ${levelForItem(item.id) ?? 10}.`;
+    case 'coach':
+      return 'Termine sua primeira semana com o Coach.';
     case 'premium':
       return 'Edição especial.';
   }
@@ -418,6 +425,8 @@ function unlockHintIt(item: CosmeticItem): string {
       return `Completa 12 unità di ${courseLabel(item.id, LANGUAGE_NAMES_IT)}.`;
     case 'level':
       return `Raggiungi il livello ${levelForItem(item.id) ?? 10}.`;
+    case 'coach':
+      return 'Completa la tua prima settimana con il Coach.';
     case 'premium':
       return 'Edizione speciale.';
   }
@@ -447,6 +456,7 @@ const RARITY_EN: Record<CosmeticRarity, string> = {
 
 const SOURCE_EN: Record<CosmeticSource, string> = {
   level: 'Level reward',
+  coach: 'Coach reward',
   free: 'Free',
   polys: 'In the shop',
   season: 'Season reward',
@@ -484,6 +494,8 @@ function unlockHintEn(item: CosmeticItem): string {
       return `Complete 12 units of ${courseLabel(item.id, LANGUAGE_NAMES_EN)}.`;
     case 'level':
       return `Reach level ${levelForItem(item.id) ?? 10}.`;
+    case 'coach':
+      return 'Finish your first week with the Coach.';
     case 'premium':
       return 'Special edition.';
   }
@@ -499,6 +511,7 @@ const nameEnFromEs = (name: string) => {
 
 const STATUS_ES = {
   level: 'Nivel',
+  coach: 'Coach',
   equipped: 'Equipado',
   unlocked: 'Desbloqueado',
   plus: 'Exclusivo Plus',
@@ -513,6 +526,7 @@ const STATUS_ES = {
 
 const STATUS_EN: Record<keyof typeof STATUS_ES, string> = {
   level: 'Level',
+  coach: 'Coach',
   equipped: 'Equipped',
   unlocked: 'Unlocked',
   plus: 'Plus exclusive',
@@ -527,6 +541,7 @@ const STATUS_EN: Record<keyof typeof STATUS_ES, string> = {
 
 const STATUS_PT: Record<keyof typeof STATUS_ES, string> = {
   level: 'Nível',
+  coach: 'Coach',
   equipped: 'Equipado',
   unlocked: 'Desbloqueado',
   plus: 'Exclusivo Plus',
@@ -541,6 +556,7 @@ const STATUS_PT: Record<keyof typeof STATUS_ES, string> = {
 
 const STATUS_IT: Record<keyof typeof STATUS_ES, string> = {
   level: 'Livello',
+  coach: 'Coach',
   equipped: 'Equipaggiato',
   unlocked: 'Sbloccato',
   plus: 'Esclusiva Plus',
@@ -569,6 +585,7 @@ const NAMES_FR: Record<CosmeticId, string> = {
   bg_level_45: 'Braise',
   bg_level_65: 'Jungle',
   bg_level_85: 'Nébuleuse',
+  frame_coach_week_1: 'Semaine 1',
   'skin-classic': 'Classique',
   'skin-ninja': 'Ninja',
   'skin-explorer': 'Explorateur',
@@ -648,6 +665,7 @@ const RARITY_FR: Record<CosmeticRarity, string> = {
 
 const SOURCE_FR: Record<CosmeticSource, string> = {
   level: 'Récompense de niveau',
+  coach: 'Récompense du Coach',
   free: 'Gratuit',
   polys: 'En boutique',
   season: 'Récompense de saison',
@@ -685,6 +703,8 @@ function unlockHintFr(item: CosmeticItem): string {
       return `Termine 12 unités ${deFr(courseLabel(item.id, LANGUAGE_NAMES_FR))}.`;
     case 'level':
       return `Atteins le niveau ${levelForItem(item.id) ?? 10}.`;
+    case 'coach':
+      return 'Termine ta première semaine avec le Coach.';
     case 'premium':
       return 'Édition spéciale.';
   }
@@ -694,6 +714,7 @@ const nameFr = nameIn(NAMES_FR);
 
 const STATUS_FR: Record<keyof typeof STATUS_ES, string> = {
   level: 'Niveau',
+  coach: 'Coach',
   equipped: 'Équipé',
   unlocked: 'Débloqué',
   plus: 'Exclusivité Plus',

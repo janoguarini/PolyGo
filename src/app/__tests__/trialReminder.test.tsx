@@ -34,6 +34,7 @@ jest.mock('@/features/coach/plan/api', () => ({
   fetchWeekReview: () => mockReview(),
   useCoachHome: () => ({ data: { enabled: mockCoach }, isLoading: false }),
 }));
+jest.mock('@/features/coach/plan/events', () => ({ useSeen: jest.fn() }));
 jest.mock('@/features/coach/plan/simulate', () => ({ sampleReview: jest.fn() }));
 jest.mock('@/features/auth/AuthProvider', () => ({
   useAuth: () => ({ session: { user: { id: 'u1' } } }),

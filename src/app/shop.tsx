@@ -32,6 +32,7 @@ import {
   RankLadder,
   useCosmeticContext,
 } from '@/features/cosmetics/CosmeticTiles';
+import { useCoachOn } from '@/features/coach/plan/api';
 import { useEquipCosmetic, useOwnedCosmetics } from '@/features/cosmetics/api';
 import { cosmeticStatus, type CosmeticStatus } from '@/features/cosmetics/state';
 import { cosmeticStrings } from '@/features/cosmetics/strings';
@@ -75,6 +76,7 @@ export default function ShopScreen() {
   const [linked] = useState(() => cosmeticById(itemParam));
   const [kind, setKind] = useState<CosmeticKind>(linked?.kind ?? 'skin');
   const [selectedId, setSelectedId] = useState<string | null>(linked?.id ?? null);
+  const coachOn = useCoachOn() !== null;
   const ownedSet = useMemo(() => new Set(owned.data ?? []), [owned.data]);
   const ctx = useCosmeticContext(ownedSet);
   // Primer dibujo sin la grilla (abre al instante); React la agrega enseguida con prioridad baja.
@@ -99,7 +101,7 @@ export default function ShopScreen() {
   const me = profile.data.profile;
   const equippedId =
     kind === 'skin' ? me.avatar_id : kind === 'frame' ? me.frame_id : me.background_id;
-  const items = visibleCosmetics(kind, ownedSet);
+  const items = visibleCosmetics(kind, ownedSet, coachOn);
   const selected =
     items.find((c) => c.id === selectedId) ?? items.find((c) => c.id === equippedId) ?? items[0]!;
   const statusOf = (item: CosmeticItem) => cosmeticStatus(item, ctx, equippedId);

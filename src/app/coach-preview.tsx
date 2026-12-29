@@ -6,6 +6,7 @@ import { DayFinal } from '@/features/coach/plan/DayFinal';
 import type { DayPhrase, DayResult } from '@/features/coach/plan/result';
 import { Round } from '@/features/coach/plan/Round';
 import { sampleReview } from '@/features/coach/plan/simulate';
+import { WeekEnd } from '@/features/coach/plan/WeekEnd';
 import { WeekFinal } from '@/features/coach/plan/WeekFinal';
 import { forceAllowed } from '@/features/experiments/force';
 
@@ -66,9 +67,28 @@ export default function CoachPreviewScreen() {
   if (!forceAllowed()) return <Redirect href="/" />;
   const close = () => router.back();
   if (state === 'round') return <Round pairs={PAIRS} onDone={close} />;
+  if (state.startsWith('chest')) {
+    const two = state === 'chest_two';
+    return (
+      <WeekEnd
+        plan="simulado"
+        language="en"
+        saved="saved"
+        fallback={sampleReview(true)}
+        open={async () => ({
+          week: two ? 2 : 1,
+          polys: 50,
+          item: two ? null : 'frame_coach_week_1',
+          duplicate: true,
+        })}
+        footer={<Button label={t.nextWeek} size="lg" onPress={close} />}
+      />
+    );
+  }
   if (state.startsWith('week')) {
     return (
       <WeekFinal
+        language="en"
         review={sampleReview(state === 'week')}
         footer={<Button label={t.nextWeek} size="lg" onPress={close} />}
       />

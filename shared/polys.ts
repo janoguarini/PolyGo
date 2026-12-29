@@ -78,7 +78,9 @@ export type PolyReason =
   | 'review'
   | 'ranked_match'
   /** Subir de nivel de XP (shared/levelRewards.ts). */
-  | 'level_up';
+  | 'level_up'
+  /** El cofre de una semana terminada con el Coach (open_coach_chest). */
+  | 'coach_week';
 
 /** Texto corto de cada movimiento, para el aviso de "+5 Polys". */
 export function polyReasonLabel(reason: PolyReason): string {
@@ -125,5 +127,7 @@ export function polyReasonLabel(reason: PolyReason): string {
       return 'Partida Ranked';
     case 'level_up':
       return 'Subida de nivel';
+    case 'coach_week':
+      return 'Semana con el Coach';
   }
 }

@@ -250,7 +250,7 @@ function StatusChip({ status }: { status: CosmeticStatus }) {
                   ? Flame
                   : status.reason === 'course'
                     ? BookOpen
-                    : status.reason === 'season' || status.reason === 'level'
+                    : ['season', 'level', 'coach'].includes(status.reason)
                       ? Trophy
                       : Lock;
       return (

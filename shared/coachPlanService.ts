@@ -66,6 +66,13 @@ export interface CoachHomeDay {
   charged?: boolean;
 }
 
+export interface CoachChest {
+  polys: number;
+  /** Todavía no tiene el marco: el próximo cofre lo trae. */
+  frame: boolean;
+  pending: { plan: string; week: number } | null;
+}
+
 export type CoachHome =
   | { enabled: false }
   | {
@@ -84,6 +91,8 @@ export type CoachHome =
       voice?: CoachVoice | null;
       /** La frase para el aviso «¿Todavía te sale?». Nula con su interruptor apagado. */
       push_item?: { text: string; on: string } | null;
+      /** El cofre: qué trae el próximo y el que quedó sin abrir (coach_chest). */
+      chest?: CoachChest | null;
       plan: {
         id: string;
         week: number;
@@ -103,7 +112,15 @@ export interface WeekReview {
     state: CoachState;
     correct: number;
     total: number;
+    /** De sus errores de este tema: cuántos eran esta semana y cuántos siguen por entrenar. */
+    were?: number;
+    left?: number;
   }[];
+  week?: number;
+  /** Los que quedaron Superados esta semana. */
+  beaten?: number;
+  /** Lo que le queda por entrenar en el curso. */
+  to_train?: number;
 }
 
 export type PlanSession = PlanPayload & { review: WeekReview | null };
@@ -212,6 +229,13 @@ export async function coachHome(
   } | null;
   const supported = hasPlan(ctx);
   const course = courseOf(ctx);
+  const chest = supported
+    ? ((await db('coach_chest', {
+        p_user: userId,
+        p_target: course.target,
+        p_source: course.source,
+      })) as CoachChest)
+    : null;
   const states = new Map(ctx.topics.map((t) => [t.key, t.state]));
   const locked = lockedDays(ctx);
   const { plan } = ctx;
@@ -228,6 +252,7 @@ export async function coachHome(
     check_on: supported ? checkOn(ctx) : null,
     voice: supported && ctx.started ? coachVoice(ctx) : null,
     push_item: supported ? pushItem : null,
+    chest,
     plan:
       plan && supported
         ? {
@@ -372,8 +397,12 @@ function withTitles(review: WeekReview, course: CoachCourse): WeekReview {
   };
 }
 
-/** «Antes y ahora» de la semana actual (aviso de fin de la prueba de Plus). */
-export async function weekReview(db: CoachDb, userId: string): Promise<WeekReview | null> {
+/** El informe de una semana suya; sin `planId`, la actual (aviso de fin de la prueba de Plus). */
+export async function weekReview(
+  db: CoachDb,
+  userId: string,
+  planId?: string,
+): Promise<WeekReview | null> {
   const ctx = (await db('coach_plan_context', {
     p_user: userId,
     p_tz: null,
@@ -382,7 +411,9 @@ export async function weekReview(db: CoachDb, userId: string): Promise<WeekRevie
   if (!ctx.plan || !hasPlan(ctx)) return null;
   const review = (await db('coach_week_review', {
     p_user: userId,
-    p_plan: ctx.plan.id,
+    p_plan: planId ?? ctx.plan.id,
   })) as WeekReview;
+  // Una semana que no es suya (o de otro curso) no trae nada.
+  if (planId && !review.week) return null;
   return withTitles(review, courseOf(ctx));
 }

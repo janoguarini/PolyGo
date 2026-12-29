@@ -138,12 +138,22 @@ export const SHARED_MIRROR_PENDING = [
   '20270420120000_coach_results.sql',
 ];
 
+/**
+ * El marco del cofre del Coach: del archivo, sólo la parte del catálogo (lo demás necesita el plan y los
+ * bancos de Ranked, que coachHelpers.mjs arma completo).
+ */
+const chestCatalog = () =>
+  readFileSync(join(MIGRATIONS_DIR, '..', 'pending', '20270427120000_coach_chest.sql'), 'utf8').split(
+    '-- ---------- la entrega ----------',
+  )[0];
+
 export async function applySharedMirrorPending(db) {
   for (const file of SHARED_MIRROR_PENDING) {
     // Ya aplicada por la corrida (POLYGO_TEST_EXTRA_PENDING): no repetirla (no todas son idempotentes).
     if (EXTRA_PENDING.includes(file)) continue;
     await db.exec(readFileSync(join(MIGRATIONS_DIR, '..', 'pending', file), 'utf8'));
   }
+  if (!EXTRA_PENDING.includes('20270427120000_coach_chest.sql')) await db.exec(chestCatalog());
 }
 
 /**

@@ -16,6 +16,8 @@ export interface Simulation {
   free: 0 | 1 | 2;
   plus: boolean;
   intro?: boolean;
+  /** Con un cofre de otra semana sin abrir. */
+  chest?: boolean;
 }
 
 let current: CoachHomeOn | null = null;
@@ -49,6 +51,9 @@ export const sampleReview = (improved: boolean): WeekReview => ({
         { key: 'c', given: 'I have a car red', now: 'I have a red car' },
       ]
     : [],
+  week: 1,
+  beaten: improved ? 11 : 0,
+  to_train: improved ? 13 : 24,
   topics: [
     {
       key: '1',
@@ -57,6 +62,8 @@ export const sampleReview = (improved: boolean): WeekReview => ({
       state: improved ? 2 : 0,
       correct: improved ? 6 : 3,
       total: 6,
+      were: 7,
+      left: improved ? 2 : 7,
     },
     {
       key: '2',
@@ -65,6 +72,8 @@ export const sampleReview = (improved: boolean): WeekReview => ({
       state: 0,
       correct: 3,
       total: 6,
+      were: 3,
+      left: 3,
     },
   ],
 });
@@ -88,7 +97,14 @@ const TOPICS: Record<number, string> = {
 
 const daysAgo = (n: number) => localDateString(new Date(Date.now() - n * 86_400_000));
 
-export function simulatedHome({ day, doneToday, free, plus, intro }: Simulation): CoachHomeOn {
+export function simulatedHome({
+  day,
+  doneToday,
+  free,
+  plus,
+  intro,
+  chest,
+}: Simulation): CoachHomeOn {
   let left = free;
   const days: CoachDay[] = KINDS.map((kind, i) => {
     const n = i + 1;
@@ -112,6 +128,7 @@ export function simulatedHome({ day, doneToday, free, plus, intro }: Simulation)
   });
   return {
     enabled: true,
+    chest: { polys: 50, frame: true, pending: chest ? { plan: 'simulado', week: 1 } : null },
     supported: true,
     plus,
     trial_limit: 2,
@@ -128,7 +145,8 @@ export function simulatedHome({ day, doneToday, free, plus, intro }: Simulation)
     today: {
       status: doneToday ? 'done' : days[day - 1]!.locked ? 'locked' : 'ready',
       day,
-      canAdvance: doneToday && ![3, 5, 7].includes(day) && !days[day - 1]!.locked,
+      canAdvance: doneToday && plus && ![3, 5, 7].includes(day),
+      plusToday: doneToday && !plus && ![3, 5, 7].includes(day),
     },
     plan: {
       id: 'simulado',

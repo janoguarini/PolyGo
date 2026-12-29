@@ -8,15 +8,16 @@ import {
   Button,
   Mascot,
   MIN_TOUCH,
-  ProgressBar,
   Screen,
   Text,
   colors,
-  radii,
   spacing,
   themedStyles,
 } from '@/design-system';
 import { useNextLessonId } from '@/features/onboarding/tour';
+import { LegendaryChest } from '@/features/welcomeRewards/LegendaryChest';
+import { useStrings } from '@/i18n';
+import { coachWeekStrings } from '@/i18n/screens/coachWeek';
 import { useTabPressScroll } from '@/lib/useTabPressScroll';
 
 import type { CoachHomeOn } from './api';
@@ -24,10 +25,10 @@ import { usePlanCopy } from './copy';
 import { useSeen } from './events';
 import { PlanIntro } from './PlanIntro';
 import { TodayCard } from './TodayCard';
-import { WeekList } from './WeekList';
+import { WeekPath } from './WeekPath';
 import { WordCard } from './WordCard';
 
-/** La pestaña Coach: hoy, la palabra del día, la semana, el avance y el repaso libre. */
+/** La pestaña Coach: hoy, la palabra del día, la semana, y el repaso libre. */
 export function CoachTab({
   home,
   refreshing,
@@ -55,8 +56,8 @@ export function CoachTab({
   );
   if (home.plan?.intro) return <PlanIntro planId={home.plan.id} intro={home.plan.intro} />;
 
-  const { counts, plan, started } = home;
-  const all = counts.to_train + counts.got_it + counts.mastered;
+  const { plan, started } = home;
+  const pending = home.chest?.pending;
   return (
     <Screen
       scrollRef={scrollRef}
@@ -68,10 +69,15 @@ export function CoachTab({
         <Text variant="display" accessibilityRole="header" style={styles.flex}>
           {t.title}
         </Text>
-        <View pointerEvents="none">
-          <Mascot pose="thinking" height={64} />
-        </View>
+        {/* Con plan, el que habla es el zorro de la tarjeta de hoy. */}
+        {plan ? null : (
+          <View pointerEvents="none">
+            <Mascot pose="thinking" height={64} />
+          </View>
+        )}
       </View>
+
+      {pending ? <PendingChest {...pending} /> : null}
 
       {!started ? <NoLessons /> : plan ? <TodayCard home={home} /> : <ClassicToday />}
 
@@ -79,27 +85,8 @@ export function CoachTab({
 
       {plan ? (
         <Section title={t.week}>
-          <WeekList home={home} />
+          <WeekPath home={home} />
         </Section>
-      ) : null}
-
-      {started && all > 0 ? (
-        <View style={styles.progress}>
-          <Text variant="heading" color="textStrong">
-            {t.mastered(counts.mastered)}
-          </Text>
-          <ProgressBar
-            value={counts.mastered / all}
-            height={10}
-            accessibilityLabel={t.mastered(counts.mastered)}
-          />
-          <Text color="text">
-            {counts.to_train > 0 ? t.toTrain(counts.to_train) : t.noneToTrain}
-          </Text>
-          <Text variant="caption" color="textMuted">
-            {t.progressSub}
-          </Text>
-        </View>
       ) : null}
 
       {started ? (
@@ -127,6 +114,30 @@ export function CoachTab({
         />
       </Section>
     </Screen>
+  );
+}
+
+/** Terminó una semana y no abrió su cofre: sigue acá hasta que lo abra. */
+function PendingChest({ plan, week }: { plan: string; week: number }) {
+  const styles = useStyles();
+  const w = useStrings(coachWeekStrings);
+  return (
+    <BrandCard contentStyle={styles.card}>
+      <View style={styles.pending}>
+        <LegendaryChest size={72} open={false} celebrate={false} />
+        <View style={styles.flex}>
+          <Text variant="bodyStrong" color="textStrong" accessibilityRole="header">
+            {w.pendingTitle}
+          </Text>
+          <Text color="text">{w.pendingBody(week)}</Text>
+        </View>
+      </View>
+      <Button
+        label={w.pendingCta}
+        variant="gold"
+        onPress={() => router.push({ pathname: '/coach-week', params: { plan } })}
+      />
+    </BrandCard>
   );
 }
 
@@ -222,13 +233,8 @@ const useStyles = themedStyles(() =>
     header: { flexDirection: 'row', alignItems: 'center' },
     flex: { flex: 1 },
     card: { gap: spacing.md, padding: spacing.xl },
+    pending: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     section: { gap: spacing.sm },
-    progress: {
-      gap: spacing.sm,
-      padding: spacing.lg,
-      borderRadius: radii.xl,
-      backgroundColor: colors.surface,
-    },
     row: {
       flexDirection: 'row',
       alignItems: 'center',

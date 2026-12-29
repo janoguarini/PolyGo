@@ -5,14 +5,12 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 
 import { as } from './harness.mjs';
-import { coachWorld, readMigration, readRollback } from './coachHelpers.mjs';
+import { coachWorld, redoFrom, undoTo } from './coachHelpers.mjs';
 import { startRankedFix } from '../../shared/coachFix.ts';
 import { buildPlanDay } from '../../shared/coachPlan.ts';
 
 const PLAN = '20270421120000_coach_plan.sql';
-const MOMENTS = '20270422120000_coach_moments.sql';
-const HITS = '20270424120000_coach_ranked_hits.sql';
-const w = await coachWorld(['20270420120000_coach_results.sql', PLAN, MOMENTS, HITS]);
+const w = await coachWorld();
 const { db, h, rpc, learner, home, start, finish, nextDay, lesson, battle, S, MANY } = w;
 
 const BUE = 'America/Argentina/Buenos_Aires';
@@ -162,7 +160,7 @@ test('una zona que no existe cae en la última conocida; sin ninguna, UTC', asyn
   assert.equal(await zone('Europe/Rome'), 'Europe/Rome');
 });
 
-test('aplicar, deshacer y volver a aplicar las tres, con datos', async () => {
+test('aplicar, deshacer y volver a aplicar, con datos', async () => {
   const user = await learner();
   await lesson(user, 0);
   await battle(user, MANY);
@@ -174,14 +172,14 @@ test('aplicar, deshacer y volver a aplicar las tres, con datos', async () => {
       [user],
     );
   const before = await results();
-  for (const file of [HITS, MOMENTS, PLAN]) await db.exec(readRollback(file));
+  await undoTo(db, PLAN);
   const left = await h.all(
     `select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.proname in ('coach_time_zone', 'coach_units', 'coach_save_items', 'record_battle_hits')`,
   );
   assert.deepEqual(left, []);
-  for (const file of [PLAN, MOMENTS, HITS]) await db.exec(readMigration(file));
-  for (const file of [PLAN, MOMENTS, HITS]) await db.exec(readMigration(file));
+  await redoFrom(db, PLAN);
+  await redoFrom(db, PLAN);
   assert.deepEqual(await results(), before);
   await w.mode('on');
   assert.equal((await home(user, BUE)).enabled, true);

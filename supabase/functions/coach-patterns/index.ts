@@ -150,7 +150,11 @@ Deno.serve(async (req: Request) => {
     // La pestaña Coach: el día de hoy, la semana y los números. Con el interruptor apagado,
     // {enabled: false} y la app queda como antes.
     if (body?.action === 'home') return json(await coachHome(db, userId, timeZone));
-    if (body?.action === 'week_review') return json({ review: await weekReview(db, userId) });
+    if (body?.action === 'week_review') {
+      const plan = body.plan_id;
+      const id = typeof plan === 'string' && UUID.test(plan) ? plan : undefined;
+      return json({ review: await weekReview(db, userId, id) });
+    }
 
     // Empezar una sesión armada por el servidor.
     if (body?.action === 'start') {

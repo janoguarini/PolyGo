@@ -69,15 +69,23 @@ describe('catálogo de cosméticos', () => {
     for (const item of COSMETICS.filter((c) => c.rarity === 'exclusive')) {
       expect(item.price).toBeNull();
       // Exclusivo = se gana: Plus, invitaciones, racha, idioma o temporada (shared/cosmeticRewards.ts).
-      expect(['plus', 'referral', 'streak', 'course', 'season', 'level']).toContain(item.source);
+      expect(['plus', 'referral', 'streak', 'course', 'season', 'level', 'coach']).toContain(
+        item.source,
+      );
     }
   });
 
   it('lo retirado sólo lo ve quien lo tiene', () => {
     expect(visibleCosmetics('background', new Set()).some((c) => c.id === 'bg_ocean')).toBe(false);
-    expect(visibleCosmetics('background', new Set(['bg_ocean'])).some((c) => c.id === 'bg_ocean')).toBe(
-      true,
-    );
+    expect(
+      visibleCosmetics('background', new Set(['bg_ocean'])).some((c) => c.id === 'bg_ocean'),
+    ).toBe(true);
+  });
+
+  it('el marco del Coach sólo se ve con el Coach encendido, o si ya lo tiene', () => {
+    const sees = (owned: string[], coach?: boolean) =>
+      visibleCosmetics('frame', new Set(owned), coach).some((c) => c.id === 'frame_coach_week_1');
+    expect([sees([]), sees([], true), sees(['frame_coach_week_1'])]).toEqual([false, true, true]);
   });
 
   it('ids desconocidos no dibujan nada', () => {

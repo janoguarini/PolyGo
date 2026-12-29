@@ -6,13 +6,11 @@ import { randomUUID } from 'node:crypto';
 
 import { as } from './harness.mjs';
 import { TZ } from './learningHelpers.mjs';
-import { coachWorld, readMigration, readRollback } from './coachHelpers.mjs';
+import { coachWorld, redoFrom, undoTo } from './coachHelpers.mjs';
 import { countsAfter, revengeOf } from '../../shared/coachPlan.ts';
 import { assertFreeSession, weekReview } from '../../shared/coachPlanService.ts';
 
 const FILE = '20270421120000_coach_plan.sql';
-// La función coach-patterns ya usa lo de la etapa 3: se prueban juntas, como van a salir.
-const MOMENTS = '20270422120000_coach_moments.sql';
 
 const {
   db,
@@ -33,7 +31,7 @@ const {
   S,
   MANY,
   many,
-} = await coachWorld(['20270420120000_coach_results.sql', FILE, MOMENTS]);
+} = await coachWorld();
 
 test('apagado: no hay plan, y no se escribe nada', async () => {
   const user = await learner();
@@ -407,10 +405,10 @@ test('los de comprobar piden otro día; se puede adelantar uno', async () => {
   await many(user);
   await finish(user, await start(user));
   let view = await home(user);
-  assert.deepEqual(view.today, { status: 'done', day: 2, canAdvance: true });
+  assert.deepEqual(view.today, { status: 'done', day: 2, canAdvance: true, plusToday: false });
   await finish(user, await start(user));
   view = await home(user);
-  assert.deepEqual(view.today, { status: 'done', day: 3, canAdvance: false });
+  assert.deepEqual(view.today, { status: 'done', day: 3, canAdvance: false, plusToday: false });
   await assert.rejects(start(user), /plan_wait/);
   await nextDay(user);
   assert.equal((await start(user)).plan.kind, 'check');
@@ -526,15 +524,13 @@ test('vuelta atrás y otra vez adelante: las gratis gastadas y los resultados qu
   await many(user);
   const s = await start(user);
   await finish(user, s);
-  await db.exec(readRollback(MOMENTS));
-  await db.exec(readRollback(FILE));
+  await undoTo(db, FILE);
   assert.equal(await used(user), 1);
   assert.ok(
     (await h.all('select 1 from public.coach_item_results where user_id = $1', [user])).length > 0,
   );
   await as(db, 'authenticated', user, () => h.call('get_coach_status', []));
-  await db.exec(readMigration(FILE));
-  await db.exec(readMigration(MOMENTS));
+  await redoFrom(db, FILE);
   await mode('on');
   // Los números se rearman solos con los resultados guardados.
   assert.ok((await home(user)).counts.got_it > 0);

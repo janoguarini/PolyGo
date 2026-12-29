@@ -25,7 +25,7 @@ import { Round } from '@/features/coach/plan/Round';
 import { MIN_ROUND_PAIRS, roundPairs, type RoundPair } from '@/features/coach/plan/roundPairs';
 import { useCoachStage } from '@/features/coach/plan/stage';
 import { simulating } from '@/features/coach/plan/simulate';
-import { WeekFinal } from '@/features/coach/plan/WeekFinal';
+import { WeekEnd } from '@/features/coach/plan/WeekEnd';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
 import { SessionPlayer, type RemoteGrader } from '@/features/learning/components/SessionPlayer';
 import { invalidateLearningProgress } from '@/features/learning/invalidate';
@@ -277,8 +277,11 @@ function CoachDayScreen() {
   const { plan, review } = phase.session;
   if (plan.kind === 'before_after' && review) {
     return (
-      <WeekFinal
-        review={withToday(review, phase.session, phase.result)}
+      <WeekEnd
+        plan={plan.id}
+        language={phase.session.course.target}
+        saved={saved}
+        fallback={withToday(review, phase.session, phase.result)}
         xp={xpCard}
         footer={<Button label={t.nextWeek} size="lg" onPress={levelUp.guard('done')} />}
       />
@@ -326,5 +329,12 @@ function withToday(review: WeekReview, session: PlanSession, result: DayResult):
   if (fresh?.given && !fresh.meaning && !known.has(fresh.item.key)) {
     phrases.unshift({ key: fresh.item.key, given: fresh.given, now: fresh.text });
   }
-  return { ...review, phrases };
+  // Los números son de antes de responder: lo de hoy se suma, y de los temas queda cómo le fue.
+  return {
+    ...review,
+    phrases,
+    topics: review.topics.map((topic) => ({ ...topic, were: undefined, left: undefined })),
+    beaten: (review.beaten ?? 0) + result.mastered.length,
+    to_train: result.after.to_train,
+  };
 }

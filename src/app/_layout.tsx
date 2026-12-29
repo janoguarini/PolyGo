@@ -219,6 +219,8 @@ function RootNavigator() {
             name="coach-day"
             options={{ animation: 'slide_from_bottom', gestureEnabled: false }}
           />
+          {/* El cofre de una semana terminada que quedó sin abrir, y su informe. */}
+          <Stack.Screen name="coach-week" options={{ animation: 'slide_from_bottom' }} />
           {/* Arreglar un error al terminar una Ranked. */}
           <Stack.Screen
             name="coach-fix"

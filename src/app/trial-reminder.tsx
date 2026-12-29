@@ -34,7 +34,7 @@ export default function TrialReminderScreen() {
   const coach = home.data?.enabled === true;
   const review = useQuery({
     queryKey: ['learning', 'coach-week-review'],
-    queryFn: fetchWeekReview,
+    queryFn: () => fetchWeekReview(),
     enabled: !simulated && coach,
     // Es un agregado: lo que importa acá es la fecha del cobro, y no espera a los reintentos.
     retry: false,
