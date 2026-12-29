@@ -3,13 +3,18 @@ import { Check, Lock, Play } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { BrandCard, Button, Text, colors, spacing, themedStyles } from '@/design-system';
+import { localDateString } from '@/features/learning/api';
 import { plusHref } from '@/features/plus/plusLink';
+import { useStrings } from '@/i18n';
+import { coachGameStrings } from '@/i18n/screens/coachGame';
 
 import type { CoachHomeOn } from './api';
 import { dayReason, dayTitle, nextTitle, PLAN_MINUTES, todayOf, usePlanCopy } from './copy';
-import { DayBars } from './DayBars';
 import { trackCoach, useSeen } from './events';
+import { Piles } from './Piles';
+import { Says } from './Says';
 import { trainDoor } from './train';
+import { todayLine } from './voice';
 
 export const openDay = (day: number) =>
   router.push({ pathname: '/coach-day', params: { day: String(day) } });
@@ -19,13 +24,13 @@ export function TodayCard({ home }: { home: CoachHomeOn }) {
   const styles = useStyles();
   const t = usePlanCopy();
   const day = todayOf(home);
-  const done = home.plan?.days.filter((d) => d.done_on).length ?? 0;
+  const { voice } = useStrings(coachGameStrings);
   const { status, canAdvance } = home.today;
   const door = trainDoor({ data: home, isLoading: false });
   const free = door?.kind === 'day' ? door.free : null;
   useSeen('plus_offer_shown', day && status === 'locked' ? { place: 'today' } : null);
   if (!day) return null;
-  const bars = <DayBars done={done} current={day.day} label={`${done} / 7`} />;
+  const piles = <Piles counts={home.counts} />;
 
   if (status === 'done') {
     return (
@@ -39,7 +44,7 @@ export function TodayCard({ home }: { home: CoachHomeOn }) {
           </Text>
         </View>
         <Text color="text">{nextTitle(t, home)}</Text>
-        {bars}
+        {piles}
         {canAdvance ? (
           <Button label={t.advance(day.day)} variant="secondary" onPress={() => openDay(day.day)} />
         ) : null}
@@ -48,16 +53,20 @@ export function TodayCard({ home }: { home: CoachHomeOn }) {
   }
 
   const locked = status === 'locked';
+  const says = locked ? null : todayLine(voice, home, day, localDateString());
   return (
     <BrandCard highlight glow contentStyle={styles.card}>
-      <Text variant="caption" style={styles.gold}>
-        {t.today(day.day, PLAN_MINUTES)}
-      </Text>
-      <Text variant="title" color="textStrong" accessibilityRole="header">
-        {dayTitle(t, day)}
-      </Text>
-      <Text color="text">{locked ? t.lockedWhy : dayReason(t, day)}</Text>
-      {bars}
+      {says ? <Says text={says} /> : null}
+      <View>
+        <Text variant="caption" style={styles.gold}>
+          {t.today(day.day, PLAN_MINUTES)}
+        </Text>
+        <Text variant="title" color="textStrong" accessibilityRole="header">
+          {dayTitle(t, day)}
+        </Text>
+      </View>
+      {says ? null : <Text color="text">{locked ? t.lockedWhy : dayReason(t, day)}</Text>}
+      {piles}
       {locked ? (
         <Button
           label={t.lockedCta}

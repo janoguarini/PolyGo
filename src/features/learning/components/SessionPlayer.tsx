@@ -30,7 +30,7 @@ import { stopSpeaking } from '../speech';
 import { playerStrings } from '../strings';
 import { AnswerInput } from './AnswerInput';
 import { DragScrollView } from './WordOrderBoard';
-import { AnswerRecap } from './AnswerRecap';
+import { AnswerRecap, type AnswerMarks } from './AnswerRecap';
 import { ExercisePrompt } from './ExercisePrompt';
 import { StreakGlow } from './StreakGlow';
 import { FOX_CHEER_SOUND_DELAY_MS, FoxCheer, useFoxCheerPlayer } from './FoxCheer';
@@ -103,6 +103,8 @@ export interface PlayerStage {
   /** El centro del feedback: puede envolver o reemplazar el resumen de siempre. */
   recap: (a: StageAnswer, recap: ReactNode) => ReactNode;
   praise: (a: StageAnswer) => string | undefined;
+  /** Qué parte de lo que puso estaba mal. null = se tacha entero. */
+  marks: (a: StageAnswer) => AnswerMarks | null;
   /** Debajo del título, en lugar de la explicación del ejercicio. null = nada. */
   note: (a: StageAnswer) => ReactNode;
   cheerTitle: string;
@@ -503,6 +505,7 @@ export function SessionPlayer({
         verdict={state.lastVerdict}
         answer={state.lastAnswer}
         meaning={listenMeaning(exercise, words, state.lastVerdict.expected)}
+        marks={stageAnswer ? stage!.marks(stageAnswer) : null}
       />
     ) : null;
   const panel =

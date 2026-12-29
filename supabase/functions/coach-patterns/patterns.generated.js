@@ -10812,16 +10812,40 @@ function wordExercise(word, pool, seed, course, listen) {
   };
 }
 var byRecent = (a, b) => (b.failed_at ?? "").localeCompare(a.failed_at ?? "") || a.key.localeCompare(b.key);
+function reviewParts(ctx) {
+  const before = ctx.items.filter((i) => i.practiced && i.state < 2);
+  const dayOf = (i) => [i.last_ok_on ?? "", i.last_fail_on ?? ""].sort().at(-1);
+  const lastDay = before.map(dayOf).filter((d) => d && d < ctx.today).sort().at(-1);
+  const escaped = before.filter(
+    (i) => i.state === 0 && i.last_fail_on === lastDay && dayOf(i) === lastDay && (i.exercise !== null || i.mistake_id !== null && i.visible)
+  ).sort(byRecent)[0] ?? null;
+  const ok = before.filter((i) => i.state === 1 && i.last_ok_on !== null && i.last_ok_on < ctx.today).sort((a, b) => a.last_ok_on.localeCompare(b.last_ok_on) || a.key.localeCompare(b.key));
+  const phrase = ok.find((i) => (i.expected ?? "").trim().includes(" "));
+  const ready = ok.length > 0 ? [.../* @__PURE__ */ new Set([...phrase ? [phrase] : [], ...ok])] : before.filter((i) => i.fixed && (i.last_fail_on ?? "") < ctx.today).sort(byRecent);
+  return { escaped, ready: ready.filter((i) => i !== escaped).slice(0, 2) };
+}
 function reviewItems(ctx) {
-  const before = ctx.items.filter(
-    (i) => i.practiced && i.state < 2 && i.last_ok_on !== null && i.last_ok_on < ctx.today
-  );
-  const ready = before.filter((i) => i.state === 1).sort((a, b) => a.last_ok_on.localeCompare(b.last_ok_on) || a.key.localeCompare(b.key));
-  const phrase = ready.find((i) => (i.expected ?? "").trim().includes(" "));
-  if (ready.length > 0) {
-    return [.../* @__PURE__ */ new Set([...phrase ? [phrase] : [], ...ready])].slice(0, 2);
-  }
-  return ctx.items.filter((i) => i.practiced && i.fixed && i.state < 2 && (i.last_fail_on ?? "") < ctx.today).sort(byRecent).slice(0, 2);
+  const { escaped, ready } = reviewParts(ctx);
+  return [...escaped ? [escaped] : [], ...ready];
+}
+function coachVoice(ctx) {
+  const { escaped, ready } = reviewParts(ctx);
+  const [top] = topicsOfItems(ctx.items).sort((a, b) => b.reason.times - a.reason.times);
+  const good = ready.filter((i) => i.state === 1);
+  return {
+    errors: ctx.counts.to_train,
+    top: top ? {
+      key: top.key,
+      title: topicCopy(top.key, top.topic, {
+        target: ctx.target_language,
+        source: ctx.source_language
+      }).title,
+      times: top.reason.times
+    } : null,
+    escaped_on: escaped?.last_fail_on ?? null,
+    ready: good.length,
+    ready_on: good.map((i) => i.last_ok_on).sort().at(-1) ?? null
+  };
 }
 function byBattle(exercises, items) {
   const groups = /* @__PURE__ */ new Map();
@@ -10834,7 +10858,7 @@ function byBattle(exercises, items) {
 }
 var revengeOf = (i) => i?.origin === "ranked" && !i.review ? i.battle_id ?? null : null;
 function checkOn(ctx) {
-  const days = reviewItems(ctx).filter((i) => i.state === 1 || i.fixed).map((i) => i.last_ok_on ?? i.last_fail_on ?? "");
+  const days = reviewParts(ctx).ready.filter((i) => i.state === 1 || i.fixed).map((i) => i.last_ok_on ?? i.last_fail_on ?? "");
   return days.sort().at(-1) || null;
 }
 function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
@@ -11039,7 +11063,8 @@ function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
       items,
       mistakes: [],
       plan: { id: plan.id, week: plan.week, day: dayNumber, kind: day.kind, title },
-      counts: ctx.counts
+      counts: ctx.counts,
+      topicKey: day.topic_key
     }
   };
 }
@@ -11140,6 +11165,7 @@ async function coachHome(db, userId, timeZone) {
     counts: ctx.counts,
     today: planToday(ctx),
     check_on: supported ? checkOn(ctx) : null,
+    voice: supported && ctx.started ? coachVoice(ctx) : null,
     push_item: supported ? pushItem : null,
     plan: plan && supported ? {
       id: plan.id,

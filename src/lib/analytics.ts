@@ -96,6 +96,8 @@ export type AnalyticsEvent =
   | 'ranked_fix_shown'
   | 'ranked_fix_started'
   | 'ranked_fix_completed'
+  // Por qué falló: qué tipo de explicación hubo («lesson», «topic», «vocab» o «mark») y de qué tema.
+  | 'coach_why_shown'
   | 'coach_card_shown'
   | 'coach_card_tapped'
   | 'coach_card_closed'

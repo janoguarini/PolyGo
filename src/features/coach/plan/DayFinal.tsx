@@ -16,10 +16,14 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import { useStrings } from '@/i18n';
+import { coachGameStrings } from '@/i18n/screens/coachGame';
 import { playSound } from '@/lib/sounds';
 
 import { usePlanCopy, type PlanCopy } from './copy';
 import { DayBars } from './DayBars';
+import { Says } from './Says';
+import { finalLine } from './voice';
 import { PlusOffer } from './PlusOffer';
 import { daysBetween, newParts, type DayPhrase, type DayResult } from './result';
 
@@ -91,6 +95,8 @@ export function DayFinal({
   const t = usePlanCopy();
   const [mastered] = result.mastered;
   const clean = result.total === 0;
+  const { voice } = useStrings(coachGameStrings);
+  const says = clean ? null : finalLine(voice, result, tomorrow !== null && !offer);
   useOnceCheer();
   const escaped = result.escaped ? (
     <View style={styles.escaped}>
@@ -164,6 +170,7 @@ export function DayFinal({
             {t.firstTry(result.right, result.total)}
           </Text>
         )}
+        {says ? <Says text={says} /> : null}
         <DayBars done={daysDone} current={null} justDone={planDay} label={`${daysDone} / 7`} />
         {tomorrow ? (
           <Text color="text" align="center">

@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 import { forceAllowed } from '@/features/experiments/force';
+import { localDateString } from '@/features/learning/api';
 
 import type { CoachDay, CoachHomeOn, PlanDayKind, WeekReview } from './api';
 
@@ -85,6 +86,8 @@ const TOPICS: Record<number, string> = {
   5: 'Falta «a» o «an»',
 };
 
+const daysAgo = (n: number) => localDateString(new Date(Date.now() - n * 86_400_000));
+
 export function simulatedHome({ day, doneToday, free, plus, intro }: Simulation): CoachHomeOn {
   let left = free;
   const days: CoachDay[] = KINDS.map((kind, i) => {
@@ -115,6 +118,13 @@ export function simulatedHome({ day, doneToday, free, plus, intro }: Simulation)
     trial_remaining: free,
     started: true,
     counts: { to_train: 33, got_it: 5, mastered: 16, from_lessons: 21, from_ranked: 12 },
+    voice: {
+      errors: 33,
+      top: { key: 'sim:1', title: TOPICS[1]!, times: 7 },
+      escaped_on: day === 3 ? daysAgo(1) : null,
+      ready: day > 1 ? 2 : 0,
+      ready_on: day > 1 ? daysAgo(1) : null,
+    },
     today: {
       status: doneToday ? 'done' : days[day - 1]!.locked ? 'locked' : 'ready',
       day,

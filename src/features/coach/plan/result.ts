@@ -1,6 +1,7 @@
 import type { CoachCounts, SessionItem } from '@shared/coachPlan';
-import { targetText } from '@shared/coachPlan';
+import { countsAfter, targetText } from '@shared/coachPlan';
 import type { PlanSession } from '@shared/coachPlanService';
+import { markDiff } from '@shared/coachWhy';
 import type { Exercise } from '@shared/exercises';
 
 import type { Attempt } from '@/features/learning/player';
@@ -28,6 +29,16 @@ export interface DayResult {
   improved: DayPhrase | null;
   /** La frase de otro día que hoy se le escapó. */
   escaped: DayPhrase | null;
+  /** Cómo le fue con el tema del día. null: el día no tenía tema, o no salió en la sesión. */
+  topic: { title: string; right: number; total: number } | null;
+  /** Errores suyos (de lecciones o Ranked) que hoy no salieron a la primera. */
+  missedOwn: number;
+  /** Los que pasaron a «te salió» hoy, y cuántos hay en ese montón. */
+  gotToday: number;
+  gotTotal: number;
+  /** Los tres montones, antes y después. */
+  before: CoachCounts;
+  after: CoachCounts;
   masteredBefore: number;
   masteredNow: number;
 }
@@ -48,7 +59,8 @@ export function phraseOf(exercise: Exercise, item: SessionItem): DayPhrase {
 const words = (p: DayPhrase) => p.text.trim().split(/\s+/).length;
 
 export function dayResult(
-  session: Pick<PlanSession, 'exercises' | 'items' | 'counts'>,
+  session: Pick<PlanSession, 'exercises' | 'items' | 'counts'> &
+    Partial<Pick<PlanSession, 'topicOf' | 'plan' | 'topicKey'>>,
   attempts: readonly Attempt[],
   today: string,
   server: CoachFinishResult | null,
@@ -76,15 +88,33 @@ export function dayResult(
     // Con lo que puso antes, y las frases primero.
     .sort((a, b) => Number(Boolean(b.given)) - Number(Boolean(a.given)) || words(b) - words(a));
   const escaped = done.find(({ ok, phrase }) => !ok && phrase.item.review)?.phrase ?? null;
-  const before = (server?.counts_before ?? session.counts).mastered;
+  const before = server?.counts_before ?? session.counts;
+  const after = server?.counts ?? countsAfter(session.counts, session.items, first, today);
+  const own = (p: DayPhrase) => p.item.origin === 'lesson' || p.item.origin === 'ranked';
+  const ofTopic = session.exercises.filter(
+    (e) => first.has(e.id) && session.topicKey && session.topicOf?.[e.id] === session.topicKey,
+  );
   return {
     right: done.filter((d) => d.ok).length,
     total: done.length,
     mastered,
     improved: improved[0] ?? null,
     escaped,
-    masteredBefore: before,
-    masteredNow: server?.counts?.mastered ?? before + mastered.length,
+    topic:
+      session.plan?.title && ofTopic.length > 0
+        ? {
+            title: session.plan.title,
+            right: ofTopic.filter((e) => first.get(e.id)).length,
+            total: ofTopic.length,
+          }
+        : null,
+    missedOwn: done.filter(({ ok, phrase }) => !ok && own(phrase)).length,
+    gotToday: done.filter(({ ok, phrase }) => ok && phrase.item.state === 0).length,
+    gotTotal: after.got_it,
+    before,
+    after,
+    masteredBefore: before.mastered,
+    masteredNow: after.mastered,
   };
 }
 
@@ -101,6 +131,12 @@ const plain = (s: string) => s.toLowerCase().replace(/[.,!?¿¡;:。？！，、
 export function newParts(given: string | null, now: string): { text: string; isNew: boolean }[] {
   if (!given) return [{ text: now, isNew: false }];
   const cjk = /[\u3040-\u30ff\u3400-\u9fff]/.test(now);
+  // Las mismas palabras en otro orden: lo nuevo es el tramo que se movió («red car»), no una sola.
+  const bag = (s: string) =>
+    (cjk ? [...s] : s.split(/\s+/)).map(plain).filter(Boolean).sort().join(' ');
+  if (bag(given) === bag(now)) {
+    return markDiff(given, now).right.map((p) => ({ text: p.text, isNew: p.marked }));
+  }
   const split = (s: string) => (cjk ? [...s] : s.split(/(\s+)/)).filter(Boolean);
   const a = split(given).map(plain);
   const b = split(now);

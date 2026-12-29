@@ -23,12 +23,19 @@ const phrase = (over: Partial<DayPhrase['item']> = {}): DayPhrase => ({
     ...over,
   },
 });
+const COUNTS = { to_train: 24, got_it: 2, mastered: 16, from_ranked: 7, from_lessons: 17 };
 const BASE: DayResult = {
   right: 7,
   total: 10,
   mastered: [],
   improved: null,
   escaped: null,
+  topic: { title: 'Te falta el artículo «a»', right: 3, total: 4 },
+  missedOwn: 1,
+  gotToday: 4,
+  gotTotal: 6,
+  before: COUNTS,
+  after: { ...COUNTS, to_train: 20, got_it: 6 },
   masteredBefore: 16,
   masteredNow: 16,
 };

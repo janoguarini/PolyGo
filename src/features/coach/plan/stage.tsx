@@ -16,6 +16,8 @@ import { useScreenReader } from '@/lib/useScreenReader';
 import { RevengeIntro } from './RevengeIntro';
 import { useRivalAvatars } from './rivals';
 import { Shatter, SHATTER_HOLD_MS } from './Shatter';
+import { useGloss } from './useGloss';
+import { sentenceMarks, WhyNote } from './Why';
 
 /** Cómo salió cada ejercicio la primera vez. */
 export function firstTries(attempts: readonly Attempt[]): Map<string, boolean> {
@@ -70,6 +72,7 @@ export function useCoachStage(
   const avatars = useRivalAvatars(session);
   const reduced = useReducedMotion();
   const reader = useScreenReader();
+  const gloss = useGloss(session);
   return useMemo(() => {
     if (!session) return undefined;
     return {
@@ -104,9 +107,10 @@ export function useCoachStage(
       recap: (a, recap) => (
         <Broken a={a} given={brokenText(session, a.exercise.id)} recap={recap} />
       ),
-      note: () => null,
+      marks: ({ exercise, verdict, answer }) => sentenceMarks(exercise, verdict, answer),
+      note: (a) => <WhyNote a={a} session={session} gloss={gloss} />,
     };
-  }, [session, badges, today, t, avatars, reduced, reader]);
+  }, [session, badges, today, t, avatars, reduced, reader, gloss]);
 }
 
 /** Acertó a la primera algo que antes había puesto mal: eso se rompe y aparece lo correcto. */

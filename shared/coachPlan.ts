@@ -558,6 +558,8 @@ export interface PlanPayload extends Omit<CoachStartPayload, 'items'> {
   items: Record<string, SessionItem>;
   plan: { id: string; week: number; day: number; kind: PlanDayKind; title: string | null };
   counts: CoachCounts;
+  /** El tema del día (la clave que usa topicOf). */
+  topicKey: string | null;
 }
 
 const TEXT_TYPES = new Set(['translate_write', 'short_answer', 'complete_word']);
@@ -640,24 +642,84 @@ function wordExercise(
 const byRecent = (a: PlanItem, b: PlanItem) =>
   (b.failed_at ?? '').localeCompare(a.failed_at ?? '') || a.key.localeCompare(b.key);
 
-/** 1 o 2 frases de otro día que todavía no superó: ahí aparece el primer Superado. */
-export function reviewItems(ctx: PlanMaterials): PlanItem[] {
-  const before = ctx.items.filter(
-    (i) => i.practiced && i.state < 2 && i.last_ok_on !== null && i.last_ok_on < ctx.today,
-  );
-  const ready = before
-    .filter((i) => i.state === 1)
+/**
+ * Con qué abre la sesión: algo que se le escapó la última vez que practicó (uno) y después hasta 2 de las que
+ * le salieron otro día, para ver si se quedaron. Ahí aparece el primer Superado.
+ */
+export function reviewParts(ctx: PlanMaterials): { escaped: PlanItem | null; ready: PlanItem[] } {
+  const before = ctx.items.filter((i) => i.practiced && i.state < 2);
+  const dayOf = (i: PlanItem) => [i.last_ok_on ?? '', i.last_fail_on ?? ''].sort().at(-1)!;
+  const lastDay = before
+    .map(dayOf)
+    .filter((d) => d && d < ctx.today)
+    .sort()
+    .at(-1);
+  const escaped =
+    before
+      .filter(
+        (i) =>
+          i.state === 0 &&
+          i.last_fail_on === lastDay &&
+          dayOf(i) === lastDay &&
+          (i.exercise !== null || (i.mistake_id !== null && i.visible)),
+      )
+      .sort(byRecent)[0] ?? null;
+
+  const ok = before
+    .filter((i) => i.state === 1 && i.last_ok_on !== null && i.last_ok_on < ctx.today)
     .sort((a, b) => a.last_ok_on!.localeCompare(b.last_ok_on!) || a.key.localeCompare(b.key));
   // Una frase primero (se nota más que una palabra) y, con ella, lo que lleva más días esperando.
-  const phrase = ready.find((i) => (i.expected ?? '').trim().includes(' '));
-  if (ready.length > 0) {
-    return [...new Set([...(phrase ? [phrase] : []), ...ready])].slice(0, 2);
-  }
+  const phrase = ok.find((i) => (i.expected ?? '').trim().includes(' '));
   // Si no hay, la que arregló al terminar una Ranked (aunque no le saliera a la primera).
-  return ctx.items
-    .filter((i) => i.practiced && i.fixed && i.state < 2 && (i.last_fail_on ?? '') < ctx.today)
-    .sort(byRecent)
-    .slice(0, 2);
+  const ready =
+    ok.length > 0
+      ? [...new Set([...(phrase ? [phrase] : []), ...ok])]
+      : before.filter((i) => i.fixed && (i.last_fail_on ?? '') < ctx.today).sort(byRecent);
+  return { escaped, ready: ready.filter((i) => i !== escaped).slice(0, 2) };
+}
+
+export function reviewItems(ctx: PlanMaterials): PlanItem[] {
+  const { escaped, ready } = reviewParts(ctx);
+  return [...(escaped ? [escaped] : []), ...ready];
+}
+
+/** Lo que el Coach puede decir hoy: sólo datos, y sólo de lo que la sesión de hoy va a traer. */
+export interface CoachVoice {
+  /** Los que tiene por entrenar. */
+  errors: number;
+  /** El tema que más se le escapa. */
+  top: { key: string; title: string; times: number } | null;
+  /** Se le escapó algo ese día y hoy abre con eso. */
+  escaped_on: string | null;
+  /** Cuántas de otro día se comprueban hoy, y desde cuándo. */
+  ready: number;
+  ready_on: string | null;
+}
+
+export function coachVoice(ctx: PlanMaterials): CoachVoice {
+  const { escaped, ready } = reviewParts(ctx);
+  const [top] = topicsOfItems(ctx.items).sort((a, b) => b.reason.times - a.reason.times);
+  const good = ready.filter((i) => i.state === 1);
+  return {
+    errors: ctx.counts.to_train,
+    top: top
+      ? {
+          key: top.key,
+          title: topicCopy(top.key, top.topic, {
+            target: ctx.target_language,
+            source: ctx.source_language,
+          }).title,
+          times: top.reason.times,
+        }
+      : null,
+    escaped_on: escaped?.last_fail_on ?? null,
+    ready: good.length,
+    ready_on:
+      good
+        .map((i) => i.last_ok_on!)
+        .sort()
+        .at(-1) ?? null,
+  };
 }
 
 /** Los de una misma partida, juntos (la revancha), en el lugar del primero. Lo de otro día no se mueve. */
@@ -677,8 +739,8 @@ export const revengeOf = (i: SessionItem | undefined): string | null =>
 
 /** El último día que le salió algo que hoy se comprueba. null = hoy no hay nada de otro día. */
 export function checkOn(ctx: PlanMaterials): string | null {
-  const days = reviewItems(ctx)
-    .filter((i) => i.state === 1 || i.fixed)
+  const days = reviewParts(ctx)
+    .ready.filter((i) => i.state === 1 || i.fixed)
     .map((i) => i.last_ok_on ?? i.last_fail_on ?? '');
   return days.sort().at(-1) || null;
 }
@@ -930,6 +992,7 @@ export function buildPlanDay(
       mistakes: [],
       plan: { id: plan.id, week: plan.week, day: dayNumber, kind: day.kind, title },
       counts: ctx.counts,
+      topicKey: day.topic_key,
     },
   };
 }

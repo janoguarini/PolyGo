@@ -21,6 +21,9 @@ jest.mock('react-native-safe-area-context', () => {
 });
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn(), playCorrectRising: jest.fn() }));
 jest.mock('@/features/learning/speech', () => ({ speak: jest.fn(), stopSpeaking: jest.fn() }));
+jest.mock('../useGloss', () => ({
+  useGloss: () => jest.requireActual('@shared/coachWhy').NO_GLOSS,
+}));
 jest.mock('../rivals', () => ({ useRivalAvatars: () => ({}) }));
 
 jest.mock('@/features/learning/components/FoxCheer', () => {
@@ -62,6 +65,7 @@ const session = (items: Record<string, Partial<SessionItem>>) =>
     counts: COUNTS,
     topicOf: {},
     topics: {},
+    course: { target: 'en', source: 'es' },
   }) as unknown as PlanSession;
 
 const onFinished = jest.fn();
@@ -197,4 +201,31 @@ it('con «reducir movimiento» no hay festejo a pantalla completa, y el error qu
     expect(screen.getByText('chau')).toBeTruthy();
     await next();
   }
+});
+
+const blank = (sentence: string, answerIs: string, other: string) => {
+  const s = session({ a: { origin: 'ranked' } });
+  s.exercises = [
+    {
+      ...exercise('a'),
+      type: 'fill_blank',
+      payload: { type: 'fill_blank', sentence, translation: 'x', options: [answerIs, other] },
+      answer: answerIs,
+    } as Exercise,
+  ];
+  return s;
+};
+
+it('al fallar dice la regla en una línea, y si no es segura no dice nada', async () => {
+  const { unmount } = await render(<Player s={blank('I ate ___ apple.', 'an', 'a')} />);
+  await answer('a');
+  expect(
+    screen.getByText('Antes de un sonido de vocal, «a» pasa a «an»: «an apple».'),
+  ).toBeTruthy();
+  await unmount();
+
+  await render(<Player s={blank('I ate ___ apple.', 'an', 'the')} />);
+  await answer('the');
+  expect(screen.getByText('Continuar')).toBeTruthy();
+  expect(screen.queryByText(/«an»/)).toBeNull();
 });

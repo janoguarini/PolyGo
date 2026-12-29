@@ -18,7 +18,17 @@ interface Props {
   answer: string | null;
   /** Significado de la respuesta en el idioma del usuario («Escucha y elige»: qué quiere decir lo que oíste). */
   meaning?: string | null;
+  /** Al fallar una frase, qué parte estaba mal y cuál iba (el Coach). Sin esto, se tacha entera. */
+  marks?: AnswerMarks | null;
 }
+
+export interface AnswerMarks {
+  given: readonly { text: string; marked: boolean }[];
+  right: readonly { text: string; marked: boolean }[];
+}
+
+/** Con su lectura encima (pinyin, romaji): se muestra entera, sin partirla. */
+const isReadingText = (s: string) => /[\u3040-\u30ff\u3400-\u9fff]/.test(s);
 
 /** Cómo coincidió la respuesta: exacta, otra forma aceptada, con error de tipeo o incorrecta. */
 export type AnswerMatch = 'exact' | 'alternative' | 'typo' | 'wrong';
@@ -47,7 +57,7 @@ export function pairsFromAnswer(answer: string | null): Map<string, string> {
  * Resumen de la respuesta, en el centro de la pantalla mientras se ve el feedback:
  * lo que respondió el usuario y, si no coincide, la forma correcta en grande.
  */
-export function AnswerRecap({ exercise, verdict, answer, meaning }: Props) {
+export function AnswerRecap({ exercise, verdict, answer, meaning, marks }: Props) {
   const styles = useStyles();
   const t = useStrings(answerRecapStrings);
   const { payload } = exercise;
@@ -94,6 +104,7 @@ export function AnswerRecap({ exercise, verdict, answer, meaning }: Props) {
   const alternative = match === 'alternative';
   const exact = match === 'exact';
   const showGiven = !exact && given.length > 0;
+  const marked = verdict.correct ? null : marks;
 
   return (
     <Animated.View entering={FadeIn.duration(260)} style={styles.card}>
@@ -102,13 +113,23 @@ export function AnswerRecap({ exercise, verdict, answer, meaning }: Props) {
           <Text variant="overline" color={alternative ? 'success' : undefined}>
             {alternative ? t.yourAnswerCorrect : t.yourAnswer}
           </Text>
-          <Text
-            variant="heading"
-            color={alternative ? 'textStrong' : verdict.correct ? 'text' : 'danger'}
-            style={!verdict.correct && styles.struck}
-          >
-            {given}
-          </Text>
+          {marked ? (
+            <Text variant="heading" color="text" accessibilityLabel={given}>
+              {marked.given.map((p, i) => (
+                <Text key={i} variant="heading" style={p.marked ? styles.bad : undefined}>
+                  {p.text}
+                </Text>
+              ))}
+            </Text>
+          ) : (
+            <Text
+              variant="heading"
+              color={alternative ? 'textStrong' : verdict.correct ? 'text' : 'danger'}
+              style={!verdict.correct && styles.struck}
+            >
+              {given}
+            </Text>
+          )}
         </View>
       ) : null}
 
@@ -118,9 +139,24 @@ export function AnswerRecap({ exercise, verdict, answer, meaning }: Props) {
         </Text>
         <View style={styles.answerRow}>
           <View style={styles.flex}>
-            <TargetText variant="title" color="textStrong">
-              {verdict.expected}
-            </TargetText>
+            {marked && !isReadingText(verdict.expected) ? (
+              <Text variant="title" color="textStrong" accessibilityLabel={verdict.expected}>
+                {marked.right.map((p, i) => (
+                  <Text
+                    key={i}
+                    variant="title"
+                    color="textStrong"
+                    style={p.marked ? styles.good : undefined}
+                  >
+                    {p.text}
+                  </Text>
+                ))}
+              </Text>
+            ) : (
+              <TargetText variant="title" color="textStrong">
+                {verdict.expected}
+              </TargetText>
+            )}
             {meaning ? (
               <Text variant="bodyStrong" color="textMuted">
                 {meaning}
@@ -151,6 +187,8 @@ const useStyles = themedStyles(() =>
     answerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     pair: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     struck: { textDecorationLine: 'line-through' },
+    bad: { color: colors.danger, textDecorationLine: 'underline' },
+    good: { color: colors.success },
     flex: { flex: 1 },
   }),
 );

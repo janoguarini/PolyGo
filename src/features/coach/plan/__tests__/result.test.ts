@@ -98,3 +98,9 @@ describe('newParts', () => {
 it('daysBetween', () => {
   expect(daysBetween('2026-12-28', '2027-01-02')).toBe(5);
 });
+
+it('las mismas palabras en otro orden: se marca el tramo que se movió', () => {
+  const parts = newParts('I have a car red', 'I have a red car');
+  expect(parts.filter((p) => p.isNew).map((p) => p.text.trim())).toEqual(['red car']);
+  expect(parts.map((p) => p.text).join('')).toBe('I have a red car');
+});
