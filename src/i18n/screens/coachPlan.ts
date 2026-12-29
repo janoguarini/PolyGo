@@ -278,7 +278,7 @@ export const coachPlanStrings = defineStrings({
     dayDone: (n: number) => `Dia ${n}, feito`,
     week: 'Sua semana',
     mastered: (n: number) => (n === 1 ? '1 erro superado' : `${n} erros superados`),
-    toTrain: (n: number) => (n === 1 ? 'Falta treinar 1' : `Faltam treinar ${n}`),
+    toTrain: (n: number) => (n === 1 ? 'Falta 1 para treinar' : `Faltam ${n} para treinar`),
     noneToTrain: 'Não falta treinar nenhum',
     progressSub: 'Um erro fica superado quando você acerta em dois dias diferentes.',
     allErrors: 'Todos os seus erros',

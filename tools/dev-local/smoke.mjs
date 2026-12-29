@@ -44,7 +44,13 @@ check('función del Coach', coach.data?.supported === true, coach.error?.message
 const start = await api.functions.invoke('coach-patterns', {
   body: { action: 'start', session_id: crypto.randomUUID(), kind: 'patterns', level: 'A1' },
 });
-check('diagnóstico del Coach', start.data?.phase === 'diagnostic', start.error?.message);
+// Con el Coach nuevo encendido y sin Plus, la única puerta es el día del plan (409 plan_only).
+const door = await start.error?.context?.json?.().catch(() => null);
+check(
+  'diagnóstico del Coach',
+  start.data?.phase === 'diagnostic' || door?.error === 'plan_only',
+  door?.error ?? start.error?.message,
+);
 const tts = await fetch(`${url}/storage/v1/object/public/tts/en/manifest.json`);
 check('audios', tts.ok);
 const next = await fetch(`${url}/dev/v1/next-day`, {
