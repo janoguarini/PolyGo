@@ -91,6 +91,8 @@ export type AnalyticsEvent =
   | 'plan_day_started'
   | 'plan_day_completed'
   | 'plan_week_completed'
+  | 'extra_session_started'
+  | 'extra_session_completed'
   | 'item_mastered'
   | 'topic_history_viewed'
   | 'ranked_fix_shown'

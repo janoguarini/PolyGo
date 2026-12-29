@@ -165,10 +165,10 @@ describe('a dónde lleva entrenar errores', () => {
     ],
     ['ya hizo el de hoy', on({ day: 2, doneToday: true, free: 1 }), { kind: 'done' }, '/practice'],
     [
-      'ya hizo el de hoy, con Plus: sesión suelta',
+      'ya hizo el de hoy, con Plus: seguir entrenando',
       on({ day: 2, doneToday: true, plus: true }),
       { kind: 'loose' },
-      '/coach-session',
+      { pathname: '/coach-day', params: { extra: expect.any(String) } },
     ],
     ['sin lecciones hechas', on({}, { plan: null, started: false }), { kind: 'lesson' }, '/'],
     ['sin red y sin nada guardado', { isLoading: false }, { kind: 'classic' }, '/x'],

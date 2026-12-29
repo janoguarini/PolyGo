@@ -14,7 +14,7 @@ import { dayReason, dayTitle, nextTitle, PLAN_MINUTES, todayOf, usePlanCopy } fr
 import { trackCoach, useSeen } from './events';
 import { Piles } from './Piles';
 import { Says } from './Says';
-import { trainDoor } from './train';
+import { extraHref, trainDoor } from './train';
 import { todayLine } from './voice';
 
 export const openDay = (day: number) =>
@@ -65,6 +65,16 @@ export function TodayCard({ home }: { home: CoachHomeOn }) {
             onPress={() => {
               trackCoach('plus_offer_tapped', { place: 'continue_today' });
               router.push(plusHref('coach_continue_today'));
+            }}
+          />
+        ) : null}
+        {home.plus ? (
+          <Button
+            label={w.more}
+            variant={canAdvance ? 'ghost' : 'secondary'}
+            onPress={() => {
+              trackCoach('coach_card_tapped', { place: 'today', status: 'loose' });
+              router.push(extraHref());
             }}
           />
         ) : null}

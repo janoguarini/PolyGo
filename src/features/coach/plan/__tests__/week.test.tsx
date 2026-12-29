@@ -31,7 +31,7 @@ jest.mock('../api', () => {
   const openCoachChest = (plan: string) => mockOpen(plan);
   return { openCoachChest, fetchWeekReview: (plan: string) => mockReview(plan) };
 });
-jest.mock('../train', () => ({ trainDoor: () => null }));
+jest.mock('../train', () => ({ trainDoor: () => null, extraHref: () => 'extra' }));
 jest.mock('@/features/profile/hooks', () => ({
   useMyProfile: () => ({ data: { profile: { avatar_id: 'skin-classic', avatar_path: null } } }),
 }));
@@ -194,5 +194,14 @@ describe('listo por hoy', () => {
     await render(<TodayCard home={home({ day: 2, free: 0, plus: true, doneToday: true })} />);
     expect(screen.getByText(t.advance(2))).toBeTruthy();
     expect(screen.queryByText(w.plusToday)).toBeNull();
+    await fireEvent.press(screen.getByText(w.more));
+    expect(mockPush).toHaveBeenLastCalledWith('extra');
+  });
+
+  it('«Seguir entrenando» es sólo con Plus y con el día hecho', async () => {
+    await render(<TodayCard home={home({ day: 2, free: 1, doneToday: true })} />);
+    expect(screen.queryByText(w.more)).toBeNull();
+    await render(<TodayCard home={home({ day: 2, free: 0, plus: true })} />);
+    expect(screen.queryByText(w.more)).toBeNull();
   });
 });

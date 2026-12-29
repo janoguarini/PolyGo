@@ -24,6 +24,9 @@
 //   POST {action: 'start', kind: 'fix', session_id, battle_id}
 //     → un error de esa partida para arreglarlo ahí mismo, siempre gratis (shared/coachFix.ts).
 //       {phase: 'none'} si no hay nada para ofrecer.
+//   POST {action: 'start', kind: 'extra', session_id, time_zone}
+//     → «Seguir entrenando»: con Plus y el día de hoy hecho, otra sesión con sus errores, sin límite.
+//       {phase: 'none'} si ya los practicó.
 //
 // Separada de learning-session a propósito: si algo falla acá, sólo se ve afectado el Coach; las
 // lecciones y los repasos no pasan por esta función.
@@ -38,6 +41,7 @@ import {
   CoachStartError,
   loadCoachPatterns,
   startCoachSession,
+  startExtra,
   startPlanDay,
   startRankedFix,
   weekReview,
@@ -79,6 +83,9 @@ const KNOWN: Record<string, number> = {
   session_closed: 409,
   plan_changed: 409,
   plan_wait: 409,
+  plan_off: 409,
+  plan_pending: 409,
+  plus_only: 403,
 };
 
 Deno.serve(async (req: Request) => {
@@ -162,7 +169,7 @@ Deno.serve(async (req: Request) => {
       if (
         typeof sessionId !== 'string' ||
         !UUID.test(sessionId) ||
-        !['patterns', 'ranked', 'plan', 'fix'].includes(kind as string) ||
+        !['patterns', 'ranked', 'plan', 'fix', 'extra'].includes(kind as string) ||
         (kind === 'fix' && !(typeof battleId === 'string' && UUID.test(battleId))) ||
         (kind === 'plan' && !(Number.isInteger(day) && Number(day) >= 1 && Number(day) <= 7)) ||
         !(
@@ -188,6 +195,7 @@ Deno.serve(async (req: Request) => {
           const request = { sessionId, battleId: String(battleId), timeZone };
           return json(await startRankedFix(db, userId, request));
         }
+        if (kind === 'extra') return json(await startExtra(db, userId, { sessionId, timeZone }));
         await assertFreeSession(db, userId);
         const request = {
           sessionId,

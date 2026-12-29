@@ -1,13 +1,13 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert } from 'react-native';
+import { Alert, StyleSheet } from 'react-native';
 
 import type { DiagnosticAnswer, DiagnosticPlan } from '@shared/coachDiagnostic';
 import type { PlanSession, WeekReview } from '@shared/coachPlanService';
 import { coachCheckAnswer } from '@shared/coachSession';
 
-import { Button, ErrorState, LoadingState, Screen } from '@/design-system';
+import { Button, ErrorState, LoadingState, Mascot, Screen, Text, spacing } from '@/design-system';
 import { useAuth } from '@/features/auth/AuthProvider';
 import {
   coachFinishInput,
@@ -15,7 +15,7 @@ import {
   type CoachFinishResult,
 } from '@/features/coach/coachFinish';
 import { CoachPatternsError } from '@/features/coach/patterns';
-import { invalidateCoach, startPlan, useCoachHome } from '@/features/coach/plan/api';
+import { invalidateCoach, startExtra, startPlan, useCoachHome } from '@/features/coach/plan/api';
 import { dayTitle, usePlanCopy } from '@/features/coach/plan/copy';
 import { trackCoach } from '@/features/coach/plan/events';
 import { DayFinal, type SaveState } from '@/features/coach/plan/DayFinal';
@@ -24,6 +24,7 @@ import { dayResult, type DayResult } from '@/features/coach/plan/result';
 import { canPlayRound, Round } from '@/features/coach/plan/Round';
 import { roundMaterial, type RoundMaterial } from '@/features/coach/plan/roundGame';
 import { useCoachStage } from '@/features/coach/plan/stage';
+import { extraHref } from '@/features/coach/plan/train';
 import { simulating } from '@/features/coach/plan/simulate';
 import { WeekEnd } from '@/features/coach/plan/WeekEnd';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
@@ -33,6 +34,9 @@ import type { PlayerState } from '@/features/learning/player';
 import { uuid } from '@/features/learning/random';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { localDateString } from '@/features/learning/api';
+import { useNextLessonId } from '@/features/onboarding/tour';
+import { useStrings } from '@/i18n';
+import { coachWeekStrings } from '@/i18n/screens/coachWeek';
 import { useScreenReader } from '@/lib/useScreenReader';
 import { plusHref } from '@/features/plus/plusLink';
 import { suppressXpAnnouncements } from '@/features/xp/announce';
@@ -45,9 +49,11 @@ import { XpRewardCard } from '@/features/xp/XpRewardCard';
  * empieza por las 6 preguntas. Salir a la mitad no gasta otra: hoy vuelve la misma sesión.
  */
 export default function CoachDayRoute() {
+  // Otra sesión extra desde el final de una: empieza de cero.
+  const { extra } = useLocalSearchParams<{ extra?: string }>();
   return (
     <SessionLanguageProvider>
-      <CoachDayScreen />
+      <CoachDayScreen key={extra ?? 'day'} />
     </SessionLanguageProvider>
   );
 }
@@ -55,6 +61,8 @@ export default function CoachDayRoute() {
 type Phase =
   | { kind: 'loading' }
   | { kind: 'error' }
+  /** «Seguir entrenando» sin nada que repasar: a su próxima lección. */
+  | { kind: 'none' }
   | { kind: 'quiz'; plan: DiagnosticPlan }
   | { kind: 'session'; session: PlanSession; id: string }
   | { kind: 'round'; session: PlanSession; result: DayResult; material: RoundMaterial }
@@ -73,10 +81,22 @@ const grade: RemoteGrader = (exercise, answer, context) =>
     explanation: exercise.explanation,
   });
 
+const open = (
+  extra: boolean,
+  sessionId: string,
+  day: number,
+  level: string | null,
+  diagnostic?: DiagnosticAnswer[],
+) => (extra ? startExtra(sessionId) : startPlan({ sessionId, day, level, diagnostic }));
+
 function CoachDayScreen() {
   const t = usePlanCopy();
   const qc = useQueryClient();
-  const day = Number(useLocalSearchParams<{ day?: string }>().day);
+  const params = useLocalSearchParams<{ day?: string; extra?: string }>();
+  const day = Number(params.day);
+  const extra = params.extra !== undefined;
+  const w = useStrings(coachWeekStrings);
+  const nextLesson = useNextLessonId();
   const home = useCoachHome().data;
   const plus = home?.enabled === true && home.plus;
   // Hablar de días gratis sólo con quien los usa.
@@ -136,30 +156,23 @@ function CoachDayScreen() {
   // Reintentar usa el mismo id: el servidor devuelve la misma sesión, sin contarla dos veces.
   const start = useCallback(async () => {
     try {
-      const res = await startPlan({
-        sessionId,
-        day,
-        level: level ?? null,
-        diagnostic: diagnostic.current,
-      });
-      if (res.phase === 'diagnostic') {
-        setPhase({ kind: 'quiz', plan: res.plan });
+      const res = await open(extra, sessionId, day, level ?? null, diagnostic.current);
+      if (res.phase === 'diagnostic' || res.phase === 'none') {
+        setPhase(res.phase === 'none' ? { kind: 'none' } : { kind: 'quiz', plan: res.plan });
         return;
       }
       invalidateCoach(qc, userId);
       if (res.phase === 'clean') await finish(res, res.session_id, []);
       else {
-        trackCoach('plan_day_started', {
-          day: res.plan.day,
-          type: res.plan.kind,
-          exercises: res.exercises.length,
-        });
+        const exercises = res.exercises.length;
+        if (res.extra) trackCoach('extra_session_started', { exercises });
+        else trackCoach('plan_day_started', { day: res.plan.day, type: res.plan.kind, exercises });
         setPhase({ kind: 'session', session: res, id: res.session_id });
       }
     } catch (e) {
       const code = e instanceof CoachPatternsError ? e.code : null;
-      if (code === 'coach_trial_exhausted') {
-        router.replace(plusHref('coach_day'));
+      if (code === 'coach_trial_exhausted' || code === 'plus_only') {
+        router.replace(plusHref(code === 'plus_only' ? 'coach_continue_today' : 'coach_day'));
         return;
       }
       // Cambió en otro teléfono, ya lo hizo, o se apagó: la pestaña muestra lo que toca.
@@ -169,7 +182,7 @@ function CoachDayScreen() {
       }
       setPhase({ kind: 'error' });
     }
-  }, [sessionId, day, level, qc, userId, finish, leave]);
+  }, [sessionId, day, extra, level, qc, userId, finish, leave]);
 
   const retry = () => {
     setPhase({ kind: 'loading' });
@@ -180,9 +193,9 @@ function CoachDayScreen() {
     if (started.current) return;
     started.current = true;
     // Un estado simulado no abre sesiones de verdad.
-    if (simulating() || !(day >= 1 && day <= 7)) leave();
+    if (simulating() || !(extra || (day >= 1 && day <= 7))) leave();
     else void start();
-  }, [start, day, leave]);
+  }, [start, day, extra, leave]);
 
   const confirmExit = useCallback(
     () =>
@@ -204,7 +217,11 @@ function CoachDayScreen() {
   // Si subió de nivel: primero termina el final del día y, al tocar el botón, las pantallas de nivel.
   const levelUp = useLevelUpGate({
     before: phase.kind === 'final' ? xpBefore : undefined,
-    actions: { done: leave, plus: () => router.replace(plusHref('coach_day_two')) },
+    actions: {
+      done: leave,
+      plus: () => router.replace(plusHref('coach_day_two')),
+      more: () => router.replace(extraHref()),
+    },
   });
   if (levelUp.screen) return levelUp.screen;
 
@@ -214,6 +231,36 @@ function CoachDayScreen() {
       <Screen edges={['top', 'bottom']} scroll={false}>
         <ErrorState message={t.startError} onRetry={retry} />
         <Button label={t.leave} variant="secondary" onPress={leave} />
+      </Screen>
+    );
+  }
+  if (phase.kind === 'none') {
+    return (
+      <Screen
+        edges={['top', 'bottom']}
+        contentStyle={styles.none}
+        footer={
+          <>
+            <Button
+              label={w.nextLesson}
+              size="lg"
+              onPress={() =>
+                nextLesson
+                  ? router.replace({ pathname: '/lesson/[id]', params: { id: nextLesson } })
+                  : router.navigate('/')
+              }
+            />
+            <Button label={t.finish} variant="ghost" onPress={leave} />
+          </>
+        }
+      >
+        <Mascot pose="wave" height={150} />
+        <Text variant="title" color="textStrong" align="center" accessibilityRole="header">
+          {w.allDone}
+        </Text>
+        <Text color="text" align="center">
+          {w.allDoneBody}
+        </Text>
       </Screen>
     );
   }
@@ -276,6 +323,8 @@ function CoachDayScreen() {
   const gained = saved === 'saved' && xpBefore && xp && xp.total > xpBefore.total;
   const xpCard = gained ? <XpRewardCard compact before={xpBefore} saved /> : null;
   const { plan, review } = phase.session;
+  // Con lo de hoy guardado: antes, el servidor todavía no sabe que lo hizo.
+  const more = plus && saved === 'saved' ? levelUp.guard('more') : undefined;
   if (plan.kind === 'before_after' && review) {
     return (
       <WeekEnd
@@ -284,7 +333,12 @@ function CoachDayScreen() {
         saved={saved}
         fallback={withToday(review, phase.session, phase.result)}
         xp={xpCard}
-        footer={<Button label={t.nextWeek} size="lg" onPress={levelUp.guard('done')} />}
+        footer={
+          <>
+            <Button label={t.nextWeek} size="lg" onPress={levelUp.guard('done')} />
+            {more ? <Button label={w.more} variant="secondary" onPress={more} /> : null}
+          </>
+        }
       />
     );
   }
@@ -297,19 +351,29 @@ function CoachDayScreen() {
       saved={saved}
       planDay={plan.day}
       practiced={plan.title}
-      tomorrow={next ? t.tomorrow(dayTitle(t, next)) : null}
+      tomorrow={next && !extra ? t.tomorrow(dayTitle(t, next)) : null}
+      extra={extra}
       usesFree={usesFree}
       offer={!plus && next?.locked === true}
       xp={xpCard}
       onPlus={levelUp.guard('plus')}
+      onMore={more}
       onDone={levelUp.guard('done')}
     />
   );
 }
 
+const styles = StyleSheet.create({
+  none: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
+});
+
 /** Sin frases ni nombres: qué día, de qué tipo y si gastó una gratis. */
 function trackDayDone(session: PlanSession, result: DayResult, plus: boolean) {
   const { day, kind } = session.plan;
+  if (session.extra) {
+    trackCoach('extra_session_completed', { exercises: result.total, right: result.right });
+    return;
+  }
   trackCoach('plan_day_completed', {
     day,
     type: kind,

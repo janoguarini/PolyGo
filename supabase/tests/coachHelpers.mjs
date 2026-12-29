@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 import { createDb, createUser, as } from './harness.mjs';
 import { helpers, answerAll, rightAnswer, wrongAnswer, TZ, j } from './learningHelpers.mjs';
-import { coachHome, startPlanDay } from '../../shared/coachPlanService.ts';
+import { coachHome, startExtra, startPlanDay } from '../../shared/coachPlanService.ts';
 
 const at = (path) => new URL(path, import.meta.url);
 export const readMigration = (file) =>
@@ -25,6 +25,7 @@ export const COACH_FILES = [
   '20270425120000_coach_day_xp.sql',
   '20270426120000_coach_one_day.sql',
   '20270427120000_coach_chest.sql',
+  '20270428120000_coach_extra.sql',
 ];
 /** Vuelve atrás hasta `file` inclusive, de la más nueva a la más vieja. */
 export async function undoTo(db, file) {
@@ -85,6 +86,8 @@ export async function coachWorld() {
       diagnostic,
     });
   };
+  const extra = (user, id = randomUUID(), tz = TZ) =>
+    startExtra(rpc, user, { sessionId: id, timeZone: tz });
   const finish = (user, s, right = () => true, tz = TZ, when = new Date()) =>
     as(db, 'authenticated', user, () =>
       h.call('coach_finish_session', [
@@ -197,6 +200,7 @@ export async function coachWorld() {
     grantPlus,
     home,
     start,
+    extra,
     finish,
     nextDay,
     used,

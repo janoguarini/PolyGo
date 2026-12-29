@@ -124,3 +124,38 @@ it('sin conexión no muestra una racha que no se confirmó', async () => {
   expect(screen.queryByText('5 días de racha')).toBeNull();
   expect(screen.getByText('Se suma cuando vuelva internet')).toBeTruthy();
 });
+
+describe('«Seguir entrenando»', () => {
+  const extra = (props: Partial<Parameters<typeof DayFinal>[0]>) =>
+    render(
+      <DayFinal
+        result={RESULT}
+        today="2026-12-29"
+        language="en"
+        planDay={1}
+        practiced={null}
+        tomorrow={null}
+        usesFree={false}
+        saved="saved"
+        onPlus={() => {}}
+        onDone={() => {}}
+        {...props}
+      />,
+    );
+
+  it('el final de una sesión extra lo dice, sin día, cofre ni tarjeta para compartir', async () => {
+    const onMore = jest.fn();
+    await extra({ extra: true, onMore });
+    expect(screen.getByText('Sesión extra')).toBeTruthy();
+    expect(screen.queryByText(/día 1/)).toBeNull();
+    expect(screen.queryByText(/cofre/)).toBeNull();
+    expect(screen.queryByText('Compartir mi día')).toBeNull();
+    await fireEvent.press(screen.getByText('Seguir entrenando'));
+    expect(onMore).toHaveBeenCalled();
+  });
+
+  it('sin Plus no está', async () => {
+    await show();
+    expect(screen.queryByText('Seguir entrenando')).toBeNull();
+  });
+});

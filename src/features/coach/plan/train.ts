@@ -25,7 +25,7 @@ export type TrainDoor =
   | { kind: 'locked' }
   /** Hizo el de hoy. */
   | { kind: 'done' }
-  /** Hizo el de hoy y tiene Plus: una sesión suelta con sus errores. */
+  /** Hizo el de hoy y tiene Plus: otra sesión con sus errores (coach-day con `extra`). */
   | { kind: 'loose' };
 
 /** null mientras no se sabe. Sin red y sin nada guardado, lo de siempre (el servidor igual lo cuida). */
@@ -48,6 +48,12 @@ export function trainDoor(home: { data?: CoachHome; isLoading: boolean }): Train
   return { kind: data.plus && data.counts.to_train > 0 ? 'loose' : 'done' };
 }
 
+/** «Seguir entrenando». Cada una es una pantalla nueva, también desde el final de otra. */
+export const extraHref = (): Href => ({
+  pathname: '/coach-day',
+  params: { extra: String(Date.now()) },
+});
+
 export function trainHref(door: TrainDoor, classic: Href): Href {
   switch (door.kind) {
     case 'classic':
@@ -59,7 +65,7 @@ export function trainHref(door: TrainDoor, classic: Href): Href {
     case 'locked':
       return plusHref('coach_today');
     case 'loose':
-      return '/coach-session';
+      return extraHref();
     case 'done':
       return '/practice';
   }

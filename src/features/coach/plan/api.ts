@@ -3,7 +3,12 @@ import { useCallback } from 'react';
 
 import type { DiagnosticAnswer } from '@shared/coachDiagnostic';
 import type { CoachCounts, CoachState, PlanDayKind } from '@shared/coachPlan';
-import type { CoachHome, PlanStartResponse, WeekReview } from '@shared/coachPlanService';
+import type {
+  CoachHome,
+  ExtraStartResponse,
+  PlanStartResponse,
+  WeekReview,
+} from '@shared/coachPlanService';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { userTimeZone } from '@/features/learning/api';
@@ -82,6 +87,15 @@ export function startPlan(request: {
     ...rest,
   });
 }
+
+/** «Seguir entrenando»: con Plus y el día de hoy hecho, otra sesión con sus errores. */
+export const startExtra = (sessionId: string) =>
+  invokeCoachPatterns<ExtraStartResponse>({
+    action: 'start',
+    kind: 'extra',
+    session_id: sessionId,
+    time_zone: userTimeZone(),
+  });
 
 /** El informe de una semana terminada, o sin `plan` el de la que está haciendo. */
 export const fetchWeekReview = (plan?: string) =>

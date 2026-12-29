@@ -21,6 +21,7 @@ import { canShareImages } from '@/features/share/ShareAchievement';
 import { useStrings } from '@/i18n';
 import { useLanguageName } from '@/i18n/languages';
 import { coachGameStrings } from '@/i18n/screens/coachGame';
+import { coachWeekStrings } from '@/i18n/screens/coachWeek';
 import { playCorrectRising, playSound } from '@/lib/sounds';
 import { useScreenReader } from '@/lib/useScreenReader';
 
@@ -66,8 +67,10 @@ export function DayFinal({
   usesFree,
   saved,
   offer = false,
+  extra = false,
   xp,
   onPlus,
+  onMore,
   onDone,
 }: {
   result: DayResult;
@@ -85,12 +88,17 @@ export function DayFinal({
   offer?: boolean;
   /** La tarjeta de XP: sólo cuando el servidor confirmó el día. */
   xp?: ReactNode;
+  /** «Seguir entrenando»: no es un día del plan. */
+  extra?: boolean;
   onPlus: () => void;
+  /** Con Plus y lo de hoy ya guardado: otra sesión. */
+  onMore?: () => void;
   onDone: () => void;
 }) {
   const styles = useStyles();
   const t = usePlanCopy();
   const { final: f, voice } = useStrings(coachGameStrings);
+  const w = useStrings(coachWeekStrings);
   const languageName = useLanguageName();
   const reduced = useReducedMotion();
   const reader = useScreenReader();
@@ -146,6 +154,7 @@ export function DayFinal({
 
   useSeen('coach_final_seen', {
     day: planDay,
+    ...(extra ? { extra: true } : {}),
     type: beaten ? 'mastered' : hero ? 'improved' : clean ? 'clean' : 'practiced',
   });
 
@@ -161,7 +170,10 @@ export function DayFinal({
         offer ? (
           <PlusOffer onPlus={onPlus} onLater={onDone} />
         ) : (
-          <Button label={t.finish} size="lg" onPress={onDone} />
+          <>
+            <Button label={t.finish} size="lg" onPress={onDone} />
+            {onMore ? <Button label={w.more} variant="secondary" onPress={onMore} /> : null}
+          </>
         )
       }
     >
@@ -174,7 +186,7 @@ export function DayFinal({
       >
         <BrandCard highlight glow contentStyle={styles.poster}>
           <Text variant="caption" color="gold" align="center">
-            {f.day(languageName(language), planDay)}
+            {extra ? w.extra : f.day(languageName(language), planDay)}
           </Text>
           {hero ? (
             <>
@@ -255,7 +267,7 @@ export function DayFinal({
               </View>
             </View>
           ) : null}
-          {hero && canShareImages ? (
+          {hero && !extra && canShareImages ? (
             <Button label={f.share} variant="ghost" onPress={() => setSharing(true)} />
           ) : null}
         </Reveal>

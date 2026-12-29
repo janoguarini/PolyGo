@@ -563,6 +563,15 @@ export function countsAfter(
   return out;
 }
 
+/** La sesión extra: mínimo para abrirla (también en coach_start_extra y sync_xp) y tope. */
+export const EXTRA_MIN = 5;
+export const EXTRA_MAX = 10;
+
+/** coach_extra_context: sus errores sin lo que ya practicó hoy, y esas unidades. */
+export interface ExtraMaterials extends PlanMaterials {
+  practiced: string[];
+}
+
 export interface PlanPayload extends Omit<CoachStartPayload, 'items'> {
   items: Record<string, SessionItem>;
   plan: { id: string; week: number; day: number; kind: PlanDayKind; title: string | null };
@@ -571,6 +580,8 @@ export interface PlanPayload extends Omit<CoachStartPayload, 'items'> {
   topicKey: string | null;
   /** Palabras que ya vio, para la ronda de 30 segundos. Un día empezado antes de esto no las trae. */
   round?: RushWord[];
+  /** «Seguir entrenando»: no es un día del plan. */
+  extra?: true;
 }
 
 const TEXT_TYPES = new Set(['translate_write', 'short_answer', 'complete_word']);
@@ -756,23 +767,10 @@ export function checkOn(ctx: PlanMaterials): string | null {
   return days.sort().at(-1) || null;
 }
 
-/**
- * Arma el día. `diagnostic`: lo que encontraron las 6 preguntas (día 1 con pocos errores). Devuelve
- * también cuánto salió de errores suyos: con poco, el servicio pide primero el diagnóstico.
- */
-export function buildPlanDay(
-  ctx: PlanMaterials,
-  dayNumber: number,
-  seed: string,
-  diagnostic: { plan: DiagnosticPlan; patterns: CoachPattern[] } | null = null,
-  pairs: PairPhrases | null = null,
-): { payload: PlanPayload; own: number } {
+/** Junta los ejercicios de una sesión del servidor sin repetir ninguno: la usan el día del plan y la extra. */
+function sessionBuilder(ctx: PlanMaterials, seed: string, max: number) {
   const course: CoachCourse = { target: ctx.target_language, source: ctx.source_language };
-  const plan = ctx.plan!;
-  const day = plan.days[dayNumber - 1]!;
   const text = coachText(course.source);
-  const kit = coachKit(course);
-
   const exercises: Exercise[] = [];
   const items: PlanPayload['items'] = {};
   const topicOf: Record<string, string> = {};
@@ -780,7 +778,7 @@ export function buildPlanDay(
   const rankedIds: Record<string, number> = {};
   const usedKeys = new Set<string>();
   const usedUnits = new Set<string>();
-  const full = (max = PLAN_SESSION) => exercises.length >= max;
+  const full = (limit = max) => exercises.length >= limit;
 
   const push = (
     exercise: Exercise,
@@ -848,13 +846,85 @@ export function buildPlanDay(
     }
     return done;
   };
-  const pushItems = (list: readonly PlanItem[], max: number) => {
+  const pushItems = (list: readonly PlanItem[], limit: number, review = false) => {
     let added = 0;
     for (const item of list) {
-      if (full() || added >= max) break;
-      if (pushItem(item)) added++;
+      if (full() || added >= limit) break;
+      if (pushItem(item, review)) added++;
     }
   };
+
+  /** Palabras sueltas, hasta que la sesión tenga `upTo`. */
+  const pushWords = (list: readonly PlanWord[], upTo: number) => {
+    for (const word of list) {
+      if (full(upTo)) break;
+      const e = wordExercise(word, ctx.words, seed, course, exercises.length % 2 === 1);
+      if (!e) continue;
+      push(
+        e,
+        {
+          key: coachItemKey({ ...e, answer: word.text }),
+          unit: `word:${word.id}`,
+          origin: 'word',
+          word_ids: [word.id],
+          prompt: word.text,
+          expected: word.translation,
+          failed_at: word.failed ? word.last_at : null,
+          fails: word.failed ? 1 : 0,
+          state: word.failed ? word.state : null,
+        },
+        null,
+        null,
+      );
+    }
+  };
+
+  return {
+    exercises,
+    push,
+    pushItem,
+    pushItems,
+    pushWords,
+    full,
+    /** Lo que viaja, igual en las dos. */
+    payload: () => ({
+      patterns: [],
+      exercises: byBattle(exercises, items),
+      patternOf: {},
+      badges: {},
+      rankedOf: rankedIds,
+      rankedTitle: text.rankedTitle,
+      phase: 'session' as const,
+      course,
+      topicOf,
+      topics,
+      items,
+      mistakes: [],
+      counts: ctx.counts,
+      round: roundWords(ctx),
+    }),
+  };
+}
+
+/**
+ * Arma el día. `diagnostic`: lo que encontraron las 6 preguntas (día 1 con pocos errores). Devuelve
+ * también cuánto salió de errores suyos: con poco, el servicio pide primero el diagnóstico.
+ */
+export function buildPlanDay(
+  ctx: PlanMaterials,
+  dayNumber: number,
+  seed: string,
+  diagnostic: { plan: DiagnosticPlan; patterns: CoachPattern[] } | null = null,
+  pairs: PairPhrases | null = null,
+): { payload: PlanPayload; own: number } {
+  const course: CoachCourse = { target: ctx.target_language, source: ctx.source_language };
+  const plan = ctx.plan!;
+  const day = plan.days[dayNumber - 1]!;
+  const text = coachText(course.source);
+  const kit = coachKit(course);
+
+  const built = sessionBuilder(ctx, seed, PLAN_SESSION);
+  const { exercises, push, pushItem, pushItems, pushWords, full } = built;
 
   const seen = new Set(ctx.seen);
   /** Frases del Coach para el mismo tema: primero las que no vio. */
@@ -958,53 +1028,70 @@ export function buildPlanDay(
     PLAN_SESSION,
   );
   const own = exercises.length;
-  const pool = ctx.words;
-  for (const failed of [true, false]) {
-    for (const word of pool.filter((w) => w.failed === failed)) {
-      if (full(failed ? PLAN_SESSION : COACH_MIN_PATTERN_SESSION)) break;
-      const e = wordExercise(word, pool, seed, course, exercises.length % 2 === 1);
-      if (!e) continue;
-      push(
-        e,
-        {
-          key: coachItemKey({ ...e, answer: word.text }),
-          unit: `word:${word.id}`,
-          origin: 'word',
-          word_ids: [word.id],
-          prompt: word.text,
-          expected: word.translation,
-          failed_at: failed ? word.last_at : null,
-          fails: failed ? 1 : 0,
-          state: failed ? word.state : null,
-        },
-        null,
-        null,
-      );
-    }
-  }
+  pushWords(
+    ctx.words.filter((w) => w.failed),
+    PLAN_SESSION,
+  );
+  pushWords(
+    ctx.words.filter((w) => !w.failed),
+    COACH_MIN_PATTERN_SESSION,
+  );
 
   const title =
     day.topic_key && day.topic ? topicCopy(day.topic_key, day.topic, course).title : null;
-  exercises.splice(0, exercises.length, ...byBattle(exercises, items));
   return {
     own,
     payload: {
-      patterns: [],
-      exercises,
-      patternOf: {},
-      badges: {},
-      rankedOf: rankedIds,
-      rankedTitle: text.rankedTitle,
-      phase: 'session',
-      course,
-      topicOf,
-      topics,
-      items,
-      mistakes: [],
+      ...built.payload(),
       plan: { id: plan.id, week: plan.week, day: dayNumber, kind: day.kind, title },
-      counts: ctx.counts,
       topicKey: day.topic_key,
-      round: roundWords(ctx),
     },
+  };
+}
+
+/**
+ * «Seguir entrenando»: hasta 10 de sus errores. Primero los que están por entrenar y después los que le salieron
+ * otro día. Los de temas que faltan en su semana, al final: son los de los días que vienen. null: no llega a 5.
+ */
+export function buildExtra(ctx: ExtraMaterials, seed: string): PlanPayload | null {
+  const plan = ctx.plan!;
+  const built = sessionBuilder(ctx, seed, EXTRA_MAX);
+  const today = new Set(ctx.practiced);
+  const ahead = new Set(plan.days.filter((d) => !d.done_on).map((d) => d.topic_key));
+  const free = ctx.items.filter(
+    (i) => !today.has(i.unit) && !today.has(i.key) && i.state < 2 && i.failed_at,
+  );
+  const later = (i: PlanItem) => i.topic_key !== null && ahead.has(i.topic_key);
+  const toTrain = free.filter((i) => i.state === 0).sort(byRecent);
+  const gotIt = free
+    .filter((i) => i.state === 1)
+    .sort(
+      (a, b) =>
+        (a.last_ok_on ?? '').localeCompare(b.last_ok_on ?? '') || a.key.localeCompare(b.key),
+    );
+  const words = ctx.words.filter((w) => w.failed && !today.has(`word:${w.id}`));
+  const add = (which: (i: PlanItem) => boolean) => {
+    built.pushItems(toTrain.filter(which), EXTRA_MAX);
+    if (which !== later)
+      built.pushWords(
+        words.filter((w) => w.state === 0),
+        EXTRA_MAX,
+      );
+    built.pushItems(gotIt.filter(which), EXTRA_MAX, true);
+    if (which !== later)
+      built.pushWords(
+        words.filter((w) => w.state === 1),
+        EXTRA_MAX,
+      );
+  };
+  add((i) => !later(i));
+  add(later);
+  if (built.exercises.length < EXTRA_MIN) return null;
+  const last = plan.days.filter((d) => d.done_on).at(-1);
+  return {
+    ...built.payload(),
+    plan: { id: plan.id, week: plan.week, day: last?.day ?? 1, kind: 'mistakes', title: null },
+    topicKey: null,
+    extra: true,
   };
 }

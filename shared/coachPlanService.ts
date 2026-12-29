@@ -12,6 +12,7 @@ import {
   PATTERN_COURSES,
 } from './coachPatterns';
 import {
+  buildExtra,
   buildPlanDay,
   buildWeek,
   checkOn,
@@ -24,6 +25,7 @@ import {
   type CoachCounts,
   type CoachState,
   type CoachVoice,
+  type ExtraMaterials,
   type PlanContext,
   type PlanDayKind,
   type PlanMaterials,
@@ -386,6 +388,45 @@ export async function startPlanDay(
     p_payload: session,
   })) as { session_id: string; payload: PlanSession; reused: boolean };
   return { ...started.payload, session_id: started.session_id, reused: started.reused };
+}
+
+/** «Seguir entrenando»: la sesión, o 'none' si ya practicó hoy casi todos sus errores. */
+export type ExtraStartResponse =
+  (PlanSession & { session_id: string; reused: boolean }) | { phase: 'none' };
+
+/**
+ * Una sesión suelta después del día de hoy. Sólo con Plus y con el día hecho: lo vuelve a comprobar la base
+ * (coach_start_extra). Una ya empezada se retoma aunque Plus haya vencido.
+ */
+export async function startExtra(
+  db: CoachDb,
+  userId: string,
+  { sessionId, timeZone }: { sessionId: string; timeZone: string | null },
+): Promise<ExtraStartResponse> {
+  if ((await db('coach_plan_enabled', { p_user: userId })) !== true) {
+    throw new CoachStartError('plan_off', 409);
+  }
+  const where = { p_user: userId, p_session_id: sessionId, p_tz: timeZone };
+  type Started = { session_id: string; payload: PlanSession; reused?: boolean };
+  const open = (await db('coach_open_extra', where)) as Started | null;
+  if (open) return { ...open.payload, session_id: open.session_id, reused: true };
+
+  const ready = await syncPlan(db, userId, timeZone);
+  if (!ready.plus) throw new CoachStartError('plus_only', 403);
+  if (!ready.plan || !hasPlan(ready) || ready.done_today === 0) {
+    throw new CoachStartError('plan_pending', 409);
+  }
+  const ctx = (await db('coach_extra_context', {
+    p_user: userId,
+    p_tz: timeZone,
+  })) as ExtraMaterials;
+  const payload = buildExtra(ctx, sessionId);
+  if (!payload) return { phase: 'none' };
+  const started = (await db('coach_start_extra', {
+    ...where,
+    p_payload: { ...payload, review: null },
+  })) as Started;
+  return { ...started.payload, session_id: started.session_id, reused: started.reused === true };
 }
 
 function withTitles(review: WeekReview, course: CoachCourse): WeekReview {

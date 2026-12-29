@@ -4,6 +4,11 @@ import { defineStrings } from '..';
 export const coachWeekStrings = defineStrings({
   es: {
     plusToday: 'Seguir hoy con Plus',
+    more: 'Seguir entrenando',
+    extra: 'Sesión extra',
+    allDone: 'Ya repasaste bastante por hoy',
+    allDoneBody: 'Con una lección nueva sigues avanzando, y el Coach mira lo que se te escape.',
+    nextLesson: 'Ir a mi próxima lección',
     done: 'Hecho',
     today: 'Hoy',
     tomorrow: 'Mañana',
@@ -39,6 +44,12 @@ export const coachWeekStrings = defineStrings({
   },
   en: {
     plusToday: 'Keep going today with Plus',
+    more: 'Keep training',
+    extra: 'Extra session',
+    allDone: 'You’ve reviewed plenty for today',
+    allDoneBody:
+      'A new lesson keeps you moving, and your Coach will watch for anything that gets away.',
+    nextLesson: 'Go to my next lesson',
     done: 'Done',
     today: 'Today',
     tomorrow: 'Tomorrow',
@@ -72,6 +83,11 @@ export const coachWeekStrings = defineStrings({
   },
   'pt-BR': {
     plusToday: 'Continuar hoje com o Plus',
+    more: 'Continuar treinando',
+    extra: 'Sessão extra',
+    allDone: 'Você já revisou bastante por hoje',
+    allDoneBody: 'Com uma lição nova você continua avançando, e o Coach observa o que escapar.',
+    nextLesson: 'Ir para minha próxima lição',
     done: 'Feito',
     today: 'Hoje',
     tomorrow: 'Amanhã',
@@ -106,6 +122,11 @@ export const coachWeekStrings = defineStrings({
   },
   it: {
     plusToday: 'Continua oggi con Plus',
+    more: 'Continua ad allenarti',
+    extra: 'Sessione extra',
+    allDone: 'Per oggi hai ripassato abbastanza',
+    allDoneBody: 'Con una nuova lezione vai avanti, e il Coach guarda cosa ti sfugge.',
+    nextLesson: 'Vai alla mia prossima lezione',
     done: 'Fatto',
     today: 'Oggi',
     tomorrow: 'Domani',
@@ -141,6 +162,12 @@ export const coachWeekStrings = defineStrings({
   },
   fr: {
     plusToday: 'Continuer aujourd’hui avec Plus',
+    more: 'Continuer à m’entraîner',
+    extra: 'Séance bonus',
+    allDone: 'Tu as assez révisé pour aujourd’hui',
+    allDoneBody:
+      'Avec une nouvelle leçon, tu continues d’avancer, et le Coach repère ce qui t’échappe.',
+    nextLesson: 'Aller à ma prochaine leçon',
     done: 'Fait',
     today: 'Aujourd’hui',
     tomorrow: 'Demain',

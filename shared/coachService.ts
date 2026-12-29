@@ -4,6 +4,7 @@ export {
   assertFreeSession,
   coachHome,
   loadCoachPatterns,
+  startExtra,
   startPlanDay,
   weekReview,
 } from './coachPlanService';

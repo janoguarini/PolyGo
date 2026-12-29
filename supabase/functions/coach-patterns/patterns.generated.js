@@ -10791,6 +10791,8 @@ function patternOf(key, topic, course) {
     examples: s.examples
   };
 }
+var EXTRA_MIN = 5;
+var EXTRA_MAX = 10;
 var TEXT_TYPES = /* @__PURE__ */ new Set(["translate_write", "short_answer", "complete_word"]);
 function repeat(item, seed) {
   const e = item.exercise;
@@ -10890,12 +10892,9 @@ function checkOn(ctx) {
   const days = reviewItems(ctx).filter((i) => i.state === 1 || i.fixed).map((i) => i.last_ok_on ?? i.last_fail_on ?? "");
   return days.sort().at(-1) || null;
 }
-function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
+function sessionBuilder(ctx, seed, max) {
   const course = { target: ctx.target_language, source: ctx.source_language };
-  const plan = ctx.plan;
-  const day = plan.days[dayNumber - 1];
   const text = coachText(course.source);
-  const kit = coachKit(course);
   const exercises = [];
   const items = {};
   const topicOf = {};
@@ -10903,15 +10902,15 @@ function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
   const rankedIds = {};
   const usedKeys = /* @__PURE__ */ new Set();
   const usedUnits = /* @__PURE__ */ new Set();
-  const full = (max = PLAN_SESSION) => exercises.length >= max;
+  const full = (limit = max) => exercises.length >= limit;
   const push = (exercise, item, topicKey, topic) => {
     const unit = item.unit ?? item.key;
     if (usedKeys.has(item.key) || usedUnits.has(unit)) return false;
     usedKeys.add(item.key);
     usedUnits.add(unit);
     const n = exercises.length + 1;
-    const own2 = item.origin === "lesson" && TEXT_TYPES.has(exercise.type);
-    const id = own2 ? `plan-${n}-fix-0` : `plan-${n}`;
+    const own = item.origin === "lesson" && TEXT_TYPES.has(exercise.type);
+    const id = own ? `plan-${n}-fix-0` : `plan-${n}`;
     exercises.push({ ...exercise, id, position: n });
     items[id] = item;
     if (topicKey && topic) {
@@ -10960,17 +10959,74 @@ function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
     }
     return done;
   };
-  const pushItems = (list, max) => {
+  const pushItems = (list, limit, review = false) => {
     let added = 0;
     for (const item of list) {
-      if (full() || added >= max) break;
-      if (pushItem(item)) added++;
+      if (full() || added >= limit) break;
+      if (pushItem(item, review)) added++;
     }
   };
+  const pushWords = (list, upTo) => {
+    for (const word of list) {
+      if (full(upTo)) break;
+      const e = wordExercise(word, ctx.words, seed, course, exercises.length % 2 === 1);
+      if (!e) continue;
+      push(
+        e,
+        {
+          key: coachItemKey({ ...e, answer: word.text }),
+          unit: `word:${word.id}`,
+          origin: "word",
+          word_ids: [word.id],
+          prompt: word.text,
+          expected: word.translation,
+          failed_at: word.failed ? word.last_at : null,
+          fails: word.failed ? 1 : 0,
+          state: word.failed ? word.state : null
+        },
+        null,
+        null
+      );
+    }
+  };
+  return {
+    exercises,
+    push,
+    pushItem,
+    pushItems,
+    pushWords,
+    full,
+    /** Lo que viaja, igual en las dos. */
+    payload: () => ({
+      patterns: [],
+      exercises: byBattle(exercises, items),
+      patternOf: {},
+      badges: {},
+      rankedOf: rankedIds,
+      rankedTitle: text.rankedTitle,
+      phase: "session",
+      course,
+      topicOf,
+      topics,
+      items,
+      mistakes: [],
+      counts: ctx.counts,
+      round: roundWords(ctx)
+    })
+  };
+}
+function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
+  const course = { target: ctx.target_language, source: ctx.source_language };
+  const plan = ctx.plan;
+  const day = plan.days[dayNumber - 1];
+  const text = coachText(course.source);
+  const kit = coachKit(course);
+  const built = sessionBuilder(ctx, seed, PLAN_SESSION);
+  const { exercises, push, pushItem, pushItems, pushWords, full } = built;
   const seen = new Set(ctx.seen);
   const pushDrills = (key, topic, index2, max) => {
     const pattern = diagnostic?.patterns.find((p) => p.key === key) ?? patternOf(key, topic, course);
-    const built = patternExercises(
+    const built2 = patternExercises(
       pattern,
       index2,
       seed,
@@ -10983,7 +11039,7 @@ function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
     const isNew = (e) => !seen.has(coachItemKey(e));
     const known = new Map(ctx.items.map((i) => [i.key, i]));
     let added = 0;
-    for (const e of [...built.filter(isNew), ...built.filter((x) => !isNew(x))]) {
+    for (const e of [...built2.filter(isNew), ...built2.filter((x) => !isNew(x))]) {
       if (full() || added >= max) break;
       const mine = !isBankExercise(e) && diagnostic?.patterns.includes(pattern);
       const example = pattern.examples[0];
@@ -11050,52 +11106,61 @@ function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
     PLAN_SESSION
   );
   const own = exercises.length;
-  const pool = ctx.words;
-  for (const failed of [true, false]) {
-    for (const word of pool.filter((w) => w.failed === failed)) {
-      if (full(failed ? PLAN_SESSION : COACH_MIN_PATTERN_SESSION)) break;
-      const e = wordExercise(word, pool, seed, course, exercises.length % 2 === 1);
-      if (!e) continue;
-      push(
-        e,
-        {
-          key: coachItemKey({ ...e, answer: word.text }),
-          unit: `word:${word.id}`,
-          origin: "word",
-          word_ids: [word.id],
-          prompt: word.text,
-          expected: word.translation,
-          failed_at: failed ? word.last_at : null,
-          fails: failed ? 1 : 0,
-          state: failed ? word.state : null
-        },
-        null,
-        null
-      );
-    }
-  }
+  pushWords(
+    ctx.words.filter((w) => w.failed),
+    PLAN_SESSION
+  );
+  pushWords(
+    ctx.words.filter((w) => !w.failed),
+    COACH_MIN_PATTERN_SESSION
+  );
   const title = day.topic_key && day.topic ? topicCopy(day.topic_key, day.topic, course).title : null;
-  exercises.splice(0, exercises.length, ...byBattle(exercises, items));
   return {
     own,
     payload: {
-      patterns: [],
-      exercises,
-      patternOf: {},
-      badges: {},
-      rankedOf: rankedIds,
-      rankedTitle: text.rankedTitle,
-      phase: "session",
-      course,
-      topicOf,
-      topics,
-      items,
-      mistakes: [],
+      ...built.payload(),
       plan: { id: plan.id, week: plan.week, day: dayNumber, kind: day.kind, title },
-      counts: ctx.counts,
-      topicKey: day.topic_key,
-      round: roundWords(ctx)
+      topicKey: day.topic_key
     }
+  };
+}
+function buildExtra(ctx, seed) {
+  const plan = ctx.plan;
+  const built = sessionBuilder(ctx, seed, EXTRA_MAX);
+  const today = new Set(ctx.practiced);
+  const ahead = new Set(plan.days.filter((d) => !d.done_on).map((d) => d.topic_key));
+  const free = ctx.items.filter(
+    (i) => !today.has(i.unit) && !today.has(i.key) && i.state < 2 && i.failed_at
+  );
+  const later = (i) => i.topic_key !== null && ahead.has(i.topic_key);
+  const toTrain = free.filter((i) => i.state === 0).sort(byRecent);
+  const gotIt = free.filter((i) => i.state === 1).sort(
+    (a, b) => (a.last_ok_on ?? "").localeCompare(b.last_ok_on ?? "") || a.key.localeCompare(b.key)
+  );
+  const words2 = ctx.words.filter((w) => w.failed && !today.has(`word:${w.id}`));
+  const add = (which) => {
+    built.pushItems(toTrain.filter(which), EXTRA_MAX);
+    if (which !== later)
+      built.pushWords(
+        words2.filter((w) => w.state === 0),
+        EXTRA_MAX
+      );
+    built.pushItems(gotIt.filter(which), EXTRA_MAX, true);
+    if (which !== later)
+      built.pushWords(
+        words2.filter((w) => w.state === 1),
+        EXTRA_MAX
+      );
+  };
+  add((i) => !later(i));
+  add(later);
+  if (built.exercises.length < EXTRA_MIN) return null;
+  const last = plan.days.filter((d) => d.done_on).at(-1);
+  return {
+    ...built.payload(),
+    plan: { id: plan.id, week: plan.week, day: last?.day ?? 1, kind: "mistakes", title: null },
+    topicKey: null,
+    extra: true
   };
 }
 
@@ -11300,6 +11365,30 @@ async function startPlanDay(db, userId, request) {
   });
   return { ...started.payload, session_id: started.session_id, reused: started.reused };
 }
+async function startExtra(db, userId, { sessionId, timeZone }) {
+  if (await db("coach_plan_enabled", { p_user: userId }) !== true) {
+    throw new CoachStartError("plan_off", 409);
+  }
+  const where = { p_user: userId, p_session_id: sessionId, p_tz: timeZone };
+  const open = await db("coach_open_extra", where);
+  if (open) return { ...open.payload, session_id: open.session_id, reused: true };
+  const ready = await syncPlan(db, userId, timeZone);
+  if (!ready.plus) throw new CoachStartError("plus_only", 403);
+  if (!ready.plan || !hasPlan(ready) || ready.done_today === 0) {
+    throw new CoachStartError("plan_pending", 409);
+  }
+  const ctx = await db("coach_extra_context", {
+    p_user: userId,
+    p_tz: timeZone
+  });
+  const payload = buildExtra(ctx, sessionId);
+  if (!payload) return { phase: "none" };
+  const started = await db("coach_start_extra", {
+    ...where,
+    p_payload: { ...payload, review: null }
+  });
+  return { ...started.payload, session_id: started.session_id, reused: started.reused === true };
+}
 function withTitles(review, course) {
   return {
     ...review,
@@ -11393,6 +11482,7 @@ export {
   coachHome,
   loadCoachPatterns,
   startCoachSession,
+  startExtra,
   startPlanDay,
   startRankedFix,
   weekReview
