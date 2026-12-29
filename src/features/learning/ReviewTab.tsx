@@ -1,10 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { router, useFocusEffect } from 'expo-router';
 import { Brain, ChevronRight, Layers, Sparkles, Zap } from 'lucide-react-native';
-import { useCallback, useMemo, useRef, type ReactNode } from 'react';
+import { useCallback, useRef, type ReactNode } from 'react';
 import { StyleSheet, View, type ScrollViewInstance } from 'react-native';
-
-import { readingDictionary, type ReadingDictionary } from '@shared/readings';
 
 import {
   BrandCard,
@@ -14,24 +12,16 @@ import {
   Screen,
   Text,
   colors,
-  radii,
   spacing,
   themedStyles,
 } from '@/design-system';
-import type { WordRow } from '@/features/learning/api';
-import { SpeakButton } from '@/features/learning/components/SpeakButton';
+import { WordOfDayCard } from '@/features/learning/components/WordOfDayCard';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useCoachStatus } from '@/features/coach/api';
 import { coachPatternsQuery } from '@/features/coach/patterns';
-import {
-  useMyWords,
-  useStudyLanguage,
-  useWordOfTheDay,
-  useWordPool,
-} from '@/features/learning/hooks';
+import { useMyWords, useWordOfTheDay } from '@/features/learning/hooks';
 import { usePlus } from '@/features/plus/api';
 import { PlusCrownPill } from '@/features/plus/components/PlusCrownPill';
-import { zhDisplaySegments } from '@/features/learning/zhFallbackReadings';
 import { WidgetsCard } from '@/features/widgets/WidgetsCard';
 import { useStrings } from '@/i18n';
 import { practiceStrings } from '@/i18n/screens/practice';
@@ -91,7 +81,7 @@ export function ReviewTab() {
         </View>
       </View>
 
-      <WordOfDayCard />
+      <TodayWord />
 
       {/* Coach, la estrella: justo debajo de la palabra del día, antes del entrenamiento. */}
       <BrandCard
@@ -153,143 +143,10 @@ export function ReviewTab() {
   );
 }
 
-/** Chino: pinyin siempre visible en la palabra del día y su ejemplo (diccionario del curso). */
-function useWordReadings(word: WordRow | null | undefined): ReadingDictionary | null {
-  const studyLanguage = useStudyLanguage();
-  const pool = useWordPool();
-  return useMemo(() => {
-    if (studyLanguage.script !== 'han') return null;
-    return readingDictionary([...(pool.data ?? []), ...(word ? [word] : [])]);
-  }, [studyLanguage.script, pool.data, word]);
-}
-
-/** El ejemplo de una palabra, con ella resaltada (y pinyin en chino). */
-export function WordExample({ word }: { word: WordRow }) {
-  const readings = useWordReadings(word);
-  if (!word.example_en) return null;
-  return readings ? (
-    <ChineseExample sentence={word.example_en} word={word.text} readings={readings} />
-  ) : (
-    <HighlightedExample sentence={word.example_en} word={word.text} />
-  );
-}
-
-/** La palabra del día, grande y con su ejemplo. */
-function WordOfDayCard() {
-  const styles = useStyles();
-  const t = useStrings(practiceStrings);
-  const wordOfDay = useWordOfTheDay();
-  const readings = useWordReadings(wordOfDay.data);
-  if (!wordOfDay.data) return null;
-  return (
-    <BrandCard glow contentStyle={styles.wordCard}>
-      {/* Todo centrado: la etiqueta, la palabra en dorado (protagonista) y su ejemplo. */}
-      <View style={styles.wordTop}>
-        <View style={styles.overlinePill}>
-          <Text variant="overline" style={styles.goldText}>
-            ⭐ {t.wordOfDay}
-          </Text>
-        </View>
-        <View style={styles.speak}>
-          <SpeakButton text={wordOfDay.data.text} />
-        </View>
-      </View>
-      {/* Sólo la palabra, sin emoji: centrada y protagonista. */}
-      <Text style={styles.word} numberOfLines={2} adjustsFontSizeToFit>
-        {capitalize(wordOfDay.data.text)}
-      </Text>
-      {readings && wordOfDay.data.romanization ? (
-        <Text variant="heading" color="primarySoft" align="center">
-          {wordOfDay.data.romanization}
-        </Text>
-      ) : null}
-      <Text color="text" align="center">
-        {wordOfDay.data.ipa ? `${wordOfDay.data.ipa} · ` : ''}
-        <Text variant="bodyStrong" color="textStrong">
-          {wordOfDay.data.translation_es}
-        </Text>
-      </Text>
-      {wordOfDay.data.example_en ? (
-        <>
-          <View style={styles.divider} />
-          <WordExample word={wordOfDay.data} />
-        </>
-      ) : null}
-    </BrandCard>
-  );
-}
-
-/** Ejemplo con la palabra del día resaltada (sin distinguir mayúsculas). */
-function HighlightedExample({ sentence, word }: { sentence: string; word: string }) {
-  const styles = useStyles();
-  const at = sentence.toLowerCase().indexOf(word.toLowerCase());
-  if (at < 0) {
-    return (
-      <Text variant="bodyStrong" color="textStrong" style={styles.example}>
-        “{sentence}”
-      </Text>
-    );
-  }
-  // Resalta la palabra completa donde aparece («running» para «run»).
-  const end = at + (/^[\p{L}'’-]+/u.exec(sentence.slice(at))?.[0].length ?? word.length);
-  return (
-    <Text variant="bodyStrong" color="textStrong" style={styles.example}>
-      “{sentence.slice(0, at)}
-      <Text variant="bodyStrong" style={styles.highlight}>
-        {sentence.slice(at, end)}
-      </Text>
-      {sentence.slice(end)}”
-    </Text>
-  );
-}
-
-/**
- * Ejemplo en chino con el pinyin encima de cada palabra (siempre, aunque en las lecciones esté
- * oculto) y la palabra del día resaltada en cada aparición («我一边吃饭一边看电视»: los dos 一边).
- */
-function ChineseExample({
-  sentence,
-  word,
-  readings,
-}: {
-  sentence: string;
-  word: string;
-  readings: ReadingDictionary;
-}) {
-  const styles = useStyles();
-  const ranges: [number, number][] = [];
-  for (
-    let at = sentence.indexOf(word);
-    word && at >= 0;
-    at = sentence.indexOf(word, at + word.length)
-  )
-    ranges.push([at, at + word.length]);
-  const raw = zhDisplaySegments(sentence, readings);
-  const starts = raw.map((_, i) => raw.slice(0, i).reduce((n, s) => n + s.text.length, 0));
-  const segments = raw.map((s, i) => {
-    const from = starts[i]!;
-    const to = from + s.text.length;
-    return { ...s, hit: ranges.some(([a, b]) => from < b && to > a) };
-  });
-  return (
-    <View style={styles.zhExample} accessible accessibilityLabel={sentence}>
-      {segments.map((s, i) => (
-        <View key={i} style={[styles.zhSegment, s.hit && styles.zhHit]}>
-          <Text variant="caption" color={s.hit ? 'gold' : 'primarySoft'} align="center">
-            {s.reading ?? ' '}
-          </Text>
-          <Text variant="bodyStrong" color="textStrong" style={s.hit && styles.goldText}>
-            {s.text}
-          </Text>
-        </View>
-      ))}
-    </View>
-  );
-}
-
-/** Primera letra en mayúscula (la palabra del día se destaca como título). */
-function capitalize(text: string): string {
-  return text ? text.charAt(0).toLocaleUpperCase() + text.slice(1) : text;
+/** La palabra del día de siempre. */
+function TodayWord() {
+  const word = useWordOfTheDay().data;
+  return word ? <WordOfDayCard word={word} /> : null;
 }
 
 function TrainingTile(props: {
@@ -338,53 +195,6 @@ const useStyles = themedStyles(() =>
     titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     // Al costado del texto, sin superponerse (sólo sobresale hacia el margen derecho).
     mascot: { marginLeft: spacing.sm, marginRight: -spacing.sm },
-    wordCard: { gap: spacing.sm, padding: spacing.lg, alignItems: 'center' },
-    // Etiqueta centrada; el parlante va a la derecha sin correrla del centro.
-    wordTop: {
-      alignSelf: 'stretch',
-      alignItems: 'center',
-      justifyContent: 'center',
-      minHeight: 40,
-    },
-    speak: { position: 'absolute', right: 0 },
-    goldText: { color: colors.gold },
-    overlinePill: {
-      paddingHorizontal: spacing.md,
-      paddingVertical: spacing.xxs,
-      borderRadius: radii.pill,
-      backgroundColor: 'rgba(245,197,66,0.16)',
-      borderWidth: 1,
-      borderColor: 'rgba(245,197,66,0.5)',
-    },
-    word: {
-      alignSelf: 'stretch',
-      color: colors.gold,
-      fontSize: 42,
-      lineHeight: 50,
-      fontWeight: '900',
-      textAlign: 'center',
-      textShadowColor: 'rgba(245,197,66,0.45)',
-      textShadowOffset: { width: 0, height: 0 },
-      textShadowRadius: 14,
-    },
-    divider: {
-      height: 1,
-      alignSelf: 'stretch',
-      marginVertical: spacing.xs,
-      backgroundColor: colors.brandBorder,
-    },
-    example: { lineHeight: 24, textAlign: 'center' },
-    zhExample: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      justifyContent: 'center',
-      alignItems: 'flex-end',
-      columnGap: spacing.xxs,
-      rowGap: spacing.xs,
-    },
-    zhSegment: { alignItems: 'center', paddingHorizontal: 2, borderRadius: radii.sm },
-    zhHit: { backgroundColor: 'rgba(245,197,66,0.18)' },
-    highlight: { color: colors.gold, backgroundColor: 'rgba(245,197,66,0.18)' },
     sectionTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
     // Dos por fila: casi la mitad del ancho; flexGrow reparte el resto entre columnas.

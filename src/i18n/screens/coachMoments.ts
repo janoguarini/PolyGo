@@ -27,7 +27,6 @@ export const coachMomentsStrings = defineStrings({
       n === 1 ? 'Ya tienes 1 error para entrenar' : `Ya tienes ${n} errores para entrenar`,
     lessonBody: 'Tu Coach te armó un plan de la semana con ellos.',
     lessonCta: 'Ver mi plan',
-    word: 'Palabra del día',
     wordChose: (rival: string | null, given: string) =>
       `${rival ? `Contra ${rival}` : 'En una Ranked'} elegiste «${given}»`,
     wordMissed: (rival: string | null) =>
@@ -68,7 +67,6 @@ export const coachMomentsStrings = defineStrings({
       n === 1 ? 'You have 1 mistake to train' : `You have ${n} mistakes to train`,
     lessonBody: 'Your Coach built you a week’s plan with them.',
     lessonCta: 'See my plan',
-    word: 'Word of the day',
     wordChose: (rival: string | null, given: string) =>
       `${rival ? `Against ${rival}` : 'In a Ranked match'} you chose “${given}”`,
     wordMissed: (rival: string | null) =>
@@ -109,7 +107,6 @@ export const coachMomentsStrings = defineStrings({
       n === 1 ? 'Você já tem 1 erro para treinar' : `Você já tem ${n} erros para treinar`,
     lessonBody: 'Seu Coach montou um plano da semana com eles.',
     lessonCta: 'Ver meu plano',
-    word: 'Palavra do dia',
     wordChose: (rival: string | null, given: string) =>
       `${rival ? `Contra ${rival}` : 'Em uma Ranked'} você escolheu «${given}»`,
     wordMissed: (rival: string | null) =>
@@ -150,7 +147,6 @@ export const coachMomentsStrings = defineStrings({
       n === 1 ? 'Hai già 1 errore da allenare' : `Hai già ${n} errori da allenare`,
     lessonBody: 'Il tuo Coach ti ha preparato un piano della settimana.',
     lessonCta: 'Vedi il mio piano',
-    word: 'Parola del giorno',
     wordChose: (rival: string | null, given: string) =>
       `${rival ? `Contro ${rival}` : 'In una Ranked'} hai scelto «${given}»`,
     wordMissed: (rival: string | null) =>
@@ -191,7 +187,6 @@ export const coachMomentsStrings = defineStrings({
       n === 1 ? 'Tu as déjà 1 erreur à travailler' : `Tu as déjà ${n} erreurs à travailler`,
     lessonBody: 'Ton Coach t’a préparé un plan de la semaine avec elles.',
     lessonCta: 'Voir mon plan',
-    word: 'Mot du jour',
     wordChose: (rival: string | null, given: string) =>
       `${rival ? `Contre ${rival}` : 'Dans une Ranked'}, tu as choisi « ${given} »`,
     wordMissed: (rival: string | null) =>
