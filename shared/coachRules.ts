@@ -209,14 +209,33 @@ const EN_LEAK: Record<'es' | 'pt' | 'it' | 'fr', Record<string, string>> = {
 
 const VOWEL = /^[aeiou]/;
 
-/** «red car» cuando puso «car red» y todo lo demás está igual. */
+/** Después de un color, lo que no es una cosa: «white and big», «blue too», «red small». */
+const EN_NOT_THING = set(
+  'and or but nor too also as than then so very now today yesterday tomorrow again here there in on at of to for with from by about like when if because is are was were be am been has have had do does did can will would not always never one ones big small large little tall short long new old young good bad nice beautiful pretty ugly happy sad cold hot warm cheap expensive clean dirty heavy light dark bright',
+);
+/** Con una de éstas adelante viene una cosa: «a red car», «my blue shirt». */
+const EN_BEFORE_THING = set(
+  'a an the my your his her its our their this that these those some any no two three four five six seven eight nine ten many every',
+);
+const EN_LINKING = set('am is are was were be been being look looks looked turn turns turned');
+const isThing = (before: string | undefined, next: string) =>
+  !EN_NOT_THING.has(next) &&
+  !EN_COLORS.has(next) &&
+  (EN_BEFORE_THING.has(before ?? '') || (!EN_LINKING.has(before ?? '') && /[^s]s$/.test(next)));
+
+/**
+ * «red car» cuando puso «car red» y todo lo demás está igual. Si después del color no viene una cosa («The house
+ * is white and big»), la regla no es ésta.
+ */
 export function swappedColor(given: readonly string[], expected: readonly string[]): string | null {
   if (given.length !== expected.length) return null;
   const i = expected.findIndex((w, k) => w !== given[k]);
   if (i < 0 || !EN_COLORS.has(expected[i]!)) return null;
   const rest = expected.slice(i + 2).every((w, k) => w === given[i + 2 + k]);
   const swapped = given[i] === expected[i + 1] && given[i + 1] === expected[i];
-  return swapped && rest ? `${expected[i]} ${expected[i + 1]}` : null;
+  return swapped && rest && isThing(expected[i - 1], expected[i + 1]!)
+    ? `${expected[i]} ${expected[i + 1]}`
+    : null;
 }
 
 function englishRules(source: 'es' | 'pt' | 'it' | 'fr'): Record<string, Rule> {

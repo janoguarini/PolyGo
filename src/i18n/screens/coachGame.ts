@@ -67,7 +67,7 @@ export const coachGameStrings = defineStrings({
   },
   en: {
     toTrain: 'to train',
-    gotIt: (_n: number) => 'got once',
+    gotIt: (_n: number) => 'got right',
     mastered: (_n: number) => 'beaten',
     revenge: (rival: string | null) => (rival ? `Rematch with ${rival}` : 'Rematch'),
     revengeSub: (n: number) =>

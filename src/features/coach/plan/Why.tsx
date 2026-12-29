@@ -29,7 +29,8 @@ export function WhyNote({
   const response = attempts.at(-1)?.response;
   const why = useMemo(
     () =>
-      verdict.correct || !response
+      // Al acertar sólo se explica la lectura de un texto, como en las lecciones.
+      !response || (verdict.correct && exercise.type !== 'context_choice')
         ? null
         : whyWrong({
             exercise,
@@ -45,11 +46,12 @@ export function WhyNote({
   useEffect(() => {
     if (sent.current) return;
     sent.current = true;
-    if (why) trackCoach('coach_why_shown', { type: why.type, topic: why.pattern ?? 'none' });
+    if (why && !verdict.correct)
+      trackCoach('coach_why_shown', { type: why.type, topic: why.pattern ?? 'none' });
     // Android lee el panel solo (accessibilityLiveRegion). En iPhone se dice una vez, entero.
     if (Platform.OS === 'ios') {
       AccessibilityInfo.announceForAccessibility(
-        verdict.correct ? t.sayRight : `${t.sayWrong(verdict.expected)} ${why?.text ?? ''}`.trim(),
+        `${verdict.correct ? t.sayRight : t.sayWrong(verdict.expected)} ${why?.text ?? ''}`.trim(),
       );
     }
   }, [why, verdict, t]);

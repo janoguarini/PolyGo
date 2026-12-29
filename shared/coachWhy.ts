@@ -1,10 +1,10 @@
 /**
  * Por qué falló, justo después de responder. En este orden, y sólo si es seguro:
- * 1. La explicación que ya trae el ejercicio de la lección, si es corta.
+ * 1. La explicación que ya trae el ejercicio de la lección, entera.
  * 2. La regla del tema del error de AHORA (coachRules.ts): el clasificador, sin conexión, tiene que dar un
  *    único tema y con confianza alta.
  * 3. Vocabulario: qué significa cada palabra.
- * 4. Nada: se muestra lo que puso con la parte equivocada marcada. Mejor callar que explicar mal.
+ * 4. Nada: se ven lo que puso y la correcta, con lo que faltaba marcado. Mejor callar que explicar mal.
  */
 import { errorInputFromRow } from './coachPatterns';
 import { RULE_MAX, ruleFor } from './coachRules';
@@ -96,13 +96,33 @@ const fits = (text: string) => [...text].length <= RULE_MAX;
 const joined = (main: string, other: string | null) =>
   other && fits(`${main}. ${other}.`) ? `${main}. ${other}.` : fits(`${main}.`) ? `${main}.` : null;
 
+/** Lo que ese ejercicio dice en el idioma de la persona. */
+function meaningOfExercise({ payload: p }: Exercise): string {
+  if (p.type === 'fill_blank' || p.type === 'order_words') return p.translation;
+  if (p.type === 'translate_write') return p.source;
+  return p.type === 'complete_word' ? p.hint : '';
+}
+const ARTICLE =
+  /^(?:(?:el|la|los|las|un|una|the|an?|to|os?|as|uma?|il|lo|gli|i|le|les|uno|une|des) |l['’])/;
+/** Ese significado es el que tiene acá: «mean» es «significar», pero no en «I didn’t mean to». */
+function meantHere(meaning: string, exercise: Exercise): boolean {
+  const here = ` ${plain(meaningOfExercise(exercise))} `;
+  return parts(meaning).some((m) =>
+    [m, m.replace(ARTICLE, '')].some((x) => x && here.includes(` ${x} `)),
+  );
+}
+/** Una palabra de verdad de la frase, no un pedazo de «weren’t» (el clasificador lo separa). */
+const wholeWord = (word: string, text: string) =>
+  plain(text.replace(/’/g, "'")).split(' ').includes(plain(word));
+
 function vocabulary(
   exercise: Exercise,
   given: string,
-  tag: ErrorTag | null,
-  source: string,
+  found: { tag: ErrorTag; givenText: string; expectedText: string } | null,
+  course: { target: string; source: string },
   gloss: Gloss,
 ): string | null {
+  const { source } = course;
   const is = IS[source];
   if (!is) return null;
   const p = exercise.payload;
@@ -113,23 +133,33 @@ function vocabulary(
     const other = gloss.wordFor(given);
     return joined(
       is(word, exercise.answer),
-      other && plain(other) !== plain(word) ? is(other, given) : null,
+      other && plain(other) !== plain(word) && plain(other) !== plain(given)
+        ? is(other, given)
+        : null,
     );
   }
   if (p.type === 'image_choice') {
     const chosen = gloss.meaningOf(given);
     const right = gloss.meaningOf(exercise.answer);
-    if (!right) return null;
+    if (!right || plain(right) === plain(exercise.answer)) return null;
     return joined(
       is(exercise.answer, right),
-      chosen && chosen !== right ? is(given, chosen) : null,
+      chosen && chosen !== right && plain(chosen) !== plain(given) ? is(given, chosen) : null,
     );
   }
   // Una palabra por otra, las dos del curso y con un solo significado.
+  const tag = found?.tag;
   if (!tag || !/^(confusion|sound_alike|vocab_meaning)$/.test(tag.pattern)) return null;
   const [a, b] = [gloss.meaningOf(tag.given), gloss.meaningOf(tag.expected)];
   if (!a || !b || parts(a).some((m) => parts(b).includes(m))) return null;
-  return joined(is(tag.expected, b), is(tag.given, a));
+  if (!meantHere(b, exercise) || plain(b) === plain(tag.expected)) return null;
+  if (
+    course.target === 'en' &&
+    !(wholeWord(tag.expected, found.expectedText) && wholeWord(tag.given, found.givenText))
+  ) {
+    return null;
+  }
+  return joined(is(tag.expected, b), plain(a) === plain(tag.given) ? null : is(tag.given, a));
 }
 
 /** Lo que respondió, en texto. */
@@ -145,8 +175,12 @@ export function whyWrong(input: {
   gloss: Gloss;
 }): Why {
   const { exercise, answer, course, gloss } = input;
-  const own = input.fromLesson ? (exercise.explanation?.trim() ?? '') : '';
-  if (own && fits(own) && !own.includes('\n')) return { type: 'lesson', text: own };
+  // Leer un texto se explica siempre con su evidencia, como en las lecciones.
+  const own =
+    input.fromLesson || exercise.type === 'context_choice'
+      ? (exercise.explanation?.trim() ?? '')
+      : '';
+  if (own) return { type: 'lesson', text: own };
 
   const row = errorInputFromRow({
     target_language: course.target,
@@ -169,7 +203,15 @@ export function whyWrong(input: {
         : null;
     if (text) return { type: 'topic', text, pattern: only.pattern };
   }
-  const text = vocabulary(exercise, answerText(answer), only, course.source, gloss);
+  const text = vocabulary(
+    exercise,
+    answerText(answer),
+    found && only
+      ? { tag: only, givenText: found.givenText, expectedText: found.expectedText }
+      : null,
+    course,
+    gloss,
+  );
   return text ? { type: 'vocab', text } : { type: 'mark', text: null };
 }
 

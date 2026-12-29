@@ -94,6 +94,11 @@ describe('el color y la cosa', () => {
     'The red car is new ~ is The red car new',
     'I have a red car ~ car red a have I',
     'An orange juice please ~ An juice orange please',
+    'The house is white and big ~ The house is and white big',
+    'My favourite color is blue too ~ My favourite color is too blue',
+    'It is black and white ~ It is and black white',
+    'I like the blue one ~ I like the one blue',
+    'He wants the red small bag ~ He wants the small red bag',
   ])('no se dice en «%s»', (short) => {
     expect(why('en<es', short).pattern).toBeUndefined();
   });
@@ -120,12 +125,23 @@ describe('el orden de las explicaciones', () => {
       gloss: g,
     });
 
-  it('primero la de la lección, si es corta y el error es de una lección', () => {
+  it('primero la de la lección, entera, si el error es de una lección', () => {
     const short = { ...kitchen, explanation: 'Kitchen es el lugar donde se cocina.' };
     expect(ask(short, 'pollo', true)).toEqual({ type: 'lesson', text: short.explanation });
     expect(ask(short, 'pollo').type).toBe('vocab');
-    const long = { ...kitchen, explanation: 'x'.repeat(RULE_MAX + 1) };
-    expect(ask(long, 'pollo', true).type).toBe('vocab');
+    const long = { ...kitchen, explanation: `${'x'.repeat(RULE_MAX)}. Otra línea.` };
+    expect(ask(long, 'pollo', true)).toEqual({ type: 'lesson', text: long.explanation });
+    // La evidencia de un texto, venga de donde venga.
+    const text = {
+      ...long,
+      type: 'context_choice',
+      payload: {
+        type: 'context_choice',
+        options: ['cocina', 'pollo'],
+        stimulus: { kind: 'reading' },
+      },
+    } as unknown as Exercise;
+    expect(ask(text, 'pollo').text).toBe(long.explanation);
   });
 
   it('en vocabulario, la otra palabra sólo si está en su curso y no hay dudas', () => {
@@ -135,6 +151,42 @@ describe('el orden de las explicaciones', () => {
     expect(ask(kitchen, 'pollo', false, gloss, 'fr').text).toBe(
       '« kitchen », c’est « cocina ». « chicken », c’est « pollo ».',
     );
+  });
+
+  it('el significado, sólo si es el de esa frase, y nunca de un pedazo de «weren’t»', () => {
+    const g = buildGloss([
+      { text: 'eat', translation: 'comer', accepted: [] },
+      { text: 'drink', translation: 'beber', accepted: [] },
+      { text: 'mean', translation: 'significar', accepted: [] },
+      { text: 'were', translation: 'estaban', accepted: [] },
+      { text: 'come', translation: 'estaban', accepted: ['venir'] },
+      { text: 'house', translation: 'la casa', accepted: [] },
+      { text: 'horse', translation: 'caballo', accepted: [] },
+    ]);
+    const said = (sentence: string, right: string, given: string, translation: string) => {
+      const { exercise } = read(`${sentence} | ${right} | ${given}`);
+      const p = { ...exercise.payload, translation } as Exercise['payload'];
+      return ask({ ...exercise, payload: p }, given, false, g).text;
+    };
+    expect(said('I want to ___ now.', 'eat', 'drink', 'Quiero comer ahora.')).toBe(
+      '«eat» es «comer». «drink» es «beber».',
+    );
+    expect(said('My ___ is big.', 'house', 'horse', 'Mi casa es grande.')).toBe(
+      '«house» es «la casa». «horse» es «caballo».',
+    );
+    expect(said('I didn’t ___ to.', 'mean', 'eat', 'No fue mi intención.')).toBeNull();
+    expect(said('They ___ here.', "weren't", "didn't", 'No estaban acá.')).toBeNull();
+  });
+
+  it('si la palabra y su significado se escriben igual, no se dice', () => {
+    const same = {
+      ...kitchen,
+      payload: { type: 'translation_choice', word: 'De nada', options: ['de nada', 'gracias'] },
+      answer: 'de nada',
+    } as Exercise;
+    expect(ask(same, 'gracias').text).toBeNull();
+    const g = buildGloss([{ text: 'Pollo', translation: 'pollo', accepted: [] }]);
+    expect(ask(kitchen, 'pollo', false, g).text).toBe('«kitchen» es «cocina».');
   });
 
   it('si no hay nada seguro, no explica', () => {
