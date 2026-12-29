@@ -1,12 +1,12 @@
 /**
  * Experiencia (XP) y nivel global del jugador. Fuente única de los valores: la base los replica en
- * public.xp_config() y public.xp_level_need() (migración 20261222120200_player_xp) y
+ * public.xp_config() y public.xp_level_need() (20261222120200_player_xp; el Coach, 20270425120000) y
  * supabase/tests/xp.test.mjs compara ambos lados.
  *
  * - El XP mide experiencia acumulada en toda la cuenta (todos los idiomas). El nivel sale del XP.
  * - Es independiente del ELO: un nivel 35 en Bronce III es perfectamente posible.
  * - Lo otorga sólo la base, derivándolo de lo que el servidor ya registró (learning_sessions,
- *   battles/battle_players y user_mission_rewards). La app nunca dice cuánto XP ganó.
+ *   battles/battle_players, user_mission_rewards y coach_plan_days). La app nunca dice cuánto XP ganó.
  * - Cada ganancia tiene una clave única (source, ref): acreditar dos veces lo mismo es imposible.
  * - Los topes diarios se cuentan en el propio registro de XP (no dependen de la zona horaria que
  *   mande la app), así que repetir actividades no genera XP infinito.
@@ -26,7 +26,9 @@ export type XpSource =
   /** Partida ranked perdida o empatada jugándola hasta el final (abandonar no da XP). */
   | 'ranked_loss'
   /** Las 3 misiones del día completas (cofre abierto). */
-  | 'daily_challenge';
+  | 'daily_challenge'
+  /** Un día del plan del Coach terminado (una vez por día del plan). */
+  | 'coach_day';
 
 export const XP = {
   amounts: {
@@ -36,6 +38,7 @@ export const XP = {
     ranked_win: 30,
     ranked_loss: 10,
     daily_challenge: 40,
+    coach_day: 20,
   } satisfies Record<XpSource, number>,
   /**
    * Topes por día (día local de la sesión para lecciones y repasos; día UTC para ranked). Las
@@ -46,6 +49,8 @@ export const XP = {
     lesson_repeat: 10,
     review: 5,
     ranked: 10,
+    // Entre todos los cursos: con Plus, cambiar de idioma no suma más.
+    coach_day: 2,
   },
   /**
    * Margen (días) que vuelve a mirar cada sincronización: cubre sesiones y partidas que se
@@ -111,7 +116,7 @@ export function xpProgress(rawTotal: number): XpProgress {
 }
 
 /** Texto corto de cada ganancia, para el aviso de "+20 XP". */
-export function xpSourceLabel(source: XpSource): string {
+export function xpSourceLabel(source: XpSource | (string & {})): string {
   switch (source) {
     case 'lesson_first':
       return 'Lección completada';
@@ -125,5 +130,10 @@ export function xpSourceLabel(source: XpSource): string {
       return 'Partida ranked';
     case 'daily_challenge':
       return 'Desafío diario';
+    case 'coach_day':
+      return 'Día del Coach';
+    default:
+      // Una fuente nueva de la base que esta versión no conoce.
+      return 'Experiencia';
   }
 }

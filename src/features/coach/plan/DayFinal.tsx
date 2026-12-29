@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { Flame, Gift } from 'lucide-react-native';
+import { Flame, Gift, Sparkles } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
@@ -88,6 +88,8 @@ export function DayFinal({
   usesFree,
   saved,
   offer = false,
+  xp,
+  onPlus,
   onDone,
 }: {
   result: DayResult;
@@ -103,6 +105,9 @@ export function DayFinal({
   saved: SaveState;
   /** Usó sus días gratis: después de lo que mejoró, seguir con Plus. Nunca con Plus. */
   offer?: boolean;
+  /** La tarjeta de XP: sólo cuando el servidor confirmó el día. */
+  xp?: ReactNode;
+  onPlus: () => void;
   onDone: () => void;
 }) {
   const styles = useStyles();
@@ -177,7 +182,7 @@ export function DayFinal({
       contentStyle={styles.content}
       footer={
         offer ? (
-          <PlusOffer onLater={onDone} />
+          <PlusOffer onPlus={onPlus} onLater={onDone} />
         ) : (
           <Button label={t.finish} size="lg" onPress={onDone} />
         )
@@ -265,6 +270,7 @@ export function DayFinal({
         </BrandCard>
 
         <Reveal on={after(1)} calm={calm}>
+          {xp}
           <StreakRow saved={saved} />
         </Reveal>
 
@@ -328,7 +334,7 @@ function Reveal({ on, calm, children }: { on: boolean; calm: boolean; children: 
   );
 }
 
-/** La racha, con el número del servidor. Sin conexión no se promete ninguno. */
+/** La racha, con el número del servidor. Sin conexión no se promete ninguno (tampoco de XP). */
 function StreakRow({ saved }: { saved: SaveState }) {
   const styles = useStyles();
   const { final: f } = useStrings(coachGameStrings);
@@ -337,6 +343,7 @@ function StreakRow({ saved }: { saved: SaveState }) {
   return (
     <View style={styles.next}>
       <Flame color={colors.streak} fill={colors.streak} size={24} />
+      {saved === 'later' ? <Sparkles color={colors.gold} size={20} /> : null}
       {days ? (
         <Text variant="bodyStrong" color="textStrong">
           {`${days} ${f.streak(days)}`}

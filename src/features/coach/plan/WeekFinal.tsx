@@ -27,11 +27,14 @@ import { newParts } from './result';
 export function WeekFinal({
   review,
   notice,
+  xp,
   footer,
 }: {
   review: WeekReview;
   /** Una línea arriba («Tu prueba termina el 4 de enero.»). */
   notice?: string;
+  /** Lo que dio terminar el día, cuando el servidor lo confirmó. */
+  xp?: ReactNode;
   footer: ReactNode;
 }) {
   const styles = useStyles();
@@ -102,6 +105,7 @@ export function WeekFinal({
           ) : null,
         )}
       </View>
+      {xp}
     </Screen>
   );
 }

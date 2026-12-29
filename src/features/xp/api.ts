@@ -54,7 +54,9 @@ export const xpKeys = {
  */
 export async function syncXp(): Promise<XpState | null> {
   try {
-    return await callPendingRpc<XpState>('sync_xp');
+    // Los días del Coach llegan aparte: las versiones 1.0.x no conocen esa fuente (20270425120000).
+    const xp = await callPendingRpc<XpState & { coach_days?: XpGrant[] }>('sync_xp');
+    return xp.coach_days ? { ...xp, granted: [...xp.granted, ...xp.coach_days] } : xp;
   } catch (error) {
     if (isMissingRpc(error)) return null;
     throw error;

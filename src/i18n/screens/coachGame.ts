@@ -39,7 +39,6 @@ export const coachGameStrings = defineStrings({
       chestIn: (n: number) =>
         n === 1 ? 'Falta 1 día para tu cofre' : `Faltan ${n} días para tu cofre`,
       share: 'Compartir mi día',
-      skipHint: 'Toca para ver todo',
       cardTop: 'MI COACH',
       cardGot: (n: number) =>
         n === 1 ? '¡Hoy me salió algo que fallaba!' : `¡Hoy me salieron ${n} que fallaba!`,
@@ -98,7 +97,6 @@ export const coachGameStrings = defineStrings({
       later: 'It counts once you’re back online',
       chestIn: (n: number) => (n === 1 ? '1 day to your chest' : `${n} days to your chest`),
       share: 'Share my day',
-      skipHint: 'Tap to see it all',
       cardTop: 'MY COACH',
       cardGot: (n: number) =>
         n === 1 ? 'I got one I used to miss!' : `I got ${n} I used to miss!`,
@@ -158,7 +156,6 @@ export const coachGameStrings = defineStrings({
       chestIn: (n: number) =>
         n === 1 ? 'Falta 1 dia para o seu baú' : `Faltam ${n} dias para o seu baú`,
       share: 'Compartilhar meu dia',
-      skipHint: 'Toque para ver tudo',
       cardTop: 'MEU COACH',
       cardGot: (n: number) =>
         n === 1 ? 'Hoje acertei algo que errava!' : `Hoje acertei ${n} que errava!`,
@@ -220,7 +217,6 @@ export const coachGameStrings = defineStrings({
       chestIn: (n: number) =>
         n === 1 ? 'Manca 1 giorno al tuo forziere' : `Mancano ${n} giorni al tuo forziere`,
       share: 'Condividi la mia giornata',
-      skipHint: 'Tocca per vedere tutto',
       cardTop: 'IL MIO COACH',
       cardGot: (n: number) =>
         n === 1
@@ -282,7 +278,6 @@ export const coachGameStrings = defineStrings({
       chestIn: (n: number) =>
         n === 1 ? 'Plus qu’1 jour avant ton coffre' : `Plus que ${n} jours avant ton coffre`,
       share: 'Partager ma journée',
-      skipHint: 'Touche pour tout voir',
       cardTop: 'MON COACH',
       cardGot: (n: number) =>
         n === 1 ? 'J’ai réussi ce que je ratais !' : `J’ai réussi ${n} choses que je ratais !`,

@@ -4,14 +4,20 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 
-import { createDb, createUser, as } from './harness.mjs';
+import { createUser, as } from './harness.mjs';
+import { coachWorld } from './coachHelpers.mjs';
 import { XP, xpForNextLevel, xpProgress } from '../../shared/xp.ts';
 
 let db;
 let lessons;
 
 before(async () => {
-  db = await createDb();
+  // Con el XP del Coach (coachXp.test.mjs), que cambia xp_config y sync_xp: lo de siempre sigue igual.
+  ({ db } = await coachWorld([
+    '20270420120000_coach_results.sql',
+    '20270421120000_coach_plan.sql',
+    '20270425120000_coach_day_xp.sql',
+  ]));
   lessons = (await db.query(`select id from public.lessons order by id limit 12`)).rows.map(
     (r) => r.id,
   );

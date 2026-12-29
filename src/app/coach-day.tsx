@@ -35,6 +35,10 @@ import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProv
 import { localDateString } from '@/features/learning/api';
 import { useScreenReader } from '@/lib/useScreenReader';
 import { plusHref } from '@/features/plus/plusLink';
+import { suppressXpAnnouncements } from '@/features/xp/announce';
+import { useXp, type XpState } from '@/features/xp/api';
+import { useLevelUpGate } from '@/features/xp/useLevelUpGate';
+import { XpRewardCard } from '@/features/xp/XpRewardCard';
 
 /**
  * El día del plan: la arma y la cuenta el servidor (shared/coachPlanService.ts). Con pocos errores
@@ -58,6 +62,8 @@ type Phase =
 
 /** Cuánto se espera al servidor antes de mostrar el final con lo que ya sabe el teléfono. */
 const SAVE_WAIT_MS = 1800;
+/** Desde acá el día ya se guardó (o se está guardando): la XP que se lea puede traer la nueva. */
+const ENDING: Phase['kind'][] = ['round', 'final'];
 
 const grade: RemoteGrader = (exercise, answer, context) =>
   Promise.resolve({
@@ -85,6 +91,12 @@ function CoachDayScreen() {
   const started = useRef(false);
   const diagnostic = useRef<DiagnosticAnswer[] | undefined>(undefined);
   const today = localDateString();
+  // La XP de antes de la sesión: contra esa se cuenta lo que dio el día.
+  const xp = useXp().data;
+  const [xpBefore, setXpBefore] = useState<XpState | null | undefined>(undefined);
+  if (xpBefore === undefined && xp !== undefined && !ENDING.includes(phase.kind)) setXpBefore(xp);
+  // El día muestra su propia XP: sin el aviso global encima, tampoco durante la ronda.
+  useEffect(() => suppressXpAnnouncements(), []);
 
   const leave = useCallback(() => {
     void invalidateLearningProgress(qc);
@@ -189,6 +201,13 @@ function CoachDayScreen() {
 
   const stage = useCoachStage(session, badges, today);
 
+  // Si subió de nivel: primero termina el final del día y, al tocar el botón, las pantallas de nivel.
+  const levelUp = useLevelUpGate({
+    before: phase.kind === 'final' ? xpBefore : undefined,
+    actions: { done: leave, plus: () => router.replace(plusHref('coach_day_two')) },
+  });
+  if (levelUp.screen) return levelUp.screen;
+
   if (phase.kind === 'loading') return <LoadingState label={t.preparing} />;
   if (phase.kind === 'error') {
     return (
@@ -252,12 +271,16 @@ function CoachDayScreen() {
     );
   }
 
+  // Tercer día de la fecha u otro tope: sin XP nueva no hay tarjeta.
+  const gained = saved === 'saved' && xpBefore && xp && xp.total > xpBefore.total;
+  const xpCard = gained ? <XpRewardCard compact before={xpBefore} saved /> : null;
   const { plan, review } = phase.session;
   if (plan.kind === 'before_after' && review) {
     return (
       <WeekFinal
         review={withToday(review, phase.session, phase.result)}
-        footer={<Button label={t.nextWeek} size="lg" onPress={leave} />}
+        xp={xpCard}
+        footer={<Button label={t.nextWeek} size="lg" onPress={levelUp.guard('done')} />}
       />
     );
   }
@@ -273,7 +296,9 @@ function CoachDayScreen() {
       tomorrow={next ? t.tomorrow(dayTitle(t, next)) : null}
       usesFree={usesFree}
       offer={!plus && next?.locked === true}
-      onDone={leave}
+      xp={xpCard}
+      onPlus={levelUp.guard('plus')}
+      onDone={levelUp.guard('done')}
     />
   );
 }

@@ -216,7 +216,7 @@ export function XpRewardCard({
                   </Text>
                 </View>
               )}
-              <Text variant="caption" color={levelUp ? 'gold' : 'text'} style={styles.tabular}>
+              <Text variant="caption" color={levelUp ? 'gold' : 'text'} style={styles.compactLevel}>
                 {levelUp ? t.rewardLevelUp(levelUp) : t.level(shownLevel)}
               </Text>
             </View>
@@ -301,7 +301,13 @@ const useStyles = themedStyles(() =>
       gap: spacing.md,
       paddingVertical: spacing.sm,
     },
-    compactTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    compactTop: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: spacing.sm,
+    },
+    compactLevel: { flexShrink: 1, textAlign: 'right', fontVariant: ['tabular-nums'] },
     gainCompact: {
       color: colors.gold,
       fontSize: 20,

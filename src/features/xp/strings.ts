@@ -28,6 +28,7 @@ const EN_SOURCES: Record<XpSource, string> = {
   ranked_win: 'Ranked win',
   ranked_loss: 'Ranked match',
   daily_challenge: 'Daily challenge',
+  coach_day: 'Coach day',
 };
 
 const PT_TITLES: Record<string, string> = {
@@ -65,6 +66,7 @@ const PT_SOURCES: Record<XpSource, string> = {
   ranked_win: 'Vitória no Ranked',
   ranked_loss: 'Partida Ranked',
   daily_challenge: 'Desafio diário',
+  coach_day: 'Dia do Coach',
 };
 
 const IT_SOURCES: Record<XpSource, string> = {
@@ -74,6 +76,7 @@ const IT_SOURCES: Record<XpSource, string> = {
   ranked_win: 'Vittoria Ranked',
   ranked_loss: 'Partita Ranked',
   daily_challenge: 'Sfida del giorno',
+  coach_day: 'Giorno del Coach',
 };
 
 const FR_TITLES: Record<string, string> = {
@@ -97,6 +100,7 @@ const FR_SOURCES: Record<XpSource, string> = {
   ranked_win: 'Victoire en Ranked',
   ranked_loss: 'Partie Ranked',
   daily_challenge: 'Défi du jour',
+  coach_day: 'Jour du Coach',
 };
 
 export const xpStrings = defineStrings({

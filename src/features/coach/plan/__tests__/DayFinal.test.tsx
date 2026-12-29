@@ -53,6 +53,7 @@ const show = (result: Partial<DayResult> = {}, saved: SaveState = 'saved') =>
       tomorrow="Mañana: «am» o «are»"
       usesFree
       saved={saved}
+      onPlus={() => {}}
       onDone={() => {}}
     />,
   );

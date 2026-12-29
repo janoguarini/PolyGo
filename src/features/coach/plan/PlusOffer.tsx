@@ -1,7 +1,4 @@
-import { router } from 'expo-router';
-
 import { Button, Text } from '@/design-system';
-import { plusHref } from '@/features/plus/plusLink';
 import { useTrialOfferDays } from '@/features/plus/useTrial';
 import { useStrings } from '@/i18n';
 import { plusTrialStrings } from '@/i18n/screens/plusTrial';
@@ -12,7 +9,7 @@ import { trackCoach, useSeen } from './events';
  * Al final del segundo día gratis, debajo de lo que mejoró. «Gratis» sólo si la tienda confirmó que a esta
  * persona le corresponde la prueba.
  */
-export function PlusOffer({ onLater }: { onLater: () => void }) {
+export function PlusOffer({ onPlus, onLater }: { onPlus: () => void; onLater: () => void }) {
   const t = useStrings(plusTrialStrings);
   const days = useTrialOfferDays();
   const trial = Boolean(days);
@@ -30,7 +27,7 @@ export function PlusOffer({ onLater }: { onLater: () => void }) {
         size="lg"
         onPress={() => {
           trackCoach('plus_offer_tapped', { place: 'day_two', trial });
-          router.replace(plusHref('coach_day_two'));
+          onPlus();
         }}
       />
       <Button label={t.notNow} variant="ghost" onPress={onLater} />

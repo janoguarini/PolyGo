@@ -85,6 +85,7 @@ export default function CoachPreviewScreen() {
       tomorrow={t.tomorrow(t.check('«my» en lugar de «mi»'))}
       usesFree
       offer={state === 'offer'}
+      onPlus={close}
       onDone={close}
     />
   );
