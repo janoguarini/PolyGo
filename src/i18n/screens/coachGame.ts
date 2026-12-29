@@ -17,6 +17,34 @@ export const coachGameStrings = defineStrings({
     yes: '¡Te salió!',
     beaten: '¡Superado!',
     was: (given: string) => `Antes: «${given}»`,
+    round: {
+      title: '30 segundos con tus errores de hoy',
+      body: 'Toca la correcta. Los últimos 10 segundos valen doble.',
+      saved: 'Tu día ya está guardado.',
+      play: 'Jugar',
+      skip: 'Saltar',
+      double: 'Puntos dobles',
+      points: (n: string) => `${n} puntos`,
+      best: (n: number) => (n === 1 ? '1 seguida' : `${n} seguidas`),
+      paused: 'En pausa',
+      go: 'Ver mi día',
+    },
+    final: {
+      day: (language: string, day: number) => `${language}, día ${day}`,
+      got: (n: number): string =>
+        n === 1 ? 'error que hoy sí te salió' : 'errores que hoy sí te salieron',
+      hard: 'Hoy costó, y sirve',
+      streak: (n: number): string => (n === 1 ? 'día de racha' : 'días de racha'),
+      later: 'Se suma cuando vuelva internet',
+      chestIn: (n: number) =>
+        n === 1 ? 'Falta 1 día para tu cofre' : `Faltan ${n} días para tu cofre`,
+      share: 'Compartir mi día',
+      skipHint: 'Toca para ver todo',
+      cardTop: 'MI COACH',
+      cardGot: (n: number) =>
+        n === 1 ? '¡Hoy me salió algo que fallaba!' : `¡Hoy me salieron ${n} que fallaba!`,
+      cardBeaten: (n: number) => (n === 1 ? '¡Hoy superé un error!' : `¡Hoy superé ${n} errores!`),
+    },
     voice: {
       errors: (n: number, topic: string, times: number) =>
         `Miré tus ${n} errores. Lo que más se te escapa: ${topic}, ${times} veces.`,
@@ -49,6 +77,34 @@ export const coachGameStrings = defineStrings({
     yes: 'You got it!',
     beaten: 'Beaten!',
     was: (given: string) => `Before: “${given}”`,
+    round: {
+      title: '30 seconds with today’s mistakes',
+      body: 'Tap the right one. The last 10 seconds count double.',
+      saved: 'Your day is already saved.',
+      play: 'Play',
+      skip: 'Skip',
+      double: 'Double points',
+      points: (n: string) => `${n} points`,
+      best: (n: number) => `${n} in a row`,
+      paused: 'Paused',
+      go: 'See my day',
+    },
+    final: {
+      day: (language: string, day: number) => `${language}, day ${day}`,
+      got: (n: number) =>
+        n === 1 ? 'mistake you got right today' : 'mistakes you got right today',
+      hard: 'Today was hard, and it helps',
+      streak: (_n: number) => 'day streak',
+      later: 'It counts once you’re back online',
+      chestIn: (n: number) => (n === 1 ? '1 day to your chest' : `${n} days to your chest`),
+      share: 'Share my day',
+      skipHint: 'Tap to see it all',
+      cardTop: 'MY COACH',
+      cardGot: (n: number) =>
+        n === 1 ? 'I got one I used to miss!' : `I got ${n} I used to miss!`,
+      cardBeaten: (n: number) =>
+        n === 1 ? 'I beat a mistake today!' : `I beat ${n} mistakes today!`,
+    },
     voice: {
       errors: (n: number, topic: string, times: number) =>
         `I looked at your ${n} mistakes. What trips you up most: ${topic}, ${times} times.`,
@@ -81,6 +137,33 @@ export const coachGameStrings = defineStrings({
     yes: 'Você acertou!',
     beaten: 'Superado!',
     was: (given: string) => `Antes: «${given}»`,
+    round: {
+      title: '30 segundos com seus erros de hoje',
+      body: 'Toque na correta. Os últimos 10 segundos valem o dobro.',
+      saved: 'Seu dia já está salvo.',
+      play: 'Jogar',
+      skip: 'Pular',
+      double: 'Pontos em dobro',
+      points: (n: string) => `${n} pontos`,
+      best: (n: number) => (n === 1 ? '1 seguida' : `${n} seguidas`),
+      paused: 'Em pausa',
+      go: 'Ver meu dia',
+    },
+    final: {
+      day: (language: string, day: number) => `${language}, dia ${day}`,
+      got: (n: number) => (n === 1 ? 'erro que hoje você acertou' : 'erros que hoje você acertou'),
+      hard: 'Hoje foi difícil, e ajuda',
+      streak: (n: number) => (n === 1 ? 'dia de sequência' : 'dias de sequência'),
+      later: 'Conta quando a internet voltar',
+      chestIn: (n: number) =>
+        n === 1 ? 'Falta 1 dia para o seu baú' : `Faltam ${n} dias para o seu baú`,
+      share: 'Compartilhar meu dia',
+      skipHint: 'Toque para ver tudo',
+      cardTop: 'MEU COACH',
+      cardGot: (n: number) =>
+        n === 1 ? 'Hoje acertei algo que errava!' : `Hoje acertei ${n} que errava!`,
+      cardBeaten: (n: number) => (n === 1 ? 'Hoje superei um erro!' : `Hoje superei ${n} erros!`),
+    },
     voice: {
       errors: (n: number, topic: string, times: number) =>
         `Olhei seus ${n} erros. O que mais escapa: ${topic}, ${times} vezes.`,
@@ -115,6 +198,37 @@ export const coachGameStrings = defineStrings({
     yes: 'Ti è riuscita!',
     beaten: 'Superato!',
     was: (given: string) => `Prima: «${given}»`,
+    round: {
+      title: '30 secondi con i tuoi errori di oggi',
+      body: 'Tocca quella giusta. Gli ultimi 10 secondi valgono doppio.',
+      saved: 'La tua giornata è già salvata.',
+      play: 'Gioca',
+      skip: 'Salta',
+      double: 'Punti doppi',
+      points: (n: string) => `${n} punti`,
+      best: (n: number) => `${n} di fila`,
+      paused: 'In pausa',
+      go: 'Vedi la mia giornata',
+    },
+    final: {
+      day: (language: string, day: number) => `${language}, giorno ${day}`,
+      got: (n: number) =>
+        n === 1 ? 'errore che oggi hai azzeccato' : 'errori che oggi hai azzeccato',
+      hard: 'Oggi è stata dura, e serve',
+      streak: (n: number) => (n === 1 ? 'giorno di serie' : 'giorni di serie'),
+      later: 'Si aggiunge quando torna internet',
+      chestIn: (n: number) =>
+        n === 1 ? 'Manca 1 giorno al tuo forziere' : `Mancano ${n} giorni al tuo forziere`,
+      share: 'Condividi la mia giornata',
+      skipHint: 'Tocca per vedere tutto',
+      cardTop: 'IL MIO COACH',
+      cardGot: (n: number) =>
+        n === 1
+          ? 'Oggi ne ho azzeccata una che sbagliavo!'
+          : `Oggi ne ho azzeccate ${n} che sbagliavo!`,
+      cardBeaten: (n: number) =>
+        n === 1 ? 'Oggi ho superato un errore!' : `Oggi ho superato ${n} errori!`,
+    },
     voice: {
       errors: (n: number, topic: string, times: number) =>
         `Ho guardato i tuoi ${n} errori. Quello che ti sfugge di più: ${topic}, ${times} volte.`,
@@ -147,6 +261,34 @@ export const coachGameStrings = defineStrings({
     yes: 'Tu l’as eue !',
     beaten: 'Surmontée !',
     was: (given: string) => `Avant : « ${given} »`,
+    round: {
+      title: '30 secondes avec tes erreurs du jour',
+      body: 'Touche la bonne. Les 10 dernières secondes comptent double.',
+      saved: 'Ta journée est déjà enregistrée.',
+      play: 'Jouer',
+      skip: 'Passer',
+      double: 'Points doublés',
+      points: (n: string) => `${n} points`,
+      best: (n: number) => `${n} d’affilée`,
+      paused: 'En pause',
+      go: 'Voir ma journée',
+    },
+    final: {
+      day: (language: string, day: number) => `${language}, jour ${day}`,
+      got: (n: number) => (n === 1 ? 'erreur réussie aujourd’hui' : 'erreurs réussies aujourd’hui'),
+      hard: 'C’était dur aujourd’hui, et ça sert',
+      streak: (n: number) => (n === 1 ? 'jour de série' : 'jours de série'),
+      later: 'Ça compte dès le retour d’internet',
+      chestIn: (n: number) =>
+        n === 1 ? 'Plus qu’1 jour avant ton coffre' : `Plus que ${n} jours avant ton coffre`,
+      share: 'Partager ma journée',
+      skipHint: 'Touche pour tout voir',
+      cardTop: 'MON COACH',
+      cardGot: (n: number) =>
+        n === 1 ? 'J’ai réussi ce que je ratais !' : `J’ai réussi ${n} choses que je ratais !`,
+      cardBeaten: (n: number) =>
+        n === 1 ? 'J’ai surmonté une erreur !' : `J’ai surmonté ${n} erreurs !`,
+    },
     voice: {
       errors: (n: number, topic: string, times: number) =>
         `J’ai regardé tes ${n} erreurs. Ce qui t’échappe le plus : ${topic}, ${times} fois.`,

@@ -18,9 +18,11 @@ import { CoachPatternsError } from '@/features/coach/patterns';
 import { invalidateCoach, startPlan, useCoachHome } from '@/features/coach/plan/api';
 import { dayTitle, usePlanCopy } from '@/features/coach/plan/copy';
 import { trackCoach } from '@/features/coach/plan/events';
-import { DayFinal } from '@/features/coach/plan/DayFinal';
+import { DayFinal, type SaveState } from '@/features/coach/plan/DayFinal';
 import { sessionBadges } from '@/features/coach/plan/origin';
 import { dayResult, type DayResult } from '@/features/coach/plan/result';
+import { Round } from '@/features/coach/plan/Round';
+import { MIN_ROUND_PAIRS, roundPairs, type RoundPair } from '@/features/coach/plan/roundPairs';
 import { useCoachStage } from '@/features/coach/plan/stage';
 import { simulating } from '@/features/coach/plan/simulate';
 import { WeekFinal } from '@/features/coach/plan/WeekFinal';
@@ -31,6 +33,7 @@ import type { PlayerState } from '@/features/learning/player';
 import { uuid } from '@/features/learning/random';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { localDateString } from '@/features/learning/api';
+import { useScreenReader } from '@/lib/useScreenReader';
 import { plusHref } from '@/features/plus/plusLink';
 
 /**
@@ -50,6 +53,7 @@ type Phase =
   | { kind: 'error' }
   | { kind: 'quiz'; plan: DiagnosticPlan }
   | { kind: 'session'; session: PlanSession; id: string }
+  | { kind: 'round'; session: PlanSession; result: DayResult; pairs: RoundPair[] }
   | { kind: 'final'; session: PlanSession; result: DayResult };
 
 /** Cuánto se espera al servidor antes de mostrar el final con lo que ya sabe el teléfono. */
@@ -75,6 +79,9 @@ function CoachDayScreen() {
   const userId = useAuth().session?.user.id;
   const [sessionId] = useState(uuid);
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
+  const [saved, setSaved] = useState<SaveState>('saving');
+  // Con lector de pantalla no se ofrece la ronda: es contra reloj y leyendo.
+  const reader = useScreenReader();
   const started = useRef(false);
   const diagnostic = useRef<DiagnosticAnswer[] | undefined>(undefined);
   const today = localDateString();
@@ -89,8 +96,14 @@ function CoachDayScreen() {
     async (session: PlanSession, id: string, attempts: PlayerState['attempts']) => {
       let saved: CoachFinishResult | null = null;
       if (userId) {
+        // Queda guardado en el teléfono antes de salir: cerrar la app desde acá no pierde el día.
         const sending = finishCoachSession(userId, coachFinishInput(id, attempts));
-        void sending.then(() => invalidateLearningProgress(qc));
+        void sending.then(async (res) => {
+          // Sin conexión no hay números que esperar.
+          if (!res) setSaved('later');
+          await invalidateLearningProgress(qc);
+          if (res) setSaved(res.saved ? 'saved' : 'rejected');
+        });
         saved = await Promise.race([
           sending,
           new Promise<null>((done) => setTimeout(() => done(null), SAVE_WAIT_MS)),
@@ -98,9 +111,14 @@ function CoachDayScreen() {
       }
       const result = dayResult(session, attempts, today, saved);
       trackDayDone(session, result, plus);
-      setPhase({ kind: 'final', session, result });
+      const pairs = reader ? [] : roundPairs(session, attempts);
+      setPhase(
+        pairs.length >= MIN_ROUND_PAIRS
+          ? { kind: 'round', session, result, pairs }
+          : { kind: 'final', session, result },
+      );
     },
-    [userId, qc, today, plus],
+    [userId, qc, today, plus, reader],
   );
 
   // Reintentar usa el mismo id: el servidor devuelve la misma sesión, sin contarla dos veces.
@@ -225,6 +243,15 @@ function CoachDayScreen() {
     );
   }
 
+  if (phase.kind === 'round') {
+    return (
+      <Round
+        pairs={phase.pairs}
+        onDone={() => setPhase({ kind: 'final', session: phase.session, result: phase.result })}
+      />
+    );
+  }
+
   const { plan, review } = phase.session;
   if (plan.kind === 'before_after' && review) {
     return (
@@ -239,7 +266,8 @@ function CoachDayScreen() {
     <DayFinal
       result={phase.result}
       today={today}
-      daysDone={plan.day}
+      language={phase.session.course.target}
+      saved={saved}
       planDay={plan.day}
       practiced={plan.title}
       tomorrow={next ? t.tomorrow(dayTitle(t, next)) : null}

@@ -34,6 +34,13 @@ function usePlayedRankedToday(today: string | undefined) {
   return Boolean(today && recent.data?.some((m) => m.isRanked && localDate(m.endedAt) === today));
 }
 
+/** Sólo sobre una pestaña. Con el Coach nuevo, la suya no se tapa: se abre al pasar a otra. */
+export const canOpenOver = (
+  root: string | undefined,
+  tab: string | undefined,
+  coachOn: boolean,
+): boolean => root === '(tabs)' && !(coachOn && tab === 'practice');
+
 /**
  * Abre la recompensa diaria sola cuando hay un premio para cobrar hoy y el usuario ya hizo algo en
  * el día: al menos una lección (o repaso) o una partida Ranked. Se monta en el layout de pestañas,
@@ -41,14 +48,14 @@ function usePlayedRankedToday(today: string | undefined) {
  * lección o una partida en curso: sólo se abre con una pestaña a la vista.
  * Con la migración sin aplicar, el estado es null y no pasa nada.
  */
-export function useWelcomeAutoOpen(enabled: boolean) {
+export function useWelcomeAutoOpen(enabled: boolean, coachOn = false) {
   const rewards = useWelcomeRewards();
   const summary = useLearningSummary();
   const claimable = enabled && hasWelcomeRewardToday(rewards.data);
   const rankedToday = usePlayedRankedToday(claimable ? rewards.data?.date : undefined);
   const didSomethingToday = Boolean(summary.data?.active_today) || rankedToday;
-  const onTabs = useSegments()[0] === '(tabs)';
-  const show = claimable && didSomethingToday && onTabs;
+  const [root, tab] = useSegments() as string[];
+  const show = claimable && didSomethingToday && canOpenOver(root, tab, coachOn);
 
   useEffect(() => {
     if (!show || openedThisSession) return;

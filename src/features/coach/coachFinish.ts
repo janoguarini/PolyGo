@@ -82,6 +82,8 @@ export async function finishCoachSession(
     result = await sendCoachFinish(input);
   } catch (err) {
     if (!isPermanentError(err)) return null;
+    // El servidor no lo aceptó: no hay nada pendiente que se vaya a sumar después.
+    result = { saved: false };
   }
   await coachOutbox.remove(input.sessionId);
   return result;

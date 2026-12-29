@@ -24,6 +24,7 @@ const SIMULATIONS: { label: string; sim: Simulation }[] = [
   { label: 'Día 1 · 0 gratis', sim: { day: 1, doneToday: false, free: 0, plus: false } },
 ];
 export const PREVIEWS = [
+  ['round', 'Ronda de 30 segundos'],
   ['improved', 'Final: con mejora'],
   ['none', 'Final: sin mejora'],
   ['mastered', 'Final: Superado'],

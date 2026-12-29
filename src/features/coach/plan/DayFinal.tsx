@@ -1,8 +1,8 @@
 import * as Haptics from 'expo-haptics';
-import { Check } from 'lucide-react-native';
-import { useEffect, useState, type ReactNode } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
-import Animated, { ReduceMotion, useReducedMotion, ZoomIn } from 'react-native-reanimated';
+import { Flame, Gift } from 'lucide-react-native';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { AccessibilityInfo, Platform, Pressable, StyleSheet, View } from 'react-native';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import {
   BrandCard,
@@ -16,25 +16,23 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import { useLearningSummary } from '@/features/learning/hooks';
+import { canShareImages } from '@/features/share/ShareAchievement';
 import { useStrings } from '@/i18n';
+import { useLanguageName } from '@/i18n/languages';
 import { coachGameStrings } from '@/i18n/screens/coachGame';
-import { playSound } from '@/lib/sounds';
+import { playCorrectRising, playSound } from '@/lib/sounds';
+import { useScreenReader } from '@/lib/useScreenReader';
 
 import { usePlanCopy, type PlanCopy } from './copy';
-import { DayBars } from './DayBars';
-import { Says } from './Says';
-import { finalLine } from './voice';
+import { useSeen } from './events';
+import { Piles } from './Piles';
 import { PlusOffer } from './PlusOffer';
 import { daysBetween, newParts, type DayPhrase, type DayResult } from './result';
-
-/** Sonido corto y vibración suave, una sola vez por pantalla final. */
-export function useOnceCheer(on = true) {
-  useEffect(() => {
-    if (!on) return;
-    playSound('complete');
-    if (Platform.OS !== 'web') void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-  }, [on]);
-}
+import { Says } from './Says';
+import { Shatter } from './Shatter';
+import { ShareDay } from './ShareDay';
+import { finalLine } from './voice';
 
 /** La frase, con lo que antes faltaba en verde. */
 export function NewPhrase({ phrase }: { phrase: Pick<DayPhrase, 'given' | 'text' | 'meaning'> }) {
@@ -65,49 +63,113 @@ const missedLine = (t: PlanCopy, p: DayPhrase) =>
       ? t.storyCoach
       : t.storyLesson;
 
-/** El final del día: una sola pantalla, y lo que mejoró de verdad en el centro. */
+/** Con el servidor confirmado se muestra lo ganado; sin conexión, que se suma después. */
+export type SaveState = 'saving' | 'saved' | 'later' | 'rejected';
+
+/** Cuántos errores se rompen a la vista. El número los cuenta a todos. */
+const MAX_BREAKS = Platform.OS === 'android' ? 3 : 4;
+/** Lo que tarda cada uno: se lee, se parte y cae. */
+const BREAK_MS = 860;
+const REVEAL_MS = 380;
+/** Después de romperlos: el resultado y la barra, los premios, el Coach y mañana. */
+const REVEALS = 3;
+
+/**
+ * El final del día, en una pantalla: sus errores se rompen uno por uno, el número sube, la barra se llena y
+ * aparece el resto. Tocar salta al final. El día ya está guardado: nada de esto hace falta para no perderlo.
+ */
 export function DayFinal({
   result,
   today,
-  daysDone,
+  language,
   planDay,
   practiced,
   tomorrow,
   usesFree,
+  saved,
   offer = false,
   onDone,
 }: {
   result: DayResult;
   today: string;
-  /** Días hechos, con el de hoy. */
-  daysDone: number;
+  /** El idioma que aprende. */
+  language: string;
   planDay: number;
   /** El tema del día, para decir qué practicó cuando no hay una mejora que mostrar. */
   practiced: string | null;
   tomorrow: string | null;
   /** Sin Plus: un día sin errores aclara que no gastó una gratis. */
   usesFree: boolean;
+  saved: SaveState;
   /** Usó sus días gratis: después de lo que mejoró, seguir con Plus. Nunca con Plus. */
   offer?: boolean;
   onDone: () => void;
 }) {
   const styles = useStyles();
   const t = usePlanCopy();
-  const [mastered] = result.mastered;
+  const { final: f, voice } = useStrings(coachGameStrings);
+  const languageName = useLanguageName();
+  const reduced = useReducedMotion();
+  const reader = useScreenReader();
+  const calm = reduced || reader;
+  const [sharing, setSharing] = useState(false);
+
+  const beaten = result.mastered.length > 0;
   const clean = result.total === 0;
-  const { voice } = useStrings(coachGameStrings);
+  // Si algo quedó Superado, ese es el centro. Si no, lo que hoy salió. Si nada salió, no se inventa.
+  const own = beaten ? result.mastered : result.got;
+  const hero = own[0] ?? null;
+  // El del centro se rompe último y su frase queda.
+  const breaks = own
+    .filter((p) => p.given)
+    .slice(0, MAX_BREAKS)
+    .reverse();
+  const end = breaks.length + REVEALS;
+  const [step, setStep] = useState(0);
+  const at = calm ? end : step;
+  const total = beaten ? result.masteredNow : own.length;
+  const shown = total - Math.max(0, breaks.length - at);
+  const label = beaten ? t.total : f.got(total);
+
+  useEffect(() => {
+    if (at >= end) return;
+    const breaking = at < breaks.length;
+    const timer = setTimeout(
+      () => {
+        setStep(at + 1);
+        if (!breaking) return;
+        playCorrectRising(at + 1);
+        if (Platform.OS !== 'web') void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      },
+      breaking ? BREAK_MS : REVEAL_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [at, end, breaks.length]);
+
+  // El sonido de cierre, una vez, cuando ya está el resultado.
+  const landed = at >= breaks.length;
+  useEffect(() => {
+    if (landed) playSound('complete');
+  }, [landed]);
+
+  const title = clean ? t.clean : f.hard;
+  const said = useRef(false);
+  useEffect(() => {
+    if (!reader || said.current) return;
+    said.current = true;
+    AccessibilityInfo.announceForAccessibility(
+      hero ? `${total} ${label}. ${hero.text}` : `${title}. ${practiced ?? ''}`,
+    );
+  }, [reader, hero, total, label, title, practiced]);
+
+  useSeen('coach_final_seen', {
+    day: planDay,
+    type: beaten ? 'mastered' : hero ? 'improved' : clean ? 'clean' : 'practiced',
+  });
+
   const says = clean ? null : finalLine(voice, result, tomorrow !== null && !offer);
-  useOnceCheer();
-  const escaped = result.escaped ? (
-    <View style={styles.escaped}>
-      <Text variant="bodyStrong" color="textStrong" align="center">
-        {result.escaped.text}
-      </Text>
-      <Text color="text" align="center">
-        {t.escaped}
-      </Text>
-    </View>
-  ) : null;
+  const chest = 7 - planDay;
+  const after = (n: number) => at >= breaks.length + n;
 
   return (
     <Screen
@@ -121,161 +183,200 @@ export function DayFinal({
         )
       }
     >
-      {mastered ? (
-        <MasteredCenter phrase={mastered} result={result} today={today}>
-          {escaped}
-        </MasteredCenter>
-      ) : (
-        <View style={styles.center}>
-          <View pointerEvents="none">
-            <Mascot pose="wave" height={112} />
-          </View>
-          <Text variant="title" color="textStrong" align="center" accessibilityRole="header">
-            {clean ? t.clean : result.improved ? t.nowTitle : t.practiced}
+      <Pressable
+        style={styles.tap}
+        accessible={false}
+        disabled={at >= end}
+        onPress={() => setStep(end)}
+        testID="final-skip"
+      >
+        <BrandCard highlight glow contentStyle={styles.poster}>
+          <Text variant="caption" color="gold" align="center">
+            {f.day(languageName(language), planDay)}
           </Text>
-          {result.improved ? (
-            <Animated.View entering={calmEnter(150)} style={styles.stretch}>
-              <BrandCard highlight glow contentStyle={styles.card}>
-                {result.improved.given ? (
-                  <Text color="textMuted" align="center">
-                    {result.improved.meaning
-                      ? t.beforeWord(result.improved.given)
-                      : t.before(result.improved.given)}
-                  </Text>
-                ) : null}
-                <NewPhrase phrase={result.improved} />
-              </BrandCard>
-            </Animated.View>
-          ) : (
+          {hero ? (
             <>
-              {!clean && practiced ? (
-                <Text variant="heading" color="textStrong" align="center">
+              <View style={styles.count} accessible accessibilityLabel={`${total} ${label}`}>
+                <Animated.View key={shown} entering={calm || !step ? undefined : calmEnter()}>
+                  <Text style={[styles.number, beaten && styles.isNew]} maxFontSizeMultiplier={1.3}>
+                    {shown}
+                  </Text>
+                </Animated.View>
+                <Text variant="bodyStrong" color="textStrong" align="center">
+                  {label}
+                </Text>
+              </View>
+              <View style={styles.zone}>
+                {at < breaks.length ? (
+                  <Shatter key={at} text={breaks[at]!.given!} />
+                ) : (
+                  <Animated.View entering={calm ? undefined : calmEnter()} style={styles.now}>
+                    {hero.given ? (
+                      <Text
+                        style={styles.struck}
+                        align="center"
+                        accessibilityLabel={beforeOf(t, hero)}
+                      >
+                        {hero.given}
+                      </Text>
+                    ) : null}
+                    <NewPhrase phrase={hero} />
+                    {beaten ? (
+                      <Text variant="caption" color="text" align="center">
+                        {[
+                          missedLine(t, hero),
+                          ...(hero.item.last_ok_on
+                            ? [t.storyThen(daysBetween(hero.item.last_ok_on, today))]
+                            : []),
+                          t.storyToday,
+                        ].join('. ')}
+                        .
+                      </Text>
+                    ) : null}
+                  </Animated.View>
+                )}
+              </View>
+            </>
+          ) : (
+            <View style={styles.now}>
+              <View pointerEvents="none">
+                <Mascot pose="wave" height={104} />
+              </View>
+              <Text variant="title" color="textStrong" align="center" accessibilityRole="header">
+                {title}
+              </Text>
+              {clean ? (
+                <Text color="text" align="center">
+                  {t.cleanBody(usesFree)}
+                </Text>
+              ) : practiced ? (
+                <Text variant="bodyStrong" color="textStrong" align="center">
                   {practiced}
                 </Text>
               ) : null}
-              {clean || (result.right < result.total && !result.escaped) ? (
-                <Text color="text" align="center">
-                  {clean ? t.cleanBody(usesFree) : t.practicedBody}
-                </Text>
-              ) : null}
-            </>
+            </View>
           )}
-          {escaped}
-        </View>
-      )}
+          {clean ? null : (
+            <Text variant="caption" color="text" align="center">
+              {t.firstTry(result.right, result.total)}
+            </Text>
+          )}
+          <Piles counts={landed ? result.after : result.before} />
+        </BrandCard>
 
-      <View style={styles.bottom}>
-        {clean ? null : (
-          <Text variant="heading" color="textStrong" align="center">
-            {t.firstTry(result.right, result.total)}
-          </Text>
-        )}
-        {says ? <Says text={says} /> : null}
-        <DayBars done={daysDone} current={null} justDone={planDay} label={`${daysDone} / 7`} />
-        {tomorrow ? (
-          <Text color="text" align="center">
-            {tomorrow}
-          </Text>
-        ) : null}
-      </View>
+        <Reveal on={after(1)} calm={calm}>
+          <StreakRow saved={saved} />
+        </Reveal>
+
+        <Reveal on={after(2)} calm={calm}>
+          {says ? <Says text={says} /> : null}
+          {result.escaped && !says ? (
+            <Text color="text" align="center">
+              {`${result.escaped.text} ${t.escaped}`}
+            </Text>
+          ) : null}
+        </Reveal>
+
+        <Reveal on={after(3)} calm={calm}>
+          {tomorrow ? (
+            <View style={styles.next}>
+              <Gift color={colors.gold} size={22} />
+              <View style={styles.flex}>
+                <Text variant="bodyStrong" color="textStrong">
+                  {tomorrow}
+                </Text>
+                {chest > 0 ? <Text color="text">{f.chestIn(chest)}</Text> : null}
+              </View>
+            </View>
+          ) : null}
+          {hero && canShareImages ? (
+            <Button label={f.share} variant="ghost" onPress={() => setSharing(true)} />
+          ) : null}
+        </Reveal>
+      </Pressable>
+      {sharing && hero ? (
+        <ShareDay
+          content={{
+            kind: 'coach',
+            language,
+            day: planDay,
+            count: beaten ? result.mastered.length : own.length,
+            beaten,
+          }}
+          onClose={() => setSharing(false)}
+        />
+      ) : null}
     </Screen>
   );
 }
 
-/** Un error que quedó Superado: el sello, su historia y el total que sube. */
-export function MasteredCenter({
-  phrase,
-  result,
-  today,
-  children,
-}: {
-  phrase: DayPhrase;
-  result: Pick<DayResult, 'masteredBefore' | 'masteredNow'>;
-  today: string;
-  children?: ReactNode;
-}) {
+const beforeOf = (t: PlanCopy, p: DayPhrase) =>
+  p.meaning ? t.beforeWord(p.given!) : t.before(p.given!);
+
+/** Ocupa su lugar desde el principio: al aparecer, nada de lo de arriba se mueve. */
+function Reveal({ on, calm, children }: { on: boolean; calm: boolean; children: ReactNode }) {
   const styles = useStyles();
-  const t = usePlanCopy();
-  const reduced = useReducedMotion();
-  const [total, setTotal] = useState(reduced ? result.masteredNow : result.masteredBefore);
-  useEffect(() => {
-    if (reduced) return;
-    const timer = setTimeout(() => setTotal(result.masteredNow), 900);
-    return () => clearTimeout(timer);
-  }, [reduced, result.masteredNow]);
-  const then = phrase.item.last_ok_on;
-  const story = [
-    missedLine(t, phrase),
-    ...(then ? [t.storyThen(daysBetween(then, today))] : []),
-    t.storyToday,
-  ];
   return (
-    <View style={styles.center}>
-      <Animated.View
-        entering={ZoomIn.duration(350).reduceMotion(ReduceMotion.System)}
-        style={styles.seal}
-      >
-        <Check color={colors.background} size={46} strokeWidth={4} />
-      </Animated.View>
-      <Text variant="title" color="success" align="center" accessibilityRole="header">
-        {t.masteredTitle}
-      </Text>
-      <BrandCard highlight glow style={styles.stretch} contentStyle={styles.card}>
-        <NewPhrase phrase={phrase} />
-        <View style={styles.story}>
-          {story.map((line, i) => (
-            <View key={line} style={styles.storyLine}>
-              <View style={[styles.storyDot, i > 0 && styles.storyDotOk]} />
-              <Text color={i === story.length - 1 ? 'textStrong' : 'text'}>{line}</Text>
-            </View>
-          ))}
-        </View>
-      </BrandCard>
-      <View style={styles.total} accessible accessibilityLabel={`${result.masteredNow} ${t.total}`}>
-        <Animated.View key={total} entering={calmEnter()}>
-          <Text variant="stat" color="gold">
-            {total}
-          </Text>
-        </Animated.View>
-        <Text color="text">{t.total}</Text>
-      </View>
+    <Animated.View
+      key={String(on)}
+      entering={on && !calm ? calmEnter() : undefined}
+      style={[styles.reveal, !on && styles.hidden]}
+      pointerEvents={on ? 'auto' : 'none'}
+    >
       {children}
+    </Animated.View>
+  );
+}
+
+/** La racha, con el número del servidor. Sin conexión no se promete ninguno. */
+function StreakRow({ saved }: { saved: SaveState }) {
+  const styles = useStyles();
+  const { final: f } = useStrings(coachGameStrings);
+  const summary = useLearningSummary().data;
+  const days = saved === 'saved' && summary?.active_today ? summary.streak_days : null;
+  return (
+    <View style={styles.next}>
+      <Flame color={colors.streak} fill={colors.streak} size={24} />
+      {days ? (
+        <Text variant="bodyStrong" color="textStrong">
+          {`${days} ${f.streak(days)}`}
+        </Text>
+      ) : (
+        <Text color="text">{saved === 'later' ? f.later : ' '}</Text>
+      )}
     </View>
   );
 }
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
-    content: {
-      flexGrow: 1,
-      gap: spacing.xl,
-      paddingTop: spacing.lg,
+    content: { flexGrow: 1, paddingTop: spacing.md },
+    tap: { flexGrow: 1, gap: spacing.md, justifyContent: 'center' },
+    flex: { flex: 1 },
+    poster: { gap: spacing.md, paddingVertical: spacing.lg },
+    count: { alignItems: 'center' },
+    number: {
+      fontSize: 60,
+      lineHeight: 66,
+      fontWeight: '900',
+      color: colors.gold,
+      fontVariant: ['tabular-nums'],
     },
-    center: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.lg },
-    stretch: { alignSelf: 'stretch' },
-    card: { gap: spacing.md, paddingVertical: spacing.xl },
-    phrase: { fontSize: 26, lineHeight: 34, fontWeight: '800' },
+    zone: { minHeight: 76, justifyContent: 'center' },
+    now: { alignItems: 'center', gap: spacing.xs },
+    phrase: { fontSize: 22, lineHeight: 30, fontWeight: '800' },
     isNew: { color: colors.success },
-    escaped: {
-      alignSelf: 'stretch',
-      gap: spacing.xs,
-      padding: spacing.lg,
+    struck: { color: colors.danger, textDecorationLine: 'line-through', fontWeight: '700' },
+    reveal: { gap: spacing.md },
+    hidden: { opacity: 0 },
+    next: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      paddingVertical: spacing.md,
+      paddingHorizontal: spacing.lg,
       borderRadius: radii.xl,
       backgroundColor: colors.surface,
     },
-    bottom: { gap: spacing.md },
-    seal: {
-      width: 88,
-      height: 88,
-      borderRadius: 44,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: colors.success,
-    },
-    story: { gap: spacing.sm, alignSelf: 'center' },
-    storyLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    storyDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.danger },
-    storyDotOk: { backgroundColor: colors.success },
-    total: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
   }),
 );

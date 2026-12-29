@@ -25,6 +25,8 @@ export interface DayResult {
   total: number;
   /** Lo que quedó Superado: el centro de la pantalla. */
   mastered: DayPhrase[];
+  /** Errores suyos que hoy salieron a la primera, con los Superados. */
+  got: DayPhrase[];
   /** Algo que antes falló y hoy salió a la primera. null = no hubo nada: no se inventa. */
   improved: DayPhrase | null;
   /** La frase de otro día que hoy se le escapó. */
@@ -82,7 +84,7 @@ export function dayResult(
     )
     .map((d) => d.phrase)
     .sort((a, b) => words(b) - words(a));
-  const improved = done
+  const got = done
     .filter(({ ok, phrase }) => ok && phrase.item.failed_at && phrase.item.state !== 2)
     .map((d) => d.phrase)
     // Con lo que puso antes, y las frases primero.
@@ -98,7 +100,8 @@ export function dayResult(
     right: done.filter((d) => d.ok).length,
     total: done.length,
     mastered,
-    improved: improved[0] ?? null,
+    got,
+    improved: got[0] ?? null,
     escaped,
     topic:
       session.plan?.title && ofTopic.length > 0

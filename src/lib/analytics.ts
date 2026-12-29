@@ -98,6 +98,11 @@ export type AnalyticsEvent =
   | 'ranked_fix_completed'
   // Por qué falló: qué tipo de explicación hubo («lesson», «topic», «vocab» o «mark») y de qué tema.
   | 'coach_why_shown'
+  // La ronda de 30 segundos y el final del día: sólo números.
+  | 'coach_round_played'
+  | 'coach_round_skipped'
+  | 'coach_final_seen'
+  | 'coach_day_shared'
   | 'coach_card_shown'
   | 'coach_card_tapped'
   | 'coach_card_closed'

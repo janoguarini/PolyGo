@@ -4,6 +4,7 @@ import { Button } from '@/design-system';
 import { usePlanCopy } from '@/features/coach/plan/copy';
 import { DayFinal } from '@/features/coach/plan/DayFinal';
 import type { DayPhrase, DayResult } from '@/features/coach/plan/result';
+import { Round } from '@/features/coach/plan/Round';
 import { sampleReview } from '@/features/coach/plan/simulate';
 import { WeekFinal } from '@/features/coach/plan/WeekFinal';
 import { forceAllowed } from '@/features/experiments/force';
@@ -28,6 +29,7 @@ const BASE: DayResult = {
   right: 7,
   total: 10,
   mastered: [],
+  got: [],
   improved: null,
   escaped: null,
   topic: { title: 'Te falta el artículo «a»', right: 3, total: 4 },
@@ -39,13 +41,23 @@ const BASE: DayResult = {
   masteredBefore: 16,
   masteredNow: 16,
 };
+const GOT: DayPhrase[] = [
+  phrase(),
+  { ...phrase({ key: 'b' }), text: 'I have a red car', given: 'I have a car red' },
+  { ...phrase({ key: 'c' }), text: 'He is a doctor', given: 'He is doctor' },
+];
 const RESULTS: Record<string, DayResult> = {
-  improved: { ...BASE, improved: phrase() },
+  improved: { ...BASE, got: GOT, improved: GOT[0]! },
   none: { ...BASE, right: 3 },
-  mastered: { ...BASE, mastered: [phrase()], masteredNow: 17 },
+  mastered: { ...BASE, got: GOT, mastered: [phrase()], masteredNow: 17 },
   escaped: { ...BASE, escaped: phrase() },
   clean: { ...BASE, right: 0, total: 0 },
 };
+
+const PAIRS = GOT.concat([
+  { ...phrase({ key: 'd' }), text: 'I am happy', given: 'I is happy' },
+  { ...phrase({ key: 'e' }), text: 'My name is Tom', given: 'My name Tom is' },
+]).map((p) => ({ id: p.item.key, ask: `(${p.item.key})`, right: p.text, wrong: p.given! }));
 
 /** Finales con datos de ejemplo, desde el panel interno. En producción no existe. */
 export default function CoachPreviewScreen() {
@@ -53,6 +65,7 @@ export default function CoachPreviewScreen() {
   const { state = 'improved' } = useLocalSearchParams<{ state?: string }>();
   if (!forceAllowed()) return <Redirect href="/" />;
   const close = () => router.back();
+  if (state === 'round') return <Round pairs={PAIRS} onDone={close} />;
   if (state.startsWith('week')) {
     return (
       <WeekFinal
@@ -65,7 +78,8 @@ export default function CoachPreviewScreen() {
     <DayFinal
       result={RESULTS[state] ?? RESULTS.improved!}
       today={TODAY}
-      daysDone={2}
+      language="en"
+      saved="saved"
       planDay={2}
       practiced={'Te falta el artículo «a»'}
       tomorrow={t.tomorrow(t.check('«my» en lugar de «mi»'))}

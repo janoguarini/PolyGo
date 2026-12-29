@@ -62,7 +62,7 @@ export default function TabsLayout() {
   // Sólo janitogap: canal de Android con el sonido de caja para los avisos de venta.
   useSalesAlertChannel();
   // Recompensa diaria: se abre sola tras la primera lección o Ranked del día (una vez por sesión).
-  useWelcomeAutoOpen(Boolean(me.data));
+  useWelcomeAutoOpen(Boolean(me.data), coachOn);
   // Dos días antes del primer cobro de Plus, su Antes y ahora con la fecha (una sola vez).
   useTrialNotice(Boolean(me.data));
   const tourPending = useTourPending(userId);

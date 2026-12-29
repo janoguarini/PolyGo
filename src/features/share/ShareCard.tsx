@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Flame } from 'lucide-react-native';
+import { CircleCheckBig, Flame } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Image, Platform, StyleSheet, Text, View } from 'react-native';
 import Animated, {
@@ -25,6 +25,7 @@ import { SKIN_IMAGES } from '@/design-system/skinImages';
 import { useRankLabels } from '@/features/ranked/strings';
 import { LOCALES, useInterfaceLanguage, useStrings } from '@/i18n';
 import { useLanguageName } from '@/i18n/languages';
+import { coachGameStrings } from '@/i18n/screens/coachGame';
 
 import { shareStrings } from './strings';
 
@@ -39,8 +40,20 @@ const LEVEL_BG = ['#7C3AED', '#2E1065'] as const;
 /** Arte del zorro: la skin que tenés puesta (insignia redonda) o el zorro festejando. */
 const MASCOT_ASPECT = 480 / 556;
 
-export function useShareTexts(a: ShareAchievement) {
+/** El día con el Coach: se comparte como imagen, pero no es un logro que pague Polys ni lleva enlace. */
+export interface ShareCoachDay {
+  kind: 'coach';
+  language: string;
+  day: number;
+  /** Errores que hoy salieron, o los que quedaron superados. */
+  count: number;
+  beaten: boolean;
+}
+export type ShareCardContent = ShareAchievement | ShareCoachDay;
+
+export function useShareTexts(a: ShareCardContent) {
   const t = useStrings(shareStrings);
+  const coach = useStrings(coachGameStrings).final;
   const ranks = useRankLabels();
   const languageName = useLanguageName();
   const ui = useInterfaceLanguage();
@@ -62,6 +75,12 @@ export function useShareTexts(a: ShareAchievement) {
         headline: t.streakHeadline(a.days),
         sub: t.streakSub(lang(a.language)),
       };
+    case 'coach':
+      return {
+        overline: coach.cardTop,
+        headline: a.beaten ? coach.cardBeaten(a.count) : coach.cardGot(a.count),
+        sub: coach.day(languageName(a.language), a.day),
+      };
     case 'level':
       return {
         overline: t.levelOverline,
@@ -71,7 +90,7 @@ export function useShareTexts(a: ShareAchievement) {
   }
 }
 
-function background(a: ShareAchievement): readonly [string, string] {
+function background(a: ShareCardContent): readonly [string, string] {
   if (a.kind === 'rank') {
     const c = TIER_COLORS[a.tier];
     return [c.dark, '#0B0618'];
@@ -93,7 +112,7 @@ export function ShareCard({
   animate = true,
   onSettled,
 }: {
-  achievement: ShareAchievement;
+  achievement: ShareCardContent;
   username: string | null;
   code: string | null;
   avatarId: string | null | undefined;
@@ -152,7 +171,7 @@ export function ShareCard({
       <View style={styles.footer}>
         {username ? <Text style={styles.username}>@{username}</Text> : null}
         {code ? <Text style={styles.code}>{t.joinWithCode(code)}</Text> : null}
-        <Text style={styles.site}>polygoidiomas.com</Text>
+        {achievement.kind === 'coach' ? null : <Text style={styles.site}>polygoidiomas.com</Text>}
       </View>
     </View>
   );
@@ -161,7 +180,7 @@ export function ShareCard({
 /** Cuánto tarda el centro de la tarjeta en terminar de animarse. */
 const HERO_SETTLE_MS = 1_700;
 
-function Hero({ achievement, moving }: { achievement: ShareAchievement; moving: boolean }) {
+function Hero({ achievement, moving }: { achievement: ShareCardContent; moving: boolean }) {
   const scale = useSharedValue(moving ? 0.3 : 1);
   useEffect(() => {
     if (!moving) return;
@@ -181,6 +200,14 @@ function Hero({ achievement, moving }: { achievement: ShareAchievement; moving: 
       <Animated.View style={[styles.heroRow, style]}>
         <Flame color="#FFE08A" fill="#FFB020" size={74} />
         <CountUp to={achievement.days} moving={moving} />
+      </Animated.View>
+    );
+  }
+  if (achievement.kind === 'coach') {
+    return (
+      <Animated.View style={[styles.heroRow, style]}>
+        <CircleCheckBig color="#34D399" size={74} strokeWidth={2.8} />
+        <CountUp to={achievement.count} moving={moving} />
       </Animated.View>
     );
   }

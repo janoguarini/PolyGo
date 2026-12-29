@@ -29,6 +29,7 @@ import { speechRecognitionAvailable } from '../speechRecognition';
 import { stopSpeaking } from '../speech';
 import { playerStrings } from '../strings';
 import { AnswerInput } from './AnswerInput';
+import { createFooterSlot, PinnedFooter, PinnedFooterContext } from './pinnedFooter';
 import { DragScrollView } from './WordOrderBoard';
 import { AnswerRecap, type AnswerMarks } from './AnswerRecap';
 import { ExercisePrompt } from './ExercisePrompt';
@@ -197,6 +198,7 @@ export function SessionPlayer({
   } | null>(null);
   // Respuesta correcta y explicación que dio el servidor, por ejercicio.
   const [revealed, setRevealed] = useState<Record<string, { explanation: string | null }>>({});
+  const [footerSlot] = useState(createFooterSlot);
   const shownAt = useRef(0);
   const exercise = currentExercise(state);
   const finishedReported = useRef(false);
@@ -627,19 +629,21 @@ export function SessionPlayer({
                   onCantSpeak={() => pauseSpeaking()}
                 />
               ) : (
-                <AnswerInput
-                  key={`${exercise.id}-${attemptNumber}`}
-                  exercise={exercise}
-                  seed={seed}
-                  shownOptions={shownOptions?.[exercise.id]}
-                  disabled={state.phase !== 'answering' || pending !== null}
-                  onSubmit={handleSubmit}
-                  onSelect={
-                    exercise.type === 'fill_blank'
-                      ? (value) => setPicked(value === null ? null : { key: pickKey, value })
-                      : undefined
-                  }
-                />
+                <PinnedFooterContext value={stage ? footerSlot : null}>
+                  <AnswerInput
+                    key={`${exercise.id}-${attemptNumber}`}
+                    exercise={exercise}
+                    seed={seed}
+                    shownOptions={shownOptions?.[exercise.id]}
+                    disabled={state.phase !== 'answering' || pending !== null}
+                    onSubmit={handleSubmit}
+                    onSelect={
+                      exercise.type === 'fill_blank'
+                        ? (value) => setPicked(value === null ? null : { key: pickKey, value })
+                        : undefined
+                    }
+                  />
+                </PinnedFooterContext>
               )}
               {pending ? (
                 <View style={styles.pending} accessibilityLiveRegion="polite">
@@ -658,7 +662,13 @@ export function SessionPlayer({
             </>
           )}
         </DragScrollView>
-        {/* El Coach: fijo abajo, así «Continuar» se ve siempre (también con letra grande). */}
+        {/* El Coach: fijo abajo, así «Comprobar» y «Continuar» se ven siempre (también con letra grande). */}
+        {stage ? (
+          <PinnedFooter
+            slot={footerSlot}
+            wrap={(node) => <View style={[styles.pinned, styles.pinnedCheck]}>{node}</View>}
+          />
+        ) : null}
         {stage && panel ? <View style={styles.pinned}>{panel}</View> : null}
       </KeyboardAvoidingView>
       {stage ? <StreakGlow on={inARow >= STAGE_GLOW_FROM} color={badge?.color} /> : null}
@@ -739,6 +749,7 @@ const useStyles = themedStyles(() =>
     meta: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     badgeRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
     pinned: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
+    pinnedCheck: { paddingTop: spacing.sm, gap: spacing.sm },
     badge: {
       flexShrink: 1,
       flexDirection: 'row',

@@ -17,16 +17,12 @@ import { useStrings } from '@/i18n';
 import { useTapBoard } from '@/lib/useTapBoard';
 
 import { shuffle, shuffleDifferent } from '../random';
-import {
-  applyJaCandidate,
-  buildJaImeIndex,
-  jaComposition,
-  jaImeCandidates,
-} from '../japaneseIme';
+import { applyJaCandidate, buildJaImeIndex, jaComposition, jaImeCandidates } from '../japaneseIme';
 import { applyCandidate, buildImeIndex, composition, imeCandidates } from '../pinyinIme';
 import { TargetText, useSessionLanguage } from '../readings';
 import { prefetchSpeech, speak } from '../speech';
 import { answerInputStrings } from '../strings';
+import { usePinnedFooter } from './pinnedFooter';
 import { PinyinCandidateBar } from './PinyinCandidateBar';
 import { WordOrderBoard } from './WordOrderBoard';
 import { useKeyboardVisible } from '@/lib/useKeyboardVisible';
@@ -96,12 +92,13 @@ function AnswerLayout({
   const styles = useStyles();
   // Respuesta escrita con el teclado abierto: más junto, así «Comprobar» entra encima del teclado.
   const compact = useKeyboardVisible() && alignTop;
+  const pinned = usePinnedFooter(footer);
   return (
     <View style={[styles.layout, compact && styles.layoutCompact]}>
       <View style={[styles.body, alignTop && styles.bodyTop, compact && styles.bodyCompact]}>
         {children}
       </View>
-      <View style={styles.footer}>{footer}</View>
+      {pinned ? null : <View style={styles.footer}>{footer}</View>}
     </View>
   );
 }

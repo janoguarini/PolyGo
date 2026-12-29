@@ -233,7 +233,7 @@ export function ShareAchievementModal({
 }
 
 /** Entra como una carta que se da vuelta (y se achica si la pantalla es chica). */
-function FlipIn({
+export function FlipIn({
   scale,
   reduceMotion,
   children,
