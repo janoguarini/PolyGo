@@ -17,7 +17,11 @@ import {
 import { createAdsController } from '../controller';
 import { resolveAdsEligibility, type EligibilityInput } from '../eligibility';
 import { resolveEntitlements } from '@shared/plus';
-import { createInterstitialService } from '../interstitial';
+import {
+  createInterstitialService,
+  INTERSTITIAL_MAX_AGE_MS,
+  INTERSTITIAL_RETRY_MS,
+} from '../interstitial';
 import { createRewardedService } from '../rewarded';
 import { adsCanServe, createAdsStore } from '../state';
 import type { AdReward, AdsNativeAdapter, ConsentState, FullscreenAdHandle } from '../types';
@@ -414,11 +418,12 @@ describe('servicios de interstitial y rewarded', () => {
     expect(ads[0]!.destroyed).toBe(true);
   });
 
-  it('un error de carga no reintenta solo', () => {
+  it('un video con error de carga no reintenta solo', () => {
     const { adapter, ads } = fakeAdapter();
-    const service = createInterstitialService({
+    const service = createRewardedService({
+      placement: 'energy',
       adUnitId: unit,
-      createInterstitial: adapter.createInterstitial,
+      createRewarded: adapter.createRewarded,
       canServe: () => true,
     });
     service.preload();
@@ -486,5 +491,94 @@ describe('servicios de interstitial y rewarded', () => {
     } finally {
       jest.useRealTimers();
     }
+  });
+});
+
+describe('intersticial: reintentos, vencimiento y medición', () => {
+  const NO_FILL = { code: 'googleMobileAds/no-fill' };
+  const ROUND = INTERSTITIAL_RETRY_MS.reduce((a, b) => a + b, 0);
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  function make() {
+    const { adapter, ads } = fakeAdapter();
+    const state = { serve: true };
+    const errors: [string, number][] = [];
+    const service = createInterstitialService({
+      adUnitId: 'ca-app-pub-3940256099942544/1033173712',
+      createInterstitial: adapter.createInterstitial,
+      canServe: () => state.serve,
+      onLoadError: (code, attempt) => errors.push([code, attempt]),
+    });
+    return { service, ads, state, errors };
+  }
+
+  it('reintenta con espera creciente, avisa cada código y se detiene en el tope', () => {
+    const { service, ads, errors } = make();
+    service.preload();
+    ads[0]!.emit('error', NO_FILL);
+    INTERSTITIAL_RETRY_MS.forEach((ms, i) => {
+      if (i > 0) expect(ms).toBeGreaterThan(INTERSTITIAL_RETRY_MS[i - 1]!);
+      jest.advanceTimersByTime(ms - 1);
+      expect(ads[0]!.loads).toBe(i + 1);
+      jest.advanceTimersByTime(1);
+      expect(ads[0]!.loads).toBe(i + 2);
+      ads[0]!.emit('error', NO_FILL);
+    });
+    expect(errors).toEqual([1, 2, 3, 4, 5].map((n) => [NO_FILL.code, n]));
+    jest.advanceTimersByTime(24 * 3_600_000);
+    expect(ads[0]!.loads).toBe(5);
+    expect(jest.getTimerCount()).toBe(0);
+    // La próxima sesión u apertura empieza otra ronda.
+    service.preload();
+    expect(ads[0]!.loads).toBe(6);
+  });
+
+  it('pedirlo muchas veces mientras espera no adelanta ni suma pedidos', async () => {
+    const { service, ads } = make();
+    service.preload();
+    ads[0]!.emit('error', NO_FILL);
+    for (let i = 0; i < 20; i++) {
+      service.preload();
+      expect(await service.show()).toEqual({ outcome: 'not_ready' });
+    }
+    expect(ads[0]!.loads).toBe(1);
+    jest.advanceTimersByTime(INTERSTITIAL_RETRY_MS[0]);
+    expect(ads[0]!.loads).toBe(2);
+    ads[0]!.finishLoad();
+    expect(service.isReady).toBe(true);
+    jest.advanceTimersByTime(ROUND);
+    expect(ads[0]!.loads).toBe(2);
+  });
+
+  it('si pasa a Plus mientras espera, no vuelve a pedir', () => {
+    const { service, ads, state } = make();
+    service.preload();
+    ads[0]!.emit('error', NO_FILL);
+    state.serve = false;
+    service.discard();
+    expect(jest.getTimerCount()).toBe(0);
+    jest.advanceTimersByTime(ROUND);
+    expect(ads).toHaveLength(1);
+    expect(ads[0]!.loads).toBe(1);
+  });
+
+  it('a los 55 minutos lo descarta y pide otro; antes, lo usa', async () => {
+    const { service, ads } = make();
+    service.preload();
+    ads[0]!.finishLoad();
+    jest.advanceTimersByTime(INTERSTITIAL_MAX_AGE_MS - 1);
+    service.preload();
+    expect(ads).toHaveLength(1);
+    jest.advanceTimersByTime(1);
+    service.preload();
+    expect(ads[0]!.destroyed).toBe(true);
+    expect(ads[1]!.loads).toBe(1);
+    ads[1]!.finishLoad();
+    // Vencido justo al mostrarlo: no lo muestra, no espera y pide otro.
+    jest.advanceTimersByTime(INTERSTITIAL_MAX_AGE_MS);
+    expect(await service.show()).toEqual({ outcome: 'not_ready' });
+    expect(ads[1]!.destroyed).toBe(true);
+    expect(ads[2]!.loads).toBe(1);
   });
 });

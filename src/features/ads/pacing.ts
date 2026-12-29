@@ -13,6 +13,10 @@ import { Platform } from 'react-native';
  * 3 Ranked, 2 Ranked y 1 lección…) no hay intersticiales ni se cuenta nada (ni lecciones, ni Ranked, ni
  * repasos). Así quien sólo juega Ranked también sale de la gracia (antes contaban sólo las lecciones y
  * nunca veía un intersticial). El video opcional de energía sí está desde el primer día.
+ *
+ * Precarga: no se espera a que toque. Se pide una sesión antes (y al terminar la gracia), y al abrir la
+ * app si ya toca o falta una. Antes se pedía recién al tocar, unos segundos antes de mostrarlo, y en
+ * Android no llegaba a tiempo casi la mitad de las veces.
  */
 
 /** Lecciones completadas + partidas de Ranked (en total, según el servidor) antes del primer intersticial. */
@@ -49,6 +53,22 @@ export function adDue(counts: AdPacingCounts): boolean {
   return (Object.keys(AD_PACING_THRESHOLDS) as AdActivity[]).some(
     (k) => counts[k] >= AD_PACING_THRESHOLDS[k],
   );
+}
+
+/** ¿Ya toca, o toca con una sesión más? Es cuando conviene tener el anuncio cargado. */
+export function adNear(counts: AdPacingCounts): boolean {
+  return (Object.keys(AD_PACING_THRESHOLDS) as AdActivity[]).some(
+    (k) => counts[k] >= AD_PACING_THRESHOLDS[k] - 1,
+  );
+}
+
+/** ¿Acaba de salir de la gracia? Sólo si antes se sabía que estaba: al abrir la app todavía no se sabe. */
+export function adGraceEnded(
+  before: { lessons: number | undefined; ranked: number | undefined },
+  now: { lessons: number | undefined; ranked: number | undefined },
+): boolean {
+  if (before.lessons === undefined || before.ranked === undefined) return false;
+  return inAdGrace(before.lessons, before.ranked) && !inAdGrace(now.lessons, now.ranked);
 }
 
 export function parseCounts(raw: string | null): AdPacingCounts {
@@ -115,7 +135,7 @@ export function createAdPacer(deps: {
   }
 
   return {
-    /** Cuenta una sesión terminada (`key` único por sesión). Precarga si ya toca anuncio. */
+    /** Cuenta una sesión terminada (`key` único por sesión). Precarga si ya toca anuncio o falta una sesión. */
     async record(kind: AdActivity, key: string): Promise<void> {
       if (recorded.has(key)) return;
       recorded.add(key);
@@ -123,7 +143,17 @@ export function createAdPacer(deps: {
       const c = await load();
       c[kind] += 1;
       save();
-      if (adDue(c)) deps.preload();
+      if (adNear(c)) deps.preload();
+    },
+
+    /** Al abrir la app (o volver): si ya toca o falta una sesión, deja el anuncio cargándose. */
+    async prepare(): Promise<void> {
+      try {
+        if (deps.isExcluded?.() || deps.inGrace?.()) return;
+        if (adNear(await load())) deps.preload();
+      } catch {
+        // Un anuncio nunca rompe la app.
+      }
     },
 
     /**

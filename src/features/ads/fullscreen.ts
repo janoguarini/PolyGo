@@ -17,7 +17,11 @@ export interface FullscreenSlotDeps {
   /** Consulta la disponibilidad global (consentimiento + SDK + elegibilidad). */
   canServe: () => boolean;
   /** Avisa cada carga fallida (código corto del SDK, p. ej. googleMobileAds/no-fill). */
-  onLoadError?: (code: string) => void;
+  onLoadError?: (code: string, attempt: number) => void;
+  /** Esperas antes de cada reintento tras una carga fallida. Al terminarse, espera al próximo preload(). */
+  retryDelaysMs?: readonly number[];
+  /** Un anuncio cargado hace más que esto se descarta y se pide otro (los de Google vencen a la hora). */
+  maxAgeMs?: number;
 }
 
 /** Lo que pasó con las cargas de este lugar desde que se abrió la app (panel de diagnóstico). */
@@ -55,14 +59,17 @@ function settlesWithin(promise: Promise<unknown>, ms: number): Promise<boolean> 
 
 /**
  * Un «lugar» de anuncio a pantalla completa: mantiene a lo sumo un anuncio precargado, lo muestra
- * cuando se pide y precarga el siguiente al cerrarse. No reintenta solo después de un error de
- * carga (evita bucles): la próxima llamada a preload() o show({ waitMs }) lo vuelve a intentar.
+ * cuando se pide y precarga el siguiente al cerrarse. Después de un error de carga reintenta sólo lo
+ * que diga `retryDelaysMs` (por defecto nada) y nunca en bucle: al agotarse, la próxima llamada a
+ * preload() o show() empieza otra ronda. Mientras hay un reintento esperando, preload() no lo adelanta.
  */
 export function createFullscreenSlot({
   adUnitId,
   create,
   canServe,
   onLoadError,
+  retryDelaysMs = [],
+  maxAgeMs = Infinity,
 }: FullscreenSlotDeps) {
   let handle: FullscreenAdHandle | null = null;
   let unsubscribe: (() => void)[] = [];
@@ -80,6 +87,34 @@ export function createFullscreenSlot({
   const stats = { requests: 0, loaded: 0, failed: 0 };
   let lastErrorAt: number | null = null;
   let lastLoadedAt: number | null = null;
+  // Reintentos ya programados en esta ronda.
+  let retries = 0;
+  let retryTimer: ReturnType<typeof setTimeout> | null = null;
+
+  function resetRetries(): void {
+    if (retryTimer) clearTimeout(retryTimer);
+    retryTimer = null;
+    retries = 0;
+  }
+
+  /** El próximo intento, si queda alguno en la ronda. */
+  function scheduleRetry(): void {
+    const delay = retryDelaysMs[retries];
+    if (delay === undefined) {
+      retries = 0;
+      return;
+    }
+    retries += 1;
+    retryTimer = setTimeout(() => {
+      retryTimer = null;
+      // Pasó a Plus o se quedó sin consentimiento mientras esperaba.
+      if (canServe()) preload();
+      else retries = 0;
+    }, delay);
+  }
+
+  const expired = () =>
+    Boolean(handle?.loaded) && lastLoadedAt !== null && Date.now() - lastLoadedAt >= maxAgeMs;
 
   function settleWaiters(ok: boolean): void {
     const waiters = loadWaiters;
@@ -93,11 +128,12 @@ export function createFullscreenSlot({
     lastErrorAt = Date.now();
     stats.failed += 1;
     try {
-      onLoadError?.(lastError);
+      onLoadError?.(lastError, retries + 1);
     } catch {
       // El diagnóstico nunca rompe el anuncio.
     }
     settleWaiters(false);
+    scheduleRetry();
   }
 
   function ensureHandle(): FullscreenAdHandle | null {
@@ -115,6 +151,7 @@ export function createFullscreenSlot({
         lastError = null;
         lastLoadedAt = Date.now();
         stats.loaded += 1;
+        resetRetries();
         settleWaiters(true);
       }),
       h.onError((error) => {
@@ -136,7 +173,8 @@ export function createFullscreenSlot({
   }
 
   function preload(): void {
-    if (!canServe() || showing) return;
+    if (!canServe() || showing || retryTimer) return;
+    if (expired()) destroyHandle();
     const h = ensureHandle();
     if (!h || h.loaded || loading) return;
     loading = true;
@@ -175,7 +213,7 @@ export function createFullscreenSlot({
     if (!canServe()) return { outcome: 'blocked' };
     if (showing) return { outcome: 'not_ready' };
     const waitMs = options?.waitMs ?? 0;
-    if (!handle?.loaded) {
+    if (!handle?.loaded || expired()) {
       const ok = waitMs > 0 ? await waitUntilLoaded(waitMs) : (preload(), false);
       if (!ok || !canServe() || showing) return { outcome: 'not_ready' };
     }
@@ -253,6 +291,7 @@ export function createFullscreenSlot({
     }
     handle = null;
     loading = false;
+    resetRetries();
     settleWaiters(false);
   }
 

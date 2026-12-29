@@ -1,4 +1,12 @@
-import { adDue, createAdPacer, inAdGrace, parseCounts, type ShowOutcome } from '../pacing';
+import {
+  adDue,
+  adGraceEnded,
+  adNear,
+  createAdPacer,
+  inAdGrace,
+  parseCounts,
+  type ShowOutcome,
+} from '../pacing';
 
 function setup(outcomes: ShowOutcome[] = ['closed'], excluded = false) {
   let stored: string | null = null;
@@ -34,10 +42,12 @@ describe('ritmo del intersticial', () => {
   it('lo primero que se cumple dispara el anuncio y reinicia todo', async () => {
     const { pacer, show, preload } = setup();
     await pacer.record('ranked', 'r1');
+    expect(preload).not.toHaveBeenCalled();
     await pacer.record('ranked', 'r2');
+    // Una sesión antes de que toque ya se pide (si está cargado o cargando, preload no hace nada).
+    expect(preload).toHaveBeenCalledTimes(1);
     await pacer.record('lesson', 'l1');
     await pacer.record('lesson', 'l2');
-    expect(preload).toHaveBeenCalledTimes(1);
     await pacer.showIfDue();
     expect(show).toHaveBeenCalledTimes(1);
     expect(await pacer.peek()).toEqual({ lesson: 0, ranked: 0, review: 0 });
@@ -147,5 +157,55 @@ describe('gracia: 3 entre lecciones y partidas de Ranked', () => {
       await pacer.showIfDue();
     }
     expect(show).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('precarga antes de que toque', () => {
+  const at = (stored: string | null, over: { grace?: boolean; excluded?: boolean } = {}) => {
+    const preload = jest.fn();
+    const pacer = createAdPacer({
+      storage: { get: async () => stored, set: async () => {} },
+      show: async () => ({ outcome: 'closed' }),
+      preload,
+      inGrace: () => over.grace ?? false,
+      isExcluded: () => over.excluded ?? false,
+    });
+    return { pacer, preload };
+  };
+
+  it('falta una: 1 lección, 2 Ranked o 1 repaso', () => {
+    expect(adNear({ lesson: 0, ranked: 1, review: 0 })).toBe(false);
+    expect(adNear({ lesson: 1, ranked: 0, review: 0 })).toBe(true);
+    expect(adNear({ lesson: 0, ranked: 2, review: 0 })).toBe(true);
+    expect(adNear({ lesson: 0, ranked: 0, review: 1 })).toBe(true);
+  });
+
+  it.each([
+    ['ya toca', '{"lesson":2}', 1],
+    ['falta una sesión', '{"ranked":2}', 1],
+    ['faltan dos', '{"ranked":1}', 0],
+    ['nada contado', null, 0],
+  ])('al abrir la app, %s', async (_, stored, times) => {
+    const { pacer, preload } = at(stored);
+    await pacer.prepare();
+    expect(preload).toHaveBeenCalledTimes(times);
+  });
+
+  it('en gracia, o con Plus o Sin publicidad, no pide nada', async () => {
+    for (const over of [{ grace: true }, { excluded: true }]) {
+      const { pacer, preload } = at('{"lesson":2}', over);
+      await pacer.prepare();
+      expect(preload).not.toHaveBeenCalled();
+    }
+  });
+
+  it('la gracia termina una sola vez, y abrir la app no cuenta como terminarla', () => {
+    const p = (lessons?: number, ranked?: number) => ({ lessons, ranked });
+    expect(adGraceEnded(p(2, 0), p(3, 0))).toBe(true);
+    expect(adGraceEnded(p(1, 1), p(1, 2))).toBe(true);
+    expect(adGraceEnded(p(1, 0), p(2, 0))).toBe(false);
+    expect(adGraceEnded(p(3, 0), p(4, 0))).toBe(false);
+    expect(adGraceEnded(p(), p(8, 2))).toBe(false);
+    expect(adGraceEnded(p(2), p(3, 5))).toBe(false);
   });
 });

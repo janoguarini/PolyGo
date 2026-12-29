@@ -7,7 +7,14 @@ import { useEntitlements } from '@/features/plus/entitlements';
 import { useMyProfile, useMyRankedGamesPlayed } from '@/features/profile/hooks';
 
 import { resolveAdsEligibility } from './eligibility';
-import { adsController, adsEnabled, adsStore, setAdsGraceProgress, setAdsUser } from './index';
+import {
+  adsController,
+  adsEnabled,
+  adsStore,
+  prepareInterstitial,
+  setAdsGraceProgress,
+  setAdsUser,
+} from './index';
 
 /**
  * Conecta la elegibilidad del usuario con el ciclo de anuncios. No dibuja nada.
@@ -64,10 +71,13 @@ export function AdsBootstrap() {
   // Si este componente deja de estar montado, nadie confirma la elegibilidad: no hay anuncios.
   useEffect(() => () => void adsController.setEligibility('unknown'), []);
 
-  // Si UMP o el SDK fallaron (p. ej. sin red), se reintenta al volver a la app.
+  // Al volver a la app: si UMP o el SDK fallaron (p. ej. sin red) se reintenta, y si el intersticial
+  // está por tocar se deja cargado (o se cambia el que venció mientras tanto).
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') void adsController.retryIfFailed();
+      if (state !== 'active') return;
+      void adsController.retryIfFailed();
+      prepareInterstitial();
     });
     return () => sub.remove();
   }, []);

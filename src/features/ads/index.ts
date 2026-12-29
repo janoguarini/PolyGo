@@ -15,7 +15,7 @@ import { ADS_MODE, AD_UNITS } from './config';
 import { createAdsController } from './controller';
 import { createInterstitialService } from './interstitial';
 import { nativeAds } from './native';
-import { createAdPacer, inAdGrace, type AdActivity } from './pacing';
+import { adGraceEnded, createAdPacer, inAdGrace, type AdActivity } from './pacing';
 import { createRewardedService } from './rewarded';
 import { adsCanServe, createAdsStore, type AdsState } from './state';
 import { trackingAllowedAfterConsent } from './trackingGate';
@@ -30,6 +30,9 @@ export const interstitialAd = createInterstitialService({
   adUnitId: AD_UNITS?.interstitial ?? null,
   createInterstitial: nativeAds.createInterstitial,
   canServe,
+  // Sin datos personales: el código de Google y qué intento de la ronda fue.
+  onLoadError: (code, attempt) =>
+    track('ad_load_failed', { placement: 'interstitial', code, attempt }),
 });
 
 /**
@@ -44,8 +47,13 @@ let lessonsCompleted: number | undefined;
 let rankedPlayed: number | undefined;
 
 export function setAdsGraceProgress(lessons: number | undefined, ranked: number | undefined): void {
+  const before = { lessons: lessonsCompleted, ranked: rankedPlayed };
   lessonsCompleted = lessons;
   rankedPlayed = ranked;
+  if (!adsEnabled) return;
+  // Recién terminada la gracia no hay nada contado, pero el anuncio ya puede ir cargando.
+  if (adGraceEnded(before, { lessons, ranked })) interstitialAd.preload();
+  else prepareInterstitial();
 }
 
 export const adPacer = createAdPacer({
@@ -55,6 +63,20 @@ export const adPacer = createAdPacer({
   isExcluded: () => adsStore.getState().eligibility === 'excluded',
   onShown: (outcome) => track('ad_show_result', { placement: 'interstitial', outcome }),
 });
+
+/**
+ * Deja cargándose el intersticial si ya toca o falta una sesión. Se llama cuando el SDK queda listo,
+ * cuando se sabe que la cuenta salió de la gracia y al volver a la app. No espera ni frena nada.
+ */
+export function prepareInterstitial(): void {
+  if (canServe()) void adPacer.prepare();
+}
+
+if (adsEnabled) {
+  adsStore.subscribe((state, previous) => {
+    if (adsCanServe(state) && !adsCanServe(previous)) prepareInterstitial();
+  });
+}
 
 /** Cuenta una sesión terminada (lección, repaso o Ranked). `key` único por sesión. */
 export function recordAdActivity(kind: AdActivity, key: string): void {
