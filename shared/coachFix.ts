@@ -79,7 +79,7 @@ export function buildFix(
 export async function startRankedFix(
   db: CoachDb,
   userId: string,
-  request: { sessionId: string; battleId: string },
+  request: { sessionId: string; battleId: string; timeZone: string | null },
 ): Promise<FixResponse> {
   const { sessionId, battleId } = request;
   if ((await db('coach_plan_enabled', { p_user: userId })) !== true) return { phase: 'none' };
@@ -95,6 +95,7 @@ export async function startRankedFix(
     p_version: CLASSIFIER_VERSION,
     p_last: 0,
     p_items: [],
+    p_tz: request.timeZone,
   });
   const data = (await db('coach_battle_fix', { p_user: userId, p_battle: battleId })) as
     | { session_id: string; payload: FixPayload | null }

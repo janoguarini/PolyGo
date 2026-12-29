@@ -15,6 +15,12 @@ jest.mock('@/features/auth/AuthProvider', () => ({
 }));
 let mockPlus: boolean | undefined = false;
 jest.mock('@/features/plus/api', () => ({ usePlus: () => mockPlus }));
+jest.mock('@/features/coach/plan/api', () => ({
+  useCoachHome: () => ({ data: { enabled: false }, isLoading: false }),
+  useCoachOn: () => null,
+  invalidateCoach: jest.fn(),
+}));
+jest.mock('@/features/coach/plan/events', () => ({ trackCoach: jest.fn(), useSeen: jest.fn() }));
 jest.mock('expo-linear-gradient', () => ({
   LinearGradient: jest.requireActual('react-native').View,
 }));

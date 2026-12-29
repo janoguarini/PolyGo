@@ -38,15 +38,17 @@ export function WeekFinal({
   const t = usePlanCopy();
   const [now, setNow] = useState(true);
   const { phrases, topics } = review;
+  // Nada que comparar (o no cargó): queda la fecha, sin prometer una semana que no se ve.
+  const bare = Boolean(notice) && phrases.length === 0 && topics.length === 0;
   return (
     <Screen edges={['top', 'bottom']} contentStyle={styles.content} footer={footer}>
-      {notice ? (
+      {notice && !bare ? (
         <Text variant="bodyStrong" color="gold" align="center">
           {notice}
         </Text>
       ) : null}
       <Text variant="title" color="textStrong" align="center" accessibilityRole="header">
-        {phrases.length > 0 ? t.weekTitle : t.weekNoPhrases}
+        {bare ? notice : phrases.length > 0 ? t.weekTitle : t.weekNoPhrases}
       </Text>
       {phrases.length > 0 ? (
         <>

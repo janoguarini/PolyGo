@@ -46,10 +46,10 @@ export default function CoachTopicScreen() {
         ) : null}
         {explain ? <Text color="text">{explain}</Text> : null}
       </View>
-      {topic.isPending ? (
+      {topic.isLoading ? (
         <LoadingState />
-      ) : topic.isError ? (
-        <ErrorState onRetry={() => void topic.refetch()} />
+      ) : !topic.data ? (
+        <ErrorState offline={topic.isPaused} onRetry={() => void topic.refetch()} />
       ) : (
         <>
           <View style={styles.section}>

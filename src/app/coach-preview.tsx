@@ -62,6 +62,7 @@ export default function CoachPreviewScreen() {
       planDay={2}
       practiced={'Te falta el artículo «a»'}
       tomorrow={t.tomorrow(t.check('«my» en lugar de «mi»'))}
+      usesFree
       offer={state === 'offer'}
       onDone={close}
     />

@@ -80,7 +80,7 @@ export function GradientCta({
         <View style={styles.flex}>
           <Text style={[styles.ctaTitle, { color: ink }]}>{title}</Text>
           {sub ? (
-            <Text style={[styles.ctaSub, { color: ink }]} numberOfLines={1}>
+            <Text style={[styles.ctaSub, { color: ink }]} numberOfLines={2}>
               {sub}
             </Text>
           ) : null}

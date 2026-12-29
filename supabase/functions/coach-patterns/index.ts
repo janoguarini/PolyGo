@@ -181,7 +181,8 @@ Deno.serve(async (req: Request) => {
           return json(await startPlanDay(db, userId, request));
         }
         if (kind === 'fix') {
-          return json(await startRankedFix(db, userId, { sessionId, battleId: String(battleId) }));
+          const request = { sessionId, battleId: String(battleId), timeZone };
+          return json(await startRankedFix(db, userId, request));
         }
         await assertFreeSession(db, userId);
         const request = {

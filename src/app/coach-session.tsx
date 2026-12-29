@@ -36,6 +36,7 @@ import {
   startCoachSession,
   useCoachPatterns,
 } from '@/features/coach/patterns';
+import { invalidateCoach } from '@/features/coach/plan/api';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
 import { SessionPlayer, type RemoteGrader } from '@/features/learning/components/SessionPlayer';
 import { invalidateLearningProgress } from '@/features/learning/invalidate';
@@ -140,7 +141,7 @@ function CoachSessionScreen() {
       if (res.phase !== 'session' && res.phase !== 'clean')
         throw new Error('invalid_coach_session');
       // Pruebas restantes: se vuelven a leer al volver al Coach.
-      void qc.invalidateQueries({ queryKey: ['learning', 'coach'] });
+      invalidateCoach(qc, userId);
       track('coach_session_started', {
         patterns: res.patterns.length,
         diagnostic: Boolean(diagnostic.current),
@@ -167,7 +168,7 @@ function CoachSessionScreen() {
       }
       setPhase({ kind: 'claim_error' });
     }
-  }, [course, sessionId, level, qc, finish]);
+  }, [course, sessionId, level, qc, userId, finish]);
 
   useEffect(() => {
     if (patterns.data && !started.current) {
@@ -217,10 +218,16 @@ function CoachSessionScreen() {
     [finish],
   );
 
-  if (patterns.isError) {
+  // Sin red la consulta queda en pausa: avisa en vez de cargar para siempre.
+  const offline = patterns.isPending && patterns.isPaused;
+  if (patterns.isError || offline) {
     return (
       <Screen edges={['top', 'bottom']} scroll={false}>
-        <ErrorState message={t.claimError} onRetry={() => void patterns.refetch()} />
+        <ErrorState
+          message={t.claimError}
+          offline={offline}
+          onRetry={() => void patterns.refetch()}
+        />
         <Button label={t.leave} variant="secondary" onPress={() => router.back()} />
       </Screen>
     );

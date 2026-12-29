@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { FixPayload, FixResponse } from '@shared/coachFix';
 
 import { useAuth } from '@/features/auth/AuthProvider';
+import { userTimeZone } from '@/features/learning/api';
 import { uuid } from '@/features/learning/random';
 
 import { invokeCoachPatterns } from '../patterns';
@@ -30,6 +31,7 @@ export function useBattleFix(battleId: string | undefined, wanted = true) {
         kind: 'fix',
         session_id: uuid(),
         battle_id: battleId,
+        time_zone: userTimeZone(),
       }),
     enabled: Boolean(userId && battleId && wanted && on?.supported),
     staleTime: Infinity,

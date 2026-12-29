@@ -59,6 +59,8 @@ export interface CoachHomeDay {
   correct: number | null;
   total: number | null;
   locked: boolean;
+  /** Ya se contó (la empezó y salió): seguirla no gasta otra gratis. */
+  charged?: boolean;
 }
 
 export type CoachHome =
@@ -167,6 +169,7 @@ async function syncPlan(
     p_items: lessonItems(rows).filter(
       (i) => i.item_key.length <= 400 && JSON.stringify(i.exercise).length <= MAX_EXERCISE,
     ),
+    p_tz: timeZone,
   });
 
   const ctx = await context(db, userId, timeZone);
@@ -244,6 +247,7 @@ export async function coachHome(
                 correct: d.correct,
                 total: d.total,
                 locked: locked.has(d.day),
+                charged: d.charged,
               };
             }),
           }

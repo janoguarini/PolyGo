@@ -292,9 +292,13 @@ export async function purchase(
   return { outcome: confirmed?.[wants] ? 'success' : 'confirming', trial };
 }
 
-/** La prueba gratis en curso de la cuenta (fecha del cobro y si sigue en pie), o null. */
+/**
+ * La prueba gratis en curso de la cuenta (fecha del cobro y si sigue en pie), o null si no hay. Lanza si la
+ * tienda no responde: no saber no es lo mismo que no tener.
+ */
 export async function getActiveTrial(): Promise<ActiveTrial | null> {
-  if (!(await purchaserReady())) return null;
+  if (!storeSupported()) return null;
+  if (!(await purchaserReady())) throw new Error('store_not_ready');
   return activeTrialOf(await Purchases.getCustomerInfo(), STORE_ENTITLEMENTS.plus);
 }
 

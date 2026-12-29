@@ -59,6 +59,8 @@ export interface EnergyState {
   /** null mientras carga o si nunca se pudo leer. */
   view: EnergyView | null;
   isPending: boolean;
+  /** Sin red y sin ningún dato: la consulta espera a que vuelva la conexión. */
+  isPaused: boolean;
   /** Falló la lectura y no hay ningún dato. */
   isError: boolean;
   /** Hay un dato anterior pero la última actualización falló: puede no estar al día. */
@@ -85,6 +87,7 @@ export function useEnergy(): EnergyState {
   return {
     view: reading ? projectEnergy(reading.snapshot, now + reading.offsetMs) : null,
     isPending: query.isPending,
+    isPaused: query.isPending && query.isPaused,
     isError: query.isError && !reading,
     isStale: Boolean(reading) && query.isError,
     plusExpiresAt: reading?.snapshot.plus_expires_at ?? null,

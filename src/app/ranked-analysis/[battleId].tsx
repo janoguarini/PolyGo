@@ -28,7 +28,7 @@ import {
 import { useBattleAnalysis } from '@/features/battle/analysis/api';
 import { analysisStrings } from '@/features/battle/analysis/strings';
 import { trainingStrings } from '@/features/battle/analysis/trainingStrings';
-import { useRankedMistakesPending } from '@/features/coach/rankedMistakes';
+import { useTraining } from '@/features/coach/plan/train';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { plusHref } from '@/features/plus/plusLink';
 import { useMyProfile } from '@/features/profile/hooks';
@@ -38,7 +38,8 @@ import { useStrings } from '@/i18n';
  * Análisis de una partida de Ranked (pantalla aparte desde el resultado). Qué se ve lo decide la base
  * (get_battle_analysis): Plus, todo; gratis, el primer análisis del día completo y los siguientes con
  * el primer error a la vista y el resto bloqueado. En chino, el pinyin encima (SessionLanguageProvider).
- * Abajo, «Practicar mis errores» lleva al entrenamiento con todos los pendientes.
+ * Abajo, entrenar los errores: el día de hoy del Coach, o el entrenamiento con todos los pendientes si no
+ * hay plan (useTraining).
  */
 /** Texto oscuro sobre el dorado del Coach (como «Practicar mis errores»). */
 const COACH_INK = '#1F1300';
@@ -59,7 +60,9 @@ function RankedAnalysisScreen() {
   const query = useBattleAnalysis(battleId ?? '', Boolean(battleId));
   const analysis = query.data;
   const language = useMyProfile().data?.profile.target_language;
-  const pending = useRankedMistakesPending(language).data ?? 0;
+  const training = useTraining('analysis', language, '/ranked-training');
+  const classic = training?.door.kind === 'classic';
+  const locked = training?.door.kind === 'locked';
 
   const close = (
     <View style={styles.topBar}>
@@ -88,17 +91,23 @@ function RankedAnalysisScreen() {
   }
 
   const kinds = [...analysis.mistakes.map((m) => m.kind), ...analysis.locked];
-  const practice = (
+  const practice = training ? (
     <GradientCta
-      emoji="🎯"
-      title={tt.practiceCta}
-      sub={tt.practiceSub(Math.max(pending, analysis.total))}
-      gradient={PRACTICE_GRADIENT}
-      dark
-      onPress={() => router.push('/ranked-training')}
+      emoji={locked ? '💎' : '🎯'}
+      title={training.title ?? tt.practiceCta}
+      sub={
+        training.left === null
+          ? tt.practiceSub(Math.max(training.count, analysis.total))
+          : locked
+            ? training.note!
+            : [training.left, training.note].filter(Boolean).join('. ')
+      }
+      gradient={locked ? PLUS_GRADIENT : PRACTICE_GRADIENT}
+      dark={!locked}
+      onPress={training.open}
       testID="ranked-analysis-practice"
     />
-  );
+  ) : undefined;
 
   return (
     <Screen edges={['top', 'bottom']} header={close} footer={practice}>
@@ -123,12 +132,12 @@ function RankedAnalysisScreen() {
               <AccessChip access={analysis.access} />
             </View>
           </View>
-          {analysis.total > 0 ? (
+          {classic && analysis.total > 0 ? (
             // Desde el primer vistazo: estos errores se practican con el Coach (lo mismo que el botón de abajo).
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={`${tt.heroCoach(analysis.total)}. ${tt.heroCoachSub}`}
-              onPress={() => router.push('/ranked-training')}
+              onPress={training.open}
               style={({ pressed }) => pressed && styles.pressed}
               testID="ranked-analysis-hero-coach"
             >

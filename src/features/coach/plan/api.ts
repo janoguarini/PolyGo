@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 
 import type { DiagnosticAnswer } from '@shared/coachDiagnostic';
@@ -9,6 +9,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { userTimeZone } from '@/features/learning/api';
 import { requireSupabase } from '@/lib/supabase';
 
+import { coachKeys } from '../api';
 import { invokeCoachPatterns } from '../patterns';
 import { useSimulatedHome } from './simulate';
 
@@ -48,7 +49,9 @@ export function useCoachHome() {
   const userId = useAuth().session?.user.id;
   const query = useQuery(coachHomeQuery(userId));
   const simulated = useSimulatedHome();
-  return simulated ? { ...query, data: simulated, isPending: false as const } : query;
+  return simulated
+    ? { ...query, data: simulated, isPending: false as const, isLoading: false }
+    : query;
 }
 
 /** El Coach nuevo, sólo si está encendido para esta persona. */
@@ -57,9 +60,12 @@ export function useCoachOn(): CoachHomeOn | null {
   return data?.enabled ? data : null;
 }
 
-/** Cursos con plan, sin Plus: la única sesión es la del día. */
-export const planIsOnlyDoor = (home: CoachHomeOn | null) =>
-  Boolean(home?.supported && home.plan && !home.plus);
+/** Al empezar una sesión: qué día sigue, cuántas gratis quedan y el Coach de siempre. */
+export function invalidateCoach(qc: QueryClient, userId: string | undefined) {
+  if (!userId) return;
+  void qc.invalidateQueries({ queryKey: coachPlanKeys.home(userId) });
+  void qc.invalidateQueries({ queryKey: coachKeys.status(userId) });
+}
 
 export function startPlan(request: {
   sessionId: string;

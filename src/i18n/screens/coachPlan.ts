@@ -95,7 +95,8 @@ export const coachPlanStrings = defineStrings({
     practiced: 'Práctica hecha',
     practicedBody: 'Lo que falló hoy vuelve en tu próxima sesión.',
     clean: 'No fallaste ninguna',
-    cleanBody: 'Este día no gastó tus gratis. Lo que falles desde ahora arma tu semana.',
+    cleanBody: (usesFree: boolean) =>
+      `${usesFree ? 'Este día no gastó tus gratis. ' : ''}Lo que falles desde ahora arma tu semana.`,
     firstTry: (right: number, total: number) => `${right} de ${total} a la primera`,
     masteredTitle: 'Superado',
     storyRanked: (rival: string | null) =>
@@ -108,7 +109,8 @@ export const coachPlanStrings = defineStrings({
     escaped: 'Todavía no se queda. Vuelve en tu próxima sesión.',
     finish: 'Listo',
     exitTitle: '¿Salir de la sesión?',
-    exitBody: 'Si vuelves hoy, sigue la misma sesión. No gastas otra gratis.',
+    exitBody: (usesFree: boolean) =>
+      `Si vuelves hoy, sigue la misma sesión.${usesFree ? ' No gastas otra gratis.' : ''}`,
     stay: 'Seguir',
     leave: 'Salir',
     preparing: 'Preparando tu sesión…',
@@ -215,7 +217,8 @@ export const coachPlanStrings = defineStrings({
     practiced: 'Practice done',
     practicedBody: 'What you missed today comes back next session.',
     clean: 'You didn’t miss a single one',
-    cleanBody: 'This day didn’t use a free session. What you miss from now on shapes your week.',
+    cleanBody: (usesFree: boolean) =>
+      `${usesFree ? 'This day didn’t use a free session. ' : ''}What you miss from now on shapes your week.`,
     firstTry: (right: number, total: number) => `${right} of ${total} on the first try`,
     masteredTitle: 'Beaten',
     storyRanked: (rival: string | null) =>
@@ -229,7 +232,8 @@ export const coachPlanStrings = defineStrings({
     escaped: 'It hasn’t stuck yet. It’ll be back next session.',
     finish: 'Done',
     exitTitle: 'Leave the session?',
-    exitBody: 'Come back today and the same session continues. It won’t use another free one.',
+    exitBody: (usesFree: boolean) =>
+      `Come back today and the same session continues.${usesFree ? ' It won’t use another free one.' : ''}`,
     stay: 'Stay',
     leave: 'Leave',
     preparing: 'Getting your session ready…',
@@ -334,8 +338,8 @@ export const coachPlanStrings = defineStrings({
     practiced: 'Prática feita',
     practicedBody: 'O que você errou hoje volta na próxima sessão.',
     clean: 'Você não errou nenhuma',
-    cleanBody:
-      'Este dia não gastou suas grátis. O que você errar daqui em diante monta sua semana.',
+    cleanBody: (usesFree: boolean) =>
+      `${usesFree ? 'Este dia não gastou suas grátis. ' : ''}O que você errar daqui em diante monta sua semana.`,
     firstTry: (right: number, total: number) => `${right} de ${total} de primeira`,
     masteredTitle: 'Superado',
     storyRanked: (rival: string | null) =>
@@ -349,7 +353,8 @@ export const coachPlanStrings = defineStrings({
     escaped: 'Ainda não fixou. Volta na próxima sessão.',
     finish: 'Pronto',
     exitTitle: 'Sair da sessão?',
-    exitBody: 'Se você voltar hoje, a mesma sessão continua. Não gasta outra grátis.',
+    exitBody: (usesFree: boolean) =>
+      `Se você voltar hoje, a mesma sessão continua.${usesFree ? ' Não gasta outra grátis.' : ''}`,
     stay: 'Continuar',
     leave: 'Sair',
     preparing: 'Preparando sua sessão…',
@@ -456,8 +461,8 @@ export const coachPlanStrings = defineStrings({
     practiced: 'Pratica fatta',
     practicedBody: 'Quello che hai sbagliato oggi torna nella prossima sessione.',
     clean: 'Non ne hai sbagliata nessuna',
-    cleanBody:
-      'Questo giorno non ha usato le tue gratis. Quello che sbagli da ora prepara la tua settimana.',
+    cleanBody: (usesFree: boolean) =>
+      `${usesFree ? 'Questo giorno non ha usato le tue gratis. ' : ''}Quello che sbagli da ora prepara la tua settimana.`,
     firstTry: (right: number, total: number) => `${right} su ${total} al primo colpo`,
     masteredTitle: 'Superato',
     storyRanked: (rival: string | null) =>
@@ -471,7 +476,8 @@ export const coachPlanStrings = defineStrings({
     escaped: 'Non ti è ancora rimasta. Torna nella prossima sessione.',
     finish: 'Fatto',
     exitTitle: 'Uscire dalla sessione?',
-    exitBody: 'Se torni oggi, continua la stessa sessione. Non ne usi un’altra gratis.',
+    exitBody: (usesFree: boolean) =>
+      `Se torni oggi, continua la stessa sessione.${usesFree ? ' Non ne usi un’altra gratis.' : ''}`,
     stay: 'Continua',
     leave: 'Esci',
     preparing: 'Preparo la tua sessione…',
@@ -578,8 +584,8 @@ export const coachPlanStrings = defineStrings({
     practiced: 'Séance terminée',
     practicedBody: 'Ce que tu as raté aujourd’hui revient à la prochaine séance.',
     clean: 'Tu n’en as raté aucune',
-    cleanBody:
-      'Ce jour n’a pas utilisé tes séances gratuites. Ce que tu rates à partir de maintenant prépare ta semaine.',
+    cleanBody: (usesFree: boolean) =>
+      `${usesFree ? 'Ce jour n’a pas utilisé tes séances gratuites. ' : ''}Ce que tu rates à partir de maintenant prépare ta semaine.`,
     firstTry: (right: number, total: number) => `${right} sur ${total} du premier coup`,
     masteredTitle: 'Surmonté',
     storyRanked: (rival: string | null) =>
@@ -593,8 +599,8 @@ export const coachPlanStrings = defineStrings({
     escaped: 'Ce n’est pas encore acquis. Elle revient à la prochaine séance.',
     finish: 'Terminé',
     exitTitle: 'Quitter la séance ?',
-    exitBody:
-      'Si tu reviens aujourd’hui, la même séance continue. Tu n’en utilises pas une autre gratuite.',
+    exitBody: (usesFree: boolean) =>
+      `Si tu reviens aujourd’hui, la même séance continue.${usesFree ? ' Tu n’en utilises pas une autre gratuite.' : ''}`,
     stay: 'Continuer',
     leave: 'Quitter',
     preparing: 'Je prépare ta séance…',

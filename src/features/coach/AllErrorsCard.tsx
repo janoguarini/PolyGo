@@ -7,6 +7,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { elapsed, useRankedTrace } from '@/features/battle/analysis/trace';
 import { trainingStrings } from '@/features/battle/analysis/trainingStrings';
+import { useCoachOn } from '@/features/coach/plan/api';
 import { useStudyCourse } from '@/features/learning/hooks';
 import { useStrings } from '@/i18n';
 import { coachStrings } from '@/i18n/screens/coach';
@@ -61,9 +62,12 @@ export function AllErrorsCard({
   const course = useStudyCourse();
   const trace = useRankedTrace(course?.target).data;
 
-  const rankedPending = trace?.itemsTotal ?? 0;
-  const pending = lessonPending + rankedPending;
-  const improved = lessonImproved + (trace?.trained ?? 0);
+  // Con el Coach nuevo (curso sin plan), los números son los suyos: los mismos que en Ranked y el análisis.
+  const counts = useCoachOn()?.counts;
+  const rankedPending = counts?.from_ranked ?? trace?.itemsTotal ?? 0;
+  const fromLessons = counts?.from_lessons ?? lessonPending;
+  const pending = counts?.to_train ?? lessonPending + rankedPending;
+  const improved = counts?.mastered ?? lessonImproved + (trace?.trained ?? 0);
   const total = pending + improved;
 
   const ranked: Row[] = (trace?.items ?? []).map((i, n) => ({
@@ -110,9 +114,9 @@ export function AllErrorsCard({
                 {t.errorsToImprove(pending)}
               </Text>
               <View style={styles.sources}>
-                {lessonPending > 0 ? (
+                {fromLessons > 0 ? (
                   <View style={[styles.source, styles.sourceLesson]}>
-                    <Text style={styles.sourceText}>{t.fromLessons(lessonPending)}</Text>
+                    <Text style={styles.sourceText}>{t.fromLessons(fromLessons)}</Text>
                   </View>
                 ) : null}
                 {rankedPending > 0 ? (

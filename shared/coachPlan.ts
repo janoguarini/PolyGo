@@ -79,7 +79,8 @@ export interface PlanItem {
   origin: ItemOrigin | 'word';
   practiced: boolean;
   last_ok_on: string | null;
-  last_fail_at: string | null;
+  /** Día local del último fallo (lo calcula el servidor). */
+  last_fail_on: string | null;
   topic_key: string | null;
   topic: TopicData | null;
   exercise: Exercise | null;
@@ -131,6 +132,8 @@ export interface PlanContext {
     intro_seen: boolean;
     completed: boolean;
     created_at: string;
+    /** El mismo momento, como día de la persona. */
+    created_on: string;
     days: PlanDay[];
   } | null;
   topics: { key: string; state: CoachState; on: string | null }[];
@@ -609,10 +612,7 @@ export function reviewItems(ctx: PlanMaterials): PlanItem[] {
   }
   // Si no hay, la que arregló al terminar una Ranked (aunque no le saliera a la primera).
   return ctx.items
-    .filter(
-      (i) =>
-        i.practiced && i.fixed && i.state < 2 && (i.last_fail_at ?? '').slice(0, 10) < ctx.today,
-    )
+    .filter((i) => i.practiced && i.fixed && i.state < 2 && (i.last_fail_on ?? '') < ctx.today)
     .sort(byRecent)
     .slice(0, 2);
 }
@@ -798,9 +798,7 @@ export function buildPlanDay(
       ctx.items
         .filter(
           (i) =>
-            i.practiced &&
-            i.given &&
-            (i.last_ok_on ?? i.failed_at ?? '') >= plan.created_at.slice(0, 10),
+            i.practiced && i.given && (i.last_ok_on ?? i.last_fail_on ?? '') >= plan.created_on,
         )
         .sort((a, b) => a.state - b.state || byRecent(a, b)),
       PLAN_SESSION - 2,

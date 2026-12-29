@@ -15,7 +15,7 @@ import {
   type CoachFinishResult,
 } from '@/features/coach/coachFinish';
 import { CoachPatternsError } from '@/features/coach/patterns';
-import { startPlan, useCoachHome } from '@/features/coach/plan/api';
+import { invalidateCoach, startPlan, useCoachHome } from '@/features/coach/plan/api';
 import { dayTitle, usePlanCopy } from '@/features/coach/plan/copy';
 import { trackCoach } from '@/features/coach/plan/events';
 import { DayFinal } from '@/features/coach/plan/DayFinal';
@@ -68,6 +68,8 @@ function CoachDayScreen() {
   const day = Number(useLocalSearchParams<{ day?: string }>().day);
   const home = useCoachHome().data;
   const plus = home?.enabled === true && home.plus;
+  // Hablar de días gratis sólo con quien los usa.
+  const usesFree = home?.enabled === true && !home.plus;
   const level = useLanguageStartLevel();
   const userId = useAuth().session?.user.id;
   const [sessionId] = useState(uuid);
@@ -113,7 +115,7 @@ function CoachDayScreen() {
         setPhase({ kind: 'quiz', plan: res.plan });
         return;
       }
-      void qc.invalidateQueries({ queryKey: ['learning', 'coach'] });
+      invalidateCoach(qc, userId);
       if (res.phase === 'clean') await finish(res, res.session_id, []);
       else {
         trackCoach('plan_day_started', {
@@ -136,7 +138,7 @@ function CoachDayScreen() {
       }
       setPhase({ kind: 'error' });
     }
-  }, [sessionId, day, level, qc, finish, leave]);
+  }, [sessionId, day, level, qc, userId, finish, leave]);
 
   const retry = () => {
     setPhase({ kind: 'loading' });
@@ -153,11 +155,11 @@ function CoachDayScreen() {
 
   const confirmExit = useCallback(
     () =>
-      Alert.alert(t.exitTitle, t.exitBody, [
+      Alert.alert(t.exitTitle, t.exitBody(usesFree), [
         { text: t.stay, style: 'cancel' },
         { text: t.leave, style: 'destructive', onPress: leave },
       ]),
-    [t, leave],
+    [t, leave, usesFree],
   );
 
   const session = phase.kind === 'session' ? phase.session : null;
@@ -237,6 +239,7 @@ function CoachDayScreen() {
       planDay={plan.day}
       practiced={plan.title}
       tomorrow={next ? t.tomorrow(dayTitle(t, next)) : null}
+      usesFree={usesFree}
       offer={!plus && next?.locked === true}
       onDone={leave}
     />

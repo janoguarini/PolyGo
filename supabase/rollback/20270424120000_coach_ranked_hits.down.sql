@@ -25,7 +25,7 @@ as $$
     select i.unit_key, i.failed_at, null, false, false from items i where i.failed_at is not null
     union all
     -- Entrenado antes de que existieran los estados: Te salió.
-    select i.unit_key, i.trained_at, i.trained_at::date, true, true from items i
+    select i.unit_key, i.trained_at, i.trained_on, true, true from items i
      where i.trained_at is not null and not exists (
        select 1 from results r where r.item_key = i.item_key and r.practiced_at <= i.trained_at)
   ), fails as (

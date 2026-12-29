@@ -10820,9 +10820,7 @@ function reviewItems(ctx) {
   if (ready.length > 0) {
     return [.../* @__PURE__ */ new Set([...phrase ? [phrase] : [], ...ready])].slice(0, 2);
   }
-  return ctx.items.filter(
-    (i) => i.practiced && i.fixed && i.state < 2 && (i.last_fail_at ?? "").slice(0, 10) < ctx.today
-  ).sort(byRecent).slice(0, 2);
+  return ctx.items.filter((i) => i.practiced && i.fixed && i.state < 2 && (i.last_fail_on ?? "") < ctx.today).sort(byRecent).slice(0, 2);
 }
 function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
   const course = { target: ctx.target_language, source: ctx.source_language };
@@ -10966,7 +10964,7 @@ function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
   if (day.kind === "before_after") {
     pushItems(
       ctx.items.filter(
-        (i) => i.practiced && i.given && (i.last_ok_on ?? i.failed_at ?? "") >= plan.created_at.slice(0, 10)
+        (i) => i.practiced && i.given && (i.last_ok_on ?? i.last_fail_on ?? "") >= plan.created_on
       ).sort((a, b) => a.state - b.state || byRecent(a, b)),
       PLAN_SESSION - 2
     );
@@ -11080,7 +11078,8 @@ async function syncPlan(db, userId, timeZone) {
     p_last: Math.max(0, ...rows.map((r) => r.attempt_id)),
     p_items: lessonItems(rows).filter(
       (i) => i.item_key.length <= 400 && JSON.stringify(i.exercise).length <= MAX_EXERCISE
-    )
+    ),
+    p_tz: timeZone
   });
   const ctx = await context(db, userId, timeZone);
   if (!hasPlan(ctx) || !ctx.started) return ctx;
@@ -11143,7 +11142,8 @@ async function coachHome(db, userId, timeZone) {
           done_on: d.done_on,
           correct: d.correct,
           total: d.total,
-          locked: locked.has(d.day)
+          locked: locked.has(d.day),
+          charged: d.charged
         };
       })
     } : null
@@ -11285,7 +11285,8 @@ async function startRankedFix(db, userId, request) {
     p_user: userId,
     p_version: CLASSIFIER_VERSION,
     p_last: 0,
-    p_items: []
+    p_items: [],
+    p_tz: request.timeZone
   });
   const data = await db("coach_battle_fix", { p_user: userId, p_battle: battleId });
   if ("session_id" in data) {

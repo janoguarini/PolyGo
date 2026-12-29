@@ -13,6 +13,7 @@ import {
 } from '@/design-system';
 import { useCoachErrors, useCoachOn, type CoachState } from '@/features/coach/plan/api';
 import { usePlanCopy } from '@/features/coach/plan/copy';
+import { useTraining } from '@/features/coach/plan/train';
 import { ErrorRow } from '@/features/coach/plan/ErrorRow';
 
 const STATES: CoachState[] = [0, 1, 2];
@@ -21,28 +22,28 @@ const STATES: CoachState[] = [0, 1, 2];
 export default function CoachErrorsScreen() {
   const t = usePlanCopy();
   const home = useCoachOn();
+  const training = useTraining('errors', null, '/coach');
   const errors = useCoachErrors();
   const items = errors.data?.items ?? [];
-  // Con Plus, una sesión suelta con sus errores (no marca el día del plan); sin Plus, el día de hoy.
-  const loose = Boolean(home?.plus && home.supported);
   return (
     <Screen
       edges={['top', 'bottom']}
       header={<ScreenHeader title={t.allErrors} onBack={() => router.back()} />}
       footer={
-        items.length > 0 && home?.plan ? (
+        items.length > 0 && home?.plan && training?.title ? (
           <Button
-            label={loose ? t.trainErrors : t.goToday}
+            label={training.title}
+            variant={training.door.kind === 'locked' ? 'gold' : 'primary'}
             size="lg"
-            onPress={() => (loose ? router.push('/coach-session') : router.back())}
+            onPress={training.open}
           />
         ) : null
       }
     >
-      {errors.isPending ? (
+      {errors.isLoading ? (
         <LoadingState />
-      ) : errors.isError ? (
-        <ErrorState onRetry={() => void errors.refetch()} />
+      ) : !errors.data ? (
+        <ErrorState offline={errors.isPaused} onRetry={() => void errors.refetch()} />
       ) : items.length === 0 ? (
         <EmptyState title={t.errorsEmpty} />
       ) : (

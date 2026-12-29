@@ -19,7 +19,7 @@ const { db, h, rpc, mode, learner, grantPlus, home, start, finish, nextDay, used
 const { lesson, battle, S, MANY } = w;
 
 const fix = (user, battleId, sessionId = randomUUID()) =>
-  startRankedFix(rpc, user, { sessionId, battleId });
+  startRankedFix(rpc, user, { sessionId, battleId, timeZone: TZ });
 const word = (user, tz = TZ) =>
   as(db, 'authenticated', user, () => h.call('coach_word_week', [tz]));
 const missed = (user, rows, opts) => battle(user, rows, { access: null, ...opts });

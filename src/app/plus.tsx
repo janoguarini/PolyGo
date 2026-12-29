@@ -175,12 +175,12 @@ export default function PlusScreen() {
     if (!simulatingTrial()) track('plus_viewed', { source });
   }, [source]);
 
-  if (energy.isPending) return <LoadingState />;
+  if (energy.isPending && !energy.isPaused) return <LoadingState />;
   if (energy.isError || !energy.view) {
     return (
       <Screen edges={['top', 'bottom']} scroll={false}>
         <CloseButton />
-        <ErrorState message={t.loadError} onRetry={energy.refetch} />
+        <ErrorState message={t.loadError} offline={energy.isPaused} onRetry={energy.refetch} />
       </Screen>
     );
   }

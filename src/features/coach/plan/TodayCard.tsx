@@ -9,6 +9,7 @@ import type { CoachHomeOn } from './api';
 import { dayReason, dayTitle, nextTitle, PLAN_MINUTES, todayOf, usePlanCopy } from './copy';
 import { DayBars } from './DayBars';
 import { trackCoach, useSeen } from './events';
+import { trainDoor } from './train';
 
 export const openDay = (day: number) =>
   router.push({ pathname: '/coach-day', params: { day: String(day) } });
@@ -20,6 +21,8 @@ export function TodayCard({ home }: { home: CoachHomeOn }) {
   const day = todayOf(home);
   const done = home.plan?.days.filter((d) => d.done_on).length ?? 0;
   const { status, canAdvance } = home.today;
+  const door = trainDoor({ data: home, isLoading: false });
+  const free = door?.kind === 'day' ? door.free : null;
   useSeen('plus_offer_shown', day && status === 'locked' ? { place: 'today' } : null);
   if (!day) return null;
   const bars = <DayBars done={done} current={day.day} label={`${done} / 7`} />;
@@ -74,9 +77,9 @@ export function TodayCard({ home }: { home: CoachHomeOn }) {
           onPress={() => openDay(day.day)}
         />
       )}
-      {!home.plus && !locked && home.trial_remaining > 0 ? (
+      {free ? (
         <Text variant="caption" color="textMuted" align="center">
-          {t.free(home.trial_limit - home.trial_remaining + 1, home.trial_limit)}
+          {t.free(free.nth, free.of)}
         </Text>
       ) : null}
     </BrandCard>

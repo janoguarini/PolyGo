@@ -61,6 +61,10 @@ jest.mock('@/features/profile/hooks', () => ({
   useMyProfile: () => ({ data: { profile: { target_language: 'en' } } }),
 }));
 let mockPending = 0;
+jest.mock('@/features/coach/plan/api', () => ({
+  useCoachHome: () => ({ data: { enabled: false }, isLoading: false }),
+}));
+jest.mock('@/features/coach/plan/events', () => ({ trackCoach: jest.fn(), useSeen: jest.fn() }));
 jest.mock('@/features/coach/rankedMistakes', () => ({
   useRankedMistakesPending: () => ({ data: mockPending }),
 }));

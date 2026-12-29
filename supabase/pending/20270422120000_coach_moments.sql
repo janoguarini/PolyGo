@@ -31,7 +31,7 @@ as $$
      and i.source_language = c.source and i.item_key = u.item_key
    where (select s.item_push from public.coach_settings s)
      and u.state = 1 and u.practiced
-     and u.last_ok_on >= (now() at time zone public.safe_time_zone(p_tz))::date - 1
+     and u.last_ok_on >= (now() at time zone public.coach_time_zone(p_user, p_tz))::date - 1
      -- Una frase entera y corta: una palabra suelta no se entiende en un aviso.
      and i.expected like '% %' and length(i.expected) between 6 and 80
    order by u.last_ok_on desc, u.last_at desc limit 1
@@ -137,7 +137,7 @@ set search_path = ''
 as $$
 declare
   uid uuid := auth.uid();
-  v_tz text := public.safe_time_zone(p_time_zone);
+  v_tz text := public.coach_time_zone(uid, p_time_zone);
   v_today date := (now() at time zone v_tz)::date;
   v_plus boolean;
   c record;

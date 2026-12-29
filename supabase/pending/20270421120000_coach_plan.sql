@@ -78,6 +78,8 @@ create table if not exists public.coach_items (
   fails integer not null default 0,
   -- Ranked: practicado antes de que existieran los estados.
   trained_at timestamptz,
+  -- Ese día en la zona horaria de la persona.
+  trained_on date,
   -- La respuesta que puso ahora es válida: no es un error, no se muestra ni se cuenta.
   excused boolean not null default false,
   created_at timestamptz not null default now(),
@@ -154,6 +156,19 @@ alter table public.coach_sessions
   -- El día de la persona en que se armó: otro día se arma de nuevo.
   add column if not exists local_date date;
 
+-- La zona horaria de la persona: la que manda el teléfono; si no llega (o no existe), la última que usó en
+-- sus lecciones. Todo día que se guarda o se compara sale de acá: nunca del día en UTC.
+create or replace function public.coach_time_zone(p_user uuid, p_tz text)
+returns text
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select case when public.safe_time_zone(p_tz) = p_tz then p_tz
+    else public.safe_time_zone((select h.time_zone from public.srs_user_head h where h.user_id = p_user)) end
+$$;
+
 -- ---------- 5. los tres estados ----------
 -- Por unidad: los días con acierto al primer intento DESPUÉS del último fallo. 0 = Por entrenar,
 -- 1 = Te salió, 2 o más = Superado. Un fallo en el Coach, en una lección o en una partida lo vuelve a 0.
@@ -182,7 +197,7 @@ as $$
     select i.unit_key, i.failed_at, null, false, false from items i where i.failed_at is not null
     union all
     -- Entrenado antes de que existieran los estados: Te salió.
-    select i.unit_key, i.trained_at, i.trained_at::date, true, true from items i
+    select i.unit_key, i.trained_at, i.trained_on, true, true from items i
      where i.trained_at is not null and not exists (
        select 1 from results r where r.item_key = i.item_key and r.practiced_at <= i.trained_at)
   ), fails as (
@@ -432,7 +447,7 @@ as $$
 $$;
 
 create or replace function public.coach_save_items(
-  p_user uuid, p_version text, p_last bigint, p_items jsonb)
+  p_user uuid, p_version text, p_last bigint, p_items jsonb, p_tz text)
 returns void
 language plpgsql
 security definer
@@ -442,6 +457,7 @@ declare
   c record;
   -- Otra versión: se vuelve a leer todo, así una respuesta que ahora vale deja de ser un error.
   v_again boolean;
+  v_tz text := public.coach_time_zone(p_user, p_tz);
 begin
   select * into c from public.coach_course(p_user);
   if c.target is null or jsonb_typeof(p_items) is distinct from 'array' then
@@ -483,7 +499,7 @@ begin
 
   -- El mismo ítem fallado en varias partidas es uno solo: queda la más reciente.
   insert into public.coach_items as t (user_id, target_language, source_language, item_key, unit_key, origin,
-    topic_key, topic, kind, prompt, given, expected, word_ids, battle_id, opponent, failed_at, fails, trained_at, excused)
+    topic_key, topic, kind, prompt, given, expected, word_ids, battle_id, opponent, failed_at, fails, trained_at, trained_on, excused)
   select p_user, c.target, c.source, x.kind || ':' || x.item_id,
          case when x.kind = 'sentence' then x.kind || ':' || x.item_id else 'word:' || x.item_id end, 'ranked',
          -- Con tema (coach-patterns guarda su clave en la etiqueta), o el propio de esa partida.
@@ -494,6 +510,7 @@ begin
          case when x.kind = 'sentence' then '{}' else array[x.item_id] end,
          x.battle_id, x.opponent_name, x.created_at, x.times,
          case when x.pending = 0 then x.trained_at end,
+         case when x.pending = 0 then (x.trained_at at time zone v_tz)::date end,
          -- Todo lo que puso ahí vale (coach_valid_mistakes): se guarda, pero no es un error.
          x.valid
     from (
@@ -511,7 +528,10 @@ begin
     origin = 'ranked', topic_key = excluded.topic_key, topic = excluded.topic, kind = excluded.kind,
     prompt = excluded.prompt, given = excluded.given, expected = excluded.expected,
     battle_id = excluded.battle_id, opponent = excluded.opponent, failed_at = excluded.failed_at,
-    fails = greatest(t.fails, excluded.fails), trained_at = excluded.trained_at, excused = excluded.excused
+    fails = greatest(t.fails, excluded.fails), trained_at = excluded.trained_at,
+    -- El día queda como se contó la primera vez, aunque la persona viaje.
+    trained_on = case when t.trained_at = excluded.trained_at then t.trained_on else excluded.trained_on end,
+    excused = excluded.excused
     where t.excused is distinct from excluded.excused or t.failed_at is distinct from excluded.failed_at or t.topic_key is distinct from excluded.topic_key
        or t.trained_at is distinct from excluded.trained_at;
 end;
@@ -529,7 +549,8 @@ as $$
 declare
   c record;
   v_plus boolean := public.has_plus(p_user);
-  v_today date := (now() at time zone public.safe_time_zone(p_tz))::date;
+  v_today date := (now() at time zone public.coach_time_zone(p_user, p_tz))::date;
+  v_tz text := public.coach_time_zone(p_user, p_tz);
   v_limit integer := (public.coach_config() ->> 'free_trial_sessions')::integer;
   v_plan public.coach_plans;
   v_out jsonb;
@@ -563,7 +584,7 @@ begin
     'plan', case when v_plan.id is not null then jsonb_build_object(
       'id', v_plan.id, 'week', v_plan.week, 'summary', v_plan.summary,
       'intro_seen', v_plan.intro_seen_at is not null, 'completed', v_plan.completed_at is not null,
-      'created_at', v_plan.created_at,
+      'created_at', v_plan.created_at, 'created_on', (v_plan.created_at at time zone v_tz)::date,
       'days', (select jsonb_agg(jsonb_build_object(
           'day', d.day, 'kind', d.kind, 'topic_key', d.topic_key, 'topic', d.topic, 'reason', d.reason,
           'charged', d.charged_at is not null, 'done_on', d.completed_on, 'correct', d.correct, 'total', d.total)
@@ -579,7 +600,8 @@ begin
     'items', coalesce((
       select jsonb_agg(x.j order by x.last_at desc) from (
         select jsonb_build_object('key', i.item_key, 'unit', u.unit_key, 'state', u.state, 'origin', i.origin,
-                 'practiced', u.practiced, 'last_ok_on', u.last_ok_on, 'last_fail_at', u.last_fail_at,
+                 'practiced', u.practiced, 'last_ok_on', u.last_ok_on, 
+                 'last_fail_on', (u.last_fail_at at time zone v_tz)::date,
                  'topic_key', i.topic_key, 'topic', i.topic, 'exercise', i.exercise, 'kind', i.kind,
                  'prompt', i.prompt, 'given', i.given, 'expected', i.expected, 'word_ids', i.word_ids,
                  'lesson_id', i.lesson_id, 'lesson_title', i.lesson_title, 'battle_id', i.battle_id, 'opponent', i.opponent,
@@ -725,7 +747,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_today date := (now() at time zone public.safe_time_zone(p_tz))::date;
+  v_today date := (now() at time zone public.coach_time_zone(p_user, p_tz))::date;
   c record;
   v_row public.coach_sessions;
 begin
@@ -764,7 +786,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_today date := (now() at time zone public.safe_time_zone(p_tz))::date;
+  v_today date := (now() at time zone public.coach_time_zone(p_user, p_tz))::date;
   v_plus boolean := public.has_plus(p_user);
   v_plan public.coach_plans;
   v_day public.coach_plan_days;
@@ -998,7 +1020,7 @@ begin
     when p_finished_at is null or p_finished_at >= now() - interval '10 minutes' then now()
     else least(greatest(p_finished_at, s.created_at), s.delivered_at + interval '3 hours', now()) end;
 
-  v_day := (v_at at time zone public.safe_time_zone(p_time_zone))::date;
+  v_day := (v_at at time zone public.coach_time_zone(uid, p_time_zone))::date;
 
   if s.source_language is not null then
     v_before_counts := public.coach_counts(uid, s.language_code, s.source_language);
@@ -1150,7 +1172,7 @@ begin
     'public.coach_item_visible(uuid, boolean, public.coach_items)',
     'public.coach_item_json(public.coach_items, smallint, boolean)', 'public.coach_course(uuid)',
     'public.coach_unsynced_errors(uuid, text, integer)', 'public.coach_sentence_orders(text)',
-    'public.coach_valid_mistakes(uuid, text)', 'public.coach_save_items(uuid, text, bigint, jsonb)',
+    'public.coach_valid_mistakes(uuid, text)', 'public.coach_save_items(uuid, text, bigint, jsonb, text)', 'public.coach_time_zone(uuid, text)',
     'public.coach_plan_context(uuid, text, boolean)', 'public.coach_bare_word(text)', 'public.coach_pair_phrases(text, text, text[])', 'public.coach_save_plan(uuid, integer, jsonb, jsonb)',
     'public.coach_open_plan_session(uuid, uuid, text)', 'public.coach_week_review(uuid, uuid)',
     'public.coach_start_plan_day(uuid, uuid, uuid, integer, text, integer, jsonb)']::regprocedure[]

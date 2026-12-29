@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { Check, Lock, X } from 'lucide-react-native';
 import { useCallback, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
@@ -39,6 +39,8 @@ import { KIND_EMOJI, trainingStrings } from '@/features/battle/analysis/training
 import { useAuth } from '@/features/auth/AuthProvider';
 import { coachFinishInput, finishCoachSession } from '@/features/coach/coachFinish';
 import { CoachPatternsError, startCoachSession } from '@/features/coach/patterns';
+import { invalidateCoach, useCoachHome, useCoachOn } from '@/features/coach/plan/api';
+import { trainDoor } from '@/features/coach/plan/train';
 import { SessionPlayer, type RemoteGrader } from '@/features/learning/components/SessionPlayer';
 import { useStudyCourse } from '@/features/learning/hooks';
 import { invalidateLearningProgress } from '@/features/learning/invalidate';
@@ -65,6 +67,13 @@ const TRAINING_MAX = 12;
  * No toca el repaso espaciado.
  */
 export default function RankedTrainingRoute() {
+  // Con el Coach nuevo, en un curso con plan esta pantalla no es una puerta: un enlace directo termina en la
+  // pestaña, donde la tarjeta de hoy dice qué toca y si gasta una gratis. Se decide una vez, al entrar.
+  const door = trainDoor(useCoachHome())?.kind;
+  const [classic, setClassic] = useState(false);
+  if (door === 'classic' && !classic) setClassic(true);
+  if (!classic && door !== 'classic')
+    return door ? <Redirect href="/practice" /> : <LoadingState />;
   return (
     <SessionLanguageProvider>
       <RankedTrainingScreen />
@@ -93,6 +102,9 @@ function RankedTrainingScreen() {
   const qc = useQueryClient();
   const course = useStudyCourse();
   const trace = useRankedTrace(course?.target);
+  // Con el Coach nuevo (curso sin plan), cuenta los suyos: cada error una vez.
+  const counted = useCoachOn()?.counts.from_ranked;
+  const pending = counted ?? trace.data?.pending ?? 0;
   const [phase, setPhase] = useState<Phase>({ kind: 'trace' });
 
   const userId = useAuth().session?.user.id;
@@ -107,7 +119,7 @@ function RankedTrainingScreen() {
       const res = await startCoachSession({ sessionId: requestId.current, kind: 'ranked' });
       if (res.phase === 'session') {
         requestId.current = null;
-        void qc.invalidateQueries({ queryKey: ['learning', 'coach'] });
+        invalidateCoach(qc, userId);
         track('ranked_training_started', {
           mistakes: res.mistakes.length,
           exercises: res.exercises.length,
@@ -130,7 +142,7 @@ function RankedTrainingScreen() {
         Alert.alert(t.error);
       }
     }
-  }, [course, qc, t.error, trace]);
+  }, [course, qc, userId, t.error, trace]);
 
   const finish = useCallback(
     ({ plan, sessionId }: Extract<Phase, { kind: 'session' }>, state: PlayerState) => {
@@ -146,8 +158,8 @@ function RankedTrainingScreen() {
       // Lo resuelto queda entrenado, con sus repeticiones (el mismo ítem fallado en otras partidas).
       const trained = plan.mistakes
         .filter((m) => results.get(m.id)?.solved)
-        .reduce((n, m) => n + m.times, 0);
-      const left = Math.max(0, (trace.data?.pending ?? 0) - trained);
+        .reduce((n, m) => n + (counted === undefined ? m.times : 1), 0);
+      const left = Math.max(0, pending - trained);
       track('ranked_training_completed', {
         exercises: rows.length,
         first_try: rows.filter((r) => r.right).length,
@@ -155,7 +167,7 @@ function RankedTrainingScreen() {
       });
       setPhase({ kind: 'results', rows, left });
     },
-    [qc, trace.data?.pending, userId],
+    [qc, pending, counted, userId],
   );
 
   const confirmExit = useCallback(
@@ -200,15 +212,19 @@ function RankedTrainingScreen() {
     );
   }
 
-  if (!course || trace.isPending) return <LoadingState label={t.loading} />;
-  if (trace.isError || !trace.data) {
+  if (!course || trace.isLoading) return <LoadingState label={t.loading} />;
+  if (!trace.data) {
     return (
       <Screen edges={['top', 'bottom']} scroll={false} header={<TopBar title={tt.trainingTitle} />}>
-        <ErrorState message={t.error} onRetry={() => void trace.refetch()} />
+        <ErrorState
+          message={t.error}
+          offline={trace.isPaused}
+          onRetry={() => void trace.refetch()}
+        />
       </Screen>
     );
   }
-  return <Trace data={trace.data} onStart={() => void start()} />;
+  return <Trace data={trace.data} pending={pending} onStart={() => void start()} />;
 }
 
 function TopBar({ title }: { title: string }) {
@@ -234,9 +250,11 @@ function TopBar({ title }: { title: string }) {
 
 function Trace({
   data,
+  pending,
   onStart,
 }: {
   data: NonNullable<ReturnType<typeof useRankedTrace>['data']>;
+  pending: number;
   onStart: () => void;
 }) {
   const styles = useStyles();
@@ -287,7 +305,7 @@ function Trace({
       <Animated.View entering={calmEnter()} style={styles.section}>
         <Text color="textMuted">{tt.trainingSub}</Text>
         <View style={styles.stats}>
-          <Stat value={data.pending} label={tt.statPending} emoji="🎯" hot />
+          <Stat value={pending} label={tt.statPending} emoji="🎯" hot />
           <Stat value={data.battles} label={tt.statBattles} emoji="⚔️" />
           <Stat value={data.opponents} label={tt.statRivals} emoji="👥" />
         </View>

@@ -20,8 +20,8 @@ create table if not exists public.battle_hits (
   opponent_name text,
   unit_key text not null check (char_length(unit_key) between 1 and 200),
   created_at timestamptz not null default now(),
-  -- El día en la zona horaria de la persona: lo completa la app al ver el resultado.
-  practiced_on date,
+  -- El día en la zona horaria de la persona (coach_time_zone; al ver el resultado, la de su teléfono).
+  practiced_on date not null,
   primary key (user_id, battle_id, unit_key)
 );
 create index if not exists battle_hits_user_idx on public.battle_hits (user_id, language_code, unit_key);
@@ -55,8 +55,9 @@ begin
      where m.user_id = p_user_id and m.language_code = p_language_code and m.battle_id <> p_battle_id
        and m.created_at > now() - interval '30 days'
   )
-  insert into public.battle_hits (user_id, battle_id, language_code, opponent_name, unit_key)
-  select p_user_id, p_battle_id, p_language_code, left(p_opponent_name, 60), h.unit
+  insert into public.battle_hits (user_id, battle_id, language_code, opponent_name, unit_key, practiced_on)
+  select p_user_id, p_battle_id, p_language_code, left(p_opponent_name, 60), h.unit,
+         (now() at time zone public.coach_time_zone(p_user_id, null))::date
     from hits h join missed using (unit)
    -- La falló en esta misma partida: hoy no le salió.
    where not exists (select 1 from public.battle_mistakes m where m.user_id = p_user_id and m.battle_id = p_battle_id
@@ -92,11 +93,11 @@ as $$
     select i.unit_key, i.failed_at, null, false, false from items i where i.failed_at is not null
     union all
     -- Entrenado antes de que existieran los estados: Te salió.
-    select i.unit_key, i.trained_at, i.trained_at::date, true, true from items i
+    select i.unit_key, i.trained_at, i.trained_on, true, true from items i
      where i.trained_at is not null and not exists (
        select 1 from results r where r.item_key = i.item_key and r.practiced_at <= i.trained_at)
     union all
-    select h.unit_key, h.created_at, coalesce(h.practiced_on, h.created_at::date), true, false from public.battle_hits h
+    select h.unit_key, h.created_at, h.practiced_on, true, false from public.battle_hits h
      where h.user_id = p_user and h.language_code = p_lang and h.unit_key in (select i.unit_key from items i)
   ), fails as (
     select e.unit_key, max(e.at) filter (where not e.ok) as last_fail, bool_or(e.coach) as coach,
@@ -150,11 +151,11 @@ begin
     return null;
   end if;
   update public.battle_hits h
-     set practiced_on = (h.created_at at time zone public.safe_time_zone(p_time_zone))::date
-   where h.user_id = uid and h.battle_id = p_battle_id and h.practiced_on is null;
+     set practiced_on = (h.created_at at time zone public.coach_time_zone(uid, p_time_zone))::date
+   where h.user_id = uid and h.battle_id = p_battle_id;
   select * into c from public.coach_course(uid);
   -- Lo que falló en Ranked y el Coach todavía no leyó.
-  perform public.coach_save_items(uid, '', 0, '[]'::jsonb);
+  perform public.coach_save_items(uid, '', 0, '[]'::jsonb, p_time_zone);
   return (
     select jsonb_build_object('text', x.text, 'state', u.state, 'origin', i.origin, 'opponent', i.opponent, 'lesson_title', i.lesson_title,
              'failed_at', i.failed_at)

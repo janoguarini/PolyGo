@@ -69,6 +69,7 @@ export function DayFinal({
   planDay,
   practiced,
   tomorrow,
+  usesFree,
   offer = false,
   onDone,
 }: {
@@ -80,6 +81,8 @@ export function DayFinal({
   /** El tema del día, para decir qué practicó cuando no hay una mejora que mostrar. */
   practiced: string | null;
   tomorrow: string | null;
+  /** Sin Plus: un día sin errores aclara que no gastó una gratis. */
+  usesFree: boolean;
   /** Usó sus días gratis: después de lo que mejoró, seguir con Plus. Nunca con Plus. */
   offer?: boolean;
   onDone: () => void;
@@ -146,7 +149,7 @@ export function DayFinal({
               ) : null}
               {clean || (result.right < result.total && !result.escaped) ? (
                 <Text color="text" align="center">
-                  {clean ? t.cleanBody : t.practicedBody}
+                  {clean ? t.cleanBody(usesFree) : t.practicedBody}
                 </Text>
               ) : null}
             </>

@@ -40,6 +40,10 @@ jest.mock('@/features/ranked/api', () => ({
 // Errores de Ranked sin entrenar (aviso que lleva al entrenamiento): cada test elige cuántos.
 let mockPending = 0;
 const mockPendingLanguage = jest.fn();
+jest.mock('@/features/coach/plan/api', () => ({
+  useCoachHome: () => ({ data: { enabled: false }, isLoading: false }),
+}));
+jest.mock('@/features/coach/plan/events', () => ({ trackCoach: jest.fn(), useSeen: jest.fn() }));
 jest.mock('@/features/coach/rankedMistakes', () => ({
   useRankedMistakesPending: (language: string) => {
     mockPendingLanguage(language);

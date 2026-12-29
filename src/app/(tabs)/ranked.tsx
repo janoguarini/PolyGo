@@ -36,7 +36,7 @@ import {
   themedStyles,
   gradients,
 } from '@/design-system';
-import { useRankedMistakesPending } from '@/features/coach/rankedMistakes';
+import { useTraining } from '@/features/coach/plan/train';
 import { rankedDisabled } from '@/features/battle/availability';
 import { warmBattleServer } from '@/features/battle/client';
 import { battleStrings } from '@/features/battle/strings';
@@ -175,8 +175,13 @@ export default function RankedScreen() {
 function MatchModeCard({ languageCode }: { languageCode: string }) {
   const styles = useStyles();
   const t = useStrings(rankedScreenStrings);
-  // Errores de Ranked que todavía no entrenó (análisis post-partida → Coach).
-  const pending = useRankedMistakesPending(languageCode).data ?? 0;
+  // Errores por entrenar: con el Coach nuevo, su número y su día; si no, los de Ranked de siempre.
+  const training = useTraining('ranked', languageCode, '/coach');
+  const pending = training?.count ?? 0;
+  const mistakesTitle = training?.left ?? t.rankedMistakes(pending);
+  const mistakesHint = training?.title
+    ? [training.title, training.note].filter(Boolean).join('. ')
+    : t.rankedMistakesCta;
   return (
     <Card gradient={gradients.rankedPanel} style={[styles.matchCard, styles.glowCard]}>
       <SectionTitle icon={<Gamepad2 color={colors.primarySoft} size={18} />} centered>
@@ -199,11 +204,13 @@ function MatchModeCard({ languageCode }: { languageCode: string }) {
         accessibilityHint={t.practiceHint}
         onPress={() => router.push({ pathname: '/battle', params: { mode: 'practice' } })}
       />
-      {pending > 0 ? (
+      {training && pending > 0 ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t.rankedMistakesA11y(pending)}
-          onPress={() => router.push('/coach')}
+          accessibilityLabel={
+            training.left ? `${mistakesTitle}. ${mistakesHint}` : t.rankedMistakesA11y(pending)
+          }
+          onPress={training.open}
           style={({ pressed }) => [styles.mistakes, pressed && styles.pressed]}
           testID="ranked-mistakes-cta"
         >
@@ -212,10 +219,10 @@ function MatchModeCard({ languageCode }: { languageCode: string }) {
           </View>
           <View style={styles.flex}>
             <Text variant="bodyStrong" color="textStrong">
-              {t.rankedMistakes(pending)}
+              {mistakesTitle}
             </Text>
             <Text variant="caption" color="text">
-              {t.rankedMistakesCta}
+              {mistakesHint}
             </Text>
           </View>
           <ChevronRight color={colors.textMuted} size={20} />

@@ -20,6 +20,7 @@ import {
 } from '@/design-system';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { coachFinishInput, finishCoachSession } from '@/features/coach/coachFinish';
+import { useCoachHome } from '@/features/coach/plan/api';
 import { usePlanCopy } from '@/features/coach/plan/copy';
 import { NewPhrase, useOnceCheer } from '@/features/coach/plan/DayFinal';
 import { trackCoach } from '@/features/coach/plan/events';
@@ -49,6 +50,7 @@ export default function CoachFixRoute() {
   const t = useStrings(coachMomentsStrings);
   const plan = usePlanCopy();
   const query = useBattleFix(battleId);
+  const home = useCoachHome();
   // La sesión con la que entró: al marcarla como arreglada, la pantalla sigue mostrando el final.
   const [open, setOpen] = useState<BattleFix | null>(null);
   const fix = open ?? (query.data?.phase === 'fix' ? query.data : null);
@@ -59,15 +61,20 @@ export default function CoachFixRoute() {
       </SessionLanguageProvider>
     );
   }
-  if (query.isError) {
-    return (
-      <Screen edges={['top', 'bottom']} scroll={false}>
-        <ErrorState message={t.fixError} onRetry={() => void query.refetch()} />
-        <Button label={t.notNow} variant="secondary" onPress={close} />
-      </Screen>
-    );
-  }
-  return query.data ? <Redirect href="/practice" /> : <LoadingState label={plan.preparing} />;
+  if (home.isLoading || query.isLoading) return <LoadingState label={plan.preparing} />;
+  // Con el Coach apagado o en un curso sin plan, o si ya no hay nada para arreglar: la pestaña.
+  const never = !battleId || (home.data && !(home.data.enabled && home.data.supported));
+  if (query.data || never) return <Redirect href="/practice" />;
+  return (
+    <Screen edges={['top', 'bottom']} scroll={false}>
+      <ErrorState
+        message={t.fixError}
+        offline={query.isPaused || home.isPaused}
+        onRetry={() => void (home.data ? query : home).refetch()}
+      />
+      <Button label={t.notNow} variant="secondary" onPress={close} />
+    </Screen>
+  );
 }
 
 function FixScreen({

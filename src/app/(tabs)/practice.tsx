@@ -20,7 +20,8 @@ export default function PracticeScreen() {
     // La pestaña sigue montada: sin esto, el próximo toque en el widget no se contaría.
     router.setParams({ from: undefined });
   }, [from]);
-  if (home.isPending) return <LoadingState />;
+  // isLoading y no isPending: sin red la consulta queda en pausa, y va la pestaña de siempre.
+  if (home.isLoading) return <LoadingState />;
   return home.data?.enabled ? (
     <CoachTab
       home={home.data}
