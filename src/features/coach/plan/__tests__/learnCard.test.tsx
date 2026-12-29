@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { Text } from 'react-native';
 
+import { localDateString } from '@/features/learning/api';
 import { track } from '@/lib/analytics';
 import { deviceStorage } from '@/lib/secureStorage';
 
@@ -17,7 +18,7 @@ const mockHome = {
   today: { status: 'ready', day: 1 },
   plan: { week: 1, days: [{ day: 1, done_on: null }] },
 };
-let mockCurrent: typeof mockHome | null = mockHome;
+let mockCurrent: (typeof mockHome & { check_on?: string | null }) | null = mockHome;
 jest.mock('../api', () => ({ useCoachOn: () => mockCurrent }));
 jest.mock('@/lib/analytics', () => ({ track: jest.fn() }));
 jest.mock('@/features/auth/AuthProvider', () => ({
@@ -83,6 +84,20 @@ it('lleva a la pestaña Coach sin abrir el ejercicio', async () => {
     ['coach_card_tapped', { place: 'learn' }],
   ]);
   expect(screen.queryByText('punto')).toBeNull();
+});
+
+it('si hoy se comprueba algo de otro día, lo pregunta', async () => {
+  const ago = (n: number) => localDateString(new Date(Date.now() - n * 86_400_000));
+  for (const [check_on, line] of [
+    [ago(1), 'Coach: ¿todavía te sale lo de ayer?'],
+    [ago(4), 'Coach: ¿todavía te sale lo del otro día?'],
+    [null, 'Hoy con tu Coach, 5 min'],
+  ] as const) {
+    mockCurrent = { ...mockHome, check_on };
+    const view = await open();
+    expect(screen.getByText(line)).toBeTruthy();
+    await view.unmount();
+  }
 });
 
 it('la tarjeta y la X son dos botones, ninguno dentro del otro', async () => {

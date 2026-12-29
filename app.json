@@ -3,7 +3,7 @@
     "name": "PolyGo",
     "slug": "polygo",
     "owner": "lichigap",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "scheme": "polygo",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -32,7 +32,7 @@
     },
     "android": {
       "package": "com.polygoidioma.app",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#8818EA",

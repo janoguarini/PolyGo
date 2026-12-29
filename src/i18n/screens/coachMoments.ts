@@ -19,6 +19,8 @@ export const coachMomentsStrings = defineStrings({
     seeWeek: 'Ver mi semana',
     notNow: 'Ahora no',
     fixError: 'No pudimos abrirla. Revisa tu conexión.',
+    learnCheck: (ayer: boolean) =>
+      `Coach: ¿todavía te sale ${ayer ? 'lo de ayer' : 'lo del otro día'}?`,
     learnTitle: (min: number) => `Hoy con tu Coach, ${min} min`,
     learnClose: 'Cerrar el aviso de tu Coach',
     lessonTitle: (n: number) =>
@@ -58,6 +60,8 @@ export const coachMomentsStrings = defineStrings({
     seeWeek: 'See my week',
     notNow: 'Not now',
     fixError: 'We couldn’t open it. Check your connection.',
+    learnCheck: (ayer: boolean) =>
+      `Coach: do you still get ${ayer ? 'yesterday’s' : 'the ones from before'}?`,
     learnTitle: (min: number) => `Today with your Coach, ${min} min`,
     learnClose: 'Close your Coach reminder',
     lessonTitle: (n: number) =>
@@ -97,6 +101,8 @@ export const coachMomentsStrings = defineStrings({
     seeWeek: 'Ver minha semana',
     notNow: 'Agora não',
     fixError: 'Não conseguimos abrir. Verifique sua conexão.',
+    learnCheck: (ayer: boolean) =>
+      `Coach: você ainda acerta ${ayer ? 'o de ontem' : 'o do outro dia'}?`,
     learnTitle: (min: number) => `Hoje com seu Coach, ${min} min`,
     learnClose: 'Fechar o aviso do seu Coach',
     lessonTitle: (n: number) =>
@@ -136,6 +142,8 @@ export const coachMomentsStrings = defineStrings({
     seeWeek: 'Vedi la mia settimana',
     notNow: 'Non ora',
     fixError: 'Non siamo riusciti ad aprirla. Controlla la connessione.',
+    learnCheck: (ayer: boolean) =>
+      `Coach: ti riesce ancora ${ayer ? 'quello di ieri' : 'quello dell’altro giorno'}?`,
     learnTitle: (min: number) => `Oggi con il tuo Coach, ${min} min`,
     learnClose: 'Chiudi l’avviso del tuo Coach',
     lessonTitle: (n: number) =>
@@ -175,6 +183,8 @@ export const coachMomentsStrings = defineStrings({
     seeWeek: 'Voir ma semaine',
     notNow: 'Pas maintenant',
     fixError: 'Impossible de l’ouvrir. Vérifie ta connexion.',
+    learnCheck: (ayer: boolean) =>
+      `Coach : tu y arrives encore, ${ayer ? 'comme hier' : 'comme l’autre jour'} ?`,
     learnTitle: (min: number) => `Aujourd’hui avec ton Coach, ${min} min`,
     learnClose: 'Fermer le rappel de ton Coach',
     lessonTitle: (n: number) =>

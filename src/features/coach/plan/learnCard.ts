@@ -12,6 +12,7 @@ import {
   saveCard,
   type CardClosed,
 } from './moments';
+import { daysBetween } from './result';
 import { simulating } from './simulate';
 
 const cardKey = (userId: string | undefined) => ['coach', 'learn-card', userId] as const;
@@ -29,7 +30,10 @@ function useCardClosed() {
   return { userId, closed: data };
 }
 
-/** La tarjeta de Aprender. `close` devuelve si con esta vez queda en pausa. */
+/**
+ * La tarjeta de Aprender. `close` devuelve si con esta vez queda en pausa; `check`, si hoy se comprueba
+ * algo que le salió otro día.
+ */
 export function useLearnCard(lessonsDone: number) {
   const qc = useQueryClient();
   const home = useCoachOn();
@@ -44,7 +48,9 @@ export function useLearnCard(lessonsDone: number) {
     if (userId && !simulating()) void saveCard(userId, next);
     return next.paused;
   };
-  return { visible, close };
+  const checkOn = home?.check_on;
+  const check = checkOn ? (daysBetween(checkOn, localDateString()) === 1 ? 'ayer' : 'antes') : null;
+  return { visible, close, check };
 }
 
 /** Punto en la pestaña Coach: cerró la tarjeta y el día sigue sin hacer. */

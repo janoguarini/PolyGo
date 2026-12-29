@@ -10822,6 +10822,10 @@ function reviewItems(ctx) {
   }
   return ctx.items.filter((i) => i.practiced && i.fixed && i.state < 2 && (i.last_fail_on ?? "") < ctx.today).sort(byRecent).slice(0, 2);
 }
+function checkOn(ctx) {
+  const days = reviewItems(ctx).filter((i) => i.state === 1 || i.fixed).map((i) => i.last_ok_on ?? i.last_fail_on ?? "");
+  return days.sort().at(-1) || null;
+}
 function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
   const course = { target: ctx.target_language, source: ctx.source_language };
   const plan = ctx.plan;
@@ -11119,6 +11123,7 @@ async function coachHome(db, userId, timeZone) {
     started: ctx.started,
     counts: ctx.counts,
     today: planToday(ctx),
+    check_on: supported ? checkOn(ctx) : null,
     push_item: supported ? pushItem : null,
     plan: plan && supported ? {
       id: plan.id,

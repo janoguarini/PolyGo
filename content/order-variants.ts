@@ -130,7 +130,6 @@ export const ORDER_VARIANTS: Record<string, Readonly<Record<string, readonly str
     'Aquí hay gato encerrado.': ['Hay gato encerrado aquí.'],
     'Ayer terminé el trabajo.': ['Terminé el trabajo ayer.', 'Terminé ayer el trabajo.'],
     'Buenos días, Juan.': ['Juan buenos días.'],
-    'De nada, señor.': ['Señor de nada.'],
     'De niño vivía en el campo.': ['Vivía en el campo de niño.', 'Vivía de niño en el campo.'],
     'De plato principal quiero pescado con verduras.': [
       'Quiero pescado con verduras de plato principal.',
@@ -309,19 +308,15 @@ export const ORDER_VARIANTS: Record<string, Readonly<Record<string, readonly str
       'Yo buscaría otro médico en tu lugar.',
     ],
     'Yo estaba en casa mientras llovía.': ['Mientras llovía yo estaba en casa.'],
-    'Yo también hablo italiano.': [
-      'Yo hablo italiano también.',
-      'Yo hablo también italiano.',
-      'También yo hablo italiano.',
-    ],
-    'Yo también tengo diez años.': ['Yo tengo también diez años.', 'También yo tengo diez años.'],
+    'Yo también hablo italiano.': ['Yo hablo italiano también.', 'También yo hablo italiano.'],
+    'Yo también tengo diez años.': ['También yo tengo diez años.'],
     '¿Cómo se dice esto en inglés?': [
       '¿Esto cómo se dice en inglés?',
       '¿Cómo se dice en inglés esto?',
       '¿En inglés cómo se dice esto?',
     ],
     '¿Qué harías en mi lugar?': ['¿En mi lugar qué harías?'],
-    'Él también es mexicano.': ['Él es también mexicano.', 'También él es mexicano.'],
+    'Él también es mexicano.': ['También él es mexicano.'],
   },
   fr: {
     "Alors j'ai appelé la police.": ["J'ai alors appelé la police."],
@@ -528,7 +523,7 @@ export const ORDER_VARIANTS: Record<string, Readonly<Record<string, readonly str
       'È compresa la colazione nel prezzo?',
     ],
     'La mattina mi sveglio e mi alzo.': ['Mi sveglio e mi alzo la mattina.'],
-    'La sera leggo e poi dormo.': ['Leggo la sera e poi dormo.', 'Leggo e poi dormo la sera.'],
+    'La sera leggo e poi dormo.': ['Leggo la sera e poi dormo.'],
     'Lo spettacolo è stato annullato per la pioggia.': [
       'Per la pioggia lo spettacolo è stato annullato.',
       'Lo spettacolo per la pioggia è stato annullato.',
@@ -645,10 +640,7 @@ export const ORDER_VARIANTS: Record<string, Readonly<Record<string, readonly str
       'A gente vai amanhã ao cinema.',
     ],
     'Cabe ressaltar que o prazo terminou.': ['Cabe ressaltar que terminou o prazo.'],
-    'De manhã eu acordo e tomo café da manhã.': [
-      'Eu acordo e tomo café da manhã de manhã.',
-      'Eu acordo de manhã e tomo café da manhã.',
-    ],
+    'De manhã eu acordo e tomo café da manhã.': ['Eu acordo de manhã e tomo café da manhã.'],
     'Depois da academia eu me sinto melhor.': ['Eu me sinto melhor depois da academia.'],
     'Desculpa foi sem querer.': ['Foi sem querer desculpa.'],
     'Ela vai para a escola de bicicleta.': ['Ela vai de bicicleta para a escola.'],

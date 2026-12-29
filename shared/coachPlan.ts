@@ -617,6 +617,14 @@ export function reviewItems(ctx: PlanMaterials): PlanItem[] {
     .slice(0, 2);
 }
 
+/** El último día que le salió algo que hoy se comprueba. null = hoy no hay nada de otro día. */
+export function checkOn(ctx: PlanMaterials): string | null {
+  const days = reviewItems(ctx)
+    .filter((i) => i.state === 1 || i.fixed)
+    .map((i) => i.last_ok_on ?? i.last_fail_on ?? '');
+  return days.sort().at(-1) || null;
+}
+
 /**
  * Arma el día. `diagnostic`: lo que encontraron las 6 preguntas (día 1 con pocos errores). Devuelve
  * también cuánto salió de errores suyos: con poco, el servicio pide primero el diagnóstico.

@@ -81,7 +81,10 @@ test('si la falló antes de acertarla cuenta igual como hoy no le salió; y vuel
   const f = await fix(user, id);
   await finish(user, f, () => false);
   assert.equal((await home(user)).counts.to_train, 1);
+  // La tarjeta de Aprender: hoy todavía no hay nada de otro día.
+  assert.equal((await home(user)).check_on, null);
   await nextDay(user);
+  assert.ok((await home(user)).check_on);
   const day = await start(user, { day: 1 });
   if (day.phase === 'diagnostic')
     return assert.fail('ya tiene un error: no hacen falta las 6 preguntas');

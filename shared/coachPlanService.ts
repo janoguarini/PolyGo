@@ -14,6 +14,7 @@ import {
 import {
   buildPlanDay,
   buildWeek,
+  checkOn,
   lessonItems,
   lockedDays,
   planToday,
@@ -75,6 +76,8 @@ export type CoachHome =
       started: boolean;
       counts: CoachCounts;
       today: PlanToday;
+      /** Hoy se comprueba algo que le salió ese día (AAAA-MM-DD). */
+      check_on?: string | null;
       /** La frase para el aviso «¿Todavía te sale?». Nula con su interruptor apagado. */
       push_item?: { text: string; on: string } | null;
       plan: {
@@ -218,6 +221,7 @@ export async function coachHome(
     started: ctx.started,
     counts: ctx.counts,
     today: planToday(ctx),
+    check_on: supported ? checkOn(ctx) : null,
     push_item: supported ? pushItem : null,
     plan:
       plan && supported

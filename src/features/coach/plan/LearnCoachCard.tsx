@@ -17,7 +17,7 @@ const INSET = spacing.xs;
 export function LearnCoachCard({ lessonsDone }: { lessonsDone: number }) {
   const styles = useStyles();
   const t = useStrings(coachMomentsStrings);
-  const { visible, close } = useLearnCard(lessonsDone);
+  const { visible, close, check } = useLearnCard(lessonsDone);
   useSeen('coach_card_shown', visible ? { place: 'learn' } : null);
   if (!visible) return null;
 
@@ -35,7 +35,7 @@ export function LearnCoachCard({ lessonsDone }: { lessonsDone: number }) {
       >
         <Sparkles color={colors.gold} size={16} />
         <Text variant="caption" color="textStrong" style={styles.label} numberOfLines={1}>
-          {t.learnTitle(PLAN_MINUTES)}
+          {check ? t.learnCheck(check === 'ayer') : t.learnTitle(PLAN_MINUTES)}
         </Text>
       </Pressable>
       <Pressable
