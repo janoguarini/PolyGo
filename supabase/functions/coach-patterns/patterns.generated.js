@@ -10529,6 +10529,30 @@ function pairDrills(pattern, pair, data) {
   return duels.length > 0 ? { duels: duels.slice(0, 24), builds: [] } : null;
 }
 
+// shared/coachRound.ts
+var ROUND_WORDS = 24;
+function wordOf(i) {
+  if (!i.visible) return null;
+  const id = i.word_ids[0] ?? i.key;
+  const p = i.exercise?.payload;
+  if (i.exercise && p) {
+    const text = p.type === "translation_choice" ? p.word : p.type === "listen_choice" ? p.audioText : null;
+    return text && norm(text) !== norm(i.exercise.answer) ? { id, text, translationEs: i.exercise.answer } : null;
+  }
+  return (i.kind === "swipe" || i.kind === "audio" || i.kind === "connect") && i.prompt && i.expected ? { id, text: i.prompt, translationEs: i.expected } : null;
+}
+function roundWords(ctx) {
+  const mine = [...ctx.items].sort((a, b) => a.state - b.state || (b.failed_at ?? "").localeCompare(a.failed_at ?? "")).map(wordOf);
+  const seen = ctx.words.map((w) => ({ ...w, translationEs: w.translation }));
+  const out = /* @__PURE__ */ new Map();
+  for (const w of [...mine, ...seen.filter((x) => x.failed), ...seen.filter((x) => !x.failed)]) {
+    if (out.size === ROUND_WORDS) break;
+    if (!w || out.has(norm(w.text))) continue;
+    out.set(norm(w.text), { id: w.id, text: w.text, translationEs: w.translationEs });
+  }
+  return [...out.values()];
+}
+
 // shared/coachPlan.ts
 var PLAN_DAYS = 7;
 var PLAN_SESSION = 10;
@@ -11069,7 +11093,8 @@ function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
       mistakes: [],
       plan: { id: plan.id, week: plan.week, day: dayNumber, kind: day.kind, title },
       counts: ctx.counts,
-      topicKey: day.topic_key
+      topicKey: day.topic_key,
+      round: roundWords(ctx)
     }
   };
 }

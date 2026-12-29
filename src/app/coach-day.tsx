@@ -21,8 +21,8 @@ import { trackCoach } from '@/features/coach/plan/events';
 import { DayFinal, type SaveState } from '@/features/coach/plan/DayFinal';
 import { sessionBadges } from '@/features/coach/plan/origin';
 import { dayResult, type DayResult } from '@/features/coach/plan/result';
-import { Round } from '@/features/coach/plan/Round';
-import { MIN_ROUND_PAIRS, roundPairs, type RoundPair } from '@/features/coach/plan/roundPairs';
+import { canPlayRound, Round } from '@/features/coach/plan/Round';
+import { roundMaterial, type RoundMaterial } from '@/features/coach/plan/roundGame';
 import { useCoachStage } from '@/features/coach/plan/stage';
 import { simulating } from '@/features/coach/plan/simulate';
 import { WeekEnd } from '@/features/coach/plan/WeekEnd';
@@ -57,7 +57,7 @@ type Phase =
   | { kind: 'error' }
   | { kind: 'quiz'; plan: DiagnosticPlan }
   | { kind: 'session'; session: PlanSession; id: string }
-  | { kind: 'round'; session: PlanSession; result: DayResult; pairs: RoundPair[] }
+  | { kind: 'round'; session: PlanSession; result: DayResult; material: RoundMaterial }
   | { kind: 'final'; session: PlanSession; result: DayResult };
 
 /** Cuánto se espera al servidor antes de mostrar el final con lo que ya sabe el teléfono. */
@@ -123,10 +123,10 @@ function CoachDayScreen() {
       }
       const result = dayResult(session, attempts, today, saved);
       trackDayDone(session, result, plus);
-      const pairs = reader ? [] : roundPairs(session, attempts);
+      const material = roundMaterial(session, attempts);
       setPhase(
-        pairs.length >= MIN_ROUND_PAIRS
-          ? { kind: 'round', session, result, pairs }
+        !reader && canPlayRound(material)
+          ? { kind: 'round', session, result, material }
           : { kind: 'final', session, result },
       );
     },
@@ -265,7 +265,8 @@ function CoachDayScreen() {
   if (phase.kind === 'round') {
     return (
       <Round
-        pairs={phase.pairs}
+        material={phase.material}
+        owner={`${userId}.${phase.session.course.target}.${phase.session.course.source}`}
         onDone={() => setPhase({ kind: 'final', session: phase.session, result: phase.result })}
       />
     );

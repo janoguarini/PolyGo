@@ -33,9 +33,11 @@ type View_ = Extract<ChallengeView, { kind: 'swipe' }>;
  */
 export function SwipeBattle({
   view,
+  lines = 2,
   onAnswer,
 }: {
   view: View_;
+  lines?: number;
   onAnswer: (answer: ArcadeAnswer) => void;
 }) {
   const t = useStrings(arcadeStrings);
@@ -113,7 +115,7 @@ export function SwipeBattle({
         </Animated.View>
         <TargetText
           style={arcadeText.word}
-          numberOfLines={2}
+          numberOfLines={lines}
           adjustsFontSizeToFit
           minimumFontScale={0.6}
         >
@@ -122,7 +124,7 @@ export function SwipeBattle({
         <View style={styles.divider} />
         <Text
           style={styles.candidate}
-          numberOfLines={2}
+          numberOfLines={lines}
           adjustsFontSizeToFit
           minimumFontScale={0.6}
         >

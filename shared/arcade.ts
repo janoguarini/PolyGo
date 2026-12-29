@@ -248,6 +248,14 @@ const REORDERABLE: Record<string, readonly string[]> = {
   zh: ['和', '跟', '或者', '还是', '但是', '可是'],
 };
 
+/** La frase admite otro orden y no lo tiene cargado: corregirla sería injusto. */
+export const orderUnclear = (
+  s: Pick<ArcadeSentence, 'tokens' | 'acceptedAnswers'>,
+  languageCode: string,
+): boolean =>
+  s.acceptedAnswers.length === 0 &&
+  s.tokens.some((t) => (REORDERABLE[languageCode] ?? []).includes(t.toLowerCase()));
+
 /**
  * Fichas máximas de una frase según el rango: hasta Plata, las de siempre (6); desde Oro, hasta 8 (las
  * frases de B1/B2 son más largas). Más de 8, en 60 s, ya mide tiempo más que idioma.
@@ -274,7 +282,6 @@ export function sentencePool(
   rules: ArcadeRules = ARCADE,
 ): ArcadeSentence[] {
   const tokens = sentenceTokensFor(rating, rules);
-  const connectors = new Set(REORDERABLE[languageCode] ?? []);
   const seen = new Set<string>();
   const valid = sentences.filter((s) => {
     if (sentenceLevel(s) === null) return false;
@@ -282,8 +289,7 @@ export function sentencePool(
     if (!s.answer.trim() || !s.translation.trim()) return false;
     // Los bloques tienen que formar la respuesta: si no, el contenido está roto y no se usa.
     if (!verdictForText(s.tokens.join(' '), [s.answer], false).correct) return false;
-    const hasConnector = s.tokens.some((t) => connectors.has(t.toLowerCase()));
-    if (hasConnector && s.acceptedAnswers.length === 0) return false;
+    if (orderUnclear(s, languageCode)) return false;
     const key = s.tokens.join(' ').toLowerCase();
     if (seen.has(key)) return false;
     seen.add(key);

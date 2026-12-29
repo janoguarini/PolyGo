@@ -5,9 +5,7 @@ import type { Exercise } from '@shared/exercises';
 
 import type { Attempt } from '@/features/learning/player';
 
-/** Con menos que esto se repetirían enseguida: la ronda no se ofrece. */
-export const MIN_ROUND_PAIRS = 5;
-/** Lo que entra en un botón grande sin achicar la letra. */
+/** Lo que entra en la tarjeta sin achicar mucho la letra. */
 const MAX_CHARS = 64;
 
 /** Lo correcto contra lo que puso. */
@@ -17,6 +15,8 @@ export interface RoundPair {
   ask: string;
   right: string;
   wrong: string;
+  /** Una palabra: `ask` es la palabra, y las opciones son significados. */
+  word?: boolean;
 }
 
 const norm = (s: string) =>
@@ -39,7 +39,7 @@ function pairOf(e: Exercise, given: string): Omit<RoundPair, 'id'> | null {
   const p = e.payload;
   switch (p.type) {
     case 'translation_choice':
-      return { ask: p.word, right: e.answer, wrong: given };
+      return { ask: p.word, right: e.answer, wrong: given, word: true };
     case 'fill_blank':
       return { ask: p.translation, right: targetText(e), wrong: inSentence(p.sentence, given) };
     case 'order_words':

@@ -59,6 +59,30 @@ const PAIRS = GOT.concat([
   { ...phrase({ key: 'd' }), text: 'I am happy', given: 'I is happy' },
   { ...phrase({ key: 'e' }), text: 'My name is Tom', given: 'My name Tom is' },
 ]).map((p) => ({ id: p.item.key, ask: `(${p.item.key})`, right: p.text, wrong: p.given! }));
+const WORDS = [
+  'bread/pan/🍞',
+  'apple/manzana/🍎',
+  'dog/perro/🐶',
+  'house/casa/🏠',
+  'cat/gato/🐱',
+].map((row) => {
+  const [text, translationEs, picture] = row.split('/') as [string, string, string];
+  return { id: text, text, translationEs, picture };
+});
+const ROUND = {
+  pairs: PAIRS,
+  words: [...WORDS, { id: 'book', text: 'book', translationEs: 'libro' }],
+  sentences: PAIRS.slice(1).map((p) => ({
+    id: p.id,
+    tokens: p.right.split(' '),
+    answer: p.right,
+    acceptedAnswers: [],
+    translation: p.ask,
+    unitId: null,
+    own: true,
+  })),
+  language: 'en',
+};
 
 /** Finales con datos de ejemplo, desde el panel interno. En producción no existe. */
 export default function CoachPreviewScreen() {
@@ -66,7 +90,7 @@ export default function CoachPreviewScreen() {
   const { state = 'improved' } = useLocalSearchParams<{ state?: string }>();
   if (!forceAllowed()) return <Redirect href="/" />;
   const close = () => router.back();
-  if (state === 'round') return <Round pairs={PAIRS} onDone={close} />;
+  if (state === 'round') return <Round material={ROUND} owner="simulado" onDone={close} />;
   if (state.startsWith('chest')) {
     const two = state === 'chest_two';
     return (

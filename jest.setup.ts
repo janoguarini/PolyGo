@@ -34,6 +34,7 @@ jest.mock('react-native-reanimated', () => {
     withSpring: (value: unknown) => value,
     withDelay: (_: number, value: unknown) => value,
     withSequence: (...values: unknown[]) => values[values.length - 1],
+    interpolate: (_value: number, _input: number[], output: number[]) => output[0],
     Easing: new Proxy({}, { get: () => () => () => 0 }),
     ZoomIn: animation(),
     FadeIn: animation(),
@@ -42,6 +43,7 @@ jest.mock('react-native-reanimated', () => {
     FadeInLeft: animation(),
     FadeInRight: animation(),
     FadeOut: animation(),
+    FadeOutUp: animation(),
   };
 });
 

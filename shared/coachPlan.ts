@@ -25,12 +25,14 @@ import {
 } from './coachSession';
 import type { CoachStartPayload, ItemOrigin, TopicData } from './coachStart';
 import { pairDrills, type PairPhrases } from './coachPairs';
+import { roundWords } from './coachRound';
 import { coachText } from './coachText';
 import { checkAnswer } from './answers';
 import { describePattern } from './errorPatternCatalog';
 import { PATTERN_WEIGHT, topicKeyOf, type PatternSummary } from './errorPatterns';
 import { EXERCISE_TYPES, type Exercise, type ExercisePayload } from './exercises';
 import { soundsAlike } from './homophones';
+import type { RushWord } from './wordRush';
 
 /** 0 = Por entrenar · 1 = Te salió · 2 = Superado. */
 export type CoachState = 0 | 1 | 2;
@@ -567,6 +569,8 @@ export interface PlanPayload extends Omit<CoachStartPayload, 'items'> {
   counts: CoachCounts;
   /** El tema del día (la clave que usa topicOf). */
   topicKey: string | null;
+  /** Palabras que ya vio, para la ronda de 30 segundos. Un día empezado antes de esto no las trae. */
+  round?: RushWord[];
 }
 
 const TEXT_TYPES = new Set(['translate_write', 'short_answer', 'complete_word']);
@@ -1000,6 +1004,7 @@ export function buildPlanDay(
       plan: { id: plan.id, week: plan.week, day: dayNumber, kind: day.kind, title },
       counts: ctx.counts,
       topicKey: day.topic_key,
+      round: roundWords(ctx),
     },
   };
 }
