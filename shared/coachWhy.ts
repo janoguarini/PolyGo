@@ -4,15 +4,17 @@
  * 2. La regla del tema del error de AHORA (coachRules.ts): el clasificador, sin conexión, tiene que dar un
  *    único tema y con confianza alta.
  * 3. Vocabulario: qué significa cada palabra.
- * 4. Nada: se ven lo que puso y la correcta, con lo que faltaba marcado. Mejor callar que explicar mal.
+ * 4. Un hecho de la correcta que se ve (coachFacts.ts): qué dice el audio, qué va después, qué faltó.
+ * 5. Nada: se ven lo que puso y la correcta, con lo que faltaba marcado. Mejor callar que explicar mal.
  */
 import { errorInputFromRow } from './coachPatterns';
+import { factFor, isFunctionWord, spellingFact, spellingSlip } from './coachFacts';
 import { RULE_MAX, ruleFor } from './coachRules';
 import { align, classifyError, words, type ErrorTag } from './errorPatterns';
 import type { Exercise, UserAnswer } from './exercises';
 import { HAN } from './languages';
 
-export type WhyType = 'lesson' | 'topic' | 'vocab' | 'mark';
+export type WhyType = 'lesson' | 'topic' | 'vocab' | 'fact' | 'mark';
 
 export interface Why {
   type: WhyType;
@@ -151,7 +153,9 @@ function vocabulary(
   const tag = found?.tag;
   if (!tag || !/^(confusion|sound_alike|vocab_meaning)$/.test(tag.pattern)) return null;
   const [a, b] = [gloss.meaningOf(tag.given), gloss.meaningOf(tag.expected)];
-  if (!a || !b || parts(a).some((m) => parts(b).includes(m))) return null;
+  if (!b || (a && parts(a).some((m) => parts(b).includes(m)))) return null;
+  // Sin saber qué es la otra, sólo la correcta; y nunca una palabra suelta como «on» o «has».
+  if (!a && isFunctionWord(tag.expected)) return null;
   if (!meantHere(b, exercise) || plain(b) === plain(tag.expected)) return null;
   if (
     course.target === 'en' &&
@@ -159,7 +163,7 @@ function vocabulary(
   ) {
     return null;
   }
-  return joined(is(tag.expected, b), plain(a) === plain(tag.given) ? null : is(tag.given, a));
+  return joined(is(tag.expected, b), !a || plain(a) === plain(tag.given) ? null : is(tag.given, a));
 }
 
 /** Lo que respondió, en texto. */
@@ -173,6 +177,8 @@ export function whyWrong(input: {
   fromLesson: boolean;
   course: { target: string; source: string };
   gloss: Gloss;
+  /** ¿Esa palabra existe en el curso o en su idioma? undefined: todavía no se sabe, y entonces se calla. */
+  isWord?: (word: string) => boolean | undefined;
 }): Why {
   const { exercise, answer, course, gloss } = input;
   // Leer un texto se explica siempre con su evidencia, como en las lecciones.
@@ -190,19 +196,22 @@ export function whyWrong(input: {
     accepted_answers: exercise.acceptedAnswers,
     response: answer,
   } as Parameters<typeof errorInputFromRow>[0]);
-  const found = row ? classifyError(row) : null;
-  const only = found && !found.ignored && found.tags.length === 1 ? found.tags[0]! : null;
-  if (found && only) {
-    const text =
-      only.confidence === 'high'
-        ? ruleFor(`${course.target}<${course.source}`, {
-            tag: only,
-            given: words(found.givenText, course.target),
-            expected: words(found.expectedText, course.target),
-          })
-        : null;
-    if (text) return { type: 'topic', text, pattern: only.pattern };
+  // Lo que puede estar bien no se explica.
+  if (row && classifyError(row).ignored === 'possibly_valid') return { type: 'mark', text: null };
+  // Se explica la correcta que ve en pantalla, no otra aceptada más parecida a la suya.
+  const found = row ? classifyError({ ...row, accepted: [] }) : null;
+  const tags = found && !found.ignored ? found.tags : [];
+  // Con varios errores a la vez, de a uno: el primero que tenga una regla segura.
+  for (const tag of tags) {
+    if (tag.confidence !== 'high') continue;
+    const text = ruleFor(`${course.target}<${course.source}`, {
+      tag,
+      given: words(found!.givenText, course.target),
+      expected: words(found!.expectedText, course.target),
+    });
+    if (text) return { type: 'topic', text, pattern: tag.pattern };
   }
+  const only = tags.length === 1 ? tags[0]! : null;
   const text = vocabulary(
     exercise,
     answerText(answer),
@@ -212,7 +221,21 @@ export function whyWrong(input: {
     course,
     gloss,
   );
-  return text ? { type: 'vocab', text } : { type: 'mark', text: null };
+  if (text) return { type: 'vocab', text };
+
+  const slip = spellingSlip(input);
+  const fact =
+    factFor({
+      ...input,
+      meaningHere: (word) => {
+        const m = gloss.meaningOf(word);
+        return m && plain(m) !== plain(word) && meantHere(m, exercise) ? m : null;
+      },
+    }) ??
+    (slip && input.isWord?.(slip.given) === false
+      ? spellingFact(slip.expected, course.source)
+      : null);
+  return fact ? { type: 'fact', text: fact } : { type: 'mark', text: null };
 }
 
 // ---------------------------------------------------------------------------------------------

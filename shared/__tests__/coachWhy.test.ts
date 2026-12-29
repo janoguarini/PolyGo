@@ -190,12 +190,10 @@ describe('el orden de las explicaciones', () => {
   });
 
   it('si no hay nada seguro, no explica', () => {
-    expect(why('en<es', 'She is my best friend ~ She is my friend best')).toEqual({
+    expect(why('en<es', 'I ___ coffee. | like | am')).toEqual({
       type: 'mark',
       text: null,
     });
-    // Dos errores a la vez: no se sabe cuál contar.
-    expect(why('en<es', 'She plays with an apple. → She play with a apple.').type).toBe('mark');
     // Un curso sin kit: vocabulario o la marca.
     expect(why('de<es', 'Ich ___ müde. | bin | ist').type).toBe('mark');
   });
@@ -211,6 +209,129 @@ describe('el orden de las explicaciones', () => {
 
   it('busca en el curso las opciones y las palabras de la respuesta', () => {
     expect(glossTerms([kitchen])).toEqual(['cocina', 'pollo', 'sí', 'kitchen']);
+  });
+});
+
+describe('un hecho de la correcta que se ve', () => {
+  const say = (
+    short: string,
+    {
+      course = 'en<es',
+      translation = '',
+      listen = false,
+      accepted = [] as string[],
+      known = false,
+      g = NO_GLOSS,
+    } = {},
+  ) => {
+    const { exercise, answer } = read(short);
+    const [target, source] = course.split('<') as [string, string];
+    const p = listen
+      ? { type: 'listen_choice', audioText: exercise.answer, options: [] }
+      : { ...exercise.payload, translation, source: translation };
+    return whyWrong({
+      exercise: { ...exercise, type: p.type, payload: p, acceptedAnswers: accepted } as Exercise,
+      answer: listen ? { kind: 'option', value: answerText(answer) } : answer,
+      fromLesson: false,
+      course: { target, source },
+      gloss: g,
+      isWord: () => known,
+    });
+  };
+  const fact = (text: string) => ({ type: 'fact', text });
+
+  it('varios errores a la vez: el primero que tenga una regla segura', () => {
+    const two = say('She was happy yesterday morning → She were happy yesterday mornin');
+    expect(two).toEqual(expect.objectContaining({ type: 'topic', pattern: 'en.was_were' }));
+    expect(say('We play here every day → We pley hare every day').type).toBe('mark');
+  });
+
+  it('dos errores con regla: se dice uno solo', () => {
+    const { type, text } = say('She plays with an apple. → She play with a apple.');
+    expect(type).toBe('topic');
+    expect(text).toMatch(/^(Con «she» va «plays»|Antes de un sonido de vocal)/);
+  });
+
+  it('escuchar: dice una, no la otra; con dos diferencias no', () => {
+    expect(say('They were here → They are here', { listen: true })).toEqual(
+      fact('Dice «were», no «are».'),
+    );
+    expect(say('They were here → We are here', { listen: true }).type).toBe('mark');
+  });
+
+  it('otro orden: qué va después', () => {
+    expect(say('She was a good friend ~ She was good a friend')).toEqual(
+      fact('En esta frase, después de «was» va «a».'),
+    );
+    expect(say('are you at home now ~ you are at home now')).toEqual(
+      fact('En esta frase va primero «are you».'),
+    );
+    // La palabra de antes está dos veces, u otra respuesta aceptada va de otra manera.
+    expect(say('the cat and the dog run ~ the cat and the run dog').type).toBe('mark');
+    expect(
+      say('She often is very late ~ late often She very is', {
+        accepted: ['late is She often very'],
+      }).type,
+    ).toBe('mark');
+  });
+
+  it('chino: las palabras enteras, como en las fichas', () => {
+    expect(say('我 去 学校 看书 ~ 我 学校 去 看书', { course: 'zh<es' }).text).toBe(
+      'En esta frase, después de «我» va «去».',
+    );
+  });
+
+  it('te faltó, con su significado sólo si está en la frase', () => {
+    const g = buildGloss([
+      { text: 'please', translation: 'por favor', accepted: [] },
+      { text: 'on', translation: 'en', accepted: [] },
+    ]);
+    const t = { translation: 'Un café, por favor', g };
+    expect(say('A coffee please → A coffee', t)).toEqual(
+      fact('Te faltó «please»: es «por favor».'),
+    );
+    expect(say('A coffee please → A coffee', { g })).toEqual(fact('Te faltó «please».'));
+    expect(
+      say('It is on the table → It is the table', { translation: 'Está en la mesa', g }),
+    ).toEqual(fact('Te faltó «on».'));
+    // Otra aceptada no la lleva, y una palabra de más no se nombra.
+    expect(say('A coffee please → A coffe', { ...t, accepted: ['A coffee'] }).type).toBe('mark');
+    expect(say('eu sou brasileiro → eu sou de brasileiro', { course: 'pt<es' }).text).toBeNull();
+  });
+
+  it('se escribe: una letra, y sólo si lo que puso no existe', () => {
+    expect(say('goodbye → goodbie')).toEqual(fact('Se escribe «goodbye».'));
+    expect(say('goodbye → goodbie', { known: true }).type).toBe('mark');
+    expect(say('car → cer').type).toBe('mark');
+    expect(say('walks → walk').type).not.toBe('fact');
+  });
+
+  it('sin saber qué es la otra palabra, sólo la correcta, y nunca «on»', () => {
+    const g = buildGloss([
+      { text: 'house', translation: 'casa', accepted: [] },
+      { text: 'on', translation: 'en', accepted: [] },
+    ]);
+    const { exercise, answer } = read('My ___ is big. | house | horse');
+    const ask = (translation: string, e = exercise, a = answer) =>
+      whyWrong({
+        exercise: { ...e, payload: { ...e.payload, translation } } as Exercise,
+        answer: a,
+        fromLesson: false,
+        course: { target: 'en', source: 'es' },
+        gloss: g,
+      });
+    expect(ask('Mi casa es grande.')).toEqual({ type: 'vocab', text: '«house» es «casa».' });
+    expect(ask('Mi hogar es grande.').type).toBe('mark');
+    const on = read('It is ___ the table. | on | by');
+    expect(ask('Está en la mesa.', on.exercise, on.answer).type).toBe('mark');
+  });
+
+  it.each(['es', 'en', 'pt', 'it', 'fr'])('entra en una línea en %s', (source) => {
+    const target = source === 'en' ? 'fr' : 'en';
+    const course = `${target}<${source}`;
+    expect(say('They were here → They are here', { course, listen: true }).type).toBe('fact');
+    expect(say('breakfast → brekfast', { course }).type).toBe('fact');
+    expect(say('A coffee please → A coffee', { course }).type).toBe('fact');
   });
 });
 

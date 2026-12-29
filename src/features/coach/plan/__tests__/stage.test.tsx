@@ -23,6 +23,7 @@ jest.mock('@/lib/sounds', () => ({ playSound: jest.fn(), playCorrectRising: jest
 jest.mock('@/features/learning/speech', () => ({ speak: jest.fn(), stopSpeaking: jest.fn() }));
 jest.mock('../useGloss', () => ({
   useGloss: () => jest.requireActual('@shared/coachWhy').NO_GLOSS,
+  useIsWord: () => ({ known: undefined, settled: true }),
 }));
 jest.mock('../rivals', () => ({ useRivalAvatars: () => ({}) }));
 

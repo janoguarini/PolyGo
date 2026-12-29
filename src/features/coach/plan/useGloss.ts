@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import type { PlanSession } from '@shared/coachPlanService';
 import { buildGloss, glossTerms, NO_GLOSS, type Gloss, type GlossRow } from '@shared/coachWhy';
@@ -39,4 +39,51 @@ export function useGloss(session: PlanSession | null): Gloss {
     retry: 1,
   });
   return useMemo(() => (data ? buildGloss(data) : NO_GLOSS), [data]);
+}
+
+/** Cuánto espera el motivo a que el curso conteste; después se dice lo que haya. */
+const KNOWN_WAIT_MS = 1500;
+
+/** ¿Está en el curso, o es de su idioma? Mira las palabras, lo que significan y sus ejemplos. */
+async function fetchIsWord(target: string, word: string): Promise<boolean> {
+  const inside = ['translation_es', 'example_en', 'example_es'].map((c) => `${c}.ilike.*${word}*`);
+  const { data, error } = await requireSupabase()
+    .from('words')
+    .select('text, translation_es, example_en, example_es')
+    .eq('language_code', target)
+    .or([`text.ilike.*${word}*`, ...inside].join(','))
+    .limit(200);
+  if (error) throw error;
+  const whole = new RegExp(`(^|[^\\p{L}])${word}([^\\p{L}]|$)`, 'iu');
+  // Con el tope lleno puede haber quedado afuera: se toma por palabra.
+  return (
+    data.length === 200 ||
+    data.some((w) =>
+      [w.text, w.translation_es, w.example_en, w.example_es].some((x) => x && whole.test(x)),
+    )
+  );
+}
+
+/**
+ * Para decir «se escribe…» hace falta saber que lo que puso no es una palabra. `known`: undefined mientras no se
+ * sabe o sin conexión. `settled`: ya no hay nada que esperar.
+ */
+export function useIsWord(
+  target: string,
+  word: string | null,
+): { known: boolean | undefined; settled: boolean } {
+  const { data, isError } = useQuery({
+    queryKey: ['coach', 'is-word', target, word],
+    queryFn: () => fetchIsWord(target, word!),
+    enabled: word !== null,
+    staleTime: Infinity,
+    retry: 0,
+  });
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    if (word === null) return;
+    const timer = setTimeout(() => setLate(true), KNOWN_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, [word]);
+  return { known: data, settled: word === null || data !== undefined || isError || late };
 }
