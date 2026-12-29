@@ -276,7 +276,9 @@ test('los tres estados: Por entrenar → Te salió → Superado → si falla de 
   const user = await learner();
   await grantPlus(user);
   await many(user);
-  const one = await start(user);
+  // Con ids fijos: el azar de cada sesión sale de su id, y con otro el día 2 puede superar más de una.
+  const [id1, id2] = [1, 2].map((k) => `00000000-0000-4000-8000-00000000030${k}`);
+  const one = await start(user, { id: id1 });
   const first = await finish(user, one);
   const mine = Object.values(one.items).filter((i) => i.origin === 'ranked').length;
   assert.equal(first.counts.got_it, mine);
@@ -284,7 +286,7 @@ test('los tres estados: Por entrenar → Te salió → Superado → si falla de 
   assert.equal(first.counts.mastered, 0);
   assert.deepEqual(first.mastered, []);
   await nextDay(user);
-  const two = await start(user);
+  const two = await start(user, { id: id2 });
   // Empieza por lo de antes.
   const [r1] = two.exercises;
   assert.equal(two.items[r1.id].review, true);
@@ -307,6 +309,27 @@ test('los tres estados: Por entrenar → Te salió → Superado → si falla de 
     [user, 'en', 'es', two.items[r1.id].key],
   );
   assert.equal(state.state, 0);
+});
+
+test('un tema con 80 % o más bien sigue avanzando aunque una frase del Coach quede por entrenar', async () => {
+  const user = await learner();
+  await grantPlus(user);
+  await many(user);
+  const s = await start(user);
+  const key = s.topicKey;
+  const of = s.exercises.filter((e) => s.topicOf[e.id] === key);
+  const one = of.find((e) => s.items[e.id].origin === 'coach');
+  assert.ok(of.length >= 5 && one, `${of.length} del tema`);
+  await finish(user, s, (e) => e.id !== one.id);
+  const view = await home(user);
+  assert.equal(view.plan.days[0].state, 1);
+  assert.ok(view.counts.to_train > 0);
+  // Y la semana sigue contando sólo lo que falló en lecciones y Ranked.
+  const { state } = await h.one(
+    'select state from public.coach_topic_states($1, $2, $3) where topic_key = $4',
+    [user, 'en', 'es', key],
+  );
+  assert.equal(state, 1);
 });
 
 test('un error no se cuenta dos veces: misma palabra en lección y Ranked, o el mismo ítem en dos partidas', async () => {

@@ -1,5 +1,5 @@
 import { answerText, buildGloss, glossTerms, markDiff, NO_GLOSS, whyWrong } from '../coachWhy';
-import { COACH_RULES, EN_COLORS, RULE_MAX } from '../coachRules';
+import { asWritten, COACH_RULES, EN_COLORS, RULE_MAX } from '../coachRules';
 import type { Exercise, UserAnswer } from '../exercises';
 import { RULE_CASES } from './fixtures/coachRuleCases';
 
@@ -364,9 +364,15 @@ describe('los tonos del chino', () => {
     ['chá → chā', 'El tono de «chá» sube.'],
     ['nǐ hǎo → nǐ háo', 'El tono de «hǎo» baja y sube.'],
     ['shì → shǐ', 'El tono de «shì» cae.'],
+    // Un tercer tono delante de otro suena subiendo: de ése no se habla.
+    ['nǐ hǎo → ni hao', 'El tono de «hǎo» baja y sube.'],
+    ['nǐ hǎo → ní hǎo', null],
+    ['hěn hǎo → hen hǎo', null],
+    ['hěn hǎo → hen háo', 'El tono de «hǎo» baja y sube.'],
+    ['nǐ máng → ní máng', 'El tono de «nǐ» baja y sube.'],
   ])('%s', (short, text) => {
     // Eligiendo: al escribir, el corrector ya da por buenos algunos tonos.
-    const [answer, value] = short.split(' → ') as [string, string];
+    const [answer, value] = (short as string).split(' → ') as [string, string];
     const e = {
       ...base,
       type: 'listen_choice',
@@ -385,5 +391,34 @@ describe('los tonos del chino', () => {
   });
   it('el neutro no se explica', () => {
     expect(why('zh<es', 'ma → mā').text).toBeNull();
+  });
+});
+
+describe('la regla muestra la frase como se ve', () => {
+  const Q = { es: ['«', '»'], pt: ['“', '”'], it: ['«', '»'], fr: ['« ', ' »'] } as const;
+  const cases = (['es', 'pt', 'it', 'fr'] as const).flatMap((s) =>
+    (
+      [
+        ["He ___ at school. | wasn't | weren't", "he wasn't"],
+        ["They ___ at school. | weren't | wasn't", "they weren't"],
+        ["She ___ at home. | isn't | aren't", "she isn't"],
+        ["We ___ ready. | aren't | isn't", "we aren't"],
+        ["He ___ like tea. | doesn't | don't", "he doesn't"],
+        ['He is ___ English teacher. | an | a', 'an English'],
+        ['He ___ at school. | was | were', 'he was'],
+      ] as const
+    ).map(([short, shows]) => [s, short, `${Q[s][0]}${shows}${Q[s][1]}`] as const),
+  );
+  it.each(cases)('%s: %s', (source, short, shows) => {
+    const { type, text } = why(`en<${source}`, short);
+    expect(type).toBe('topic');
+    expect(text).toContain(shows);
+    expect([...text!].length).toBeLessThanOrEqual(RULE_MAX);
+  });
+
+  it('los nombres propios conservan su mayúscula, y el comienzo de la frase no la presta', () => {
+    expect(asWritten('«soy de españa»', 'Yo soy de España.')).toBe('«soy de España»');
+    expect(asWritten('Con «they» va «were»', 'They were in Paris.')).toBe('Con «they» va «were»');
+    expect(asWritten('polish «polish»', 'I polish my Polish shoes.')).toBe('polish «polish»');
   });
 });

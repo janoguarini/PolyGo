@@ -4,8 +4,10 @@ import { AppState } from 'react-native';
 import type { SessionItem } from '@shared/coachPlan';
 import type { Exercise } from '@shared/exercises';
 
+import { __setInterfaceLanguageForTests } from '@/i18n';
+
 import { trackCoach } from '../events';
-import { Round } from '../Round';
+import { Round, RoundEnd } from '../Round';
 import { createRoundGame, roundChallenges, ROUND_RULES, type RoundMaterial } from '../roundGame';
 import { roundPairs } from '../roundPairs';
 
@@ -229,5 +231,28 @@ describe('la ronda', () => {
     const game = createRoundGame(material, { pictures: true, audio: true });
     expect(game.answer({ kind: 'swipe', accept: true }, ROUND_RULES.durationMs)).toBeNull();
     expect(game.score()).toEqual({ points: 0, hits: 0, best: 0 });
+  });
+});
+
+describe('1234 puntos en los 5 idiomas: el número, y la palabra sola', () => {
+  afterEach(() => __setInterfaceLanguageForTests('es'));
+  it.each([
+    ['es', 'puntos'],
+    ['en', 'points'],
+    ['pt-BR', 'pontos'],
+    ['it', 'punti'],
+    ['fr', 'points'],
+  ] as const)('%s', async (lang, word) => {
+    __setInterfaceLanguageForTests(lang);
+    await render(
+      <RoundEnd
+        score={{ points: 1234, hits: 9, best: 4 }}
+        owner="ana.en.es"
+        onAgain={() => {}}
+        onDone={() => {}}
+      />,
+    );
+    expect(screen.getByText(word)).toBeTruthy();
+    expect(screen.getByLabelText(new RegExp(`^1\\D?234 ${word}$`))).toBeTruthy();
   });
 });

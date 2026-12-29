@@ -28,6 +28,7 @@ import { useScreenReader } from '@/lib/useScreenReader';
 import { BeforeNow } from './BeforeNow';
 import { usePlanCopy, type PlanCopy } from './copy';
 import { useSeen } from './events';
+import { fromCoach } from './origin';
 import { Piles } from './Piles';
 import { PlusOffer } from './PlusOffer';
 import { daysBetween, type DayPhrase, type DayResult } from './result';
@@ -38,7 +39,7 @@ import { finalLine } from './voice';
 const missedLine = (t: PlanCopy, p: DayPhrase) =>
   p.item.origin === 'ranked'
     ? t.storyRanked(p.item.opponent ?? null)
-    : p.item.origin === 'coach'
+    : fromCoach(p.item)
       ? t.storyCoach
       : t.storyLesson;
 

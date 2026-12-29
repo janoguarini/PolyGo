@@ -31,6 +31,8 @@ export interface RuleCase {
   /** Las palabras de su respuesta y de la correcta, como las compara el clasificador. */
   given: readonly string[];
   expected: readonly string[];
+  /** La correcta tal como se ve en la pantalla. */
+  right: string;
   /** Dónde está en la correcta lo que iba (-1: no está, o está más de una vez). */
   at: number;
 }
@@ -57,6 +59,32 @@ function subjectAt(c: RuleCase, subjects: ReadonlySet<string>): string | null {
   if (c.at < 1 || s === undefined || !subjects.has(s)) return null;
   const before = c.expected[c.at - 2];
   return before === undefined || CLAUSE.has(before) ? s : null;
+}
+
+/** «wasn't» se compara como «was not»: acá vuelve a lo que se ve, con su negación. */
+function negated(c: RuleCase, word: string, at: number): string {
+  if (at < 0 || c.expected[at + 1] !== 'not') return word;
+  return new RegExp(`\\b${word}n['’‘]?t\\b`, 'i').test(c.right) ? `${word}n't` : `${word} not`;
+}
+
+/**
+ * Las palabras citadas, como están escritas en la frase: el clasificador compara en minúsculas («an English
+ * teacher»). La mayúscula del comienzo de una frase no cuenta: ahí no se sabe si es suya.
+ */
+export function asWritten(text: string, sentence: string): string {
+  const seen = new Map<string, string | null>();
+  for (const part of sentence.split(/[.!?¡¿…:\n]+/)) {
+    const tokens = part.match(/[\p{L}\p{M}]+/gu) ?? [];
+    tokens.forEach((w, i) => {
+      if (i === 0 && w !== 'I') return;
+      const low = w.toLowerCase();
+      // Escrita de dos formas en la misma frase: queda como estaba.
+      seen.set(low, seen.has(low) && seen.get(low) !== w ? null : w);
+    });
+  }
+  return text.replace(/[«“][^»”]*[»”]/g, (quoted) =>
+    quoted.replace(/[\p{L}\p{M}]+/gu, (w) => (w === w.toLowerCase() ? (seen.get(w) ?? w) : w)),
+  );
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -243,12 +271,13 @@ function englishRules(source: 'es' | 'pt' | 'it' | 'fr'): Record<string, Rule> {
   const t = EN_TEXT[source];
   const show = (s: string) => (s === 'i' ? 'I' : s);
   return {
-    'en.perfect_participle': ({ tag, expected, at }) => {
+    'en.perfect_participle': (c) => {
+      const { tag, expected, at } = c;
       if (!tag.given || at < 1) return null;
       let k = at - 1;
       while (k > 0 && EN_BETWEEN.has(expected[k]!)) k--;
       return /^(have|has|had)$/.test(expected[k]!)
-        ? t.participle(expected[k]!, tag.expected)
+        ? t.participle(negated(c, expected[k]!, k), tag.expected)
         : null;
     },
     'en.perfect_time': ({ tag }) => (tag.given === 'ago' ? t.finished : null),
@@ -266,15 +295,19 @@ function englishRules(source: 'es' | 'pt' | 'it' | 'fr'): Record<string, Rule> {
     },
     'en.was_were': (c) => {
       const s = subjectAt(c, EN_SUBJECTS);
-      return s && WAS[s] === c.tag.expected ? t.subjectPast(show(s), c.tag.expected) : null;
+      return s && WAS[s] === c.tag.expected
+        ? t.subjectPast(show(s), negated(c, c.tag.expected, c.at))
+        : null;
     },
     'en.be_agreement': (c) => {
       const s = subjectAt(c, EN_SUBJECTS);
-      return s && BE[s] === c.tag.expected ? t.subject(show(s), c.tag.expected) : null;
+      return s && BE[s] === c.tag.expected
+        ? t.subject(show(s), negated(c, c.tag.expected, c.at))
+        : null;
     },
     'en.third_person_s': (c) => {
       const s = subjectAt(c, set('he she it'));
-      return s ? t.thirdS(s, c.tag.expected) : null;
+      return s ? t.thirdS(s, negated(c, c.tag.expected, c.at)) : null;
     },
     'en.false_friend': ({ tag: { given: g } }) => {
       const mine = EN_NEVER[source].never.has(g) ? EN_NEVER[source].mine(g) : null;
@@ -354,7 +387,7 @@ const spanishRules: Record<string, Rule> = {
     }
     if (ES_SER.has(e) && ES_JOBS.has(next)) return `Use ser for someone’s job: “${e} ${next}”.`;
     if (ES_SER.has(e) && next === 'de' && /^(soy|eres|somos)$/.test(e)) {
-      return `Use ser for where someone is from: “${e} de ${title(expected[at + 2] ?? '')}”.`;
+      return `Use ser for where someone is from: “${e} de ${expected[at + 2] ?? ''}”.`;
     }
     return null;
   },
@@ -364,7 +397,7 @@ const spanishRules: Record<string, Rule> = {
     if (at < 0 || !noun || !pair.test(g) || !pair.test(e) || ES_NOT_NOUN.has(noun)) return null;
     // «la veo», «los conozco»: ahí no es un artículo.
     if (/^(la|los|las)$/.test(e) && !ES_BEFORE_ARTICLE.has(expected[at - 1] ?? '')) return null;
-    return `“${title(noun, false)}” is ${/^(la|las|una)$/.test(e) ? 'feminine' : 'masculine'}: “${e} ${noun}”.`;
+    return `“${noun}” is ${/^(la|las|una)$/.test(e) ? 'feminine' : 'masculine'}: “${e} ${noun}”.`;
   },
   'es.por_para': ({ tag: { expected: e }, expected, at }) => {
     if (at < 0) return null;
@@ -418,11 +451,6 @@ const spanishRules: Record<string, Rule> = {
       : null;
   },
 };
-
-/** El clasificador compara en minúsculas: «perú» vuelve a ser «Perú». */
-function title(w: string, up = true) {
-  return up ? w.charAt(0).toUpperCase() + w.slice(1) : w;
-}
 
 // ---------------------------------------------------------------------------------------------
 // Francés, italiano y portugués, desde español
@@ -763,14 +791,20 @@ const chineseRules: Record<string, Rule> = {
       ? `${expected[i]} va antes del verbo: «${expected.slice(Math.max(0, i - 1), i + 2).join('')}».`
       : null;
   },
-  'zh.tone': ({ tag: { given: g, expected: e } }) => {
-    // La primera sílaba que cambió de tono: el de esa sílaba, no un ejemplo cualquiera.
-    const [a, b] = [g, e].map((x) => x.toLowerCase().split(' ').flatMap(zhUnits)) as [
+  'zh.tone': ({ given, expected }) => {
+    const [a, b] = [given, expected].map((x) => x.flatMap((w) => zhUnits(w.toLowerCase()))) as [
       string[],
       string[],
     ];
     if (a.length !== b.length) return null;
-    const syllable = b.find((x, i) => x !== a[i] && toneless(x) === toneless(a[i]!));
+    // La primera sílaba que cambió de tono, salvo un tercer tono delante de otro: «nǐ hǎo» suena «ní hǎo», y
+    // decir que «nǐ» baja y sube no es lo que se escucha.
+    const syllable = b.find(
+      (x, i) =>
+        x !== a[i] &&
+        toneless(x) === toneless(a[i]!) &&
+        !(toneOf(x) === 3 && b[i + 1] !== undefined && toneOf(b[i + 1]!) === 3),
+    );
     const tone = syllable ? ZH_TONES[toneOf(syllable)] : null;
     return tone ? `El tono de «${syllable}» ${tone}.` : null;
   },
@@ -795,5 +829,5 @@ export const COACH_RULES: Readonly<Record<string, Readonly<Record<string, Rule>>
 export function ruleFor(course: string, c: Omit<RuleCase, 'at'>): string | null {
   const rule = COACH_RULES[course]?.[c.tag.pattern];
   const text = rule?.({ ...c, at: placeOf(c.tag.expected, c.expected) }) ?? null;
-  return text && [...text].length <= RULE_MAX ? text : null;
+  return text && [...text].length <= RULE_MAX ? asWritten(text, c.right) : null;
 }

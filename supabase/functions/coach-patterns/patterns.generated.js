@@ -10667,7 +10667,7 @@ function topicsOfItems(items) {
   const groups = /* @__PURE__ */ new Map();
   for (const item of items) {
     if (!item.topic_key || !isPattern(item.topic) || !item.visible || !item.failed_at) continue;
-    if (item.state === 2) continue;
+    if (item.state === 2 || item.by_coach) continue;
     const times = Math.max(1, item.fails);
     const g = groups.get(item.topic_key) ?? {
       key: item.topic_key,
@@ -10959,6 +10959,7 @@ function sessionBuilder(ctx, seed, max) {
         battle_id: item.battle_id,
         opponent: item.opponent,
         failed_at: item.failed_at,
+        ...item.by_coach ? { by_coach: true } : {},
         fails: item.fails,
         state: item.state,
         last_ok_on: item.last_ok_on,
@@ -11097,10 +11098,21 @@ function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
         {
           key: coachItemKey(e),
           origin: "coach",
-          ...before ? { state: before.state, last_ok_on: before.last_ok_on } : {},
+          ...before ? {
+            state: before.state,
+            last_ok_on: before.last_ok_on,
+            failed_at: before.failed_at,
+            given: before.given,
+            ...before.by_coach ? { by_coach: true } : {}
+          } : {},
           ...isFixExercise(e) ? { fix: true } : {},
           // Lo falló recién, en las 6 preguntas.
-          ...mine && example ? { given: example.givenText, expected: example.expectedText, failed_at: ctx.today } : {}
+          ...mine && example ? {
+            given: example.givenText,
+            expected: example.expectedText,
+            failed_at: ctx.today,
+            quiz: true
+          } : {}
         },
         key,
         topic

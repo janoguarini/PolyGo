@@ -97,6 +97,8 @@ export interface PlanItem {
   battle_id: string | null;
   opponent: string | null;
   failed_at: string | null;
+  /** Sólo la falló practicando con el Coach. */
+  by_coach?: boolean;
   fails: number;
   mistake_id: number | null;
   /** Una frase de Ranked: los otros órdenes que también valen. */
@@ -308,7 +310,8 @@ export function topicsOfItems(items: readonly PlanItem[]): PlanTopic[] {
   const groups = new Map<string, PlanTopic>();
   for (const item of items) {
     if (!item.topic_key || !isPattern(item.topic) || !item.visible || !item.failed_at) continue;
-    if (item.state === 2) continue;
+    // Lo que falló practicando el tema ya cuenta en cómo le va con él: no es un error más de lecciones.
+    if (item.state === 2 || item.by_coach) continue;
     const times = Math.max(1, item.fails);
     const g = groups.get(item.topic_key) ?? {
       key: item.topic_key,
@@ -513,6 +516,10 @@ export interface SessionItem {
   battle_id?: string | null;
   opponent?: string | null;
   failed_at?: string | null;
+  /** Sólo la falló practicando con el Coach. */
+  by_coach?: boolean;
+  /** La falló recién, en las 6 preguntas. */
+  quiz?: boolean;
   fails?: number;
   /** Estado antes de esta sesión y el último día que le salió. */
   state?: CoachState | null;
@@ -858,6 +865,7 @@ function sessionBuilder(ctx: PlanMaterials, seed: string, max: number) {
         battle_id: item.battle_id,
         opponent: item.opponent,
         failed_at: item.failed_at,
+        ...(item.by_coach ? { by_coach: true } : {}),
         fails: item.fails,
         state: item.state,
         last_ok_on: item.last_ok_on,
@@ -1023,11 +1031,24 @@ export function buildPlanDay(
         {
           key: coachItemKey(e),
           origin: 'coach',
-          ...(before ? { state: before.state, last_ok_on: before.last_ok_on } : {}),
+          ...(before
+            ? {
+                state: before.state,
+                last_ok_on: before.last_ok_on,
+                failed_at: before.failed_at,
+                given: before.given,
+                ...(before.by_coach ? { by_coach: true } : {}),
+              }
+            : {}),
           ...(isFixExercise(e) ? { fix: true } : {}),
           // Lo falló recién, en las 6 preguntas.
           ...(mine && example
-            ? { given: example.givenText, expected: example.expectedText, failed_at: ctx.today }
+            ? {
+                given: example.givenText,
+                expected: example.expectedText,
+                failed_at: ctx.today,
+                quiz: true,
+              }
             : {}),
         },
         key,

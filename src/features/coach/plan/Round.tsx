@@ -268,7 +268,7 @@ function Score({ value, text }: { value: number; text: string }) {
   );
 }
 
-function RoundEnd({
+export function RoundEnd({
   score,
   owner,
   onAgain,
@@ -312,7 +312,7 @@ function RoundEnd({
             {nf.format(points)}
           </Text>
           <Text variant="heading" color="textStrong" align="center">
-            {t.points(nf.format(score.points)).replace(/^\S+\s/, '')}
+            {t.pointsWord}
           </Text>
         </View>
         <Text variant="bodyStrong" color="text" align="center">

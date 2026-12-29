@@ -9,6 +9,10 @@ import { daysBetween } from './result';
 
 const clip = (s: string, max = 44) => (s.length > max ? `${s.slice(0, max - 1)}…` : s);
 
+/** La falló practicando con el Coach, no en una lección ni en una Ranked. */
+export const fromCoach = (i: Pick<SessionItem, 'origin' | 'by_coach'>) =>
+  i.origin === 'coach' || i.by_coach === true;
+
 /** De dónde salió cada ejercicio. Lo que había puesto no se dice antes de responder: da pistas. */
 export function originLabel(
   t: PlanCopy,
@@ -25,6 +29,7 @@ export function originLabel(
   if (item.new) return t.newWord;
   if (item.origin === 'ranked') return t.fromRanked(item.opponent ?? null);
   if (item.origin === 'lesson') return t.fromLesson;
+  if (item.failed_at && !item.quiz && fromCoach(item)) return t.fromCoach;
   if (item.origin === 'word') return item.failed_at ? t.fromLesson : t.fromWord;
   // «Corrige tu error»: la consigna ya la muestra.
   if (item.fix && item.given) return t.fromQuiz(clip(item.given));

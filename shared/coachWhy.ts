@@ -9,7 +9,7 @@
  */
 import { errorInputFromRow } from './coachPatterns';
 import { factFor, isFunctionWord, spellingFact, spellingSlip } from './coachFacts';
-import { RULE_MAX, ruleFor } from './coachRules';
+import { asWritten, RULE_MAX, ruleFor } from './coachRules';
 import { align, classifyError, words, type ErrorTag } from './errorPatterns';
 import type { Exercise, UserAnswer } from './exercises';
 import { HAN } from './languages';
@@ -163,7 +163,10 @@ function vocabulary(
   ) {
     return null;
   }
-  return joined(is(tag.expected, b), !a || plain(a) === plain(tag.given) ? null : is(tag.given, a));
+  return joined(
+    asWritten(is(tag.expected, b), found.expectedText),
+    !a || plain(a) === plain(tag.given) ? null : asWritten(is(tag.given, a), found.givenText),
+  );
 }
 
 /** Lo que respondió, en texto. */
@@ -208,9 +211,12 @@ export function whyWrong(input: {
       tag,
       given: words(found!.givenText, course.target),
       expected: words(found!.expectedText, course.target),
+      right: found!.expectedText,
     });
     if (text) return { type: 'topic', text, pattern: tag.pattern };
   }
+  // Un tono sin regla segura («nǐ hǎo») no se explica de otra forma: «dice «nǐ», no «ní»» tampoco es lo que suena.
+  if (tags.some((t) => t.pattern === 'zh.tone')) return { type: 'mark', text: null };
   const only = tags.length === 1 ? tags[0]! : null;
   const text = vocabulary(
     exercise,

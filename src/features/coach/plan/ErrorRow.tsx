@@ -44,7 +44,8 @@ export function ErrorRow({ error, chip = false }: { error: CoachError; chip?: bo
   const where =
     error.origin === 'ranked'
       ? t.vs(error.opponent ?? null)
-      : error.origin === 'coach'
+      : // Una palabra ya estudiada que sólo falló con el Coach no lleva fecha.
+        error.origin === 'coach' || (error.origin === 'word' && !error.failed_at)
         ? t.title
         : t.inLesson(error.lesson_title ?? null);
   // Una palabra: «house = casa». Una frase o una consigna («¿Qué muestra la imagen?»): la correcta.

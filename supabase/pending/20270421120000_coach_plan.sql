@@ -603,9 +603,15 @@ begin
                  'practiced', u.practiced, 'last_ok_on', u.last_ok_on, 
                  'last_fail_on', (u.last_fail_at at time zone v_tz)::date,
                  'topic_key', i.topic_key, 'topic', i.topic, 'exercise', i.exercise, 'kind', i.kind,
-                 'prompt', i.prompt, 'given', i.given, 'expected', i.expected, 'word_ids', i.word_ids,
+                 'prompt', i.prompt, 'expected', i.expected, 'word_ids', i.word_ids,
+                 -- Lo que puso, si esa vez la falló: de una frase del Coach se guarda la primera respuesta, bien o mal.
+                 'given', case when i.failed_at is not null or not exists (
+                   select 1 from (select r.first_try_correct as ok from public.coach_item_results r
+                                   where r.user_id = p_user and r.target_language = c.target and r.source_language = c.source
+                                     and r.item_key = i.item_key order by r.practiced_at limit 1) f where f.ok) then i.given end,
                  'lesson_id', i.lesson_id, 'lesson_title', i.lesson_title, 'battle_id', i.battle_id, 'opponent', i.opponent,
-                 'failed_at', i.failed_at, 'fails', i.fails,
+                 -- Lo que falló con el Coach no lleva fecha en coach_items (coach_topic_states la usa): la da coach_units.
+                 'failed_at', coalesce(i.failed_at, u.last_fail_at), 'by_coach', i.failed_at is null, 'fails', i.fails,
                  'accepted', case when i.kind = 'sentence' then to_jsonb(public.coach_sentence_orders(substr(i.item_key, 10))) end,
                  'mistake_id', case when i.origin = 'ranked' then (
                    select max(m.id) from public.battle_mistakes m

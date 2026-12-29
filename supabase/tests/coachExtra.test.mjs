@@ -616,3 +616,63 @@ test('ida y vuelta, con XP extra entregada: nadie la pierde', async () => {
     await db.query('rollback');
   }
 });
+
+test('lo que falla en una frase del Coach vuelve otro día, hasta que no queda ninguna', async () => {
+  const user = await learner();
+  await grantPlus(user);
+  await many(user);
+  const byCoach = (s) =>
+    s.exercises.filter((e) => s.items[e.id].origin === 'coach' || s.items[e.id].by_coach);
+  const missed = new Set();
+  for (let d = 0; d < 2; d++) {
+    if (d) await nextDay(user);
+    const s = await start(user);
+    const mine = new Set(byCoach(s).map((e) => e.id));
+    mine.forEach((id) => missed.add(s.items[id].unit ?? s.items[id].key));
+    await finish(user, s, (e) => !mine.has(e.id));
+  }
+  assert.ok(missed.size > 0);
+  // Nada nuevo guardado: con fecha, un tema con 9 de 10 bien quedaría como fallado.
+  const dated = await h.one(
+    `select count(*)::int n from public.coach_items where user_id = $1 and origin = 'coach' and failed_at is not null`,
+    [user],
+  );
+  assert.equal(dated.n, 0);
+  // Hoy no vuelven; desde mañana, sí.
+  const today = await extra(user);
+  if (today.exercises) {
+    assert.equal(
+      today.exercises.some(
+        (e) =>
+          missed.has(today.items[e.id].unit) &&
+          today.items[e.id].state === 0 &&
+          today.items[e.id].last_fail_on,
+      ),
+      false,
+    );
+    await finish(user, today);
+  }
+  const back = new Set();
+  for (let d = 0; d < 6; d++) {
+    await nextDay(user);
+    const plan = await start(user);
+    byCoach(plan).forEach((e) => back.add(plan.items[e.id].unit ?? plan.items[e.id].key));
+    await finish(user, plan);
+    for (let i = 0; i < 6; i++) {
+      const s = await extra(user);
+      if (s.phase === 'none' || s.exercises.every((e) => s.items[e.id].new)) break;
+      for (const e of byCoach(s)) {
+        const it = s.items[e.id];
+        back.add(it.unit ?? it.key);
+        if (!it.new) assert.ok(it.failed_at, 'dice cuándo la falló');
+      }
+      await finish(user, s);
+    }
+    if ((await home(user)).counts.to_train === 0) break;
+  }
+  assert.equal((await home(user)).counts.to_train, 0);
+  assert.deepEqual(
+    [...missed].filter((k) => !back.has(k)),
+    [],
+  );
+});
