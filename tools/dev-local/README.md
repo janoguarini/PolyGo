@@ -17,6 +17,8 @@ ni correos. El resto es lo mismo que producción.
 Los programas, la base y las claves locales viven fuera del repo (`POLYGO_DEV_HOME`, por defecto
 `../Polygo-dev-local`).
 
+Si un puerto está ocupado por otro programa, se cambia en `ports.json`, en esa misma carpeta: `{ "gateway": 54421 }`.
+
 ```bash
 node tools/dev-local/start.mjs          # levanta todo y la app
 node tools/dev-local/start.mjs --no-app # sólo el servidor

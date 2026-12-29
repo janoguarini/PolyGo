@@ -143,9 +143,10 @@ export const SHARED_MIRROR_PENDING = [
  * bancos de Ranked, que coachHelpers.mjs arma completo).
  */
 const chestCatalog = () =>
-  readFileSync(join(MIGRATIONS_DIR, '..', 'pending', '20270427120000_coach_chest.sql'), 'utf8').split(
-    '-- ---------- la entrega ----------',
-  )[0];
+  readFileSync(
+    join(MIGRATIONS_DIR, '..', 'pending', '20270427120000_coach_chest.sql'),
+    'utf8',
+  ).split('-- ---------- la entrega ----------')[0];
 
 export async function applySharedMirrorPending(db) {
   for (const file of SHARED_MIRROR_PENDING) {

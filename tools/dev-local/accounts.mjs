@@ -1,5 +1,7 @@
 // Cuentas de prueba del entorno local. Las borra y las vuelve a crear, con lecciones hechas de verdad.
 //   nueva@ (sin lecciones) · errores@ (muchos errores) · gastada@ (usó sus 2 gratis) · plus@ (con Plus)
+//   recorrido@ (errores y el día 1 sin empezar) · dia7@ (con Plus y seis días hechos)
+// Con nombres, sólo esas: node tools/dev-local/accounts.mjs recorrido dia7
 import { randomUUID } from 'node:crypto';
 
 import { createClient } from '@supabase/supabase-js';
@@ -229,6 +231,12 @@ async function withMistakes(a, lessons) {
   for (const [name, access, list] of BATTLES) await battle(a.id, name, list, access);
 }
 
+const plus = (id) =>
+  db.query(
+    `insert into public.user_entitlements (user_id, entitlement, source) values ($1, 'plus', 'manual')`,
+    [id],
+  );
+
 await db.query(`update public.coach_settings set mode = 'on'`);
 const make = {
   nueva: async () => {
@@ -245,18 +253,30 @@ const make = {
       await a.next();
     }
   },
+  recorrido: async () => {
+    await withMistakes(await account('recorrido', 'recorrido_dev'), 14);
+  },
+  dia7: async () => {
+    const a = await account('dia7', 'dia7_dev');
+    await plus(a.id);
+    await withMistakes(a, 14);
+    for (const n of [1, 2, 3, 4, 5, 6]) {
+      await a.day(n);
+      must(await a.api.rpc('sync_xp'));
+      await a.next();
+    }
+  },
   plus: async () => {
     const a = await account('plus', 'plus_dev');
-    await db.query(
-      `insert into public.user_entitlements (user_id, entitlement, source) values ($1, 'plus', 'manual')`,
-      [a.id],
-    );
+    await plus(a.id);
     await withMistakes(a, 14);
     await a.day(1);
     await a.next();
   },
 };
+const only = process.argv.slice(2);
 for (const [name, run] of Object.entries(make)) {
+  if (only.length && !only.includes(name)) continue;
   await run();
   console.log(`${name}@polygo.local · ${PASSWORD}`);
 }

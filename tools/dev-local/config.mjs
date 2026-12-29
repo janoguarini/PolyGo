@@ -11,7 +11,12 @@ export const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const HOME = process.env.POLYGO_DEV_HOME ?? join(REPO, '..', 'Polygo-dev-local');
 /** Conector de PostgreSQL: instalado en HOME, no es una dependencia de la app. */
 export const pg = createRequire(join(HOME, 'package.json'))('pg');
-export const PORTS = { db: 55432, rest: 54331, functions: 54341, gateway: 54321, battle: 3001 };
+/** Si otro programa usa un puerto (Docker, por ejemplo), HOME/ports.json lo cambia: { "gateway": 54421 }. */
+const portsFile = join(HOME, 'ports.json');
+export const PORTS = {
+  ...{ db: 55432, rest: 54331, functions: 54341, gateway: 54321, battle: 3001 },
+  ...(existsSync(portsFile) ? JSON.parse(readFileSync(portsFile, 'utf8')) : {}),
+};
 export const FUNCTIONS = ['learning-session', 'coach-patterns', 'plus-store'];
 export const PG_BIN = process.env.PG_BIN ?? 'C:/Program Files/PostgreSQL/17/bin';
 /** Los procesos que levantó start.mjs, para apagar sólo esos. */
