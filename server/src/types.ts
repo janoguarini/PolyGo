@@ -277,6 +277,12 @@ export interface BattleStore {
    * post-partida. Devuelve cuántos quedaron guardados. Si falla, la partida se informa igual, sin análisis.
    */
   recordMistakes(entry: MistakesEntry): Promise<number>;
+  /** Guarda lo que acertó y antes había fallado (record_battle_hits). Nadie lo espera. */
+  recordHits(entry: HitsEntry): Promise<void>;
+}
+
+export interface HitsEntry extends Omit<MistakesEntry, 'mistakes'> {
+  hits: Pick<ArcadeMistake, 'kind' | 'itemId'>[];
 }
 
 export interface MistakesEntry {

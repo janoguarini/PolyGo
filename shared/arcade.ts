@@ -8,6 +8,7 @@
  */
 
 import { verdictForText } from './answers';
+import { soundsAlike } from './homophones';
 import { BOT_CONFIG, botSkill, type BotSkill } from './bots';
 import {
   RUSH_MIN_LEVEL_ITEMS,
@@ -821,6 +822,8 @@ export interface ChallengeStreamOptions {
    * antes.
    */
   pictures?: boolean;
+  /** Idioma que se aprende: en Audio, una palabra que suena igual no puede ser opción (homophones). */
+  language?: string;
 }
 
 /**
@@ -879,6 +882,11 @@ export function createChallengeStream(
     options.closeDistractors
       ? [...candidates].sort((a, b) => closeness(word, a) - closeness(word, b))
       : candidates;
+  // Audio: suena «meet» y «carne» (meat) también sería correcta.
+  const heard = (word: RushWord) =>
+    distinctFrom(usable, [word]).filter(
+      (w) => !soundsAlike(options.language ?? '', word.text, w.text),
+    );
   const challenges: ArcadeChallenge[] = [];
   const distractorCount = rules.audioOptions - 1;
   // Ranked compartido: los cursos de los otros asientos. Vacío en una partida de un solo curso: ningún
@@ -925,13 +933,13 @@ export function createChallengeStream(
         // demasiadas, se pasa a la siguiente del mazo.
         let word = wordDeck.next();
         let distractors = unambiguousSet(
-          byCloseness(word, shuffle(distinctFrom(usable, [word]), random)),
+          byCloseness(word, shuffle(heard(word), random)),
           distractorCount,
         );
         for (let i = 0; distractors.length < distractorCount && i < usable.length; i++) {
           word = wordDeck.next();
           distractors = unambiguousSet(
-            byCloseness(word, shuffle(distinctFrom(usable, [word]), random)),
+            byCloseness(word, shuffle(heard(word), random)),
             distractorCount,
           );
         }

@@ -10,7 +10,7 @@
  * (20270219120000: lo que quedaba en italiano A2 y en los B1, que no estaban en la primera) y
  * 20270320120000 (errores del alemán desde español).
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const NEUTRAL_MIGRATION = '20270104120000_neutral_spanish_content.sql';
@@ -211,10 +211,69 @@ function applyOne<T extends Record<string, unknown>>(doc: T, patch: Patch): T {
   return out as T;
 }
 
-/** La migración de una carga histórica con su documento corregido (misma serialización). */
-export function withNeutralSpanish(sql: string): string {
+/** 20270423120000: otros órdenes correctos de «ordenar palabras» (scripts/build-order-variants-sql.ts). */
+export const ORDER_VARIANTS_MIGRATION = '20270423120000_order_variants.sql';
+
+interface OrderFix {
+  hashes: Map<string, string>;
+  accepted: Map<string, string[]>;
+}
+let orderFix: OrderFix | undefined;
+function orderVariantsFix(): OrderFix {
+  if (orderFix) return orderFix;
+  const at = (dir: string) => join(__dirname, '..', 'supabase', dir, ORDER_VARIANTS_MIGRATION);
+  const sql = readFileSync(existsSync(at('migrations')) ? at('migrations') : at('pending'), 'utf8');
+  const { sets } = JSON.parse(/\$data\$([\s\S]*?)\$data\$/.exec(sql)![1]!) as { sets: string[][] };
+  orderFix = { hashes: new Map(), accepted: new Map() };
+  for (const line of /\$items\$([\s\S]*?)\$items\$/.exec(sql)![1]!.split('\n')) {
+    const [item, before, after, set] = line.split(' ') as [string, string, string, string];
+    orderFix.hashes.set(before, after);
+    orderFix.accepted.set(item, sets[Number(set)]!);
+  }
+  return orderFix;
+}
+
+/** Lo mismo que hace la migración, sobre el documento de una carga: respuestas y huellas nuevas. */
+export function applyOrderVariants(doc: Record<string, unknown>): Record<string, unknown> {
+  const { hashes, accepted } = orderVariantsFix();
+  const catalog = doc.catalog as Record<string, { item_id: string; exercise_id?: string }[]>;
+  if (!catalog) return doc;
+  const itemOf = new Map((catalog.placements ?? []).map((p) => [p.exercise_id, p.item_id]));
+  const answers = <T extends object>(row: T, item: string | undefined): T => {
+    const more = item === undefined ? undefined : accepted.get(item);
+    return more ? { ...row, accepted_answers: more } : row;
+  };
+  const out = {
+    ...doc,
+    ...(Array.isArray(doc.exercises)
+      ? { exercises: (doc.exercises as Row[]).map((e) => answers(e, itemOf.get(e.id))) }
+      : {}),
+    catalog: {
+      ...catalog,
+      ...(Array.isArray(catalog.versions)
+        ? { versions: catalog.versions.map((v) => answers(v, v.item_id)) }
+        : {}),
+    },
+  };
+  return JSON.parse(
+    JSON.stringify(out).replace(/v1:[0-9a-f]{64}/g, (h) => hashes.get(h) ?? h),
+  ) as Record<string, unknown>;
+}
+
+function patched(sql: string, fix: (doc: Record<string, unknown>) => unknown): string {
   const m = PAYLOAD.exec(sql);
   if (!m) return sql;
-  const patched = JSON.stringify(applyNeutralPatch(JSON.parse(m[1]!) as Record<string, unknown>));
-  return sql.slice(0, m.index) + `$content$${patched}$content$` + sql.slice(m.index + m[0].length);
+  const doc = JSON.stringify(fix(JSON.parse(m[1]!) as Record<string, unknown>));
+  return sql.slice(0, m.index) + `$content$${doc}$content$` + sql.slice(m.index + m[0].length);
 }
+
+/** La migración de una carga histórica con su documento corregido (misma serialización). */
+export const withNeutralSpanish = (sql: string): string =>
+  patched(sql, (doc) => applyNeutralPatch(doc));
+
+/**
+ * Además, con los otros órdenes correctos (20270423120000): lo que el generador escribe hoy. Para volver a
+ * cargar una base que todavía no tiene esa migración va withNeutralSpanish.
+ */
+export const asCurrentContent = (sql: string): string =>
+  patched(sql, (doc) => applyOrderVariants(applyNeutralPatch(doc)));

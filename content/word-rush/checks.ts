@@ -5,6 +5,7 @@ import { TIERS } from '../../shared/ranking';
 import { wordLevel } from '../../shared/wordRush';
 import { isTaughtToken, taughtFormsBefore } from '../a2-expansion-checks';
 import { tokensOf } from '../builders';
+import { withOrderVariants } from '../order-variants';
 import { tokensOfText } from '../comprehension';
 import { ES_COURSE } from '../es-course';
 import { esLemmas, esTaughtFormsBefore, esTokens } from '../es-checks';
@@ -259,7 +260,12 @@ export function bankProblems(language: WordRushLanguage): string[] {
     variantIds.add(v.exercise);
     if (!v.reason.trim()) problems.push(`${where}: falta el motivo`);
     if (v.accepted.length === 0) problems.push(`${where}: sin variantes`);
-    const seen = new Set([original.answer, ...original.acceptedAnswers].map(norm));
+    // Las que también se aceptan en lecciones (content/order-variants.ts) ya vienen con la frase: la tabla
+    // de Word Rush las conserva para el servidor de partidas anterior.
+    const shared = new Set(withOrderVariants(language, original.answer).map(norm));
+    const seen = new Set(
+      [original.answer, ...original.acceptedAnswers].map(norm).filter((a) => !shared.has(a)),
+    );
     for (const a of v.accepted) {
       if (!ENDS.test(a)) problems.push(`${where}: «${a}» sin puntuación final`);
       if (!sameTokens(tokensOf(a), original.tokens))

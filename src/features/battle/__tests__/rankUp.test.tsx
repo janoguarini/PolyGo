@@ -10,6 +10,8 @@ import { rankFrameAlreadyUnlocked } from '../components/RankFrameUnlock';
 import { rankUpKind } from '../components/RankUpCelebration';
 import { resultFoxSize } from '../components/ResultHero';
 
+// La tarjeta del Coach pide sus datos: se prueba aparte (hitCard.test.tsx).
+jest.mock('@/features/coach/plan/HitCard', () => ({ HitCard: () => null }));
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
 jest.mock('expo-haptics', () => ({
   impactAsync: jest.fn(),

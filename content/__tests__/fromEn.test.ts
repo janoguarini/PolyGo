@@ -17,6 +17,7 @@ import { ZH_FROM_EN_WRITING_TASKS } from '../from-en/generated/writing-zh';
 import { contentLanguage, type FromEnTarget } from '../from-en/namespaces';
 import { targetSource } from '../from-en/sources';
 import { fromEnSql } from '../../scripts/build-from-en-sql';
+import { asCurrentContent } from '../../scripts/neutral-patch';
 
 /**
  * Cursos para angloparlantes (docs/FROM_EN.md): el idioma de siempre con el apoyo en inglés.
@@ -136,7 +137,9 @@ describe.each(CASES)(
     });
 
     it('la carga es la salida exacta del generador y no publica nada', () => {
-      const migration = readFileSync(join(__dirname, '../../supabase/migrations', file), 'utf8');
+      const migration = asCurrentContent(
+        readFileSync(join(__dirname, '../../supabase/migrations', file), 'utf8'),
+      );
       const { sql } = fromEnSql(target);
       expect(sql === migration).toBe(true);
       expect(sql).not.toMatch(/is_published\s*=\s*true|set is_published/i);

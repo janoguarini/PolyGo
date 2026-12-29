@@ -342,7 +342,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Nos vemos el mes que viene."
               },
               "answer": "We will see you next month.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Next month we will see you."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -436,7 +438,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Practico piano todos los días."
               },
               "answer": "I practice the piano every day.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Every day I practice the piano."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -664,7 +668,11 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Rechazó la oferta por los horarios."
               },
               "answer": "She turned down the offer because of the hours.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "She turned the offer down because of the hours.",
+                "Because of the hours she turned down the offer.",
+                "Because of the hours she turned the offer down."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -1062,7 +1070,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "El mar es lindo en verano."
               },
               "answer": "La mer est belle en été.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "En été la mer est belle.",
+                "La mer en été est belle."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -1128,7 +1139,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Normalmente jugábamos en el jardín."
               },
               "answer": "D'habitude on jouait dans le jardin.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "On jouait dans le jardin d'habitude.",
+                "On jouait d'habitude dans le jardin."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -1210,7 +1224,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Me llevo dos para mi hermano."
               },
               "answer": "J'en prends deux pour mon frère.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Pour mon frère j'en prends deux."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -1319,7 +1335,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Sigo pintando los domingos."
               },
               "answer": "Je continue à peindre le dimanche.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Le dimanche je continue à peindre."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -1713,7 +1731,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "El 1 de mayo es feriado."
               },
               "answer": "Il primo maggio è festa.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "È festa il primo maggio."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -1780,7 +1800,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "De chico jugaba siempre en la plaza."
               },
               "answer": "Da bambino giocavo sempre in piazza.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Giocavo sempre in piazza da bambino."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -1858,7 +1880,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Toma mucha agua y descansa."
               },
               "answer": "Bevi molta acqua e riposati.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Riposati e bevi molta acqua."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -1966,7 +1990,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "En el gimnasio me aburro demasiado."
               },
               "answer": "In palestra mi annoio troppo.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Mi annoio troppo in palestra."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -2370,7 +2396,13 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "En diciembre hace mucho calor en Brasil."
               },
               "answer": "Em dezembro faz muito calor no Brasil.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Faz muito calor no Brasil em dezembro.",
+                "No Brasil faz muito calor em dezembro.",
+                "Em dezembro no Brasil faz muito calor.",
+                "No Brasil em dezembro faz muito calor.",
+                "Faz muito calor em dezembro no Brasil."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -2517,7 +2549,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Ya pedí cita para mañana."
               },
               "answer": "Já marquei uma consulta para amanhã.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Já marquei para amanhã uma consulta.",
+                "Para amanhã já marquei uma consulta."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -2626,7 +2661,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Mi pasatiempo favorito es dibujar."
               },
               "answer": "O meu passatempo favorito é desenhar.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Desenhar é o meu passatempo favorito."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -3094,7 +3131,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Por la noche te llamo."
               },
               "answer": "我晚上给你打电话。",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "晚上我给你打电话。"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -3978,7 +4017,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "My leg hurts and I have a fever."
               },
               "answer": "Me duele la pierna y tengo fiebre.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Tengo fiebre y me duele la pierna."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -4092,7 +4133,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "My favorite hobby is running in the park."
               },
               "answer": "Mi pasatiempo favorito es correr en el parque.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Correr en el parque es mi pasatiempo favorito."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -4205,7 +4248,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "I’ll send it to you in a message tonight."
               },
               "answer": "Te lo mando por mensaje esta noche.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Esta noche te lo mando por mensaje.",
+                "Te lo mando esta noche por mensaje."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -4564,7 +4610,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "As crianças estão rindo no jardim."
               },
               "answer": "The children are laughing in the garden.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "In the garden the children are laughing."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -4742,7 +4790,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Pratico piano todos os dias."
               },
               "answer": "I practice the piano every day.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Every day I practice the piano."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -4970,7 +5020,11 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Ela recusou a oferta por causa dos horários."
               },
               "answer": "She turned down the offer because of the hours.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "She turned the offer down because of the hours.",
+                "Because of the hours she turned down the offer.",
+                "Because of the hours she turned the offer down."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -5439,7 +5493,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "I bambini stanno ridendo in giardino."
               },
               "answer": "The children are laughing in the garden.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "In the garden the children are laughing."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -5617,7 +5673,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Mi esercito al pianoforte tutti i giorni."
               },
               "answer": "I practice the piano every day.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Every day I practice the piano."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -5845,7 +5903,11 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Ha rifiutato l’offerta per via degli orari."
               },
               "answer": "She turned down the offer because of the hours.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "She turned the offer down because of the hours.",
+                "Because of the hours she turned down the offer.",
+                "Because of the hours she turned the offer down."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -6314,7 +6376,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Les enfants sont en train de rire dans le jardin."
               },
               "answer": "The children are laughing in the garden.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "In the garden the children are laughing."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -6492,7 +6556,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Je fais du piano tous les jours."
               },
               "answer": "I practice the piano every day.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Every day I practice the piano."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -6720,7 +6786,11 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Elle a refusé l’offre à cause des horaires."
               },
               "answer": "She turned down the offer because of the hours.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "She turned the offer down because of the hours.",
+                "Because of the hours she turned down the offer.",
+                "Because of the hours she turned the offer down."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -7117,7 +7187,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "En otoño suele estar nublado."
               },
               "answer": "Im Herbst ist es oft bewölkt.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Es ist im Herbst oft bewölkt.",
+                "Oft ist es im Herbst bewölkt."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -7183,7 +7256,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "En ese entonces éramos muy felices."
               },
               "answer": "Damals waren wir sehr glücklich.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Wir waren damals sehr glücklich."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -7374,7 +7449,11 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "El sábado hacemos senderismo juntos hasta el lago."
               },
               "answer": "Wir wandern am Samstag gemeinsam zum See.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Am Samstag wandern wir gemeinsam zum See.",
+                "Wir wandern gemeinsam am Samstag zum See.",
+                "Gemeinsam wandern wir am Samstag zum See."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -7488,7 +7567,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "No dependo de mi celular."
               },
               "answer": "Ich bin nicht von meinem Handy abhängig.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Von meinem Handy bin ich nicht abhängig."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -7775,7 +7856,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "¿Cómo llego hasta la estación?"
               },
               "answer": "えき まで どうやって 行きます か",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "どうやって えき まで 行きます か"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -7840,7 +7923,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Fui dos veces al templo."
               },
               "answer": "おてら に 2かい 行きました",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "2かい おてら に 行きました"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -7919,7 +8004,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Dos postres, por favor."
               },
               "answer": "デザート を ふたつ おねがいします",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "ふたつ デザート を おねがいします"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -8031,7 +8118,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Poco a poco llegué a poder hablar japonés."
               },
               "answer": "すこしずつ 日本語 が はなせる よう に なりました",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "日本語 が すこしずつ はなせる よう に なりました"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -8430,7 +8519,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "The sea is beautiful in summer."
               },
               "answer": "La mer est belle en été.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "En été la mer est belle.",
+                "La mer en été est belle."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -8496,7 +8588,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "We usually played in the garden."
               },
               "answer": "D'habitude on jouait dans le jardin.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "On jouait dans le jardin d'habitude.",
+                "On jouait d'habitude dans le jardin."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -8578,7 +8673,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "I'll take two for my brother."
               },
               "answer": "J'en prends deux pour mon frère.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Pour mon frère j'en prends deux."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -8687,7 +8784,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "I still paint on Sundays."
               },
               "answer": "Je continue à peindre le dimanche.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Le dimanche je continue à peindre."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -9083,7 +9182,13 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "In December it's very hot in Brazil."
               },
               "answer": "Em dezembro faz muito calor no Brasil.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Faz muito calor no Brasil em dezembro.",
+                "No Brasil faz muito calor em dezembro.",
+                "Em dezembro no Brasil faz muito calor.",
+                "No Brasil em dezembro faz muito calor.",
+                "Faz muito calor em dezembro no Brasil."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -9230,7 +9335,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "I already made an appointment for tomorrow."
               },
               "answer": "Já marquei uma consulta para amanhã.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Já marquei para amanhã uma consulta.",
+                "Para amanhã já marquei uma consulta."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -9339,7 +9447,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "My favorite hobby is drawing."
               },
               "answer": "O meu passatempo favorito é desenhar.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Desenhar é o meu passatempo favorito."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -9740,7 +9850,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "May 1 is a holiday."
               },
               "answer": "Il primo maggio è festa.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "È festa il primo maggio."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -9807,7 +9919,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "As a kid, I always played in the square."
               },
               "answer": "Da bambino giocavo sempre in piazza.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Giocavo sempre in piazza da bambino."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -9885,7 +9999,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Drink lots of water and rest. (informal)"
               },
               "answer": "Bevi molta acqua e riposati.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Riposati e bevi molta acqua."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -9993,7 +10109,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "I get way too bored at the gym."
               },
               "answer": "In palestra mi annoio troppo.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Mi annoio troppo in palestra."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -10462,7 +10580,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "I'll call you tonight."
               },
               "answer": "我晚上给你打电话。",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "晚上我给你打电话。"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -11193,7 +11313,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "In the fall it's often cloudy."
               },
               "answer": "Im Herbst ist es oft bewölkt.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Es ist im Herbst oft bewölkt.",
+                "Oft ist es im Herbst bewölkt."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -11259,7 +11382,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Back then we were very happy."
               },
               "answer": "Damals waren wir sehr glücklich.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Wir waren damals sehr glücklich."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -11450,7 +11575,11 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "On Saturday we're hiking together to the lake."
               },
               "answer": "Wir wandern am Samstag gemeinsam zum See.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Am Samstag wandern wir gemeinsam zum See.",
+                "Wir wandern gemeinsam am Samstag zum See.",
+                "Gemeinsam wandern wir am Samstag zum See."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -11564,7 +11693,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "I'm not dependent on my phone."
               },
               "answer": "Ich bin nicht von meinem Handy abhängig.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Von meinem Handy bin ich nicht abhängig."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -11851,7 +11982,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "How do I get to the station?"
               },
               "answer": "えき まで どうやって 行きます か",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "どうやって えき まで 行きます か"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -11916,7 +12049,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "I went to the temple twice."
               },
               "answer": "おてら に 2かい 行きました",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "2かい おてら に 行きました"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -11995,7 +12130,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Two desserts, please."
               },
               "answer": "デザート を ふたつ おねがいします",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "ふたつ デザート を おねがいします"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -12107,7 +12244,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Little by little, I became able to speak Japanese."
               },
               "answer": "すこしずつ 日本語 が はなせる よう に なりました",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "日本語 が すこしずつ はなせる よう に なりました"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -12658,7 +12797,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "J’ai mal à la jambe et j’ai de la fièvre."
               },
               "answer": "Me duele la pierna y tengo fiebre.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Tengo fiebre y me duele la pierna."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -12772,7 +12913,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Mon passe-temps préféré, c’est courir dans le parc."
               },
               "answer": "Mi pasatiempo favorito es correr en el parque.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Correr en el parque es mi pasatiempo favorito."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -12885,7 +13028,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Je te l’envoie par message ce soir."
               },
               "answer": "Te lo mando por mensaje esta noche.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Esta noche te lo mando por mensaje.",
+                "Te lo mando esta noche por mensaje."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -13172,7 +13318,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Le 1er mai est férié."
               },
               "answer": "Il primo maggio è festa.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "È festa il primo maggio."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -13239,7 +13387,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Quand j’étais petit, je jouais toujours sur la place."
               },
               "answer": "Da bambino giocavo sempre in piazza.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Giocavo sempre in piazza da bambino."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -13317,7 +13467,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Bois beaucoup d’eau et repose-toi."
               },
               "answer": "Bevi molta acqua e riposati.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Riposati e bevi molta acqua."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -13425,7 +13577,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "À la salle de sport, je m’ennuie trop."
               },
               "answer": "In palestra mi annoio troppo.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Mi annoio troppo in palestra."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -13829,7 +13983,13 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "En décembre, il fait très chaud au Brésil."
               },
               "answer": "Em dezembro faz muito calor no Brasil.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Faz muito calor no Brasil em dezembro.",
+                "No Brasil faz muito calor em dezembro.",
+                "Em dezembro no Brasil faz muito calor.",
+                "No Brasil em dezembro faz muito calor.",
+                "Faz muito calor em dezembro no Brasil."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -13976,7 +14136,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "J’ai déjà pris rendez-vous pour demain."
               },
               "answer": "Já marquei uma consulta para amanhã.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Já marquei para amanhã uma consulta.",
+                "Para amanhã já marquei uma consulta."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -14085,7 +14248,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Mon passe-temps préféré, c’est dessiner."
               },
               "answer": "O meu passatempo favorito é desenhar.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Desenhar é o meu passatempo favorito."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -14553,7 +14718,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Je t’appelle ce soir."
               },
               "answer": "我晚上给你打电话。",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "晚上我给你打电话。"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -15284,7 +15451,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Comment je vais à la gare ?"
               },
               "answer": "えき まで どうやって 行きます か",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "どうやって えき まで 行きます か"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -15349,7 +15518,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Je suis allé deux fois au temple."
               },
               "answer": "おてら に 2かい 行きました",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "2かい おてら に 行きました"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -15428,7 +15599,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Deux desserts, s’il vous plaît."
               },
               "answer": "デザート を ふたつ おねがいします",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "ふたつ デザート を おねがいします"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -15540,7 +15713,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Petit à petit, j’ai fini par savoir parler japonais."
               },
               "answer": "すこしずつ 日本語 が はなせる よう に なりました",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "日本語 が すこしずつ はなせる よう に なりました"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -15938,7 +16113,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "En automne, c’est souvent nuageux."
               },
               "answer": "Im Herbst ist es oft bewölkt.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Es ist im Herbst oft bewölkt.",
+                "Oft ist es im Herbst bewölkt."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -16004,7 +16182,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "À l’époque, nous étions très heureux."
               },
               "answer": "Damals waren wir sehr glücklich.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Wir waren damals sehr glücklich."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -16195,7 +16375,11 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Samedi, nous faisons ensemble une randonnée jusqu’au lac."
               },
               "answer": "Wir wandern am Samstag gemeinsam zum See.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Am Samstag wandern wir gemeinsam zum See.",
+                "Wir wandern gemeinsam am Samstag zum See.",
+                "Gemeinsam wandern wir am Samstag zum See."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -16309,7 +16493,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Je ne suis pas accro à mon portable."
               },
               "answer": "Ich bin nicht von meinem Handy abhängig.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Von meinem Handy bin ich nicht abhängig."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -16749,7 +16935,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Minha perna dói e estou com febre."
               },
               "answer": "Me duele la pierna y tengo fiebre.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Tengo fiebre y me duele la pierna."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -16863,7 +17051,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Meu passatempo favorito é correr no parque."
               },
               "answer": "Mi pasatiempo favorito es correr en el parque.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Correr en el parque es mi pasatiempo favorito."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -16976,7 +17166,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Eu te mando por mensagem hoje à noite."
               },
               "answer": "Te lo mando por mensaje esta noche.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Esta noche te lo mando por mensaje.",
+                "Te lo mando esta noche por mensaje."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -17264,7 +17457,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "O mar é bonito no verão."
               },
               "answer": "La mer est belle en été.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "En été la mer est belle.",
+                "La mer en été est belle."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -17330,7 +17526,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Normalmente, a gente brincava no jardim."
               },
               "answer": "D'habitude on jouait dans le jardin.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "On jouait dans le jardin d'habitude.",
+                "On jouait d'habitude dans le jardin."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -17412,7 +17611,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Vou levar dois para o meu irmão."
               },
               "answer": "J'en prends deux pour mon frère.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Pour mon frère j'en prends deux."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -17521,7 +17722,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Continuo pintando aos domingos."
               },
               "answer": "Je continue à peindre le dimanche.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Le dimanche je continue à peindre."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -17915,7 +18118,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "O dia primeiro de maio é feriado."
               },
               "answer": "Il primo maggio è festa.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "È festa il primo maggio."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -17982,7 +18187,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Quando eu era criança, brincava sempre na praça."
               },
               "answer": "Da bambino giocavo sempre in piazza.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Giocavo sempre in piazza da bambino."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -18060,7 +18267,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Bebe muita água e descansa."
               },
               "answer": "Bevi molta acqua e riposati.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Riposati e bevi molta acqua."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -18168,7 +18377,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Na academia eu fico entediado demais."
               },
               "answer": "In palestra mi annoio troppo.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Mi annoio troppo in palestra."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -18637,7 +18848,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "À noite eu ligo para você."
               },
               "answer": "我晚上给你打电话。",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "晚上我给你打电话。"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -19368,7 +19581,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "No outono costuma estar nublado."
               },
               "answer": "Im Herbst ist es oft bewölkt.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Es ist im Herbst oft bewölkt.",
+                "Oft ist es im Herbst bewölkt."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -19434,7 +19650,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Naquela época, nós éramos muito felizes."
               },
               "answer": "Damals waren wir sehr glücklich.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Wir waren damals sehr glücklich."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -19625,7 +19843,11 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "No sábado nós fazemos trilha juntos até o lago."
               },
               "answer": "Wir wandern am Samstag gemeinsam zum See.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Am Samstag wandern wir gemeinsam zum See.",
+                "Wir wandern gemeinsam am Samstag zum See.",
+                "Gemeinsam wandern wir am Samstag zum See."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -19739,7 +19961,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Não sou dependente do meu celular."
               },
               "answer": "Ich bin nicht von meinem Handy abhängig.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Von meinem Handy bin ich nicht abhängig."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -20026,7 +20250,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Como eu chego até a estação?"
               },
               "answer": "えき まで どうやって 行きます か",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "どうやって えき まで 行きます か"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -20091,7 +20317,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Fui duas vezes ao templo."
               },
               "answer": "おてら に 2かい 行きました",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "2かい おてら に 行きました"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -20170,7 +20398,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Duas sobremesas, por favor."
               },
               "answer": "デザート を ふたつ おねがいします",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "ふたつ デザート を おねがいします"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -20282,7 +20512,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Pouco a pouco, passei a conseguir falar japonês."
               },
               "answer": "すこしずつ 日本語 が はなせる よう に なりました",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "日本語 が すこしずつ はなせる よう に なりました"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -20833,7 +21065,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Mi fa male la gamba e ho la febbre."
               },
               "answer": "Me duele la pierna y tengo fiebre.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Tengo fiebre y me duele la pierna."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -20947,7 +21181,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Il mio passatempo preferito è correre nel parco."
               },
               "answer": "Mi pasatiempo favorito es correr en el parque.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Correr en el parque es mi pasatiempo favorito."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -21060,7 +21296,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Te lo mando per messaggio stasera."
               },
               "answer": "Te lo mando por mensaje esta noche.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Esta noche te lo mando por mensaje.",
+                "Te lo mando esta noche por mensaje."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -21348,7 +21587,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "D'estate il mare è bello."
               },
               "answer": "La mer est belle en été.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "En été la mer est belle.",
+                "La mer en été est belle."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -21414,7 +21656,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Di solito giocavamo in giardino."
               },
               "answer": "D'habitude on jouait dans le jardin.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "On jouait dans le jardin d'habitude.",
+                "On jouait d'habitude dans le jardin."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -21496,7 +21741,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Ne prendo due per mio fratello."
               },
               "answer": "J'en prends deux pour mon frère.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Pour mon frère j'en prends deux."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -21605,7 +21852,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Continuo a dipingere la domenica."
               },
               "answer": "Je continue à peindre le dimanche.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Le dimanche je continue à peindre."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -22001,7 +22250,13 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "A dicembre fa molto caldo in Brasile."
               },
               "answer": "Em dezembro faz muito calor no Brasil.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Faz muito calor no Brasil em dezembro.",
+                "No Brasil faz muito calor em dezembro.",
+                "Em dezembro no Brasil faz muito calor.",
+                "No Brasil em dezembro faz muito calor.",
+                "Faz muito calor em dezembro no Brasil."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -22148,7 +22403,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Ho già preso appuntamento per domani."
               },
               "answer": "Já marquei uma consulta para amanhã.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Já marquei para amanhã uma consulta.",
+                "Para amanhã já marquei uma consulta."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -22257,7 +22515,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Il mio passatempo preferito è disegnare."
               },
               "answer": "O meu passatempo favorito é desenhar.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Desenhar é o meu passatempo favorito."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -22725,7 +22985,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Stasera ti chiamo."
               },
               "answer": "我晚上给你打电话。",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "晚上我给你打电话。"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -23456,7 +23718,10 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "In autunno è spesso nuvoloso."
               },
               "answer": "Im Herbst ist es oft bewölkt.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Es ist im Herbst oft bewölkt.",
+                "Oft ist es im Herbst bewölkt."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -23522,7 +23787,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Allora eravamo molto felici."
               },
               "answer": "Damals waren wir sehr glücklich.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Wir waren damals sehr glücklich."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -23713,7 +23980,11 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Sabato andiamo insieme a piedi fino al lago."
               },
               "answer": "Wir wandern am Samstag gemeinsam zum See.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Am Samstag wandern wir gemeinsam zum See.",
+                "Wir wandern gemeinsam am Samstag zum See.",
+                "Gemeinsam wandern wir am Samstag zum See."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -23827,7 +24098,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Non dipendo dal mio cellulare."
               },
               "answer": "Ich bin nicht von meinem Handy abhängig.",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "Von meinem Handy bin ich nicht abhängig."
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -24114,7 +24387,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Come arrivo alla stazione?"
               },
               "answer": "えき まで どうやって 行きます か",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "どうやって えき まで 行きます か"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -24179,7 +24454,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Sono andato al tempio due volte."
               },
               "answer": "おてら に 2かい 行きました",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "2かい おてら に 行きました"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -24258,7 +24535,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Due dessert, per favore."
               },
               "answer": "デザート を ふたつ おねがいします",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "ふたつ デザート を おねがいします"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,
@@ -24370,7 +24649,9 @@ export const PLACEMENT_BANKS: Readonly<Record<string, PlacementBank>> = {
                 "translation": "Un po’ alla volta sono riuscito a parlare giapponese."
               },
               "answer": "すこしずつ 日本語 が はなせる よう に なりました",
-              "acceptedAnswers": [],
+              "acceptedAnswers": [
+                "日本語 が すこしずつ はなせる よう に なりました"
+              ],
               "explanation": null,
               "difficulty": 1,
               "recommendedSeconds": 25,

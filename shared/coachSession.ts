@@ -31,6 +31,7 @@ import {
 } from './coachKits';
 import { coachText, type CoachText } from './coachText';
 import type { Exercise, UserAnswer } from './exercises';
+import { soundsAlike } from './homophones';
 import { HAN } from './languages';
 import { shuffleOrderV1 } from './shuffle';
 
@@ -65,6 +66,8 @@ export interface RankedMistake {
   expected: string;
   given: string | null;
   opponent: string | null;
+  /** Una frase: los otros órdenes que también valen. */
+  accepted?: string[] | null;
 }
 
 export interface CoachSessionPlan {
@@ -409,6 +412,8 @@ export function rankedExercises(
   fill: readonly { text: string; translation: string }[] = [],
   /** El plan y el arreglo: siempre 4 opciones. Con 2, acertar de casualidad contaría como «le salió». */
   complete = false,
+  /** Idioma que se aprende: en un audio, una palabra que suena igual no puede ser opción. */
+  language = '',
 ): { exercise: Exercise; mistakeId: number; badge: string }[] {
   const out: { exercise: Exercise; mistakeId: number; badge: string }[] = [];
   const seen = new Set<string>();
@@ -436,6 +441,7 @@ export function rankedExercises(
             translation: m.prompt,
           },
           answer: joinHan(m.expected),
+          acceptedAnswers: m.accepted ?? [],
         };
       }
     } else {
@@ -449,12 +455,15 @@ export function rankedExercises(
       add(m.given);
       for (const other of shuffled(mistakes, `${seed}:${id}:others`)) {
         if (options.length >= 4) break;
-        if (other !== m && answerSide(other.kind) === side) add(other.expected);
+        if (other === m || answerSide(other.kind) !== side) continue;
+        if (m.kind === 'audio' && soundsAlike(language, m.prompt, other.prompt)) continue;
+        add(other.expected);
       }
       const short = options.length < (complete ? 4 : 2) && side !== 'sentence';
       for (const w of !short ? [] : complete ? shuffled(fill, `${seed}:${id}:fill`) : fill) {
         if (options.length >= (complete ? 4 : 3)) break;
         if (norm(w.text) === norm(m.prompt) || norm(w.translation) === norm(m.expected)) continue;
+        if (m.kind === 'audio' && soundsAlike(language, m.prompt, w.text)) continue;
         // «negación (is not, am not)» no es una opción creíble al lado de una palabra.
         if (complete && /[(（]/.test(w.translation)) continue;
         add(side === 'target' ? w.text : w.translation);
@@ -519,7 +528,15 @@ export function buildCoachSession(
   const kit = coachKit(course);
   const text = coachText(course.source);
   const total0 = options.size ?? COACH_PATTERN_SESSION;
-  const ranked = rankedExercises(options.ranked ?? [], seed, text, RANKED_IN_SESSION, options.fill);
+  const ranked = rankedExercises(
+    options.ranked ?? [],
+    seed,
+    text,
+    RANKED_IN_SESSION,
+    options.fill,
+    false,
+    options.course.target,
+  );
   const size = Math.max(0, total0 - ranked.length);
   const exclude = new Set((options.exclude ?? []).map(norm));
   const pools = patterns

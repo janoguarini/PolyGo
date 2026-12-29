@@ -6,6 +6,7 @@ import {
   StaleRatingError,
   type BattleStore,
   type CourseInfo,
+  type HitsEntry,
   type MistakesEntry,
   type PlayerInfo,
   type RankedBank,
@@ -420,5 +421,13 @@ export class FakeStore implements BattleStore {
     if (this.failMistakes) throw new Error('db down');
     this.mistakes.set(`${entry.battleId}:${entry.userId}`, entry);
     return entry.mistakes.length;
+  }
+
+  /** Aciertos informados por partida:usuario (como record_battle_hits). */
+  hits = new Map<string, HitsEntry>();
+
+  async recordHits(entry: HitsEntry) {
+    if (this.failMistakes) throw new Error('db down');
+    this.hits.set(`${entry.battleId}:${entry.userId}`, entry);
   }
 }

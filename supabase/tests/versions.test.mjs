@@ -6,7 +6,7 @@
 // Las pruebas que cargan contenido de prueba lo hacen dentro de transacciones que se revierten.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 import { createDb, createUser, as } from './harness.mjs';
 import { CURRICULUM_PATH } from '../../content/index.ts';
@@ -26,6 +26,7 @@ import { ES_PATH } from '../../content/es-course.ts';
 import { FR_PATH } from '../../content/fr-course.ts';
 import { PLANNED_OBJECTIVES } from '../../content/planned-objectives.ts';
 import { catalogPayload, FULL_CATALOG_SQL, PLACEMENTS_SQL } from '../../scripts/catalog-sql.ts';
+import { ORDER_VARIANTS_MIGRATION } from '../../scripts/neutral-patch.ts';
 import { VERSIONS_SQL } from '../../scripts/versions-sql.ts';
 import { GRADING_MODES, gradingSpecFor } from '../../shared/grading.ts';
 import {
@@ -442,6 +443,16 @@ test('las migraciones de ubicaciones y versiones son idempotentes', async () => 
 });
 
 test('regenerar todo el catálogo con versiones (content:catalog) sobre la base cargada no cambia nada', async () => {
+  // El contenido ya trae los otros órdenes correctos: la base también los necesita. Aplicarla dos veces
+  // no cambia nada, así que vale igual cuando pase a migrations/.
+  for (const file of [
+    '20261227120000_word_rush_bank.sql',
+    '20270118120000_ranked_bank.sql',
+    ORDER_VARIANTS_MIGRATION,
+  ]) {
+    const pending = new URL(`../pending/${file}`, import.meta.url);
+    await db.exec(existsSync(pending) ? readFileSync(pending, 'utf8') : migration(file));
+  }
   const before = await snapshot();
   await inRollback(async () => {
     await runDoc(FULL_CATALOG_SQL(), catalogPayload(catalog, versions));

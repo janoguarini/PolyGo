@@ -2401,6 +2401,8 @@ export const ZH_TEXT_READINGS: Readonly<Record<string, string>> = {
   '她不得不放弃这个机会。': 'tā bù dé bú fàng qì zhè ge jī huì',
   好高骛远: 'hào gāo wù yuǎn',
   '对他来说这道题是小菜一碟。': 'duì tā lái shuō zhè dào tí shì xiǎo cài yì dié',
+  '对这个结果我非常满意。': 'duì zhè ge jié guǒ wǒ fēi cháng mǎn yì',
+  '对这个领域我一窍不通。': 'duì zhè ge lǐng yù wǒ yí qiào bù tōng',
   小菜一碟: 'xiǎo cài yì dié',
   应: 'yīng',
   得不偿失: 'dé bù cháng shī',

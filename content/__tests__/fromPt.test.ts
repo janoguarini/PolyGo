@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { ALL_COURSES, COURSES, courseLanguageConfig, selectableCoursesFor } from '../../shared/courses';
+import {
+  ALL_COURSES,
+  COURSES,
+  courseLanguageConfig,
+  selectableCoursesFor,
+} from '../../shared/courses';
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { ES_FROM_PT_WRITING_TASKS } from '../from-en/generated/writing-es-pt';
 import { FR_FROM_PT_WRITING_TASKS } from '../from-en/generated/writing-fr-pt';
@@ -14,6 +19,7 @@ import { RANKED_BANK_SOURCES } from '../ranked-bank';
 import { ES_WORD_RUSH_SUPPORT_FR } from '../word-rush/es-support';
 import { ES_WORD_RUSH_SUPPORT_PT } from '../word-rush/es-support-pt';
 import { fromEnSql } from '../../scripts/build-from-en-sql';
+import { asCurrentContent } from '../../scripts/neutral-patch';
 
 /**
  * Cursos para lusófonos (docs/FROM_EN.md §7): el español y el francés de siempre con el apoyo en
@@ -117,7 +123,7 @@ describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, w
   it('la carga es la salida exacta del generador y no publica nada', () => {
     const file = join(__dirname, '../../supabase/migrations', migration);
     const { sql } = fromEnSql(key);
-    expect(sql === readFileSync(file, 'utf8')).toBe(true);
+    expect(sql === asCurrentContent(readFileSync(file, 'utf8'))).toBe(true);
     expect(sql).not.toMatch(/is_published\s*=\s*true|set is_published/i);
     expect(sql).not.toContain(`"language_code":"${ns}"`);
     expect(sql).not.toMatch(/\((lo|la) dice /);

@@ -125,6 +125,7 @@ export function createTrialMatch(options: TrialMatchOptions): TrialMatch {
   const stream = createChallengeStream(options.words, [], random, rules, {
     rotation: rotation(beginner),
     pictures: options.pictures,
+    language: options.languageCode,
   });
   const me = newSeat();
   const bot = newSeat();

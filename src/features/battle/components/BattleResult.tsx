@@ -21,6 +21,7 @@ import {
   themedStyles,
 } from '@/design-system';
 import { FixCard } from '@/features/coach/plan/FixCard';
+import { HitCard } from '@/features/coach/plan/HitCard';
 import { TierBadge } from '@/features/profile/components/AchievementBadge';
 import { useRankLabels } from '@/features/ranked/strings';
 import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
@@ -146,6 +147,9 @@ export function BattleResult({
       )}
 
       {reward}
+
+      {/* Algo que antes fallaba y hoy le salió (sólo con el Coach nuevo encendido). */}
+      {practice ? null : <HitCard battleId={result.battleId} />}
 
       {/* Un error de esta partida para arreglar ahora (gratis; sólo con el Coach nuevo encendido). */}
       {result.mistakeCount ? <FixCard battleId={result.battleId} /> : null}

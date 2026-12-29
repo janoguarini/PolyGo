@@ -404,6 +404,31 @@ test('arcade: la liquidación conserva puntos/aciertos/respuestas y agrega estad
   assert.equal(store.protocolOf.get('a1'), ARCADE_PROTOCOL_VERSION);
 });
 
+test('arcade: aciertos para «Te salió en Ranked»: sin Swipe, sin lo que también falló, sin el bot', async () => {
+  const s = setup({ withBot: true });
+  await startPlaying(s);
+  const kinds = new Set<string>();
+  for (let i = 0; i < 12; i++) {
+    const index = s.progress.get('alice')?.index ?? 0;
+    kinds.add(s.stream.at(index).kind);
+    // Uno de cada tres lo falla primero: ésos no cuentan como acierto.
+    if (i % 3 === 0) s.play('alice', false);
+    let guard = 0;
+    while ((s.progress.get('alice')?.index ?? 0) === index && guard++ < 6) s.play('alice', true);
+  }
+  assert.ok(kinds.has('swipe'));
+  const unit = (x: { kind: string; itemId: string }) =>
+    `${x.kind === 'sentence' ? 'sentence' : 'word'}:${x.itemId}`;
+  const hits = s.battle.hitsOf('alice');
+  assert.ok(hits.length > 0);
+  assert.ok(hits.every((x) => x.kind !== 'swipe' && x.itemId));
+  const missed = new Set(s.battle.mistakesOf('alice').map(unit));
+  assert.ok(missed.size > 0);
+  assert.ok(!hits.some((x) => missed.has(unit(x))));
+  assert.equal(new Set(hits.map(unit)).size, hits.length);
+  assert.deepEqual(s.battle.hitsOf('bot:1'), []);
+});
+
 test('arcade: anota los errores de cada persona (sin repetir, sin los «demasiado rápido», sin el bot)', async () => {
   const s = setup({ withBot: true });
   await startPlaying(s);
@@ -612,6 +637,44 @@ test('servidor: partida arcade completa entre dos clientes v3', async () => {
     answer,
   });
   assert.equal(late.ok, false);
+});
+
+test('servidor: la partida termina igual aunque guardar los aciertos falle o no conteste', async () => {
+  const { hitsOf } = ArcadeBattle.prototype;
+  const { recordHits } = store;
+  const asked: string[] = [];
+  ArcadeBattle.prototype.hitsOf = () => [{ kind: 'audio', itemId: 'en-x' }];
+  try {
+    for (const broken of [
+      () => Promise.reject(new Error('db down')),
+      () => new Promise<void>(() => {}),
+      () => {
+        throw new Error('sin la función');
+      },
+    ]) {
+      store.recordHits = (entry) => {
+        asked.push(entry.userId);
+        return broken();
+      };
+      const a = client('ana', ARCADE_PROTOCOL_VERSION);
+      const b = client('beto', ARCADE_PROTOCOL_VERSION);
+      await Promise.all([connected(a), connected(b)]);
+      const found = next(a, 'match:found');
+      await a.emitWithAck('queue:join', { mode: 'ranked' });
+      await b.emitWithAck('queue:join', { mode: 'ranked' });
+      const { battleId } = await found;
+      const finished = next(a, 'battle:finish', 8_000);
+      await a.emitWithAck('match:ready', { battleId });
+      await b.emitWithAck('match:ready', { battleId });
+      assert.equal(((await finished) as BattleFinish).battleId, battleId);
+      a.disconnect();
+      b.disconnect();
+    }
+    assert.ok(asked.length >= 3);
+  } finally {
+    ArcadeBattle.prototype.hitsOf = hitsOf;
+    store.recordHits = recordHits;
+  }
 });
 
 // ---------------------------------------------------------------------------------------------

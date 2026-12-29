@@ -603,6 +603,7 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
 
   async function finalize(battle: Battle, status: 'completed' | 'forfeited') {
     try {
+      void recordHits(battle);
       // Los errores se guardan a la par de la liquidación: cuando llega battle:finish, el análisis ya
       // se puede abrir.
       const [settled, mistakeCounts] = await Promise.all([
@@ -677,6 +678,27 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
       }),
     );
     return counts;
+  }
+
+  /** «Te salió en Ranked»: aparte y sin esperarlo. La partida termina igual aunque tarde o falle. */
+  async function recordHits(battle: Battle): Promise<void> {
+    if (!(battle instanceof ArcadeBattle)) return;
+    for (const player of battle.players) {
+      if (player.isBot) continue;
+      try {
+        const hits = battle.hitsOf(player.userId);
+        if (hits.length === 0) continue;
+        await store.recordHits({
+          userId: player.userId,
+          battleId: battle.id,
+          languageCode: battle.languageCode,
+          opponentName: battle.players.find((p) => p.userId !== player.userId)?.username ?? null,
+          hits,
+        });
+      } catch (err) {
+        logger.warn('hits_not_saved', { battleId: battle.id, err: String(err) });
+      }
+    }
   }
 
   /** Sin curso (catálogo sin leer): como antes de los cursos por idioma, todo el idioma. */
@@ -918,6 +940,8 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
         closeDistractors: closeDistractors(rating),
         // «Imagen» sólo si todos los humanos pueden verla (el bot no cuenta).
         pictures: humans.length > 0 && humans.every((p) => p.pictures === true),
+        // Audio: ninguna opción suena igual que la palabra.
+        language: languageCode,
       });
       battle =
         mode === 'party'

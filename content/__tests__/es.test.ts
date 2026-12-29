@@ -1,4 +1,4 @@
-import { withNeutralSpanish } from '../../scripts/neutral-patch';
+import { asCurrentContent } from '../../scripts/neutral-patch';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -277,7 +277,7 @@ describe('español A1 y A2 (content/es-course.ts)', () => {
 
   it('la carga es la salida exacta del generador y no publica nada', () => {
     const { sql, document } = esSql();
-    expect(sql).toBe(withNeutralSpanish(migration));
+    expect(sql).toBe(asCurrentContent(migration));
     expect(document.units.map((u) => u.id)).toEqual(
       ES_PATH.map((p) => key(p.level, p.unit.position)),
     );

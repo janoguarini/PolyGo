@@ -29,6 +29,7 @@ import { checkAnswer } from './answers';
 import { describePattern } from './errorPatternCatalog';
 import { PATTERN_WEIGHT, topicKeyOf, type PatternSummary } from './errorPatterns';
 import { EXERCISE_TYPES, type Exercise, type ExercisePayload } from './exercises';
+import { soundsAlike } from './homophones';
 
 /** 0 = Por entrenar · 1 = Te salió · 2 = Superado. */
 export type CoachState = 0 | 1 | 2;
@@ -94,6 +95,8 @@ export interface PlanItem {
   failed_at: string | null;
   fails: number;
   mistake_id: number | null;
+  /** Una frase de Ranked: los otros órdenes que también valen. */
+  accepted?: string[] | null;
   /** Ranked: ya podía ver el texto sin pagar. */
   visible: boolean;
   /** La arregló al terminar una Ranked. */
@@ -534,6 +537,7 @@ const asMistake = (i: PlanItem): RankedMistake => ({
   expected: i.expected ?? '',
   given: i.given,
   opponent: i.opponent,
+  accepted: i.accepted,
 });
 
 /** Partes de una traducción («adiós / chau»), para no ofrecer como opción otra que también vale. */
@@ -553,7 +557,10 @@ function wordExercise(
 ): Exercise | null {
   const mine = new Set(meanings(word.translation));
   const others = shuffled(pool, `${seed}:${word.id}`).filter(
-    (w) => w.id !== word.id && !meanings(w.translation).some((m) => mine.has(m)),
+    (w) =>
+      w.id !== word.id &&
+      !meanings(w.translation).some((m) => mine.has(m)) &&
+      !(listen && soundsAlike(course.target, word.text, w.text)),
   );
   const wrong: string[] = [];
   for (const w of others) {
@@ -666,10 +673,9 @@ export function buildPlanDay(
   );
   const fill = ctx.words.map((w) => ({ text: w.text, translation: w.translation }));
   const rankedById = new Map(
-    rankedExercises(fresh.map(asMistake), seed, text, fresh.length, fill, true).map((b) => [
-      b.mistakeId,
-      b.exercise,
-    ]),
+    rankedExercises(fresh.map(asMistake), seed, text, fresh.length, fill, true, course.target).map(
+      (b) => [b.mistakeId, b.exercise],
+    ),
   );
   const pushItem = (item: PlanItem, review = false) => {
     const exercise =

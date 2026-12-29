@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { ALL_COURSES, COURSES, courseLanguageConfig, selectableCoursesFor } from '../../shared/courses';
+import {
+  ALL_COURSES,
+  COURSES,
+  courseLanguageConfig,
+  selectableCoursesFor,
+} from '../../shared/courses';
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { DE_FROM_FR_WRITING_TASKS } from '../from-en/generated/writing-de-fr';
 import { ES_FROM_FR_WRITING_TASKS } from '../from-en/generated/writing-es-fr';
@@ -11,6 +16,7 @@ import { ZH_FROM_FR_WRITING_TASKS } from '../from-en/generated/writing-zh-fr';
 import { contentLanguage, courseSpec, type CourseKey } from '../from-en/namespaces';
 import { targetSource } from '../from-en/sources';
 import { fromEnSql } from '../../scripts/build-from-en-sql';
+import { asCurrentContent } from '../../scripts/neutral-patch';
 
 /**
  * Cursos para francófonos (docs/FROM_EN.md §6): el español, el italiano, el portugués, el chino, el japonés y el alemán de siempre con el apoyo en
@@ -119,7 +125,7 @@ describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, w
   it('la carga es la salida exacta del generador y no publica nada', () => {
     const file = join(__dirname, '../../supabase/migrations', migration);
     const { sql } = fromEnSql(key);
-    expect(sql === readFileSync(file, 'utf8')).toBe(true);
+    expect(sql === asCurrentContent(readFileSync(file, 'utf8'))).toBe(true);
     expect(sql).not.toMatch(/is_published\s*=\s*true|set is_published/i);
     expect(sql).not.toContain(`"language_code":"${ns}"`);
     expect(sql).not.toMatch(/\((lo|la) dice /);
@@ -133,7 +139,12 @@ describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, w
   it('el curso está abierto en la app con A1–B1 y con apoyo en francés', () => {
     const c = ALL_COURSES.find((x) => x.code === code)!;
     expect(c.target).toBe(courseSpec(key).target);
-    expect([c.source, c.status, c.isDefault, c.levels]).toEqual(['fr', 'available', false, ['A1', 'A2', 'B1']]);
+    expect([c.source, c.status, c.isDefault, c.levels]).toEqual([
+      'fr',
+      'available',
+      false,
+      ['A1', 'A2', 'B1'],
+    ]);
     expect(COURSES.some((x) => x.code === code)).toBe(true);
     expect(selectableCoursesFor('fr').some((x) => x.code === code)).toBe(true);
     expect(courseLanguageConfig(c).support).toEqual({ code: 'fr', targetName: name });

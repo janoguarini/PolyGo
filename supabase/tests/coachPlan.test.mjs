@@ -538,3 +538,46 @@ test('vuelta atrás y otra vez adelante: las gratis gastadas y los resultados qu
   // Los números se rearman solos con los resultados guardados.
   assert.ok((await home(user)).counts.got_it > 0);
 });
+
+test('una frase de Ranked que hoy vale en ese orden no es un error, y el Coach acepta todos los que valen', async () => {
+  const user = await learner();
+  await db.query(
+    `insert into public.ranked_bank_sentences (id, language_code, level, tokens, answer, accepted_answers, translations, is_published)
+     values ('en.rb.t.now', 'en', 'B1', '{He,is,writing,now}', 'He is writing now.', '{"Now he is writing."}', '{"es":"Está escribiendo"}', true)`,
+  );
+  const N = (given) => S('en.rb.t.now', 'Está escribiendo', 'He is writing now.', given);
+  await battle(user, [N('Now he is writing')]);
+  const before = (await home(user)).counts;
+  assert.equal(before.to_train, 0);
+  const row = () =>
+    h.one(
+      `select excused, fails from public.coach_items where user_id = $1 and item_key = 'sentence:en.rb.t.now'`,
+      [user],
+    );
+  assert.equal((await row()).excused, true);
+  // La falla de verdad en otra partida: ahora sí, y cuenta una sola.
+  await battle(user, [N('He writing is now')]);
+  assert.equal((await home(user)).counts.to_train, 1);
+  assert.deepEqual(await row(), { excused: false, fails: 1 });
+  const ctx = await rpc('coach_plan_context', { p_user: user, p_tz: TZ, p_materials: true });
+  assert.deepEqual(ctx.items.find((i) => i.key === 'sentence:en.rb.t.now').accepted, [
+    'Now he is writing.',
+  ]);
+});
+
+test('sonó «meet» y eligió el significado de «meat»: suena igual, no es un error', async () => {
+  const user = await learner();
+  const word = (text) =>
+    h.one(
+      `select w.id, w.translation_es as t from public.words w left join public.courses c on c.code = w.course_code
+            where w.language_code = 'en' and w.text = $1 and coalesce(c.source_language, 'es') = 'es' limit 1`,
+      [text],
+    );
+  const see = await word('see');
+  const sea = await word('sea');
+  const other = await word('book');
+  await battle(user, [['audio', see.id, 'see', see.t, sea.t]]);
+  assert.equal((await home(user)).counts.to_train, 0);
+  await battle(user, [['audio', see.id, 'see', see.t, other.t]]);
+  assert.equal((await home(user)).counts.to_train, 1);
+});

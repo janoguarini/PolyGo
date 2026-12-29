@@ -66,11 +66,13 @@ begin
       select jsonb_agg(to_jsonb(x) - 'n' order by x.n) from (
         select m.id, m.kind, m.item_id, m.prompt, m.expected, m.given, m.opponent_name as opponent, m.battle_id,
                m.created_at as failed_at, row_number() over (order by m.id) as n,
-               i.unit_key as unit, i.item_key as key, i.topic_key, i.topic, i.word_ids, i.fails
+               i.unit_key as unit, i.item_key as key, i.topic_key, i.topic, i.word_ids, i.fails,
+               case when m.kind = 'sentence' then public.coach_sentence_orders(m.item_id) end as accepted
           from public.battle_mistakes m
           left join public.coach_items i on i.user_id = p_user and i.target_language = c.target
            and i.source_language = c.source and i.item_key = m.kind || ':' || m.item_id
-         where m.user_id = p_user and m.battle_id = p_battle and m.language_code = c.target) x
+         where m.user_id = p_user and m.battle_id = p_battle and m.language_code = c.target
+           and not m.id in (select public.coach_valid_mistakes(p_user, c.target))) x
        where v_plus or x.n = 1), '[]'::jsonb),
     -- Palabras del curso, sólo para completar opciones.
     'fill', coalesce((

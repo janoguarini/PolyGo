@@ -4,6 +4,7 @@
  */
 import { translationsOverlap } from '../../shared/arcade';
 import { joinHan, tokensOf } from '../builders';
+import { withOrderVariants } from '../order-variants';
 import { EN_C1_NOUNS } from './en/c1-words-nouns';
 import { EN_C1_VERBS_ADJECTIVES } from './en/c1-words-verbs-adjectives';
 import { EN_IDIOMS } from './en/idioms';
@@ -266,7 +267,11 @@ function sentences(
       level,
       tokens: tokensOf(sentence),
       answer: answerOf(sentence),
-      acceptedAnswers: (Array.isArray(accepted) ? accepted : []).map((a) => answerOf(String(a))),
+      acceptedAnswers: withOrderVariants(
+        language,
+        answerOf(sentence),
+        (Array.isArray(accepted) ? accepted : []).map((a) => answerOf(String(a))),
+      ),
       translations: {
         ...translationsOf(
           ROW_SOURCES[language],

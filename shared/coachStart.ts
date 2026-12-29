@@ -194,7 +194,15 @@ function rankedPlan(
   fill: Fill,
 ): CoachSessionPlan {
   const text = coachText(course.source);
-  const built = rankedExercises(rows, seed, text, COACH_PATTERN_SESSION, fill);
+  const built = rankedExercises(
+    rows,
+    seed,
+    text,
+    COACH_PATTERN_SESSION,
+    fill,
+    false,
+    course.target,
+  );
   return {
     patterns: [],
     exercises: built.map((b, i) => ({ ...b.exercise, position: i + 1 })),

@@ -6,6 +6,7 @@ import { FR_PATH } from '../fr-course';
 import { CURRICULUM_PATH, idPrefix, type PathUnit } from '../index';
 import { IT_PATH } from '../it-course';
 import { lessonExerciseId } from '../path';
+import { withOrderVariants } from '../order-variants';
 import { PT_PATH } from '../pt-course';
 import { ZH_PATH } from '../zh-course';
 import { EN_WORD_RUSH } from './en';
@@ -87,11 +88,16 @@ export function lessonSentences(language: WordRushLanguage): LessonSentence[] {
 /** Una frase nueva del banco como la leería el servidor. */
 export function bankSentence(language: string, def: WordRushSentenceDef): ArcadeSentence {
   const han = HAN.test(def.sentence);
+  const answer = han ? joinHan(def.sentence) : def.sentence;
   return {
     id: def.id,
     tokens: tokensOf(def.sentence),
-    answer: han ? joinHan(def.sentence) : def.sentence,
-    acceptedAnswers: (def.accepted ?? []).map((a) => (han ? joinHan(a) : a)),
+    answer,
+    acceptedAnswers: withOrderVariants(
+      language,
+      answer,
+      (def.accepted ?? []).map((a) => (han ? joinHan(a) : a)),
+    ),
     translation: def.translation,
     unitId: unitIdOf(language, def.level, def.unit),
   };

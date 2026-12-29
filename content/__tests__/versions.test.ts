@@ -1,6 +1,6 @@
 /// <reference types="node" />
 // Lee las migraciones generadas: necesita los tipos de Node.
-import { applyNeutralPatch } from '../../scripts/neutral-patch';
+import { applyNeutralPatch, applyOrderVariants } from '../../scripts/neutral-patch';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -333,12 +333,15 @@ describe('versiones de los 4.198 ítems', () => {
 
 describe('migraciones de versiones', () => {
   // Lo que dejan en la base las cargas históricas más la corrección de español neutro
-  // (scripts/neutral-patch.ts, 20270104120000_neutral_spanish_content).
+  // (scripts/neutral-patch.ts, 20270104120000_neutral_spanish_content) y los otros órdenes correctos
+  // (20270423120000_order_variants).
   const payloads = VERSION_FILES.map(
     (f) =>
-      applyNeutralPatch(
-        JSON.parse(
-          /\$content\$([\s\S]*?)\$content\$/.exec(readFileSync(join(MIGRATIONS, f), 'utf8'))![1]!,
+      applyOrderVariants(
+        applyNeutralPatch(
+          JSON.parse(
+            /\$content\$([\s\S]*?)\$content\$/.exec(readFileSync(join(MIGRATIONS, f), 'utf8'))![1]!,
+          ),
         ),
       ).catalog as {
         versions: VersionRow[];

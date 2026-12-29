@@ -389,6 +389,48 @@ $$;
 
 -- Guarda los errores de lecciones (ya armados por coach-patterns) y pasa los de Ranked de los últimos 30
 -- días. Un error repetido suma y actualiza el último; nunca se duplica.
+-- Los otros órdenes que hoy valen para una frase de Ranked (de una lección o de los bancos).
+create or replace function public.coach_sentence_orders(p_item text)
+returns text[]
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce(
+    (select e.accepted_answers from public.exercises e where e.id = p_item and e.type = 'order_words'),
+    (select s.accepted_answers from public.ranked_bank_sentences s where s.id = p_item),
+    (select s.accepted_answers from public.word_rush_sentences s where s.id = p_item), '{}')
+$$;
+
+-- Errores de Ranked que no lo son: una frase en otro orden que hoy vale, o el significado de otra palabra que
+-- suena igual («meet» → «carne», meat). Quedan guardados en battle_mistakes, pero el Coach no los cuenta.
+create or replace function public.coach_valid_mistakes(p_user uuid, p_lang text)
+returns setof bigint
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  with mine as materialized (
+    select m.id, m.kind, m.item_id, m.given from public.battle_mistakes m
+     where m.user_id = p_user and m.language_code = p_lang and m.given is not null
+       and m.kind in ('sentence', 'audio') and m.created_at > now() - interval '30 days'
+  )
+  select m.id from mine m
+   where m.kind = 'sentence' and exists (
+     -- Sin mayúsculas, signos ni espacios, como el corrector.
+     select 1 from unnest(public.coach_sentence_orders(m.item_id)) o
+      where regexp_replace(lower(replace(o, '’', '''')), '[[:space:].,;:!?¿¡。，、；：！？]', '', 'g')
+          = regexp_replace(lower(replace(m.given, '’', '''')), '[[:space:].,;:!?¿¡。，、；：！？]', '', 'g'))
+  union
+  select m.id from mine m
+    join public.words t on t.id = m.item_id
+    join public.words w on w.language_code = t.language_code and w.id <> t.id
+     and coalesce(w.ipa, w.romanization) = coalesce(t.ipa, t.romanization) and w.translation_es = m.given
+   where m.kind = 'audio'
+$$;
+
 create or replace function public.coach_save_items(
   p_user uuid, p_version text, p_last bigint, p_items jsonb)
 returns void
@@ -441,7 +483,7 @@ begin
 
   -- El mismo ítem fallado en varias partidas es uno solo: queda la más reciente.
   insert into public.coach_items as t (user_id, target_language, source_language, item_key, unit_key, origin,
-    topic_key, topic, kind, prompt, given, expected, word_ids, battle_id, opponent, failed_at, fails, trained_at)
+    topic_key, topic, kind, prompt, given, expected, word_ids, battle_id, opponent, failed_at, fails, trained_at, excused)
   select p_user, c.target, c.source, x.kind || ':' || x.item_id,
          case when x.kind = 'sentence' then x.kind || ':' || x.item_id else 'word:' || x.item_id end, 'ranked',
          -- Con tema (coach-patterns guarda su clave en la etiqueta), o el propio de esa partida.
@@ -451,22 +493,26 @@ begin
               else jsonb_build_object('battle_id', x.battle_id, 'opponent', x.opponent_name) end, x.kind, x.prompt, x.given, x.expected,
          case when x.kind = 'sentence' then '{}' else array[x.item_id] end,
          x.battle_id, x.opponent_name, x.created_at, x.times,
-         case when x.pending = 0 then x.trained_at end
+         case when x.pending = 0 then x.trained_at end,
+         -- Todo lo que puso ahí vale (coach_valid_mistakes): se guarda, pero no es un error.
+         x.valid
     from (
       select distinct on (m.kind, m.item_id) m.*, t.tags -> 0 as tag,
-             count(*) over (partition by m.kind, m.item_id) as times,
-             count(*) filter (where m.trained_at is null) over (partition by m.kind, m.item_id) as pending
-        from public.battle_mistakes m
+             count(*) filter (where not m.valid) over (partition by m.kind, m.item_id) as times,
+             count(*) filter (where m.trained_at is null and not m.valid) over (partition by m.kind, m.item_id) as pending
+        from (select b.*, b.id in (select public.coach_valid_mistakes(p_user, c.target)) as valid
+                from public.battle_mistakes b
+               where b.user_id = p_user and b.language_code = c.target
+                 and b.created_at > now() - interval '30 days') m
         left join public.battle_mistake_topics t on t.mistake_id = m.id and t.source_language = c.source
-       where m.user_id = p_user and m.language_code = c.target and m.created_at > now() - interval '30 days'
-       order by m.kind, m.item_id, m.created_at desc
+       order by m.kind, m.item_id, m.valid, m.created_at desc
     ) x
   on conflict (user_id, target_language, source_language, item_key) do update set
     origin = 'ranked', topic_key = excluded.topic_key, topic = excluded.topic, kind = excluded.kind,
     prompt = excluded.prompt, given = excluded.given, expected = excluded.expected,
     battle_id = excluded.battle_id, opponent = excluded.opponent, failed_at = excluded.failed_at,
-    fails = greatest(t.fails, excluded.fails), trained_at = excluded.trained_at
-    where t.failed_at is distinct from excluded.failed_at or t.topic_key is distinct from excluded.topic_key
+    fails = greatest(t.fails, excluded.fails), trained_at = excluded.trained_at, excused = excluded.excused
+    where t.excused is distinct from excluded.excused or t.failed_at is distinct from excluded.failed_at or t.topic_key is distinct from excluded.topic_key
        or t.trained_at is distinct from excluded.trained_at;
 end;
 $$;
@@ -538,6 +584,7 @@ begin
                  'prompt', i.prompt, 'given', i.given, 'expected', i.expected, 'word_ids', i.word_ids,
                  'lesson_id', i.lesson_id, 'lesson_title', i.lesson_title, 'battle_id', i.battle_id, 'opponent', i.opponent,
                  'failed_at', i.failed_at, 'fails', i.fails,
+                 'accepted', case when i.kind = 'sentence' then to_jsonb(public.coach_sentence_orders(substr(i.item_key, 10))) end,
                  'mistake_id', case when i.origin = 'ranked' then (
                    select max(m.id) from public.battle_mistakes m
                     where m.user_id = p_user and m.battle_id = i.battle_id and m.kind || ':' || m.item_id = i.item_key) end,
@@ -1102,7 +1149,8 @@ begin
     'public.coach_topic_states(uuid, text, text)',
     'public.coach_item_visible(uuid, boolean, public.coach_items)',
     'public.coach_item_json(public.coach_items, smallint, boolean)', 'public.coach_course(uuid)',
-    'public.coach_unsynced_errors(uuid, text, integer)', 'public.coach_save_items(uuid, text, bigint, jsonb)',
+    'public.coach_unsynced_errors(uuid, text, integer)', 'public.coach_sentence_orders(text)',
+    'public.coach_valid_mistakes(uuid, text)', 'public.coach_save_items(uuid, text, bigint, jsonb)',
     'public.coach_plan_context(uuid, text, boolean)', 'public.coach_bare_word(text)', 'public.coach_pair_phrases(text, text, text[])', 'public.coach_save_plan(uuid, integer, jsonb, jsonb)',
     'public.coach_open_plan_session(uuid, uuid, text)', 'public.coach_week_review(uuid, uuid)',
     'public.coach_start_plan_day(uuid, uuid, uuid, integer, text, integer, jsonb)']::regprocedure[]

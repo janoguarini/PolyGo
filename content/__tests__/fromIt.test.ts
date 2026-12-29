@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { ALL_COURSES, COURSES, courseLanguageConfig, selectableCoursesFor } from '../../shared/courses';
+import {
+  ALL_COURSES,
+  COURSES,
+  courseLanguageConfig,
+  selectableCoursesFor,
+} from '../../shared/courses';
 import { fromEnCourse, fromEnWritingTasks } from '../from-en/course';
 import { ES_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-es-it';
 import { FR_FROM_IT_WRITING_TASKS } from '../from-en/generated/writing-fr-it';
@@ -14,6 +19,7 @@ import { RANKED_BANK_SOURCES } from '../ranked-bank';
 import { ES_WORD_RUSH_SUPPORT_FR } from '../word-rush/es-support';
 import { ES_WORD_RUSH_SUPPORT_IT } from '../word-rush/es-support-it';
 import { fromEnSql } from '../../scripts/build-from-en-sql';
+import { asCurrentContent } from '../../scripts/neutral-patch';
 
 /**
  * Cursos para italohablantes (docs/FROM_EN.md §8): los cursos de siempre con el apoyo en italiano
@@ -104,7 +110,9 @@ describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, w
     const generated = lessons.filter((l) => l.kind !== 'lesson' && l.kind !== 'context');
     expect(generated.length).toBeGreaterThan(100);
     for (const l of generated) {
-      expect(l.title).not.toMatch(/Review|Listening|Words of|Repaso|Escucha|Palabras|Révision|Revisão/);
+      expect(l.title).not.toMatch(
+        /Review|Listening|Words of|Repaso|Escucha|Palabras|Révision|Revisão/,
+      );
       for (const e of l.exercises)
         expect(e.prompt.replace(/“[^”]*”/g, '')).not.toMatch(
           /[¿¡]|Translate|Listen|Write|Match|What does|Traduce |Escucha|Escribe|Traduis|Traduza/,
@@ -116,7 +124,7 @@ describe.each(CASES)('$key (content/from-en)', ({ key, units, name, migration, w
   it('la carga es la salida exacta del generador y no publica nada', () => {
     const file = join(__dirname, '../../supabase/migrations', migration);
     const { sql } = fromEnSql(key);
-    expect(sql === readFileSync(file, 'utf8')).toBe(true);
+    expect(sql === asCurrentContent(readFileSync(file, 'utf8'))).toBe(true);
     expect(sql).not.toMatch(/is_published\s*=\s*true|set is_published/i);
     expect(sql).not.toContain(`"language_code":"${ns}"`);
     expect(sql).not.toMatch(/\((lo|la) dice /);

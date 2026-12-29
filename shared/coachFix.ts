@@ -3,7 +3,7 @@
  * por partida y siempre gratis: no abre el análisis de la partida, no gasta una sesión, no marca un día del
  * plan ni suma racha. El resultado se guarda como cualquier ejercicio del Coach y vuelve otro día.
  */
-import { courseKey } from './coachKits';
+import { courseKey, type CoachCourse } from './coachKits';
 import { CLASSIFIER_VERSION, PATTERN_COURSES } from './coachPatterns';
 import type { SessionItem } from './coachPlan';
 import { rankedExercises, type RankedMistake } from './coachSession';
@@ -41,14 +41,14 @@ export function buildFix(
   mistakes: readonly FixCandidate[],
   fill: readonly { text: string; translation: string }[],
   seed: string,
-  source: string,
+  course: CoachCourse,
 ): FixPayload | null {
-  const text = coachText(source);
+  const text = coachText(course.source);
   const order = [
     ...mistakes.filter((m) => m.kind === 'sentence'),
     ...mistakes.filter((m) => m.kind !== 'sentence'),
   ];
-  const [built] = rankedExercises(order, seed, text, 1, fill, true);
+  const [built] = rankedExercises(order, seed, text, 1, fill, true, course.target);
   const m = order.find((x) => x.id === built?.mistakeId);
   if (!built || !m) return null;
   const key = m.key ?? `${m.kind}:${m.item_id}`;
@@ -103,7 +103,7 @@ export async function startRankedFix(
     // Ya la hizo (o venció): no se ofrece dos veces.
     return data.payload ? { ...data.payload, session_id: data.session_id } : { phase: 'none' };
   }
-  const payload = buildFix(data.mistakes, data.fill, sessionId, course.source);
+  const payload = buildFix(data.mistakes, data.fill, sessionId, course);
   if (!payload) return { phase: 'none' };
   const saved = (await db('coach_start_fix', {
     p_user: userId,

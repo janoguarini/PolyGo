@@ -1,4 +1,4 @@
-import { withNeutralSpanish } from '../../scripts/neutral-patch';
+import { asCurrentContent } from '../../scripts/neutral-patch';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -212,7 +212,7 @@ describe('chino B1', () => {
     expect(zhB1Sql().sql).toBe(a.sql);
     // La carga histórica más la corrección de español neutro (scripts/neutral-patch.ts).
     expect(
-      withNeutralSpanish(
+      asCurrentContent(
         readFileSync(join(__dirname, '../../supabase/migrations/20270130120000_zh_b1.sql'), 'utf8'),
       ),
     ).toBe(a.sql);

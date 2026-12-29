@@ -18,7 +18,9 @@ export const readRollback = (file) =>
 
 export async function coachWorld(files) {
   const db = await createDb();
-  for (const file of files) await db.exec(readMigration(file));
+  // Los bancos de Ranked (en producción; siguen en pending/): de ahí salen los órdenes que valen.
+  const banks = ['20261227120000_word_rush_bank.sql', '20270118120000_ranked_bank.sql'];
+  for (const file of [...banks, ...files]) await db.exec(readMigration(file));
   // El reloj de prueba del entorno de desarrollo: corre los datos de la persona hacia atrás.
   const dev = readFileSync(at('../../tools/dev-local/dev.sql'), 'utf8');
   await db.exec('create schema if not exists dev');

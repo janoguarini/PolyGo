@@ -54,7 +54,12 @@ const HAN = /\p{Script=Han}/u;
 
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
 const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
-const sortedTokens = (tokens: readonly string[]) => [...tokens].map(norm).sort().join('|');
+/** Sin ¿ ¡: al cambiar el orden, el signo pasa a otra ficha y la corrección no lo mira. */
+const sortedTokens = (tokens: readonly string[]) =>
+  [...tokens]
+    .map((t) => norm(t.replace(/[¿¡]/g, '')))
+    .sort()
+    .join('|');
 
 /** Textos de las palabras de los cursos de ese idioma (todos los niveles y cursos cargados). */
 export function courseWordTexts(language: RankedBankLanguage): Set<string> {

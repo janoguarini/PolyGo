@@ -1,5 +1,6 @@
 import { HAN, languageConfig, type LanguageConfig } from '../shared/languages';
 import { enSrcPrompts } from './en-src/texts';
+import { withOrderVariants } from './order-variants';
 import type { ExerciseDef } from './types';
 
 /**
@@ -171,16 +172,22 @@ export function exercisesFor(language: LanguageConfig, namespace?: string) {
       translation: string,
       words: string[],
       extra: Extra = {},
-    ): ExerciseDef => ({
-      type: 'order_words',
-      skill: 'sentence_building',
-      prompt: t.order,
-      payload: { type: 'order_words', tokens: tokensOf(sentence), translation },
-      answer: han ? joinHan(sentence) : sentence,
-      words,
-      recommendedSeconds: 25,
-      ...extra,
-    }),
+    ): ExerciseDef => {
+      const answer = han ? joinHan(sentence) : sentence;
+      // Otros órdenes correctos de esa oración: los mismos en todos los cursos y en Ranked.
+      const accepted = withOrderVariants(language.code, answer, extra.acceptedAnswers);
+      return {
+        type: 'order_words',
+        skill: 'sentence_building',
+        prompt: t.order,
+        payload: { type: 'order_words', tokens: tokensOf(sentence), translation },
+        answer,
+        words,
+        recommendedSeconds: 25,
+        ...extra,
+        ...(accepted.length ? { acceptedAnswers: accepted } : {}),
+      };
+    },
 
     listenChoice: (
       audioText: string,

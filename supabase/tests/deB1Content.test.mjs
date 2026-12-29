@@ -4,7 +4,7 @@
 // que no publica nada. La última parte, DENTRO de esta base desechable (nunca en otra parte), aplica la
 // publicación (supabase/pending/), comprueba que es idempotente y que sólo cambia filas propias, y juega
 // cada lección con la corrección del servidor, encadenada por el desbloqueo.
-import { withNeutralSpanish } from '../../scripts/neutral-patch.ts';
+import { asCurrentContent } from '../../scripts/neutral-patch.ts';
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -28,7 +28,10 @@ const migration = (name) => readFileSync(new URL(name, migrationsDir), 'utf8');
 // La publicación vive en pending/ hasta aplicarse; después se mueve a migrations/ (y la base de
 // prueba ya la trae aplicada: el test comprueba que reaplicarla no cambia nada).
 const pending = (name) =>
-  readFileSync(new URL(name, existsSync(new URL(name, pendingDir)) ? pendingDir : migrationsDir), 'utf8');
+  readFileSync(
+    new URL(name, existsSync(new URL(name, pendingDir)) ? pendingDir : migrationsDir),
+    'utf8',
+  );
 
 const unitKey = (p) => `de-${p.level.toLowerCase()}-u${String(p.unit.position).padStart(2, '0')}`;
 const UNITS = DE_PATH_B1.map(unitKey);
@@ -109,7 +112,7 @@ before(async () => {
 
 test('la migración es la salida exacta del generador y no tiene sentencias destructivas ni de esquema', () => {
   const { sql } = frSql();
-  assert.equal(withNeutralSpanish(migration(DE_MIGRATION_B1)), sql);
+  assert.equal(asCurrentContent(migration(DE_MIGRATION_B1)), sql);
   const text = sql
     .replace(/\$content\$[\s\S]*?\$content\$/, '')
     .split('\n')
