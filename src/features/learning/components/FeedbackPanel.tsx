@@ -1,4 +1,5 @@
 import { CheckCircle2, XCircle } from 'lucide-react-native';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
@@ -24,6 +25,8 @@ interface Props {
   onContinue: () => void;
   /** Título al acertar (el Coach: «Ahora sí» cuando sale en la repetición). */
   praise?: string;
+  /** El Coach dice por qué, en lugar de la palabra y la explicación de siempre. null = nada. */
+  note?: ReactNode;
 }
 
 /**
@@ -33,19 +36,29 @@ interface Props {
  * - La explicación, al equivocarte o con otra forma aceptada (ahí aclara la diferencia), y siempre
  *   en comprensión en contexto.
  */
-export function FeedbackPanel({ exercise, verdict, word, answer, onContinue, praise }: Props) {
+export function FeedbackPanel({
+  exercise,
+  verdict,
+  word,
+  answer,
+  onContinue,
+  praise,
+  note,
+}: Props) {
   const styles = useStyles();
   const t = useStrings(feedbackStrings);
   const correct = verdict.correct;
   const match = answerMatch(verdict, answer);
   const same = (a: string, b: string) => canonicalForm(a) === canonicalForm(b);
-  const showWord = word !== null && !same(word.text, verdict.expected);
+  const own = note !== undefined;
+  const showWord = !own && word !== null && !same(word.text, verdict.expected);
   const example =
     match === 'wrong' && word?.example_en && !same(word.example_en, verdict.expected)
       ? word.example_en
       : null;
   // En comprensión en contexto la explicación es la evidencia del texto: va siempre.
   const showExplanation =
+    !own &&
     Boolean(exercise.explanation) &&
     (exercise.type === 'context_choice' || match === 'wrong' || match === 'alternative');
 
@@ -93,6 +106,7 @@ export function FeedbackPanel({ exercise, verdict, word, answer, onContinue, pra
         </View>
       ) : null}
 
+      {note}
       {showExplanation ? <Text color="text">{exercise.explanation}</Text> : null}
 
       <Button label={t.continue} size="lg" onPress={onContinue} />

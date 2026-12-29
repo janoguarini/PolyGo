@@ -27,7 +27,10 @@ export function LessonStreak({ count }: { count: number }) {
   const scale = useSharedValue(1);
   useEffect(() => {
     if (count < LESSON_STREAK_FROM) return;
-    scale.value = withSequence(withTiming(1.25, { duration: 120 }), withTiming(1, { duration: 180 }));
+    scale.value = withSequence(
+      withTiming(1.25, { duration: 120 }),
+      withTiming(1, { duration: 180 }),
+    );
   }, [count, scale]);
   const animated = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
   if (count < LESSON_STREAK_FROM) return null;
@@ -51,6 +54,13 @@ export function trailingCorrect(attempts: readonly { correct: boolean }[]): numb
   let n = 0;
   for (let i = attempts.length - 1; i >= 0 && attempts[i]!.correct; i--) n++;
   return n;
+}
+
+/** Con la última respuesta llegó a `n` seguidas por primera vez en la sesión. */
+export function firstRunOf(n: number, attempts: readonly { correct: boolean }[]): boolean {
+  let run = 0;
+  const at = attempts.findIndex((a) => (run = a.correct ? run + 1 : 0) === n);
+  return at >= 0 && at === attempts.length - 1;
 }
 
 const useStyles = themedStyles(() =>

@@ -70,6 +70,31 @@ export function preloadSounds() {
 /** Volumen de los efectos de Ranked: suenan seguido y a todo volumen molestan. */
 export const RANKED_VOLUME = 0.45;
 
+/** Hasta dónde sube el tono de los aciertos seguidos (en semitonos). */
+const MAX_STEPS = 9;
+let rising: AudioPlayer | null = null;
+
+/**
+ * El sonido de acierto, un semitono más agudo por cada uno seguido (el primero, normal). Tiene su propio
+ * reproductor: el de las lecciones nunca cambia de tono.
+ */
+export function playCorrectRising(inARow: number) {
+  if (!effectsEnabled) return;
+  try {
+    rising ??= createAudioPlayer(SOURCES.correct, { keepAudioSessionActive: true });
+    const p = rising;
+    // Sin corregir el tono: más rápido = más agudo.
+    p.shouldCorrectPitch = false;
+    p.setPlaybackRate(2 ** (Math.min(MAX_STEPS, Math.max(0, inARow - 1)) / 12));
+    void p
+      .seekTo(0)
+      .catch(() => {})
+      .finally(() => p.play());
+  } catch {
+    playSound('correct');
+  }
+}
+
 export function playSound(name: SoundEffect, options?: { volume?: number }) {
   if (!effectsEnabled) return;
   try {

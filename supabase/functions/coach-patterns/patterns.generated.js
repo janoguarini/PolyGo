@@ -10213,6 +10213,7 @@ function buildCoachSession(patterns, seed, options) {
     rankedTitle: text.rankedTitle
   };
 }
+var isFixExercise = (e) => /-fix-\d+$/.test(e.id);
 var isBankExercise = (e) => /-(duel|build)-\d+$/.test(e.id);
 function coachItemKey(e) {
   const p = e.payload;
@@ -10822,6 +10823,16 @@ function reviewItems(ctx) {
   }
   return ctx.items.filter((i) => i.practiced && i.fixed && i.state < 2 && (i.last_fail_on ?? "") < ctx.today).sort(byRecent).slice(0, 2);
 }
+function byBattle(exercises, items) {
+  const groups = /* @__PURE__ */ new Map();
+  for (const e of exercises) {
+    const battle = revengeOf(items[e.id]);
+    const key = battle ?? e.id;
+    groups.set(key, [...groups.get(key) ?? [], e]);
+  }
+  return [...groups.values()].flat().map((e, i) => ({ ...e, position: i + 1 }));
+}
+var revengeOf = (i) => i?.origin === "ranked" && !i.review ? i.battle_id ?? null : null;
 function checkOn(ctx) {
   const days = reviewItems(ctx).filter((i) => i.state === 1 || i.fixed).map((i) => i.last_ok_on ?? i.last_fail_on ?? "");
   return days.sort().at(-1) || null;
@@ -10917,16 +10928,20 @@ function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
       pairDrills(topic.pattern, topic.pair, pairs)
     ).map((b) => b.exercise);
     const isNew = (e) => !seen.has(coachItemKey(e));
+    const known = new Map(ctx.items.map((i) => [i.key, i]));
     let added = 0;
     for (const e of [...built.filter(isNew), ...built.filter((x) => !isNew(x))]) {
       if (full() || added >= max) break;
       const mine = !isBankExercise(e) && diagnostic?.patterns.includes(pattern);
       const example = pattern.examples[0];
+      const before = known.get(coachItemKey(e));
       const ok = push(
         e,
         {
           key: coachItemKey(e),
           origin: "coach",
+          ...before ? { state: before.state, last_ok_on: before.last_ok_on } : {},
+          ...isFixExercise(e) ? { fix: true } : {},
           // Lo falló recién, en las 6 preguntas.
           ...mine && example ? { given: example.givenText, expected: example.expectedText, failed_at: ctx.today } : {}
         },
@@ -11007,6 +11022,7 @@ function buildPlanDay(ctx, dayNumber, seed, diagnostic = null, pairs = null) {
     }
   }
   const title = day.topic_key && day.topic ? topicCopy(day.topic_key, day.topic, course).title : null;
+  exercises.splice(0, exercises.length, ...byBattle(exercises, items));
   return {
     own,
     payload: {

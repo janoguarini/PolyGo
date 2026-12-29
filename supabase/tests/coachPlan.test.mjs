@@ -7,6 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { as } from './harness.mjs';
 import { TZ } from './learningHelpers.mjs';
 import { coachWorld, readMigration, readRollback } from './coachHelpers.mjs';
+import { countsAfter, revengeOf } from '../../shared/coachPlan.ts';
 import { assertFreeSession, weekReview } from '../../shared/coachPlanService.ts';
 
 const FILE = '20270421120000_coach_plan.sql';
@@ -580,4 +581,66 @@ test('sonó «meet» y eligió el significado de «meat»: suena igual, no es un
   assert.equal((await home(user)).counts.to_train, 0);
   await battle(user, [['audio', see.id, 'see', see.t, other.t]]);
   assert.equal((await home(user)).counts.to_train, 1);
+});
+
+for (const [name, right] of [
+  ['todo bien', () => true],
+  ['todo mal', () => false],
+  ['mitad y mitad', (_, i) => i % 2 === 0],
+]) {
+  test(`el contador de la sesión termina en el número del servidor: ${name}, tres días`, async () => {
+    const user = await learner();
+    await grantPlus(user);
+    await lesson(user, 3);
+    await battle(user, MANY);
+    for (let day = 1; day <= 3; day++) {
+      const s = await start(user);
+      const tries = new Map(s.exercises.map((e, i) => [e.id, right(e, i)]));
+      const today = (
+        await rpc('coach_plan_context', { p_user: user, p_tz: TZ, p_materials: false })
+      ).today;
+      const expected = countsAfter(s.counts, s.items, tries, today);
+      const result = await finish(user, s, right);
+      const { mastered, got_it, to_train, from_ranked, from_lessons } = result.counts;
+      assert.deepEqual({ mastered, got_it, to_train, from_ranked, from_lessons }, expected);
+      assert.equal(
+        mastered + got_it + to_train,
+        s.counts.mastered + s.counts.got_it + s.counts.to_train + newErrors(s, tries),
+      );
+      await nextDay(user);
+    }
+  });
+}
+/** Lo que todavía no era un error suyo y falló hoy: entra a la suma. */
+const newErrors = (s, tries) =>
+  [...tries].filter(([id, ok]) => !ok && s.items[id].state == null).length;
+
+test('los de una misma partida van juntos, y lo de otro día abre la sesión', async () => {
+  const user = await learner();
+  await lesson(user, 2);
+  await battle(user, MANY.slice(0, 4), { opponent: 'Lucía' });
+  await battle(
+    user,
+    [
+      S('s9', 'Él es mi amigo', 'He is my friend', 'He is mi friend'),
+      ['swipe', 'w-cat', 'cat', 'gato', 'perro'],
+    ],
+    { opponent: 'Lucas' },
+  );
+  const s = await start(user);
+  const runs = [];
+  for (const e of s.exercises) {
+    const id = revengeOf(s.items[e.id]) ?? e.id;
+    if (runs.at(-1) !== id) runs.push(id);
+  }
+  assert.equal(new Set(runs).size, runs.length);
+  assert.ok(new Set(Object.values(s.items).map((i) => i.opponent)).size >= 2);
+  assert.deepEqual(
+    s.exercises.map((e) => e.position),
+    s.exercises.map((_, i) => i + 1),
+  );
+  await finish(user, s);
+  await nextDay(user);
+  const two = await start(user);
+  assert.ok(two.items[two.exercises[0].id].review);
 });

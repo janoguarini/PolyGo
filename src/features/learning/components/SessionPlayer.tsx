@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { X } from 'lucide-react-native';
-import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -10,7 +10,7 @@ import { pictureEmojis } from '@shared/wordRush';
 
 import { Button, ProgressBar, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
-import { playSound } from '@/lib/sounds';
+import { playCorrectRising, playSound } from '@/lib/sounds';
 import { useKeyboardVisible } from '@/lib/useKeyboardVisible';
 
 import type { WordRow } from '../api';
@@ -32,10 +32,11 @@ import { AnswerInput } from './AnswerInput';
 import { DragScrollView } from './WordOrderBoard';
 import { AnswerRecap } from './AnswerRecap';
 import { ExercisePrompt } from './ExercisePrompt';
+import { StreakGlow } from './StreakGlow';
 import { FOX_CHEER_SOUND_DELAY_MS, FoxCheer, useFoxCheerPlayer } from './FoxCheer';
 import { FeedbackPanel } from './FeedbackPanel';
 import type { BlankFill } from './BlankSentence';
-import { LessonStreak, trailingCorrect } from './LessonStreak';
+import { firstRunOf, LessonStreak, trailingCorrect } from './LessonStreak';
 import { SpeakAnswer } from './SpeakAnswer';
 
 /** Reloj de pared para medir tiempos de respuesta (sólo en efectos y manejadores de eventos). */
@@ -81,6 +82,38 @@ export interface InstantGrader {
   ) => Promise<RemoteGrade>;
 }
 
+/** Lo que se acaba de responder. */
+export interface StageAnswer {
+  exercise: Exercise;
+  verdict: AnswerVerdict;
+  answer: string | null;
+  firstTry: boolean;
+  attempts: readonly Attempt[];
+}
+
+/**
+ * La sesión del Coach. Sin esto, el reproductor es el de siempre (lecciones, repasos, nivelación): lo que
+ * cambia es racha de seguidas con sonido que sube, un festejo por sesión y el botón fijo abajo.
+ */
+export interface PlayerStage {
+  /** Al lado de la barra: cuántos errores le quedan. */
+  counter: (attempts: readonly Attempt[]) => ReactNode;
+  /** Una pantalla corta antes de un ejercicio. Llama a `onDone` una vez. */
+  intro?: (exerciseId: string, onDone: () => void) => ReactNode;
+  /** El centro del feedback: puede envolver o reemplazar el resumen de siempre. */
+  recap: (a: StageAnswer, recap: ReactNode) => ReactNode;
+  praise: (a: StageAnswer) => string | undefined;
+  /** Debajo del título, en lugar de la explicación del ejercicio. null = nada. */
+  note: (a: StageAnswer) => ReactNode;
+  cheerTitle: string;
+  /** Con lector de pantalla o «reducir movimiento» no hay festejo a pantalla completa. */
+  calm: boolean;
+}
+
+/** Cuántas seguidas festeja el Coach, una vez por sesión, y desde cuántas brilla. */
+const STAGE_CHEER_AT = 5;
+const STAGE_GLOW_FROM = 3;
+
 interface Props {
   exercises: Exercise[];
   words: Record<string, WordRow>;
@@ -124,6 +157,7 @@ interface Props {
   cheerEvery?: number;
   /** Título del acierto en la repetición de un error (el Coach: «Ahora sí»). */
   retryPraise?: string;
+  stage?: PlayerStage;
 }
 
 export function SessionPlayer({
@@ -143,6 +177,7 @@ export function SessionPlayer({
   newWordHints,
   cheerEvery,
   retryPraise,
+  stage,
 }: Props) {
   const styles = useStyles();
   // Con el teclado abierto (respuestas escritas) los espacios se achican: «Comprobar» queda a la
@@ -240,14 +275,22 @@ export function SessionPlayer({
   const [initialCorrect] = useState(correctCount);
   const [cheerDone, setCheerDone] = useState(0);
   // El video se carga al entrar en la lección: cuando llega el festejo arranca al instante.
-  const cheerPlayer = useFoxCheerPlayer(Boolean(cheerEvery));
-  const cheer =
-    cheerEvery &&
+  const cheerPlayer = useFoxCheerPlayer(Boolean(cheerEvery) || (Boolean(stage) && !stage?.calm));
+  const inARow = trailingCorrect(state.attempts);
+  const stageCheer =
+    stage &&
+    !stage.calm &&
     state.phase === 'feedback' &&
-    state.lastVerdict?.correct &&
-    correctCount > initialCorrect &&
-    correctCount % cheerEvery === 0 &&
-    cheerDone !== correctCount
+    !cheerDone &&
+    firstRunOf(STAGE_CHEER_AT, state.attempts);
+  const cheer = stageCheer
+    ? STAGE_CHEER_AT
+    : cheerEvery &&
+        state.phase === 'feedback' &&
+        state.lastVerdict?.correct &&
+        correctCount > initialCorrect &&
+        correctCount % cheerEvery === 0 &&
+        cheerDone !== correctCount
       ? correctCount
       : null;
   useEffect(() => {
@@ -260,7 +303,26 @@ export function SessionPlayer({
     return () => clearTimeout(sound);
   }, [cheer]);
 
+  // La pantalla corta de antes (la revancha), una vez y sólo en el primer intento.
+  const [introsSeen, setIntrosSeen] = useState<ReadonlySet<string>>(() => new Set());
+  useEffect(() => {
+    // El tiempo de respuesta empieza cuando se ve el ejercicio.
+    if (introsSeen.size > 0) shownAt.current = nowMs();
+  }, [introsSeen]);
+
   if (!exercise || state.phase === 'finished' || skipNow) return null;
+
+  if (
+    stage?.intro &&
+    state.phase === 'answering' &&
+    !introsSeen.has(exercise.id) &&
+    !state.attempts.some((a) => a.exerciseId === exercise.id)
+  ) {
+    const intro = stage.intro(exercise.id, () => {
+      setIntrosSeen((seen) => new Set(seen).add(exercise.id));
+    });
+    if (intro) return intro;
+  }
 
   // ¿Este ejercicio se resuelve escuchando? («Escucha y elige» o un audio de comprensión.)
   const needsAudio = needsListening(exercise);
@@ -285,7 +347,8 @@ export function SessionPlayer({
     responseMs: number,
     assists?: Record<string, number | boolean>,
   ) => {
-    playSound(verdict.correct ? 'correct' : 'incorrect');
+    if (stage && verdict.correct) playCorrectRising(inARow + 1);
+    else playSound(verdict.correct ? 'correct' : 'incorrect');
     if (Platform.OS !== 'web') {
       void Haptics.notificationAsync(
         verdict.correct
@@ -423,6 +486,41 @@ export function SessionPlayer({
     </Pressable>
   ) : null;
 
+  const stageAnswer: StageAnswer | null =
+    stage && state.phase === 'feedback' && state.lastVerdict
+      ? {
+          exercise: shown,
+          verdict: state.lastVerdict,
+          answer: state.lastAnswer,
+          firstTry: attemptNumber === 1,
+          attempts: state.attempts,
+        }
+      : null;
+  const recap =
+    state.phase === 'feedback' && state.lastVerdict ? (
+      <AnswerRecap
+        exercise={shown}
+        verdict={state.lastVerdict}
+        answer={state.lastAnswer}
+        meaning={listenMeaning(exercise, words, state.lastVerdict.expected)}
+      />
+    ) : null;
+  const panel =
+    state.phase === 'feedback' && state.lastVerdict ? (
+      <FeedbackPanel
+        exercise={shown}
+        verdict={state.lastVerdict}
+        word={word}
+        answer={state.lastAnswer}
+        onContinue={() => dispatch({ type: 'continue' })}
+        praise={
+          (stageAnswer && stage?.praise(stageAnswer)) ||
+          (attemptNumber > 1 ? retryPraise : undefined)
+        }
+        note={stageAnswer ? stage!.note(stageAnswer) : undefined}
+      />
+    ) : null;
+
   return (
     <SafeAreaView style={styles.fill} edges={['top', 'bottom']}>
       <KeyboardAvoidingView style={styles.flex} behavior="padding">
@@ -440,7 +538,11 @@ export function SessionPlayer({
             <ProgressBar value={progress(state)} height={10} accessibilityLabel={t.progress} />
           </View>
           {/* Racha dentro de la lección («🔥 3 seguidas»): va con el festejo del zorro. */}
-          {cheerEvery ? <LessonStreak count={trailingCorrect(state.attempts)} /> : null}
+          {stage ? (
+            stage.counter(state.attempts)
+          ) : cheerEvery ? (
+            <LessonStreak count={inARow} />
+          ) : null}
         </View>
 
         <DragScrollView
@@ -448,11 +550,14 @@ export function SessionPlayer({
           keyboardShouldPersistTaps="handled"
         >
           {badge ? (
-            <View style={[styles.badge, { borderColor: badge.color }]}>
-              <View style={[styles.badgeDot, { backgroundColor: badge.color }]} />
-              <Text variant="caption" color="textStrong" style={styles.badgeText}>
-                {badge.label}
-              </Text>
+            <View style={stage ? styles.badgeRow : undefined}>
+              <View style={[styles.badge, { borderColor: badge.color }]}>
+                <View style={[styles.badgeDot, { backgroundColor: badge.color }]} />
+                <Text variant="caption" color="textStrong" style={styles.badgeText}>
+                  {badge.label}
+                </Text>
+              </View>
+              {stage ? <LessonStreak count={inARow} /> : null}
             </View>
           ) : null}
           {isRetry ? (
@@ -501,21 +606,9 @@ export function SessionPlayer({
             // Abajo, donde estaba "Comprobar": el pulgar no tiene que moverse.
             <View style={styles.feedback}>
               <View style={styles.recap}>
-                <AnswerRecap
-                  exercise={shown}
-                  verdict={state.lastVerdict}
-                  answer={state.lastAnswer}
-                  meaning={listenMeaning(exercise, words, state.lastVerdict.expected)}
-                />
+                {stageAnswer ? stage!.recap(stageAnswer, recap) : recap}
               </View>
-              <FeedbackPanel
-                exercise={shown}
-                verdict={state.lastVerdict}
-                word={word}
-                answer={state.lastAnswer}
-                onContinue={() => dispatch({ type: 'continue' })}
-                praise={attemptNumber > 1 ? retryPraise : undefined}
-              />
+              {stage ? null : panel}
             </View>
           ) : (
             <>
@@ -562,10 +655,18 @@ export function SessionPlayer({
             </>
           )}
         </DragScrollView>
+        {/* El Coach: fijo abajo, así «Continuar» se ve siempre (también con letra grande). */}
+        {stage && panel ? <View style={styles.pinned}>{panel}</View> : null}
       </KeyboardAvoidingView>
+      {stage ? <StreakGlow on={inARow >= STAGE_GLOW_FROM} color={badge?.color} /> : null}
       {/* Montado toda la lección (invisible): el zorro aparece al instante y siempre se ve. */}
-      {cheerEvery ? (
-        <FoxCheer count={cheer} player={cheerPlayer} onDone={() => setCheerDone(correctCount)} />
+      {cheerEvery || (stage && !stage.calm) ? (
+        <FoxCheer
+          count={cheer}
+          player={cheerPlayer}
+          title={stage?.cheerTitle}
+          onDone={() => setCheerDone(correctCount)}
+        />
       ) : null}
     </SafeAreaView>
   );
@@ -633,7 +734,10 @@ const useStyles = themedStyles(() =>
     },
     close: { width: 32, height: 44, justifyContent: 'center' },
     meta: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    badgeRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
+    pinned: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
     badge: {
+      flexShrink: 1,
       flexDirection: 'row',
       alignItems: 'center',
       alignSelf: 'flex-start',
@@ -645,7 +749,7 @@ const useStyles = themedStyles(() =>
       backgroundColor: 'rgba(0,0,0,0.2)',
     },
     badgeDot: { width: 8, height: 8, borderRadius: 4 },
-    badgeText: { fontWeight: '800' },
+    badgeText: { fontWeight: '800', flexShrink: 1 },
     pinyin: {
       paddingHorizontal: spacing.md,
       height: 32,

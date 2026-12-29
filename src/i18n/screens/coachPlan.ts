@@ -77,8 +77,8 @@ export const coachPlanStrings = defineStrings({
     // De dónde salió cada ejercicio
     fromRanked: (rival: string | null) =>
       rival ? `De tu Ranked contra ${rival}` : 'De una Ranked',
-    fromLesson: (given: string | null) =>
-      given ? `En una lección pusiste «${given}»` : 'La fallaste en una lección',
+    fromLesson: 'La fallaste en una lección',
+    fromQuizOnly: 'De las 6 preguntas de hoy',
     fromQuiz: (given: string) => `Recién pusiste «${given}»`,
     fromTopic: (topic: string) => `Para practicar: ${topic}`,
     fromWord: 'Una palabra que ya estudiaste',
@@ -200,8 +200,8 @@ export const coachPlanStrings = defineStrings({
     introCta: 'See my week',
     fromRanked: (rival: string | null) =>
       rival ? `From your Ranked against ${rival}` : 'From a Ranked match',
-    fromLesson: (given: string | null) =>
-      given ? `In a lesson you put “${given}”` : 'You missed this in a lesson',
+    fromLesson: 'You missed this in a lesson',
+    fromQuizOnly: 'From today’s 6 questions',
     fromQuiz: (given: string) => `You just put “${given}”`,
     fromTopic: (topic: string) => `Practicing: ${topic}`,
     fromWord: 'A word you’ve already studied',
@@ -321,8 +321,8 @@ export const coachPlanStrings = defineStrings({
     introCta: 'Ver minha semana',
     fromRanked: (rival: string | null) =>
       rival ? `Da sua Ranked contra ${rival}` : 'De uma Ranked',
-    fromLesson: (given: string | null) =>
-      given ? `Em uma lição você colocou “${given}”` : 'Você errou esta em uma lição',
+    fromLesson: 'Você errou esta em uma lição',
+    fromQuizOnly: 'Das 6 perguntas de hoje',
     fromQuiz: (given: string) => `Agora há pouco você colocou “${given}”`,
     fromTopic: (topic: string) => `Para praticar: ${topic}`,
     fromWord: 'Uma palavra que você já estudou',
@@ -444,8 +444,8 @@ export const coachPlanStrings = defineStrings({
     introCta: 'Vedi la mia settimana',
     fromRanked: (rival: string | null) =>
       rival ? `Dalla tua Ranked contro ${rival}` : 'Da una Ranked',
-    fromLesson: (given: string | null) =>
-      given ? `In una lezione hai messo «${given}»` : 'L’hai sbagliata in una lezione',
+    fromLesson: 'L’hai sbagliata in una lezione',
+    fromQuizOnly: 'Dalle 6 domande di oggi',
     fromQuiz: (given: string) => `Poco fa hai messo «${given}»`,
     fromTopic: (topic: string) => `Per praticare: ${topic}`,
     fromWord: 'Una parola che hai già studiato',
@@ -567,8 +567,8 @@ export const coachPlanStrings = defineStrings({
           : `J’ai préparé ta semaine avec les ${n} thèmes les plus difficiles pour toi.`,
     introCta: 'Voir ma semaine',
     fromRanked: (rival: string | null) => (rival ? `De ta Ranked contre ${rival}` : 'D’une Ranked'),
-    fromLesson: (given: string | null) =>
-      given ? `Dans une leçon tu as mis « ${given} »` : 'Tu l’as ratée dans une leçon',
+    fromLesson: 'Tu l’as ratée dans une leçon',
+    fromQuizOnly: 'Des 6 questions d’aujourd’hui',
     fromQuiz: (given: string) => `Tu viens de mettre « ${given} »`,
     fromTopic: (topic: string) => `Pour pratiquer : ${topic}`,
     fromWord: 'Un mot que tu as déjà étudié',

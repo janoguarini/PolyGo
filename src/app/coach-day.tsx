@@ -21,6 +21,7 @@ import { trackCoach } from '@/features/coach/plan/events';
 import { DayFinal } from '@/features/coach/plan/DayFinal';
 import { sessionBadges } from '@/features/coach/plan/origin';
 import { dayResult, type DayResult } from '@/features/coach/plan/result';
+import { useCoachStage } from '@/features/coach/plan/stage';
 import { simulating } from '@/features/coach/plan/simulate';
 import { WeekFinal } from '@/features/coach/plan/WeekFinal';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
@@ -168,6 +169,8 @@ function CoachDayScreen() {
     [session, t, today],
   );
 
+  const stage = useCoachStage(session, badges, today);
+
   if (phase.kind === 'loading') return <LoadingState label={t.preparing} />;
   if (phase.kind === 'error') {
     return (
@@ -209,6 +212,7 @@ function CoachDayScreen() {
         seed={phase.id}
         grade={grade}
         badges={badges}
+        stage={stage}
         // Lo fallado vuelve una vez al final; acertar así no cuenta como primer intento.
         maxRetries={1}
         retryPraise={t.nowYes}

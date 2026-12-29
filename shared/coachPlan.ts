@@ -16,6 +16,7 @@ import {
   COACH_MIN_PATTERN_SESSION,
   coachItemKey,
   isBankExercise,
+  isFixExercise,
   norm,
   patternExercises,
   rankedExercises,
@@ -509,6 +510,48 @@ export interface SessionItem {
   last_ok_on?: string | null;
   /** «La arreglaste ayer. ¿Todavía te sale?» */
   review?: boolean;
+  /** «Corrige tu error»: la consigna ya muestra lo que puso. */
+  fix?: boolean;
+}
+
+const wasOk = (i: SessionItem, today: string) => Boolean(i.last_ok_on && i.last_ok_on < today);
+
+/** Acertar esto hoy a la primera lo deja Superado: ya le había salido otro día. */
+export const masters = (i: SessionItem | undefined, today: string) =>
+  Boolean(i && i.state === 1 && wasOk(i, today));
+
+/**
+ * Los tres montones después de la sesión, con la misma regla que coach_units: vale el primer intento. Sólo
+ * mueve lo que es un error suyo (o se vuelve uno). Al terminar mandan los números del servidor.
+ */
+export function countsAfter(
+  counts: CoachCounts,
+  items: Record<string, SessionItem>,
+  firstTries: ReadonlyMap<string, boolean>,
+  today: string,
+): CoachCounts {
+  const out = { ...counts };
+  const from = (i: SessionItem, n: number) => {
+    out.to_train += n;
+    if (i.origin === 'ranked') out.from_ranked += n;
+    else out.from_lessons += n;
+  };
+  for (const [id, ok] of firstTries) {
+    const item = items[id];
+    if (!item) continue;
+    if (ok && item.state === 0) {
+      from(item, -1);
+      out.got_it += 1;
+    } else if (ok && masters(item, today)) {
+      out.got_it -= 1;
+      out.mastered += 1;
+    } else if (!ok && item.state !== 0) {
+      if (item.state === 1) out.got_it -= 1;
+      if (item.state === 2) out.mastered -= 1;
+      from(item, 1);
+    }
+  }
+  return out;
 }
 
 export interface PlanPayload extends Omit<CoachStartPayload, 'items'> {
@@ -616,6 +659,21 @@ export function reviewItems(ctx: PlanMaterials): PlanItem[] {
     .sort(byRecent)
     .slice(0, 2);
 }
+
+/** Los de una misma partida, juntos (la revancha), en el lugar del primero. Lo de otro día no se mueve. */
+export function byBattle(exercises: readonly Exercise[], items: PlanPayload['items']): Exercise[] {
+  const groups = new Map<string, Exercise[]>();
+  for (const e of exercises) {
+    const battle = revengeOf(items[e.id]);
+    const key = battle ?? e.id;
+    groups.set(key, [...(groups.get(key) ?? []), e]);
+  }
+  return [...groups.values()].flat().map((e, i) => ({ ...e, position: i + 1 }));
+}
+
+/** La partida de la que es revancha, o null. */
+export const revengeOf = (i: SessionItem | undefined): string | null =>
+  i?.origin === 'ranked' && !i.review ? (i.battle_id ?? null) : null;
 
 /** El último día que le salió algo que hoy se comprueba. null = hoy no hay nada de otro día. */
 export function checkOn(ctx: PlanMaterials): string | null {
@@ -741,16 +799,21 @@ export function buildPlanDay(
       pairDrills(topic.pattern, topic.pair, pairs),
     ).map((b) => b.exercise);
     const isNew = (e: Exercise) => !seen.has(coachItemKey(e));
+    const known = new Map(ctx.items.map((i) => [i.key, i]));
     let added = 0;
     for (const e of [...built.filter(isNew), ...built.filter((x) => !isNew(x))]) {
       if (full() || added >= max) break;
       const mine = !isBankExercise(e) && diagnostic?.patterns.includes(pattern);
       const example = pattern.examples[0];
+      // Una frase del Coach que ya falló otro día es un error suyo: cuenta como tal.
+      const before = known.get(coachItemKey(e));
       const ok = push(
         e,
         {
           key: coachItemKey(e),
           origin: 'coach',
+          ...(before ? { state: before.state, last_ok_on: before.last_ok_on } : {}),
+          ...(isFixExercise(e) ? { fix: true } : {}),
           // Lo falló recién, en las 6 preguntas.
           ...(mine && example
             ? { given: example.givenText, expected: example.expectedText, failed_at: ctx.today }
@@ -849,6 +912,7 @@ export function buildPlanDay(
 
   const title =
     day.topic_key && day.topic ? topicCopy(day.topic_key, day.topic, course).title : null;
+  exercises.splice(0, exercises.length, ...byBattle(exercises, items));
   return {
     own,
     payload: {

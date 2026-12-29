@@ -1,5 +1,5 @@
 import type { SessionItem } from '@shared/coachPlan';
-import { topicCopy } from '@shared/coachPlan';
+import { revengeOf, topicCopy } from '@shared/coachPlan';
 import type { PlanSession } from '@shared/coachPlanService';
 
 import { colors } from '@/design-system';
@@ -9,7 +9,7 @@ import { daysBetween } from './result';
 
 const clip = (s: string, max = 44) => (s.length > max ? `${s.slice(0, max - 1)}…` : s);
 
-/** De dónde salió cada ejercicio, con un dato suyo. */
+/** De dónde salió cada ejercicio. Lo que había puesto no se dice antes de responder: da pistas. */
 export function originLabel(
   t: PlanCopy,
   item: SessionItem | undefined,
@@ -22,16 +22,24 @@ export function originLabel(
       ? t.again(daysBetween(item.last_ok_on, today))
       : t.againMissed;
   }
-  const given = item.given && item.given !== item.expected ? clip(item.given) : null;
   if (item.origin === 'ranked') return t.fromRanked(item.opponent ?? null);
-  if (item.origin === 'lesson') return t.fromLesson(given);
-  if (item.origin === 'word') return item.failed_at ? t.fromLesson(null) : t.fromWord;
-  if (given) return t.fromQuiz(given);
+  if (item.origin === 'lesson') return t.fromLesson;
+  if (item.origin === 'word') return item.failed_at ? t.fromLesson : t.fromWord;
+  // «Corrige tu error»: la consigna ya la muestra.
+  if (item.fix && item.given) return t.fromQuiz(clip(item.given));
+  if (item.failed_at) return t.fromQuizOnly;
   return topic ? t.fromTopic(topic) : null;
 }
 
+/** Un color por rival, en el orden en que aparecen. */
+const RIVAL_COLORS = [colors.primarySoft, '#38BDF8', '#F472B6', '#FB923C'];
+const LESSON_COLOR = '#FB7185';
+
 export function sessionBadges(t: PlanCopy, session: PlanSession, today: string) {
   const out: Record<string, { label: string; color: string }> = {};
+  const battles = [...new Set(session.exercises.map((e) => revengeOf(session.items[e.id])))].filter(
+    Boolean,
+  );
   for (const { id } of session.exercises) {
     const item = session.items[id];
     const key = session.topicOf[id];
@@ -45,9 +53,9 @@ export function sessionBadges(t: PlanCopy, session: PlanSession, today: string) 
       color: item?.review
         ? colors.success
         : item?.origin === 'ranked'
-          ? colors.primarySoft
+          ? RIVAL_COLORS[Math.max(0, battles.indexOf(revengeOf(item))) % RIVAL_COLORS.length]!
           : item?.failed_at
-            ? '#FB7185'
+            ? LESSON_COLOR
             : colors.gold,
     };
   }

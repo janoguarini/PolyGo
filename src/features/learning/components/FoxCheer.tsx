@@ -69,10 +69,13 @@ export function useFoxCheerPlayer(enabled: boolean): VideoPlayer {
 export function FoxCheer({
   count,
   player,
+  title,
   onDone,
 }: {
   count: number | null;
   player: VideoPlayer;
+  /** En lugar de «¡5 correctas!» (el Coach: «¡5 seguidas!»). */
+  title?: string;
   onDone: () => void;
 }) {
   const styles = useStyles();
@@ -153,14 +156,14 @@ export function FoxCheer({
         onPress={close}
         disabled={!visible}
         accessibilityRole="button"
-        accessibilityLabel={visible ? `${t.title(shown)} ${line}` : undefined}
+        accessibilityLabel={visible ? `${title ?? t.title(shown)} ${line}` : undefined}
         accessibilityLiveRegion="polite"
       >
         <Animated.View style={[styles.titles, titleStyle]}>
           {visible ? (
             <>
               <Text variant="display" color="textStrong" align="center">
-                {t.title(shown)}
+                {title ?? t.title(shown)}
               </Text>
               <Text variant="title" color="gold" align="center">
                 {line}
