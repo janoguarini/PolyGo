@@ -81,6 +81,8 @@ export const coachPlanStrings = defineStrings({
     fromQuiz: (given: string) => `Recién pusiste «${given}»`,
     fromTopic: (topic: string) => `Para practicar: ${topic}`,
     fromWord: 'Una palabra que ya estudiaste',
+    newWord: 'Palabra nueva',
+    newWordGo: 'Practicarla',
     again: (days: number) =>
       days <= 1
         ? 'La arreglaste ayer. ¿Todavía te sale?'
@@ -203,6 +205,8 @@ export const coachPlanStrings = defineStrings({
     fromQuiz: (given: string) => `You just put “${given}”`,
     fromTopic: (topic: string) => `Practicing: ${topic}`,
     fromWord: 'A word you’ve already studied',
+    newWord: 'New word',
+    newWordGo: 'Practice it',
     again: (days: number) =>
       days <= 1
         ? 'You fixed this yesterday. Still got it?'
@@ -323,6 +327,8 @@ export const coachPlanStrings = defineStrings({
     fromQuiz: (given: string) => `Agora há pouco você colocou “${given}”`,
     fromTopic: (topic: string) => `Para praticar: ${topic}`,
     fromWord: 'Uma palavra que você já estudou',
+    newWord: 'Palavra nova',
+    newWordGo: 'Praticar',
     again: (days: number) =>
       days <= 1
         ? 'Você corrigiu esta ontem. Ainda acerta?'
@@ -445,6 +451,8 @@ export const coachPlanStrings = defineStrings({
     fromQuiz: (given: string) => `Poco fa hai messo «${given}»`,
     fromTopic: (topic: string) => `Per praticare: ${topic}`,
     fromWord: 'Una parola che hai già studiato',
+    newWord: 'Parola nuova',
+    newWordGo: 'Esercitati',
     again: (days: number) =>
       days <= 1
         ? 'L’hai corretta ieri. Ti riesce ancora?'
@@ -567,6 +575,8 @@ export const coachPlanStrings = defineStrings({
     fromQuiz: (given: string) => `Tu viens de mettre « ${given} »`,
     fromTopic: (topic: string) => `Pour pratiquer : ${topic}`,
     fromWord: 'Un mot que tu as déjà étudié',
+    newWord: 'Nouveau mot',
+    newWordGo: 'Le pratiquer',
     again: (days: number) =>
       days <= 1
         ? 'Tu l’as corrigée hier. Tu y arrives encore ?'

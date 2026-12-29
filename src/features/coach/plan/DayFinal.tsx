@@ -71,6 +71,7 @@ export function DayFinal({
   xp,
   onPlus,
   onMore,
+  moreLabel,
   onDone,
 }: {
   result: DayResult;
@@ -93,6 +94,8 @@ export function DayFinal({
   onPlus: () => void;
   /** Con Plus y lo de hoy ya guardado: otra sesión. */
   onMore?: () => void;
+  /** Cuando hoy no queda nada: a dónde sigue. */
+  moreLabel?: string;
   onDone: () => void;
 }) {
   const styles = useStyles();
@@ -140,14 +143,15 @@ export function DayFinal({
     if (landed) playSound('complete');
   }, [landed]);
 
-  const title = clean ? t.clean : f.hard;
+  const learned = result.learned > 0 ? f.learned(result.learned) : null;
+  const title = clean ? t.clean : (learned ?? f.hard);
   const said = useRef(false);
   useEffect(() => {
     if (!reader || said.current) return;
     said.current = true;
     AccessibilityInfo.announceForAccessibility(
       hero
-        ? `${total} ${label}. ${hero.text}${hero.meaning ? ` = ${hero.meaning}` : ''}`
+        ? `${total} ${label}. ${hero.text}${hero.meaning ? ` = ${hero.meaning}` : ''}${learned ? `. ${learned}` : ''}`
         : `${title}. ${practiced ?? ''}`,
     );
   }, [reader, hero, total, label, title, practiced]);
@@ -155,7 +159,15 @@ export function DayFinal({
   useSeen('coach_final_seen', {
     day: planDay,
     ...(extra ? { extra: true } : {}),
-    type: beaten ? 'mastered' : hero ? 'improved' : clean ? 'clean' : 'practiced',
+    type: beaten
+      ? 'mastered'
+      : hero
+        ? 'improved'
+        : learned
+          ? 'learned'
+          : clean
+            ? 'clean'
+            : 'practiced',
   });
 
   const says = clean ? null : finalLine(voice, result, tomorrow !== null && !offer);
@@ -172,7 +184,9 @@ export function DayFinal({
         ) : (
           <>
             <Button label={t.finish} size="lg" onPress={onDone} />
-            {onMore ? <Button label={w.more} variant="secondary" onPress={onMore} /> : null}
+            {onMore ? (
+              <Button label={moreLabel ?? w.more} variant="secondary" onPress={onMore} />
+            ) : null}
           </>
         )
       }
@@ -233,6 +247,11 @@ export function DayFinal({
               ) : null}
             </View>
           )}
+          {hero && learned ? (
+            <Text variant="bodyStrong" color="gold" align="center">
+              {learned}
+            </Text>
+          ) : null}
           {clean ? null : (
             <Text variant="caption" color="text" align="center">
               {t.firstTry(result.right, result.total)}

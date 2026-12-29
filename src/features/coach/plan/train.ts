@@ -45,7 +45,9 @@ export function trainDoor(home: { data?: CoachHome; isLoading: boolean }): Train
       free: spends ? { nth: of - data.trial_remaining + 1, of } : null,
     };
   }
-  return { kind: data.plus && data.counts.to_train > 0 ? 'loose' : 'done' };
+  // Con palabras nuevas y sin errores para hoy, «Entrenar mis errores» no abre nada.
+  const errors = data.counts.to_train > 0 && (data.extra === undefined || data.extra === 'errors');
+  return { kind: data.plus && errors ? 'loose' : 'done' };
 }
 
 /** «Seguir entrenando». Cada una es una pantalla nueva, también desde el final de otra. */

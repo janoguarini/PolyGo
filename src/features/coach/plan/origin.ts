@@ -22,6 +22,7 @@ export function originLabel(
       ? t.again(daysBetween(item.last_ok_on, today))
       : t.againMissed;
   }
+  if (item.new) return t.newWord;
   if (item.origin === 'ranked') return t.fromRanked(item.opponent ?? null);
   if (item.origin === 'lesson') return t.fromLesson;
   if (item.origin === 'word') return item.failed_at ? t.fromLesson : t.fromWord;

@@ -18,6 +18,7 @@ import {
 } from '@shared/arcade';
 import type { CoachCourse } from '@shared/coachKits';
 import type { PlanSession } from '@shared/coachPlanService';
+import { ROUND_MIN_WORDS } from '@shared/coachRound';
 import { norm } from '@shared/coachSession';
 import type { RushWord } from '@shared/wordRush';
 
@@ -37,7 +38,7 @@ export const ROUND_RULES: ArcadeRules = {
   durationMs: 30_000,
   frenzyMs: 10_000,
   connectPairs: 4,
-  minWords: 6,
+  minWords: ROUND_MIN_WORDS,
   minSentences: 2,
   minPictures: 4,
 };
@@ -54,6 +55,8 @@ export interface RoundMaterial {
   words: RushWord[];
   sentences: RoundSentence[];
   language: string;
+  /** De «Seguir entrenando»: no son sólo sus errores. */
+  extra?: boolean;
 }
 
 /** Los dibujos de la Ranked, por cómo se escriben en el idioma que aprende. */
@@ -97,6 +100,7 @@ export function roundMaterial(session: PlanSession, attempts: readonly Attempt[]
     words: (session.round ?? []).map((w) => ({ ...w, picture: pictureOf(w, session.course) })),
     sentences,
     language,
+    ...(session.extra ? { extra: true } : {}),
   };
 }
 

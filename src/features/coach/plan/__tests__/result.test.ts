@@ -46,6 +46,26 @@ describe('dayResult', () => {
     expect([r.masteredBefore, r.masteredNow]).toEqual([16, 17]);
   });
 
+  it('palabras nuevas: cuenta las que salieron enteras; fallar los dos ejercicios es un solo error', () => {
+    const s = session(
+      Object.fromEntries(
+        ['x', 'y', 'z'].flatMap((id) =>
+          [1, 2].map((n) => [`${id}${n}`, { origin: 'coach', unit: `word:${id}`, new: true }]),
+        ),
+      ),
+    );
+    const wrong = new Set(['y2', 'z1', 'z2']);
+    const r = dayResult(
+      s,
+      Object.keys(s.items).map((id) => answer(id, !wrong.has(id))),
+      TODAY,
+      null,
+    );
+    expect(r.learned).toBe(1);
+    expect([r.got, r.mastered, r.missedOwn]).toEqual([[], [], 0]);
+    expect(r.after).toEqual({ ...COUNTS, to_train: 5, from_lessons: 5 });
+  });
+
   it('los números del servidor mandan', () => {
     const s = session({ a: { state: 1, last_ok_on: '2026-12-28', failed_at: 'x' } });
     const r = dayResult(s, [answer('a', true)], TODAY, {

@@ -195,7 +195,10 @@ Deno.serve(async (req: Request) => {
           const request = { sessionId, battleId: String(battleId), timeZone };
           return json(await startRankedFix(db, userId, request));
         }
-        if (kind === 'extra') return json(await startExtra(db, userId, { sessionId, timeZone }));
+        if (kind === 'extra') {
+          const request = { sessionId, timeZone, level: level ?? null };
+          return json(await startExtra(db, userId, request));
+        }
         await assertFreeSession(db, userId);
         const request = {
           sessionId,

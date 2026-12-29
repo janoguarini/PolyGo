@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 
-import { countsAfter, masters, revengeOf } from '@shared/coachPlan';
+import { countsAfter, masters, revengeOf, type NewWord } from '@shared/coachPlan';
 import type { PlanSession } from '@shared/coachPlanService';
 import { norm } from '@shared/coachSession';
 
@@ -14,6 +14,7 @@ import { coachGameStrings } from '@/i18n/screens/coachGame';
 import { useScreenReader } from '@/lib/useScreenReader';
 
 import { BeforeNow } from './BeforeNow';
+import { NewWordIntro } from './NewWordIntro';
 import { phraseOf } from './result';
 import { RevengeIntro } from './RevengeIntro';
 import { useRivalAvatars } from './rivals';
@@ -56,6 +57,15 @@ export function revengeWon(session: PlanSession, id: string, attempts: readonly 
   return group.length > 0 && group.at(-1) === id && group.every((e) => first.get(e) === true);
 }
 
+/** La palabra que este ejercicio pregunta por primera vez. */
+export function newWordOf(session: PlanSession, id: string): NewWord | null {
+  const unit = session.items[id]?.new ? session.items[id]!.unit : undefined;
+  if (!unit || session.exercises.find((e) => session.items[e.id]?.unit === unit)?.id !== id) {
+    return null;
+  }
+  return session.newWords?.find((w) => `word:${w.id}` === unit) ?? null;
+}
+
 /** Lo que había puesto, si está guardado y era distinto. */
 export function brokenText(session: PlanSession, id: string): string | null {
   const item = session.items[id];
@@ -84,6 +94,8 @@ export function useCoachStage(
         return <PileCounter value={value} label={up ? t.mastered(value) : t.toTrain} up={up} />;
       },
       intro: (id, onDone) => {
+        const word = newWordOf(session, id);
+        if (word) return <NewWordIntro key={id} word={word} onDone={onDone} />;
         const group = revengeGroup(session, id);
         if (group[0] !== id) return null;
         const item = session.items[id]!;

@@ -109,10 +109,10 @@ export function Round({
       <View style={styles.center}>
         <Mascot pose="pointDown" height={148} />
         <Text variant="title" color="textStrong" align="center" accessibilityRole="header">
-          {t.title}
+          {material.extra ? t.extraTitle : t.title}
         </Text>
         <Text color="text" align="center">
-          {t.body}
+          {material.extra ? t.extraBody : t.body}
         </Text>
         <Text color="success" align="center">
           {t.saved}

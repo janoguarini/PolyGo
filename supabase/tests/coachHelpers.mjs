@@ -87,7 +87,7 @@ export async function coachWorld() {
     });
   };
   const extra = (user, id = randomUUID(), tz = TZ) =>
-    startExtra(rpc, user, { sessionId: id, timeZone: tz });
+    startExtra(rpc, user, { sessionId: id, timeZone: tz, level: 'A1' });
   const finish = (user, s, right = () => true, tz = TZ, when = new Date()) =>
     as(db, 'authenticated', user, () =>
       h.call('coach_finish_session', [

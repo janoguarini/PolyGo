@@ -5,10 +5,13 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 
 import { as } from './harness.mjs';
-import { TZ, j } from './learningHelpers.mjs';
+import { TZ, answerAll, j, rightAnswer } from './learningHelpers.mjs';
 import { coachWorld, readRollback, redoFrom, undoTo } from './coachHelpers.mjs';
+import { buildExtra } from '../../shared/coachPlan.ts';
+import { PATTERN_COURSES } from '../../shared/coachPatterns.ts';
 import { XP } from '../../shared/xp.ts';
 
+const sinPublicar = [];
 const FILE = '20270428120000_coach_extra.sql';
 const {
   db,
@@ -23,6 +26,7 @@ const {
   nextDay,
   lesson,
   battle,
+  diagnosticAnswers,
   S,
   many,
 } = await coachWorld();
@@ -154,15 +158,314 @@ test('Plus vence en el medio: esa se retoma y se guarda; otra ya no', async () =
   assert.equal((await paid(user)).length, 1);
 });
 
-test('con menos de 5 no se abre', async () => {
-  const user = await ready({ errors: 0 });
-  let last;
-  for (let i = 0; i < 4; i++) {
-    last = await extra(user);
-    if (last.phase === 'none') break;
-    await finish(user, last);
+// ---------- palabras nuevas ----------
+const PROGRESS = ['learning_sessions', 'user_lesson_progress', 'user_word_progress'];
+const progressOf = async (user) =>
+  JSON.stringify(
+    await Promise.all(
+      PROGRESS.map((t) =>
+        h.all(`select * from public.${t} where user_id = $1 order by 1, 2, 3`, [user]),
+      ),
+    ),
+  );
+const COURSE = `(select active_course_code from public.profiles where id = $1)`;
+/** El camino de esta persona: sus lecciones en orden, con las palabras que trae cada una. */
+const path = (user) =>
+  h.all(
+    `select l.id, o.unit_id, o.level, dense_rank() over (order by o.level, o.ord)::int as unit,
+            array(select distinct ew.word_id from public.exercises e join public.exercise_words ew on ew.exercise_id = e.id
+                   where e.lesson_id = l.id and e.is_published) as words
+       from public.curriculum_unit_order($1) o join public.curriculum_units u on u.id = o.unit_id and u.course_code = ${COURSE}
+       join public.lessons l on l.unit_id = o.unit_id and l.is_published order by o.level, o.ord, l.position`,
+    [user],
+  );
+/** Marca lecciones como hechas, con sus palabras vistas. */
+async function skipTo(user, lessons) {
+  await db.query(
+    `insert into public.user_lesson_progress (user_id, lesson_id, times_completed, best_accuracy, last_accuracy,
+       first_completed_at, last_completed_at) select $1, x, 1, 1, 1, now(), now() from unnest($2::text[]) x
+     on conflict do nothing`,
+    [user, lessons.map((l) => l.id)],
+  );
+}
+/** Con el plan empezado y el día hecho, sin errores que entrenar. */
+async function clean({ done = 1, plus = true } = {}) {
+  const user = await learner();
+  const lessons = await path(user);
+  await lesson(user, 0);
+  if (plus) await grantPlus(user);
+  await skipTo(user, lessons.slice(0, done));
+  await sync(user);
+  // Todas sus palabras repasadas y bien: nada entra como error.
+  const day = await start(user, { day: 1, diagnostic: undefined });
+  if (day.phase === 'diagnostic') {
+    const s = await start(user, {
+      day: 1,
+      id: day.session_id,
+      diagnostic: diagnosticAnswers(day.plan, true),
+    });
+    await finish(user, s);
+  } else await finish(user, day);
+  return { user, lessons };
+}
+const newOf = (s) => (s.newWords ?? []).map((w) => w.id);
+
+test('sin errores: 5 palabras nuevas, primero qué significan y después escucharlas; la lección no cambia', async () => {
+  const { user } = await clean();
+  const before = await progressOf(user);
+  assert.equal((await home(user)).extra, 'words');
+  const s = await extra(user);
+  assert.equal(s.exercises.length, 10);
+  assert.equal(newOf(s).length, 5);
+  assert.deepEqual(
+    s.exercises.map((e) => e.type),
+    [...Array(5).fill('translation_choice'), ...Array(5).fill('listen_choice')],
+  );
+  for (const id of newOf(s)) {
+    const two = s.exercises.filter((e) => s.items[e.id].unit === `word:${id}`);
+    assert.deepEqual(
+      two.map((e) => e.type),
+      ['translation_choice', 'listen_choice'],
+    );
+    const card = s.newWords.find((w) => w.id === id);
+    assert.ok(card.text && card.translation_es && card.example_en && card.example_es);
+    for (const e of two) {
+      assert.equal(e.answer, card.translation_es);
+      assert.ok(e.payload.options.length >= 3 && e.payload.options.includes(e.answer));
+      assert.equal(e.lessonId, null);
+    }
   }
-  assert.deepEqual(last, { phase: 'none' });
+  const counts = (await home(user)).counts;
+  const r = await finish(user, s);
+  // Acertarlas no supera nada ni cuenta como error.
+  assert.deepEqual(r.mastered, []);
+  assert.deepEqual((await home(user)).counts, counts);
+  assert.equal(await progressOf(user), before);
+  const { total } = await sync(user);
+  assert.ok(total > 0);
+  assert.equal((await paid(user)).at(-1).amount, 10);
+});
+
+test('salen de las lecciones que faltan en su unidad, en orden, y como mucho de la siguiente', async () => {
+  const { user, lessons } = await clean();
+  const here = lessons.filter((l) => l.unit === 1 && l !== lessons[0]);
+  const next = lessons.filter((l) => l.unit === 2);
+  const place = (id) => {
+    const at = [...here, ...next].findIndex((l) => l.words.includes(id));
+    assert.ok(at >= 0, `${id} no es de su unidad ni de la siguiente`);
+    return at;
+  };
+  const seen = new Set(
+    (await h.all('select word_id from public.user_word_progress where user_id = $1', [user])).map(
+      (x) => x.word_id,
+    ),
+  );
+  const got = [];
+  for (let i = 0; i < 40; i++) {
+    const s = await extra(user);
+    if (s.phase === 'none') break;
+    for (const id of newOf(s)) {
+      assert.equal(got.includes(id), false, `repetida: ${id}`);
+      assert.equal(seen.has(id), false, `ya vista: ${id}`);
+      got.push(id);
+    }
+    await finish(user, s);
+  }
+  const places = got.map(place);
+  assert.deepEqual(
+    places,
+    [...places].sort((a, b) => a - b),
+  );
+  assert.ok(
+    places.some((p) => p >= here.length),
+    'pasó a la unidad siguiente',
+  );
+  assert.equal((await home(user)).extra, null);
+  assert.deepEqual(await extra(user), { phase: 'none' });
+});
+
+test('si la lección que sigue no trae palabras, busca en las otras; con la unidad terminada, en la que viene', async () => {
+  const probe = await learner();
+  const all = await path(probe);
+  const taught = new Set();
+  const empty = all.findIndex((l, i) => {
+    const fresh = l.words.filter((x) => !taught.has(x));
+    l.words.forEach((x) => taught.add(x));
+    return i > 0 && l.unit === all[i - 1].unit && fresh.length === 0;
+  });
+  assert.ok(empty > 0, 'hay una lección sin palabras nuevas');
+  const a = await clean({ done: empty });
+  assert.ok(newOf(await extra(a.user)).length > 0);
+
+  const last = all.filter((l) => l.unit === 1).length;
+  const b = await clean({ done: last });
+  const words = new Set(all.filter((l) => l.unit === 2).flatMap((l) => l.words));
+  const s = await extra(b.user);
+  assert.ok(newOf(s).length > 0);
+  assert.ok(newOf(s).every((id) => words.has(id)));
+});
+
+test('con el curso terminado no queda nada: el botón pasa a ser el otro', async () => {
+  const { user, lessons } = await clean();
+  await skipTo(user, lessons);
+  assert.equal((await home(user)).extra, null);
+  assert.deepEqual(await extra(user), { phase: 'none' });
+});
+
+test('empieza por su nivel: a quien entró en A2 no le enseña A1', async () => {
+  const { user, lessons } = await clean();
+  const a2 = new Set(lessons.filter((l) => l.level === 'A2').flatMap((l) => l.words));
+  const words = (level) =>
+    rpc('coach_new_words', { p_user: user, p_target: 'en', p_level: level, p_limit: 20 });
+  assert.ok((await words('A2')).length > 0);
+  assert.ok((await words('A2')).every((w) => a2.has(w.id)));
+  // Sin nivel vale el guardado, y uno que el curso no tiene empieza por el principio.
+  assert.deepEqual(await words(null), await words('A1'));
+  assert.deepEqual(await words('Z9'), await words('A1'));
+});
+
+test('con 3 errores: primero los tres y después 3 palabras nuevas', async () => {
+  const { user } = await clean();
+  await battle(user, [
+    S('t1', 'Es un médico', 'He is a doctor', 'He is doctor'),
+    S('t2', 'Mi casa es grande', 'My house is big', 'Mi house is big'),
+    S('t3', 'Tengo un auto rojo', 'I have a red car', 'I have a car red'),
+  ]);
+  assert.equal((await home(user)).extra, 'errors');
+  const s = await extra(user);
+  const isNew = s.exercises.map((e) => Boolean(s.items[e.id].new));
+  assert.deepEqual(isNew, [false, false, false, true, true, true, true, true, true]);
+  assert.equal(newOf(s).length, 3);
+});
+
+test('la que falla entra a sus errores, vuelve mañana y no se repite hoy', async () => {
+  const { user } = await clean();
+  const s = await extra(user);
+  const [miss, half] = newOf(s);
+  const unit = (id) => `word:${id}`;
+  const before = (await home(user)).counts;
+  const r = await finish(user, s, (e) => {
+    const u = s.items[e.id].unit;
+    if (u === unit(miss)) return false;
+    return !(u === unit(half) && e.type === 'listen_choice');
+  });
+  // Dos palabras, dos errores: fallar los dos ejercicios de una no suma dos.
+  assert.equal(r.counts.to_train, before.to_train + 2);
+  const rows = await h.all(
+    `select unit_key, origin, failed_at is not null as failed, fails from public.coach_items
+      where user_id = $1 and unit_key = any ($2) and failed_at is not null order by item_key`,
+    [user, [unit(miss), unit(half)]],
+  );
+  assert.equal(rows.length, 3);
+  assert.ok(rows.every((x) => x.origin === 'coach' && x.failed && x.fails === 1));
+  const errors = await as(db, 'authenticated', user, () => h.call('coach_errors', []));
+  assert.equal(errors.items.filter((i) => i.origin === 'coach' && i.state === 0).length, 2);
+  // Hoy no vuelve, ni como error ni como nueva.
+  const again = await extra(user);
+  const units = keysOf(again);
+  assert.equal(units.includes(unit(miss)) || units.includes(unit(half)), false);
+  await finish(user, again);
+  await nextDay(user);
+  const day = await start(user, {});
+  assert.ok(keysOf(day).includes(unit(miss)), 'vuelve en el día siguiente del plan');
+  assert.ok(keysOf(day).includes(unit(half)));
+  assert.equal(
+    day.exercises.some((e) => day.items[e.id].new),
+    false,
+  );
+});
+
+test('después hace la lección: cobra sus 20 XP y le enseña todas sus palabras', async () => {
+  const { user, lessons } = await clean();
+  await finish(user, await extra(user));
+  await sync(user);
+  const id = lessons[1].id;
+  const session = randomUUID();
+  await h.startLesson(user, session, id);
+  const snaps = await h.snapshotsOf(user, session);
+  await h.submitLesson(user, session, id, answerAll(snaps, rightAnswer));
+  const r = await sync(user);
+  assert.deepEqual(
+    r.granted.map((g) => [g.source, g.ref, g.amount]),
+    [['lesson_first', id, 20]],
+  );
+});
+
+test('sin Plus no hay palabras nuevas, y el home no lo ofrece', async () => {
+  const { user } = await clean({ plus: false });
+  assert.equal('extra' in (await home(user)), false);
+  await fails(extra(user), 'plus_only');
+});
+
+test('la ronda sale de la sesión, con las palabras nuevas', async () => {
+  const { user } = await clean();
+  const s = await extra(user);
+  const texts = s.round.map((w) => w.text);
+  for (const w of s.newWords)
+    assert.ok(texts.includes(w.text) || w.text === w.translation_es, w.text);
+  assert.ok(s.round.length >= 6);
+});
+
+test('una sesión corta se abre igual y da su XP', async () => {
+  const { user, lessons } = await clean();
+  await skipTo(user, lessons);
+  await battle(user, [S('u1', 'Es un médico', 'He is a doctor', 'He is doctor')]);
+  const s = await extra(user);
+  assert.equal(s.exercises.length, 1);
+  await sync(user);
+  await finish(user, s);
+  assert.equal((await sync(user)).granted_total, 10);
+});
+
+test('los 9 cursos con Coach enseñan palabras con su traducción y su ejemplo', async () => {
+  const courses = PATTERN_COURSES.map((k) => k.split('<'));
+  assert.equal(courses.length, 9);
+  for (const [target, source] of courses) {
+    const user = await learner();
+    const course = await h.one(
+      'select code from public.courses where target_language = $1 and source_language = $2',
+      [target, source],
+    );
+    await db.query(
+      'update public.profiles set active_course_code = $2, target_language = $3 where id = $1',
+      [user, course.code, target],
+    );
+    const list = await rpc('coach_new_words', {
+      p_user: user,
+      p_target: target,
+      p_level: 'A1',
+      p_limit: 20,
+    });
+    if (list.length === 0) {
+      const { n } = await h.one(
+        'select count(*)::int n from public.curriculum_units where course_code = $1 and is_published',
+        [course.code],
+      );
+      assert.equal(n, 0, `${target}<${source} está publicado y no enseña nada`);
+      sinPublicar.push(`${target}<${source}`);
+      continue;
+    }
+    assert.ok(
+      list.every((w) => w.text && w.translation_es && w.example_en && w.example_es),
+      target,
+    );
+    const built = buildExtra(
+      {
+        target_language: target,
+        source_language: source,
+        counts: {},
+        items: [],
+        words: [],
+        practiced: [],
+        new_words: list,
+        plan: { id: 'p', week: 1, days: [] },
+      },
+      user,
+    );
+    assert.equal(built.newWords.length, 5, target);
+    assert.equal(built.exercises.length, 10, target);
+  }
+  if (sinPublicar.length) console.log('sin publicar en esta base:', sinPublicar.join(' '));
 });
 
 test('primero lo que está por entrenar; lo de los temas que faltan, al final', async () => {
@@ -244,7 +547,7 @@ test('+10 en las 3 primeras de cada fecha; la cuarta no suma, y otro curso tampo
   assert.equal((await sync(user)).granted_total, XP.amounts.coach_extra);
 });
 
-test('sin conexión y tarde: suma en la fecha en que la hizo; con menos de 5 respuestas, nada', async () => {
+test('sin conexión y tarde: suma en la fecha en que la hizo; sin ninguna respuesta, nada', async () => {
   const user = await ready();
   const s = await extra(user);
   const { local_date: day } = await h.one(
@@ -258,11 +561,10 @@ test('sin conexión y tarde: suma en la fecha en que la hizo; con menos de 5 res
   const { d } = await h.one('select ($1::date - 2)::text as d', [day]);
   assert.equal(row.day, d);
 
-  const few = await ready();
-  const half = await extra(few);
-  await finish(few, { ...half, exercises: half.exercises.slice(0, 4) });
-  await sync(few);
-  assert.equal((await paid(few)).length, 0);
+  const none = await ready();
+  await finish(none, { ...(await extra(none)), exercises: [] });
+  await sync(none);
+  assert.equal((await paid(none)).length, 0);
 });
 
 test('1.0.x no la ve: get_coach_status, y una vieja sin contenido no se cierra vacía', async () => {

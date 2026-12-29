@@ -1,6 +1,12 @@
 import type { ArcadeAnswer, ArcadeChallenge, ChallengeKind } from '@shared/arcade';
 import { PATTERN_COURSES } from '@shared/coachPatterns';
-import type { PlanItem, PlanMaterials, PlanWord } from '@shared/coachPlan';
+import {
+  buildExtra,
+  type ExtraMaterials,
+  type PlanItem,
+  type PlanMaterials,
+  type PlanWord,
+} from '@shared/coachPlan';
 import type { PlanSession } from '@shared/coachPlanService';
 import { roundWords } from '@shared/coachRound';
 import type { Exercise } from '@shared/exercises';
@@ -222,6 +228,52 @@ test('las frases salen del día, con sus otros órdenes; las que no los tienen c
   ]);
   // Un día empezado antes de esta versión no trae palabras: sin ronda, sin error.
   expect(roundKinds(m, ALL)).toEqual([]);
+});
+
+test('sesión extra de palabras nuevas: la ronda se juega con ellas y con las opciones que vio', () => {
+  const fresh = words.slice(0, 5).map((w) => ({
+    id: w.id,
+    text: w.text,
+    translation_es: w.translationEs,
+    emoji: null,
+    ipa: null,
+    romanization: null,
+    example_en: 'x',
+    example_es: 'x',
+  }));
+  const seen = { text: 'milk', translation: 'leche', emoji: null, failed: false, last_at: null };
+  const payload = buildExtra(
+    {
+      target_language: 'en',
+      source_language: 'es',
+      counts: {},
+      items: [],
+      practiced: [],
+      plan: { id: 'p', week: 1, days: [] },
+      words: [{ id: 'w7', state: 0, ...seen }],
+      new_words: fresh,
+    } as unknown as ExtraMaterials,
+    'semilla',
+  )!;
+  const attempts = payload.exercises.map((e) => ({
+    exerciseId: e.id,
+    correct: true,
+    answer: e.answer,
+    firstTry: true,
+    responseMs: 1,
+  }));
+  const m = roundMaterial({ ...payload, review: null }, attempts);
+  expect(m.extra).toBe(true);
+  // Las 5 de la sesión y una que ya estudió, para llegar al mínimo.
+  expect(m.words.map((w) => w.id)).toEqual(['w0', 'w1', 'w2', 'w3', 'w4', 'w7']);
+  expect(m.pairs).toHaveLength(5);
+  for (const p of m.pairs) {
+    expect(p.word).toBe(true);
+    expect(p.wrong).not.toBe(p.right);
+  }
+  expect(roundKinds(m, { pictures: false, audio: true })).toEqual(['swipe', 'audio', 'connect']);
+  const game = createRoundGame(m, { pictures: false, audio: true, random: seeded(4) });
+  expect(game.views()).toHaveLength(2);
 });
 
 describe('las palabras que manda el servidor', () => {

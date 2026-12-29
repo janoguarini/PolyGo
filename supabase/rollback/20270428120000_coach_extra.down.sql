@@ -9,7 +9,8 @@ alter table public.coach_sessions add constraint coach_sessions_kind_check
   check (kind in ('units', 'patterns', 'ranked', 'plan', 'fix'));
 
 drop function if exists public.coach_start_extra(uuid, uuid, text, jsonb),
-  public.coach_extra_context(uuid, text), public.coach_open_extra(uuid, uuid, text);
+  public.coach_extra_context(uuid, text, text), public.coach_new_words(uuid, text, text, integer),
+  public.coach_open_extra(uuid, uuid, text);
 
 create or replace function public.coach_finish_session(
   p_session_id uuid, p_results jsonb, p_finished_at timestamptz, p_time_zone text)

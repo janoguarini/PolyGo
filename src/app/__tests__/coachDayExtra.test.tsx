@@ -33,7 +33,9 @@ jest.mock('@/features/learning/SessionLanguageProvider', () => ({
   SessionLanguageProvider: ({ children }: { children: ReactNode }) => children,
 }));
 jest.mock('@/features/courses/hooks', () => ({ useLanguageStartLevel: () => 'A1' }));
-jest.mock('@/features/onboarding/tour', () => ({ useNextLessonId: () => 'leccion-7' }));
+let mockLesson: string | undefined;
+jest.mock('@/features/onboarding/tour', () => ({ useNextLessonId: () => mockLesson }));
+jest.mock('@/features/learning/hooks', () => ({ useCurriculum: () => ({ data: {} }) }));
 jest.mock('@/features/learning/invalidate', () => ({
   invalidateLearningProgress: () => Promise.resolve(),
 }));
@@ -51,6 +53,7 @@ jest.mock('@/features/xp/useLevelUpGate', () => ({
 }));
 
 const mockExtra = jest.fn();
+let mockLeft: 'errors' | 'words' | null = 'errors';
 jest.mock('@/features/coach/patterns', () => ({
   CoachPatternsError: class CoachPatternsError extends Error {
     code: string;
@@ -61,10 +64,12 @@ jest.mock('@/features/coach/patterns', () => ({
   },
 }));
 jest.mock('@/features/coach/plan/api', () => ({
-  startExtra: (id: string) => mockExtra(id),
+  startExtra: (...a: unknown[]) => mockExtra(...a),
   startPlan: jest.fn(),
   invalidateCoach: jest.fn(),
-  useCoachHome: () => ({ data: { enabled: true, plus: true, plan: { days: [] } } }),
+  useCoachHome: () => ({
+    data: { enabled: true, plus: true, plan: { days: [] }, extra: mockLeft },
+  }),
 }));
 jest.mock('@/features/coach/coachFinish', () => ({
   ...jest.requireActual('@/features/coach/coachFinish'),
@@ -73,12 +78,20 @@ jest.mock('@/features/coach/coachFinish', () => ({
 jest.mock('@/features/coach/plan/DayFinal', () => {
   const { Pressable, Text } = jest.requireActual('react-native');
   return {
-    DayFinal: ({ extra, onMore }: { extra: boolean; onMore?: () => void }) => (
+    DayFinal: ({
+      extra,
+      onMore,
+      moreLabel,
+    }: {
+      extra: boolean;
+      onMore?: () => void;
+      moreLabel: string;
+    }) => (
       <>
         <Text>{extra ? 'final extra' : 'final del día'}</Text>
         {onMore ? (
           <Pressable onPress={onMore}>
-            <Text>más</Text>
+            <Text>{moreLabel}</Text>
           </Pressable>
         ) : null}
       </>
@@ -121,7 +134,11 @@ const show = () =>
       <QueryClientProvider client={client}>{children}</QueryClientProvider>
     ),
   });
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => {
+  jest.clearAllMocks();
+  mockLesson = 'leccion-7';
+  mockLeft = 'errors';
+});
 afterAll(() => client.clear());
 
 it('hace la sesión y desde el final se puede empezar otra', async () => {
@@ -129,18 +146,43 @@ it('hace la sesión y desde el final se puede empezar otra', async () => {
   await show();
   await fireEvent.press(await screen.findByText('terminar'));
   expect(await screen.findByText('final extra')).toBeTruthy();
-  await fireEvent.press(await screen.findByText('más'));
+  await fireEvent.press(await screen.findByText('Seguir entrenando'));
+  // Con su nivel: desde ahí busca las palabras nuevas.
+  expect(mockExtra).toHaveBeenCalledWith(expect.any(String), 'A1');
   expect(mockRouter.replace).toHaveBeenCalledWith({
     pathname: '/coach-day',
     params: { extra: expect.any(String) },
   });
 });
 
-it('sin errores que repasar, lleva a su próxima lección', async () => {
+it('si ya no queda nada para hoy, el final sigue con su próxima lección', async () => {
+  mockLeft = null;
+  mockExtra.mockResolvedValue(SESSION);
+  await show();
+  await fireEvent.press(await screen.findByText('terminar'));
+  await fireEvent.press(await screen.findByText('Sigue con tu próxima lección'));
+  expect(mockRouter.replace).toHaveBeenCalledWith({
+    pathname: '/lesson/[id]',
+    params: { id: 'leccion-7' },
+  });
+});
+
+it('con el curso terminado, a Práctica libre', async () => {
+  mockLesson = undefined;
+  mockExtra.mockResolvedValue({ phase: 'none' });
+  await show();
+  await fireEvent.press(await screen.findByText('Práctica libre'));
+  expect(mockRouter.replace).toHaveBeenCalledWith({
+    pathname: '/review',
+    params: { mode: 'practice' },
+  });
+});
+
+it('sin errores ni palabras nuevas, lleva a su próxima lección', async () => {
   mockExtra.mockResolvedValue({ phase: 'none' });
   await show();
   expect(await screen.findByText('Ya repasaste bastante por hoy')).toBeTruthy();
-  await fireEvent.press(screen.getByText('Ir a mi próxima lección'));
+  await fireEvent.press(screen.getByText('Sigue con tu próxima lección'));
   expect(mockRouter.replace).toHaveBeenCalledWith({
     pathname: '/lesson/[id]',
     params: { id: 'leccion-7' },

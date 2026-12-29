@@ -75,7 +75,10 @@ export function roundPairs(
     const tried = first.get(e.id);
     if (!tried || isFixExercise(e)) continue;
     const item = session.items[e.id];
-    const given = (tried.correct ? item?.given : tried.answer)?.trim();
+    // Una palabra nueva que le salió no tiene error: contra otra de las opciones que vio.
+    const other =
+      item?.new && 'options' in e.payload ? e.payload.options.find((o) => o !== e.answer) : null;
+    const given = (tried.correct ? (item?.given ?? other) : tried.answer)?.trim();
     if (!given) continue;
     if (e.acceptedAnswers.some((o) => norm(o) !== norm(e.answer)) || alsoRight(e, given)) continue;
     const pair = pairOf(e, given);

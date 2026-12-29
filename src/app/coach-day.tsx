@@ -19,6 +19,7 @@ import { invalidateCoach, startExtra, startPlan, useCoachHome } from '@/features
 import { dayTitle, usePlanCopy } from '@/features/coach/plan/copy';
 import { trackCoach } from '@/features/coach/plan/events';
 import { DayFinal, type SaveState } from '@/features/coach/plan/DayFinal';
+import { useNextStep } from '@/features/coach/plan/nextStep';
 import { sessionBadges } from '@/features/coach/plan/origin';
 import { dayResult, type DayResult } from '@/features/coach/plan/result';
 import { canPlayRound, Round } from '@/features/coach/plan/Round';
@@ -34,7 +35,6 @@ import type { PlayerState } from '@/features/learning/player';
 import { uuid } from '@/features/learning/random';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { localDateString } from '@/features/learning/api';
-import { useNextLessonId } from '@/features/onboarding/tour';
 import { useStrings } from '@/i18n';
 import { coachWeekStrings } from '@/i18n/screens/coachWeek';
 import { useScreenReader } from '@/lib/useScreenReader';
@@ -61,7 +61,7 @@ export default function CoachDayRoute() {
 type Phase =
   | { kind: 'loading' }
   | { kind: 'error' }
-  /** «Seguir entrenando» sin nada que repasar: a su próxima lección. */
+  /** «Seguir entrenando» sin errores ni palabras nuevas para hoy: a su próxima lección. */
   | { kind: 'none' }
   | { kind: 'quiz'; plan: DiagnosticPlan }
   | { kind: 'session'; session: PlanSession; id: string }
@@ -87,7 +87,7 @@ const open = (
   day: number,
   level: string | null,
   diagnostic?: DiagnosticAnswer[],
-) => (extra ? startExtra(sessionId) : startPlan({ sessionId, day, level, diagnostic }));
+) => (extra ? startExtra(sessionId, level) : startPlan({ sessionId, day, level, diagnostic }));
 
 function CoachDayScreen() {
   const t = usePlanCopy();
@@ -96,9 +96,11 @@ function CoachDayScreen() {
   const day = Number(params.day);
   const extra = params.extra !== undefined;
   const w = useStrings(coachWeekStrings);
-  const nextLesson = useNextLessonId();
+  const next = useNextStep();
   const home = useCoachHome().data;
   const plus = home?.enabled === true && home.plus;
+  /** Hoy quedan errores o palabras nuevas. */
+  const left = home?.enabled === true && home.extra !== null;
   // Hablar de días gratis sólo con quien los usa.
   const usesFree = home?.enabled === true && !home.plus;
   const level = useLanguageStartLevel();
@@ -165,7 +167,8 @@ function CoachDayScreen() {
       if (res.phase === 'clean') await finish(res, res.session_id, []);
       else {
         const exercises = res.exercises.length;
-        if (res.extra) trackCoach('extra_session_started', { exercises });
+        const words = res.newWords?.length ?? 0;
+        if (res.extra) trackCoach('extra_session_started', { exercises, new_words: words });
         else trackCoach('plan_day_started', { day: res.plan.day, type: res.plan.kind, exercises });
         setPhase({ kind: 'session', session: res, id: res.session_id });
       }
@@ -220,7 +223,7 @@ function CoachDayScreen() {
     actions: {
       done: leave,
       plus: () => router.replace(plusHref('coach_day_two')),
-      more: () => router.replace(extraHref()),
+      more: () => (left ? router.replace(extraHref()) : next.open('replace')),
     },
   });
   if (levelUp.screen) return levelUp.screen;
@@ -241,15 +244,7 @@ function CoachDayScreen() {
         contentStyle={styles.none}
         footer={
           <>
-            <Button
-              label={w.nextLesson}
-              size="lg"
-              onPress={() =>
-                nextLesson
-                  ? router.replace({ pathname: '/lesson/[id]', params: { id: nextLesson } })
-                  : router.navigate('/')
-              }
-            />
+            <Button label={next.label} size="lg" onPress={() => next.open('replace')} />
             <Button label={t.finish} variant="ghost" onPress={leave} />
           </>
         }
@@ -258,9 +253,11 @@ function CoachDayScreen() {
         <Text variant="title" color="textStrong" align="center" accessibilityRole="header">
           {w.allDone}
         </Text>
-        <Text color="text" align="center">
-          {w.allDoneBody}
-        </Text>
+        {next.finished ? null : (
+          <Text color="text" align="center">
+            {w.allDoneBody}
+          </Text>
+        )}
       </Screen>
     );
   }
@@ -325,6 +322,7 @@ function CoachDayScreen() {
   const { plan, review } = phase.session;
   // Con lo de hoy guardado: antes, el servidor todavía no sabe que lo hizo.
   const more = plus && saved === 'saved' ? levelUp.guard('more') : undefined;
+  const moreLabel = left ? w.more : next.label;
   if (plan.kind === 'before_after' && review) {
     return (
       <WeekEnd
@@ -336,13 +334,13 @@ function CoachDayScreen() {
         footer={
           <>
             <Button label={t.nextWeek} size="lg" onPress={levelUp.guard('done')} />
-            {more ? <Button label={w.more} variant="secondary" onPress={more} /> : null}
+            {more ? <Button label={moreLabel} variant="secondary" onPress={more} /> : null}
           </>
         }
       />
     );
   }
-  const next = home?.enabled ? home.plan?.days.find((d) => d.day === plan.day + 1) : undefined;
+  const tomorrow = home?.enabled ? home.plan?.days.find((d) => d.day === plan.day + 1) : undefined;
   return (
     <DayFinal
       result={phase.result}
@@ -351,13 +349,14 @@ function CoachDayScreen() {
       saved={saved}
       planDay={plan.day}
       practiced={plan.title}
-      tomorrow={next && !extra ? t.tomorrow(dayTitle(t, next)) : null}
+      tomorrow={tomorrow && !extra ? t.tomorrow(dayTitle(t, tomorrow)) : null}
       extra={extra}
       usesFree={usesFree}
-      offer={!plus && next?.locked === true}
+      offer={!plus && tomorrow?.locked === true}
       xp={xpCard}
       onPlus={levelUp.guard('plus')}
       onMore={more}
+      moreLabel={moreLabel}
       onDone={levelUp.guard('done')}
     />
   );
@@ -371,7 +370,8 @@ const styles = StyleSheet.create({
 function trackDayDone(session: PlanSession, result: DayResult, plus: boolean) {
   const { day, kind } = session.plan;
   if (session.extra) {
-    trackCoach('extra_session_completed', { exercises: result.total, right: result.right });
+    const { total: exercises, right, learned } = result;
+    trackCoach('extra_session_completed', { exercises, right, learned });
     return;
   }
   trackCoach('plan_day_completed', {

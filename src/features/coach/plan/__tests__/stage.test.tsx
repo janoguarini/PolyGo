@@ -25,6 +25,10 @@ jest.mock('../useGloss', () => ({
   useGloss: () => jest.requireActual('@shared/coachWhy').NO_GLOSS,
   useIsWord: () => ({ known: undefined, settled: true }),
 }));
+jest.mock('@/features/learning/hooks', () => ({
+  useStudyLanguage: () => ({ script: 'latin' }),
+  useWordPool: () => ({ data: [] }),
+}));
 jest.mock('../rivals', () => ({ useRivalAvatars: () => ({}) }));
 
 jest.mock('@/features/learning/components/FoxCheer', () => {
@@ -236,4 +240,33 @@ it('al fallar dice la regla en una línea, y si no es segura no dice nada', asyn
   await answer('the');
   expect(screen.getByText('Continuar')).toBeTruthy();
   expect(screen.queryByText(/«an»/)).toBeNull();
+});
+
+it('una palabra nueva se enseña antes de su primera pregunta, y no se vuelve a presentar', async () => {
+  const taught = { origin: 'coach', unit: 'word:dog', new: true, state: null } as const;
+  const s = session({ a: taught, b: taught });
+  s.newWords = [
+    {
+      id: 'dog',
+      text: 'dog',
+      translation_es: 'perro',
+      emoji: null,
+      ipa: null,
+      romanization: null,
+      example_en: 'My dog is big.',
+      example_es: 'Mi perro es grande.',
+    },
+  ];
+  await render(<Player s={s} />);
+  expect(screen.getByText('⭐ PALABRA NUEVA')).toBeTruthy();
+  expect(screen.getByText('perro')).toBeTruthy();
+  expect(screen.getByText('Mi perro es grande.')).toBeTruthy();
+  expect(screen.queryByText('hola')).toBeNull();
+  await fireEvent.press(screen.getByText('Practicarla'));
+  await answer('hola');
+  // Acertarla no baja «por entrenar»: no era un error.
+  expect(screen.getByLabelText('24 por entrenar')).toBeTruthy();
+  await next();
+  expect(screen.queryByText('⭐ PALABRA NUEVA')).toBeNull();
+  expect(screen.getByText('hola')).toBeTruthy();
 });

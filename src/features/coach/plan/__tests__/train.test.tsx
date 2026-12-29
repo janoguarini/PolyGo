@@ -170,6 +170,12 @@ describe('a dónde lleva entrenar errores', () => {
       { kind: 'loose' },
       { pathname: '/coach-day', params: { extra: expect.any(String) } },
     ],
+    [
+      'hoy sólo le quedan palabras nuevas: entrenar errores no abre nada',
+      on({ day: 2, doneToday: true, plus: true }, { extra: 'words' }),
+      { kind: 'done' },
+      '/practice',
+    ],
     ['sin lecciones hechas', on({}, { plan: null, started: false }), { kind: 'lesson' }, '/'],
     ['sin red y sin nada guardado', { isLoading: false }, { kind: 'classic' }, '/x'],
   ])('%s', (_name, home, door, href) => {

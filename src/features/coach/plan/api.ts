@@ -88,12 +88,13 @@ export function startPlan(request: {
   });
 }
 
-/** «Seguir entrenando»: con Plus y el día de hoy hecho, otra sesión con sus errores. */
-export const startExtra = (sessionId: string) =>
+/** «Seguir entrenando»: con Plus y el día de hoy hecho, otra sesión con sus errores y palabras nuevas. */
+export const startExtra = (sessionId: string, level: string | null) =>
   invokeCoachPatterns<ExtraStartResponse>({
     action: 'start',
     kind: 'extra',
     session_id: sessionId,
+    level,
     time_zone: userTimeZone(),
   });
 

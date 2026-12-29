@@ -25,7 +25,7 @@ import {
 } from './coachSession';
 import type { CoachStartPayload, ItemOrigin, TopicData } from './coachStart';
 import { pairDrills, type PairPhrases } from './coachPairs';
-import { roundWords } from './coachRound';
+import { extraRoundWords, roundWords } from './coachRound';
 import { coachText } from './coachText';
 import { checkAnswer } from './answers';
 import { describePattern } from './errorPatternCatalog';
@@ -521,6 +521,8 @@ export interface SessionItem {
   review?: boolean;
   /** «Corrige tu error»: la consigna ya muestra lo que puso. */
   fix?: boolean;
+  /** Una palabra que el Coach le enseña hoy. Es un error suyo sólo si la falla. */
+  new?: boolean;
 }
 
 const wasOk = (i: SessionItem, today: string) => Boolean(i.last_ok_on && i.last_ok_on < today);
@@ -540,6 +542,8 @@ export function countsAfter(
   today: string,
 ): CoachCounts {
   const out = { ...counts };
+  // Una palabra nueva tiene dos ejercicios: fallar los dos es un solo error.
+  const missedNew = new Set<string>();
   const from = (i: SessionItem, n: number) => {
     out.to_train += n;
     if (i.origin === 'ranked') out.from_ranked += n;
@@ -548,7 +552,11 @@ export function countsAfter(
   for (const [id, ok] of firstTries) {
     const item = items[id];
     if (!item) continue;
-    if (ok && item.state === 0) {
+    if (item.new) {
+      const unit = item.unit ?? item.key;
+      if (!ok && !missedNew.has(unit)) from(item, 1);
+      if (!ok) missedNew.add(unit);
+    } else if (ok && item.state === 0) {
       from(item, -1);
       out.got_it += 1;
     } else if (ok && masters(item, today)) {
@@ -563,13 +571,26 @@ export function countsAfter(
   return out;
 }
 
-/** La sesión extra: mínimo para abrirla (también en coach_start_extra y sync_xp) y tope. */
-export const EXTRA_MIN = 5;
+/** La sesión extra: tope de ejercicios, y de palabras nuevas (dos ejercicios cada una). */
 export const EXTRA_MAX = 10;
+export const EXTRA_NEW_WORDS = 5;
 
-/** coach_extra_context: sus errores sin lo que ya practicó hoy, y esas unidades. */
+/** Una palabra que todavía no vio, con lo que hace falta para presentarla (columnas de words). */
+export interface NewWord {
+  id: string;
+  text: string;
+  translation_es: string;
+  emoji: string | null;
+  ipa: string | null;
+  romanization: string | null;
+  example_en: string | null;
+  example_es: string | null;
+}
+
+/** coach_extra_context: sus errores sin lo que ya practicó hoy, esas unidades y las palabras que siguen. */
 export interface ExtraMaterials extends PlanMaterials {
   practiced: string[];
+  new_words: NewWord[];
 }
 
 export interface PlanPayload extends Omit<CoachStartPayload, 'items'> {
@@ -582,6 +603,8 @@ export interface PlanPayload extends Omit<CoachStartPayload, 'items'> {
   round?: RushWord[];
   /** «Seguir entrenando»: no es un día del plan. */
   extra?: true;
+  /** Sus palabras nuevas, para presentarlas antes de la primera pregunta. */
+  newWords?: NewWord[];
 }
 
 const TEXT_TYPES = new Set(['translate_write', 'short_answer', 'complete_word']);
@@ -785,10 +808,12 @@ function sessionBuilder(ctx: PlanMaterials, seed: string, max: number) {
     item: SessionItem,
     topicKey: string | null,
     topic: TopicData | null,
+    /** El segundo ejercicio de una palabra nueva. */
+    second = false,
   ) => {
     const unit = item.unit ?? item.key;
     // La misma palabra o frase, una sola vez por día.
-    if (usedKeys.has(item.key) || usedUnits.has(unit)) return false;
+    if (usedKeys.has(item.key) || (usedUnits.has(unit) && !second)) return false;
     usedKeys.add(item.key);
     usedUnits.add(unit);
     const n = exercises.length + 1;
@@ -879,12 +904,55 @@ function sessionBuilder(ctx: PlanMaterials, seed: string, max: number) {
     }
   };
 
+  /**
+   * Palabras nuevas, dos ejercicios cada una: primero qué significan y, cuando ya pasaron todas, escucharlas.
+   * Devuelve las que entraron.
+   */
+  const pushNew = (list: readonly NewWord[], upTo: number): NewWord[] => {
+    const fresh = list.map((w): PlanWord => ({
+      id: w.id,
+      text: w.text,
+      translation: w.translation_es,
+      emoji: w.emoji,
+      failed: false,
+      state: 0,
+      last_at: null,
+    }));
+    const pool = [...ctx.words, ...fresh];
+    const room = Math.min(upTo, Math.floor((max - exercises.length) / 2));
+    const taught = fresh
+      .filter((w) => !usedUnits.has(`word:${w.id}`))
+      .flatMap((word) => {
+        const read = wordExercise(word, pool, seed, course, false);
+        const listen = wordExercise(word, pool, seed, course, true);
+        return read && listen ? [{ word, read, listen }] : [];
+      })
+      .slice(0, room);
+    for (const which of ['read', 'listen'] as const) {
+      for (const t of taught) {
+        const item: SessionItem = {
+          key: `word:${t.word.id}:${which}`,
+          unit: `word:${t.word.id}`,
+          origin: 'coach',
+          word_ids: [t.word.id],
+          prompt: t.word.text,
+          expected: t.word.translation,
+          new: true,
+        };
+        push(t[which], item, null, null, which === 'listen');
+      }
+    }
+    const ids = new Set(taught.map((t) => t.word.id));
+    return list.filter((w) => ids.has(w.id));
+  };
+
   return {
     exercises,
     push,
     pushItem,
     pushItems,
     pushWords,
+    pushNew,
     full,
     /** Lo que viaja, igual en las dos. */
     payload: () => ({
@@ -1050,8 +1118,9 @@ export function buildPlanDay(
 }
 
 /**
- * «Seguir entrenando»: hasta 10 de sus errores. Primero los que están por entrenar y después los que le salieron
- * otro día. Los de temas que faltan en su semana, al final: son los de los días que vienen. null: no llega a 5.
+ * «Seguir entrenando», hasta 10. Primero sus errores por entrenar y después los que le salieron otro día (los de
+ * temas que faltan en su semana, al final: son los de los días que vienen). Si sobra lugar, palabras nuevas de su
+ * unidad. null: no queda nada.
  */
 export function buildExtra(ctx: ExtraMaterials, seed: string): PlanPayload | null {
   const plan = ctx.plan!;
@@ -1086,12 +1155,15 @@ export function buildExtra(ctx: ExtraMaterials, seed: string): PlanPayload | nul
   };
   add((i) => !later(i));
   add(later);
-  if (built.exercises.length < EXTRA_MIN) return null;
+  const newWords = built.pushNew(ctx.new_words, EXTRA_NEW_WORDS);
+  if (built.exercises.length === 0) return null;
   const last = plan.days.filter((d) => d.done_on).at(-1);
   return {
     ...built.payload(),
     plan: { id: plan.id, week: plan.week, day: last?.day ?? 1, kind: 'mistakes', title: null },
     topicKey: null,
+    round: extraRoundWords(ctx, built.exercises),
     extra: true,
+    ...(newWords.length > 0 ? { newWords } : {}),
   };
 }

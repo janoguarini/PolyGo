@@ -20,6 +20,9 @@ export const coachGameStrings = defineStrings({
     pair: { before: 'Antes', now: 'Ahora', yours: 'Tu respuesta', right: 'La correcta' },
     round: {
       title: '30 segundos con tus errores de hoy',
+      extraTitle: '30 segundos con lo de esta sesión',
+      extraBody:
+        'Los juegos de la Ranked, con lo que acabas de practicar. Los últimos 10 segundos valen doble.',
       body: 'Los juegos de la Ranked, con lo que fallaste hoy. Los últimos 10 segundos valen doble.',
       saved: 'Tu día ya está guardado.',
       play: 'Jugar',
@@ -38,6 +41,8 @@ export const coachGameStrings = defineStrings({
       got: (n: number): string =>
         n === 1 ? 'error que hoy sí te salió' : 'errores que hoy sí te salieron',
       hard: 'Hoy costó, y sirve',
+      learned: (n: number) =>
+        n === 1 ? 'Aprendiste 1 palabra nueva' : `Aprendiste ${n} palabras nuevas`,
       streak: (n: number): string => (n === 1 ? 'día de racha' : 'días de racha'),
       later: 'Se suma cuando vuelva internet',
       chestIn: (n: number) =>
@@ -83,6 +88,9 @@ export const coachGameStrings = defineStrings({
     pair: { before: 'Before', now: 'Now', yours: 'Your answer', right: 'The right one' },
     round: {
       title: '30 seconds with today’s mistakes',
+      extraTitle: '30 seconds with this session',
+      extraBody:
+        'The Ranked games, with what you just practiced. The last 10 seconds count double.',
       body: 'The Ranked games, with what you missed today. The last 10 seconds count double.',
       saved: 'Your day is already saved.',
       play: 'Play',
@@ -101,6 +109,7 @@ export const coachGameStrings = defineStrings({
       got: (n: number) =>
         n === 1 ? 'mistake you got right today' : 'mistakes you got right today',
       hard: 'Today was hard, and it helps',
+      learned: (n: number) => (n === 1 ? 'You learned 1 new word' : `You learned ${n} new words`),
       streak: (_n: number) => 'day streak',
       later: 'It counts once you’re back online',
       chestIn: (n: number) => (n === 1 ? '1 day to your chest' : `${n} days to your chest`),
@@ -145,6 +154,9 @@ export const coachGameStrings = defineStrings({
     pair: { before: 'Antes', now: 'Agora', yours: 'Sua resposta', right: 'A correta' },
     round: {
       title: '30 segundos com seus erros de hoje',
+      extraTitle: '30 segundos com esta sessão',
+      extraBody:
+        'Os jogos da Ranked, com o que você acabou de praticar. Os últimos 10 segundos valem o dobro.',
       body: 'Os jogos da Ranked, com o que você errou hoje. Os últimos 10 segundos valem o dobro.',
       saved: 'Seu dia já está salvo.',
       play: 'Jogar',
@@ -162,6 +174,8 @@ export const coachGameStrings = defineStrings({
       day: (language: string, day: number) => `${language}, dia ${day}`,
       got: (n: number) => (n === 1 ? 'erro que hoje você acertou' : 'erros que hoje você acertou'),
       hard: 'Hoje foi difícil, e ajuda',
+      learned: (n: number) =>
+        n === 1 ? 'Você aprendeu 1 palavra nova' : `Você aprendeu ${n} palavras novas`,
       streak: (n: number) => (n === 1 ? 'dia de sequência' : 'dias de sequência'),
       later: 'Conta quando a internet voltar',
       chestIn: (n: number) =>
@@ -208,6 +222,9 @@ export const coachGameStrings = defineStrings({
     pair: { before: 'Prima', now: 'Ora', yours: 'La tua risposta', right: 'Quella giusta' },
     round: {
       title: '30 secondi con i tuoi errori di oggi',
+      extraTitle: '30 secondi con questa sessione',
+      extraBody:
+        'I giochi della Ranked, con quello che hai appena praticato. Gli ultimi 10 secondi valgono doppio.',
       body: 'I giochi della Ranked, con quello che hai sbagliato oggi. Gli ultimi 10 secondi valgono doppio.',
       saved: 'La tua giornata è già salvata.',
       play: 'Gioca',
@@ -226,6 +243,8 @@ export const coachGameStrings = defineStrings({
       got: (n: number) =>
         n === 1 ? 'errore che oggi hai azzeccato' : 'errori che oggi hai azzeccato',
       hard: 'Oggi è stata dura, e serve',
+      learned: (n: number) =>
+        n === 1 ? 'Hai imparato 1 parola nuova' : `Hai imparato ${n} parole nuove`,
       streak: (n: number) => (n === 1 ? 'giorno di serie' : 'giorni di serie'),
       later: 'Si aggiunge quando torna internet',
       chestIn: (n: number) =>
@@ -273,6 +292,9 @@ export const coachGameStrings = defineStrings({
     pair: { before: 'Avant', now: 'Maintenant', yours: 'Ta réponse', right: 'La bonne' },
     round: {
       title: '30 secondes avec tes erreurs du jour',
+      extraTitle: '30 secondes avec cette séance',
+      extraBody:
+        'Les jeux de la Ranked, avec ce que tu viens de pratiquer. Les 10 dernières secondes comptent double.',
       body: 'Les jeux de la Ranked, avec ce que tu as raté aujourd’hui. Les 10 dernières secondes comptent double.',
       saved: 'Ta journée est déjà enregistrée.',
       play: 'Jouer',
@@ -290,6 +312,8 @@ export const coachGameStrings = defineStrings({
       day: (language: string, day: number) => `${language}, jour ${day}`,
       got: (n: number) => (n === 1 ? 'erreur réussie aujourd’hui' : 'erreurs réussies aujourd’hui'),
       hard: 'C’était dur aujourd’hui, et ça sert',
+      learned: (n: number) =>
+        n === 1 ? 'Tu as appris 1 nouveau mot' : `Tu as appris ${n} nouveaux mots`,
       streak: (n: number) => (n === 1 ? 'jour de série' : 'jours de série'),
       later: 'Ça compte dès le retour d’internet',
       chestIn: (n: number) =>

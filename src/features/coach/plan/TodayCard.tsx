@@ -12,6 +12,7 @@ import { coachWeekStrings } from '@/i18n/screens/coachWeek';
 import type { CoachHomeOn } from './api';
 import { dayReason, dayTitle, nextTitle, PLAN_MINUTES, todayOf, usePlanCopy } from './copy';
 import { trackCoach, useSeen } from './events';
+import { useNextStep } from './nextStep';
 import { Piles } from './Piles';
 import { Says } from './Says';
 import { extraHref, trainDoor } from './train';
@@ -29,6 +30,9 @@ export function TodayCard({ home }: { home: CoachHomeOn }) {
   const w = useStrings(coachWeekStrings);
   const { status, canAdvance, plusToday } = home.today;
   const door = trainDoor({ data: home, isLoading: false });
+  const next = useNextStep();
+  /** Quedan errores o palabras nuevas para hoy. */
+  const left = home.extra !== null;
   const free = door?.kind === 'day' ? door.free : null;
   useSeen(
     'plus_offer_shown',
@@ -70,11 +74,12 @@ export function TodayCard({ home }: { home: CoachHomeOn }) {
         ) : null}
         {home.plus ? (
           <Button
-            label={w.more}
+            label={left ? w.more : next.label}
             variant={canAdvance ? 'ghost' : 'secondary'}
             onPress={() => {
-              trackCoach('coach_card_tapped', { place: 'today', status: 'loose' });
-              router.push(extraHref());
+              trackCoach('coach_card_tapped', { place: 'today', status: left ? 'loose' : 'next' });
+              if (left) router.push(extraHref());
+              else next.open('push');
             }}
           />
         ) : null}

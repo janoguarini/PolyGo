@@ -34,6 +34,7 @@ const RESULT: DayResult = {
   improved: A,
   escaped: null,
   topic: null,
+  learned: 0,
   missedOwn: 1,
   gotToday: 2,
   gotTotal: 2,
@@ -152,6 +153,22 @@ describe('«Seguir entrenando»', () => {
     expect(screen.queryByText('Compartir mi día')).toBeNull();
     await fireEvent.press(screen.getByText('Seguir entrenando'));
     expect(onMore).toHaveBeenCalled();
+  });
+
+  it('palabras nuevas: es el título sin errores, y va aparte cuando también hubo', async () => {
+    await extra({ extra: true, result: { ...RESULT, got: [], improved: null, learned: 5 } });
+    expect(screen.getByText('Aprendiste 5 palabras nuevas')).toBeTruthy();
+    expect(screen.queryByText('Hoy costó, y sirve')).toBeNull();
+    await extra({ extra: true, result: { ...RESULT, learned: 1 } });
+    expect(screen.getByText('Aprendiste 1 palabra nueva')).toBeTruthy();
+    // El número grande sigue siendo el de sus errores.
+    expect(screen.getByText('errores que hoy sí te salieron')).toBeTruthy();
+  });
+
+  it('cuando no queda nada, el botón dice a dónde sigue', async () => {
+    await extra({ extra: true, onMore: jest.fn(), moreLabel: 'Sigue con tu próxima lección' });
+    expect(screen.getByText('Sigue con tu próxima lección')).toBeTruthy();
+    expect(screen.queryByText('Seguir entrenando')).toBeNull();
   });
 
   it('sin Plus no está', async () => {

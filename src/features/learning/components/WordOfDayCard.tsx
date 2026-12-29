@@ -12,13 +12,25 @@ import { useStudyLanguage, useWordPool } from '../hooks';
 import { zhDisplaySegments } from '../zhFallbackReadings';
 import { SpeakButton } from './SpeakButton';
 
+/** Lo que muestra la tarjeta. */
+export type CardWord = Pick<
+  WordRow,
+  'text' | 'translation_es' | 'ipa' | 'romanization' | 'example_en' | 'example_es'
+>;
+
 /** La palabra del día, grande y con su ejemplo. La misma tarjeta en Repaso y en el Coach. */
 export function WordOfDayCard({
   word,
+  label,
+  translated = false,
   onPlay,
   children,
 }: {
-  word: WordRow;
+  word: CardWord;
+  /** Otra etiqueta en lugar de «Palabra del día» (el Coach: «Palabra nueva»). */
+  label?: string;
+  /** Con la traducción del ejemplo. */
+  translated?: boolean;
   onPlay?: () => void;
   /** Debajo del ejemplo (el Coach: por qué salió y cómo ponerla en la pantalla). */
   children?: ReactNode;
@@ -32,7 +44,7 @@ export function WordOfDayCard({
       <View style={styles.wordTop}>
         <View style={styles.overlinePill}>
           <Text variant="overline" style={styles.goldText}>
-            ⭐ {t.wordOfDay}
+            ⭐ {label ?? t.wordOfDay}
           </Text>
         </View>
         <View style={styles.speak}>
@@ -62,6 +74,11 @@ export function WordOfDayCard({
           ) : (
             <HighlightedExample sentence={word.example_en} word={word.text} />
           )}
+          {translated && word.example_es ? (
+            <Text color="text" align="center">
+              {word.example_es}
+            </Text>
+          ) : null}
         </>
       ) : null}
       {children}
@@ -70,7 +87,7 @@ export function WordOfDayCard({
 }
 
 /** Chino: pinyin siempre visible en la palabra del día y su ejemplo (diccionario del curso). */
-function useWordReadings(word: WordRow): ReadingDictionary | null {
+function useWordReadings(word: CardWord): ReadingDictionary | null {
   const studyLanguage = useStudyLanguage();
   const pool = useWordPool();
   return useMemo(() => {

@@ -10531,26 +10531,39 @@ function pairDrills(pattern, pair, data) {
 
 // shared/coachRound.ts
 var ROUND_WORDS = 24;
+var ROUND_MIN_WORDS = 6;
+function wordIn2(e, id) {
+  const p = e.payload;
+  const text = p.type === "translation_choice" ? p.word : p.type === "listen_choice" ? p.audioText : null;
+  return text && norm(text) !== norm(e.answer) ? { id, text, translationEs: e.answer } : null;
+}
 function wordOf(i) {
   if (!i.visible) return null;
   const id = i.word_ids[0] ?? i.key;
-  const p = i.exercise?.payload;
-  if (i.exercise && p) {
-    const text = p.type === "translation_choice" ? p.word : p.type === "listen_choice" ? p.audioText : null;
-    return text && norm(text) !== norm(i.exercise.answer) ? { id, text, translationEs: i.exercise.answer } : null;
-  }
+  if (i.exercise) return wordIn2(i.exercise, id);
   return (i.kind === "swipe" || i.kind === "audio" || i.kind === "connect") && i.prompt && i.expected ? { id, text: i.prompt, translationEs: i.expected } : null;
 }
-function roundWords(ctx) {
-  const mine = [...ctx.items].sort((a, b) => a.state - b.state || (b.failed_at ?? "").localeCompare(a.failed_at ?? "")).map(wordOf);
-  const seen = ctx.words.map((w) => ({ ...w, translationEs: w.translation }));
+function collect(list, max) {
   const out = /* @__PURE__ */ new Map();
-  for (const w of [...mine, ...seen.filter((x) => x.failed), ...seen.filter((x) => !x.failed)]) {
-    if (out.size === ROUND_WORDS) break;
+  for (const w of list) {
+    if (out.size >= max) break;
     if (!w || out.has(norm(w.text))) continue;
     out.set(norm(w.text), { id: w.id, text: w.text, translationEs: w.translationEs });
   }
   return [...out.values()];
+}
+function extraRoundWords(ctx, exercises) {
+  const own = exercises.map((e) => wordIn2(e, e.wordIds[0] ?? e.id));
+  const session = collect(own, ROUND_WORDS);
+  return session.length >= ROUND_MIN_WORDS ? session : collect([...session, ...roundWords(ctx)], ROUND_MIN_WORDS);
+}
+function roundWords(ctx) {
+  const mine = [...ctx.items].sort((a, b) => a.state - b.state || (b.failed_at ?? "").localeCompare(a.failed_at ?? "")).map(wordOf);
+  const seen = ctx.words.map((w) => ({ ...w, translationEs: w.translation }));
+  return collect(
+    [...mine, ...seen.filter((x) => x.failed), ...seen.filter((x) => !x.failed)],
+    ROUND_WORDS
+  );
 }
 
 // shared/coachPlan.ts
@@ -10791,8 +10804,8 @@ function patternOf(key, topic, course) {
     examples: s.examples
   };
 }
-var EXTRA_MIN = 5;
 var EXTRA_MAX = 10;
+var EXTRA_NEW_WORDS = 5;
 var TEXT_TYPES = /* @__PURE__ */ new Set(["translate_write", "short_answer", "complete_word"]);
 function repeat(item, seed) {
   const e = item.exercise;
@@ -10903,9 +10916,9 @@ function sessionBuilder(ctx, seed, max) {
   const usedKeys = /* @__PURE__ */ new Set();
   const usedUnits = /* @__PURE__ */ new Set();
   const full = (limit = max) => exercises.length >= limit;
-  const push = (exercise, item, topicKey, topic) => {
+  const push = (exercise, item, topicKey, topic, second = false) => {
     const unit = item.unit ?? item.key;
-    if (usedKeys.has(item.key) || usedUnits.has(unit)) return false;
+    if (usedKeys.has(item.key) || usedUnits.has(unit) && !second) return false;
     usedKeys.add(item.key);
     usedUnits.add(unit);
     const n = exercises.length + 1;
@@ -10989,12 +11002,47 @@ function sessionBuilder(ctx, seed, max) {
       );
     }
   };
+  const pushNew = (list, upTo) => {
+    const fresh2 = list.map((w) => ({
+      id: w.id,
+      text: w.text,
+      translation: w.translation_es,
+      emoji: w.emoji,
+      failed: false,
+      state: 0,
+      last_at: null
+    }));
+    const pool = [...ctx.words, ...fresh2];
+    const room = Math.min(upTo, Math.floor((max - exercises.length) / 2));
+    const taught = fresh2.filter((w) => !usedUnits.has(`word:${w.id}`)).flatMap((word) => {
+      const read = wordExercise(word, pool, seed, course, false);
+      const listen = wordExercise(word, pool, seed, course, true);
+      return read && listen ? [{ word, read, listen }] : [];
+    }).slice(0, room);
+    for (const which of ["read", "listen"]) {
+      for (const t of taught) {
+        const item = {
+          key: `word:${t.word.id}:${which}`,
+          unit: `word:${t.word.id}`,
+          origin: "coach",
+          word_ids: [t.word.id],
+          prompt: t.word.text,
+          expected: t.word.translation,
+          new: true
+        };
+        push(t[which], item, null, null, which === "listen");
+      }
+    }
+    const ids = new Set(taught.map((t) => t.word.id));
+    return list.filter((w) => ids.has(w.id));
+  };
   return {
     exercises,
     push,
     pushItem,
     pushItems,
     pushWords,
+    pushNew,
     full,
     /** Lo que viaja, igual en las dos. */
     payload: () => ({
@@ -11154,13 +11202,16 @@ function buildExtra(ctx, seed) {
   };
   add((i) => !later(i));
   add(later);
-  if (built.exercises.length < EXTRA_MIN) return null;
+  const newWords = built.pushNew(ctx.new_words, EXTRA_NEW_WORDS);
+  if (built.exercises.length === 0) return null;
   const last = plan.days.filter((d) => d.done_on).at(-1);
   return {
     ...built.payload(),
     plan: { id: plan.id, week: plan.week, day: last?.day ?? 1, kind: "mistakes", title: null },
     topicKey: null,
-    extra: true
+    round: extraRoundWords(ctx, built.exercises),
+    extra: true,
+    ...newWords.length > 0 ? { newWords } : {}
   };
 }
 
@@ -11266,6 +11317,7 @@ async function coachHome(db, userId, timeZone) {
     today: planToday(ctx),
     check_on: supported ? checkOn(ctx) : null,
     voice: supported && ctx.started ? coachVoice(ctx) : null,
+    ...supported && ctx.plus && ctx.plan && ctx.done_today > 0 ? { extra: await extraLeft(db, userId, timeZone) } : {},
     push_item: supported ? pushItem : null,
     chest,
     plan: plan && supported ? {
@@ -11365,7 +11417,21 @@ async function startPlanDay(db, userId, request) {
   });
   return { ...started.payload, session_id: started.session_id, reused: started.reused };
 }
-async function startExtra(db, userId, { sessionId, timeZone }) {
+var extraContext = (db, userId, timeZone, level) => db("coach_extra_context", {
+  p_user: userId,
+  p_tz: timeZone,
+  p_level: level
+});
+async function extraLeft(db, userId, timeZone) {
+  const next = buildExtra(await extraContext(db, userId, timeZone, null), userId);
+  if (!next) return null;
+  return next.exercises.some((e) => !next.items[e.id]?.new) ? "errors" : "words";
+}
+async function startExtra(db, userId, {
+  sessionId,
+  timeZone,
+  level
+}) {
   if (await db("coach_plan_enabled", { p_user: userId }) !== true) {
     throw new CoachStartError("plan_off", 409);
   }
@@ -11377,11 +11443,7 @@ async function startExtra(db, userId, { sessionId, timeZone }) {
   if (!ready.plan || !hasPlan(ready) || ready.done_today === 0) {
     throw new CoachStartError("plan_pending", 409);
   }
-  const ctx = await db("coach_extra_context", {
-    p_user: userId,
-    p_tz: timeZone
-  });
-  const payload = buildExtra(ctx, sessionId);
+  const payload = buildExtra(await extraContext(db, userId, timeZone, level), sessionId);
   if (!payload) return { phase: "none" };
   const started = await db("coach_start_extra", {
     ...where,

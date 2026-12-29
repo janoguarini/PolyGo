@@ -33,6 +33,8 @@ export interface DayResult {
   escaped: DayPhrase | null;
   /** Cómo le fue con el tema del día. null: el día no tenía tema, o no salió en la sesión. */
   topic: { title: string; right: number; total: number } | null;
+  /** Palabras nuevas que le salieron a la primera. Las que falló ya son errores suyos. */
+  learned: number;
   /** Errores suyos (de lecciones o Ranked) que hoy no salieron a la primera. */
   missedOwn: number;
   /** Los que pasaron a «te salió» hoy, y cuántos hay en ese montón. */
@@ -97,6 +99,9 @@ export function dayResult(
   const ofTopic = session.exercises.filter(
     (e) => first.has(e.id) && session.topicKey && session.topicOf?.[e.id] === session.topicKey,
   );
+  const taught = done.filter((d) => d.phrase.item.new);
+  const failed = new Set(taught.filter((d) => !d.ok).map((d) => d.phrase.item.unit));
+  const learned = new Set(taught.map((d) => d.phrase.item.unit).filter((u) => !failed.has(u)));
   return {
     right: done.filter((d) => d.ok).length,
     total: done.length,
@@ -112,6 +117,7 @@ export function dayResult(
             total: ofTopic.length,
           }
         : null,
+    learned: learned.size,
     missedOwn: done.filter(({ ok, phrase }) => !ok && own(phrase)).length,
     gotToday: done.filter(({ ok, phrase }) => ok && phrase.item.state === 0).length,
     gotTotal: after.got_it,

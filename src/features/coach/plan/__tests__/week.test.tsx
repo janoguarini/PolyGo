@@ -31,6 +31,10 @@ jest.mock('../api', () => {
   const openCoachChest = (plan: string) => mockOpen(plan);
   return { openCoachChest, fetchWeekReview: (plan: string) => mockReview(plan) };
 });
+const mockNext = jest.fn();
+jest.mock('../nextStep', () => ({
+  useNextStep: () => ({ label: 'Sigue con tu próxima lección', open: mockNext, finished: false }),
+}));
 jest.mock('../train', () => ({ trainDoor: () => null, extraHref: () => 'extra' }));
 jest.mock('@/features/profile/hooks', () => ({
   useMyProfile: () => ({ data: { profile: { avatar_id: 'skin-classic', avatar_path: null } } }),
@@ -196,6 +200,16 @@ describe('listo por hoy', () => {
     expect(screen.queryByText(w.plusToday)).toBeNull();
     await fireEvent.press(screen.getByText(w.more));
     expect(mockPush).toHaveBeenLastCalledWith('extra');
+  });
+
+  it('con Plus y nada para hoy, sigue con su próxima lección', async () => {
+    const plus = home({ day: 2, free: 0, plus: true, doneToday: true });
+    await render(<TodayCard home={{ ...plus, extra: null }} />);
+    expect(screen.queryByText(w.more)).toBeNull();
+    await fireEvent.press(screen.getByText(w.nextLesson));
+    expect(mockNext).toHaveBeenCalledWith('push');
+    await render(<TodayCard home={{ ...plus, extra: 'words' }} />);
+    expect(screen.getByText(w.more)).toBeTruthy();
   });
 
   it('«Seguir entrenando» es sólo con Plus y con el día hecho', async () => {

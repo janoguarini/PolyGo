@@ -91,6 +91,11 @@ export type CoachHome =
       check_on?: string | null;
       /** Con qué datos habla el Coach en la tarjeta de hoy. */
       voice?: CoachVoice | null;
+      /**
+       * Con Plus y el día de hoy hecho: con qué abriría «Seguir entrenando». null: no queda nada para hoy, ni
+       * errores ni palabras nuevas.
+       */
+      extra?: 'errors' | 'words' | null;
       /** La frase para el aviso «¿Todavía te sale?». Nula con su interruptor apagado. */
       push_item?: { text: string; on: string } | null;
       /** El cofre: qué trae el próximo y el que quedó sin abrir (coach_chest). */
@@ -253,6 +258,9 @@ export async function coachHome(
     today: planToday(ctx),
     check_on: supported ? checkOn(ctx) : null,
     voice: supported && ctx.started ? coachVoice(ctx) : null,
+    ...(supported && ctx.plus && ctx.plan && ctx.done_today > 0
+      ? { extra: await extraLeft(db, userId, timeZone) }
+      : {}),
     push_item: supported ? pushItem : null,
     chest,
     plan:
@@ -390,7 +398,27 @@ export async function startPlanDay(
   return { ...started.payload, session_id: started.session_id, reused: started.reused };
 }
 
-/** «Seguir entrenando»: la sesión, o 'none' si ya practicó hoy casi todos sus errores. */
+const extraContext = (
+  db: CoachDb,
+  userId: string,
+  timeZone: string | null,
+  /** Desde dónde va su camino. null: el que tiene guardado. */
+  level: string | null,
+) =>
+  db('coach_extra_context', {
+    p_user: userId,
+    p_tz: timeZone,
+    p_level: level,
+  }) as Promise<ExtraMaterials>;
+
+/** Lo mismo que armaría la sesión, para que el botón nunca prometa algo que no hay. */
+async function extraLeft(db: CoachDb, userId: string, timeZone: string | null) {
+  const next = buildExtra(await extraContext(db, userId, timeZone, null), userId);
+  if (!next) return null;
+  return next.exercises.some((e) => !next.items[e.id]?.new) ? 'errors' : 'words';
+}
+
+/** «Seguir entrenando»: la sesión, o 'none' si hoy ya no quedan errores ni palabras nuevas. */
 export type ExtraStartResponse =
   (PlanSession & { session_id: string; reused: boolean }) | { phase: 'none' };
 
@@ -401,7 +429,11 @@ export type ExtraStartResponse =
 export async function startExtra(
   db: CoachDb,
   userId: string,
-  { sessionId, timeZone }: { sessionId: string; timeZone: string | null },
+  {
+    sessionId,
+    timeZone,
+    level,
+  }: { sessionId: string; timeZone: string | null; level: string | null },
 ): Promise<ExtraStartResponse> {
   if ((await db('coach_plan_enabled', { p_user: userId })) !== true) {
     throw new CoachStartError('plan_off', 409);
@@ -416,11 +448,7 @@ export async function startExtra(
   if (!ready.plan || !hasPlan(ready) || ready.done_today === 0) {
     throw new CoachStartError('plan_pending', 409);
   }
-  const ctx = (await db('coach_extra_context', {
-    p_user: userId,
-    p_tz: timeZone,
-  })) as ExtraMaterials;
-  const payload = buildExtra(ctx, sessionId);
+  const payload = buildExtra(await extraContext(db, userId, timeZone, level), sessionId);
   if (!payload) return { phase: 'none' };
   const started = (await db('coach_start_extra', {
     ...where,

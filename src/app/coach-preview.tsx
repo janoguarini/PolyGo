@@ -34,6 +34,7 @@ const BASE: DayResult = {
   improved: null,
   escaped: null,
   topic: { title: 'Te falta el artículo «a»', right: 3, total: 4 },
+  learned: 0,
   missedOwn: 1,
   gotToday: 4,
   gotTotal: 6,
