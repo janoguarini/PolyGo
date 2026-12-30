@@ -168,3 +168,12 @@ describe('permiso', () => {
     expect(mockTrack.mock.calls.slice(1)).toEqual([['push_opt_out', { source: 'phone' }]]);
   });
 });
+
+it('el de la prueba de Plus sale siempre que el teléfono deje preguntar', () => {
+  const history = { times: ASK_MAX, lastAt: T0, deniedAt: T0 - DAY } as PushHistory;
+  const ask = (granted: boolean, canAskAgain: boolean) =>
+    decidePushAsk({ source: 'trial', permission: { granted, canAskAgain }, history, now: T0 });
+  expect(ask(false, true)).toBe(true);
+  expect(ask(false, false)).toBe(false);
+  expect(ask(true, true)).toBe(false);
+});

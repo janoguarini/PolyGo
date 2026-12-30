@@ -1,3 +1,4 @@
+import { BellRing } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,6 +12,7 @@ import { useRankLabels } from '@/features/ranked/strings';
 import { acceptPushOffer } from '@/features/reminders/acceptPush';
 import { remindersSupported } from '@/features/reminders/notifications';
 import { getStrings, useStrings } from '@/i18n';
+import { plusScreenStrings } from '@/i18n/screens/plusScreen';
 import { track } from '@/lib/analytics';
 
 import { openPushAsk, releasePushAsk } from '../openAsk';
@@ -89,6 +91,20 @@ function useAsk(
   };
 }
 
+/** Al empezar los días gratis: el aviso 2 días antes del cobro. */
+export function TrialNoticeView(ask: AskProps) {
+  const t = useStrings(plusScreenStrings);
+  return (
+    <Sheet
+      {...ask}
+      title={t.askTitle}
+      accept={t.askAccept}
+      later={t.askLater}
+      picture={<BellRing color={colors.gold} size={56} />}
+    />
+  );
+}
+
 /** Las dos vistas (separadas para verlas desde el panel interno sin depender de cuándo aparecen). */
 export function StreakLostView({ days, ...ask }: AskProps & { days: number }) {
   const t = useStrings(pushAskStrings);
@@ -123,9 +139,18 @@ function Sheet({
   title,
   body,
   picture,
+  accept,
+  later,
   onAccept,
   onLater,
-}: AskProps & { title: string; body: string; picture: ReactNode }) {
+}: AskProps & {
+  title: string;
+  body?: string;
+  picture: ReactNode;
+  /** Los botones, si no son los de siempre. */
+  accept?: string;
+  later?: string;
+}) {
   const themed = useStyles();
   const t = useStrings(pushAskStrings);
   const { bottom } = useSafeAreaInsets();
@@ -148,12 +173,14 @@ function Sheet({
           <Text variant="title" align="center" accessibilityRole="header">
             {title}
           </Text>
-          <Text color="textMuted" align="center">
-            {body}
-          </Text>
+          {body ? (
+            <Text color="textMuted" align="center">
+              {body}
+            </Text>
+          ) : null}
           <View style={themed.actions}>
-            <Button label={t.accept} size="lg" onPress={onAccept} />
-            <Button label={t.later} variant="ghost" onPress={onLater} />
+            <Button label={accept ?? t.accept} size="lg" onPress={onAccept} />
+            <Button label={later ?? t.later} variant="ghost" onPress={onLater} />
           </View>
         </View>
       </View>

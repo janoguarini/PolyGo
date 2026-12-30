@@ -14,14 +14,18 @@ export const releasePushAsk = () => releasePrompt(PROMPT_ID);
  * Devuelve null si no va; si va, si es de la prueba.
  */
 export async function openPushAsk(
-  source: 'prompt' | 'streak_lost' | 'rank_up',
+  source: 'prompt' | 'streak_lost' | 'rank_up' | 'trial',
   userId: string | undefined,
   cancelled: () => boolean,
   practiceTimes?: readonly number[],
 ): Promise<{ test: boolean } | null> {
   try {
     if (!(await mayAskForPush(source, { practiceTimes }))) return null;
-    const { variant } = await enterExperiment(EXPERIMENTS.signupPermission, userId, cancelled);
+    // El aviso antes de un cobro no es parte de ninguna prueba.
+    const { variant } =
+      source === 'trial'
+        ? { variant: 'test' }
+        : await enterExperiment(EXPERIMENTS.signupPermission, userId, cancelled);
     const test = variant === 'test';
     if (source !== 'prompt' && !test) return null;
     if (source === 'prompt' && test) {

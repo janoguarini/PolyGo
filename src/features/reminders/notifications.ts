@@ -233,6 +233,32 @@ export function syncReminders(
   });
 }
 
+/** El de la prueba, apenas da el permiso: no espera a que se rearme el calendario. */
+export function scheduleTrialNotice(trial: PlannedReminder): Promise<void> {
+  const mine = account;
+  return enqueue(async () => {
+    if (mine !== account || !remindersSupported) return;
+    await ensureChannel();
+    const at = trial.date.getTime();
+    const data: PushData = {
+      kind: 'trial',
+      type: 'trial_ending',
+      variant: 'a',
+      route: '/trial-reminder',
+      at,
+    };
+    await Notifications.scheduleNotificationAsync({
+      identifier: TRIAL_ID,
+      content: { title: trial.title, body: trial.body, data: { ...data } },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: trial.date,
+        channelId: CHANNEL_BY_KIND.trial,
+      },
+    });
+  });
+}
+
 async function schedule(
   prefs: ReminderPrefs,
   state: StreakState,

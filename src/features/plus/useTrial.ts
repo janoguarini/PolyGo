@@ -20,12 +20,14 @@ export function useTrialOfferDays(): number | null | undefined {
   return offer?.status === 'available' ? offerTrialDays(offer.offer) : null;
 }
 
+export const trialKey = (userId: string) => ['plus', 'trial', userId] as const;
+
 /** La prueba en curso, según la tienda. Sólo se pregunta con Plus activo. */
 export function useActiveTrial() {
   const userId = useAuth().session?.user.id;
   const plus = usePlus();
   return useQuery({
-    queryKey: ['plus', 'trial', userId ?? 'anonymous'],
+    queryKey: trialKey(userId ?? 'anonymous'),
     queryFn: getActiveTrial,
     enabled: Boolean(userId && plus === true),
     staleTime: 10 * 60_000,

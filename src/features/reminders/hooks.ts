@@ -68,7 +68,7 @@ export function useSetReminderPrefs(source: PushAskSource | 'settings' = 'settin
 }
 
 /** «Tu prueba termina el…», 2 días antes del cobro. null si canceló o ya pasó la hora. */
-function trialReminder(trial: ActiveTrial | null, locale: string): PlannedReminder | null {
+export function trialReminder(trial: ActiveTrial | null, locale: string): PlannedReminder | null {
   const date = trialNoticeAt(trial, new Date());
   if (!trial || !date) return null;
   const t = getStrings(plusTrialStrings);

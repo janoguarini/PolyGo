@@ -7,10 +7,12 @@ import { loadPushHistory, updatePushHistory, type PushHistory } from './history'
  *
  * - signup, streak_lost, rank_up: la prueba «permiso-al-registro».
  * - prompt: la ventana al volver de una práctica. streak: la prueba «avisos-en-racha».
+ * - trial: al empezar los días gratis de Plus, para el aviso antes del cobro. Es lo único que no espera: sale
+ *   siempre que el teléfono deje preguntar, y ese día ya no va otro.
  * - reminder, friends: ofrecimientos al pasar (un botón o una tarjeta dentro de otra pantalla).
  */
 export type PushAskSource =
-  'signup' | 'streak_lost' | 'rank_up' | 'prompt' | 'streak' | 'reminder' | 'friends';
+  'signup' | 'streak_lost' | 'rank_up' | 'prompt' | 'streak' | 'trial' | 'reminder' | 'friends';
 
 const PASSIVE = new Set<PushAskSource>(['reminder', 'friends']);
 
@@ -35,7 +37,9 @@ export function decidePushAsk(input: {
 }): boolean {
   const { source, permission, history: h, now, practiceTimes = [], signupTest = false } = input;
   // Manda el teléfono; y si ahí dijo que no, no se insiste.
-  if (permission.granted || !permission.canAskAgain || h.deniedAt) return false;
+  if (permission.granted || !permission.canAskAgain) return false;
+  if (source === 'trial') return true;
+  if (h.deniedAt) return false;
   if (sameDay(h.sharedAt, now) || sameDay(h.lastAt, now)) return false;
   if (h.passive && h.passive.source !== source && sameDay(h.passive.at, now)) return false;
   switch (source) {

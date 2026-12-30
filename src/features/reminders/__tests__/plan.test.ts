@@ -133,6 +133,27 @@ describe('calendario día por día', () => {
     expect(p.some((n) => n.type === 'energy_full')).toBe(false);
   });
 
+  it.each([true, false])(
+    'con todo encendido, nada tapa ni corre el aviso de la prueba (recordatorios: %s)',
+    (enabled) => {
+      const trial = { date: new Date(2027, 4, 12, 11), title: 'T', body: 'B' };
+      const p = plan({
+        trial,
+        lastMoment: true,
+        streakDays: 9,
+        prefs: { enabled, hour: 18, minute: 0, chosen: true },
+        ctx: {
+          missionLeft: 1,
+          chestReady: true,
+          coachItem: { text: 'My sister', on: '2027-05-11' },
+          energyFullAt: new Date(2027, 4, 12, 15).getTime(),
+        },
+      });
+      const thatDay = p.filter((n) => dayOf(n.date) === 1);
+      expect(thatDay).toEqual([expect.objectContaining({ ...trial, kind: 'trial' })]);
+    },
+  );
+
   it('un protector cubre el día: no dice que la racha se pierde', () => {
     const p = plan({ streakDays: 9, activeToday: true, streakFreezes: 1 });
     expect(list(p).slice(0, 4)).toEqual([
