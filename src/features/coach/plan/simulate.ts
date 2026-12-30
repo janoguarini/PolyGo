@@ -1,7 +1,10 @@
 import { useSyncExternalStore } from 'react';
 
+import { topicCopy, type FoundRow, type PatternTopic } from '@shared/coachPlan';
+
 import { forceAllowed } from '@/features/experiments/force';
 import { localDateString } from '@/features/learning/api';
+import { getInterfaceLanguage } from '@/i18n';
 
 import type { CoachDay, CoachHomeOn, PlanDayKind, WeekReview } from './api';
 
@@ -15,9 +18,23 @@ export interface Simulation {
   doneToday: boolean;
   free: 0 | 1 | 2;
   plus: boolean;
+  /** Con sus errores sin presentar: la primera vez, o 10 nuevos. */
   intro?: boolean;
+  news?: boolean;
   /** Con un cofre de otra semana sin abrir. */
   chest?: boolean;
+  /** Los que tiene por entrenar. */
+  errors?: number;
+  /** Todavía la conoce poco: hoy empieza por las 6 preguntas. */
+  ask?: boolean;
+  /** Sólo palabras sueltas, sin ningún tema. */
+  words?: boolean;
+  /** Se le escapó ayer. */
+  slipped?: boolean;
+  /** Ya adelantó un día hoy. */
+  advanced?: boolean;
+  /** Los nombres más largos, en francés. */
+  long?: boolean;
 }
 
 let current: CoachHomeOn | null = null;
@@ -29,7 +46,24 @@ export function setSimulation(sim: Simulation | null) {
   listeners.forEach((l) => l());
 }
 
-export const simulating = () => current !== null;
+let previews = 0;
+
+/** Con un estado simulado o una vista de ejemplo abierta, nada manda eventos ni guarda. */
+export const simulating = () => current !== null || previews > 0;
+
+export function startPreview() {
+  previews++;
+  return () => void previews--;
+}
+
+export const simulatedAsk = () => current?.ask_first === true;
+
+/** Vio sus errores presentados: sólo en la simulación. */
+export function simulateSeen() {
+  if (!current?.plan) return;
+  current = { ...current, news: null, plan: { ...current.plan, intro: null } };
+  listeners.forEach((l) => l());
+}
 
 export function useSimulatedHome(): CoachHomeOn | null {
   return useSyncExternalStore(
@@ -87,13 +121,114 @@ const KINDS: PlanDayKind[] = [
   'mistakes',
   'before_after',
 ];
-const TOPICS: Record<number, string> = {
-  1: '«my» en lugar de «mi»',
-  2: 'Falta «a» o «an»',
-  3: '«my» en lugar de «mi»',
-  4: 'El orden: «red car»',
-  5: 'Falta «a» o «an»',
+interface SampleTopic {
+  key: string;
+  title: string;
+  said: string;
+  times: number;
+}
+type Row = [pattern: string, given: string, expected: string, said: string, times: number];
+
+const EN: Row[] = [
+  ['word_order', '', '', 'I have a car red', 5],
+  ['en.be_agreement', 'is', 'am', 'I is happy', 3],
+  ['en.article', '', 'a', 'He is doctor', 2],
+];
+const EN_NEWS: Row[] = [
+  ['en.be_agreement', 'is', 'are', 'They is my friends', 4],
+  ['word_order', '', '', 'We want a house big', 3],
+  ['en.article', '', 'a', 'She is cook', 2],
+];
+const EN_LONG: Row[] = [
+  ['en.verb_form', 'go', 'goes', 'She go to school every morning', 4],
+  ['en.third_person_s', 'work', 'works', 'My brother work in a hospital', 2],
+  ['word_order', '', '', 'I have a car red', 1],
+];
+/** Con la app en inglés se aprende otro idioma: español. */
+const ES: Row[] = [
+  ['es.ser_estar', 'soy', 'estoy', 'Hoy soy cansado', 5],
+  ['es.gender', 'la', 'el', 'La problema es grande', 3],
+  ['es.article', '', 'la', 'Me gusta música', 2],
+];
+const ES_NEWS: Row[] = [
+  ['es.gender', 'el', 'la', 'El mano está fría', 4],
+  ['es.ser_estar', 'es', 'está', 'Mi casa es lejos', 3],
+  ['es.article', '', 'los', 'Me gustan perros', 2],
+];
+/** Lo que le preguntaban y lo que puso. */
+const WORDS: Record<string, [string, string][]> = {
+  es: [
+    ['kitchen', 'comedor'],
+    ['Thursday', 'martes'],
+    ['bread', 'manteca'],
+  ],
+  en: [
+    ['cocina', 'dining room'],
+    ['jueves', 'Tuesday'],
+    ['pan', 'butter'],
+  ],
+  pt: [
+    ['kitchen', 'sala de jantar'],
+    ['Thursday', 'terça-feira'],
+    ['bread', 'manteiga'],
+  ],
+  it: [
+    ['kitchen', 'sala da pranzo'],
+    ['Thursday', 'martedì'],
+    ['bread', 'burro'],
+  ],
+  fr: [
+    ['kitchen', 'salle à manger'],
+    ['Thursday', 'mardi'],
+    ['bread', 'beurre'],
+  ],
 };
+
+const language = () => getInterfaceLanguage().slice(0, 2);
+
+/** Los nombres de verdad de cada tema, en el idioma de la app. */
+function sampleTopics(which: 'usual' | 'news' | 'long' = 'usual'): SampleTopic[] {
+  const source = which === 'long' ? 'fr' : language();
+  const spanish = source === 'en';
+  const rows =
+    which === 'long'
+      ? EN_LONG
+      : which === 'news'
+        ? spanish
+          ? ES_NEWS
+          : EN_NEWS
+        : spanish
+          ? ES
+          : EN;
+  return rows.map(([pattern, given, expected, said, times]) => {
+    const pair: PatternTopic['pair'] = given && expected ? [given, expected] : null;
+    const topic: PatternTopic = { pattern, pair, example: { given, expected } };
+    const course = { target: spanish ? 'es' : 'en', source };
+    return { key: `sim:${pattern}`, title: topicCopy(pattern, topic, course).title, said, times };
+  });
+}
+
+/** Las filas de la presentación. `days`: a qué día va cada una. */
+export function sampleRows(
+  which: 'usual' | 'news' | 'long' | 'words' = 'usual',
+  days = [1, 2, 4],
+): FoundRow[] {
+  if (which === 'words')
+    return (WORDS[language()] ?? WORDS.es!).map(([word, text]) => ({
+      title: word,
+      wrong: { text, word },
+      times: 1,
+      day: null,
+    }));
+  return sampleTopics(which).map((s, i) => ({
+    title: s.title,
+    wrong: { text: s.said },
+    times: s.times,
+    day: days[i]!,
+  }));
+}
+/** Qué tema de los tres lleva cada día. */
+const TOPIC_OF: Record<number, number> = { 1: 0, 2: 1, 3: 0, 4: 2, 5: 1 };
 
 const daysAgo = (n: number) => localDateString(new Date(Date.now() - n * 86_400_000));
 
@@ -103,20 +238,33 @@ export function simulatedHome({
   free,
   plus,
   intro,
+  news,
   chest,
+  errors = 33,
+  ask = false,
+  words = false,
+  slipped = false,
+  advanced = false,
+  long = false,
 }: Simulation): CoachHomeOn {
-  let left = free;
+  let left: number = free;
+  const fresh = errors === 0;
+  const topics = words || fresh || ask ? [] : sampleTopics(long ? 'long' : 'usual');
+  const rows = sampleRows(words ? 'words' : long ? 'long' : 'usual');
+  // En el día 7 vuelve a mirar los de la semana.
+  const today = topics[TOPIC_OF[day] ?? 0];
   const days: CoachDay[] = KINDS.map((kind, i) => {
     const n = i + 1;
     const done = n < day;
     const locked = !plus && !done && left-- <= 0;
+    const topic = topics[TOPIC_OF[n] ?? 9];
     return {
       day: n,
       kind,
-      topic_key: TOPICS[n] ? `sim:${n}` : null,
-      title: TOPICS[n] ?? null,
+      topic_key: topic?.key ?? null,
+      title: topic?.title ?? null,
       explain: null,
-      reason: TOPICS[n]
+      reason: topic
         ? { times: 3, lessons: n === 2 ? 0 : 3, ranked: n === 2 ? 3 : 0, opponent: 'Lucía' }
         : null,
       state: done ? 1 : 0,
@@ -134,24 +282,30 @@ export function simulatedHome({
     trial_limit: 2,
     trial_remaining: free,
     started: true,
-    counts: { to_train: 33, got_it: 5, mastered: 16, from_lessons: 21, from_ranked: 12 },
-    voice: {
-      errors: 33,
-      top: { key: 'sim:1', title: TOPICS[1]!, times: 7 },
-      escaped_on: day === 3 ? daysAgo(1) : null,
-      ready: day > 1 ? 2 : 0,
-      ready_on: day > 1 ? daysAgo(1) : null,
-    },
+    counts: { to_train: errors, got_it: 5, mastered: 16, from_lessons: 21, from_ranked: 12 },
+    fresh,
+    ask_first: ask,
+    focus: words
+      ? { ...rows[0]!.wrong!, why: 'today', on: null }
+      : today
+        ? {
+            text: slipped ? topics[2]!.said : today.said,
+            why: slipped ? 'escaped' : [3, 5, 7].includes(day) ? 'ready' : 'today',
+            on: slipped ? daysAgo(1) : null,
+          }
+        : null,
+    news: news ? { errors: 10, rows: sampleRows('news', [6, 3, 4]) } : null,
+    ...(doneToday && plus ? { extra: 'errors' as const } : {}),
     today: {
       status: doneToday ? 'done' : days[day - 1]!.locked ? 'locked' : 'ready',
       day,
-      canAdvance: doneToday && plus && ![3, 5, 7].includes(day),
+      canAdvance: doneToday && plus && !advanced && ![3, 5, 7].includes(day),
       plusToday: doneToday && !plus && ![3, 5, 7].includes(day),
     },
     plan: {
       id: 'simulado',
       week: 1,
-      intro: intro ? { errors: 33, lessons: 21, ranked: 12, topics: 3 } : null,
+      intro: intro ? { errors, lessons: errors, ranked: 0, topics: 3, rows } : null,
       days,
     },
   };

@@ -8,9 +8,8 @@ export const usePlanCopy = () => useStrings(coachPlanStrings);
 
 /** Lo que dura un día del plan (unos 10 ejercicios). */
 export const PLAN_MINUTES = 5;
-
-/** «Hoy, día 1» sin tema en la primera semana = las 6 preguntas. */
-const isQuiz = (d: CoachDay) => d.day === 1 && !d.title;
+/** Lo que duran las 6 preguntas. */
+export const QUIZ_MINUTES = 1;
 
 export function dayTitle(t: PlanCopy, d: CoachDay): string {
   switch (d.kind) {
@@ -21,23 +20,19 @@ export function dayTitle(t: PlanCopy, d: CoachDay): string {
     case 'before_after':
       return t.beforeAfter;
     default:
-      return d.title ?? (isQuiz(d) ? t.quiz : t.open);
+      return d.title ?? (d.done_on ? t.practiced : t.open);
   }
-}
-
-/** Por qué le toca esto: siempre un dato suyo, nunca una frase inventada. */
-export function dayReason(t: PlanCopy, d: CoachDay): string {
-  if (d.kind === 'check') return t.whyCheck;
-  if (d.kind === 'mistakes') return t.whyMistakes;
-  if (d.kind === 'before_after') return t.whyBefore;
-  const r = d.reason;
-  if (!d.title || !r) return isQuiz(d) ? t.whyQuiz : t.whyOpen;
-  if (r.ranked === 0) return t.whyLessons(r.lessons);
-  return r.lessons === 0 ? t.whyRanked(r.ranked, r.opponent) : t.whyBoth(r.times);
 }
 
 export const todayOf = (home: CoachHomeOn): CoachDay | null =>
   home.plan?.days.find((d) => d.day === home.today.day) ?? null;
+
+/** El de hoy, sin tema: ya se sabe qué trae la sesión, sus errores sueltos o palabras nuevas. */
+export function todayTitle(t: PlanCopy, home: CoachHomeOn, d: CoachDay): string {
+  if (d.kind !== 'topic' || d.title) return dayTitle(t, d);
+  if (home.counts.to_train > 0) return t.missed;
+  return home.fresh ? t.newWords : dayTitle(t, d);
+}
 
 /** «Mañana: …», o null si la semana terminó y todavía no se armó la otra. */
 export const nextTitle = (t: PlanCopy, home: CoachHomeOn): string | null => {

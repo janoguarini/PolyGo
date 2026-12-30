@@ -249,7 +249,8 @@ function Lock({ y }: { y: number }) {
   );
 }
 
-function ChestArt({ width, height }: { width: number; height: number }) {
+/** El cofre cerrado, sin brillo ni movimiento. */
+export function ChestArt({ width, height }: { width: number; height: number }) {
   const lid = 'M30 108 V80 Q30 34 120 34 Q210 34 210 80 V108 Z';
   return (
     <Svg width={width} height={height} viewBox="0 0 240 220">

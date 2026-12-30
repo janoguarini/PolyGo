@@ -77,7 +77,7 @@ test('sin Plus, un día por fecha; al empezar Plus sigue en el momento', async (
       p_session_id: randomUUID(),
       p_plan: plan.id,
       p_day: 2,
-      p_tz: 'UTC',
+      p_tz: BUE,
       p_diagnostic: 0,
       p_payload: { exercises: [] },
     });

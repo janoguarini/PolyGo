@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, StyleSheet } from 'react-native';
 
 import type { DiagnosticAnswer, DiagnosticPlan } from '@shared/coachDiagnostic';
-import type { PlanSession, WeekReview } from '@shared/coachPlanService';
+import type { PlanSession, QuizFound, WeekReview } from '@shared/coachPlanService';
 import { coachCheckAnswer } from '@shared/coachSession';
 
 import { Button, ErrorState, LoadingState, Mascot, Screen, Text, spacing } from '@/design-system';
@@ -15,18 +15,26 @@ import {
   type CoachFinishResult,
 } from '@/features/coach/coachFinish';
 import { CoachPatternsError } from '@/features/coach/patterns';
-import { invalidateCoach, startExtra, startPlan, useCoachHome } from '@/features/coach/plan/api';
+import {
+  invalidateCoach,
+  startExtra,
+  startPlan,
+  useCoachHome,
+  useIntroSeen,
+} from '@/features/coach/plan/api';
 import { dayTitle, usePlanCopy } from '@/features/coach/plan/copy';
 import { trackCoach } from '@/features/coach/plan/events';
 import { DayFinal, type SaveState } from '@/features/coach/plan/DayFinal';
+import { CLOSE_MS, launch } from '@/features/coach/plan/flight';
 import { useNextStep } from '@/features/coach/plan/nextStep';
 import { sessionBadges } from '@/features/coach/plan/origin';
+import { PlanIntro } from '@/features/coach/plan/PlanIntro';
 import { dayResult, type DayResult } from '@/features/coach/plan/result';
 import { canPlayRound, Round } from '@/features/coach/plan/Round';
 import { roundMaterial, type RoundMaterial } from '@/features/coach/plan/roundGame';
 import { useCoachStage } from '@/features/coach/plan/stage';
 import { extraHref } from '@/features/coach/plan/train';
-import { simulating } from '@/features/coach/plan/simulate';
+import { simulatedAsk, simulating } from '@/features/coach/plan/simulate';
 import { WeekEnd } from '@/features/coach/plan/WeekEnd';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
 import { SessionPlayer, type RemoteGrader } from '@/features/learning/components/SessionPlayer';
@@ -64,6 +72,8 @@ type Phase =
   /** «Seguir entrenando» sin errores ni palabras nuevas para hoy: a su próxima lección. */
   | { kind: 'none' }
   | { kind: 'quiz'; plan: DiagnosticPlan }
+  /** Lo que encontraron las 6 preguntas. La sesión ya está armada: se abre desde el Coach. */
+  | { kind: 'found'; planId: string; found: QuizFound }
   | { kind: 'session'; session: PlanSession; id: string }
   | { kind: 'round'; session: PlanSession; result: DayResult; material: RoundMaterial }
   | { kind: 'final'; session: PlanSession; result: DayResult };
@@ -164,6 +174,10 @@ function CoachDayScreen() {
         return;
       }
       invalidateCoach(qc, userId);
+      if ('found' in res && res.found) {
+        setPhase({ kind: 'found', planId: res.plan.id, found: res.found });
+        return;
+      }
       if (res.phase === 'clean') await finish(res, res.session_id, []);
       else {
         const exercises = res.exercises.length;
@@ -196,18 +210,33 @@ function CoachDayScreen() {
     if (started.current) return;
     started.current = true;
     // Un estado simulado no abre sesiones de verdad.
-    if (simulating() || !(extra || (day >= 1 && day <= 7))) leave();
+    if (simulatedAsk()) router.replace('/coach-preview?state=found');
+    else if (simulating() || !(extra || (day >= 1 && day <= 7))) leave();
     else void start();
   }, [start, day, extra, leave]);
 
+  // Las respuestas de las 6 preguntas no se guardan hasta terminarlas; la sesión sí se retoma.
+  const quiz = phase.kind === 'quiz';
+  const [freeLeft, setFreeLeft] = useState(0);
   const confirmExit = useCallback(
     () =>
-      Alert.alert(t.exitTitle, t.exitBody(usesFree), [
-        { text: t.stay, style: 'cancel' },
-        { text: t.leave, style: 'destructive', onPress: leave },
-      ]),
-    [t, leave, usesFree],
+      Alert.alert(
+        quiz ? t.exitQuizTitle : t.exitTitle,
+        quiz ? t.exitQuizBody(usesFree) : t.exitBody(usesFree),
+        [
+          { text: t.stay, style: 'cancel' },
+          { text: t.leave, style: 'destructive', onPress: leave },
+        ],
+      ),
+    [t, leave, usesFree, quiz],
   );
+
+  // Vista desde que aparece: salir de cualquier forma no la vuelve a mostrar.
+  const seen = useIntroSeen();
+  const seenPlan = phase.kind === 'found' ? phase.planId : null;
+  useEffect(() => {
+    if (seenPlan) seen(seenPlan);
+  }, [seenPlan, seen]);
 
   const session = phase.kind === 'session' ? phase.session : null;
   const badges = useMemo(
@@ -272,6 +301,8 @@ function CoachDayScreen() {
         maxRetries={0}
         onClose={confirmExit}
         onFinished={(state) => {
+          // La sesión que se arma con esto gasta una.
+          setFreeLeft(home?.enabled ? Math.max(0, home.trial_remaining - (plus ? 0 : 1)) : 0);
           diagnostic.current = state.attempts
             .filter((a) => a.firstTry && a.response)
             .map((a) => ({
@@ -280,6 +311,25 @@ function CoachDayScreen() {
               response: a.response!,
             }));
           retry();
+        }}
+      />
+    );
+  }
+  if (phase.kind === 'found') {
+    const { errors, right, of, rows } = phase.found;
+    return (
+      <PlanIntro
+        kind="quiz"
+        errors={errors}
+        rows={rows}
+        win={right === of ? { right, of } : null}
+        freeLeft={freeLeft}
+        plus={plus}
+        edges={['top', 'bottom']}
+        onWeek={(tiles) => {
+          launch(tiles, CLOSE_MS);
+          void invalidateLearningProgress(qc);
+          router.dismissTo('/practice');
         }}
       />
     );

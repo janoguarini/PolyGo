@@ -16,7 +16,12 @@ import {
   buildPlanDay,
   buildWeek,
   checkOn,
-  coachVoice,
+  focusOf,
+  foundRows,
+  knowsLittle,
+  withFound,
+  newsOf,
+  MIN_KNOWN_ERRORS,
   lessonItems,
   lockedDays,
   planToday,
@@ -24,7 +29,9 @@ import {
   topicCopy,
   type CoachCounts,
   type CoachState,
-  type CoachVoice,
+  type CoachFocus,
+  type FoundRow,
+  type NewWord,
   type ExtraMaterials,
   type PlanContext,
   type PlanDayKind,
@@ -89,8 +96,14 @@ export type CoachHome =
       today: PlanToday;
       /** Hoy se comprueba algo que le salió ese día (AAAA-MM-DD). */
       check_on?: string | null;
-      /** Con qué datos habla el Coach en la tarjeta de hoy. */
-      voice?: CoachVoice | null;
+      /** La frase suya de la tarjeta de hoy, sin la correcta. */
+      focus?: CoachFocus | null;
+      /** No tiene errores que practicar: lo de hoy son palabras nuevas. */
+      fresh?: boolean;
+      /** Errores nuevos desde la última vez: se presentan igual que la primera. */
+      news?: { errors: number; rows: FoundRow[] } | null;
+      /** Hoy empieza con las 6 preguntas: todavía la conoce poco. */
+      ask_first?: boolean;
       /**
        * Con Plus y el día de hoy hecho: con qué abriría «Seguir entrenando». null: no queda nada para hoy, ni
        * errores ni palabras nuevas.
@@ -104,7 +117,13 @@ export type CoachHome =
         id: string;
         week: number;
         /** «Miré tus 33 errores»: una sola vez, al armar la primera semana. */
-        intro: { errors: number; lessons: number; ranked: number; topics: number } | null;
+        intro: {
+          errors: number;
+          lessons: number;
+          ranked: number;
+          topics: number;
+          rows?: FoundRow[];
+        } | null;
         days: CoachHomeDay[];
       } | null;
     };
@@ -132,8 +151,17 @@ export interface WeekReview {
 
 export type PlanSession = PlanPayload & { review: WeekReview | null };
 
+/** Lo que se encontró en las 6 preguntas, para presentar la semana antes de practicar. */
+export interface QuizFound {
+  /** Los que ya tenía más los de las preguntas. */
+  errors: number;
+  right: number;
+  of: number;
+  rows: FoundRow[];
+}
+
 export type PlanStartResponse =
-  | (PlanSession & { session_id: string; reused: boolean })
+  | (PlanSession & { session_id: string; reused: boolean; found?: QuizFound })
   | { phase: 'diagnostic'; session_id: string; plan: DiagnosticPlan; base: CoachPattern[] };
 
 /** Clasifica los errores de lecciones nuevos. Si falla, se sigue con lo que ya estaba. */
@@ -246,7 +274,9 @@ export async function coachHome(
   const states = new Map(ctx.topics.map((t) => [t.key, t.state]));
   const locked = lockedDays(ctx);
   const { plan } = ctx;
-  const errors = plan?.summary.errors ?? 0;
+  // Los de ahora: pudo abrir el Coach con 1 error y volver después de otras lecciones.
+  const errors = ctx.counts.to_train;
+  const focus = supported && ctx.started ? focusOf(ctx) : null;
   return {
     enabled: true,
     supported,
@@ -257,7 +287,10 @@ export async function coachHome(
     counts: ctx.counts,
     today: planToday(ctx),
     check_on: supported ? checkOn(ctx) : null,
-    voice: supported && ctx.started ? coachVoice(ctx) : null,
+    focus,
+    fresh: supported && ctx.started && !focus && (await onlyNew(db, userId, ctx)),
+    news: supported && ctx.started ? newsOf(ctx) : null,
+    ask_first: supported && ctx.started && knowsLittle(ctx),
     ...(supported && ctx.plus && ctx.plan && ctx.done_today > 0
       ? { extra: await extraLeft(db, userId, timeZone) }
       : {}),
@@ -269,12 +302,16 @@ export async function coachHome(
             id: plan.id,
             week: plan.week,
             intro:
-              plan.week === 1 && !plan.intro_seen && errors > 0 && !plan.days.some((d) => d.done_on)
+              plan.week === 1 &&
+              !plan.intro_seen &&
+              errors >= MIN_KNOWN_ERRORS &&
+              !plan.days.some((d) => d.done_on)
                 ? {
                     errors,
-                    lessons: plan.summary.lessons ?? 0,
-                    ranked: plan.summary.ranked ?? 0,
-                    topics: plan.summary.topics ?? 0,
+                    lessons: ctx.counts.from_lessons,
+                    ranked: ctx.counts.from_ranked,
+                    topics: new Set(plan.days.map((d) => d.topic_key).filter(Boolean)).size,
+                    rows: foundRows(ctx),
                   }
                 : null,
             days: plan.days.map((d) => {
@@ -297,6 +334,19 @@ export async function coachHome(
           }
         : null,
   };
+}
+
+/** Sin nada que entrenar, ¿le quedan palabras nuevas? El nivel es el guardado: sólo decide el título. */
+async function onlyNew(db: CoachDb, userId: string, ctx: PlanContext): Promise<boolean> {
+  const day = ctx.plan?.days.find((d) => !d.done_on);
+  if (day?.kind !== 'topic' || day.topic_key || ctx.counts.to_train > 0) return false;
+  const next = (await db('coach_new_words', {
+    p_user: userId,
+    p_target: ctx.target_language,
+    p_level: null,
+    p_limit: 1,
+  })) as NewWord[];
+  return next.length > 0;
 }
 
 /**
@@ -348,7 +398,9 @@ export async function startPlanDay(
   const quiz = buildDiagnostic(course, diagnosticLevel(request.level), sessionId);
   const found =
     quiz && answers ? { plan: quiz, patterns: diagnosticPatterns(quiz, answers) } : null;
-  const topic = ctx.plan.days[day - 1]!.topic;
+  // Lo que falló en las preguntas arma la semana ya: si sale a la mitad, no se pierde.
+  const known = found?.patterns.length ? withFound(ctx, found.patterns) : ctx;
+  const topic = known.plan!.days[day - 1]!.topic;
   const pairs =
     topic?.pair && PAIR_PATTERNS.has(topic.pattern)
       ? ((await db('coach_pair_phrases', {
@@ -357,15 +409,44 @@ export async function startPlanDay(
           p_words: topic.pair,
         })) as PairPhrases)
       : null;
-  const { payload, own } = buildPlanDay(ctx, day, sessionId, found, pairs);
-  // Con pocos errores, primero las 6 preguntas; después, la práctica de lo que falle.
-  const few = day === 1 ? !ctx.plan.days[0]!.topic_key || own < COACH_MIN_PATTERN_SESSION : false;
-  if (quiz && !answers && (few || payload.exercises.length < COACH_MIN_PATTERN_SESSION)) {
+  const { items } = ctx;
+  let built = buildPlanDay({ ...known, items }, day, sessionId, found, pairs);
+  // Con 0, 1 o 2 errores, primero las 6 preguntas; después, la práctica de lo que falle.
+  if (quiz && !answers && day === 1 && knowsLittle(ctx)) {
+    return { phase: 'diagnostic', session_id: sessionId, plan: quiz, base: [] };
+  }
+  // No hay errores para un día entero: sus próximas palabras.
+  if (built.own < COACH_MIN_PATTERN_SESSION) {
+    const fresh = (await db('coach_new_words', {
+      p_user: userId,
+      p_target: course.target,
+      p_level: request.level,
+      p_limit: 20,
+    })) as NewWord[];
+    built = buildPlanDay({ ...known, items }, day, sessionId, found, pairs, fresh);
+  }
+  const { payload } = built;
+  if (quiz && !answers && payload.exercises.length < COACH_MIN_PATTERN_SESSION) {
     return { phase: 'diagnostic', session_id: sessionId, plan: quiz, base: [] };
   }
   const clean =
-    payload.exercises.length === 0 || (found && found.patterns.length === 0 && own === 0);
+    payload.exercises.length === 0 ||
+    (found && found.patterns.length === 0 && built.own === 0 && !payload.newWords);
   if (clean && !answers) throw new CoachStartError('nothing_to_train', 409);
+  if (known !== ctx) {
+    await db('coach_save_plan', {
+      p_user: userId,
+      p_week: ctx.plan.week,
+      p_summary: {},
+      p_days: known.plan!.days.map(({ day, kind, topic_key, topic, reason }) => ({
+        day,
+        kind,
+        topic_key,
+        topic,
+        reason,
+      })),
+    });
+  }
 
   const review =
     ctx.plan.days[day - 1]!.kind === 'before_after'
@@ -395,7 +476,22 @@ export async function startPlanDay(
     p_diagnostic: answers?.length ?? 0,
     p_payload: session,
   })) as { session_id: string; payload: PlanSession; reused: boolean };
-  return { ...started.payload, session_id: started.session_id, reused: started.reused };
+  const wrong = answers?.filter((a) => !a.correct).length ?? 0;
+  return {
+    ...started.payload,
+    session_id: started.session_id,
+    reused: started.reused,
+    ...(answers && !started.reused
+      ? {
+          found: {
+            errors: ctx.counts.to_train + wrong,
+            right: answers.length - wrong,
+            of: answers.length,
+            rows: foundRows(known),
+          },
+        }
+      : {}),
+  };
 }
 
 const extraContext = (

@@ -9,7 +9,7 @@ alter table public.coach_sessions add constraint coach_sessions_kind_check
   check (kind in ('units', 'patterns', 'ranked', 'plan', 'fix'));
 
 drop function if exists public.coach_start_extra(uuid, uuid, text, jsonb),
-  public.coach_extra_context(uuid, text, text), public.coach_new_words(uuid, text, text, integer),
+  public.coach_extra_context(uuid, text, text),
   public.coach_open_extra(uuid, uuid, text);
 
 create or replace function public.coach_finish_session(
@@ -102,7 +102,11 @@ begin
            coalesce((select array_agg(w) from jsonb_array_elements_text(
              case when jsonb_typeof(i.j -> 'word_ids') = 'array' then i.j -> 'word_ids' else '[]' end) w), '{}'),
            i.j ->> 'lesson_id', i.j ->> 'lesson_title', (i.j ->> 'battle_id')::uuid, i.j ->> 'opponent',
-           (i.j ->> 'failed_at')::timestamptz, coalesce((i.j ->> 'fails')::integer, 0)
+           -- Una palabra nueva es un error suyo recién cuando la falla: sin fecha, el plan no la trae.
+           case when i.j -> 'new' = 'true'::jsonb and not a.first then v_at
+             else (i.j ->> 'failed_at')::timestamptz end,
+           case when i.j -> 'new' = 'true'::jsonb and not a.first then 1
+             else coalesce((i.j ->> 'fails')::integer, 0) end
       from answers a
       cross join lateral (select s.payload -> 'items' -> a.id as j) i
       join lateral jsonb_array_elements(s.payload -> 'exercises') e on e ->> 'id' = a.id

@@ -13,18 +13,52 @@ import { setTrialSimulation } from '@/features/plus/simulateTrial';
 import { ageMoments } from './moments';
 import { setSimulation, type Simulation } from './simulate';
 
+const DAY = { doneToday: false, free: 0, plus: true } as const;
+/** Los 12 casos de la muestra, con el mismo orden y nombre. */
+export const CASES: { label: string; sim: Simulation }[] = [
+  { label: '24 errores', sim: { ...DAY, day: 1, free: 2, plus: false, errors: 24, intro: true } },
+  {
+    label: 'Día 2: empieza por la que se te escapó',
+    sim: { ...DAY, day: 2, free: 1, plus: false, slipped: true },
+  },
+  { label: 'Día 3: ver si se quedó', sim: { ...DAY, day: 3 } },
+  {
+    label: 'Recién llega, con 1 error: 6 preguntas',
+    sim: { ...DAY, day: 1, free: 2, plus: false, errors: 1, ask: true },
+  },
+  {
+    label: 'Solo palabras sueltas',
+    sim: { ...DAY, day: 1, free: 2, plus: false, errors: 4, words: true, intro: true },
+  },
+  {
+    label: 'Sin ningún error: palabras nuevas',
+    sim: { ...DAY, day: 2, free: 1, plus: false, errors: 0 },
+  },
+  { label: 'Se terminaron los días gratis', sim: { ...DAY, day: 3, plus: false } },
+  { label: 'Vuelve con 10 errores nuevos', sim: { ...DAY, day: 3, errors: 27, news: true } },
+  {
+    label: '10 errores nuevos, sin días gratis',
+    sim: { ...DAY, day: 3, plus: false, errors: 27, news: true },
+  },
+  { label: 'Día hecho, con Plus', sim: { ...DAY, day: 2, doneToday: true, advanced: true } },
+  { label: 'Día 7: el cofre', sim: { ...DAY, day: 7 } },
+  {
+    label: 'Nombres largos, en francés (pon la app en francés)',
+    sim: { ...DAY, day: 1, free: 2, plus: false, intro: true, long: true },
+  },
+];
 const SIMULATIONS: { label: string; sim: Simulation }[] = [
-  { label: 'Primera vez', sim: { day: 1, doneToday: false, free: 2, plus: false, intro: true } },
-  ...Array.from({ length: 7 }, (_, i) => ({
-    label: `Día ${i + 1}${i < 2 ? ` · ${2 - i} gratis` : ' · Plus'}`,
-    sim: { day: i + 1, doneToday: false, free: (i < 2 ? 2 - i : 0) as 0 | 1 | 2, plus: i > 1 },
-  })),
+  ...CASES.map(({ label, sim }, i) => ({ label: `${i + 1}. ${label}`, sim })),
+  ...[4, 5, 6].map((day) => ({ label: `Día ${day} · Plus`, sim: { ...DAY, day } })),
   { label: 'Día 2, hecho hoy el 1', sim: { day: 2, doneToday: true, free: 1, plus: false } },
-  { label: 'Cofre sin abrir', sim: { day: 1, doneToday: false, free: 0, plus: true, chest: true } },
-  { label: 'Día 3 · 0 gratis', sim: { day: 3, doneToday: false, free: 0, plus: false } },
-  { label: 'Día 1 · 0 gratis', sim: { day: 1, doneToday: false, free: 0, plus: false } },
+  { label: 'Cofre sin abrir', sim: { ...DAY, day: 1, chest: true } },
+  { label: 'Día 1 · 0 gratis', sim: { ...DAY, day: 1, plus: false } },
 ];
 export const PREVIEWS = [
+  ['found', '4. Después de las preguntas: falló 2'],
+  ['found_few', '4. Después de las preguntas: falló 1'],
+  ['found_win', '4. Después de las preguntas: 6 de 6'],
+  ['found_new', '4. 6 de 6 y ningún error'],
   ['round', 'Ronda de 30 segundos'],
   ['improved', 'Final: con mejora'],
   ['none', 'Final: sin mejora'],

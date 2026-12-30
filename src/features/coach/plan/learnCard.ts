@@ -53,9 +53,10 @@ export function useLearnCard(lessonsDone: number) {
   return { visible, close, check };
 }
 
-/** Punto en la pestaña Coach: cerró la tarjeta y el día sigue sin hacer. */
+/** Punto en la pestaña Coach: sus errores sin presentar, o cerró la tarjeta y el día sigue sin hacer. */
 export function useCoachDot(): boolean {
   const home = useCoachOn();
   const { closed } = useCardClosed();
+  if (home?.news || home?.plan?.intro) return true;
   return Boolean(home?.today.status === 'ready' && closed && cardHidden(closed, localDateString()));
 }

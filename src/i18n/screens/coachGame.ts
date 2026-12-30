@@ -55,15 +55,6 @@ export const coachGameStrings = defineStrings({
       cardBeaten: (n: number) => (n === 1 ? '¡Hoy superé un error!' : `¡Hoy superé ${n} errores!`),
     },
     voice: {
-      errors: (n: number, topic: string, times: number) =>
-        `Miré tus ${n} errores. Lo que más se te escapa: ${topic}, ${times} veces.`,
-      startThere: 'Empezamos por ahí.',
-      escaped: (yesterday: boolean) =>
-        `${yesterday ? 'Ayer' : 'La última vez'} se te escapó una. Empezamos por esa.`,
-      ready: (n: number, yesterday: boolean) =>
-        n === 1
-          ? `${yesterday ? 'Ayer' : 'La última vez'} te salió una que fallabas. Hoy vemos si se quedó.`
-          : `${yesterday ? 'Ayer' : 'La última vez'} te salieron cosas que fallabas. Hoy vemos si ${n} se quedaron.`,
       topicAll: (topic: string, n: number) => `${topic}: te salió las ${n} veces.`,
       topicSome: (topic: string, right: number, n: number) =>
         `${topic}: te salió ${right} de ${n} veces.`,
@@ -123,15 +114,6 @@ export const coachGameStrings = defineStrings({
         n === 1 ? 'I beat a mistake today!' : `I beat ${n} mistakes today!`,
     },
     voice: {
-      errors: (n: number, topic: string, times: number) =>
-        `I looked at your ${n} mistakes. What trips you up most: ${topic}, ${times} times.`,
-      startThere: 'Let’s start there.',
-      escaped: (yesterday: boolean) =>
-        `${yesterday ? 'Yesterday' : 'Last time'} one got away. Let’s start with that one.`,
-      ready: (n: number, yesterday: boolean) =>
-        n === 1
-          ? `${yesterday ? 'Yesterday' : 'Last time'} you got one you used to miss. Let’s see if it stuck.`
-          : `${yesterday ? 'Yesterday' : 'Last time'} you got things you used to miss. Let’s see if ${n} stuck.`,
       topicAll: (topic: string, n: number) => `${topic}: right all ${n} times.`,
       topicSome: (topic: string, right: number, n: number) =>
         `${topic}: right ${right} of ${n} times.`,
@@ -190,15 +172,6 @@ export const coachGameStrings = defineStrings({
       cardBeaten: (n: number) => (n === 1 ? 'Hoje superei um erro!' : `Hoje superei ${n} erros!`),
     },
     voice: {
-      errors: (n: number, topic: string, times: number) =>
-        `Olhei seus ${n} erros. O que mais escapa: ${topic}, ${times} vezes.`,
-      startThere: 'Começamos por aí.',
-      escaped: (yesterday: boolean) =>
-        `${yesterday ? 'Ontem' : 'Da última vez'} uma escapou. Começamos por essa.`,
-      ready: (n: number, yesterday: boolean) =>
-        n === 1
-          ? `${yesterday ? 'Ontem' : 'Da última vez'} você acertou uma que errava. Hoje vemos se ficou.`
-          : `${yesterday ? 'Ontem' : 'Da última vez'} você acertou coisas que errava. Hoje vemos se ${n} ficaram.`,
       topicAll: (topic: string, n: number) => `${topic}: você acertou as ${n} vezes.`,
       topicSome: (topic: string, right: number, n: number) =>
         `${topic}: você acertou ${right} de ${n} vezes.`,
@@ -263,15 +236,6 @@ export const coachGameStrings = defineStrings({
         n === 1 ? 'Oggi ho superato un errore!' : `Oggi ho superato ${n} errori!`,
     },
     voice: {
-      errors: (n: number, topic: string, times: number) =>
-        `Ho guardato i tuoi ${n} errori. Quello che ti sfugge di più: ${topic}, ${times} volte.`,
-      startThere: 'Partiamo da lì.',
-      escaped: (yesterday: boolean) =>
-        `${yesterday ? 'Ieri' : 'L’ultima volta'} te n’è sfuggita una. Partiamo da quella.`,
-      ready: (n: number, yesterday: boolean) =>
-        n === 1
-          ? `${yesterday ? 'Ieri' : 'L’ultima volta'} te n’è riuscita una che sbagliavi. Oggi vediamo se è rimasta.`
-          : `${yesterday ? 'Ieri' : 'L’ultima volta'} ti sono riuscite cose che sbagliavi. Oggi vediamo se ${n} sono rimaste.`,
       topicAll: (topic: string, n: number) => `${topic}: giusto tutte e ${n} le volte.`,
       topicSome: (topic: string, right: number, n: number) =>
         `${topic}: giusto ${right} volte su ${n}.`,
@@ -331,15 +295,6 @@ export const coachGameStrings = defineStrings({
         n === 1 ? 'J’ai surmonté une erreur !' : `J’ai surmonté ${n} erreurs !`,
     },
     voice: {
-      errors: (n: number, topic: string, times: number) =>
-        `J’ai regardé tes ${n} erreurs. Ce qui t’échappe le plus : ${topic}, ${times} fois.`,
-      startThere: 'On commence par là.',
-      escaped: (yesterday: boolean) =>
-        `${yesterday ? 'Hier' : 'La dernière fois'}, une t’a échappé. On commence par celle-là.`,
-      ready: (n: number, yesterday: boolean) =>
-        n === 1
-          ? `${yesterday ? 'Hier' : 'La dernière fois'}, tu en as réussi une que tu ratais. On voit si c’est resté.`
-          : `${yesterday ? 'Hier' : 'La dernière fois'}, tu as réussi des choses que tu ratais. On voit si ${n} sont restées.`,
       topicAll: (topic: string, n: number) => `${topic} : réussi les ${n} fois.`,
       topicSome: (topic: string, right: number, n: number) =>
         `${topic} : réussi ${right} fois sur ${n}.`,

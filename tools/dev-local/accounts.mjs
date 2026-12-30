@@ -1,6 +1,7 @@
 // Cuentas de prueba del entorno local. Las borra y las vuelve a crear, con lecciones hechas de verdad.
 //   nueva@ (sin lecciones) · errores@ (muchos errores) · gastada@ (usó sus 2 gratis) · plus@ (con Plus)
 //   recorrido@ (errores y el día 1 sin empezar) · dia7@ (con Plus y seis días hechos)
+//   pocos@ (un solo error: el Coach empieza por las 6 preguntas)
 // Con nombres, sólo esas: node tools/dev-local/accounts.mjs recorrido dia7
 import { randomUUID } from 'node:crypto';
 
@@ -244,6 +245,9 @@ const make = {
   },
   errores: async () => {
     await withMistakes(await account('errores', 'errores_dev'), 14);
+  },
+  pocos: async () => {
+    await (await account('pocos', 'pocos_dev')).lesson(LESSONS[0], 1);
   },
   gastada: async () => {
     const a = await account('gastada', 'gastada_dev');

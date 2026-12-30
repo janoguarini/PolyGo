@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 
 import { as } from './harness.mjs';
 import { TZ } from './learningHelpers.mjs';
-import { coachWorld, redoFrom, undoTo } from './coachHelpers.mjs';
+import { coachWorld, readMigration, readRollback, redoFrom, undoTo } from './coachHelpers.mjs';
 import { countsAfter, revengeOf } from '../../shared/coachPlan.ts';
 import { assertFreeSession, weekReview } from '../../shared/coachPlanService.ts';
 
@@ -91,7 +91,7 @@ test('muchos errores: la semana sale de sus temas reales y no cambia al volver a
   assert.equal((await home(user)).plan.intro, null);
 });
 
-test('0 errores: día 1 con las 6 preguntas; sin fallos no gasta, y el día queda hecho', async () => {
+test('0 errores: día 1 con las 6 preguntas; sin fallos, el día es de palabras nuevas', async () => {
   const user = await learner();
   await lesson(user, 0);
   const view = await home(user);
@@ -100,12 +100,17 @@ test('0 errores: día 1 con las 6 preguntas; sin fallos no gasta, y el día qued
   const id = randomUUID();
   const quiz = await start(user, { id });
   assert.equal(quiz.phase, 'diagnostic');
-  const s = await start(user, { id, day: 1, diagnostic: diagnosticAnswers(quiz.plan, true) });
-  assert.equal(s.phase, 'clean');
+  assert.equal(view.ask_first, true);
   assert.equal(await used(user), 0);
+  const s = await start(user, { id, day: 1, diagnostic: diagnosticAnswers(quiz.plan, true) });
+  assert.equal(s.phase, 'session');
+  assert.deepEqual(s.found, { errors: 0, right: 6, of: 6, rows: [] });
+  assert.equal(s.newWords.length, 5);
+  assert.ok(Object.values(s.items).every((i) => i.new));
+  assert.equal(await used(user), 1);
   assert.equal((await finish(user, s)).plan_day_done, true);
   const after = await home(user);
-  assert.equal(after.trial_remaining, 2);
+  assert.equal(after.trial_remaining, 1);
   assert.equal(after.today.status, 'done');
   assert.equal(after.plan.days[1].locked, false);
 });
@@ -276,9 +281,7 @@ test('los tres estados: Por entrenar → Te salió → Superado → si falla de 
   const user = await learner();
   await grantPlus(user);
   await many(user);
-  // Con ids fijos: el azar de cada sesión sale de su id, y con otro el día 2 puede superar más de una.
-  const [id1, id2] = [1, 2].map((k) => `00000000-0000-4000-8000-00000000030${k}`);
-  const one = await start(user, { id: id1 });
+  const one = await start(user);
   const first = await finish(user, one);
   const mine = Object.values(one.items).filter((i) => i.origin === 'ranked').length;
   assert.equal(first.counts.got_it, mine);
@@ -286,24 +289,26 @@ test('los tres estados: Por entrenar → Te salió → Superado → si falla de 
   assert.equal(first.counts.mastered, 0);
   assert.deepEqual(first.mastered, []);
   await nextDay(user);
-  const two = await start(user, { id: id2 });
+  const two = await start(user);
   // Empieza por lo de antes.
   const [r1] = two.exercises;
   assert.equal(two.items[r1.id].review, true);
   assert.equal(two.items[r1.id].state, 1);
-  const second = await finish(
-    user,
-    two,
-    (e) => two.items[e.id].key !== two.items[two.exercises[1].id].key,
-  );
+  const missed = two.items[two.exercises[1].id].key;
+  const second = await finish(user, two, (e) => two.items[e.id].key !== missed);
+  // Cuántas comprueba el día 2 cambia con el sorteo: se superan justo las que ya le habían salido.
+  const beaten = Object.values(two.items)
+    .filter((i) => i.state === 1 && i.key !== missed)
+    .map((i) => i.key);
+  assert.ok(beaten.includes(two.items[r1.id].key));
   assert.equal(second.counts_before.mastered, 0);
-  assert.equal(second.counts.mastered, 1);
-  assert.deepEqual(second.mastered, [two.items[r1.id].key]);
+  assert.equal(second.counts.mastered, beaten.length);
+  assert.deepEqual([...second.mastered].sort(), beaten.sort());
   // La falla otra vez en una Ranked.
   const key = two.items[r1.id].key.split(':')[1];
   await nextDay(user);
   await battle(user, [MANY.find((m) => m[1] === key)]);
-  assert.equal((await home(user)).counts.mastered, 0);
+  assert.equal((await home(user)).counts.mastered, beaten.length - 1);
   const state = await h.one(
     'select state from public.coach_units($1, $2, $3) where item_key = $4',
     [user, 'en', 'es', two.items[r1.id].key],
@@ -487,26 +492,35 @@ test('la semana entera: antes y ahora, y la siguiente empieza por lo que todaví
   assert.ok(await weekReview(rpc, user));
 });
 
-test('un error bloqueado de Ranked no muestra sus palabras ni da tema', async () => {
+test('sin Plus el Coach muestra todos los errores de Ranked, con sus temas y sus frases', async () => {
   const user = await learner();
   await lesson(user, 0);
+  // Sólo jugó Ranked y nunca abrió el análisis de la partida.
   await battle(user, MANY, { access: null });
-  const view = await home(user);
-  assert.equal(view.counts.to_train, 8);
-  // Sólo puede dar tema el primero de la partida, que es el que se ofrece arreglar gratis.
-  assert.ok(new Set(view.plan.days.map((d) => d.topic_key).filter(Boolean)).size <= 1);
+  const first = await home(user);
+  assert.equal(first.plus, false);
+  assert.equal(first.counts.to_train, 8);
+  assert.equal(first.plan.intro.errors, 8);
+  assert.equal(first.plan.intro.rows.length, 3);
+  assert.ok(first.plan.intro.rows.every((r) => r.wrong?.text));
+  assert.ok(first.plan.days.filter((d) => d.topic_key).length >= 2);
   const list = await as(db, 'authenticated', user, () => h.call('coach_errors', []));
   assert.equal(list.items.length, 8);
-  const open = list.items.filter((i) => !i.locked);
-  assert.deepEqual(
-    open.map((i) => i.expected),
-    ['He is a doctor'],
+  assert.ok(list.items.every((i) => i.expected && i.opponent === 'Lucía' && !('locked' in i)));
+  const topic = await as(db, 'authenticated', user, () =>
+    h.call('coach_topic_detail', [first.plan.days[0].topic_key]),
   );
-  for (const i of list.items.filter((x) => x.locked)) {
-    assert.equal(i.opponent, 'Lucía');
-    assert.equal(i.given ?? i.expected ?? i.prompt ?? i.topic, null);
-    assert.ok(!JSON.stringify(i).includes('s1'));
-  }
+  assert.ok(topic.items.length > 0 && topic.items.every((i) => i.expected));
+  // La sesión gratis también los entrena.
+  const day = await start(user, {});
+  assert.equal(await used(user), 1);
+  assert.ok(day.exercises.some((e) => day.items[e.id].origin === 'ranked'));
+  // El análisis de la partida, fuera del Coach, sigue como estaba.
+  const analysis = await h.one(
+    `select count(*)::int as n from public.battle_analyses where user_id = $1`,
+    [user],
+  );
+  assert.equal(analysis.n, 0);
 });
 
 test('detalle de un tema: dónde lo falló y cómo le va', async () => {
@@ -662,4 +676,197 @@ test('los de una misma partida van juntos, y lo de otro día abre la sesión', a
   await nextDay(user);
   const two = await start(user);
   assert.ok(two.items[two.exercises[0].id].review);
+});
+
+test('con 1 o 2 errores: primero las 6 preguntas, y la semana queda armada antes de practicar', async () => {
+  const user = await learner();
+  await lesson(user, 0);
+  await battle(user, MANY.slice(0, 1));
+  const before = await home(user);
+  assert.equal(before.ask_first, true);
+  assert.equal(before.plan.intro, null);
+  const id = randomUUID();
+  const quiz = await start(user, { id });
+  assert.equal(quiz.phase, 'diagnostic');
+  // Salir en las preguntas no gasta ni cambia nada.
+  assert.equal(await used(user), 0);
+  assert.equal((await home(user)).ask_first, true);
+  const good = diagnosticAnswers(quiz.plan, true);
+  const bad = diagnosticAnswers(quiz.plan, false);
+  const diagnostic = good.map((a, i) => (i < 2 ? bad[i] : a));
+  const s = await start(user, { id, day: 1, diagnostic });
+  assert.equal(s.found.errors, 3);
+  assert.equal(s.found.right, 4);
+  assert.deepEqual(
+    s.found.rows.map((r) => r.day),
+    [1, 2, 4],
+  );
+  assert.ok(s.found.rows.every((r) => r.title && r.wrong?.text));
+  // Los mismos temas y días que muestra la pestaña, sin haber practicado todavía.
+  const after = await home(user);
+  assert.equal(after.ask_first, false);
+  assert.deepEqual(
+    [1, 2, 4].map((d) => after.plan.days[d - 1].title),
+    s.found.rows.map((r) => r.title),
+  );
+  assert.ok(after.focus.text);
+  // «Empezar» retoma la misma sesión, sin gastar otra ni volver a preguntar.
+  const again = await start(user, { day: 1 });
+  assert.equal(again.session_id, s.session_id);
+  assert.equal(again.reused, true);
+  assert.equal(again.found, undefined);
+  assert.equal(await used(user), 1);
+  await nextDay(user);
+  assert.equal((await start(user, { day: 1 })).phase, 'session');
+  assert.equal(await used(user), 1);
+});
+
+test('con 3 errores: la presentación con sus frases, y el día 1 sin preguntas', async () => {
+  const user = await learner();
+  await lesson(user, 0);
+  await battle(user, MANY.slice(0, 1));
+  assert.equal((await home(user)).plan.intro, null);
+  await battle(user, MANY.slice(3, 4).concat(MANY.slice(5, 6)));
+  const view = await home(user);
+  assert.equal(view.ask_first, false);
+  assert.equal(view.plan.intro.errors, 3);
+  assert.ok(view.plan.intro.rows.length > 0);
+  assert.equal((await start(user)).phase, 'session');
+});
+
+test('la frase de la tarjeta es suya, está en la sesión de hoy y no trae la correcta', async () => {
+  const user = await learner();
+  await grantPlus(user);
+  await many(user);
+  for (let day = 1; day <= 7; day++) {
+    const { focus } = await home(user);
+    const s = await start(user);
+    if (focus) {
+      const item = Object.values(s.items).find((i) => i.given && focus.text.includes(i.given));
+      assert.ok(item, `día ${day}: ${focus.text}`);
+      assert.notEqual(focus.text, item.expected);
+      assert.deepEqual(
+        Object.keys(focus).filter((k) => !['text', 'word', 'why', 'on'].includes(k)),
+        [],
+      );
+    }
+    await finish(user, s, (_, i) => i % 4 !== 1);
+    await nextDay(user);
+  }
+});
+
+const cook = (from, to, tail = '') =>
+  Array.from({ length: to - from + 1 }, (_, k) => k + from).map((n) => [
+    'sentence',
+    `n${n}${tail}`,
+    `Es un ${n}`,
+    `She is a cook ${n}${tail}`,
+    `She is cook ${n}${tail}`,
+  ]);
+
+test('errores nuevos: vuelve cada 10, desde otro día, y no repite los que ya vio', async () => {
+  const user = await learner();
+  await many(user);
+  const first = await home(user);
+  assert.ok(first.plan.intro);
+  assert.equal(first.news, null);
+  const seen = () =>
+    as(db, 'authenticated', user, () =>
+      db.query('select public.coach_intro_seen($1)', [first.plan.id]),
+    );
+  await seen();
+  assert.equal((await home(user)).plan.intro, null);
+  await nextDay(user);
+  // Volver a fallar los de antes no es nada nuevo.
+  await battle(user, MANY.slice(0, 6));
+  assert.equal((await home(user)).news, null);
+  // Cuentan los de lecciones y los de Ranked, juntos.
+  const { to_train: before } = (await home(user)).counts;
+  await lesson(user, 1, 3);
+  const learned = (await home(user)).counts.to_train - before;
+  assert.ok(learned > 0, 'la lección sumó errores');
+  await battle(user, cook(1, 9 - learned));
+  assert.equal((await home(user)).news, null);
+  await battle(user, cook(10 - learned, 10 - learned));
+  const { news, plan } = await home(user);
+  assert.equal(news.errors, 10);
+  assert.ok(news.rows.length > 0 && news.rows.every((r) => r.wrong.text));
+  // El día al que va existe y falta hacerlo.
+  for (const r of news.rows) assert.equal(plan.days[r.day - 1].done_on, null);
+  await seen();
+  assert.equal((await home(user)).news, null);
+  // El mismo día no vuelve, aunque junte otros 10.
+  await battle(user, cook(1, 10, 'b'));
+  assert.equal((await home(user)).news, null);
+  await nextDay(user);
+  assert.equal((await home(user)).news.errors, 10);
+});
+
+test('con las sesiones gratis gastadas los errores nuevos vuelven igual, y hoy pide Plus', async () => {
+  const user = await learner();
+  await many(user);
+  const first = await home(user);
+  for (let d = 0; d < 2; d++) {
+    await finish(user, await start(user, {}));
+    await nextDay(user);
+  }
+  assert.equal(await used(user), 2);
+  // Empezó sin pasar por la presentación: igual vuelve con los nuevos, contados desde que se armó la semana.
+  await battle(user, cook(1, 10, 'a'), { access: null });
+  assert.equal((await home(user)).news.errors, 10);
+  await as(db, 'authenticated', user, () =>
+    db.query('select public.coach_intro_seen($1)', [first.plan.id]),
+  );
+  await nextDay(user);
+  await battle(user, cook(1, 10), { access: null });
+  const view = await home(user);
+  assert.equal(view.today.status, 'locked');
+  assert.equal(view.news.errors, 10);
+  assert.ok(view.news.rows[0].wrong.text);
+});
+
+test('con Plus las 6 preguntas tampoco se repiten: ni al volver, ni al otro día', async () => {
+  const user = await learner();
+  await grantPlus(user);
+  await lesson(user, 0);
+  assert.equal((await home(user)).ask_first, true);
+  const id = randomUUID();
+  const quiz = await start(user, { id });
+  assert.equal((await home(user)).ask_first, true, 'salir en las preguntas no guarda nada');
+  const right = diagnosticAnswers(quiz.plan, true);
+  const [miss] = diagnosticAnswers(quiz.plan, false);
+  const s = await start(user, { id, day: 1, diagnostic: [miss, ...right.slice(1)] });
+  assert.equal(s.found.right, 5);
+  const view = await home(user);
+  assert.equal(view.ask_first, false);
+  assert.equal(view.plan.days[0].title, s.found.rows[0].title);
+  await nextDay(user);
+  const later = await start(user);
+  assert.equal(later.phase, 'session');
+  assert.equal(later.plan.title, s.found.rows[0].title);
+});
+
+test('sin «Seguir entrenando» la semana sigue: palabras nuevas, y la que falla vuelve', async () => {
+  await db.exec(readRollback('20270428120000_coach_extra.sql'));
+  try {
+    const user = await learner();
+    await lesson(user, 0);
+    const id = randomUUID();
+    const quiz = await start(user, { id });
+    const s = await start(user, { id, diagnostic: diagnosticAnswers(quiz.plan, true) });
+    assert.equal(s.newWords.length, 5);
+    const waiting = await home(user);
+    assert.equal(waiting.focus, null);
+    assert.equal(waiting.fresh, true);
+    const missed = s.items[s.exercises[0].id].unit;
+    await finish(user, s, (e) => s.items[e.id].unit !== missed);
+    await nextDay(user);
+    const view = await home(user);
+    assert.equal(view.counts.to_train, 1);
+    assert.equal(view.fresh, false);
+    const two = await start(user);
+    assert.ok(Object.values(two.items).some((i) => i.unit === missed && !i.new));
+  } finally {
+    await db.exec(readMigration('20270428120000_coach_extra.sql'));
+  }
 });

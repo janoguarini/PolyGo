@@ -24,7 +24,6 @@ function wordIn(e: Exercise, id: string): Word | null {
 }
 
 function wordOf(i: PlanItem): Word | null {
-  if (!i.visible) return null;
   const id = i.word_ids[0] ?? i.key;
   if (i.exercise) return wordIn(i.exercise, id);
   return (i.kind === 'swipe' || i.kind === 'audio' || i.kind === 'connect') &&

@@ -49,7 +49,8 @@ export type TopicData =
   | {
       pattern: string;
       pair: readonly [string, string] | null;
-      example: { given: string; expected: string } | null;
+      /** `said`: la frase entera que puso, si salió de las 6 preguntas. */
+      example: { given: string; expected: string; said?: string } | null;
     }
   | { battle_id: string; opponent: string | null };
 

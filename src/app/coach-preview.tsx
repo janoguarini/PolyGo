@@ -1,11 +1,20 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { useLayoutEffect } from 'react';
 
 import { Button } from '@/design-system';
 import { usePlanCopy } from '@/features/coach/plan/copy';
 import { DayFinal } from '@/features/coach/plan/DayFinal';
+import { CLOSE_MS, launch } from '@/features/coach/plan/flight';
+import { PlanIntro } from '@/features/coach/plan/PlanIntro';
 import type { DayPhrase, DayResult } from '@/features/coach/plan/result';
 import { Round } from '@/features/coach/plan/Round';
-import { sampleReview } from '@/features/coach/plan/simulate';
+import {
+  sampleReview,
+  sampleRows,
+  setSimulation,
+  startPreview,
+  type Simulation,
+} from '@/features/coach/plan/simulate';
 import { WeekEnd } from '@/features/coach/plan/WeekEnd';
 import { WeekFinal } from '@/features/coach/plan/WeekFinal';
 import { forceAllowed } from '@/features/experiments/force';
@@ -87,10 +96,46 @@ const ROUND = {
 
 /** Finales con datos de ejemplo, desde el panel interno. En producción no existe. */
 export default function CoachPreviewScreen() {
+  // Antes que los efectos de la vista: ninguna de estas pantallas manda eventos.
+  useLayoutEffect(startPreview, []);
+  if (!forceAllowed()) return <Redirect href="/" />;
+  return <Preview />;
+}
+
+/** Después de las 6 preguntas: cuántos errores tiene ahora, cuántas acertó y cuántos temas salen. */
+const FOUND: Record<string, { errors: number; right: number; rows: number }> = {
+  found: { errors: 3, right: 4, rows: 3 },
+  found_few: { errors: 2, right: 5, rows: 2 },
+  found_win: { errors: 1, right: 6, rows: 1 },
+  found_new: { errors: 0, right: 6, rows: 0 },
+};
+const AFTER: Simulation = { day: 1, doneToday: false, free: 1, plus: false };
+
+function Preview() {
   const t = usePlanCopy();
   const { state = 'improved' } = useLocalSearchParams<{ state?: string }>();
-  if (!forceAllowed()) return <Redirect href="/" />;
   const close = () => router.back();
+  const found = FOUND[state];
+  if (found) {
+    return (
+      <PlanIntro
+        kind="quiz"
+        errors={found.errors}
+        rows={sampleRows()
+          .slice(0, found.rows)
+          .map((r) => ({ ...r, times: 1 }))}
+        win={found.right === 6 ? { right: 6, of: 6 } : null}
+        freeLeft={1}
+        plus={false}
+        edges={['top', 'bottom']}
+        onWeek={(tiles) => {
+          setSimulation({ ...AFTER, errors: found.errors });
+          launch(tiles, CLOSE_MS);
+          router.dismissTo('/practice');
+        }}
+      />
+    );
+  }
   if (state === 'round') return <Round material={ROUND} owner="simulado" onDone={close} />;
   if (state.startsWith('chest')) {
     const two = state === 'chest_two';

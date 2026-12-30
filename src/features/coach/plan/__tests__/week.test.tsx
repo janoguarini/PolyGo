@@ -43,7 +43,10 @@ jest.mock('@/features/cosmetics/FramedAvatar', () => {
   const { Text: T } = jest.requireActual('react-native');
   return { FramedAvatar: ({ frameId }: { frameId: string }) => <T>{`marco:${frameId}`}</T> };
 });
-jest.mock('@/features/welcomeRewards/LegendaryChest', () => ({ LegendaryChest: () => null }));
+jest.mock('@/features/welcomeRewards/LegendaryChest', () => ({
+  LegendaryChest: () => null,
+  ChestArt: () => null,
+}));
 
 const w = coachWeekStrings.es;
 const t = coachPlanStrings.es;

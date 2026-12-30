@@ -1,7 +1,14 @@
 import { router } from 'expo-router';
 import { ChevronRight, Layers, ListChecks, Play, Zap } from 'lucide-react-native';
-import { useRef, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import { useCallback, useRef, useState, type ReactNode } from 'react';
+import {
+  Pressable,
+  StyleSheet,
+  View,
+  type ScrollViewInstance,
+  type ViewInstance,
+} from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 
 import {
   BrandCard,
@@ -14,17 +21,21 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import { plusHref } from '@/features/plus/plusLink';
 import { useNextLessonId } from '@/features/onboarding/tour';
 import { LegendaryChest } from '@/features/welcomeRewards/LegendaryChest';
 import { useStrings } from '@/i18n';
+import { coachGameStrings } from '@/i18n/screens/coachGame';
 import { coachWeekStrings } from '@/i18n/screens/coachWeek';
 import { useTabPressScroll } from '@/lib/useTabPressScroll';
 
-import type { CoachHomeOn } from './api';
+import { useIntroSeen, type CoachHomeOn } from './api';
 import { usePlanCopy } from './copy';
-import { useSeen } from './events';
+import { trackCoach, useSeen } from './events';
+import { launch, useFlight } from './flight';
+import { FlightLayer } from './FlightLayer';
 import { PlanIntro } from './PlanIntro';
-import { TodayCard } from './TodayCard';
+import { asksFirst, TodayCard } from './TodayCard';
 import { WeekPath } from './WeekPath';
 import { WordCard } from './WordCard';
 
@@ -42,21 +53,59 @@ export function CoachTab({
   const t = usePlanCopy();
   const scrollRef = useRef<ScrollViewInstance>(null);
   useTabPressScroll(scrollRef);
+  const g = useStrings(coachGameStrings);
+  const reduced = useReducedMotion();
+  const seen = useIntroSeen();
+  const weekY = useRef(0);
+  const flight = useFlight();
+  // La tira de los 7 días: cada tema de la presentación vuela a su lugar.
+  const days = useRef(new Map<number, ViewInstance | null>());
+  const [ready, setReady] = useState(false);
+  const dayRef = useCallback((day: number, view: ViewInstance | null) => {
+    days.current.set(day, view);
+  }, []);
+  const { plan, started, news } = home;
+  const found = plan?.intro ?? (plan ? news : null);
   useSeen(
     'plan_viewed',
-    home.plan && !home.plan.intro
+    plan && !found
       ? {
           day: home.today.day,
           status: home.today.status,
-          week: home.plan.week,
+          week: plan.week,
           free_left: home.trial_remaining,
           plus: home.plus,
         }
       : null,
   );
-  if (home.plan?.intro) return <PlanIntro planId={home.plan.id} intro={home.plan.intro} />;
+  if (plan && found) {
+    const kind = plan.intro ? 'first' : 'news';
+    return (
+      <PlanIntro
+        key={kind}
+        kind={kind}
+        errors={found.errors}
+        rows={found.rows ?? []}
+        offer={home.today.status === 'locked'}
+        freeLeft={home.trial_remaining}
+        plus={home.plus}
+        onWeek={(tiles) => {
+          setReady(false);
+          launch(tiles);
+          seen(plan.id);
+        }}
+        onPlus={() => {
+          trackCoach('plus_offer_tapped', { place: 'intro', type: kind });
+          seen(plan.id);
+          router.push(plusHref('coach_intro'));
+        }}
+      />
+    );
+  }
 
-  const { plan, started } = home;
+  const ask = plan !== null && asksFirst(home);
+  const { status } = home.today;
+  const { to_train: left } = home.counts;
   const pending = home.chest?.pending;
   return (
     <Screen
@@ -64,13 +113,25 @@ export function CoachTab({
       onRefresh={onRefresh}
       refreshing={refreshing}
       contentStyle={styles.content}
+      overlay={
+        flight && ready ? (
+          <FlightLayer flight={flight} dayView={(day) => days.current.get(day)} />
+        ) : null
+      }
     >
-      <View style={styles.header}>
+      <View style={[styles.header, plan && !ask && styles.headerFox]}>
         <Text variant="display" accessibilityRole="header" style={styles.flex}>
           {t.title}
         </Text>
-        {/* Con plan, el que habla es el zorro de la tarjeta de hoy. */}
-        {plan ? null : (
+        {/* Parado sobre la tarjeta de hoy. Con las 6 preguntas, el zorro va adentro. */}
+        {ask ? null : plan ? (
+          <View pointerEvents="none" style={styles.fox}>
+            <Mascot
+              pose={status === 'done' ? 'celebrate' : status === 'locked' ? 'wave' : 'pointUp'}
+              height={104}
+            />
+          </View>
+        ) : (
           <View pointerEvents="none">
             <Mascot pose="thinking" height={64} />
           </View>
@@ -79,14 +140,28 @@ export function CoachTab({
 
       {pending ? <PendingChest {...pending} /> : null}
 
-      {!started ? <NoLessons /> : plan ? <TodayCard home={home} /> : <ClassicToday />}
+      {!started ? (
+        <NoLessons />
+      ) : plan ? (
+        <TodayCard
+          home={home}
+          dayRef={dayRef}
+          onReady={() => setReady(true)}
+          onWeek={() => scrollRef.current?.scrollTo({ y: weekY.current, animated: !reduced })}
+        />
+      ) : (
+        <ClassicToday />
+      )}
 
       <WordCard />
 
-      {plan ? (
-        <Section title={t.week}>
-          <WeekPath home={home} />
-        </Section>
+      {/* Antes de las 6 preguntas todavía no hay semana que mostrar. */}
+      {plan && !ask ? (
+        <View onLayout={(e) => (weekY.current = e.nativeEvent.layout.y)}>
+          <Section title={t.week}>
+            <WeekPath home={home} />
+          </Section>
+        </View>
       ) : null}
 
       {started ? (
@@ -94,6 +169,7 @@ export function CoachTab({
           <Row
             icon={<ListChecks color={colors.primarySoft} size={22} />}
             title={t.allErrors}
+            subtitle={left > 0 ? `${left} ${g.toTrain}` : undefined}
             onPress={() => router.push('/coach-errors')}
           />
         </View>
@@ -231,6 +307,8 @@ const useStyles = themedStyles(() =>
   StyleSheet.create({
     content: { gap: spacing.xxl },
     header: { flexDirection: 'row', alignItems: 'center' },
+    headerFox: { alignItems: 'flex-start', height: 84, marginBottom: -30, zIndex: 1 },
+    fox: { position: 'absolute', right: 6, bottom: -8 },
     flex: { flex: 1 },
     card: { gap: spacing.md, padding: spacing.xl },
     pending: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
