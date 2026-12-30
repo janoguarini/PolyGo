@@ -57,6 +57,10 @@ export type AnalyticsEvent =
   | 'polys_earned'
   | 'daily_cap_reached'
   | 'plus_viewed'
+  // Qué mostró, qué plan tocó y si cerró sin comprar (nunca con la prueba simulada).
+  | 'plus_ready'
+  | 'plus_plan_tapped'
+  | 'plus_closed'
   // La prueba gratis no es una venta: nunca manda purchase_completed.
   | 'trial_started'
   | 'trial_reminder_shown'

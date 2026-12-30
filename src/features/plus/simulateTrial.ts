@@ -39,7 +39,7 @@ export const useTrialSimulation = (): TrialSimulation | null =>
     () => null,
   );
 
-const sample = (id: 'monthly' | 'annual', price: number): StorePlan => ({
+const sample = (id: 'monthly' | 'annual' | 'remove_ads', price: number): StorePlan => ({
   packageId: `sim_${id}`,
   productId: `sim_${id}`,
   priceString: `US$${price}`,
@@ -54,6 +54,6 @@ export function simulatedOffer(real: StoreOffer | null, sim: TrialSimulation): S
   return {
     monthly: { ...(real?.monthly ?? sample('monthly', 4.99)), trialDays },
     annual: { ...(real?.annual ?? sample('annual', 29.99)), trialDays },
-    removeAds: null,
+    removeAds: real?.removeAds ?? sample('remove_ads', 2.99),
   };
 }

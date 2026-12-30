@@ -30,7 +30,7 @@ import { analysisStrings } from '@/features/battle/analysis/strings';
 import { trainingStrings } from '@/features/battle/analysis/trainingStrings';
 import { useTraining } from '@/features/coach/plan/train';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
-import { plusHref } from '@/features/plus/plusLink';
+import { plusAfterMatch } from '@/features/plus/plusLink';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useStrings } from '@/i18n';
 
@@ -181,7 +181,7 @@ function RankedAnalysisScreen() {
           <LockedCard
             key={`locked-${i}`}
             kind={kind}
-            onUnlock={() => router.push(plusHref('ranked_analysis'))}
+            onUnlock={() => router.push(plusAfterMatch(analysis.total))}
           />
         ))}
         {analysis.locked.length > 0 ? (
@@ -196,7 +196,7 @@ function RankedAnalysisScreen() {
             <Button
               label={t.unlock}
               icon={<Crown color={colors.onPrimary} size={18} />}
-              onPress={() => router.push(plusHref('ranked_analysis'))}
+              onPress={() => router.push(plusAfterMatch(analysis.total))}
               testID="battle-analysis-plus"
             />
           </Card>

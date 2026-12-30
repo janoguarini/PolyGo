@@ -57,6 +57,21 @@ Los valores están en `shared/energy.ts` y la base los replica en `energy_config
 
 **Widget personalizado:** las opciones son Variado, Para repasar, Tus errores y Palabras nuevas. Se guarda en el dispositivo (`polygo.widget-content`) y solo se aplica si el servidor dice que hay Plus. Vale para todos los widgets «Palabra» del teléfono, porque expo-widgets no permite configurar cada widget por separado. El idioma es inglés, el único del currículo.
 
+## La pantalla de Plus
+
+`src/app/plus.tsx` (lo que se ve está en `src/features/plus/screen/`): una sola pantalla para todas las entradas, oscura
+siempre y sin deslizar hasta Android de 360x640. Con la letra agrandada desliza y los planes quedan fijos abajo.
+
+- **Qué muestra arriba** (`hero.ts`, en este orden): la batería si viene de energía; los fallos de la partida
+  (`plusAfterMatch`); su semana empezada; sus errores si son 3 o más; los 7 días si recién llega; y la batería si el Coach
+  está apagado, no hay en su curso o sus datos no llegaron en 1,2 s. Se elige una sola vez.
+- **Precios y días gratis**: de la tienda, plan por plan. El anual viene marcado. «Te avisamos 2 días antes» sólo sale si el
+  aviso va a poder llegar (permiso dado o que todavía se puede pedir, y prueba de más de 2 días). Al empezar los días gratis
+  se ofrece ese aviso si falta el permiso (`useTrialAsk.ts`).
+- **PostHog**: `plus_viewed` (con `layout`), `plus_ready` (qué mostró y si entró sin deslizar), `plus_plan_tapped`,
+  `plus_closed` (sólo si cerró sin comprar) y los de compra, con `plan`, `hero` y `layout`. Nada con la prueba simulada.
+- **Verla sin comprar**: panel interno del Coach → «Pantalla de Plus» (`previews.ts`).
+
 ## Permisos centralizados
 
 `shared/plus.ts` es la única tabla de «qué da cada plan» (`resolveEntitlements`) y de los límites gratis

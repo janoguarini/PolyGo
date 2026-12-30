@@ -189,7 +189,7 @@ describe('pantalla del análisis', () => {
     await fireEvent.press(screen.getByText('Desbloquear con Plus'));
     expect(router.push).toHaveBeenCalledWith({
       pathname: '/plus',
-      params: { source: 'ranked_analysis' },
+      params: { source: 'ranked_analysis', missed: '3' },
     });
   });
 

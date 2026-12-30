@@ -20,6 +20,15 @@ export const PLUS_GOLD = ['#FFE27A', '#FFC94A', '#F59E0B'] as const;
 /** Tinta oscura sobre dorado. */
 export const PLUS_INK = '#1A1040';
 
+export interface GoldLook {
+  height: number;
+  radius: number;
+  font: number;
+  line: number;
+  sub: number;
+  subLine: number;
+}
+
 /**
  * Botón dorado de PolyGo Plus: latido suave y un brillo que lo cruza cada pocos segundos. Sin
  * animación si el sistema pide menos movimiento. Lo usan /plus y /coach.
@@ -28,11 +37,15 @@ export function GoldButton(props: {
   label: string;
   sublabel?: string;
   disabled?: boolean;
+  /** null: sin ícono. */
   icon?: ReactNode;
+  /** Otras medidas (la pantalla de Plus). Sin esto, las de siempre. */
+  look?: GoldLook;
   /** Sin latido ni brillo (p. ej. el festejo de Plus, que va quieto). */
   still?: boolean;
   onPress: () => void;
 }) {
+  const { look } = props;
   const disabled = props.disabled ?? false;
   const reduceMotion = useReducedMotion() || props.still === true;
   const pulse = useSharedValue(0);
@@ -60,7 +73,9 @@ export function GoldButton(props: {
     transform: [{ translateX: -140 + 560 * shine.value }, { rotate: '20deg' }],
   }));
   return (
-    <Animated.View style={[styles.shell, !disabled && pulseStyle]}>
+    <Animated.View
+      style={[styles.shell, look && { borderRadius: look.radius }, !disabled && pulseStyle]}
+    >
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={props.sublabel ? `${props.label}. ${props.sublabel}` : props.label}
@@ -73,7 +88,10 @@ export function GoldButton(props: {
           colors={PLUS_GOLD}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
-          style={styles.cta}
+          style={[
+            styles.cta,
+            look && { minHeight: look.height, borderRadius: look.radius, paddingVertical: 2 },
+          ]}
         >
           {reduceMotion ? null : (
             <Animated.View style={[styles.shine, shineStyle]} pointerEvents="none">
@@ -86,14 +104,32 @@ export function GoldButton(props: {
             </Animated.View>
           )}
           <View style={styles.row}>
-            {props.icon ?? <Crown color={PLUS_INK} fill={PLUS_INK} size={20} />}
+            {props.icon === undefined ? (
+              <Crown color={PLUS_INK} fill={PLUS_INK} size={20} />
+            ) : (
+              props.icon
+            )}
             {/* Hasta dos líneas: el texto se lee entero en cualquier ancho (sin «…» ni letra diminuta). */}
-            <Text style={styles.label} numberOfLines={2} maxFontSizeMultiplier={1.25}>
+            <Text
+              style={[
+                styles.label,
+                look && { fontSize: look.font, lineHeight: look.line, letterSpacing: 0 },
+              ]}
+              numberOfLines={2}
+              maxFontSizeMultiplier={1.25}
+            >
               {props.label}
             </Text>
           </View>
           {props.sublabel ? (
-            <Text style={styles.sub} numberOfLines={2} maxFontSizeMultiplier={1.25}>
+            <Text
+              style={[
+                styles.sub,
+                look && { fontSize: look.sub, lineHeight: look.subLine, opacity: 1 },
+              ]}
+              numberOfLines={2}
+              maxFontSizeMultiplier={1.25}
+            >
               {props.sublabel}
             </Text>
           ) : null}

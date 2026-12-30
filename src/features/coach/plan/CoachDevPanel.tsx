@@ -8,6 +8,7 @@ import { env } from '@/lib/env';
 import { requireSupabase } from '@/lib/supabase';
 
 import { plusHref } from '@/features/plus/plusLink';
+import { PLUS_PREVIEWS, previewHref } from '@/features/plus/screen/previews';
 import { setTrialSimulation } from '@/features/plus/simulateTrial';
 import { xpKeys } from '@/features/xp/api';
 
@@ -145,6 +146,18 @@ export function CoachDevPanel() {
           variant="secondary"
           onPress={() => router.push({ pathname: '/trial-reminder', params: { sim: '1' } })}
         />
+        <Text variant="heading">Pantalla de Plus</Text>
+        {PLUS_PREVIEWS.flatMap((make, i) =>
+          (['available', 'unavailable'] as const).map((trial) => (
+            <Button
+              key={`${i}-${trial}`}
+              label={`${i + 1}. ${make().label} · ${trial === 'available' ? 'con' : 'sin'} días gratis`}
+              variant="secondary"
+              onPress={() => router.push(previewHref(i, trial))}
+            />
+          )),
+        )}
+        <Text variant="heading">Coach</Text>
         {PREVIEWS.map(([state, label]) => (
           <Button
             key={state}

@@ -1,29 +1,36 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
-import { AlertTriangle, Check, Crown, Info, X } from 'lucide-react-native';
-import { useEffect, useState, type ReactNode } from 'react';
-import { Linking, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
-
-import { FREE_LIMITS } from '@shared/plus';
-
+import { StatusBar } from 'expo-status-bar';
+import { AlertTriangle, X } from 'lucide-react-native';
+import { useEffect, useRef, useState } from 'react';
 import {
-  BrandCard,
-  Button,
-  ErrorState,
-  LoadingState,
-  Screen,
-  Text,
-  colors,
-  radii,
-  spacing,
-  themedStyles,
-} from '@/design-system';
+  AccessibilityInfo,
+  ActivityIndicator,
+  Linking,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+  useWindowDimensions,
+  type TextInstance,
+} from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
+
+import { Mascot } from '@/design-system';
+import { AppImage } from '@/design-system/components/AppImage';
 import { plusFox } from '@/design-system/imageData.generated';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useEnergy } from '@/features/plus/api';
 import { applyPlusNow, confirmPlusSoon } from '@/features/plus/applyPlusNow';
+import { GoldButton } from '@/features/plus/components/GoldButton';
+import { PlusWelcomeCelebration } from '@/features/plus/components/PlusWelcomeCelebration';
+import { RetentionOfferSheet } from '@/features/plus/components/RetentionOfferSheet';
 import { useEntitlementsQuery } from '@/features/plus/entitlements';
+import { plusSource } from '@/features/plus/plusLink';
 import {
   acceptRetentionOffer,
   getRetentionOffer,
@@ -35,15 +42,18 @@ import {
   syncEntitlementsWithServer,
   type RetentionOffer,
 } from '@/features/plus/purchases';
-import type { CoachDay } from '@/features/coach/plan/api';
-import { useCoachOn } from '@/features/coach/plan/api';
-import { dayTitle, usePlanCopy } from '@/features/coach/plan/copy';
-import { fromCoach, plusSource } from '@/features/plus/plusLink';
-import { simulatedOffer, simulatingTrial, useTrialSimulation } from '@/features/plus/simulateTrial';
-import { trialTimeline } from '@/features/plus/trial';
-import { PlusWelcomeCelebration } from '@/features/plus/components/PlusWelcomeCelebration';
-import { RetentionOfferSheet } from '@/features/plus/components/RetentionOfferSheet';
-import { plusRetentionStrings } from '@/i18n/screens/plusRetention';
+import { FeatureTable } from '@/features/plus/screen/FeatureTable';
+import { HeroCard } from '@/features/plus/screen/HeroCard';
+import { featureRows, type Hero } from '@/features/plus/screen/hero';
+import { neededHeight, plusLayout, WHEN_LINE } from '@/features/plus/screen/layout';
+import { C, GOLD, MAX_FONT, Pop, T, tall, type Fit } from '@/features/plus/screen/look';
+import { Plans, unitsBelow, type PlanView } from '@/features/plus/screen/Plans';
+import { PlusNotice } from '@/features/plus/screen/PlusNotice';
+import { previewOf } from '@/features/plus/screen/previews';
+import { buzz, useEntrance } from '@/features/plus/screen/useEntrance';
+import { useHero } from '@/features/plus/screen/useHero';
+import { useTrialAsk } from '@/features/plus/screen/useTrialAsk';
+import { simulatedOffer, useTrialSimulation } from '@/features/plus/simulateTrial';
 import {
   annualSavings,
   formatPerMonth,
@@ -53,79 +63,28 @@ import {
   type RestoreOutcome,
   type StorePlan,
 } from '@/features/plus/store';
-import { GoldButton, PLUS_INK as INK } from '@/features/plus/components/GoldButton';
 import { APPLE_STANDARD_EULA } from '@/features/plus/storeConfig';
+import { trialTimeline } from '@/features/plus/trial';
+import { TrialNoticeView } from '@/features/push/components/PushAskSheet';
+import { usePhonePermission } from '@/features/push/permission';
 import { useLocale, useStrings } from '@/i18n';
-import { track } from '@/lib/analytics';
-import { metaPurchase, metaTrial } from '@/lib/metaEvents';
 import { plusStrings } from '@/i18n/screens/plus';
+import { plusRetentionStrings } from '@/i18n/screens/plusRetention';
+import { plusScreenStrings } from '@/i18n/screens/plusScreen';
 import { plusTrialStrings } from '@/i18n/screens/plusTrial';
+import { track } from '@/lib/analytics';
 import { env } from '@/lib/env';
-import { AppImage } from '@/design-system/components/AppImage';
+import { metaPurchase, metaTrial } from '@/lib/metaEvents';
+import { playSound } from '@/lib/sounds';
+import { useScreenReader } from '@/lib/useScreenReader';
 
-// Incrustado en el bundle (scripts/build-image-data.ts): se ve al instante, sin descarga aparte.
-const FOX = plusFox;
+/** Con qué diseño se midió cada apertura y cada compra. */
+const LAYOUT = 'short_v1';
+/** Ancho máximo del contenido (tablets). */
+const MAX_WIDTH = 480;
+const SIDE = 16;
 /** Ancho / alto de assets/plus/plus-fox.webp. */
 const FOX_ASPECT = 531 / 451;
-
-/**
- * Medidas según la pantalla, para que todo entre sin scroll en cualquier teléfono:
- * bajos (iPhone SE, Android 640 dp) → compacto; altos (Pro Max) → más aire; angostos → columnas
- * más finas; tablets y horizontal → ancho máximo centrado. Si con letra grande no entra, la
- * pantalla se desplaza (Screen) en vez de cortar nada.
- */
-interface PlusLayout {
-  rowH: number;
-  headH: number;
-  fox: number;
-  titleSize: number;
-  freeW: number;
-  plusW: number;
-  gap: number;
-  priceSize: number;
-}
-
-function usePlusLayout(): PlusLayout {
-  const { width, height } = useWindowDimensions();
-  const short = height < 720;
-  const tall = height >= 860;
-  const narrow = width < 370;
-  return {
-    rowH: short ? 32 : tall ? 40 : 36,
-    headH: short ? 34 : 40,
-    fox: short ? 77 : tall ? 124 : 104,
-    titleSize: short || narrow ? 21 : 25,
-    freeW: narrow ? 56 : 62,
-    plusW: narrow ? 68 : 78,
-    gap: short ? spacing.sm : spacing.md,
-    priceSize: narrow ? 18 : 21,
-  };
-}
-
-/** Ancho máximo del contenido (tablets y horizontal). */
-const MAX_WIDTH = 480;
-/** Tope del agrandado de letra por accesibilidad en la tabla y los planes (después se desplaza). */
-const MAX_FONT_SCALE = 1.25;
-
-type FeatureKey = 'coach' | 'analysis' | 'energy' | 'ads' | 'topic';
-
-/**
- * Lo que suma Plus (docs/PLUS.md), empezando por el Coach. Ranked nunca es una ventaja.
- * free: false = no, 'trial' = sesiones de prueba, 'daily' = una por día. plus: '∞' = ilimitado.
- */
-const FEATURES: {
-  key: FeatureKey;
-  emoji: string;
-  free: false | 'trial' | 'daily';
-  plus?: '∞';
-  star?: boolean;
-}[] = [
-  { key: 'coach', emoji: '🤖', free: 'trial', plus: '∞', star: true },
-  { key: 'analysis', emoji: '🔍', free: 'daily', plus: '∞' },
-  { key: 'energy', emoji: '⚡', free: false, plus: '∞' },
-  { key: 'ads', emoji: '🚫', free: false },
-  { key: 'topic', emoji: '🎯', free: false },
-];
 
 type Busy = null | 'purchase' | 'restore' | 'manage' | 'retention';
 type Notice =
@@ -134,76 +93,75 @@ type Notice =
   | { kind: 'retention'; outcome: 'success' };
 
 /**
- * PolyGo Plus en una sola pantalla: qué suma, los dos planes, los días gratis y la compra. Desde el
- * Coach, en lugar de la tabla van los días que le faltan de su semana.
- * Precios: los de la tienda (RevenueCat), en la moneda del usuario; nada de importes fijos.
+ * PolyGo Plus en una sola pantalla, sin deslizar: lo que la persona ya tiene (sus errores, su semana, su
+ * partida o su energía), qué suma Plus, los dos planes y la compra. Con la letra agrandada desliza y los
+ * planes y el botón quedan fijos abajo.
+ * Precios y días gratis: los de la tienda (RevenueCat), plan por plan; nada de importes fijos.
  * Plus se activa recién cuando el servidor lo confirma (get_energy / get_entitlements).
  */
 export default function PlusScreen() {
-  const styles = useStyles();
   const t = useStrings(plusStrings);
+  const tt = useStrings(plusTrialStrings);
+  const tr = useStrings(plusRetentionStrings);
+  const ts = useStrings(plusScreenStrings);
   const locale = useLocale();
-  const base = usePlusLayout();
   const energy = useEnergy();
   const ent = useEntitlementsQuery();
   const { session } = useAuth();
   const userId = session?.user.id ?? 'anonymous';
   const queryClient = useQueryClient();
   const offer = useQuery(plusOfferQuery(userId));
-  const params = useLocalSearchParams<{ source?: string; focus?: string }>();
-  const source = plusSource(params.source);
-  // Desde «sin energía» (prueba plus-sin-energia): la energía primero.
-  const energyFirst = params.focus === 'energy';
+  const params = useLocalSearchParams<{
+    source?: string;
+    missed?: string;
+    preview?: string;
+    trial?: string;
+  }>();
+  // Panel interno: un caso de ejemplo o la prueba simulada no abren la tienda ni mandan eventos.
+  const [preview] = useState(() => previewOf(params));
+  const phone = usePhonePermission();
+  const permission = phone ?? (preview ? { granted: false, canAskAgain: true } : null);
+  const simulated = useTrialSimulation();
+  const sim = preview?.trial ?? simulated;
+  const source = preview?.source ?? plusSource(params.source);
+
   // El anual viene elegido, entre por donde entre; el mensual queda al lado, a un toque.
   const [plan, setPlan] = useState<PlusPlanId>('annual');
-  const tt = useStrings(plusTrialStrings);
-  const coach = useCoachOn();
-  const daysLeft =
-    fromCoach(source) && coach?.plan ? coach.plan.days.filter((d) => !d.done_on) : [];
-  // Con la semana a la vista el zorro se achica: el botón de compra tiene que verse sin desplazar.
-  const layout = daysLeft.length > 0 ? { ...base, fox: Math.min(base.fox, 77) } : base;
-  // Panel interno: la prueba simulada no abre la tienda ni manda eventos.
-  const sim = useTrialSimulation();
   const [busy, setBusy] = useState<Busy>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
-  const tr = useStrings(plusRetentionStrings);
   const [retention, setRetention] = useState<RetentionOffer | null>(null);
   const [retentionError, setRetentionError] = useState(false);
-  // Festejo a pantalla completa al hacerse Plus (no un simple «Listo»).
-  const [celebrate, setCelebrate] = useState(false);
-  // Analítica: cuánta gente llega al paywall (y cuánta compra).
-  useEffect(() => {
-    if (!simulatingTrial()) track('plus_viewed', { source });
-  }, [source]);
+  // Festejo a pantalla completa al hacerse Plus (no un simple «Listo»). 'trial': empezó los días gratis.
+  const [celebrate, setCelebrate] = useState<null | 'paid' | 'trial'>(null);
+  const trialAsk = useTrialAsk(userId, () => {
+    if (router.canGoBack()) router.back();
+  });
 
-  if (energy.isPending && !energy.isPaused) return <LoadingState />;
-  if (energy.isError || !energy.view) {
-    return (
-      <Screen edges={['top', 'bottom']} scroll={false}>
-        <CloseButton />
-        <ErrorState message={t.loadError} offline={energy.isPaused} onRetry={energy.refetch} />
-      </Screen>
-    );
-  }
-  const isPlus = energy.view.plus && !sim;
+  const isPlus = energy.view?.plus === true && !sim;
   const adFree = ent.data?.adFree === true;
   const detail = ent.data?.detail ?? null;
   const expired =
     !isPlus &&
+    !sim &&
     detail?.expiresAt != null &&
     ent.data != null &&
     // Con la hora del servidor: adelantar el reloj del teléfono no cambia nada.
     Date.parse(detail.expiresAt) <= Date.parse(ent.data.serverNow);
+
+  const hero = useHero({
+    source,
+    missed: preview ? preview.missed : missedOf(params.missed),
+    energy: preview?.energy ?? energy.view?.energy ?? null,
+    ready: Boolean(preview) || !ent.isLoading,
+    coach: preview?.coach,
+  });
 
   const offerState: OfferState | null = sim
     ? {
         status: 'available',
         offer: simulatedOffer(offer.data?.status === 'available' ? offer.data.offer : null, sim),
       }
-    : storeSupported()
-      ? (offer.data ??
-        (offer.isError ? { status: 'error' as const, reason: 'store' as const } : null))
-      : { status: 'unavailable' as const };
+    : readOffer(offer);
   const available = offerState?.status === 'available' ? offerState.offer : null;
   const monthly = available?.monthly ?? null;
   const annual = available?.annual ?? null;
@@ -215,59 +173,138 @@ export default function PlusScreen() {
       ? 'annual'
       : 'monthly'
     : null;
+  const yearly = selectedId === 'annual';
+  const timeline = selected ? trialTimeline(selected, new Date()) : null;
+  // Sólo se promete el aviso si va a poder llegar: con el permiso dado o si todavía se puede pedir.
+  const reminded =
+    timeline?.remindIn != null &&
+    permission !== null &&
+    (permission.granted || permission.canAskAgain);
+
   // El precio por mes del anual sale de la tienda (mismo formato que los demás precios); si no lo da,
   // se calcula con Intl.
-  const annualPerMonth =
-    annual && savings
-      ? (annual.pricePerMonthString ??
-        formatPerMonth(savings.perMonth, annual.currencyCode, locale))
-      : null;
+  const annualPerMonth = annual
+    ? (annual.pricePerMonthString ??
+      (savings ? formatPerMonth(savings.perMonth, annual.currencyCode, locale) : null))
+    : null;
+  const plans: PlanView[] = [
+    annual && {
+      id: 'annual' as const,
+      name: ts.annual,
+      price: annual.priceString,
+      unit: ts.perYear,
+      note: annualPerMonth ? ts.monthOfAnnual(annualPerMonth) : '',
+      badge: savings ? ts.save(savings.percent) : undefined,
+    },
+    monthly && {
+      id: 'monthly' as const,
+      name: ts.monthly,
+      price: monthly.priceString,
+      unit: ts.perMonth,
+      note: ts.monthlyNote,
+    },
+  ].filter((p) => p !== null);
 
-  const now = new Date();
-  const timeline = selected ? trialTimeline(selected, now) : null;
-  const planPrice = (p: StorePlan) =>
-    p === annual ? t.perYear(p.priceString) : t.perMonth(p.priceString);
-  /** Debajo del precio: los días gratis y la fecha del cobro, sólo si la tienda los da en ese plan. */
-  const trialDetails = (p: StorePlan): string[] | null => {
-    const line = trialTimeline(p, now);
-    return line
-      ? [
-          tt.freeDays(line.days),
-          tt.firstCharge(
-            line.chargeOn.toLocaleDateString(locale, { day: 'numeric', month: 'short' }),
-          ),
-        ]
-      : null;
-  };
+  // Medidas: el alto útil de verdad, sin las barras del teléfono.
+  const window = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const [measured, setMeasured] = useState<number | null>(null);
+  const [contentFits, setContentFits] = useState<boolean | null>(null);
+  const viewport = useRef(0);
+  const width = Math.min(window.width, MAX_WIDTH) - SIDE * 2;
+  const usable = (measured ?? window.height) - insets.top - insets.bottom;
+  const grow = Math.min(MAX_FONT, Math.max(1, window.fontScale));
+  const first = plusLayout(usable).sizes;
+  const below = unitsBelow(plans, first, width, grow);
+  const { sizes, tight } = plusLayout(usable, below);
+  const rows = featureRows(source, tight);
+  // Letra agrandada, o un teléfono más bajo que el más bajo previsto.
+  const scrolls = grow > 1 || neededHeight(sizes, rows.length, below) > usable;
+  const fit: Fit = { sizes, grow };
+
+  const reader = useScreenReader();
+  const still = useReducedMotion() || reader;
+  const { stage, finish } = useEntrance(isPlus ? null : hero, rows.length, still);
+
+  // Foco del lector de pantalla en el título, apenas se sabe cuál es.
+  const title = useRef<TextInstance>(null);
+  const titled = isPlus || hero !== null;
+  useEffect(() => {
+    if (!reader || !titled) return;
+    const timer = setTimeout(() => {
+      if (title.current) AccessibilityInfo.sendAccessibilityEvent(title.current, 'focus');
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [reader, titled]);
+
+  // Analítica: cuánta gente llega, qué vio, y si se fue sin comprar.
+  const quiet = sim !== null;
+  const heroId = hero?.id ?? null;
+  const store = offerState?.status ?? null;
+  const readySent = useRef(false);
+  const bought = useRef(false);
+  const closing = useRef({ quiet, isPlus, source, hero: heroId, plan: selectedId });
+  useEffect(() => {
+    closing.current = { quiet, isPlus, source, hero: heroId, plan: selectedId };
+  });
+  useEffect(() => {
+    if (!closing.current.quiet) track('plus_viewed', { source, layout: LAYOUT });
+  }, [source]);
+  useEffect(() => {
+    if (quiet || isPlus || readySent.current || !heroId || !store || contentFits === null) return;
+    readySent.current = true;
+    track('plus_ready', {
+      source,
+      layout: LAYOUT,
+      hero: heroId,
+      store,
+      trial_days: timeline?.days ?? null,
+      plan: selectedId,
+      fits: contentFits,
+    });
+  }, [quiet, isPlus, heroId, store, contentFits, source, timeline?.days, selectedId]);
+  useEffect(() => {
+    const opened = Date.now();
+    return () => {
+      const { quiet: silent, isPlus: active, ...seen } = closing.current;
+      if (silent || active || bought.current) return;
+      track('plus_closed', { ...seen, seconds: Math.round((Date.now() - opened) / 1000) });
+    };
+  }, []);
 
   // Plus queda activo en todas las pantallas al instante (Coach, energía…), sin salir y volver.
   const refreshEntitlements = (confirmed: boolean) => applyPlusNow(queryClient, userId, confirmed);
   const runPurchase = (item: StorePlan, wants: 'plus' | 'ad_free') => {
     if (busy) return;
+    buzz();
+    playSound('complete', { volume: 0.5 });
     if (sim) {
-      setCelebrate(true);
+      if (wants === 'plus') setCelebrate(sim === 'available' ? 'trial' : 'paid');
       return;
     }
     setBusy('purchase');
     setNotice(null);
+    const seen = {
+      source,
+      plan: item === annual ? 'annual' : item === monthly ? 'monthly' : null,
+      hero: heroId,
+      layout: LAYOUT,
+    };
     const product = {
       product_id: item.productId,
       wants,
       price: item.price,
       currency: item.currencyCode,
-      source,
+      ...seen,
     };
     track('purchase_started', product);
     void purchase(item, wants)
       .then(({ outcome, trial }) => {
         const paid = outcome === 'success' || outcome === 'confirming';
+        if (paid) bought.current = true;
         if (paid && trial) {
           // Todavía no se cobró nada: no es una venta para PostHog ni para Meta.
-          track('trial_started', {
-            product_id: item.productId,
-            plan: item === annual ? 'annual' : 'monthly',
-            source,
-          });
+          track('trial_started', { product_id: item.productId, ...seen });
           metaTrial(item.productId);
         } else {
           track(paid ? 'purchase_completed' : 'purchase_failed', { ...product, outcome });
@@ -280,7 +317,7 @@ export default function PlusScreen() {
             });
           }
         }
-        if (paid && wants === 'plus') setCelebrate(true);
+        if (paid && wants === 'plus') setCelebrate(trial ? 'trial' : 'paid');
         else setNotice({ kind: 'purchase', outcome });
         if (paid) refreshEntitlements(outcome === 'success' && wants === 'plus');
         if (outcome === 'confirming' && wants === 'plus') {
@@ -290,13 +327,16 @@ export default function PlusScreen() {
       .finally(() => setBusy(null));
   };
   const runRestore = () => {
-    if (busy) return;
+    if (busy || quiet) return;
     setBusy('restore');
     setNotice(null);
     void restore()
       .then((outcome) => {
         setNotice({ kind: 'restore', outcome });
-        if (outcome === 'restored') refreshEntitlements(false);
+        if (outcome === 'restored') {
+          bought.current = true;
+          refreshEntitlements(false);
+        }
       })
       .finally(() => setBusy(null));
   };
@@ -343,6 +383,14 @@ export default function PlusScreen() {
       })
       .finally(() => setBusy(null));
   };
+  const choosePlan = (id: PlusPlanId) => {
+    if (id === selectedId) return;
+    setPlan(id);
+    playSound('star1', { volume: 0.5 });
+    buzz();
+    if (!quiet) track('plus_plan_tapped', { source, plan: id });
+  };
+
   const noticeText = notice
     ? notice.kind === 'purchase'
       ? t.purchaseOutcome[notice.outcome]
@@ -354,277 +402,314 @@ export default function PlusScreen() {
     notice?.outcome === 'success' ||
     notice?.outcome === 'restored' ||
     notice?.outcome === 'confirming';
+  const day = (iso: string) => new Date(iso).toLocaleDateString(locale);
+  const floating =
+    noticeText !== null ? (
+      <PlusNotice
+        key={`${notice!.kind}-${notice!.outcome}`}
+        text={noticeText}
+        good={noticeIsGood}
+      />
+    ) : expired && hero && busy === null ? (
+      <PlusNotice key="expired" text={t.expired(day(detail!.expiresAt!))} good={false} />
+    ) : null;
 
-  return (
-    <Screen edges={['top', 'bottom']}>
-      <View style={[styles.page, { gap: layout.gap }]}>
-        <View style={styles.topBar}>
-          <CloseButton />
-          <View style={styles.brandPillWrap}>
-            <View style={styles.brandPill}>
-              <Crown color={INK} fill={INK} size={14} />
-              <Text style={styles.brandPillText} numberOfLines={1}>
-                {t.brandPill}
-              </Text>
-            </View>
+  const header = (
+    <View style={styles.top}>
+      <View style={[styles.bar, { height: sizes.bar }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t.close}
+          onPress={() => router.back()}
+          hitSlop={{ top: 44 - sizes.bar }}
+          style={({ pressed }) => [styles.close, { height: sizes.bar }, pressed && styles.pressed]}
+        >
+          <View style={styles.closeDot}>
+            <X color="#FFFFFF" size={16} strokeWidth={3} />
           </View>
-          <View style={styles.closeSpacer} />
-        </View>
+        </Pressable>
+        <LinearGradient
+          colors={GOLD}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.pill}
+        >
+          <T size={12} line={17} weight="800" tone={C.ink} style={styles.pillText}>
+            {t.brandPill}
+          </T>
+        </LinearGradient>
+      </View>
+      <T
+        ref={title}
+        size={sizes.title}
+        line={sizes.titleLine}
+        weight="900"
+        accessibilityRole="header"
+        style={[styles.title, tall(fit, sizes.titleLine)]}
+      >
+        {isPlus
+          ? ts.titles.active
+          : hero
+            ? expired
+              ? ts.titles.expired
+              : ts.titles[hero.id]
+            : ' '}
+      </T>
+      <Fox hero={isPlus ? 'plain' : heroId} fit={fit} />
+    </View>
+  );
 
-        <View style={styles.hero}>
-          <View
-            style={[
-              styles.foxGlow,
-              { width: layout.fox, height: layout.fox, borderRadius: layout.fox / 2 },
-            ]}
+  const table = (
+    <FeatureTable rows={rows} lit={isPlus ? rows.length : (stage?.rows ?? 0)} {...{ fit, still }} />
+  );
+  const [strong, rest] = timeline
+    ? ts.charge(
+        // «4 ene», sin puntos ni «de»: entra en un renglón en los cinco idiomas.
+        timeline.chargeOn
+          .toLocaleDateString(locale, { day: 'numeric', month: 'short' })
+          .replace(/\.|de /g, ''),
+        reminded,
+      )
+    : selected
+      ? ts.payToday(selected.priceString, yearly)
+      : ['', ''];
+  const buying = busy === 'purchase';
+  const failed =
+    offerState?.status === 'error'
+      ? offerState.reason === 'network'
+        ? t.storeError
+        : t.storeNotReady
+      : offerState?.status === 'unavailable'
+        ? t.storeUnavailable
+        : null;
+  const planArea = (
+    <Plans
+      plans={offerState === null ? null : plans}
+      chosen={selectedId}
+      onChoose={choosePlan}
+      {...{ below, fit, still }}
+    />
+  );
+  const buy = (
+    <View>
+      {floating}
+      {failed ? (
+        // En el mismo lugar que los planes, la fecha y el botón: nada se corre.
+        <View>
+          <View style={styles.hidden} accessibilityElementsHidden aria-hidden>
+            <Plans plans={null} chosen={null} onChoose={choosePlan} {...{ below, fit, still }} />
+            <View style={{ height: WHEN_LINE + sizes.when * 2 + sizes.button }} />
+          </View>
+          <View style={[StyleSheet.absoluteFill, styles.failed]} accessibilityLiveRegion="polite">
+            <T size={15} line={20} weight="600" tone={C.text} align="center">
+              {failed}
+            </T>
+            {offerState?.status === 'error' ? (
+              <OutlineButton label={t.retry} onPress={() => void offer.refetch()} />
+            ) : null}
+          </View>
+        </View>
+      ) : (
+        <>
+          {planArea}
+          <T
+            size={13}
+            line={WHEN_LINE}
+            weight="400"
+            tone={C.text}
+            align="center"
+            style={{ marginVertical: sizes.when, minHeight: WHEN_LINE }}
           >
-            <Text style={[styles.spark, styles.sparkLeft]}>✨</Text>
-            <Text style={[styles.spark, styles.sparkRight]}>✨</Text>
-            <AppImage
-              source={FOX}
-              // Ancho y alto explícitos: con sólo aspectRatio, iOS dibujaba la imagen a su tamaño original.
-              style={{ width: layout.fox * 1.04, height: (layout.fox * 1.04) / FOX_ASPECT }}
-              resizeMode="contain"
-              fadeDuration={0}
-              accessible={false}
+            <T size={13} line={WHEN_LINE} weight="700">
+              {strong}
+            </T>
+            {rest}
+          </T>
+          <Pop on={stage?.over} still={still} to={1.025}>
+            <GoldButton
+              still
+              icon={null}
+              look={{
+                height: sizes.button,
+                radius: sizes.buttonRadius,
+                font: sizes.cta,
+                line: sizes.ctaLine,
+                sub: sizes.sub,
+                subLine: sizes.subLine,
+              }}
+              label={
+                !selected
+                  ? t.loadingPrices
+                  : buying
+                    ? t.purchasing
+                    : timeline
+                      ? tt.cta(timeline.days)
+                      : t.cta
+              }
+              sublabel={
+                selected
+                  ? timeline
+                    ? ts.then(selected.priceString, yearly)
+                    : `${selected.priceString}${yearly ? ts.perYear : ts.perMonth}`
+                  : undefined
+              }
+              disabled={!selected || busy !== null}
+              onPress={() => selected && runPurchase(selected, 'plus')}
             />
-          </View>
-          <View
-            style={[
-              styles.heroText,
-              { marginTop: isPlus ? -Math.round(layout.fox * 0.24) : spacing.xs },
-            ]}
-          >
-            <View style={styles.titleBox}>
-              <Text
-                style={[
-                  styles.title,
-                  { fontSize: layout.titleSize, lineHeight: layout.titleSize + 4 },
-                ]}
-                color="textStrong"
-                accessibilityRole="header"
-                maxFontSizeMultiplier={MAX_FONT_SCALE}
-              >
-                {isPlus
-                  ? t.titleActive1
-                  : daysLeft.length > 0 && daysLeft.length < 7
-                    ? tt.titleWeek
-                    : tt.title}
-              </Text>
-              {isPlus ? (
-                <Text
-                  style={[
-                    styles.title,
-                    { fontSize: layout.titleSize, lineHeight: layout.titleSize + 4 },
-                  ]}
-                  color="primarySoft"
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                  minimumFontScale={0.7}
-                  maxFontSizeMultiplier={MAX_FONT_SCALE}
-                >
-                  {t.titleActive2}
-                </Text>
-              ) : null}
-            </View>
-          </View>
-        </View>
-
-        {!isPlus && daysLeft.length > 0 ? (
-          <>
-            <WeekLeft days={daysLeft} />
-            <Text variant="caption" color="text" align="center">
-              {tt.also}
-            </Text>
-          </>
-        ) : (
-          <Comparison layout={layout} energyFirst={energyFirst} />
-        )}
-
-        {noticeText ? (
-          <View
-            style={[styles.notice, noticeIsGood && styles.noticeGood]}
-            accessibilityLiveRegion="polite"
-          >
-            {noticeIsGood ? (
-              <Check color={colors.success} size={18} />
-            ) : (
-              <Info color={colors.info} size={18} />
-            )}
-            <Text variant="caption" color="textStrong" style={styles.flex}>
-              {noticeText}
-            </Text>
-          </View>
+          </Pop>
+        </>
+      )}
+    </View>
+  );
+  const legal = (
+    <View>
+      <T
+        size={12}
+        line={sizes.fineLine}
+        weight="400"
+        tone={C.muted}
+        align="center"
+        style={{ marginTop: scrolls ? 0 : sizes.fine, minHeight: sizes.fineLine }}
+      >
+        {failed ? '' : Platform.OS === 'android' ? ts.renewsGoogle : ts.renewsApple}
+      </T>
+      <View style={[styles.links, { minHeight: sizes.links }]}>
+        {storeSupported() || quiet ? (
+          <TextLink
+            label={busy === 'restore' ? t.restoring : ts.links.restore}
+            disabled={busy !== null}
+            onPress={runRestore}
+          />
         ) : null}
+        <LegalLinks />
+        {removeAds && !adFree ? (
+          <TextLink
+            label={ts.noAds(removeAds.priceString)}
+            hint={t.removeAdsA11y(removeAds.priceString)}
+            disabled={busy !== null}
+            onPress={() => runPurchase(removeAds, 'ad_free')}
+          />
+        ) : null}
+      </View>
+    </View>
+  );
 
-        {isPlus ? (
-          <BrandCard contentStyle={styles.subscription}>
-            <Text variant="bodyStrong" color="textStrong">
-              {t.yourSubscription}
-            </Text>
-            <Text color="text">
-              {energy.plusExpiresAt
-                ? detail?.willRenew === false
-                  ? t.cancelledUntil(new Date(energy.plusExpiresAt).toLocaleDateString(locale))
-                  : detail?.willRenew === true
-                    ? t.renewsOn(new Date(energy.plusExpiresAt).toLocaleDateString(locale))
-                    : t.activeUntil(new Date(energy.plusExpiresAt).toLocaleDateString(locale))
-                : t.active}
-            </Text>
-            {detail?.billingIssue ? (
-              <View style={styles.row}>
-                <AlertTriangle color={colors.streak} size={18} />
-                <Text variant="caption" color="textStrong" style={styles.flex}>
-                  {t.billingIssue}
-                </Text>
-              </View>
-            ) : null}
-            {detail && (detail.source === 'app_store' || detail.source === 'play_store') ? (
-              <Button
-                label={busy === 'manage' ? tr.checking : t.manageButton}
-                variant="secondary"
-                disabled={busy !== null}
-                onPress={runManage}
-              />
-            ) : (
-              <Text variant="caption" color="text">
-                {detail?.source === 'referral' ? t.referralSource : t.manage}
-              </Text>
-            )}
-            {energy.isStale ? <Text variant="caption">{t.stale}</Text> : null}
-          </BrandCard>
-        ) : (
-          <>
-            {expired ? (
-              <View style={styles.notice}>
-                <Info color={colors.info} size={18} />
-                <Text variant="caption" color="textStrong" style={styles.flex}>
-                  {t.expired(new Date(detail!.expiresAt!).toLocaleDateString(locale))}
-                </Text>
-              </View>
-            ) : null}
-
-            {offerState === null ? (
-              <LoadingState label={t.loadingPrices} />
-            ) : offerState.status === 'error' ? (
-              <View style={styles.notice}>
-                <Info color={colors.info} size={18} />
-                <Text variant="caption" color="textStrong" style={styles.flex}>
-                  {offerState.reason === 'network' ? t.storeError : t.storeNotReady}
-                </Text>
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => void offer.refetch()}
-                  hitSlop={8}
-                >
-                  <Text variant="caption" color="primarySoft" style={styles.underline}>
-                    {t.retry}
-                  </Text>
-                </Pressable>
-              </View>
-            ) : offerState.status === 'unavailable' ? (
-              <View style={styles.notice}>
-                <Info color={colors.info} size={18} />
-                <Text variant="caption" color="textStrong" style={styles.flex}>
-                  {t.storeUnavailable}
-                </Text>
-              </View>
-            ) : (
-              <>
-                <View style={styles.plans}>
-                  {monthly ? (
-                    <PlanCard
-                      priceSize={layout.priceSize}
-                      selected={selectedId === 'monthly'}
-                      title={t.monthly}
-                      price={t.perMonth(monthly.priceString)}
-                      details={trialDetails(monthly) ?? [t.billedMonthly]}
-                      onPress={() => setPlan('monthly')}
-                    />
-                  ) : null}
-                  {annual ? (
-                    <PlanCard
-                      priceSize={layout.priceSize}
-                      selected={selectedId === 'annual'}
-                      title={t.annual}
-                      badge={savings ? t.saveBadge(savings.percent) : undefined}
-                      // Apple 3.1.2(c): lo que se cobra (el precio anual) va grande; el equivalente
-                      // por mes, chico y debajo.
-                      price={t.perYear(annual.priceString)}
-                      details={
-                        trialDetails(annual) ?? [
-                          annualPerMonth ? `≈ ${t.perMonth(annualPerMonth)}` : t.annualNote,
-                        ]
-                      }
-                      onPress={() => setPlan('annual')}
-                    />
-                  ) : null}
-                </View>
-
-                {timeline && selected ? (
-                  <Timeline
-                    steps={[
-                      [tt.today, tt.free],
-                      ...(timeline.remindIn
-                        ? [[tt.inDays(timeline.remindIn), tt.remind] as const]
-                        : []),
-                      [tt.inDays(timeline.days), planPrice(selected)],
-                    ]}
-                  />
-                ) : null}
-
-                {selected ? (
-                  <GoldButton
-                    label={
-                      busy === 'purchase' ? t.purchasing : timeline ? tt.cta(timeline.days) : t.cta
-                    }
-                    sublabel={timeline ? tt.ctaSub(planPrice(selected)) : t.ctaSub}
-                    disabled={busy !== null}
-                    onPress={() => runPurchase(selected, 'plus')}
-                  />
-                ) : null}
-              </>
-            )}
-
-            <View style={styles.links}>
-              {removeAds && !adFree ? (
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t.removeAdsA11y(removeAds.priceString)}
-                  onPress={() => runPurchase(removeAds, 'ad_free')}
-                  disabled={busy !== null}
-                  hitSlop={8}
-                  style={({ pressed }) => pressed && styles.pressed}
-                >
-                  <Text variant="caption" color="text" style={styles.underline}>
-                    {t.removeAdsShort(removeAds.priceString)}
-                  </Text>
-                </Pressable>
-              ) : null}
-              {storeSupported() ? (
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={runRestore}
-                  disabled={busy !== null}
-                  hitSlop={8}
-                  style={({ pressed }) => pressed && styles.pressed}
-                >
-                  <Text variant="caption" color="text" style={styles.underline}>
-                    {busy === 'restore' ? t.restoring : t.restore}
-                  </Text>
-                </Pressable>
-              ) : null}
+  const waiting = !preview && energy.isPending && !energy.isPaused;
+  const broken = !preview && !waiting && (energy.isError || !energy.view);
+  const body = waiting ? (
+    <View style={styles.center}>
+      <ActivityIndicator color={C.gold} />
+    </View>
+  ) : broken ? (
+    <View style={styles.center}>
+      <T size={15} line={20} weight="600" align="center">
+        {energy.isPaused ? t.storeError : t.loadError}
+      </T>
+      <OutlineButton label={t.retry} onPress={() => void energy.refetch()} />
+    </View>
+  ) : isPlus ? (
+    <>
+      <View>
+        {floating}
+        <View style={styles.subscription}>
+          <T size={17} line={22} weight="800">
+            {t.yourSubscription}
+          </T>
+          <T size={15} line={20} weight="400" tone={C.text}>
+            {energy.plusExpiresAt
+              ? detail?.willRenew === false
+                ? t.cancelledUntil(day(energy.plusExpiresAt))
+                : detail?.willRenew === true
+                  ? t.renewsOn(day(energy.plusExpiresAt))
+                  : t.activeUntil(day(energy.plusExpiresAt))
+              : t.active}
+          </T>
+          {detail?.billingIssue ? (
+            <View style={styles.issue}>
+              <AlertTriangle color={C.gold} size={18} />
+              <T size={14} line={19} weight="600" style={styles.fill}>
+                {t.billingIssue}
+              </T>
             </View>
-            <Text style={styles.fine} color="textMuted" align="center">
-              {`${tt.renews} ${Platform.OS === 'ios' ? tt.cancelIos : tt.cancelAndroid}`}
-            </Text>
-            <Text style={styles.fine} color="textMuted" align="center">
-              {t.fairPlay}
-            </Text>
-          </>
-        )}
+          ) : null}
+          {detail && (detail.source === 'app_store' || detail.source === 'play_store') ? (
+            <OutlineButton
+              label={busy === 'manage' ? tr.checking : t.manageButton}
+              disabled={busy !== null}
+              onPress={runManage}
+            />
+          ) : (
+            <T size={14} line={19} weight="400" tone={C.text}>
+              {detail?.source === 'referral' ? t.referralSource : t.manage}
+            </T>
+          )}
+          {energy.isStale ? (
+            <T size={13} line={18} weight="400" tone={C.muted}>
+              {t.stale}
+            </T>
+          ) : null}
+        </View>
+      </View>
+      {table}
+      <View style={styles.links}>
         <LegalLinks />
       </View>
+    </>
+  ) : (
+    <>
+      <HeroCard hero={hero} stage={stage} fit={fit} still={still} onSkip={finish} />
+      {table}
+      {scrolls ? null : (
+        <View>
+          {buy}
+          {legal}
+        </View>
+      )}
+      {scrolls ? legal : null}
+    </>
+  );
+  const pinned = scrolls && !waiting && !broken && !isPlus;
+
+  return (
+    <View style={styles.root} onLayout={(e) => setMeasured(e.nativeEvent.layout.height)}>
+      <StatusBar style="light" />
+      <Glow top={insets.top} />
+      <ScrollView
+        style={{ marginTop: pinned ? insets.top : 0 }}
+        contentInsetAdjustmentBehavior="never"
+        alwaysBounceVertical={false}
+        showsVerticalScrollIndicator={scrolls}
+        onLayout={(e) => {
+          viewport.current = e.nativeEvent.layout.height;
+        }}
+        onContentSizeChange={(_, height) => {
+          if (viewport.current > 0) setContentFits(height <= viewport.current + 1);
+        }}
+        contentContainerStyle={[
+          styles.page,
+          {
+            gap: sizes.gap,
+            // Sin deslizar, el aire de arriba va adentro: las orejas del zorro no se recortan.
+            paddingTop: sizes.top + (pinned ? 0 : insets.top),
+            paddingBottom: sizes.bottom + (pinned ? 0 : insets.bottom),
+          },
+          isPlus && styles.fromTop,
+        ]}
+        testID="plus-scroll"
+      >
+        {header}
+        {body}
+      </ScrollView>
+      {pinned ? (
+        <View
+          style={[
+            styles.footer,
+            { paddingTop: 16 * grow, paddingBottom: insets.bottom + sizes.bottom },
+          ]}
+        >
+          {buy}
+        </View>
+      ) : null}
       <RetentionOfferSheet
         offer={retention}
         busy={busy === 'retention'}
@@ -636,537 +721,221 @@ export default function PlusScreen() {
       {celebrate ? (
         <PlusWelcomeCelebration
           onClose={() => {
-            setCelebrate(false);
-            if (router.canGoBack()) router.back();
+            const started = celebrate === 'trial';
+            setCelebrate(null);
+            if (started) void trialAsk.offer(quiet);
+            else if (router.canGoBack()) router.back();
           }}
         />
       ) : null}
-    </Screen>
+      <TrialNoticeView
+        visible={trialAsk.visible}
+        onAccept={trialAsk.accept}
+        onLater={trialAsk.later}
+      />
+    </View>
+  );
+}
+
+const missedOf = (param: string | undefined): number | null => {
+  const n = Number(param);
+  return Number.isInteger(n) && n > 0 && n < 1000 ? n : null;
+};
+
+/** Lo que contestó la tienda; null: los precios están llegando (también al reintentar). */
+function readOffer(offer: {
+  data?: OfferState;
+  isError: boolean;
+  isPaused: boolean;
+  isFetching: boolean;
+}): OfferState | null {
+  if (!storeSupported()) return { status: 'unavailable' };
+  const { data } = offer;
+  if (data?.status === 'available')
+    return data.offer.monthly || data.offer.annual ? data : { status: 'error', reason: 'store' };
+  if (offer.isFetching) return null;
+  if (data) return data;
+  if (offer.isPaused) return { status: 'error', reason: 'network' };
+  return offer.isError ? { status: 'error', reason: 'store' } : null;
+}
+
+/** El zorro asomado a la tarjeta: con su corona, con la copa o apoyado en el borde. */
+function Fox({ hero, fit }: { hero: Hero['id'] | null; fit: Fit }) {
+  if (!hero) return null;
+  const pose =
+    hero === 'match' ? 'ranked' : hero === 'energy' || hero === 'plain' ? 'plus' : 'lean';
+  const { height, bottom } = fit.sizes.fox[pose];
+  return (
+    <View
+      style={[styles.fox, { bottom }]}
+      pointerEvents="none"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      testID={`fox-${pose}`}
+    >
+      {pose === 'plus' ? (
+        <AppImage
+          source={plusFox}
+          style={{ height, width: height * FOX_ASPECT }}
+          resizeMode="contain"
+          fadeDuration={0}
+          accessible={false}
+        />
+      ) : (
+        <Mascot pose={pose} height={height} />
+      )}
+    </View>
+  );
+}
+
+/** El resplandor violeta detrás del zorro. */
+function Glow({ top }: { top: number }) {
+  const { width, height } = useWindowDimensions();
+  const x = width * 0.82;
+  const y = top + 70;
+  return (
+    <View style={StyleSheet.absoluteFill} pointerEvents="none">
+      <Svg width={width} height={height}>
+        <Defs>
+          <RadialGradient
+            id="plus-glow"
+            gradientUnits="userSpaceOnUse"
+            cx={x}
+            cy={y}
+            r={Math.hypot(x, height - y)}
+          >
+            <Stop offset="0" stopColor="#7C3AED" stopOpacity={0.6} />
+            <Stop offset="0.3" stopColor="#3F2391" stopOpacity={0.4} />
+            <Stop offset="0.58" stopColor={C.bg} stopOpacity={0} />
+          </RadialGradient>
+        </Defs>
+        <Rect width={width} height={height} fill="url(#plus-glow)" />
+      </Svg>
+    </View>
+  );
+}
+
+function OutlineButton(props: { label: string; disabled?: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: props.disabled ?? false }}
+      disabled={props.disabled}
+      onPress={props.onPress}
+      style={({ pressed }) => [styles.outline, (pressed || props.disabled) && styles.pressed]}
+    >
+      <T size={15} line={20} weight="800" align="center">
+        {props.label}
+      </T>
+    </Pressable>
+  );
+}
+
+function TextLink(props: {
+  label: string;
+  hint?: string;
+  role?: 'button' | 'link';
+  disabled?: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole={props.role ?? 'button'}
+      accessibilityLabel={props.hint ?? props.label}
+      disabled={props.disabled}
+      onPress={props.onPress}
+      hitSlop={{ top: 10, bottom: 12, left: 5, right: 5 }}
+      style={({ pressed }) => pressed && styles.pressed}
+    >
+      <T size={12} line={22} weight="600" tone={C.text} style={styles.underline}>
+        {props.label}
+      </T>
+    </Pressable>
   );
 }
 
 /** Términos de uso y política de privacidad, exigidos por las tiendas junto a la compra. */
 function LegalLinks() {
-  const styles = useStyles();
-  const t = useStrings(plusStrings);
-  const links = [
-    // Nuestros términos (incluyen el EULA estándar de Apple para iPhone); sin sitio, el EULA de Apple.
-    env?.termsUrl
-      ? { label: t.terms, url: env.termsUrl }
-      : Platform.OS === 'ios'
-        ? { label: t.terms, url: APPLE_STANDARD_EULA }
-        : null,
-    env?.privacyPolicyUrl ? { label: t.privacy, url: env.privacyPolicyUrl } : null,
-  ].filter((l): l is { label: string; url: string } => l !== null);
-  if (links.length === 0) return null;
+  const { links } = useStrings(plusScreenStrings);
+  // Nuestros términos (incluyen el EULA estándar de Apple para iPhone); sin sitio, el EULA de Apple.
+  const terms = env?.termsUrl ?? (Platform.OS === 'ios' ? APPLE_STANDARD_EULA : undefined);
+  const privacy = env?.privacyPolicyUrl;
   return (
-    <View style={styles.links}>
-      {links.map((l) => (
-        <Pressable
-          key={l.url}
-          accessibilityRole="link"
-          onPress={() => void Linking.openURL(l.url)}
-          hitSlop={8}
-        >
-          <Text style={[styles.fine, styles.underline]} color="textMuted">
-            {l.label}
-          </Text>
-        </Pressable>
-      ))}
-    </View>
-  );
-}
-
-function CloseButton() {
-  const styles = useStyles();
-  const t = useStrings(plusStrings);
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={t.close}
-      hitSlop={10}
-      onPress={() => router.back()}
-      style={({ pressed }) => [styles.close, pressed && styles.pressed]}
-    >
-      <X color={colors.textStrong} size={20} />
-    </Pressable>
-  );
-}
-
-function Comparison({ layout, energyFirst }: { layout: PlusLayout; energyFirst: boolean }) {
-  const styles = useStyles();
-  const rowH = { height: layout.rowH };
-  const headH = { height: layout.headH - 1 };
-  const t = useStrings(plusStrings);
-  const tt = useStrings(plusTrialStrings);
-  const freeCell = {
-    trial: t.trialCell(FREE_LIMITS.coachTrialSessions),
-    daily: tt.analysisFree,
-  };
-  const name = (key: FeatureKey) => (key === 'analysis' ? tt.analysis : t.features[key]);
-  const features = energyFirst
-    ? [...FEATURES].sort((a, b) => Number(b.key === 'energy') - Number(a.key === 'energy'))
-    : FEATURES;
-  return (
-    <View style={styles.table}>
-      <View style={styles.flex}>
-        <View style={{ height: layout.headH }} />
-        <View style={styles.featureCard}>
-          {features.map((f, i) => {
-            return (
-              <View
-                key={f.key}
-                style={[styles.featureRow, rowH, i > 0 && styles.rowLine]}
-                accessible
-                accessibilityLabel={t.rowA11y(name(f.key), f.free ? freeCell[f.free] : false, true)}
-              >
-                <Text style={styles.featureEmoji}>{f.emoji}</Text>
-                <Text
-                  color="textStrong"
-                  style={[styles.featureText, f.star && styles.featureStar]}
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                  minimumFontScale={0.75}
-                  maxFontSizeMultiplier={MAX_FONT_SCALE}
-                >
-                  {name(f.key)}
-                </Text>
-              </View>
-            );
-          })}
-        </View>
-      </View>
-
-      <View
-        style={[styles.freeCol, { width: layout.freeW }]}
-        importantForAccessibility="no-hide-descendants"
-      >
-        <View style={[styles.colHead, headH]}>
-          <Text color="text" style={styles.colTitle}>
-            {t.free}
-          </Text>
-        </View>
-        {features.map((f, i) => (
-          <View key={f.key} style={[styles.cell, rowH, i > 0 && styles.rowLine]}>
-            {f.free ? (
-              <Text
-                color="text"
-                style={styles.trialCell}
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                maxFontSizeMultiplier={MAX_FONT_SCALE}
-              >
-                {freeCell[f.free]}
-              </Text>
-            ) : (
-              <Mark ok={false} />
-            )}
-          </View>
-        ))}
-      </View>
-
-      {/* View con ancho fijo (entra en el cálculo de la fila) y el degradado como fondo absoluto. */}
-      <View
-        style={[styles.plusCol, { width: layout.plusW }]}
-        importantForAccessibility="no-hide-descendants"
-      >
-        <LinearGradient
-          colors={['#6D36E0', '#4320A6', '#2A1566']}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 0, y: 1 }}
-          style={styles.plusColFill}
-        />
-        <View style={[styles.colHead, headH]}>
-          <Crown color={colors.gold} fill={colors.gold} size={18} />
-          <Text color="textStrong" style={[styles.colTitle, styles.plusTitle]}>
-            {t.plus}
-          </Text>
-        </View>
-        {features.map((f, i) => (
-          <View key={f.key} style={[styles.cell, rowH, i > 0 && styles.rowLinePlus]}>
-            {f.plus ? <Text style={styles.infinity}>{f.plus}</Text> : <Mark ok plus />}
-          </View>
-        ))}
-      </View>
-    </View>
-  );
-}
-
-/** Los días que le faltan de su semana, con sus temas. */
-function WeekLeft({ days }: { days: CoachDay[] }) {
-  const styles = useStyles();
-  const t = usePlanCopy();
-  return (
-    <View style={styles.week}>
-      {days.map((d) => (
-        <View key={d.day} style={styles.weekRow} accessible>
-          <View style={styles.weekDot}>
-            <Text style={styles.weekDay} color="gold" maxFontSizeMultiplier={MAX_FONT_SCALE}>
-              {d.day}
-            </Text>
-          </View>
-          <Text color="textStrong" style={styles.weekTitle} numberOfLines={2}>
-            {dayTitle(t, d)}
-          </Text>
-        </View>
-      ))}
-    </View>
-  );
-}
-
-/** Hoy gratis → te avisamos → el cobro. */
-function Timeline({ steps }: { steps: (readonly [string, string])[] }) {
-  const styles = useStyles();
-  return (
-    <View style={styles.timeline}>
-      <View style={styles.timelineBar} />
-      {steps.map(([when, what], i) => (
-        <View key={when} style={styles.timelineStep} accessible>
-          <View style={[styles.timelineDot, i === 0 && styles.timelineDotOn]} />
-          <Text variant="caption" color="textStrong" align="center" style={styles.timelineWhen}>
-            {when}
-          </Text>
-          <Text variant="caption" color="text" align="center">
-            {what}
-          </Text>
-        </View>
-      ))}
-    </View>
-  );
-}
-
-function Mark({ ok, plus = false }: { ok: boolean; plus?: boolean }) {
-  return ok ? (
-    <Check color={plus ? colors.gold : colors.success} size={22} strokeWidth={3.5} />
-  ) : (
-    <X color={colors.textMuted} size={18} strokeWidth={2.5} />
-  );
-}
-
-function PlanCard(props: {
-  priceSize: number;
-  selected: boolean;
-  title: string;
-  price: string;
-  details: string[];
-  badge?: string;
-  onPress: () => void;
-}) {
-  const styles = useStyles();
-  const t = useStrings(plusStrings);
-  const body: ReactNode = (
     <>
-      <View style={styles.planTitleRow}>
-        <Text color="textStrong" style={styles.planTitle}>
-          {props.title}
-        </Text>
-        <View style={[styles.radio, props.selected && styles.radioOn]}>
-          {props.selected ? <Check color={INK} size={14} strokeWidth={4} /> : null}
-        </View>
-      </View>
-      <Text
-        color="textStrong"
-        style={[styles.planPrice, { fontSize: props.priceSize, lineHeight: props.priceSize + 5 }]}
-        numberOfLines={1}
-        adjustsFontSizeToFit
-        minimumFontScale={0.7}
-        maxFontSizeMultiplier={MAX_FONT_SCALE}
-      >
-        {props.price}
-      </Text>
-      {props.details.map((line) => (
-        <Text
-          key={line}
-          color={props.selected ? 'textStrong' : 'text'}
-          style={styles.planDetail}
-          numberOfLines={2}
-        >
-          {line}
-        </Text>
-      ))}
+      {terms ? (
+        <TextLink role="link" label={links.terms} onPress={() => void Linking.openURL(terms)} />
+      ) : null}
+      {privacy ? (
+        <TextLink role="link" label={links.privacy} onPress={() => void Linking.openURL(privacy)} />
+      ) : null}
     </>
   );
-  return (
-    <Pressable
-      accessibilityRole="radio"
-      accessibilityState={{ selected: props.selected }}
-      accessibilityLabel={t.planA11y(
-        props.title,
-        [props.price, ...props.details].join(', '),
-        props.selected,
-      )}
-      onPress={props.onPress}
-      style={({ pressed }) => [
-        styles.planShell,
-        props.selected && styles.planGlow,
-        pressed && styles.pressed,
-      ]}
-    >
-      {props.selected ? (
-        <LinearGradient
-          colors={['#8B5CF6', '#6D28D9']}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={[styles.plan, styles.planOn]}
-        >
-          {body}
-        </LinearGradient>
-      ) : (
-        <View style={styles.plan}>{body}</View>
-      )}
-      {props.badge ? (
-        <View style={styles.badge}>
-          <Text style={styles.badgeText}>{props.badge}</Text>
-        </View>
-      ) : null}
-    </Pressable>
-  );
 }
 
-const useStyles = themedStyles(() =>
-  StyleSheet.create({
-    page: {
-      gap: spacing.md,
-      marginHorizontal: -spacing.sm,
-      marginTop: 0,
-      width: '100%',
-      maxWidth: MAX_WIDTH,
-      alignSelf: 'center',
-    },
-    flex: { flex: 1 },
-    row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    pressed: { opacity: 0.85 },
-    disabled: { opacity: 0.6 },
-    underline: { textDecorationLine: 'underline' },
-    topBar: { flexDirection: 'row', alignItems: 'center' },
-    close: {
-      width: 36,
-      height: 36,
-      borderRadius: 18,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: 'rgba(139,92,246,0.22)',
-    },
-    closeSpacer: { width: 36 },
-    brandPillWrap: { flex: 1, alignItems: 'center' },
-    brandPill: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.xxs,
-      paddingHorizontal: spacing.md,
-      paddingVertical: 4,
-      borderRadius: radii.pill,
-      backgroundColor: colors.gold,
-    },
-    brandPillText: { color: INK, fontWeight: '900', fontSize: 14, letterSpacing: 0.4 },
-    hero: { alignItems: 'center', marginTop: -spacing.xs },
-    spark: { position: 'absolute', fontSize: 22, zIndex: 2 },
-    sparkLeft: { left: -26, top: 6 },
-    sparkRight: { right: -24, top: 28 },
-    foxGlow: {
-      width: 108,
-      height: 108,
-      borderRadius: 54,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: 'rgba(168,85,247,0.26)',
-      borderWidth: 2,
-      borderColor: 'rgba(255, 213, 74, 0.55)',
-      shadowColor: '#FFD54A',
-      shadowOpacity: 0.55,
-      shadowRadius: 22,
-      shadowOffset: { width: 0, height: 0 },
-    },
-    // Ancho y alto explícitos: con sólo aspectRatio, iOS dibujaba la imagen a su tamaño original.
-    // El título se monta sobre la base del zorro, como en el diseño de referencia.
-    heroText: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: spacing.xs,
-      marginTop: -26,
-      zIndex: 1,
-    },
-    titleBox: { alignItems: 'center', flexShrink: 1 },
-    title: {
-      fontSize: 25,
-      lineHeight: 29,
-      fontWeight: '900',
-      fontStyle: 'italic',
-      letterSpacing: -0.4,
-      textAlign: 'center',
-    },
-    week: {
-      gap: spacing.sm,
-      padding: spacing.md,
-      borderRadius: radii.lg,
-      backgroundColor: 'rgba(139,92,246,0.10)',
-      borderWidth: 1,
-      borderColor: colors.brandBorder,
-    },
-    weekRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-    weekDot: {
-      width: 26,
-      height: 26,
-      borderRadius: 13,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderWidth: 1.5,
-      borderColor: colors.gold,
-    },
-    weekDay: { fontSize: 13, lineHeight: 16, fontWeight: '900' },
-    weekTitle: { flex: 1, fontSize: 15, lineHeight: 19, fontWeight: '700' },
-    timeline: { flexDirection: 'row', marginTop: spacing.xs },
-    timelineBar: {
-      position: 'absolute',
-      top: 5,
-      left: '16%',
-      right: '16%',
-      height: 2,
-      backgroundColor: colors.brandBorder,
-    },
-    timelineStep: { flex: 1, alignItems: 'center', gap: 2 },
-    timelineDot: {
-      width: 12,
-      height: 12,
-      borderRadius: 6,
-      backgroundColor: colors.surfaceRaised,
-      borderWidth: 2,
-      borderColor: colors.gold,
-    },
-    timelineDotOn: { backgroundColor: colors.gold },
-    timelineWhen: { fontWeight: '800' },
-    table: { flexDirection: 'row', alignItems: 'flex-start' },
-    featureCard: {
-      borderTopLeftRadius: radii.lg,
-      borderBottomLeftRadius: radii.lg,
-      backgroundColor: 'rgba(139,92,246,0.10)',
-      borderWidth: 1,
-      borderRightWidth: 0,
-      borderColor: colors.brandBorder,
-      overflow: 'hidden',
-    },
-    featureRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.sm,
-      paddingLeft: spacing.sm,
-      paddingRight: spacing.xxs,
-    },
-    featureText: { flex: 1, fontSize: 14, lineHeight: 17, fontWeight: '700' },
-    featureStar: { color: colors.gold, fontWeight: '900' },
-    featureEmoji: { fontSize: 17, lineHeight: 21, width: 22, textAlign: 'center' },
-    rowLine: { borderTopWidth: 1, borderTopColor: colors.brandBorder },
-    rowLinePlus: { borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.10)' },
-    freeCol: {
-      width: 62,
-      flexShrink: 0,
-      borderTopLeftRadius: radii.md,
-      borderTopRightRadius: radii.md,
-      backgroundColor: colors.surface,
-      borderWidth: 1,
-      borderColor: colors.brandBorder,
-    },
-    colHead: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 3,
-    },
-    colTitle: { fontSize: 14, fontWeight: '800', fontStyle: 'italic' },
-    plusTitle: { fontSize: 17 },
-    cell: { alignItems: 'center', justifyContent: 'center' },
-    trialCell: { fontWeight: '800', fontSize: 12 },
-    infinity: { color: colors.gold, fontSize: 24, lineHeight: 26, fontWeight: '900' },
-    plusColFill: {
-      position: 'absolute',
-      top: 0,
-      right: 0,
-      bottom: 0,
-      left: 0,
-      borderRadius: radii.lg - 2,
-    },
-    plusCol: {
-      width: 78,
-      flexShrink: 0,
-      overflow: 'visible',
-      backgroundColor: '#4320A6',
-      marginTop: -6,
-      paddingTop: 6,
-      paddingBottom: 3,
-      marginBottom: -3,
-      borderRadius: radii.lg,
-      borderWidth: 2,
-      borderColor: colors.gold,
-      shadowColor: '#C084FC',
-      shadowOpacity: 0.9,
-      shadowRadius: 16,
-      shadowOffset: { width: 0, height: 0 },
-      elevation: 12,
-    },
-    plans: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
-    planShell: { flex: 1, borderRadius: radii.lg },
-    planGlow: {
-      shadowColor: '#A855F7',
-      shadowOpacity: 0.8,
-      shadowRadius: 14,
-      shadowOffset: { width: 0, height: 0 },
-      elevation: 10,
-    },
-    plan: {
-      gap: 2,
-      paddingHorizontal: spacing.md,
-      paddingTop: spacing.md,
-      paddingBottom: spacing.sm,
-      borderRadius: radii.lg,
-      backgroundColor: colors.surface,
-      borderWidth: 1,
-      borderColor: colors.brandBorder,
-    },
-    planOn: { borderWidth: 2, borderColor: '#E9D5FF' },
-    planTitleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    planTitle: { fontSize: 15, fontWeight: '800' },
-    planPrice: { fontSize: 21, lineHeight: 26, fontWeight: '900' },
-    planDetail: { fontSize: 12, lineHeight: 15 },
-    radio: {
-      width: 20,
-      height: 20,
-      borderRadius: 10,
-      borderWidth: 2,
-      borderColor: colors.textMuted,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    radioOn: { borderColor: colors.gold, backgroundColor: colors.gold },
-    badge: {
-      position: 'absolute',
-      top: -11,
-      left: spacing.sm,
-      paddingHorizontal: spacing.sm,
-      paddingVertical: 2,
-      borderRadius: radii.pill,
-      backgroundColor: colors.gold,
-    },
-    badgeText: { color: INK, fontWeight: '900', fontSize: 11, letterSpacing: 0.3 },
-    notice: {
-      flexDirection: 'row',
-      alignItems: 'flex-start',
-      gap: spacing.sm,
-      padding: spacing.sm,
-      borderRadius: radii.lg,
-      backgroundColor: colors.surface,
-      borderWidth: 1,
-      borderColor: colors.brandBorder,
-    },
-    noticeGood: { borderColor: colors.success },
-    links: {
-      flexDirection: 'row',
-      justifyContent: 'center',
-      flexWrap: 'wrap',
-      columnGap: spacing.lg,
-      rowGap: spacing.xxs,
-    },
-    fine: { fontSize: 11, lineHeight: 14 },
-    subscription: { gap: spacing.sm },
-  }),
-);
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: C.bg },
+  page: {
+    flexGrow: 1,
+    justifyContent: 'space-between',
+    width: '100%',
+    maxWidth: MAX_WIDTH,
+    alignSelf: 'center',
+    paddingHorizontal: SIDE,
+  },
+  fromTop: { justifyContent: 'flex-start' },
+  footer: {
+    width: '100%',
+    maxWidth: MAX_WIDTH,
+    alignSelf: 'center',
+    paddingHorizontal: SIDE,
+    borderTopWidth: 1,
+    borderTopColor: C.line,
+    backgroundColor: C.bg,
+  },
+  fill: { flex: 1 },
+  hidden: { opacity: 0 },
+  pressed: { opacity: 0.7 },
+  underline: { textDecorationLine: 'underline' },
+  center: { flex: 1, minHeight: 260, alignItems: 'center', justifyContent: 'center', gap: 16 },
+  // El zorro se apoya en la tarjeta: va por encima.
+  top: { zIndex: 2 },
+  bar: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  close: { width: 44, marginLeft: -6, alignItems: 'center', justifyContent: 'center' },
+  closeDot: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255,255,255,0.14)',
+  },
+  pill: { borderRadius: 99, paddingVertical: 5, paddingHorizontal: 12 },
+  pillText: { letterSpacing: 0.6 },
+  title: { letterSpacing: -0.7, paddingRight: 86 },
+  fox: { position: 'absolute', right: -2 },
+  failed: { alignItems: 'center', justifyContent: 'center', gap: 12, paddingHorizontal: 12 },
+  outline: {
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 20,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: C.gold,
+  },
+  links: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'center',
+    columnGap: 12,
+  },
+  subscription: {
+    gap: 10,
+    padding: 16,
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: C.gold,
+    backgroundColor: '#2A1669',
+  },
+  issue: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+});

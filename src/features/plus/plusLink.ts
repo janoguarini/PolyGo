@@ -27,16 +27,23 @@ export const PLUS_SOURCES = [
 ] as const;
 export type PlusSource = (typeof PLUS_SOURCES)[number];
 
-/** Viene del Coach: la pantalla habla de la semana que empezó. */
-export const fromCoach = (source: string) => source.startsWith('coach');
-
-/** `focus: 'energy'`: abre con la energía primera en la tabla. */
+/**
+ * Todas abren la misma pantalla con el anual elegido; de `source` salen lo que muestra arriba y la primera
+ * fila de la tabla (screen/hero.ts). Con `focus: 'energy'` llega quien viene de «sin energía».
+ */
 export function plusHref(source: PlusSource, focus?: 'energy') {
   return {
     pathname: '/plus',
     params: focus ? { source, focus } : { source },
   } as const satisfies Href;
 }
+
+/** Desde el análisis de una partida: cuántos falló ahí. */
+export const plusAfterMatch = (missed: number) =>
+  ({
+    pathname: '/plus',
+    params: { source: 'ranked_analysis' satisfies PlusSource, missed: String(missed) },
+  }) as const satisfies Href;
 
 export function plusSource(param: string | string[] | undefined): PlusSource | 'other' {
   return PLUS_SOURCES.find((s) => s === param) ?? 'other';
