@@ -16,6 +16,7 @@ import { TargetText, useSessionLanguage } from '../readings';
 import { speakDialogue } from '../speech';
 import { stimulusImageSource } from '../stimulusImages';
 import { stimulusStrings } from '../strings';
+import { useFit } from './fit';
 
 /**
  * Último estímulo de audio que sonó solo. Las preguntas de un mismo audio comparten el estímulo: suena
@@ -69,9 +70,13 @@ export function ContextStimulus({
 
 function ReadingCard({ stimulus, answered }: { stimulus: ReadingStimulus; answered: boolean }) {
   const styles = useStyles();
+  const tight = useFit() > 0;
   const t = useStrings(stimulusStrings);
   return (
-    <View style={styles.card} accessibilityLabel={t.toRead(t.documents[stimulus.document])}>
+    <View
+      style={[styles.card, tight && styles.cardTight]}
+      accessibilityLabel={t.toRead(t.documents[stimulus.document])}
+    >
       <Text variant="overline" color="info">
         {t.documents[stimulus.document]}
       </Text>
@@ -115,6 +120,7 @@ function ListeningCard({
   const styles = useStyles();
   const t = useStrings(stimulusStrings);
   const { language } = useSessionLanguage();
+  const tight = useFit() > 0;
   const [audio, setAudio] = useState<AudioState>({ status: 'idle', heard: false });
   /** Lo que de verdad tiene el dispositivo (se sabe al empezar a reproducir). */
   const [voices, setVoices] = useState<{ available: boolean; distinct: boolean } | null>(null);
@@ -163,7 +169,7 @@ function ListeningCard({
   const names = stimulus.speakers.map((s) => s.name);
 
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, tight && styles.cardTight]}>
       <Text variant="overline" color="info">
         {stimulus.speakers.length > 1 ? t.conversation : t.voiceMessage}
       </Text>
@@ -179,7 +185,11 @@ function ListeningCard({
           accessibilityLabel={playing ? t.stopAudio : t.playAudio}
           onPress={() => (playing ? stop() : play(false))}
           hitSlop={8}
-          style={({ pressed }) => [styles.play, pressed && styles.pressed]}
+          style={({ pressed }) => [
+            styles.play,
+            tight && styles.playTight,
+            pressed && styles.pressed,
+          ]}
         >
           {playing ? (
             <Pause color={colors.info} size={36} />
@@ -247,9 +257,14 @@ function ChatDialogue({
 }) {
   const styles = useStyles();
   const t = useStrings(stimulusStrings);
+  // Achicado y con el texto tapado, el nombre va adentro de la burbuja: una línea por turno.
+  const inline = useFit() > 0 && !revealed;
   const sideOf = new Map(stimulus.speakers.map((s, i) => [s.name, i % 2]));
   return (
-    <View style={styles.chat} accessibilityLabel={revealed ? t.transcriptLabel : undefined}>
+    <View
+      style={[styles.chat, inline && styles.chatInline]}
+      accessibilityLabel={revealed ? t.transcriptLabel : undefined}
+    >
       {stimulus.lines.map((line, i) => {
         const side = sideOf.get(line.speaker) ?? 0;
         const right = side === 1;
@@ -259,10 +274,10 @@ function ChatDialogue({
         return (
           <View key={i} style={[styles.chatRow, right && styles.chatRowRight]}>
             <View style={styles.chatAvatar}>
-              {first ? <Avatar avatarId={SPEAKER_AVATARS[side]} size={40} /> : null}
+              {first ? <Avatar avatarId={SPEAKER_AVATARS[side]} size={inline ? 32 : 40} /> : null}
             </View>
             <View style={[styles.chatColumn, right && styles.chatColumnRight]}>
-              {first ? (
+              {first && !inline ? (
                 <Text variant="caption" color="textMuted">
                   {line.speaker}
                 </Text>
@@ -272,6 +287,7 @@ function ChatDialogue({
                   styles.chatBubble,
                   right ? styles.chatBubbleRight : styles.chatBubbleLeft,
                   active && styles.chatBubbleActive,
+                  inline && styles.chatBubbleInline,
                 ]}
               >
                 {revealed ? (
@@ -285,6 +301,7 @@ function ChatDialogue({
                     accessibilityElementsHidden
                     importantForAccessibility="no"
                   >
+                    {inline && first ? `${line.speaker}  ` : ''}
                     {active ? '🔊  • • •' : '• • •'}
                   </Text>
                 )}
@@ -362,6 +379,7 @@ const useStyles = themedStyles(() =>
       borderWidth: 1,
       borderColor: colors.border,
     },
+    cardTight: { gap: 6, padding: 14 },
     question: {
       gap: spacing.xs,
       paddingTop: spacing.sm,
@@ -369,6 +387,7 @@ const useStyles = themedStyles(() =>
       borderTopColor: colors.border,
     },
     chat: { gap: spacing.sm, paddingVertical: spacing.xs },
+    chatInline: { gap: spacing.xs, paddingVertical: 0 },
     chatRow: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
     chatRowRight: { flexDirection: 'row-reverse' },
     chatAvatar: { width: 40 },
@@ -380,6 +399,7 @@ const useStyles = themedStyles(() =>
       borderRadius: radii.lg,
       borderWidth: 1.5,
     },
+    chatBubbleInline: { paddingVertical: spacing.xs },
     chatBubbleLeft: {
       borderBottomLeftRadius: 4,
       backgroundColor: colors.surface,
@@ -403,6 +423,7 @@ const useStyles = themedStyles(() =>
       borderWidth: 1,
       borderColor: colors.borderStrong,
     },
+    playTight: { width: 56, height: 56 },
     slow: {
       width: MIN_TOUCH,
       height: MIN_TOUCH,

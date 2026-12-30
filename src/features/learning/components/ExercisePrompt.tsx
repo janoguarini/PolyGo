@@ -17,6 +17,7 @@ import { playerStrings, promptStrings, speakAnswerStrings } from '../strings';
 import { BlankSentence, type BlankFill } from './BlankSentence';
 import { ContextStimulus } from './ContextStimulus';
 import { ExerciseTag } from './ExerciseTag';
+import { useFit } from './fit';
 import { FoxBubble } from './FoxBubble';
 import { SpeakButton } from './SpeakButton';
 
@@ -65,6 +66,8 @@ export function ExercisePrompt({
   // Idioma de apoyo del curso: el de la frase a traducir (español salvo en el curso de español).
   const { language, supportCode } = useSessionLanguage();
   const p = exercise.payload;
+  const fit = useFit();
+  const tight = fit > 0 && styles.tightCard;
 
   // Si el ejercicio tiene algo para escuchar, suena una vez al aparecer (después, con el botón).
   const autoplay = noAudio
@@ -96,7 +99,7 @@ export function ExercisePrompt({
   const grows = GROWING_TYPES.has(p.type);
 
   return (
-    <View style={[styles.wrapper, grows && styles.grow]}>
+    <View style={[styles.wrapper, grows && styles.grow, fit > 0 && styles.tight]}>
       <View style={styles.headingBlock}>
         {tagAccessory ? (
           <View style={styles.tagRow}>
@@ -121,8 +124,12 @@ export function ExercisePrompt({
 
       {p.type === 'image_choice' ? (
         <View style={styles.stage}>
-          <View style={[styles.halo, styles.haloLarge]}>
-            <Text style={styles.emoji} accessibilityLabel={t.image}>
+          {/* Es la pregunta: se achica, pero nunca se saca. */}
+          <View style={[styles.halo, [styles.haloLarge, styles.haloMedium, styles.haloSmall][fit]]}>
+            <Text
+              style={[styles.emoji, [null, styles.emojiMedium, styles.wordEmojiSmall][fit]]}
+              accessibilityLabel={t.image}
+            >
               {p.emoji}
             </Text>
           </View>
@@ -131,10 +138,13 @@ export function ExercisePrompt({
 
       {p.type === 'translation_choice' ? (
         <View style={styles.stage}>
-          <View style={styles.wordCard}>
-            {picture ? (
-              <View style={styles.halo}>
-                <Text style={styles.wordEmoji} accessible={false}>
+          <View style={[styles.wordCard, tight]}>
+            {picture && fit < 2 ? (
+              <View style={[styles.halo, fit === 1 && styles.haloSmall]}>
+                <Text
+                  style={[styles.wordEmoji, fit === 1 && styles.wordEmojiSmall]}
+                  accessible={false}
+                >
                   {picture}
                 </Text>
               </View>
@@ -189,7 +199,7 @@ export function ExercisePrompt({
       ) : null}
 
       {p.type === 'translate_write' ? (
-        <View style={styles.sourceCard}>
+        <View style={[styles.sourceCard, tight]}>
           <Text variant="overline" color="primarySoft">
             {t.inSupport(supportCode ?? language.support?.code ?? 'es')}
           </Text>
@@ -200,7 +210,7 @@ export function ExercisePrompt({
       ) : null}
 
       {p.type === 'complete_word' ? (
-        <View style={styles.center}>
+        <View style={[styles.center, fit > 0 && styles.centerTight]}>
           <Text
             variant="display"
             style={styles.masked}
@@ -237,7 +247,7 @@ export function ExercisePrompt({
           <Text variant="caption">{playerT.noAudioText}</Text>
         </View>
       ) : p.type === 'listen_choice' ? (
-        <View style={[styles.center, styles.stage]}>
+        <View style={[styles.center, styles.stage, fit > 0 && styles.centerTight]}>
           <View style={styles.row}>
             <SpeakButton text={p.audioText} size="lg" />
             <SpeakButton text={p.audioText} slow />
@@ -295,6 +305,10 @@ function BubbleText({ text }: { text: string }) {
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     wrapper: { gap: spacing.lg },
+    // Compacto y mínimo.
+    tight: { gap: spacing.md },
+    tightCard: { gap: spacing.sm, paddingHorizontal: 14, paddingVertical: 14 },
+    centerTight: { paddingVertical: 0 },
     headingBlock: { gap: spacing.sm },
     tagRow: {
       flexDirection: 'row',
@@ -327,8 +341,11 @@ const useStyles = themedStyles(() =>
       borderColor: colors.brandBorder,
     },
     haloLarge: { width: 172, height: 172, borderRadius: 86 },
+    haloMedium: { width: 132, height: 132, borderRadius: 66 },
+    haloSmall: { width: 96, height: 96, borderRadius: 48 },
     // El emoji llena ~70 % del círculo: los anchos y bajos (🚲, 🚗) no quedan perdidos adentro.
     wordEmoji: { fontSize: 84, lineHeight: 100 },
+    wordEmojiSmall: { fontSize: 64, lineHeight: 78 },
     wordRow: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -341,6 +358,7 @@ const useStyles = themedStyles(() =>
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     gap: { gap: spacing.sm },
     emoji: { fontSize: 120, lineHeight: 142 },
+    emojiMedium: { fontSize: 92, lineHeight: 110 },
     masked: { letterSpacing: 4 },
     newWord: { flexShrink: 1, gap: spacing.xs, alignItems: 'flex-start' },
     newBadge: {

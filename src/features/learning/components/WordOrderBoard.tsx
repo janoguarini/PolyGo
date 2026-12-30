@@ -1,5 +1,12 @@
 import * as Haptics from 'expo-haptics';
-import { type ReactNode, createContext, useContext, useEffect, useState } from 'react';
+import {
+  type ReactNode,
+  type ComponentProps,
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
 import {
   Animated,
   type GestureResponderEvent,
@@ -8,7 +15,6 @@ import {
   type PanResponderGestureState,
   type PanResponderInstance,
   ScrollView,
-  type ScrollViewProps,
   type StyleProp,
   StyleSheet,
   View,
@@ -34,7 +40,7 @@ export type WordTokenVariant = 'placed' | 'bank' | 'used' | 'lifted' | 'dragSour
 export const ScrollLockContext = createContext<(locked: boolean) => void>(() => {});
 
 /** ScrollView que se queda quieto mientras se arrastra una ficha adentro. */
-export function DragScrollView(props: ScrollViewProps) {
+export function DragScrollView(props: ComponentProps<typeof ScrollView>) {
   const [locked, setLocked] = useState(false);
   return (
     <ScrollLockContext.Provider value={setLocked}>

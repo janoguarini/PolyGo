@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useFit } from './fit';
+
 import {
   Mascot,
   Text,
@@ -11,9 +13,12 @@ import {
   type MascotPose,
 } from '@/design-system';
 
-/** Alto del zorro que presenta el ejercicio (`large`: cuando el ejercicio deja lugar de sobra). */
-const FOX_HEIGHT = 104;
-const FOX_HEIGHT_LARGE = 156;
+/**
+ * Alto del zorro que presenta el ejercicio (`large`: cuando el ejercicio deja lugar de sobra), en normal,
+ * compacto y mínimo.
+ */
+const FOX_HEIGHT = [104, 104, 96] as const;
+const FOX_HEIGHT_LARGE = [156, 120, 96] as const;
 /** Lado del cuadrado girado que forma la punta del globo. */
 const TAIL = 14;
 /** Como mucho, tantos emojis arriba del globo. */
@@ -36,13 +41,15 @@ export function FoxBubble({
   children: ReactNode;
 }) {
   const styles = useStyles();
-  const shown = emojis?.slice(0, MAX_EMOJIS) ?? [];
+  const fit = useFit();
+  // Los emojis adornan: en el mínimo no van.
+  const shown = fit === 2 ? [] : (emojis?.slice(0, MAX_EMOJIS) ?? []);
   return (
     <View style={styles.row}>
       <View style={styles.fox} accessibilityElementsHidden importantForAccessibility="no">
-        <Mascot pose={pose} height={large ? FOX_HEIGHT_LARGE : FOX_HEIGHT} />
+        <Mascot pose={pose} height={(large ? FOX_HEIGHT_LARGE : FOX_HEIGHT)[fit]} />
       </View>
-      <View style={styles.bubble}>
+      <View style={[styles.bubble, fit > 0 && styles.bubbleCompact]}>
         <View style={styles.tail} />
         {shown.length > 0 ? (
           <View style={styles.emojis} accessibilityElementsHidden importantForAccessibility="no">
@@ -72,6 +79,7 @@ const useStyles = themedStyles(() =>
       borderWidth: 1.5,
       borderColor: colors.brandBorder,
     },
+    bubbleCompact: { padding: 14 },
     // Punta del globo: un cuadrado girado con sólo los bordes de afuera, montado sobre el borde
     // izquierdo del globo (tapa ese tramo del borde y queda una punta continua).
     tail: {

@@ -22,6 +22,7 @@ import { applyCandidate, buildImeIndex, composition, imeCandidates } from '../pi
 import { TargetText, useSessionLanguage } from '../readings';
 import { prefetchSpeech, speak } from '../speech';
 import { answerInputStrings } from '../strings';
+import { useFit } from './fit';
 import { usePinnedFooter } from './pinnedFooter';
 import { PinyinCandidateBar } from './PinyinCandidateBar';
 import { WordOrderBoard } from './WordOrderBoard';
@@ -79,7 +80,7 @@ function isWordGrid(exercise: Exercise, options: readonly string[]): boolean {
   );
 }
 
-/** Respuestas centradas en el espacio libre (o pegadas al enunciado) y "Comprobar" fijo abajo. */
+/** Respuestas centradas en el espacio libre (o pegadas al enunciado) y «Comprobar» abajo, siempre a la vista. */
 function AnswerLayout({
   children,
   footer,
@@ -91,7 +92,8 @@ function AnswerLayout({
 }) {
   const styles = useStyles();
   // Respuesta escrita con el teclado abierto: más junto, así «Comprobar» entra encima del teclado.
-  const compact = useKeyboardVisible() && alignTop;
+  const keyboard = useKeyboardVisible() && alignTop;
+  const compact = useFit() > 0 || keyboard;
   const pinned = usePinnedFooter(footer);
   return (
     <View style={[styles.layout, compact && styles.layoutCompact]}>
@@ -119,6 +121,7 @@ function ChoiceInput({
     [shownOptions, options, seed, exercise.id],
   );
   const [selected, setSelected] = useState<string | null>(null);
+  const fit = useFit();
   const grid = isWordGrid(exercise, shuffled);
 
   return (
@@ -132,7 +135,7 @@ function ChoiceInput({
         />
       }
     >
-      <View style={grid ? styles.grid : styles.options}>
+      <View style={[grid ? styles.grid : styles.options, fit === 2 && styles.optionsMinimal]}>
         {shuffled.map((option) => (
           <Pressable
             key={option}
@@ -146,6 +149,7 @@ function ChoiceInput({
             style={({ pressed }) => [
               styles.option,
               grid && styles.gridCard,
+              [null, styles.optionCompact, styles.optionMinimal][fit],
               selected === option && styles.optionSelected,
               pressed && styles.pressed,
             ]}
@@ -168,6 +172,7 @@ function TextInputAnswer({ exercise, disabled, onSubmit }: Props) {
   const styles = useStyles();
   const { language, readings, jaWords } = useSessionLanguage();
   const t = useStrings(answerInputStrings);
+  const fit = useFit();
   const [value, setValue] = useState('');
   // En chino se escribe el pinyin sin tonos y se eligen los caracteres en la barra de abajo (como
   // un teclado chino). El pinyin con números o marcas (ni3 hao3, nǐ hǎo) sigue valiendo.
@@ -233,7 +238,7 @@ function TextInputAnswer({ exercise, disabled, onSubmit }: Props) {
             ? styles.wordField
             : ime
               ? styles.hanArea
-              : styles.textArea
+              : [styles.textArea, [null, styles.textCompact, styles.textMinimal][fit]]
         }
       />
       {ime ? (
@@ -269,6 +274,8 @@ function OrderInput({ exercise, seed, disabled, onSubmit, tokens }: Props & { to
     [tokens, seed, exercise.id],
   );
   const [chosen, setChosen] = useState<number[]>([]);
+  const fit = useFit();
+  const tight = fit > 0;
 
   return (
     <AnswerLayout
@@ -288,8 +295,12 @@ function OrderInput({ exercise, seed, disabled, onSubmit, tokens }: Props & { to
         chosen={chosen}
         onChange={setChosen}
         disabled={disabled}
-        style={styles.board}
-        answerStyle={[styles.sentence, chosen.length === 0 && styles.sentenceEmpty]}
+        style={[styles.board, tight && styles.boardCompact]}
+        answerStyle={[
+          styles.sentence,
+          tight && styles.sentenceCompact,
+          chosen.length === 0 && styles.sentenceEmpty,
+        ]}
         answerActiveStyle={styles.sentenceActive}
         bankStyle={styles.bank}
         answerLabel={t.yourSentence}
@@ -300,6 +311,7 @@ function OrderInput({ exercise, seed, disabled, onSubmit, tokens }: Props & { to
           <View
             style={[
               styles.token,
+              fit === 2 && styles.tokenMinimal,
               (variant === 'used' || variant === 'dragSource') && styles.tokenUsed,
               variant === 'lifted' && styles.tokenLifted,
               pressed && styles.pressed,
@@ -347,6 +359,9 @@ function MatchInput({
   const styles = useStyles();
   const t = useStrings(answerInputStrings);
   const { language } = useSessionLanguage();
+  const fit = useFit();
+  const item = [null, styles.matchCompact, styles.matchMinimal][fit];
+  const column = [styles.column, fit === 2 && styles.optionsMinimal];
   // En el contenido, `left` es la palabra del idioma que se estudia y `right` su significado.
   // En pantalla van al revés: significado (idioma de la interfaz) a la izquierda y la palabra a
   // aprender a la derecha. La respuesta enviada conserva el formato { left, right } del contenido.
@@ -460,7 +475,7 @@ function MatchInput({
       }
     >
       <View style={styles.match} {...board.boardProps}>
-        <View style={styles.column}>
+        <View style={column}>
           {meanings.map((meaning) => {
             const linked = targetOf[meaning];
             return (
@@ -474,6 +489,7 @@ function MatchInput({
                 accessibilityState={{ selected: isActive('meaning', meaning), disabled }}
                 style={[
                   styles.matchItem,
+                  item,
                   linked && styles.matched,
                   isActive('meaning', meaning) && styles.optionSelected,
                   board.pressed === `m:${meaning}` && styles.pressed,
@@ -491,7 +507,7 @@ function MatchInput({
             );
           })}
         </View>
-        <View style={styles.column}>
+        <View style={column}>
           {targets.map((target) => {
             const used = Boolean(matches[target]);
             return (
@@ -504,6 +520,7 @@ function MatchInput({
                 accessibilityState={{ selected: isActive('target', target), disabled }}
                 style={[
                   styles.matchItem,
+                  item,
                   used && styles.tokenUsed,
                   isActive('target', target) && styles.optionSelected,
                   board.pressed === `t:${target}` && styles.pressed,
@@ -543,6 +560,8 @@ const useStyles = themedStyles(() =>
       paddingBottom: spacing.lg,
       textAlignVertical: 'top',
     },
+    textCompact: { minHeight: 92, paddingTop: spacing.md, paddingBottom: spacing.md },
+    textMinimal: { minHeight: 64, paddingTop: spacing.md, paddingBottom: spacing.md },
     // Chino: más bajo, para que la barra de caracteres quede a la vista encima del teclado.
     hanArea: {
       minHeight: 64,
@@ -574,6 +593,9 @@ const useStyles = themedStyles(() =>
       borderWidth: 2,
       borderBottomWidth: 4,
     },
+    optionCompact: { minHeight: 58, paddingVertical: spacing.sm },
+    optionMinimal: { minHeight: 52, paddingVertical: spacing.xs },
+    optionsMinimal: { gap: spacing.sm },
     optionSelected: { borderColor: colors.primaryBright, backgroundColor: colors.surfaceHighlight },
     pressed: { opacity: 0.85 },
     sentence: {
@@ -588,9 +610,11 @@ const useStyles = themedStyles(() =>
       borderColor: colors.borderStrong,
       backgroundColor: colors.surface,
     },
+    sentenceCompact: { minHeight: 72, padding: spacing.sm },
     sentenceEmpty: { justifyContent: 'center', borderStyle: 'dashed' },
     sentenceActive: { borderColor: colors.primaryBright },
     board: { gap: spacing.lg },
+    boardCompact: { gap: spacing.md },
     caret: { backgroundColor: colors.primaryBright },
     tokenLifted: {
       borderColor: colors.primaryBright,
@@ -610,6 +634,7 @@ const useStyles = themedStyles(() =>
       borderWidth: 1,
       borderColor: colors.borderStrong,
     },
+    tokenMinimal: { minHeight: MIN_TOUCH, paddingHorizontal: spacing.md },
     tokenUsed: { opacity: 0.35 },
     match: { flex: 1, maxHeight: 520, flexDirection: 'row', gap: spacing.md },
     column: { flex: 1, gap: spacing.md },
@@ -625,6 +650,8 @@ const useStyles = themedStyles(() =>
       borderColor: colors.border,
       backgroundColor: colors.surface,
     },
+    matchCompact: { flexBasis: 58, padding: spacing.xs },
+    matchMinimal: { flexBasis: 52, padding: spacing.xs },
     matched: { borderColor: colors.primarySoft },
   }),
 );

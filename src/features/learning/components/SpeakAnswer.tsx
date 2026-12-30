@@ -25,6 +25,8 @@ import {
 } from '../speechRecognition';
 import { PAUSE_MINUTES } from '../speakingPause';
 import { speakAnswerStrings } from '../strings';
+import { useFit } from './fit';
+import { usePinnedFooter } from './pinnedFooter';
 
 type Phase =
   | { kind: 'idle' }
@@ -49,7 +51,8 @@ interface Props {
 /**
  * Respuesta hablada de un ejercicio de traducir: la persona toca el micrófono y dice la frase. El
  * reconocedor del teléfono transcribe; si alguna transcripción es correcta se comprueba sola, si no se
- * muestra lo que se escuchó para grabar de nuevo o comprobar igual.
+ * muestra lo que se escuchó para grabar de nuevo o comprobar igual. El micrófono y los botones van en el pie
+ * fijo; lo que se escuchó, con el ejercicio.
  */
 export function SpeakAnswer({
   exercise,
@@ -62,6 +65,7 @@ export function SpeakAnswer({
   const styles = useStyles();
   const t = useStrings(speakAnswerStrings);
   const reduceMotion = useReducedMotion();
+  const fit = useFit();
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
   const recordings = useRef(0);
   const submitted = useRef(false);
@@ -182,27 +186,16 @@ export function SpeakAnswer({
     opacity: 0.25 + level.value * 0.5,
   }));
 
-  if (phase.kind === 'blocked') {
-    return (
-      <View style={styles.wrapper}>
-        <View style={styles.blocked}>
-          <MicOff color={colors.textMuted} size={28} />
-          <Text align="center">
-            {phase.reason === 'permission' ? t.noPermission : t.unavailable}
-          </Text>
-        </View>
-        <Button
-          label={t.useKeyboard}
-          icon={<KeyboardIcon color={colors.textStrong} size={18} />}
-          onPress={onUseKeyboard}
-        />
-      </View>
-    );
-  }
-
-  return (
-    <View style={styles.wrapper}>
-      <View style={styles.micArea}>
+  const blocked = phase.kind === 'blocked';
+  const footer = blocked ? (
+    <Button
+      label={t.useKeyboard}
+      icon={<KeyboardIcon color={colors.textStrong} size={18} />}
+      onPress={onUseKeyboard}
+    />
+  ) : (
+    <View style={[styles.controls, fit > 0 && styles.controlsCompact]}>
+      <View style={[styles.micArea, fit > 0 && styles.micAreaCompact]}>
         <Animated.View style={[styles.ring, ring]} pointerEvents="none" />
         <Pressable
           accessibilityRole="button"
@@ -221,33 +214,6 @@ export function SpeakAnswer({
             <Mic color="#FFFFFF" size={40} />
           )}
         </Pressable>
-      </View>
-
-      <View style={styles.status} accessibilityLiveRegion="polite">
-        {phase.kind === 'listening' ? (
-          phase.interim ? (
-            <TargetText variant="title" align="center" color="textStrong">
-              {phase.interim}
-            </TargetText>
-          ) : (
-            <Text variant="bodyStrong" color="primarySoft" align="center">
-              {t.listening}
-            </Text>
-          )
-        ) : phase.kind === 'heard' ? (
-          <>
-            <Text variant="overline" align="center">
-              {t.heard}
-            </Text>
-            <TargetText variant="title" align="center" color="textStrong">
-              {phase.transcript}
-            </TargetText>
-          </>
-        ) : (
-          <Text color={phase.kind === 'notHeard' ? 'streak' : 'textMuted'} align="center">
-            {phase.kind === 'notHeard' ? t.notHeard : t.tapToSpeak}
-          </Text>
-        )}
       </View>
 
       {phase.kind === 'heard' ? (
@@ -279,6 +245,47 @@ export function SpeakAnswer({
       </View>
     </View>
   );
+  usePinnedFooter(footer);
+
+  return (
+    <View style={styles.wrapper}>
+      {blocked ? (
+        <View style={styles.blocked}>
+          <MicOff color={colors.textMuted} size={28} />
+          <Text align="center">
+            {phase.reason === 'permission' ? t.noPermission : t.unavailable}
+          </Text>
+        </View>
+      ) : (
+        <View style={styles.status} accessibilityLiveRegion="polite">
+          {phase.kind === 'listening' ? (
+            phase.interim ? (
+              <TargetText variant="title" align="center" color="textStrong">
+                {phase.interim}
+              </TargetText>
+            ) : (
+              <Text variant="bodyStrong" color="primarySoft" align="center">
+                {t.listening}
+              </Text>
+            )
+          ) : phase.kind === 'heard' ? (
+            <>
+              <Text variant="overline" align="center">
+                {t.heard}
+              </Text>
+              <TargetText variant="title" align="center" color="textStrong">
+                {phase.transcript}
+              </TargetText>
+            </>
+          ) : (
+            <Text color={phase.kind === 'notHeard' ? 'streak' : 'textMuted'} align="center">
+              {phase.kind === 'notHeard' ? t.notHeard : t.tapToSpeak}
+            </Text>
+          )}
+        </View>
+      )}
+    </View>
+  );
 }
 
 const MIC = 96;
@@ -286,7 +293,10 @@ const MIC = 96;
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     wrapper: { gap: spacing.lg, flexGrow: 1, justifyContent: 'flex-end' },
+    controls: { gap: spacing.md },
+    controlsCompact: { gap: spacing.sm },
     micArea: { alignItems: 'center', justifyContent: 'center', height: MIC * 1.6 },
+    micAreaCompact: { height: MIC * 1.2 },
     ring: {
       position: 'absolute',
       width: MIC * 1.3,

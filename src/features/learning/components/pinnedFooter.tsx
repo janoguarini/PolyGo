@@ -1,10 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useLayoutEffect,
-  useSyncExternalStore,
-  type ReactNode,
-} from 'react';
+import { createContext, useContext, useLayoutEffect, useState, type ReactNode } from 'react';
 
 /** El pie («Comprobar») del ejercicio en pantalla, para dibujarlo fuera de lo que se desplaza. */
 export interface FooterSlot {
@@ -30,7 +24,7 @@ export function createFooterSlot(): FooterSlot {
   };
 }
 
-/** Lo da el Coach. null (lecciones y repaso) = el pie va dentro del ejercicio, como siempre. */
+/** Lo da SessionPlayer. null (nivelación) = el pie va dentro del ejercicio. */
 export const PinnedFooterContext = createContext<FooterSlot | null>(null);
 
 /** Manda el pie al lugar fijo; devuelve false si no hay. */
@@ -41,14 +35,25 @@ export function usePinnedFooter(footer: ReactNode): boolean {
   return slot !== null;
 }
 
-/** El lugar fijo: se actualiza solo, sin volver a dibujar el ejercicio. */
+/**
+ * El lugar fijo: se actualiza solo, sin volver a dibujar el ejercicio. Va después del ejercicio en la
+ * pantalla: así el pie ya está cuando se pinta por primera vez. `onLaidOut`: cambió lo que ocupa.
+ */
 export function PinnedFooter({
   slot,
   wrap,
+  onLaidOut,
 }: {
   slot: FooterSlot;
   wrap: (node: ReactNode) => ReactNode;
+  onLaidOut: () => void;
 }) {
-  const node = useSyncExternalStore(slot.subscribe, slot.get, slot.get);
+  const [node, setNode] = useState<ReactNode>(null);
+  useLayoutEffect(() => {
+    const update = () => setNode(slot.get());
+    update();
+    return slot.subscribe(update);
+  }, [slot]);
+  useLayoutEffect(onLaidOut);
   return node ? wrap(node) : null;
 }
