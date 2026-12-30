@@ -53,8 +53,6 @@ export const coachPlanStrings = defineStrings({
     itWas: 'Era',
     inLesson: (title: string | null) => (title ? `Lección «${title}»` : 'En una lección'),
     vs: (rival: string | null) => (rival ? `Ranked contra ${rival}` : 'En una Ranked'),
-    lockedItem: (rival: string | null) =>
-      rival ? `Un error de tu Ranked contra ${rival}` : 'Un error de tu Ranked',
     score: (right: number, total: number) => `${right} de ${total}`,
     errorsEmpty: 'Todavía no tienes errores guardados. Cuando falles algo, lo encuentras aquí.',
     trainErrors: 'Entrenar mis errores',
@@ -178,8 +176,6 @@ export const coachPlanStrings = defineStrings({
     itWas: 'It was',
     inLesson: (title: string | null) => (title ? `Lesson “${title}”` : 'In a lesson'),
     vs: (rival: string | null) => (rival ? `Ranked against ${rival}` : 'In a Ranked match'),
-    lockedItem: (rival: string | null) =>
-      rival ? `A mistake from your Ranked against ${rival}` : 'A mistake from your Ranked',
     score: (right: number, total: number) => `${right} of ${total}`,
     errorsEmpty: 'No saved mistakes yet. When you miss something, you’ll find it here.',
     trainErrors: 'Train my mistakes',
@@ -302,8 +298,6 @@ export const coachPlanStrings = defineStrings({
     itWas: 'Era',
     inLesson: (title: string | null) => (title ? `Lição “${title}”` : 'Em uma lição'),
     vs: (rival: string | null) => (rival ? `Ranked contra ${rival}` : 'Em uma Ranked'),
-    lockedItem: (rival: string | null) =>
-      rival ? `Um erro da sua Ranked contra ${rival}` : 'Um erro da sua Ranked',
     score: (right: number, total: number) => `${right} de ${total}`,
     errorsEmpty: 'Você ainda não tem erros salvos. Quando errar algo, vai encontrar aqui.',
     trainErrors: 'Treinar meus erros',
@@ -426,8 +420,6 @@ export const coachPlanStrings = defineStrings({
     itWas: 'Era',
     inLesson: (title: string | null) => (title ? `Lezione «${title}»` : 'In una lezione'),
     vs: (rival: string | null) => (rival ? `Ranked contro ${rival}` : 'In una Ranked'),
-    lockedItem: (rival: string | null) =>
-      rival ? `Un errore della tua Ranked contro ${rival}` : 'Un errore della tua Ranked',
     score: (right: number, total: number) => `${right} su ${total}`,
     errorsEmpty: 'Non hai ancora errori salvati. Quando sbagli qualcosa, lo trovi qui.',
     trainErrors: 'Allena i miei errori',
@@ -551,8 +543,6 @@ export const coachPlanStrings = defineStrings({
     itWas: 'C’était',
     inLesson: (title: string | null) => (title ? `Leçon « ${title} »` : 'Dans une leçon'),
     vs: (rival: string | null) => (rival ? `Ranked contre ${rival}` : 'Dans une Ranked'),
-    lockedItem: (rival: string | null) =>
-      rival ? `Une erreur de ta Ranked contre ${rival}` : 'Une erreur de ta Ranked',
     score: (right: number, total: number) => `${right} sur ${total}`,
     errorsEmpty:
       'Tu n’as pas encore d’erreurs enregistrées. Quand tu rates quelque chose, tu le retrouves ici.',

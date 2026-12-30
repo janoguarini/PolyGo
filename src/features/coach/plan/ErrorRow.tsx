@@ -1,4 +1,3 @@
-import { Lock } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { Text, colors, radii, spacing, themedStyles } from '@/design-system';
@@ -27,20 +26,10 @@ export const shortDate = (iso: string) =>
     { day: 'numeric', month: 'short' },
   );
 
-/** Un error suyo: qué puso, qué era, y de dónde salió. Bloqueado: sólo contra quién fue. */
+/** Un error suyo: qué puso, qué era, y de dónde salió. */
 export function ErrorRow({ error, chip = false }: { error: CoachError; chip?: boolean }) {
   const styles = useStyles();
   const t = usePlanCopy();
-  if (error.locked) {
-    return (
-      <View style={[styles.row, styles.lockedRow]}>
-        <Lock color={colors.textMuted} size={18} />
-        <Text color="text" style={styles.flex}>
-          {t.lockedItem(error.opponent ?? null)}
-        </Text>
-      </View>
-    );
-  }
   const where =
     error.origin === 'ranked'
       ? t.vs(error.opponent ?? null)
@@ -86,7 +75,6 @@ const useStyles = themedStyles(() =>
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: colors.border,
     },
-    lockedRow: { opacity: 0.8 },
     flex: { flex: 1, gap: spacing.xxs },
     wrong: { color: colors.danger, textDecorationLine: 'line-through' },
     chip: {

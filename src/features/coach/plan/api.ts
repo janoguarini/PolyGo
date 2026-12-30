@@ -145,8 +145,6 @@ export interface CoachError {
   state: CoachState;
   origin: 'lesson' | 'ranked' | 'word' | 'coach';
   kind: string | null;
-  /** Ranked sin Plus: no trae sus palabras, sólo contra quién fue. */
-  locked: boolean;
   given?: string | null;
   expected?: string | null;
   prompt?: string | null;
