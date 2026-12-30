@@ -18,7 +18,8 @@ const mockHome = {
   today: { status: 'ready', day: 1 },
   plan: { week: 1, days: [{ day: 1, done_on: null }] },
 };
-let mockCurrent: (typeof mockHome & { check_on?: string | null }) | null = mockHome;
+let mockCurrent: (typeof mockHome & { check_on?: string | null; news?: object | null }) | null =
+  mockHome;
 jest.mock('../api', () => ({ useCoachOn: () => mockCurrent }));
 jest.mock('@/lib/analytics', () => ({ track: jest.fn() }));
 jest.mock('@/features/auth/AuthProvider', () => ({
@@ -141,4 +142,21 @@ it('con el día hecho o con el Coach apagado no hay tarjeta ni punto', async () 
     await view.unmount();
   }
   expect(track).not.toHaveBeenCalled();
+});
+
+it('con sus errores sin presentar, la primera vez o con 10 nuevos, hay punto', async () => {
+  const intro = { ...mockHome.plan, intro: { errors: 24 } };
+  for (const home of [
+    { ...mockHome, news: { errors: 10, rows: [] } },
+    { ...mockHome, plan: intro },
+    { ...mockHome, today: { status: 'locked', day: 3 }, news: { errors: 12, rows: [] } },
+  ]) {
+    mockCurrent = home;
+    const view = await open();
+    expect(screen.getByText('punto')).toBeTruthy();
+    await view.unmount();
+  }
+  mockCurrent = { ...mockHome, news: null };
+  await open();
+  expect(screen.queryByText('punto')).toBeNull();
 });
