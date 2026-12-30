@@ -1,6 +1,12 @@
 import { StyleSheet, View, type ImageSourcePropType } from 'react-native';
 
-import { mascotPointDown, mascotPointUp, mascotThinking, mascotWave } from '../imageData.generated';
+import {
+  mascotCelebrate,
+  mascotPointDown,
+  mascotPointUp,
+  mascotThinking,
+  mascotWave,
+} from '../imageData.generated';
 import { AppImage } from './AppImage';
 
 /**
@@ -12,20 +18,21 @@ const POSES = {
   pointDown: mascotPointDown,
   pointUp: mascotPointUp,
   thinking: mascotThinking,
+  celebrate: mascotCelebrate,
 } satisfies Record<string, ImageSourcePropType>;
 
 export type MascotPose = keyof typeof POSES;
 const POSE_NAMES = Object.keys(POSES) as MascotPose[];
 
 /** Ancho / alto de las imágenes. */
-const ASPECT = 480 / 556;
+const aspect = (pose: MascotPose) => 480 / (pose === 'celebrate' ? 510 : 556);
 
 /** La mascota en una pose. `height` en puntos; el ancho sale de la proporción de la imagen. */
 export function Mascot({ pose, height = 200 }: { pose: MascotPose; height?: number }) {
   return (
     <AppImage
       source={POSES[pose]}
-      style={{ height, width: height * ASPECT }}
+      style={{ height, width: height * aspect(pose) }}
       resizeMode="contain"
       fadeDuration={0}
       accessible={false}

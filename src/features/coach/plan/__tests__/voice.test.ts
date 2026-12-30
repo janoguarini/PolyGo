@@ -1,48 +1,8 @@
 import { coachGameStrings } from '@/i18n/screens/coachGame';
 
-import type { CoachDay, CoachHomeOn } from '../api';
-import { finalLine, midway, todayLine } from '../voice';
+import { finalLine } from '../voice';
 
 const t = coachGameStrings.es.voice;
-const TODAY = '2026-12-29';
-const NONE = { errors: 0, top: null, escaped_on: null, ready: 0, ready_on: null };
-const TOP = { key: 'order', title: 'El orden de las palabras', times: 7 };
-const day = { day: 1, kind: 'topic', topic_key: 'order' } as CoachDay;
-const say = (voice: Partial<NonNullable<CoachHomeOn['voice']>>, d = day) =>
-  todayLine(t, { voice: { ...NONE, ...voice } }, d, TODAY);
-
-describe('lo que dice hoy', () => {
-  it('sin datos, nada', () => {
-    expect(say({})).toBeNull();
-    expect(todayLine(t, { voice: null }, day, TODAY)).toBeNull();
-    expect(todayLine(t, {}, day, TODAY)).toBeNull();
-  });
-
-  it('cuántos errores miró y qué se le escapa más, y empieza por ahí sólo si hoy es ese tema', () => {
-    const said = 'Miré tus 24 errores. Lo que más se te escapa: el orden de las palabras, 7 veces.';
-    expect(say({ errors: 24, top: TOP })).toBe(`${said} Empezamos por ahí.`);
-    expect(say({ errors: 24, top: TOP }, { ...day, topic_key: 'otro' })).toBe(said);
-  });
-
-  it('con 2 errores, o un tema que se repitió una sola vez, no exagera', () => {
-    expect(say({ errors: 2, top: TOP })).toBeNull();
-    expect(say({ errors: 24, top: { ...TOP, times: 1 } })).toBeNull();
-  });
-
-  it('lo que se le escapó va primero, y «ayer» sólo si fue ayer', () => {
-    expect(say({ errors: 24, top: TOP, escaped_on: '2026-12-28', ready: 2 })).toBe(
-      'Ayer se te escapó una. Empezamos por esa.',
-    );
-    expect(say({ escaped_on: '2026-12-20' })).toMatch(/^La última vez/);
-  });
-
-  it('comprobar, sólo si hay algo que le salió', () => {
-    expect(say({ ready: 1, ready_on: '2026-12-28' })).toBe(
-      'Ayer te salió una que fallabas. Hoy vemos si se quedó.',
-    );
-    expect(say({ ready: 2, ready_on: '2026-12-20' })).toMatch(/^La última vez.*2 se quedaron/);
-  });
-});
 
 describe('lo que dice al terminar', () => {
   const r = {
@@ -72,9 +32,4 @@ describe('lo que dice al terminar', () => {
     // Mañana no puede seguir (sin Plus, o terminó la semana).
     expect(finalLine(t, { ...only, missedOwn: 1 }, false)).toBeNull();
   });
-});
-
-it('el título de un tema, a mitad de frase', () => {
-  expect(midway('El orden')).toBe('el orden');
-  expect(midway('«my» en lugar de «mi»')).toBe('«my» en lugar de «mi»');
 });

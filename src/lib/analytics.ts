@@ -104,6 +104,8 @@ export type AnalyticsEvent =
   | 'coach_round_played'
   | 'coach_round_skipped'
   | 'coach_final_seen'
+  // Lo que más se le escapa: qué presentación («first», «quiz» o «news»), cuántos errores y cuántas gratis quedan.
+  | 'coach_intro_shown'
   | 'coach_day_shared'
   // El cofre de la semana (qué semana y si trajo el marco) y el informe.
   | 'coach_chest_opened'

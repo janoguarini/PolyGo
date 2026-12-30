@@ -4,24 +4,21 @@ import { defineStrings } from '..';
 export const coachPlanStrings = defineStrings({
   es: {
     title: 'Coach',
-    today: (day: number, min: number) => `Hoy, día ${day}, unos ${min} min`,
     day: (n: number) => `Día ${n}`,
     check: (topic: string) => `¿Se quedó? ${topic}`,
     checkOpen: '¿Se quedó lo que practicaste?',
     mistakes: 'Lo que falles esta semana',
     beforeAfter: 'Antes y ahora',
     open: 'Se decide con lo que falles',
-    quiz: '6 preguntas para conocerte',
-    whyQuiz: 'Con ellas encuentro qué te conviene practicar.',
-    whyOpen: 'Practicas lo que ya viste, y lo que falles arma los próximos días.',
-    whyLessons: (n: number) =>
-      n === 1 ? 'Lo fallaste en una lección.' : `Lo fallaste ${n} veces en tus lecciones.`,
-    whyRanked: (n: number, rival: string | null) =>
-      `Lo fallaste ${n === 1 ? '1 vez' : `${n} veces`} en Ranked${rival ? `, la última contra ${rival}` : ''}.`,
-    whyBoth: (n: number) => `Lo fallaste ${n} veces entre lecciones y Ranked.`,
-    whyCheck: 'Ya lo practicaste. Vemos si todavía te sale.',
-    whyMistakes: 'Tus errores más nuevos, para arreglarlos antes de que se queden.',
-    whyBefore: 'Las frases que fallaste esta semana, otra vez.',
+    was: '¿Cómo era?',
+    still: '¿Todavía te sale?',
+    slipped: (yesterday: boolean): string => (yesterday ? 'Ayer se te escapó' : 'Se te escapó'),
+    missed: 'Lo que se te escapó',
+    newWords: 'Palabras nuevas',
+    minutes: (n: number) => `${n} min`,
+    toWeek: (day: number) => `Día ${day} de 7. Ver tu semana`,
+    askTitle: 'Todavía te conozco poco',
+    askBody: 'Juega 6 preguntas y armo tu semana.',
     start: 'Empezar',
     advance: (n: number) => `Adelantar el día ${n}`,
     free: (i: number, n: number) => `Gratis, ${i} de ${n}`,
@@ -57,19 +54,13 @@ export const coachPlanStrings = defineStrings({
     errorsEmpty: 'Todavía no tienes errores guardados. Cuando falles algo, lo encuentras aquí.',
     trainErrors: 'Entrenar mis errores',
     goToday: 'Ir al día de hoy',
-    introTitle: (n: number) => (n === 1 ? 'Miré tu error' : `Miré tus ${n} errores`),
-    introFrom: (lessons: number, ranked: number) =>
-      ranked === 0
-        ? 'Salen de tus lecciones.'
-        : lessons === 0
-          ? 'Salen de tus Ranked.'
-          : `${lessons} de tus lecciones y ${ranked} de Ranked.`,
-    introTopics: (n: number) =>
-      n === 0
-        ? 'Armé tu semana para que los superes.'
-        : n === 1
-          ? 'Armé tu semana con el tema que más te cuesta.'
-          : `Armé tu semana con los ${n} temas que más te cuestan.`,
+    introMine: 'errores tuyos',
+    introNew: 'errores nuevos',
+    introFound: 'Ya sé por dónde empezar',
+    introMost: 'Lo que más se te escapa',
+    introLeft: 'Solo te queda esto por entrenar',
+    introFresh: 'Tu semana empieza con palabras nuevas',
+    times: (n: number): string => (n === 1 ? 'vez' : 'veces'),
     introCta: 'Ver mi semana',
     // De dónde salió cada ejercicio
     fromRanked: (rival: string | null) =>
@@ -111,6 +102,9 @@ export const coachPlanStrings = defineStrings({
     exitTitle: '¿Salir de la sesión?',
     exitBody: (usesFree: boolean) =>
       `Si vuelves hoy, sigue la misma sesión.${usesFree ? ' No gastas otra gratis.' : ''}`,
+    exitQuizTitle: '¿Salir de las preguntas?',
+    exitQuizBody: (usesFree: boolean) =>
+      `Si sales ahora no se guarda nada y la próxima vez empiezas de nuevo.${usesFree ? ' No gastas ninguna sesión gratis.' : ''}`,
     stay: 'Seguir',
     leave: 'Salir',
     preparing: 'Preparando tu sesión…',
@@ -127,24 +121,22 @@ export const coachPlanStrings = defineStrings({
   },
   en: {
     title: 'Coach',
-    today: (day: number, min: number) => `Today, day ${day}, about ${min} min`,
     day: (n: number) => `Day ${n}`,
     check: (topic: string) => `Did it stick? ${topic}`,
     checkOpen: 'Did your practice stick?',
     mistakes: 'Whatever you miss this week',
     beforeAfter: 'Before and now',
     open: 'Decided by what you miss',
-    quiz: '6 questions to get to know you',
-    whyQuiz: 'They show me what’s worth practicing.',
-    whyOpen: 'You practice what you’ve seen, and what you miss shapes the next days.',
-    whyLessons: (n: number) =>
-      n === 1 ? 'You missed it in a lesson.' : `You missed it ${n} times in your lessons.`,
-    whyRanked: (n: number, rival: string | null) =>
-      `You missed it ${n === 1 ? 'once' : `${n} times`} in Ranked${rival ? `, most recently against ${rival}` : ''}.`,
-    whyBoth: (n: number) => `You missed it ${n} times across lessons and Ranked.`,
-    whyCheck: 'You’ve practiced it. Let’s see if you still get it.',
-    whyMistakes: 'Your newest mistakes, fixed before they stick.',
-    whyBefore: 'The sentences you missed this week, once more.',
+    was: 'What was it?',
+    still: 'Still got it?',
+    slipped: (yesterday: boolean) =>
+      yesterday ? 'You missed this yesterday' : 'You missed this one',
+    missed: 'What you missed',
+    newWords: 'New words',
+    minutes: (n: number) => `${n} min`,
+    toWeek: (day: number) => `Day ${day} of 7. See your week`,
+    askTitle: 'I don’t know you well yet',
+    askBody: 'Play 6 questions and I’ll build your week.',
     start: 'Start',
     advance: (n: number) => `Do day ${n} early`,
     free: (i: number, n: number) => `Free, ${i} of ${n}`,
@@ -180,20 +172,13 @@ export const coachPlanStrings = defineStrings({
     errorsEmpty: 'No saved mistakes yet. When you miss something, you’ll find it here.',
     trainErrors: 'Train my mistakes',
     goToday: 'Go to today’s session',
-    introTitle: (n: number) =>
-      n === 1 ? 'I looked at your mistake' : `I looked at your ${n} mistakes`,
-    introFrom: (lessons: number, ranked: number) =>
-      ranked === 0
-        ? 'They come from your lessons.'
-        : lessons === 0
-          ? 'They come from your Ranked matches.'
-          : `${lessons} from your lessons and ${ranked} from Ranked.`,
-    introTopics: (n: number) =>
-      n === 0
-        ? 'I built your week so you can beat them.'
-        : n === 1
-          ? 'I built your week around your hardest topic.'
-          : `I built your week around your ${n} hardest topics.`,
+    introMine: 'mistakes of yours',
+    introNew: 'new mistakes',
+    introFound: 'I know where to start',
+    introMost: 'What slips away most',
+    introLeft: 'This is all you have left to train',
+    introFresh: 'Your week starts with new words',
+    times: (n: number): string => (n === 1 ? 'time' : 'times'),
     introCta: 'See my week',
     fromRanked: (rival: string | null) =>
       rival ? `From your Ranked against ${rival}` : 'From a Ranked match',
@@ -234,6 +219,9 @@ export const coachPlanStrings = defineStrings({
     exitTitle: 'Leave the session?',
     exitBody: (usesFree: boolean) =>
       `Come back today and the same session continues.${usesFree ? ' It won’t use another free one.' : ''}`,
+    exitQuizTitle: 'Leave the questions?',
+    exitQuizBody: (usesFree: boolean) =>
+      `If you leave now, nothing is saved and you’ll start over next time.${usesFree ? ' It doesn’t use a free session.' : ''}`,
     stay: 'Stay',
     leave: 'Leave',
     preparing: 'Getting your session ready…',
@@ -249,24 +237,21 @@ export const coachPlanStrings = defineStrings({
   },
   'pt-BR': {
     title: 'Coach',
-    today: (day: number, min: number) => `Hoje, dia ${day}, uns ${min} min`,
     day: (n: number) => `Dia ${n}`,
     check: (topic: string) => `Fixou? ${topic}`,
     checkOpen: 'Fixou o que você praticou?',
     mistakes: 'O que você errar esta semana',
     beforeAfter: 'Antes e agora',
     open: 'Depende do que você errar',
-    quiz: '6 perguntas para te conhecer',
-    whyQuiz: 'Com elas eu descubro o que vale a pena praticar.',
-    whyOpen: 'Você pratica o que já viu, e o que errar monta os próximos dias.',
-    whyLessons: (n: number) =>
-      n === 1 ? 'Você errou isso em uma lição.' : `Você errou isso ${n} vezes nas suas lições.`,
-    whyRanked: (n: number, rival: string | null) =>
-      `Você errou isso ${n === 1 ? '1 vez' : `${n} vezes`} na Ranked${rival ? `, a última contra ${rival}` : ''}.`,
-    whyBoth: (n: number) => `Você errou isso ${n} vezes entre lições e Ranked.`,
-    whyCheck: 'Você já praticou. Vamos ver se ainda acerta.',
-    whyMistakes: 'Seus erros mais novos, para corrigir antes que fiquem.',
-    whyBefore: 'As frases que você errou esta semana, de novo.',
+    was: 'Como era?',
+    still: 'Você ainda acerta?',
+    slipped: (yesterday: boolean) => (yesterday ? 'Escapou ontem' : 'Escapou de você'),
+    missed: 'O que escapou',
+    newWords: 'Palavras novas',
+    minutes: (n: number) => `${n} min`,
+    toWeek: (day: number) => `Dia ${day} de 7. Ver sua semana`,
+    askTitle: 'Ainda conheço você pouco',
+    askBody: 'Jogue 6 perguntas e eu monto sua semana.',
     start: 'Começar',
     advance: (n: number) => `Adiantar o dia ${n}`,
     free: (i: number, n: number) => `Grátis, ${i} de ${n}`,
@@ -302,19 +287,13 @@ export const coachPlanStrings = defineStrings({
     errorsEmpty: 'Você ainda não tem erros salvos. Quando errar algo, vai encontrar aqui.',
     trainErrors: 'Treinar meus erros',
     goToday: 'Ir para o dia de hoje',
-    introTitle: (n: number) => (n === 1 ? 'Olhei seu erro' : `Olhei seus ${n} erros`),
-    introFrom: (lessons: number, ranked: number) =>
-      ranked === 0
-        ? 'Eles vêm das suas lições.'
-        : lessons === 0
-          ? 'Eles vêm das suas Ranked.'
-          : `${lessons} das suas lições e ${ranked} da Ranked.`,
-    introTopics: (n: number) =>
-      n === 0
-        ? 'Montei sua semana para você superar todos.'
-        : n === 1
-          ? 'Montei sua semana com o tema mais difícil para você.'
-          : `Montei sua semana com os ${n} temas mais difíceis para você.`,
+    introMine: 'erros seus',
+    introNew: 'erros novos',
+    introFound: 'Já sei por onde começar',
+    introMost: 'O que mais escapa de você',
+    introLeft: 'Só falta treinar isto',
+    introFresh: 'Sua semana começa com palavras novas',
+    times: (n: number): string => (n === 1 ? 'vez' : 'vezes'),
     introCta: 'Ver minha semana',
     fromRanked: (rival: string | null) =>
       rival ? `Da sua Ranked contra ${rival}` : 'De uma Ranked',
@@ -355,6 +334,9 @@ export const coachPlanStrings = defineStrings({
     exitTitle: 'Sair da sessão?',
     exitBody: (usesFree: boolean) =>
       `Se você voltar hoje, a mesma sessão continua.${usesFree ? ' Não gasta outra grátis.' : ''}`,
+    exitQuizTitle: 'Sair das perguntas?',
+    exitQuizBody: (usesFree: boolean) =>
+      `Se você sair agora, nada é salvo e da próxima vez começa de novo.${usesFree ? ' Você não gasta nenhuma sessão grátis.' : ''}`,
     stay: 'Continuar',
     leave: 'Sair',
     preparing: 'Preparando sua sessão…',
@@ -370,24 +352,21 @@ export const coachPlanStrings = defineStrings({
   },
   it: {
     title: 'Coach',
-    today: (day: number, min: number) => `Oggi, giorno ${day}, circa ${min} min`,
     day: (n: number) => `Giorno ${n}`,
     check: (topic: string) => `Ti è rimasto? ${topic}`,
     checkOpen: 'Ti è rimasto quello che hai praticato?',
     mistakes: 'Quello che sbagli questa settimana',
     beforeAfter: 'Prima e adesso',
     open: 'Dipende da quello che sbagli',
-    quiz: '6 domande per conoscerti',
-    whyQuiz: 'Così scopro cosa ti conviene praticare.',
-    whyOpen: 'Pratichi quello che hai già visto, e quello che sbagli prepara i prossimi giorni.',
-    whyLessons: (n: number) =>
-      n === 1 ? 'L’hai sbagliato in una lezione.' : `L’hai sbagliato ${n} volte nelle tue lezioni.`,
-    whyRanked: (n: number, rival: string | null) =>
-      `L’hai sbagliato ${n === 1 ? '1 volta' : `${n} volte`} in Ranked${rival ? `, l’ultima contro ${rival}` : ''}.`,
-    whyBoth: (n: number) => `L’hai sbagliato ${n} volte tra lezioni e Ranked.`,
-    whyCheck: 'L’hai già praticato. Vediamo se ti riesce ancora.',
-    whyMistakes: 'I tuoi errori più recenti, da correggere prima che restino.',
-    whyBefore: 'Le frasi che hai sbagliato questa settimana, di nuovo.',
+    was: 'Com’era?',
+    still: 'Ti riesce ancora?',
+    slipped: (yesterday: boolean) => (yesterday ? 'Ieri ti è sfuggita' : 'Ti è sfuggita'),
+    missed: 'Quello che ti è sfuggito',
+    newWords: 'Parole nuove',
+    minutes: (n: number) => `${n} min`,
+    toWeek: (day: number) => `Giorno ${day} di 7. Vedi la tua settimana`,
+    askTitle: 'Ti conosco ancora poco',
+    askBody: 'Gioca 6 domande e preparo la tua settimana.',
     start: 'Inizia',
     advance: (n: number) => `Anticipa il giorno ${n}`,
     free: (i: number, n: number) => `Gratis, ${i} di ${n}`,
@@ -424,20 +403,13 @@ export const coachPlanStrings = defineStrings({
     errorsEmpty: 'Non hai ancora errori salvati. Quando sbagli qualcosa, lo trovi qui.',
     trainErrors: 'Allena i miei errori',
     goToday: 'Vai al giorno di oggi',
-    introTitle: (n: number) =>
-      n === 1 ? 'Ho guardato il tuo errore' : `Ho guardato i tuoi ${n} errori`,
-    introFrom: (lessons: number, ranked: number) =>
-      ranked === 0
-        ? 'Vengono dalle tue lezioni.'
-        : lessons === 0
-          ? 'Vengono dalle tue Ranked.'
-          : `${lessons} dalle tue lezioni e ${ranked} da Ranked.`,
-    introTopics: (n: number) =>
-      n === 0
-        ? 'Ho preparato la tua settimana per superarli.'
-        : n === 1
-          ? 'Ho preparato la tua settimana sull’argomento più difficile per te.'
-          : `Ho preparato la tua settimana con i ${n} argomenti più difficili per te.`,
+    introMine: 'errori tuoi',
+    introNew: 'errori nuovi',
+    introFound: 'So già da dove iniziare',
+    introMost: 'Quello che ti sfugge di più',
+    introLeft: 'Ti resta da allenare solo questo',
+    introFresh: 'La tua settimana inizia con parole nuove',
+    times: (n: number): string => (n === 1 ? 'volta' : 'volte'),
     introCta: 'Vedi la mia settimana',
     fromRanked: (rival: string | null) =>
       rival ? `Dalla tua Ranked contro ${rival}` : 'Da una Ranked',
@@ -478,6 +450,9 @@ export const coachPlanStrings = defineStrings({
     exitTitle: 'Uscire dalla sessione?',
     exitBody: (usesFree: boolean) =>
       `Se torni oggi, continua la stessa sessione.${usesFree ? ' Non ne usi un’altra gratis.' : ''}`,
+    exitQuizTitle: 'Uscire dalle domande?',
+    exitQuizBody: (usesFree: boolean) =>
+      `Se esci ora non si salva nulla e la prossima volta ricominci da capo.${usesFree ? ' Non usi nessuna sessione gratuita.' : ''}`,
     stay: 'Continua',
     leave: 'Esci',
     preparing: 'Preparo la tua sessione…',
@@ -493,24 +468,21 @@ export const coachPlanStrings = defineStrings({
   },
   fr: {
     title: 'Coach',
-    today: (day: number, min: number) => `Aujourd’hui, jour ${day}, environ ${min} min`,
     day: (n: number) => `Jour ${n}`,
     check: (topic: string) => `C’est resté ? ${topic}`,
     checkOpen: 'Ce que tu as pratiqué est resté ?',
     mistakes: 'Ce que tu rates cette semaine',
     beforeAfter: 'Avant et maintenant',
     open: 'Ça dépend de ce que tu rates',
-    quiz: '6 questions pour te connaître',
-    whyQuiz: 'Elles me montrent ce qu’il te faut pratiquer.',
-    whyOpen: 'Tu pratiques ce que tu as déjà vu, et ce que tu rates prépare les prochains jours.',
-    whyLessons: (n: number) =>
-      n === 1 ? 'Tu l’as raté dans une leçon.' : `Tu l’as raté ${n} fois dans tes leçons.`,
-    whyRanked: (n: number, rival: string | null) =>
-      `Tu l’as raté ${n} fois en Ranked${rival ? `, la dernière contre ${rival}` : ''}.`,
-    whyBoth: (n: number) => `Tu l’as raté ${n} fois entre les leçons et Ranked.`,
-    whyCheck: 'Tu l’as déjà pratiqué. Voyons si tu y arrives encore.',
-    whyMistakes: 'Tes erreurs les plus récentes, à corriger avant qu’elles restent.',
-    whyBefore: 'Les phrases que tu as ratées cette semaine, encore une fois.',
+    was: 'C’était comment ?',
+    still: 'Tu y arrives encore ?',
+    slipped: (yesterday: boolean) => (yesterday ? 'Ça t’a échappé hier' : 'Ça t’a échappé'),
+    missed: 'Ce qui t’a échappé',
+    newWords: 'Nouveaux mots',
+    minutes: (n: number) => `${n} min`,
+    toWeek: (day: number) => `Jour ${day} sur 7. Voir ta semaine`,
+    askTitle: 'Je te connais encore peu',
+    askBody: 'Joue 6 questions et je prépare ta semaine.',
     start: 'Commencer',
     advance: (n: number) => `Avancer le jour ${n}`,
     free: (i: number, n: number) => `Gratuit, ${i} sur ${n}`,
@@ -548,20 +520,13 @@ export const coachPlanStrings = defineStrings({
       'Tu n’as pas encore d’erreurs enregistrées. Quand tu rates quelque chose, tu le retrouves ici.',
     trainErrors: 'Travailler mes erreurs',
     goToday: 'Aller à la séance du jour',
-    introTitle: (n: number) =>
-      n === 1 ? 'J’ai regardé ton erreur' : `J’ai regardé tes ${n} erreurs`,
-    introFrom: (lessons: number, ranked: number) =>
-      ranked === 0
-        ? 'Elles viennent de tes leçons.'
-        : lessons === 0
-          ? 'Elles viennent de tes Ranked.'
-          : `${lessons} de tes leçons et ${ranked} de Ranked.`,
-    introTopics: (n: number) =>
-      n === 0
-        ? 'J’ai préparé ta semaine pour que tu les surmontes.'
-        : n === 1
-          ? 'J’ai préparé ta semaine autour du thème le plus difficile pour toi.'
-          : `J’ai préparé ta semaine avec les ${n} thèmes les plus difficiles pour toi.`,
+    introMine: 'erreurs à toi',
+    introNew: 'nouvelles erreurs',
+    introFound: 'Je sais par où commencer',
+    introMost: 'Ce qui t’échappe le plus',
+    introLeft: 'Il ne te reste que ça à travailler',
+    introFresh: 'Ta semaine commence par de nouveaux mots',
+    times: (_n: number): string => 'fois',
     introCta: 'Voir ma semaine',
     fromRanked: (rival: string | null) => (rival ? `De ta Ranked contre ${rival}` : 'D’une Ranked'),
     fromLesson: 'Tu l’as ratée dans une leçon',
@@ -601,6 +566,9 @@ export const coachPlanStrings = defineStrings({
     exitTitle: 'Quitter la séance ?',
     exitBody: (usesFree: boolean) =>
       `Si tu reviens aujourd’hui, la même séance continue.${usesFree ? ' Tu n’en utilises pas une autre gratuite.' : ''}`,
+    exitQuizTitle: 'Quitter les questions ?',
+    exitQuizBody: (usesFree: boolean) =>
+      `Si tu quittes maintenant, rien n’est enregistré et tu recommenceras au début.${usesFree ? ' Tu n’utilises aucune séance gratuite.' : ''}`,
     stay: 'Continuer',
     leave: 'Quitter',
     preparing: 'Je prépare ta séance…',

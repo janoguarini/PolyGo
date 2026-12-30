@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import {
   Button,
+  Card,
   EmptyState,
   ErrorState,
   LoadingState,
@@ -15,6 +16,7 @@ import { useCoachErrors, useCoachOn, type CoachState } from '@/features/coach/pl
 import { usePlanCopy } from '@/features/coach/plan/copy';
 import { useTraining } from '@/features/coach/plan/train';
 import { ErrorRow } from '@/features/coach/plan/ErrorRow';
+import { Piles } from '@/features/coach/plan/Piles';
 
 const STATES: CoachState[] = [0, 1, 2];
 
@@ -47,22 +49,33 @@ export default function CoachErrorsScreen() {
       ) : items.length === 0 ? (
         <EmptyState title={t.errorsEmpty} />
       ) : (
-        STATES.map((state) => {
-          const list = items.filter((i) => i.state === state);
-          return list.length === 0 ? null : (
-            <View key={state} style={styles.section}>
-              <Text variant="heading" color="textStrong" accessibilityRole="header">
-                {t.states[state]}
-              </Text>
-              {list.map((e) => (
-                <ErrorRow key={e.key} error={e} />
-              ))}
-            </View>
-          );
-        })
+        <>
+          <Card style={styles.piles}>
+            <Piles counts={errors.data.counts} />
+            <Text variant="caption" color="text" align="center">
+              {t.progressSub}
+            </Text>
+          </Card>
+          {STATES.map((state) => {
+            const list = items.filter((i) => i.state === state);
+            return list.length === 0 ? null : (
+              <View key={state} style={styles.section}>
+                <Text variant="heading" color="textStrong" accessibilityRole="header">
+                  {t.states[state]}
+                </Text>
+                {list.map((e) => (
+                  <ErrorRow key={e.key} error={e} />
+                ))}
+              </View>
+            );
+          })}
+        </>
       )}
     </Screen>
   );
 }
 
-const styles = StyleSheet.create({ section: { marginBottom: spacing.lg } });
+const styles = StyleSheet.create({
+  section: { marginBottom: spacing.lg },
+  piles: { gap: spacing.md },
+});

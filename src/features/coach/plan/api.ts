@@ -16,7 +16,7 @@ import { requireSupabase } from '@/lib/supabase';
 
 import { coachKeys } from '../api';
 import { invokeCoachPatterns } from '../patterns';
-import { useSimulatedHome } from './simulate';
+import { simulateSeen, simulating, useSimulatedHome } from './simulate';
 
 export type CoachHomeOn = Extract<CoachHome, { enabled: true }>;
 export type CoachDay = NonNullable<CoachHomeOn['plan']>['days'][number];
@@ -125,14 +125,18 @@ export interface OpenedChest {
 export const openCoachChest = (plan: string) =>
   rpc<OpenedChest>('open_coach_chest', { p_plan: plan });
 
-/** «Miré tus 33 errores»: vista una vez, no vuelve a salir (tampoco en otro teléfono). */
+/** Sus errores presentados, la primera vez o con nuevos: vistos, no vuelven a salir (tampoco en otro teléfono). */
 export function useIntroSeen() {
   const qc = useQueryClient();
   const userId = useAuth().session?.user.id ?? 'anonymous';
   return useCallback(
     (planId: string) => {
-      qc.setQueryData<CoachHome>(coachPlanKeys.home(userId), (old) =>
-        old?.enabled && old.plan ? { ...old, plan: { ...old.plan, intro: null } } : old,
+      if (simulating()) return simulateSeen();
+      const queryKey = coachPlanKeys.home(userId);
+      // Una respuesta que venía en camino no lo sabe y la mostraría otra vez.
+      void qc.cancelQueries({ queryKey });
+      qc.setQueryData<CoachHome>(queryKey, (old) =>
+        old?.enabled && old.plan ? { ...old, news: null, plan: { ...old.plan, intro: null } } : old,
       );
       void rpc('coach_intro_seen', { p_plan: planId }).catch(() => {});
     },
