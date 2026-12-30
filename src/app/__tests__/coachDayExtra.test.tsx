@@ -39,7 +39,10 @@ jest.mock('@/features/learning/hooks', () => ({ useCurriculum: () => ({ data: {}
 jest.mock('@/features/learning/invalidate', () => ({
   invalidateLearningProgress: () => Promise.resolve(),
 }));
-jest.mock('@/features/coach/plan/simulate', () => ({ simulating: () => false }));
+jest.mock('@/features/coach/plan/simulate', () => ({
+  simulating: () => false,
+  simulatedAsk: () => false,
+}));
 jest.mock('@/features/coach/plan/stage', () => ({ useCoachStage: () => undefined }));
 jest.mock('@/features/coach/plan/WeekEnd', () => ({ WeekEnd: () => null }));
 jest.mock('@/features/xp/api', () => ({ useXp: () => ({ data: undefined }) }));
@@ -67,6 +70,7 @@ jest.mock('@/features/coach/plan/api', () => ({
   startExtra: (...a: unknown[]) => mockExtra(...a),
   startPlan: jest.fn(),
   invalidateCoach: jest.fn(),
+  useIntroSeen: () => jest.fn(),
   useCoachHome: () => ({
     data: { enabled: true, plus: true, plan: { days: [] }, extra: mockLeft },
   }),
