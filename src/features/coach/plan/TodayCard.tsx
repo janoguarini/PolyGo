@@ -20,7 +20,7 @@ import { coachWeekStrings } from '@/i18n/screens/coachWeek';
 
 import type { CoachHomeOn } from './api';
 import { nextTitle, PLAN_MINUTES, QUIZ_MINUTES, todayOf, todayTitle, usePlanCopy } from './copy';
-import { DayStrip, NARROW } from './DayStrip';
+import { DayStrip, NARROW, SHORT } from './DayStrip';
 import { trackCoach, useSeen } from './events';
 import { useNextStep } from './nextStep';
 import { daysBetween } from './result';
@@ -56,6 +56,7 @@ export function TodayCard({
   const next = useNextStep();
   /** Quedan errores o palabras nuevas para hoy. */
   const left = home.extra !== null;
+  const card = [styles.card, useWindowDimensions().height < SHORT && styles.short];
   const free = door?.kind === 'day' ? door.free : null;
   useSeen(
     'plus_offer_shown',
@@ -73,7 +74,7 @@ export function TodayCard({
 
   if (status === 'done') {
     return (
-      <BrandCard contentStyle={styles.card}>
+      <BrandCard contentStyle={card}>
         {strip}
         <View>
           <Text style={[styles.kick, styles.done]}>{t.done}</Text>
@@ -111,7 +112,7 @@ export function TodayCard({
   const slipped = focus?.why === 'escaped';
   const still = !slipped && (focus?.why === 'ready' || day.kind === 'check');
   return (
-    <BrandCard highlight glow contentStyle={styles.card}>
+    <BrandCard highlight glow contentStyle={card}>
       {strip}
       <Title text={todayTitle(t, home, day)} />
       {focus ? (
@@ -173,7 +174,7 @@ function AskCard({ onStart }: { onStart: () => void }) {
   return (
     <BrandCard highlight glow contentStyle={styles.askCard}>
       <View style={styles.center} pointerEvents="none">
-        <Mascot pose="wave" height={170} />
+        <Mascot pose="wave" height={130} />
       </View>
       <Text style={[styles.title, styles.medium]} align="center" accessibilityRole="header">
         {t.askTitle}
@@ -248,7 +249,8 @@ function Mark({ locked }: { locked: boolean }) {
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
-    card: { gap: 18, padding: spacing.xl },
+    card: { gap: 12, padding: spacing.lg },
+    short: { gap: 9, padding: 14 },
     title: {
       fontSize: 32,
       lineHeight: 36,
@@ -267,7 +269,7 @@ const useStyles = themedStyles(() =>
       marginBottom: spacing.xs,
     },
     done: { color: colors.success },
-    phrase: { backgroundColor: colors.inset, borderRadius: 18, padding: spacing.lg, gap: 12 },
+    phrase: { backgroundColor: colors.inset, borderRadius: 18, padding: 14, gap: 8 },
     wrong: { fontSize: 20, lineHeight: 26 },
     question: { flexDirection: 'row', alignItems: 'center', gap: 10 },
     ask: {
@@ -310,7 +312,7 @@ const useStyles = themedStyles(() =>
       color: colors.onPrimary,
       opacity: 0.8,
     },
-    askCard: { gap: 12, padding: spacing.xl },
+    askCard: { gap: 12, padding: spacing.lg },
     center: { alignItems: 'center' },
     askBody: { fontSize: 17, lineHeight: 24, marginBottom: spacing.sm },
   }),
