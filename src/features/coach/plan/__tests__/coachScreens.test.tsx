@@ -242,6 +242,16 @@ describe('la pestaña', () => {
     mockReader = true;
   });
 
+  it('el zorro se asoma a la tarjeta con el día listo o con candado; con el día hecho festeja', async () => {
+    const tab = (h: CoachHomeOn) => <CoachTab home={h} refreshing={false} onRefresh={jest.fn()} />;
+    const ready = await render(tab(home({})));
+    expect(screen.getByTestId('lean-fox')).toBeTruthy();
+    await ready.rerender(tab(home({ day: 3, free: 0 })));
+    expect(screen.getByTestId('lean-fox')).toBeTruthy();
+    await ready.rerender(tab(home({ day: 2, doneToday: true })));
+    expect(screen.queryByTestId('lean-fox')).toBeNull();
+  });
+
   it('con las 6 preguntas, Palabra del día sigue y la semana todavía no', async () => {
     await render(
       <CoachTab home={home({ ask: true, errors: 1 })} refreshing={false} onRefresh={jest.fn()} />,

@@ -8,10 +8,11 @@ import { withPacedAd } from '@/features/ads';
 import { AdActivityRecorder } from '@/features/ads/AdActivity';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useAffordableNotice } from '@/features/cosmetics/affordable';
-import { LessonCoachNotice } from '@/features/coach/plan/LessonCoachNotice';
+import { LessonCoachNotice, useLessonCoachNotice } from '@/features/coach/plan/LessonCoachNotice';
 import { AffordableNotice } from '@/features/cosmetics/AffordableNotice';
 import type { AttemptInput, GradedAttemptInput, LearningSummary } from '@/features/learning/api';
 import { SessionPlayer } from '@/features/learning/components/SessionPlayer';
+import { SimulationFrame } from '@/features/coach/plan/SimulationFrame';
 import { SessionResults } from '@/features/learning/components/SessionResults';
 import { WritingPracticeCard } from '@/features/learning/components/WritingPracticeCard';
 import {
@@ -119,6 +120,11 @@ function LessonScreen() {
       submit.isSuccess &&
       !submit.data.achievements_unlocked?.length &&
       !levelUp.expected,
+  );
+
+  // Con la lección guardada y los resultados a la vista: cuántos errores tiene para entrenar.
+  const coachNotice = useLessonCoachNotice(
+    Boolean(finished) && submit.isSuccess && !celebration.screen && !levelUp.screen,
   );
 
   // Sólo se usa si cubre exactamente los ejercicios cargados y con la misma versión: si el contenido
@@ -264,46 +270,54 @@ function LessonScreen() {
       {hasNext && next ? <WarmLesson lessonId={next.id} /> : null}
       {/* Intersticial cada 2 lecciones (o 3 Ranked / 2 repasos), al salir de los resultados. */}
       <AdActivityRecorder kind="lesson" sessionKey={sessionId} />
-      <SessionResults
-        title={content.data.lesson.title}
-        takeaways={content.data.lesson.takeaways}
-        stats={sessionStats(finished.state)}
-        durationSeconds={Math.round((finished.endedAt.getTime() - startedAt.getTime()) / 1000)}
-        words={content.data.words}
-        saving={submit.isPending}
-        saveError={submit.error}
-        saved={submit.isSuccess}
-        achievements={submit.data?.achievements_unlocked ?? []}
-        onRetrySave={() => save(finished.attempts, finished.graded)}
-        extra={<WritingPracticeCard lessonId={id} />}
-        reward={
-          <XpRewardCard
-            before={xpBefore}
-            saved={submit.isSuccess}
-            nextGain={nextGain}
-            predictedGain={predictedGain}
-          />
-        }
-        notice={
-          <LessonCoachNotice saved={submit.isSuccess}>
-            {affordable ? <AffordableNotice item={affordable} /> : null}
-          </LessonCoachNotice>
-        }
-        polys={finished.polys}
-        primaryXp={xpBefore ? nextGain : undefined}
-        primaryLabel={hasNext ? t.nextLesson : t.backToPath}
-        onPrimary={withPacedAd(
-          celebration.guard(() =>
-            hasNext && next
-              ? router.replace({ pathname: '/lesson/[id]', params: { id: next.id } })
-              : router.dismissTo('/'),
-          ),
-        )}
-        onExit={exitResults}
-        levelUp={
-          levelUp.expected ? { onNext: levelUp.guard('exit'), waiting: levelUp.waiting } : undefined
-        }
-      />
+      <SimulationFrame>
+        <SessionResults
+          title={content.data.lesson.title}
+          takeaways={content.data.lesson.takeaways}
+          stats={sessionStats(finished.state)}
+          durationSeconds={Math.round((finished.endedAt.getTime() - startedAt.getTime()) / 1000)}
+          words={content.data.words}
+          saving={submit.isPending}
+          saveError={submit.error}
+          saved={submit.isSuccess}
+          achievements={submit.data?.achievements_unlocked ?? []}
+          onRetrySave={() => save(finished.attempts, finished.graded)}
+          extra={<WritingPracticeCard lessonId={id} />}
+          reward={
+            <XpRewardCard
+              before={xpBefore}
+              saved={submit.isSuccess}
+              nextGain={nextGain}
+              predictedGain={predictedGain}
+            />
+          }
+          notice={
+            coachNotice ? (
+              <LessonCoachNotice errors={coachNotice.errors} onPress={coachNotice.open} />
+            ) : affordable ? (
+              <AffordableNotice item={affordable} />
+            ) : null
+          }
+          // Son los mismos errores que dice la fila del Coach.
+          hideMistakeWords={coachNotice !== null}
+          polys={finished.polys}
+          primaryXp={xpBefore ? nextGain : undefined}
+          primaryLabel={hasNext ? t.nextLesson : t.backToPath}
+          onPrimary={withPacedAd(
+            celebration.guard(() =>
+              hasNext && next
+                ? router.replace({ pathname: '/lesson/[id]', params: { id: next.id } })
+                : router.dismissTo('/'),
+            ),
+          )}
+          onExit={exitResults}
+          levelUp={
+            levelUp.expected
+              ? { onNext: levelUp.guard('exit'), waiting: levelUp.waiting }
+              : undefined
+          }
+        />
+      </SimulationFrame>
     </>
   );
 }

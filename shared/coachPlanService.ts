@@ -213,13 +213,12 @@ async function syncPlan(
 ): Promise<PlanMaterials> {
   await classifyPendingErrors(db, userId);
   const where = { p_user: userId, p_version: CLASSIFIER_VERSION };
-  const rows = (await db('coach_unsynced_errors', {
-    ...where,
-    p_limit: PENDING_LIMIT,
-  })) as UnsyncedError[];
+  type Course = { target: string; source: string };
+  const [rows, course] = (await Promise.all([
+    db('coach_unsynced_errors', { ...where, p_limit: PENDING_LIMIT }),
+    db('coach_course', { p_user: userId }),
+  ])) as [UnsyncedError[], Course | Course[]];
   // Primero el tema de los de Ranked: coach_save_items los pasa ya con su tema.
-  const course = (await db('coach_course', { p_user: userId })) as
-    { target: string; source: string } | { target: string; source: string }[];
   const active = Array.isArray(course) ? course[0]! : course;
   await classifyPendingRanked(db, userId, active);
   await db('coach_save_items', {
@@ -258,25 +257,33 @@ export async function coachHome(
 ): Promise<CoachHome> {
   if ((await db('coach_plan_enabled', { p_user: userId })) !== true) return { enabled: false };
   const ctx = await syncPlan(db, userId, timeZone);
-  const pushItem = (await db('coach_push_item', { p_user: userId, p_tz: timeZone })) as {
-    text: string;
-    on: string;
-  } | null;
   const supported = hasPlan(ctx);
   const course = courseOf(ctx);
-  const chest = supported
-    ? ((await db('coach_chest', {
-        p_user: userId,
-        p_target: course.target,
-        p_source: course.source,
-      })) as CoachChest)
-    : null;
+  const focus = supported && ctx.started ? focusOf(ctx) : null;
+  const more = supported && ctx.plus && ctx.plan !== null && ctx.done_today > 0;
+  // Sólo leen, y ninguna depende de otra: juntas. Cada viaje a la base cuenta.
+  const [pushItem, chest, fresh, extra] = await Promise.all([
+    supported
+      ? (db('coach_push_item', { p_user: userId, p_tz: timeZone }) as Promise<{
+          text: string;
+          on: string;
+        } | null>)
+      : null,
+    supported
+      ? (db('coach_chest', {
+          p_user: userId,
+          p_target: course.target,
+          p_source: course.source,
+        }) as Promise<CoachChest>)
+      : null,
+    supported && ctx.started && !focus && onlyNew(db, userId, ctx),
+    more ? extraLeft(db, userId, timeZone) : null,
+  ]);
   const states = new Map(ctx.topics.map((t) => [t.key, t.state]));
   const locked = lockedDays(ctx);
   const { plan } = ctx;
   // Los de ahora: pudo abrir el Coach con 1 error y volver después de otras lecciones.
   const errors = ctx.counts.to_train;
-  const focus = supported && ctx.started ? focusOf(ctx) : null;
   return {
     enabled: true,
     supported,
@@ -288,13 +295,11 @@ export async function coachHome(
     today: planToday(ctx),
     check_on: supported ? checkOn(ctx) : null,
     focus,
-    fresh: supported && ctx.started && !focus && (await onlyNew(db, userId, ctx)),
+    fresh,
     news: supported && ctx.started ? newsOf(ctx) : null,
     ask_first: supported && ctx.started && knowsLittle(ctx),
-    ...(supported && ctx.plus && ctx.plan && ctx.done_today > 0
-      ? { extra: await extraLeft(db, userId, timeZone) }
-      : {}),
-    push_item: supported ? pushItem : null,
+    ...(more ? { extra } : {}),
+    push_item: pushItem,
     chest,
     plan:
       plan && supported

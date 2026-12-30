@@ -1,7 +1,15 @@
 import * as Haptics from 'expo-haptics';
 import { X } from 'lucide-react-native';
 import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { checkAnswer, serializeAnswer, type AnswerVerdict } from '@shared/answers';
@@ -29,6 +37,7 @@ import { speechRecognitionAvailable } from '../speechRecognition';
 import { stopSpeaking } from '../speech';
 import { playerStrings } from '../strings';
 import { AnswerInput } from './AnswerInput';
+import { FitContext, useFitLevel } from './fit';
 import { createFooterSlot, PinnedFooter, PinnedFooterContext } from './pinnedFooter';
 import { DragScrollView } from './WordOrderBoard';
 import { AnswerRecap } from './AnswerRecap';
@@ -93,8 +102,8 @@ export interface StageAnswer {
 }
 
 /**
- * La sesión del Coach. Sin esto, el reproductor es el de siempre (lecciones, repasos, nivelación): lo que
- * cambia es racha de seguidas con sonido que sube, un festejo por sesión y el botón fijo abajo.
+ * La sesión del Coach. Sin esto, el reproductor es el de siempre (lecciones, repasos y errores de Ranked): lo
+ * que cambia es racha de seguidas con sonido que sube y un festejo por sesión.
  */
 export interface PlayerStage {
   /** Al lado de la barra: cuántos errores le quedan. */
@@ -197,9 +206,28 @@ export function SessionPlayer({
   // Respuesta correcta y explicación que dio el servidor, por ejercicio.
   const [revealed, setRevealed] = useState<Record<string, { explanation: string | null }>>({});
   const [footerSlot] = useState(createFooterSlot);
+  const { width, height, fontScale } = useWindowDimensions();
+  const scroll = useRef<ScrollViewInstance>(null);
   const shownAt = useRef(0);
   const exercise = currentExercise(state);
   const finishedReported = useRef(false);
+  // Cuánto se achica lo de arriba para que entre: se decide en cada intento, antes de pintar.
+  const tried = state.attempts.filter((a) => a.exerciseId === exercise?.id).length;
+  const attempt = `${exercise?.id}#${tried - (state.phase === 'feedback' ? 1 : 0)}`;
+  const { fit, viewport, content, measure } = useFitLevel(
+    [attempt, keyboardOpen, width, height, fontScale].join(),
+    pending === null,
+  );
+  useEffect(() => {
+    // Cada ejercicio empieza arriba; la corrección, si no entra todo, muestra el resumen.
+    if (state.phase === 'feedback') scroll.current?.scrollToEnd({ animated: false });
+    else scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [attempt, state.phase]);
+  // Con el teclado abierto, si no entra todo, lo que se ve es el campo (y la barra de caracteres), que van
+  // al final: se corrige al abrirse el teclado y al crecer el texto.
+  const showField = () => {
+    if (keyboardOpen) scroll.current?.scrollToEnd({ animated: false });
+  };
   // Corrección remota en curso (bloqueo síncrono contra el doble toque) y el intento en pantalla.
   const grading = useRef(false);
   const attemptKey = useRef<string | null>(null);
@@ -524,161 +552,189 @@ export function SessionPlayer({
     ) : null;
 
   return (
-    <SafeAreaView style={styles.fill} edges={['top', 'bottom']}>
-      <KeyboardAvoidingView style={styles.flex} behavior="padding">
-        <View style={styles.top}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t.exit}
-            onPress={onClose}
-            hitSlop={12}
-            style={styles.close}
-          >
-            <X color={colors.textMuted} size={26} />
-          </Pressable>
-          <View style={styles.flex}>
-            <ProgressBar value={progress(state)} height={10} accessibilityLabel={t.progress} />
-          </View>
-          {/* Racha dentro de la lección («🔥 3 seguidas»): va con el festejo del zorro. */}
-          {stage ? (
-            stage.counter(state.attempts)
-          ) : cheerEvery ? (
-            <LessonStreak count={inARow} />
-          ) : null}
-        </View>
-
-        <DragScrollView
-          contentContainerStyle={[styles.content, keyboardOpen && styles.contentKeyboard]}
-          keyboardShouldPersistTaps="handled"
-        >
-          {badge ? (
-            <View style={stage ? styles.badgeRow : undefined}>
-              <View style={[styles.badge, { borderColor: badge.color }]}>
-                <View style={[styles.badgeDot, { backgroundColor: badge.color }]} />
-                <Text variant="caption" color="textStrong" style={styles.badgeText}>
-                  {badge.label}
-                </Text>
-              </View>
-              {stage ? <LessonStreak count={inARow} /> : null}
-            </View>
-          ) : null}
-          {isRetry ? (
-            <View style={styles.meta}>
-              <Text variant="overline" color="streak">
-                {t.mistakeReview}
-              </Text>
-            </View>
-          ) : null}
-          <ExercisePrompt
-            tagAccessory={pinyinToggle}
-            exercise={shown}
-            answered={state.phase === 'feedback'}
-            spoken={speaking}
-            noAudio={listeningPaused}
-            picture={picture}
-            emojis={emojis}
-            blankFill={blankFill}
-            newWord={
-              newWord
-                ? {
-                    meaning: exercise.answer,
-                    revealed: hintRevealed,
-                    onReveal: () => setHintsRevealed((prev) => new Set(prev).add(exercise.id)),
-                  }
-                : undefined
-            }
-          />
-          {allowCantListen && needsAudio && !listeningPaused && state.phase === 'answering' ? (
+    <FitContext value={fit}>
+      <SafeAreaView style={styles.fill} edges={['top', 'bottom']}>
+        <KeyboardAvoidingView style={styles.flex} behavior="padding">
+          <View style={styles.top}>
             <Pressable
               accessibilityRole="button"
-              accessibilityHint={t.cantListenHint(PAUSE_MINUTES)}
-              onPress={() => {
-                stopSpeaking();
-                pauseListening();
-              }}
-              hitSlop={8}
-              style={styles.cantListen}
+              accessibilityLabel={t.exit}
+              onPress={onClose}
+              hitSlop={12}
+              style={styles.close}
             >
-              <Text variant="bodyStrong" color="textMuted" align="center">
-                {t.cantListen}
-              </Text>
+              <X color={colors.textMuted} size={26} />
             </Pressable>
-          ) : null}
-          {state.phase === 'feedback' && state.lastVerdict ? (
-            // Abajo, donde estaba "Comprobar": el pulgar no tiene que moverse.
-            <View style={styles.feedback}>
-              <View style={styles.recap}>
-                {stageAnswer ? stage!.recap(stageAnswer, recap) : recap}
-              </View>
-              {stage ? null : panel}
+            <View style={styles.flex}>
+              <ProgressBar value={progress(state)} height={10} accessibilityLabel={t.progress} />
             </View>
-          ) : (
-            <>
-              {/* La key reinicia la selección (o la grabación) en cada intento. */}
-              {speaking ? (
-                <SpeakAnswer
-                  key={`${exercise.id}-${attemptNumber}-speak`}
-                  exercise={exercise}
-                  locale={language.speechLocale}
-                  disabled={state.phase !== 'answering' || pending !== null}
-                  onSubmit={handleSubmit}
-                  onUseKeyboard={() => setKeyboardFor((s) => new Set(s).add(exercise.id))}
-                  onCantSpeak={() => pauseSpeaking()}
+            {/* Racha dentro de la lección («🔥 3 seguidas»): va con el festejo del zorro. */}
+            {stage ? (
+              stage.counter(state.attempts)
+            ) : cheerEvery ? (
+              <LessonStreak count={inARow} />
+            ) : null}
+          </View>
+
+          <View
+            ref={viewport}
+            style={styles.flex}
+            onLayout={() => {
+              measure();
+              showField();
+            }}
+          >
+            <DragScrollView
+              ref={scroll}
+              onContentSizeChange={showField}
+              contentContainerStyle={styles.grow}
+              keyboardShouldPersistTaps="handled"
+              alwaysBounceVertical={false}
+            >
+              <View
+                ref={content}
+                style={[
+                  styles.content,
+                  fit > 0 && styles.contentCompact,
+                  fit === 2 && styles.contentMinimal,
+                  keyboardOpen && styles.contentKeyboard,
+                ]}
+              >
+                {badge ? (
+                  <View style={stage ? styles.badgeRow : undefined}>
+                    <View style={[styles.badge, { borderColor: badge.color }]}>
+                      <View style={[styles.badgeDot, { backgroundColor: badge.color }]} />
+                      <Text variant="caption" color="textStrong" style={styles.badgeText}>
+                        {badge.label}
+                      </Text>
+                    </View>
+                    {stage ? <LessonStreak count={inARow} /> : null}
+                  </View>
+                ) : null}
+                {isRetry ? (
+                  <View style={styles.meta}>
+                    <Text variant="overline" color="streak">
+                      {t.mistakeReview}
+                    </Text>
+                  </View>
+                ) : null}
+                <ExercisePrompt
+                  tagAccessory={pinyinToggle}
+                  exercise={shown}
+                  answered={state.phase === 'feedback'}
+                  spoken={speaking}
+                  noAudio={listeningPaused}
+                  picture={picture}
+                  emojis={emojis}
+                  blankFill={blankFill}
+                  newWord={
+                    newWord
+                      ? {
+                          meaning: exercise.answer,
+                          revealed: hintRevealed,
+                          onReveal: () =>
+                            setHintsRevealed((prev) => new Set(prev).add(exercise.id)),
+                        }
+                      : undefined
+                  }
                 />
-              ) : (
-                <PinnedFooterContext value={stage ? footerSlot : null}>
-                  <AnswerInput
-                    key={`${exercise.id}-${attemptNumber}`}
-                    exercise={exercise}
-                    seed={seed}
-                    shownOptions={shownOptions?.[exercise.id]}
-                    disabled={state.phase !== 'answering' || pending !== null}
-                    onSubmit={handleSubmit}
-                    onSelect={
-                      exercise.type === 'fill_blank'
-                        ? (value) => setPicked(value === null ? null : { key: pickKey, value })
-                        : undefined
-                    }
-                  />
-                </PinnedFooterContext>
-              )}
-              {pending ? (
-                <View style={styles.pending} accessibilityLiveRegion="polite">
-                  <Text color={pending.failed ? 'danger' : 'textMuted'} align="center">
-                    {pending.failed ? t.checkFailed : t.checking}
-                  </Text>
-                  {pending.failed ? (
-                    <Button
-                      label={t.retry}
-                      variant="secondary"
-                      onPress={() => void gradeRemotely(pending.answer, pending.responseMs)}
-                    />
-                  ) : null}
-                </View>
-              ) : null}
-            </>
-          )}
-        </DragScrollView>
-        {/* El Coach: fijo abajo, así «Comprobar» y «Continuar» se ven siempre (también con letra grande). */}
-        {stage ? (
+                {allowCantListen &&
+                needsAudio &&
+                !listeningPaused &&
+                state.phase === 'answering' ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityHint={t.cantListenHint(PAUSE_MINUTES)}
+                    onPress={() => {
+                      stopSpeaking();
+                      pauseListening();
+                    }}
+                    hitSlop={8}
+                    style={styles.cantListen}
+                  >
+                    <Text variant="bodyStrong" color="textMuted" align="center">
+                      {t.cantListen}
+                    </Text>
+                  </Pressable>
+                ) : null}
+                {state.phase === 'feedback' && state.lastVerdict ? (
+                  <View style={styles.recap}>
+                    {stageAnswer ? stage!.recap(stageAnswer, recap) : recap}
+                  </View>
+                ) : (
+                  <PinnedFooterContext value={footerSlot}>
+                    {/* La key reinicia la selección (o la grabación) en cada intento. */}
+                    {speaking ? (
+                      <SpeakAnswer
+                        key={`${exercise.id}-${attemptNumber}-speak`}
+                        exercise={exercise}
+                        locale={language.speechLocale}
+                        disabled={state.phase !== 'answering' || pending !== null}
+                        onSubmit={handleSubmit}
+                        onUseKeyboard={() => setKeyboardFor((s) => new Set(s).add(exercise.id))}
+                        onCantSpeak={() => pauseSpeaking()}
+                      />
+                    ) : (
+                      <AnswerInput
+                        key={`${exercise.id}-${attemptNumber}`}
+                        exercise={exercise}
+                        seed={seed}
+                        shownOptions={shownOptions?.[exercise.id]}
+                        disabled={state.phase !== 'answering' || pending !== null}
+                        onSubmit={handleSubmit}
+                        onSelect={
+                          exercise.type === 'fill_blank'
+                            ? (value) => setPicked(value === null ? null : { key: pickKey, value })
+                            : undefined
+                        }
+                      />
+                    )}
+                    {pending && !pending.failed ? (
+                      <Text color="textMuted" align="center" accessibilityLiveRegion="polite">
+                        {t.checking}
+                      </Text>
+                    ) : null}
+                  </PinnedFooterContext>
+                )}
+              </View>
+            </DragScrollView>
+          </View>
+          {/* Fijo abajo: «Comprobar» y «Continuar» se ven siempre, en el mismo lugar (también con letra grande). */}
+          {pending?.failed ? (
+            <View style={styles.pinned} accessibilityLiveRegion="polite">
+              <Text color="danger" align="center">
+                {t.checkFailed}
+              </Text>
+              <Button
+                label={t.retry}
+                variant="secondary"
+                onPress={() => void gradeRemotely(pending.answer, pending.responseMs)}
+              />
+            </View>
+          ) : null}
           <PinnedFooter
             slot={footerSlot}
-            wrap={(node) => <View style={[styles.pinned, styles.pinnedCheck]}>{node}</View>}
+            onLaidOut={measure}
+            wrap={(node) => (
+              <View testID="pinned-footer" style={styles.pinned}>
+                {node}
+              </View>
+            )}
+          />
+          {panel ? <View style={styles.pinned}>{panel}</View> : null}
+        </KeyboardAvoidingView>
+        {stage ? <StreakGlow on={inARow >= STAGE_GLOW_FROM} color={badge?.color} /> : null}
+        {/* Montado toda la lección (invisible): el zorro aparece al instante y siempre se ve. */}
+        {cheerEvery || (stage && !stage.calm) ? (
+          <FoxCheer
+            count={cheer}
+            player={cheerPlayer}
+            title={stage?.cheerTitle}
+            onDone={() => setCheerDone(correctCount)}
           />
         ) : null}
-        {stage && panel ? <View style={styles.pinned}>{panel}</View> : null}
-      </KeyboardAvoidingView>
-      {stage ? <StreakGlow on={inARow >= STAGE_GLOW_FROM} color={badge?.color} /> : null}
-      {/* Montado toda la lección (invisible): el zorro aparece al instante y siempre se ve. */}
-      {cheerEvery || (stage && !stage.calm) ? (
-        <FoxCheer
-          count={cheer}
-          player={cheerPlayer}
-          title={stage?.cheerTitle}
-          onDone={() => setCheerDone(correctCount)}
-        />
-      ) : null}
-    </SafeAreaView>
+      </SafeAreaView>
+    </FitContext>
   );
 }
 
@@ -745,8 +801,12 @@ const useStyles = themedStyles(() =>
     close: { width: 32, height: 44, justifyContent: 'center' },
     meta: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     badgeRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
-    pinned: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
-    pinnedCheck: { paddingTop: spacing.sm, gap: spacing.sm },
+    pinned: {
+      paddingHorizontal: spacing.xl,
+      paddingTop: spacing.sm,
+      paddingBottom: spacing.sm,
+      gap: spacing.sm,
+    },
     badge: {
       flexShrink: 1,
       flexDirection: 'row',
@@ -774,10 +834,11 @@ const useStyles = themedStyles(() =>
     cantListen: { alignSelf: 'center', paddingVertical: spacing.xs },
     flex: { flex: 1 },
     content: { padding: spacing.xl, paddingTop: spacing.lg, gap: spacing.xl, flexGrow: 1 },
+    contentCompact: { paddingTop: spacing.sm, paddingBottom: spacing.sm, gap: spacing.md },
+    contentMinimal: { paddingTop: spacing.xs, paddingBottom: spacing.xs, gap: spacing.sm },
     contentKeyboard: { paddingTop: spacing.sm, paddingBottom: spacing.sm, gap: spacing.lg },
-    feedback: { flex: 1, gap: spacing.xl },
+    grow: { flexGrow: 1 },
     // Ocupa el hueco entre el enunciado y el panel, con el resumen centrado.
-    recap: { flex: 1, justifyContent: 'center' },
-    pending: { gap: spacing.sm },
+    recap: { flexGrow: 1, justifyContent: 'center' },
   }),
 );

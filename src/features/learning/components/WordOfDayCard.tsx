@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { readingDictionary, type ReadingDictionary } from '@shared/readings';
 
@@ -23,6 +23,7 @@ export function WordOfDayCard({
   word,
   label,
   translated = false,
+  compact = false,
   onPlay,
   children,
 }: {
@@ -31,6 +32,8 @@ export function WordOfDayCard({
   label?: string;
   /** Con la traducción del ejemplo. */
   translated?: boolean;
+  /** Más baja: en el Coach tiene que entrar debajo de la tarjeta de hoy. */
+  compact?: boolean;
   onPlay?: () => void;
   /** Debajo del ejemplo (el Coach: por qué salió y cómo ponerla en la pantalla). */
   children?: ReactNode;
@@ -38,21 +41,29 @@ export function WordOfDayCard({
   const styles = useStyles();
   const t = useStrings(practiceStrings);
   const readings = useWordReadings(word);
+  const tight = useWindowDimensions().height < SHORT_SCREEN && compact;
   return (
-    <BrandCard glow contentStyle={styles.wordCard}>
+    <BrandCard
+      glow
+      contentStyle={[styles.wordCard, compact && styles.compactCard, tight && styles.tightCard]}
+    >
       {/* Todo centrado: la etiqueta, la palabra en dorado (protagonista) y su ejemplo. */}
-      <View style={styles.wordTop}>
+      <View style={[styles.wordTop, tight && styles.tightTop]}>
         <View style={styles.overlinePill}>
           <Text variant="overline" style={styles.goldText}>
             ⭐ {label ?? t.wordOfDay}
           </Text>
         </View>
-        <View style={styles.speak}>
+        <View style={[styles.speak, tight && styles.tightSpeak]}>
           <SpeakButton text={word.text} onPlay={onPlay} />
         </View>
       </View>
       {/* Sólo la palabra, sin emoji: centrada y protagonista. */}
-      <Text style={styles.word} numberOfLines={2} adjustsFontSizeToFit>
+      <Text
+        style={[styles.word, compact && styles.compactWord]}
+        numberOfLines={2}
+        adjustsFontSizeToFit
+      >
         {capitalize(word.text)}
       </Text>
       {readings && word.romanization ? (
@@ -68,7 +79,7 @@ export function WordOfDayCard({
       </Text>
       {word.example_en ? (
         <>
-          <View style={styles.divider} />
+          <View style={[styles.divider, compact && styles.compactDivider]} />
           {readings ? (
             <ChineseExample sentence={word.example_en} word={word.text} readings={readings} />
           ) : (
@@ -177,9 +188,13 @@ function capitalize(text: string): string {
   return text ? text.charAt(0).toLocaleUpperCase() + text.slice(1) : text;
 }
 
+/** Por debajo de este alto la etiqueta va más pegada a la palabra. */
+const SHORT_SCREEN = 830;
+
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     wordCard: { gap: spacing.sm, padding: spacing.lg, alignItems: 'center' },
+    compactCard: { gap: spacing.xs, padding: 14 },
     // Etiqueta centrada; el parlante va a la derecha sin correrla del centro.
     wordTop: {
       alignSelf: 'stretch',
@@ -187,6 +202,9 @@ const useStyles = themedStyles(() =>
       justifyContent: 'center',
       minHeight: 40,
     },
+    tightCard: { padding: 12 },
+    tightTop: { minHeight: 28 },
+    tightSpeak: { top: 0 },
     speak: { position: 'absolute', right: 0 },
     goldText: { color: colors.gold },
     overlinePill: {
@@ -208,12 +226,16 @@ const useStyles = themedStyles(() =>
       textShadowOffset: { width: 0, height: 0 },
       textShadowRadius: 14,
     },
+    // El aire de abajo es para las letras que bajan («g»); no ocupa lugar.
+    compactWord: { fontSize: 40, lineHeight: 46, paddingBottom: 4, marginBottom: -4 },
     divider: {
       height: 1,
       alignSelf: 'stretch',
       marginVertical: spacing.xs,
       backgroundColor: colors.brandBorder,
     },
+    // Con la separación de la tarjeta, 6 a cada lado.
+    compactDivider: { marginVertical: 6 - spacing.xs },
     example: { lineHeight: 24, textAlign: 'center' },
     zhExample: {
       flexDirection: 'row',

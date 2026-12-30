@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Text } from 'react-native';
 
 import type { XpState } from '@/features/xp/api';
 import { resetXpAnnouncements, xpAnnouncementsSuppressed } from '@/features/xp/announce';
@@ -6,6 +7,7 @@ import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { __setInterfaceLanguageForTests } from '@/i18n';
 
 import { SessionResults, sessionStars, splitLessonPart } from '../components/SessionResults';
+import type { WordRow } from '../api';
 import type { SessionStats } from '../player';
 
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
@@ -127,6 +129,38 @@ describe('resultados de la sesión', () => {
     expect(next).not.toBeDisabled();
     await fireEvent.press(next);
     expect(onPrimary).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('«palabras para repasar»', () => {
+  const results = (over: object) => (
+    <SessionResults
+      title="Saludos"
+      stats={{
+        total: 5,
+        firstTryCorrect: 4,
+        accuracy: 0.8,
+        mistakes: [{ id: 'e1', wordIds: ['w1'] }] as unknown as SessionStats['mistakes'],
+      }}
+      durationSeconds={32}
+      words={{ w1: { id: 'w1', text: 'house', translation_es: 'casa' } as WordRow }}
+      saving={false}
+      saveError={null}
+      saved
+      achievements={[]}
+      onRetrySave={jest.fn()}
+      primaryLabel="Siguiente lección"
+      onPrimary={jest.fn()}
+      onExit={jest.fn()}
+      {...over}
+    />
+  );
+  it('sale como siempre, y nunca junto con la fila del Coach', async () => {
+    const view = await render(results({}));
+    expect(screen.getByText('1 palabra para repasar')).toBeTruthy();
+    await view.rerender(results({ notice: <Text>33 errores</Text>, hideMistakeWords: true }));
+    expect(screen.getByText('33 errores')).toBeTruthy();
+    expect(screen.queryByText('1 palabra para repasar')).toBeNull();
   });
 });
 

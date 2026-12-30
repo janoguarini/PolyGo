@@ -2,6 +2,7 @@ import { StyleSheet, View, type ImageSourcePropType } from 'react-native';
 
 import {
   mascotCelebrate,
+  mascotLean,
   mascotPointDown,
   mascotPointUp,
   mascotThinking,
@@ -19,13 +20,16 @@ const POSES = {
   pointUp: mascotPointUp,
   thinking: mascotThinking,
   celebrate: mascotCelebrate,
+  /** Asomado a un borde: el corte del cuerpo está al 80 % del alto. */
+  lean: mascotLean,
 } satisfies Record<string, ImageSourcePropType>;
 
 export type MascotPose = keyof typeof POSES;
 const POSE_NAMES = Object.keys(POSES) as MascotPose[];
 
-/** Ancho / alto de las imágenes. */
-const aspect = (pose: MascotPose) => 480 / (pose === 'celebrate' ? 510 : 556);
+/** Ancho / alto de las imágenes: todas de 480 de ancho y casi todas de 556 de alto. */
+const HEIGHTS: Partial<Record<MascotPose, number>> = { celebrate: 510, lean: 613 };
+const aspect = (pose: MascotPose) => 480 / (HEIGHTS[pose] ?? 556);
 
 /** La mascota en una pose. `height` en puntos; el ancho sale de la proporción de la imagen. */
 export function Mascot({ pose, height = 200 }: { pose: MascotPose; height?: number }) {

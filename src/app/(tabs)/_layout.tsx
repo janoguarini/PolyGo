@@ -4,7 +4,7 @@ import { Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { colors, useTheme } from '@/design-system';
 import { useAuth } from '@/features/auth/AuthProvider';
-import { useCoachOn } from '@/features/coach/plan/api';
+import { useCoachEnabled } from '@/features/coach/plan/api';
 import { useCoachDot } from '@/features/coach/plan/learnCard';
 import { useFriends } from '@/features/friends/api';
 import { BattleInviteBanner } from '@/features/friends/components/BattleInviteBanner';
@@ -49,7 +49,7 @@ export default function TabsLayout() {
   useBattleInvitePush();
   // Tutorial (partida de prueba) para cuentas recién creadas.
   const userId = useAuth().session?.user.id;
-  const coachOn = useCoachOn() !== null;
+  const coachOn = useCoachEnabled();
   // Cerró la tarjeta de Aprender y le falta el día: queda un punto en la pestaña.
   const coachDot = useCoachDot();
   // La voz sintetizada habla en el idioma que estudiás.

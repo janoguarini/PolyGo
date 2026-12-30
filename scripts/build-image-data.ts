@@ -32,6 +32,7 @@ const IMAGES: Record<string, string> = {
   mascotPointDown: 'assets/mascot/point-down.webp',
   mascotPointUp: 'assets/mascot/point-up.webp',
   mascotThinking: 'assets/mascot/thinking.webp',
+  mascotLean: 'assets/mascot/coach-lean.webp',
   mascotRanked: 'assets/mascot/ranked.webp',
   mascotChallenge: 'assets/mascot/challenge.webp',
   mascotCelebrate: 'assets/mascot/celebrate.webp',

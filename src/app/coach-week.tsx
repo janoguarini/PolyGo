@@ -2,7 +2,7 @@ import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useCallback } from 'react';
 
 import { Button } from '@/design-system';
-import { useCoachOn } from '@/features/coach/plan/api';
+import { useCoachEnabled } from '@/features/coach/plan/api';
 import { usePlanCopy } from '@/features/coach/plan/copy';
 import { simulating } from '@/features/coach/plan/simulate';
 import { WeekEnd } from '@/features/coach/plan/WeekEnd';
@@ -12,7 +12,7 @@ import { useMyProfile } from '@/features/profile/hooks';
 export default function CoachWeekScreen() {
   const t = usePlanCopy();
   const { plan } = useLocalSearchParams<{ plan?: string }>();
-  const on = useCoachOn() !== null;
+  const on = useCoachEnabled();
   const language = useMyProfile().data?.profile.target_language;
   const close = useCallback(
     () => (router.canGoBack() ? router.back() : router.replace('/practice')),

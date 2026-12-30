@@ -68,7 +68,7 @@ jest.mock('@/features/coach/plan/api', () => ({
   useIntroSeen: () => mockSeen,
   useSimulatedHome: () => null,
   useCoachHome: () => ({
-    data: { enabled: true, plus: false, trial_remaining: 2, plan: { days: [] } },
+    known: { enabled: true, plus: false, trial_remaining: 2, plan: { days: [] } },
   }),
 }));
 jest.mock('@/features/learning/components/SessionPlayer', () => {

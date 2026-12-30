@@ -11381,11 +11381,10 @@ var context = (db, userId, timeZone) => db("coach_plan_context", {
 async function syncPlan(db, userId, timeZone) {
   await classifyPendingErrors(db, userId);
   const where = { p_user: userId, p_version: CLASSIFIER_VERSION };
-  const rows = await db("coach_unsynced_errors", {
-    ...where,
-    p_limit: PENDING_LIMIT
-  });
-  const course = await db("coach_course", { p_user: userId });
+  const [rows, course] = await Promise.all([
+    db("coach_unsynced_errors", { ...where, p_limit: PENDING_LIMIT }),
+    db("coach_course", { p_user: userId })
+  ]);
   const active = Array.isArray(course) ? course[0] : course;
   await classifyPendingRanked(db, userId, active);
   await db("coach_save_items", {
@@ -11418,19 +11417,24 @@ async function syncPlan(db, userId, timeZone) {
 async function coachHome(db, userId, timeZone) {
   if (await db("coach_plan_enabled", { p_user: userId }) !== true) return { enabled: false };
   const ctx = await syncPlan(db, userId, timeZone);
-  const pushItem = await db("coach_push_item", { p_user: userId, p_tz: timeZone });
   const supported = hasPlan(ctx);
   const course = courseOf(ctx);
-  const chest = supported ? await db("coach_chest", {
-    p_user: userId,
-    p_target: course.target,
-    p_source: course.source
-  }) : null;
+  const focus = supported && ctx.started ? focusOf(ctx) : null;
+  const more = supported && ctx.plus && ctx.plan !== null && ctx.done_today > 0;
+  const [pushItem, chest, fresh, extra] = await Promise.all([
+    supported ? db("coach_push_item", { p_user: userId, p_tz: timeZone }) : null,
+    supported ? db("coach_chest", {
+      p_user: userId,
+      p_target: course.target,
+      p_source: course.source
+    }) : null,
+    supported && ctx.started && !focus && onlyNew(db, userId, ctx),
+    more ? extraLeft(db, userId, timeZone) : null
+  ]);
   const states = new Map(ctx.topics.map((t) => [t.key, t.state]));
   const locked = lockedDays(ctx);
   const { plan } = ctx;
   const errors = ctx.counts.to_train;
-  const focus = supported && ctx.started ? focusOf(ctx) : null;
   return {
     enabled: true,
     supported,
@@ -11442,11 +11446,11 @@ async function coachHome(db, userId, timeZone) {
     today: planToday(ctx),
     check_on: supported ? checkOn(ctx) : null,
     focus,
-    fresh: supported && ctx.started && !focus && await onlyNew(db, userId, ctx),
+    fresh,
     news: supported && ctx.started ? newsOf(ctx) : null,
     ask_first: supported && ctx.started && knowsLittle(ctx),
-    ...supported && ctx.plus && ctx.plan && ctx.done_today > 0 ? { extra: await extraLeft(db, userId, timeZone) } : {},
-    push_item: supported ? pushItem : null,
+    ...more ? { extra } : {},
+    push_item: pushItem,
     chest,
     plan: plan && supported ? {
       id: plan.id,

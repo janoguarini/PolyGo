@@ -21,6 +21,8 @@ import { useFlight, waitingDays } from './flight';
 const CHEST_DAY = 7;
 /** Más angosto que esto, los días van un poco más chicos. */
 export const NARROW = 350;
+/** Más bajo que esto (mini, SE), las tarjetas de la pestaña van un poco más juntas. */
+export const SHORT = 830;
 
 /** Los 7 días en una línea, con el cofre al final. Tocarla baja hasta «Tu semana». */
 export function DayStrip({

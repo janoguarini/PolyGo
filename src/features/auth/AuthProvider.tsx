@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 
 import { clearStreakAlert } from '@/features/widgets/streakAlertSync';
 import { clearWidgets } from '@/features/widgets/sync';
+import { accountChanged } from '@/lib/accountChange';
 import { queryClient } from '@/lib/queryClient';
 import { clearDiskCache } from '@/lib/queryDiskCache';
 import { readStoredSession, supabase } from '@/lib/supabase';
@@ -58,6 +59,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Mismo caso que arriba: el aviso inicial sin sesión por falta de red no pisa la guardada.
       if (event === 'INITIAL_SESSION' && !next && optimistic) return;
       setSession(next);
+      if (event === 'SIGNED_OUT' || (lastUserId && next && next.user.id !== lastUserId)) {
+        accountChanged();
+      }
       if (next?.user.id) lastUserId = next.user.id;
       if (event === 'PASSWORD_RECOVERY') setRecoveringPassword(true);
       if (event === 'SIGNED_OUT') {

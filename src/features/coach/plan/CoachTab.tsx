@@ -7,6 +7,7 @@ import {
   View,
   type ScrollViewInstance,
   type ViewInstance,
+  type ViewStyle,
 } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
@@ -34,6 +35,7 @@ import { usePlanCopy } from './copy';
 import { trackCoach, useSeen } from './events';
 import { launch, useFlight } from './flight';
 import { FlightLayer } from './FlightLayer';
+import { FOX_HEIGHT, LeanFox } from './LeanFox';
 import { PlanIntro } from './PlanIntro';
 import { asksFirst, TodayCard } from './TodayCard';
 import { WeekPath } from './WeekPath';
@@ -119,17 +121,14 @@ export function CoachTab({
         ) : null
       }
     >
-      <View style={[styles.header, plan && !ask && styles.headerFox]}>
+      <View style={[styles.header, status === 'done' && plan && styles.headerDone]}>
         <Text variant="display" accessibilityRole="header" style={styles.flex}>
           {t.title}
         </Text>
-        {/* Parado sobre la tarjeta de hoy. Con las 6 preguntas, el zorro va adentro. */}
+        {/* Sobre el borde de la tarjeta de hoy. Con las 6 preguntas, el zorro va adentro. */}
         {ask ? null : plan ? (
           <View pointerEvents="none" style={styles.fox}>
-            <Mascot
-              pose={status === 'done' ? 'celebrate' : status === 'locked' ? 'wave' : 'pointUp'}
-              height={104}
-            />
+            {status === 'done' ? <Mascot pose="celebrate" height={FOX_HEIGHT} /> : <LeanFox />}
           </View>
         ) : (
           <View pointerEvents="none">
@@ -157,7 +156,7 @@ export function CoachTab({
 
       {/* Antes de las 6 preguntas todavía no hay semana que mostrar. */}
       {plan && !ask ? (
-        <View onLayout={(e) => (weekY.current = e.nativeEvent.layout.y)}>
+        <View style={styles.apart} onLayout={(e) => (weekY.current = e.nativeEvent.layout.y)}>
           <Section title={t.week}>
             <WeekPath home={home} />
           </Section>
@@ -165,7 +164,7 @@ export function CoachTab({
       ) : null}
 
       {started ? (
-        <View>
+        <View style={styles.apart}>
           <Row
             icon={<ListChecks color={colors.primarySoft} size={22} />}
             title={t.allErrors}
@@ -175,7 +174,7 @@ export function CoachTab({
         </View>
       ) : null}
 
-      <Section title={t.freeReview}>
+      <Section title={t.freeReview} style={styles.apart}>
         <Row
           icon={<Zap color={colors.primarySoft} size={22} />}
           title={t.freePractice}
@@ -260,10 +259,18 @@ function ClassicToday() {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({
+  title,
+  style,
+  children,
+}: {
+  title: string;
+  style?: ViewStyle;
+  children: ReactNode;
+}) {
   const styles = useStyles();
   return (
-    <View style={styles.section}>
+    <View style={[styles.section, style]}>
       <Text variant="heading" color="textStrong" accessibilityRole="header">
         {title}
       </Text>
@@ -303,12 +310,25 @@ export function Row({
   );
 }
 
+/** Entre el título y la tarjeta, y entre tarjetas. */
+const TITLE_GAP = 12;
+const CARD_GAP = 14;
+
 const useStyles = themedStyles(() =>
   StyleSheet.create({
-    content: { gap: spacing.xxl },
-    header: { flexDirection: 'row', alignItems: 'center' },
-    headerFox: { alignItems: 'flex-start', height: 84, marginBottom: -30, zIndex: 1 },
-    fox: { position: 'absolute', right: 6, bottom: -8 },
+    // Medidas justas para que la palabra del día se vea sin bajar.
+    content: { gap: CARD_GAP, paddingTop: spacing.sm },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: TITLE_GAP - CARD_GAP,
+      zIndex: 1,
+    },
+    // El que festeja va entero arriba del borde.
+    headerDone: { minHeight: FOX_HEIGHT - TITLE_GAP - spacing.sm },
+    fox: { position: 'absolute', right: 24, bottom: -TITLE_GAP },
+    /** Lo que no son las dos tarjetas de arriba respira más. */
+    apart: { marginTop: 10 },
     flex: { flex: 1 },
     card: { gap: spacing.md, padding: spacing.xl },
     pending: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },

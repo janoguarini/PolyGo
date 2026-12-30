@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 import { forceAllowed } from '@/features/experiments/force';
+import { onAccountChange } from '@/lib/accountChange';
 
 import type { StoreOffer, StorePlan } from './store';
 
@@ -19,6 +20,8 @@ export function setTrialSimulation(sim: TrialSimulation | null) {
   current = sim;
   listeners.forEach((l) => l());
 }
+
+onAccountChange(() => setTrialSimulation(null));
 
 export const simulatingTrial = () => current !== null;
 

@@ -20,7 +20,7 @@ export function WordCard() {
   if (!today) return null;
   const reason = wordReason(t, today);
   return (
-    <WordOfDayCard word={today.word} onPlay={() => trackCoach('word_card_played')}>
+    <WordOfDayCard compact word={today.word} onPlay={() => trackCoach('word_card_played')}>
       {reason ? (
         <Text variant="caption" color="gold" align="center">
           {reason}
@@ -29,6 +29,7 @@ export function WordCard() {
       <Pressable
         accessibilityRole="button"
         onPress={() => setGuide(true)}
+        hitSlop={(MIN_TOUCH - PIN_HEIGHT) / 2}
         style={({ pressed }) => [styles.pin, pressed && styles.pressed]}
       >
         <Smartphone color={colors.primarySoft} size={18} />
@@ -41,7 +42,9 @@ export function WordCard() {
   );
 }
 
+const PIN_HEIGHT = 40;
+
 const styles = StyleSheet.create({
-  pin: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: MIN_TOUCH },
+  pin: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: PIN_HEIGHT },
   pressed: { opacity: 0.7 },
 });
