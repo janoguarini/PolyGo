@@ -40,7 +40,7 @@ function Strip() {
     >
       <View style={styles.text}>
         <Text variant="caption" color="background" align="center">
-          {`Caso de prueba${number ? ` ${number}` : `: ${label}`}. Tocá para volver a tus datos`}
+          {`Caso de prueba${number ? ` ${number}` : `: ${label}`}. Toca para volver a tus datos`}
         </Text>
       </View>
     </Pressable>

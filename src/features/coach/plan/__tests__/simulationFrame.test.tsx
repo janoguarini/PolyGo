@@ -33,7 +33,7 @@ jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
 
-const STRIP = 'Caso de prueba 12. Tocá para volver a tus datos';
+const STRIP = 'Caso de prueba 12. Toca para volver a tus datos';
 const put = () => act(() => setSimulation(CASES[11]!.sim, `12. ${CASES[11]!.label}`));
 const show = () =>
   render(
