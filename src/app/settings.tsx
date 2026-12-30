@@ -27,6 +27,7 @@ import { BlockedUsersSection } from '@/features/blocks/BlockedUsersSection';
 import { useChangeInterfaceLanguage } from '@/features/courses/hooks';
 import { CoachDevPanel } from '@/features/coach/plan/CoachDevPanel';
 import { ExperimentsPanel } from '@/features/experiments/ExperimentsPanel';
+import { ReleaseDevPanel } from '@/features/devPanel/ReleaseDevPanel';
 import { forceAllowed } from '@/features/experiments/force';
 import { useEnablePush, usePushPermission } from '@/features/friends/components/PushPromptCard';
 import { useReplayTour } from '@/features/onboarding/tour';
@@ -204,6 +205,11 @@ export default function SettingsScreen() {
       {forceAllowed() ? (
         <Section title="Coach (interno)">
           <CoachDevPanel />
+        </Section>
+      ) : null}
+      {forceAllowed() ? (
+        <Section title="Avisos, energía e historias (interno)">
+          <ReleaseDevPanel />
         </Section>
       ) : null}
 

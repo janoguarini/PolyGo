@@ -137,7 +137,7 @@ export function lastMomentEligible(input: Pick<PlanInput, 'prefs' | 'track'> & S
   );
 }
 
-const fill = (text: string, values: Record<string, string | number>) =>
+export const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{([^}]+)\}/g, (all, key: string) =>
     values[key] === undefined ? all : String(values[key]),
   );

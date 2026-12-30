@@ -239,6 +239,9 @@ const plus = (id) =>
   );
 
 await db.query(`update public.coach_settings set mode = 'on'`);
+// El regalo de energía y los avisos entre amigos: sólo si la base ya tiene los interruptores.
+if ((await db.query(`select to_regclass('public.feature_switches') is not null as ok`)).rows[0].ok)
+  await db.query(`update public.feature_switches set mode = 'on'`);
 const make = {
   nueva: async () => {
     await account('nueva', 'nueva_dev');

@@ -51,9 +51,12 @@ const CONTROLS = 330;
  */
 export function StoryShareView({
   achievement,
+  preview = false,
   onClose,
 }: {
   achievement: StoryAchievement;
+  /** Panel de pruebas: comparte de verdad, pero no mide, no paga ni calla los avisos del día. */
+  preview?: boolean;
   onClose: () => void;
 }) {
   const t = useStrings(shareStrings);
@@ -64,6 +67,9 @@ export function StoryShareView({
   const username = useMyProfile().data?.profile.username ?? null;
   const code = useReferralStatus().data?.code ?? null;
   const claim = useClaimShareReward();
+  const measure: typeof trackShare = (...args) => {
+    if (!preview) trackShare(...args);
+  };
   const story = useRef<ComponentRef<typeof View>>(null);
   const [ready, setReady] = useState(false);
   const [instagram, setInstagram] = useState(false);
@@ -79,12 +85,14 @@ export function StoryShareView({
   useEffect(() => {
     let alive = true;
     void canShareToInstagram().then((yes) => alive && setInstagram(yes));
-    void shareRewardOpen(achievement).then((yes) => alive && setPays(yes));
-    trackShare('share_opened', achievement);
+    if (!preview) {
+      void shareRewardOpen(achievement).then((yes) => alive && setPays(yes));
+      trackShare('share_opened', achievement);
+    }
     return () => {
       alive = false;
     };
-  }, [achievement]);
+  }, [achievement, preview]);
 
   useEffect(() => {
     if (Platform.OS !== 'web') {
@@ -104,19 +112,21 @@ export function StoryShareView({
   );
 
   const finish = async (channel: ShareChannel, confirmed: boolean) => {
-    trackShare('share_completed', achievement, { channel, confirmed });
-    await recordShared();
-    await claim(achievement);
+    if (!preview) {
+      trackShare('share_completed', achievement, { channel, confirmed });
+      await recordShared();
+      await claim(achievement);
+    }
     onClose();
   };
   const fail = (channel: ShareChannel, e: unknown) =>
-    trackShare('share_failed', achievement, { channel, reason: failureReason(e) });
+    measure('share_failed', achievement, { channel, reason: failureReason(e) });
 
   const share = async (channel: 'instagram' | 'system') => {
     if (busy || !ready) return;
     setBusy(channel);
     setError(false);
-    trackShare('share_tapped', achievement, { channel });
+    measure('share_tapped', achievement, { channel });
     let step: ShareChannel = channel;
     try {
       const uri = await capture(story, true);
@@ -144,10 +154,10 @@ export function StoryShareView({
   };
 
   const copy = async () => {
-    trackShare('share_tapped', achievement, { channel: 'link' });
+    measure('share_tapped', achievement, { channel: 'link' });
     try {
       await copyText(generateAchievementLink(achievementLinkToken(achievement), code));
-      trackSmartLinkCreated('achievement', Boolean(code));
+      if (!preview) trackSmartLinkCreated('achievement', Boolean(code));
       setCopied(true);
     } catch (e) {
       fail('link', e);

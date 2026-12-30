@@ -137,6 +137,26 @@ export async function cancelReminders() {
   );
 }
 
+/** Panel de pruebas: uno solo, dentro de `seconds`. Al tocarlo hace lo mismo que el de verdad. */
+export async function sendTestNotice(
+  notice: { title: string; body: string; route: string; type: string; variant: string },
+  seconds: number,
+): Promise<PermissionResult> {
+  const permission = await requestReminderPermission('dev');
+  if (permission !== 'granted') return permission;
+  const { title, body, ...rest } = notice;
+  const data: PushData = { kind: 'smart', ...rest, at: Date.now() + seconds * 1000 };
+  await Notifications.scheduleNotificationAsync({
+    content: { title, body, data: { ...data } },
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+      seconds,
+      channelId: SMART_CHANNEL_ID,
+    },
+  });
+  return permission;
+}
+
 /** De a una: dos seguidas mezclarían lo que una borra con lo que la otra programa. */
 let queue: Promise<unknown> = Promise.resolve();
 function enqueue<T>(work: () => Promise<T>): Promise<T> {

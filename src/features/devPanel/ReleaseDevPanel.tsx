@@ -1,0 +1,126 @@
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { Modal, StyleSheet } from 'react-native';
+
+import { TIERS } from '@shared/ranking';
+
+import { Button, Card, Text, spacing } from '@/design-system';
+import { rewardedEnergyAd } from '@/features/ads';
+import { setSimulatedAdFailure, type AdFailure } from '@/features/ads/simulateFailure';
+import { forceAllowed } from '@/features/experiments/force';
+import { useMyProfile } from '@/features/profile/hooks';
+import { RankUpView, StreakLostView } from '@/features/push/components/PushAskSheet';
+import { SignupPushScreen } from '@/features/push/components/SignupPushScreen';
+import { sendTestNotice } from '@/features/reminders/notifications';
+import { PushOfferView } from '@/features/reminders/PushOfferPrompt';
+import type { StoryAchievement } from '@/features/share/story/content';
+import { StoryShareView } from '@/features/share/story/StoryShareView';
+import { useInterfaceLanguage } from '@/i18n';
+
+import { testNotices, type TestNotice } from './notices';
+
+type Ask = 'signup' | 'streak_lost' | 'rank_up' | 'prompt';
+const ASKS: [Ask, string][] = [
+  ['signup', 'Al terminar el registro'],
+  ['streak_lost', 'Perdió la racha'],
+  ['rank_up', 'Subió de rango'],
+  ['prompt', 'La ventana de siempre'],
+];
+const FAILURES: [AdFailure | null, string][] = [
+  ['error', 'El video falla (error de Google)'],
+  ['silence', 'El video nunca llega (10 segundos)'],
+  [null, 'El video vuelve a andar'],
+];
+const DAYS = [
+  3, 7, 14, 30, 50, 100, 150, 200, 250, 300, 350, 365, 400, 450, 500, 550, 600, 650, 700, 730, 750,
+  1000, 1095,
+];
+const SECONDS = 10;
+
+/** Herramienta interna (sin traducir): los pedidos de permiso, los avisos, el anuncio que falla y las historias. */
+export function ReleaseDevPanel() {
+  const ui = useInterfaceLanguage();
+  const language = useMyProfile().data?.profile.target_language ?? 'en';
+  const [ask, setAsk] = useState<Ask | null>(null);
+  const [story, setStory] = useState<StoryAchievement | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  if (!forceAllowed()) return null;
+
+  const close = () => setAsk(null);
+  const sheet = (which: Ask) => ({ visible: ask === which, onAccept: close, onLater: close });
+  const send = async (notice: TestNotice) => {
+    const permission = await sendTestNotice(notice, SECONDS).catch(() => 'error' as const);
+    setNote(
+      permission === 'granted'
+        ? `«${notice.label}» llega en ${SECONDS} segundos. Sal de la app para verlo.`
+        : 'El teléfono no tiene permiso para avisos: actívalo en sus ajustes.',
+    );
+  };
+  const simulate = (failure: AdFailure | null) => {
+    setSimulatedAdFailure(failure);
+    // El video que ya estaba cargado no sirve para la prueba.
+    rewardedEnergyAd.discard();
+    router.navigate('/');
+  };
+  const stories: [string, StoryAchievement][] = [
+    ...DAYS.map((days): [string, StoryAchievement] => [
+      `Racha de ${days}`,
+      { kind: 'streak', days, language },
+    ]),
+    ['Primera victoria', { kind: 'win', language }],
+    ...TIERS.slice(1).map((t): [string, StoryAchievement] => [
+      `Rango ${t.id}`,
+      { kind: 'rank', tier: t.id, language },
+    ]),
+  ];
+
+  return (
+    <Card style={styles.panel}>
+      <Text variant="heading">Pedidos de permiso</Text>
+      <Text variant="caption">Sólo para verlos: no gastan el permiso ni cuentan como pedidos.</Text>
+      {ASKS.map(([id, label]) => (
+        <Button key={id} label={label} variant="secondary" onPress={() => setAsk(id)} />
+      ))}
+
+      <Text variant="heading">Avisos</Text>
+      <Text variant="caption">
+        {note ?? `Toca uno y sal de la app: llega en ${SECONDS} segundos.`}
+      </Text>
+      {testNotices(ui).map((n) => (
+        <Button key={n.label} label={n.label} variant="secondary" onPress={() => void send(n)} />
+      ))}
+
+      <Text variant="heading">Anuncio de energía</Text>
+      <Text variant="caption">Elige uno, abre la energía y toca «Ver video».</Text>
+      {FAILURES.map(([failure, label]) => (
+        <Button key={label} label={label} variant="secondary" onPress={() => simulate(failure)} />
+      ))}
+
+      <Text variant="heading">Historias</Text>
+      <Text variant="caption">Se pueden compartir de verdad. No pagan Polys ni se miden.</Text>
+      {stories.map(([label, a]) => (
+        <Button key={label} label={label} variant="secondary" onPress={() => setStory(a)} />
+      ))}
+
+      <Modal visible={ask === 'signup'} animationType="fade" onRequestClose={close}>
+        <SignupPushScreen preview onDone={close} />
+      </Modal>
+      <StreakLostView {...sheet('streak_lost')} days={12} />
+      <RankUpView {...sheet('rank_up')} rating={410} />
+      <PushOfferView {...sheet('prompt')} test />
+      <Modal
+        visible={story !== null}
+        transparent
+        animationType="none"
+        statusBarTranslucent
+        onRequestClose={() => setStory(null)}
+      >
+        {story ? (
+          <StoryShareView preview achievement={story} onClose={() => setStory(null)} />
+        ) : null}
+      </Modal>
+    </Card>
+  );
+}
+
+const styles = StyleSheet.create({ panel: { gap: spacing.sm } });

@@ -21,7 +21,7 @@ const HOURS = [
 
 /**
  * Al terminar el registro: ¿a qué hora vas a defender tu racha? Elegir es el sí: guarda la hora y recién
- * después abre el permiso del teléfono. «Ahora no» no lo gasta. `preview`: desde el panel interno.
+ * después abre el permiso del teléfono. «Ahora no» no lo gasta. `preview`: desde el panel interno, sólo para verla.
  */
 export function SignupPushScreen({ onDone, preview }: { onDone: () => void; preview?: boolean }) {
   const styles = useStyles();
@@ -42,6 +42,7 @@ export function SignupPushScreen({ onDone, preview }: { onDone: () => void; prev
 
   const choose = async (hour: number) => {
     if (chosen !== null) return;
+    if (preview) return onDone();
     setChosen(hour);
     await save({ enabled: true, hour, minute: 0, chosen: true }).catch(() => {});
     if ((await acceptPushOffer('signup', hour)) === 'granted')
