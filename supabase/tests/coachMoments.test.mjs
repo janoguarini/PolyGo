@@ -12,7 +12,7 @@ import { startRankedFix } from '../../shared/coachFix.ts';
 const FILE = '20270422120000_coach_moments.sql';
 const w = await coachWorld();
 const { db, h, rpc, mode, learner, grantPlus, home, start, finish, nextDay, used } = w;
-const { lesson, battle, S, MANY } = w;
+const { lesson, battle, S, MANY, diagnosticAnswers } = w;
 
 const fix = (user, battleId, sessionId = randomUUID()) =>
   startRankedFix(rpc, user, { sessionId, battleId, timeZone: TZ });
@@ -81,9 +81,10 @@ test('si la falló antes de acertarla cuenta igual como hoy no le salió; y vuel
   assert.equal((await home(user)).check_on, null);
   await nextDay(user);
   assert.ok((await home(user)).check_on);
-  const day = await start(user, { day: 1 });
-  if (day.phase === 'diagnostic')
-    return assert.fail('ya tiene un error: no hacen falta las 6 preguntas');
+  // Con un solo error, primero las 6 preguntas; el suyo encabeza igual la sesión.
+  const quiz = await start(user, { day: 1 });
+  assert.equal(quiz.phase, 'diagnostic');
+  const day = await start(user, { day: 1, diagnostic: diagnosticAnswers(quiz.plan, true) });
   assert.equal(day.items[day.exercises[0].id].expected, 'He is a doctor');
   assert.equal(day.items[day.exercises[0].id].review, true);
 });
@@ -164,7 +165,7 @@ test('la palabra: 7 días sin repetir; la de hoy queda fija aunque falle otra co
   );
 });
 
-test('un error bloqueado de Ranked no se cuenta por la palabra del día', async () => {
+test('la palabra del día sale de cualquier error de Ranked, también sin Plus', async () => {
   const user = await learner();
   await lesson(user, 0);
   const rows = await h.all(
@@ -180,7 +181,7 @@ test('un error bloqueado de Ranked no se cuenta por la palabra del día', async 
   );
   await home(user);
   const reasons = (await word(user)).filter((d) => d.reason);
-  assert.ok(reasons.length <= 1, 'sólo el primero, que ya se ve gratis');
+  assert.ok(reasons.length > 1, 'no sólo el primero de la partida');
 });
 
 test('el aviso: apagado no da nada; encendido, la frase que le salió hoy', async () => {

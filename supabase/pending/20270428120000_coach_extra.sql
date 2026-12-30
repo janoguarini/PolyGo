@@ -6,10 +6,9 @@
 --
 --   * Tipo de sesión 'extra': la arma coach-patterns (shared/coachPlanService.ts) y la guarda
 --     coach_start_extra, que comprueba Plus y que el día de hoy esté hecho. No marca ningún día del plan.
---   * Primero sus errores; si sobra lugar, palabras nuevas de su unidad (coach_new_words). Aprenderlas acá no toca la
+--   * Primero sus errores; si sobra lugar, palabras nuevas de su unidad (coach_new_words, de 20270421120000). Aprenderlas acá no toca la
 --     lección: ni learning_sessions, ni user_lesson_progress, ni user_word_progress.
---   * coach_finish_session: 'extra' se suma a los tipos que sin contenido no se guardan, y una palabra nueva
---     fallada entra a sus errores (failed_at). Resto IDÉNTICO.
+--   * coach_finish_session: 'extra' se suma a los tipos que sin contenido no se guardan. Resto IDÉNTICO.
 --   * get_coach_status: 'extra' queda afuera, como 'fix'. Resto IDÉNTICO.
 --   * +10 XP por sesión, las 3 primeras de cada fecha entre todos los cursos: fuente
 --     'coach_extra'. Va en 'coach_days', aparte: 1.0.x no la conoce. Los valores, en xp_config() y
@@ -55,72 +54,6 @@ begin
 end;
 $$;
 
--- Palabras que todavía no vio: las publicadas de las lecciones que le faltan en su unidad actual y, después, en la
--- siguiente; nunca más lejos. En el orden de su camino, desde su nivel (el que manda la app; si no, el guardado, con
--- la regla de courseStartLevel). Afuera: las que ya vio en lecciones, las que el Coach ya le presentó y las que ya
--- son un error suyo, también si son la misma palabra con otro id.
-create or replace function public.coach_new_words(p_user uuid, p_target text, p_level text, p_limit integer)
-returns jsonb
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  with course as materialized (
-    select public.user_course_for(p_user, p_target) as code
-  ), start as materialized (
-    select coalesce(p_level,
-      (select uc.start_level from public.user_courses uc where uc.user_id = p_user and uc.course_code = course.code),
-      (select p.start_level from public.profiles p where p.id = p_user and p.active_course_code = course.code),
-      'A1') as level from course
-  ), units as materialized (
-    select o.unit_id, o.level, o.ord from public.curriculum_unit_order(p_user) o
-      join public.curriculum_units u on u.id = o.unit_id
-      join course on course.code = u.course_code
-  ), path as materialized (
-    select unit_id, row_number() over (order by units.level, ord, unit_id) as n from units, start
-     -- Un nivel que este curso no tiene: desde el principio, como el camino de la app.
-     where units.level >= start.level or not exists (select 1 from units x where x.level = start.level)
-  ), lessons as materialized (
-    select l.id, path.n, l.position,
-           exists (select 1 from public.user_lesson_progress p
-                    where p.user_id = p_user and p.lesson_id = l.id and p.times_completed > 0) as done
-      from path join public.lessons l on l.unit_id = path.unit_id and l.is_published
-  ), here as materialized (
-    select min(n) as n from lessons where not done
-  ), found as materialized (
-    select ew.word_id, l.n, l.position, min(e.position) as at,
-           row_number() over (partition by ew.word_id order by l.n, l.position) as nth
-      from lessons l join here on l.n in (here.n, here.n + 1)
-      join public.exercises e on e.lesson_id = l.id and e.is_published
-      join public.exercise_words ew on ew.exercise_id = e.id
-     where not l.done
-     group by ew.word_id, l.n, l.position
-  ), known as materialized (
-    select lower(w.text) as text from public.user_word_progress p join public.words w on w.id = p.word_id
-     where p.user_id = p_user and p.seen_count > 0 and w.language_code = p_target
-    union
-    select lower(i.prompt) from public.coach_items i
-     where i.user_id = p_user and i.target_language = p_target and i.unit_key like 'word:%' and i.prompt is not null
-  ), fresh as (
-    select w.*, f.n, f.position as lesson, f.at,
-           row_number() over (partition by lower(w.text) order by f.n, f.position, f.at, w.id) as twin
-      from found f join public.words w on w.id = f.word_id and w.is_published and w.language_code = p_target
-     where f.nth = 1 and btrim(coalesce(w.example_en, '')) <> ''
-       and not exists (select 1 from known k where k.text = lower(w.text))
-       and not exists (select 1 from public.coach_items i
-                        where i.user_id = p_user and i.target_language = p_target
-                          and (i.unit_key = 'word:' || w.id or w.id = any (i.word_ids)))
-       and not exists (select 1 from public.exercise_words ew join public.exercises e on e.id = ew.exercise_id
-                         join public.user_lesson_progress p on p.lesson_id = e.lesson_id
-                        where ew.word_id = w.id and p.user_id = p_user and p.times_completed > 0)
-  )
-  select coalesce(jsonb_agg(jsonb_build_object('id', x.id, 'text', x.text, 'translation_es', x.translation_es,
-           'emoji', x.emoji, 'ipa', x.ipa, 'romanization', x.romanization, 'example_en', x.example_en,
-           'example_es', x.example_es) order by x.n, x.lesson, x.at, x.id), '[]'::jsonb)
-    from (select * from fresh where twin = 1 order by n, lesson, at, id limit p_limit) x
-$$;
-
 -- Lo mismo que coach_plan_context, con sus errores SIN lo que ya practicó hoy: así el tope de 120 no se llena
 -- con lo que acaba de hacer. 'practiced': esas unidades, para no repetir tampoco una palabra suelta.
 create or replace function public.coach_extra_context(p_user uuid, p_tz text, p_level text)
@@ -132,7 +65,6 @@ set search_path = ''
 as $$
 declare
   c record;
-  v_plus boolean := public.has_plus(p_user);
   v_tz text := public.coach_time_zone(p_user, p_tz);
   v_today date := (now() at time zone v_tz)::date;
   v_done text[];
@@ -166,7 +98,6 @@ begin
                  'mistake_id', case when i.origin = 'ranked' then (
                    select max(m.id) from public.battle_mistakes m
                     where m.user_id = p_user and m.battle_id = i.battle_id and m.kind || ':' || m.item_id = i.item_key) end,
-                 'visible', public.coach_item_visible(p_user, v_plus, i),
                  -- La arregló al terminar una Ranked.
                  'fixed', exists (select 1 from public.coach_item_results r
                                     join public.coach_sessions s on s.session_id = r.session_id and s.kind = 'fix'
@@ -225,7 +156,6 @@ declare
   f regprocedure;
 begin
   foreach f in array array['public.coach_open_extra(uuid, uuid, text)', 'public.coach_extra_context(uuid, text, text)',
-    'public.coach_new_words(uuid, text, text, integer)',
     'public.coach_start_extra(uuid, uuid, text, jsonb)']::regprocedure[]
   loop
     execute format('revoke all on function %s from public, anon, authenticated', f);

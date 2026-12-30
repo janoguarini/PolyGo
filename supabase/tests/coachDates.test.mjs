@@ -12,6 +12,7 @@ import { buildPlanDay } from '../../shared/coachPlan.ts';
 const PLAN = '20270421120000_coach_plan.sql';
 const w = await coachWorld();
 const { db, h, rpc, learner, home, start, finish, nextDay, lesson, battle, S, MANY } = w;
+const { diagnosticAnswers } = w;
 
 const BUE = 'America/Argentina/Buenos_Aires';
 const CASES = [
@@ -67,7 +68,14 @@ for (const [tz, time] of CASES) {
     const item = ctx.items.find((i) => i.expected === 'He is a doctor');
     assert.equal(item.last_fail_on, then.day);
     await home(user, tz);
-    const day = await start(user, { day: 1, tz });
+    // Con un solo error, primero las 6 preguntas; el suyo encabeza igual la sesión.
+    const quiz = await start(user, { day: 1, tz });
+    assert.equal(quiz.phase, 'diagnostic');
+    const day = await start(user, {
+      day: 1,
+      tz,
+      diagnostic: diagnosticAnswers(quiz.plan, true),
+    });
     assert.equal(day.items[day.exercises[0].id].expected, 'He is a doctor');
     assert.equal(day.items[day.exercises[0].id].review, true);
   });

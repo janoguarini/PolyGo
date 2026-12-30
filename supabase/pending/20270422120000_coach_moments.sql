@@ -139,7 +139,6 @@ declare
   uid uuid := auth.uid();
   v_tz text := public.coach_time_zone(uid, p_time_zone);
   v_today date := (now() at time zone v_tz)::date;
-  v_plus boolean;
   c record;
   v_used text[];
   v_pick record;
@@ -152,7 +151,6 @@ begin
     return null;
   end if;
   select * into c from public.coach_course(uid);
-  v_plus := public.has_plus(uid);
   perform pg_advisory_xact_lock(hashtextextended('coach_word:' || uid::text, 0));
   delete from public.coach_word_days where user_id = uid and day < v_today - 30;
   delete from public.coach_word_days d
@@ -176,7 +174,6 @@ begin
          and i.source_language = c.source and i.item_key = u.item_key
        where u.state < 2 and i.origin <> 'coach'
          and (select count(distinct w) from unnest(i.word_ids) w) = 1
-         and public.coach_item_visible(uid, v_plus, i)
       union all
       select w.word_id, w.state, w.fails, w.last_at,
              jsonb_build_object('origin', 'lesson', 'opponent', null, 'lesson', null, 'given', null)

@@ -287,11 +287,11 @@ describe('las palabras que manda el servidor', () => {
     last_at: null,
   });
   const item = (over: Partial<PlanItem>) =>
-    ({ key: 'k', state: 0, word_ids: [], visible: true, exercise: null, ...over }) as PlanItem;
+    ({ key: 'k', state: 0, word_ids: [], exercise: null, ...over }) as PlanItem;
   const ctx = (items: PlanItem[], list: PlanWord[]) =>
     ({ target_language: 'en', source_language: 'es', items, words: list }) as PlanMaterials;
 
-  test('hasta 24, primero las que falló, sin repetir y sin las que no puede ver', () => {
+  test('hasta 24, primero las que falló, sin repetir, también las de Ranked', () => {
     const seen = Array.from({ length: 40 }, (_, i) => word(`s${i}`, false));
     const out = roundWords(
       ctx(
@@ -304,7 +304,7 @@ describe('las palabras que manda el servidor', () => {
               'manteca',
             ),
           }),
-          item({ kind: 'swipe', prompt: 'shy', expected: 'tímido', visible: false }),
+          item({ kind: 'swipe', prompt: 'shy', expected: 'tímido' }),
           item({ kind: 'audio', prompt: 'bread', expected: 'pan' }),
           item({ kind: 'sentence', prompt: 'x', expected: 'I am here' }),
         ],
@@ -312,7 +312,13 @@ describe('las palabras que manda el servidor', () => {
       ),
     );
     expect(out).toHaveLength(24);
-    expect(out.slice(0, 4).map((w) => w.text)).toEqual(['butter', 'bread', 'word f', 'word s0']);
+    expect(out.slice(0, 5).map((w) => w.text)).toEqual([
+      'butter',
+      'shy',
+      'bread',
+      'word f',
+      'word s0',
+    ]);
   });
 
   test('los 9 cursos con Coach: hay ronda y los dibujos son de lo que dice la palabra', () => {

@@ -369,8 +369,10 @@ test('la que falla entra a sus errores, vuelve mañana y no se repite hoy', asyn
   const day = await start(user, {});
   assert.ok(keysOf(day).includes(unit(miss)), 'vuelve en el día siguiente del plan');
   assert.ok(keysOf(day).includes(unit(half)));
+  // Si el día queda corto se completa con palabras nuevas, nunca con las que ya vio.
+  const fresh = day.exercises.filter((e) => day.items[e.id].new).map((e) => day.items[e.id].unit);
   assert.equal(
-    day.exercises.some((e) => day.items[e.id].new),
+    fresh.some((u) => units.includes(u) || keysOf(s).includes(u)),
     false,
   );
 });

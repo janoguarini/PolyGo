@@ -1,4 +1,12 @@
-import { checkOn, coachVoice, reviewItems, type PlanItem, type PlanMaterials } from '../coachPlan';
+import {
+  checkOn,
+  focusOf,
+  reviewItems,
+  wrongText,
+  type PlanDay,
+  type PlanItem,
+  type PlanMaterials,
+} from '../coachPlan';
 
 const TODAY = '2026-12-29';
 const item = (key: string, over: Partial<PlanItem> = {}): PlanItem =>
@@ -17,7 +25,6 @@ const item = (key: string, over: Partial<PlanItem> = {}): PlanItem =>
     mistake_id: null,
     failed_at: '2026-12-01',
     fails: 1,
-    visible: true,
     fixed: false,
     ...over,
   }) as PlanItem;
@@ -76,20 +83,39 @@ describe('con qué abre la sesión', () => {
   });
 });
 
-describe('con qué datos habla el Coach', () => {
-  it('sin temas ni práctica, no hay nada que decir', () => {
-    expect(coachVoice(ctx([item('x')]))).toEqual({
-      errors: 1,
-      top: null,
-      escaped_on: null,
-      ready: 0,
-      ready_on: null,
+describe('la frase suya de la tarjeta de hoy', () => {
+  const day = (over: Partial<PlanDay> = {}) =>
+    ({ day: 3, kind: 'topic', topic_key: null, topic: null, done_on: null, ...over }) as PlanDay;
+  const focus = (items: PlanItem[], d = day()) =>
+    focusOf({ ...ctx(items), plan: { days: [d] } } as unknown as PlanMaterials);
+
+  it('primero lo que se le escapó, con su día; si no, lo que hoy se comprueba', () => {
+    const slipped = failed('He is a doctor', '2026-12-28', { given: 'He is doctor' });
+    const learned = got('I have a red car', '2026-12-28', { given: 'I have a car red' });
+    expect(focus([learned, slipped])).toEqual({
+      text: 'He is doctor',
+      why: 'escaped',
+      on: '2026-12-28',
     });
+    expect(focus([learned])).toEqual({ text: 'I have a car red', why: 'ready', on: null });
   });
 
-  it('lo que se le escapó y lo que le salió, con su día', () => {
-    expect(
-      coachVoice(ctx([failed('x', '2026-12-28'), got('a', '2026-12-28'), got('b', '2026-12-27')])),
-    ).toMatchObject({ escaped_on: '2026-12-28', ready: 2, ready_on: '2026-12-28' });
+  it('sin saber qué puso, o si puso la correcta, no inventa una frase', () => {
+    expect(focus([failed('He is a doctor', '2026-12-28')])).toBeNull();
+    expect(wrongText(item('He is a doctor', { given: 'he is a doctor' }))).toBeNull();
+  });
+
+  it('una palabra lleva la que preguntaban, y un hueco muestra la frase entera', () => {
+    expect(wrongText(item('cocina', { given: 'comedor', prompt: 'kitchen' }))).toEqual({
+      text: 'comedor',
+      word: 'kitchen',
+    });
+    const blank = { payload: { type: 'fill_blank', sentence: 'They ___ tired.', options: [] } };
+    const exercise = blank as unknown as PlanItem['exercise'];
+    expect(wrongText(item('are', { given: 'is', exercise }))).toEqual({ text: 'They is tired.' });
+    // De las 6 preguntas llega la frase entera.
+    expect(wrongText(item('are', { given: 'They is tired.', exercise }))).toEqual({
+      text: 'They is tired.',
+    });
   });
 });

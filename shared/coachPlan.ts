@@ -103,10 +103,10 @@ export interface PlanItem {
   mistake_id: number | null;
   /** Una frase de Ranked: los otros órdenes que también valen. */
   accepted?: string[] | null;
-  /** Ranked: ya podía ver el texto sin pagar. */
-  visible: boolean;
   /** La arregló al terminar una Ranked. */
   fixed: boolean;
+  /** Cuándo apareció por primera vez. */
+  created_at?: string;
 }
 
 export interface PlanWord {
@@ -120,6 +120,8 @@ export interface PlanWord {
 }
 
 export interface PlanContext {
+  /** La última vez que vio sus errores presentados. */
+  intro_last?: { at: string | null; on: string | null };
   target_language: string;
   source_language: string;
   plus: boolean;
@@ -139,6 +141,8 @@ export interface PlanContext {
     created_at: string;
     /** El mismo momento, como día de la persona. */
     created_on: string;
+    /** Ya se le armó alguna sesión de esta semana. */
+    started?: boolean;
     days: PlanDay[];
   } | null;
   topics: { key: string; state: CoachState; on: string | null }[];
@@ -305,11 +309,11 @@ export interface PlanTopic {
 
 const isPattern = (t: TopicData | null): t is PatternTopic => Boolean(t && 'pattern' in t);
 
-/** Sus temas, el que más falla primero. Un error de Ranked bloqueado no aporta: su tema diría sus palabras. */
+/** Sus temas, el que más falla primero. */
 export function topicsOfItems(items: readonly PlanItem[]): PlanTopic[] {
   const groups = new Map<string, PlanTopic>();
   for (const item of items) {
-    if (!item.topic_key || !isPattern(item.topic) || !item.visible || !item.failed_at) continue;
+    if (!item.topic_key || !isPattern(item.topic) || !item.failed_at) continue;
     // Lo que falló practicando el tema ya cuenta en cómo le va con él: no es un error más de lecciones.
     if (item.state === 2 || item.by_coach) continue;
     const times = Math.max(1, item.fails);
@@ -713,7 +717,7 @@ export function reviewParts(ctx: PlanMaterials): { escaped: PlanItem | null; rea
           i.state === 0 &&
           i.last_fail_on === lastDay &&
           dayOf(i) === lastDay &&
-          (i.exercise !== null || (i.mistake_id !== null && i.visible)),
+          (i.exercise !== null || i.mistake_id !== null),
       )
       .sort(byRecent)[0] ?? null;
 
@@ -735,42 +739,203 @@ export function reviewItems(ctx: PlanMaterials): PlanItem[] {
   return [...(escaped ? [escaped] : []), ...ready];
 }
 
-/** Lo que el Coach puede decir hoy: sólo datos, y sólo de lo que la sesión de hoy va a traer. */
-export interface CoachVoice {
-  /** Los que tiene por entrenar. */
-  errors: number;
-  /** El tema que más se le escapa. */
-  top: { key: string; title: string; times: number } | null;
-  /** Se le escapó algo ese día y hoy abre con eso. */
-  escaped_on: string | null;
-  /** Cuántas de otro día se comprueban hoy, y desde cuándo. */
-  ready: number;
-  ready_on: string | null;
+/** Con menos errores que estos no se arma una semana sobre ellos: primero las 6 preguntas. */
+export const MIN_KNOWN_ERRORS = 3;
+/** Cada cuántos errores nuevos vuelve a presentarlos (como mucho una vez por día). */
+export const NEWS_EVERY = 10;
+
+/** Todavía la conoce poco: la primera semana, sin ninguna sesión todavía, con 0, 1 o 2 errores. */
+export const knowsLittle = ({ plan, counts }: PlanContext): boolean =>
+  plan?.week === 1 &&
+  !plan.started &&
+  !plan.days[0]?.done_on &&
+  counts.to_train < MIN_KNOWN_ERRORS;
+
+/** Lo que puso mal, para mostrarlo tachado. `word`: la palabra que preguntaban, si no era una frase. */
+export interface WrongText {
+  text: string;
+  word?: string;
 }
 
-export function coachVoice(ctx: PlanMaterials): CoachVoice {
+/** null: no se sabe qué puso. Nunca trae la correcta. */
+export function wrongText(i: PlanItem): WrongText | null {
+  const given = i.given?.trim();
+  if (!given || norm(given) === norm(i.expected ?? '')) return null;
+  const p = i.exercise?.payload;
+  if (p?.type === 'fill_blank') {
+    // De las 6 preguntas se guarda la frase entera, no sólo lo que eligió.
+    const words = (t: string) => t.split(/\s+/).length;
+    const whole = given.includes(' ') && words(given) >= words(p.sentence) - 1;
+    return { text: whole ? given : p.sentence.replace(/_{2,}/, given) };
+  }
+  if (p && 'options' in p && i.prompt) return { text: given, word: i.prompt };
+  if (!given.includes(' ') && i.prompt && !(i.expected ?? '').trim().includes(' '))
+    return { text: given, word: i.prompt };
+  return { text: given };
+}
+
+const ofTopic = (ctx: PlanMaterials, key: string) =>
+  ctx.items
+    .filter((i) => i.topic_key === key && i.state < 2 && i.failed_at)
+    .sort((a, b) => a.state - b.state || byRecent(a, b));
+
+/** Lo que falta entrenar, como lo suma la sesión: primero lo de Ranked y después el resto. */
+const pending = (ctx: PlanMaterials) => {
+  const list = ctx.items.filter((i) => i.state === 0 && i.failed_at).sort(byRecent);
+  return [
+    ...list.filter((i) => i.origin === 'ranked'),
+    ...list.filter((i) => i.origin !== 'ranked'),
+  ];
+};
+
+export interface CoachFocus extends WrongText {
+  /** Se le escapó la última vez, le salió y hoy se comprueba, o es de lo que toca hoy. */
+  why: 'escaped' | 'ready' | 'today';
+  /** El día en que se le escapó. */
+  on: string | null;
+}
+
+/** La frase suya de la tarjeta de hoy: siempre una que la sesión de hoy va a traer. */
+export function focusOf(ctx: PlanMaterials): CoachFocus | null {
+  const day = ctx.plan?.days.find((d) => !d.done_on);
+  if (!day) return null;
   const { escaped, ready } = reviewParts(ctx);
-  const [top] = topicsOfItems(ctx.items).sort((a, b) => b.reason.times - a.reason.times);
-  const good = ready.filter((i) => i.state === 1);
+  const first = (list: readonly (PlanItem | null)[], why: CoachFocus['why']) => {
+    for (const i of list) {
+      const wrong = i && wrongText(i);
+      if (wrong) return { ...wrong, why, on: why === 'escaped' ? i!.last_fail_on : null };
+    }
+    return null;
+  };
+  const topic = day.topic_key
+    ? ofTopic(ctx, day.topic_key).slice(0, day.kind === 'check' ? 3 : 4)
+    : [];
+  return (
+    first([escaped], 'escaped') ??
+    (day.kind === 'topic' ? first(topic, 'today') : null) ??
+    first(ready, 'ready') ??
+    first(topic, day.kind === 'check' ? 'ready' : 'today') ??
+    // Sin tema: lo que falta entrenar, en el orden en que lo trae la sesión.
+    (day.topic_key || day.kind === 'before_after' ? null : first(pending(ctx), 'today')) ??
+    // La encontraron las 6 preguntas y todavía no la practicó.
+    (day.topic?.example?.said ? { text: day.topic.example.said, why: 'today', on: null } : null)
+  );
+}
+
+/** Las filas de «lo que más se te escapa»: hasta 3 temas con una frase suya y, si no hay, palabras. */
+export interface FoundRow {
+  title: string;
+  wrong: WrongText | null;
+  times: number;
+  /** El día de la semana al que va (1, 2 o 4). null: una palabra suelta. */
+  day: number | null;
+}
+
+/**
+ * Los errores que aparecieron después de la última vez que los vio presentados. Sólo de lecciones y Ranked: lo que
+ * falla con el Coach ya lo vio ahí. Volver a fallar uno conocido no es uno nuevo. null: todavía no toca.
+ */
+export function newsOf(ctx: PlanMaterials): { errors: number; rows: FoundRow[] } | null {
+  if (!ctx.plan) return null;
+  // Si empezó la semana sin pasar por la presentación, cuenta desde que se armó.
+  const last = ctx.intro_last?.at
+    ? ctx.intro_last
+    : ctx.plan.days.some((d) => d.done_on)
+      ? { at: ctx.plan.created_at, on: ctx.plan.created_on }
+      : null;
+  if (!last?.at || !last.on || last.on >= ctx.today) return null;
+  const since = Date.parse(last.at);
+  const fresh = ctx.items.filter(
+    (i) =>
+      i.state === 0 &&
+      (i.origin === 'lesson' || i.origin === 'ranked') &&
+      i.created_at !== undefined &&
+      Date.parse(i.created_at) > since,
+  );
+  if (fresh.length < NEWS_EVERY) return null;
+  const course = { target: ctx.target_language, source: ctx.source_language };
+  // A qué día va: el que tiene ese tema; si no, el de «lo que falles esta semana», mientras falte.
+  const left = ctx.plan.days.filter((d) => !d.done_on);
+  const rest = left.find((d) => d.kind === 'mistakes')?.day ?? null;
+  const topics = topicsOfItems(fresh).flatMap((t): FoundRow[] => {
+    const wrong = [...t.items].sort(byRecent).map(wrongText).find(Boolean) ?? null;
+    if (!wrong) return [];
+    const day = left.find((d) => d.topic_key === t.key)?.day ?? rest;
+    return [{ title: topicCopy(t.key, t.topic, course).title, wrong, times: t.reason.times, day }];
+  });
+  const words = [...fresh].sort(byRecent).flatMap((i): FoundRow[] => {
+    const wrong = i.topic_key ? null : wrongText(i);
+    return wrong?.word
+      ? [{ title: wrong.word, wrong, times: Math.max(1, i.fails), day: rest }]
+      : [];
+  });
+  return { errors: fresh.length, rows: [...topics, ...words].slice(0, 3) };
+}
+
+export function foundRows(ctx: PlanMaterials): FoundRow[] {
+  const course = { target: ctx.target_language, source: ctx.source_language };
+  const rows = [1, 2, 4].flatMap((n): FoundRow[] => {
+    const d = ctx.plan?.days[n - 1];
+    if (!d?.topic_key || !d.topic) return [];
+    const wrong = ofTopic(ctx, d.topic_key).map(wrongText).find(Boolean) ?? null;
+    const times = topicsOfItems(ctx.items).find((t) => t.key === d.topic_key)?.reason.times ?? 1;
+    return [{ title: topicCopy(d.topic_key, d.topic, course).title, wrong, times, day: n }];
+  });
+  if (rows.length > 0) return rows;
+  return ctx.items
+    .filter((i) => i.state === 0 && i.failed_at)
+    .sort(byRecent)
+    .flatMap((i): FoundRow[] => {
+      const wrong = wrongText(i);
+      return wrong?.word
+        ? [{ title: wrong.word, wrong, times: Math.max(1, i.fails), day: null }]
+        : [];
+    })
+    .slice(0, 3);
+}
+
+/** Lo que falló en las 6 preguntas, como un error más: sirve para armar la semana antes de practicarlo. */
+export function withFound(ctx: PlanMaterials, patterns: readonly CoachPattern[]): PlanMaterials {
+  const quiz = patterns.map((p): PlanItem => {
+    const e = p.examples[0];
+    return {
+      key: `quiz:${p.key}`,
+      unit: `quiz:${p.key}`,
+      state: 0,
+      origin: 'coach',
+      practiced: false,
+      last_ok_on: null,
+      last_fail_on: ctx.today,
+      topic_key: p.key,
+      topic: {
+        pattern: p.pattern,
+        pair: p.pair,
+        // La frase entera: la tarjeta la muestra antes de que la practique.
+        example: e ? { given: e.given, expected: e.expected, said: e.givenText } : null,
+      },
+      exercise: null,
+      kind: null,
+      prompt: null,
+      given: e?.givenText ?? null,
+      expected: e?.expectedText ?? null,
+      word_ids: [],
+      lesson_id: null,
+      lesson_title: null,
+      battle_id: null,
+      opponent: null,
+      failed_at: `${ctx.today}T00:00:00Z`,
+      fails: p.count,
+      mistake_id: null,
+      fixed: false,
+    };
+  });
+  const items = [...ctx.items, ...quiz];
+  const days = refreshWeek({ ...ctx, items });
+  if (!days || !ctx.plan) return { ...ctx, items };
   return {
-    errors: ctx.counts.to_train,
-    top: top
-      ? {
-          key: top.key,
-          title: topicCopy(top.key, top.topic, {
-            target: ctx.target_language,
-            source: ctx.source_language,
-          }).title,
-          times: top.reason.times,
-        }
-      : null,
-    escaped_on: escaped?.last_fail_on ?? null,
-    ready: good.length,
-    ready_on:
-      good
-        .map((i) => i.last_ok_on!)
-        .sort()
-        .at(-1) ?? null,
+    ...ctx,
+    items,
+    plan: { ...ctx.plan, days: ctx.plan.days.map((d, i) => ({ ...d, ...days[i]! })) },
   };
 }
 
@@ -992,6 +1157,8 @@ export function buildPlanDay(
   seed: string,
   diagnostic: { plan: DiagnosticPlan; patterns: CoachPattern[] } | null = null,
   pairs: PairPhrases | null = null,
+  /** Sus próximas palabras, para el día que no tiene errores que practicar. */
+  fresh: readonly NewWord[] = [],
 ): { payload: PlanPayload; own: number } {
   const course: CoachCourse = { target: ctx.target_language, source: ctx.source_language };
   const plan = ctx.plan!;
@@ -1000,7 +1167,7 @@ export function buildPlanDay(
   const kit = coachKit(course);
 
   const built = sessionBuilder(ctx, seed, PLAN_SESSION);
-  const { exercises, push, pushItem, pushItems, pushWords, full } = built;
+  const { exercises, push, pushItem, pushItems, pushWords, pushNew, full } = built;
 
   const seen = new Set(ctx.seen);
   /** Frases del Coach para el mismo tema: primero las que no vio. */
@@ -1059,10 +1226,6 @@ export function buildPlanDay(
   };
 
   const toTrain = ctx.items.filter((i) => i.state === 0 && i.failed_at).sort(byRecent);
-  const ofTopic = (key: string) =>
-    ctx.items
-      .filter((i) => i.topic_key === key && i.state < 2 && i.failed_at)
-      .sort((a, b) => a.state - b.state || byRecent(a, b));
 
   // 1. Lo de antes.
   // También el día 1, si ayer arregló algo al terminar una Ranked: se le prometió que volvía.
@@ -1071,7 +1234,7 @@ export function buildPlanDay(
 
   // 2. Lo del día.
   if (day.topic_key && day.topic) {
-    pushItems(ofTopic(day.topic_key), day.kind === 'check' ? 3 : 4);
+    pushItems(ofTopic(ctx, day.topic_key), day.kind === 'check' ? 3 : 4);
     pushDrills(day.topic_key, day.topic, 0, PLAN_SESSION - 2 - (exercises.length - reviewed));
   }
   if (diagnostic) {
@@ -1121,6 +1284,9 @@ export function buildPlanDay(
     ctx.words.filter((w) => w.failed),
     PLAN_SESSION,
   );
+  // Sin errores que practicar: palabras nuevas, no las que ya sabe.
+  const newWords =
+    exercises.length < COACH_MIN_PATTERN_SESSION ? pushNew(fresh, EXTRA_NEW_WORDS) : [];
   pushWords(
     ctx.words.filter((w) => !w.failed),
     COACH_MIN_PATTERN_SESSION,
@@ -1134,6 +1300,7 @@ export function buildPlanDay(
       ...built.payload(),
       plan: { id: plan.id, week: plan.week, day: dayNumber, kind: day.kind, title },
       topicKey: day.topic_key,
+      ...(newWords.length > 0 ? { newWords } : {}),
     },
   };
 }

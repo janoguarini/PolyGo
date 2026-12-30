@@ -11,6 +11,7 @@
 --   6. coach_plan_context, coach_save_items, coach_save_plan, coach_start_plan_day (service_role, los
 --      usa coach-patterns) y coach_errors / coach_topic_detail (la app).
 --   7. coach_finish_session: además guarda las frases, marca el día y devuelve los números nuevos.
+--   8. coach_new_words: sus próximas palabras, para el día que no tiene errores que practicar.
 --
 -- Compatibilidad: las apps 1.0.x no llaman a nada de esto. coach_claim_session, coach_complete_session,
 -- get_coach_status, get_battle_analysis, ranked_mistakes_trace y el repaso espaciado no se tocan.
@@ -313,40 +314,17 @@ as $$
    group by k.topic_key
 $$;
 
--- ¿Puede ver el texto de un error de Ranked sin pagar? Lo que ya vio en un análisis completo, lo que ya
--- practicó, y siempre el primero de cada partida: es el que se le ofrece arreglar gratis al terminarla.
-create or replace function public.coach_item_visible(p_user uuid, p_plus boolean, i public.coach_items)
-returns boolean
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  select p_plus or i.origin <> 'ranked'
-    or exists (select 1 from public.coach_item_results r
-                where r.user_id = p_user and r.target_language = i.target_language
-                  and r.source_language = i.source_language and r.item_key = i.item_key)
-    or exists (select 1 from public.battle_analyses a
-                where a.user_id = p_user and a.battle_id = i.battle_id and a.access in ('plus', 'free'))
-    or i.item_key = (select m.kind || ':' || m.item_id from public.battle_mistakes m
-                      where m.user_id = p_user and m.battle_id = i.battle_id order by m.id limit 1)
-$$;
-
--- Un error listo para mostrar. Bloqueado: ni sus palabras ni su tema, sólo contra quién fue.
-create or replace function public.coach_item_json(i public.coach_items, p_state smallint, p_visible boolean)
+-- Un error listo para mostrar. En el Coach se ven todos, de lecciones y de Ranked, con Plus o sin Plus: lo que se
+-- paga son las sesiones. Lo que muestra el análisis de cada partida (get_battle_analysis) no cambia.
+create or replace function public.coach_item_json(i public.coach_items, p_state smallint)
 returns jsonb
 language sql
 stable
 set search_path = ''
 as $$
   select jsonb_build_object(
-    'key', case when p_visible then i.item_key else md5(i.item_key) end,
-    'state', p_state, 'origin', i.origin, 'kind', i.kind, 'locked', not p_visible,
-    'given', case when p_visible then i.given end,
-    'expected', case when p_visible then i.expected end,
-    'prompt', case when p_visible then i.prompt end,
-    'topic_key', case when p_visible then i.topic_key end,
-    'topic', case when p_visible then i.topic end,
+    'key', i.item_key, 'state', p_state, 'origin', i.origin, 'kind', i.kind,
+    'given', i.given, 'expected', i.expected, 'prompt', i.prompt, 'topic_key', i.topic_key, 'topic', i.topic,
     'lesson_title', i.lesson_title, 'opponent', i.opponent, 'failed_at', i.failed_at, 'fails', i.fails)
 $$;
 
@@ -576,6 +554,12 @@ begin
         left join public.courses k on k.code = u.course_code
        where lp.user_id = p_user and lp.times_completed > 0 and u.language_code = c.target
          and coalesce(k.source_language, 'es') = c.source),
+    -- La última vez que vio sus errores presentados, en cualquier semana de este curso.
+    'intro_last', (
+      select jsonb_build_object('at', max(p.intro_seen_at),
+               'on', (max(p.intro_seen_at) at time zone v_tz)::date)
+        from public.coach_plans p
+       where p.user_id = p_user and p.target_language = c.target and p.source_language = c.source),
     -- Días del plan hechos hoy, también de la semana anterior: como mucho se adelanta uno.
     'done_today', (
       select count(*) from public.coach_plan_days d join public.coach_plans p on p.id = d.plan_id
@@ -585,6 +569,8 @@ begin
       'id', v_plan.id, 'week', v_plan.week, 'summary', v_plan.summary,
       'intro_seen', v_plan.intro_seen_at is not null, 'completed', v_plan.completed_at is not null,
       'created_at', v_plan.created_at, 'created_on', (v_plan.created_at at time zone v_tz)::date,
+      -- Ya se le armó alguna sesión de esta semana: con Plus ningún día queda como gastado.
+      'started', exists (select 1 from public.coach_sessions s where s.user_id = p_user and s.plan_id = v_plan.id),
       'days', (select jsonb_agg(jsonb_build_object(
           'day', d.day, 'kind', d.kind, 'topic_key', d.topic_key, 'topic', d.topic, 'reason', d.reason,
           'charged', d.charged_at is not null, 'done_on', d.completed_on, 'correct', d.correct, 'total', d.total)
@@ -612,11 +598,11 @@ begin
                  'lesson_id', i.lesson_id, 'lesson_title', i.lesson_title, 'battle_id', i.battle_id, 'opponent', i.opponent,
                  -- Lo que falló con el Coach no lleva fecha en coach_items (coach_topic_states la usa): la da coach_units.
                  'failed_at', coalesce(i.failed_at, u.last_fail_at), 'by_coach', i.failed_at is null, 'fails', i.fails,
+                 'created_at', i.created_at,
                  'accepted', case when i.kind = 'sentence' then to_jsonb(public.coach_sentence_orders(substr(i.item_key, 10))) end,
                  'mistake_id', case when i.origin = 'ranked' then (
                    select max(m.id) from public.battle_mistakes m
                     where m.user_id = p_user and m.battle_id = i.battle_id and m.kind || ':' || m.item_id = i.item_key) end,
-                 'visible', public.coach_item_visible(p_user, v_plus, i),
                  -- La arregló al terminar una Ranked.
                  'fixed', exists (select 1 from public.coach_item_results r
                                     join public.coach_sessions s on s.session_id = r.session_id and s.kind = 'fix'
@@ -891,8 +877,74 @@ as $$
           on st.topic_key = d.topic_key), '[]'::jsonb))
 $$;
 
+-- Palabras que todavía no vio: las publicadas de las lecciones que le faltan en su unidad actual y, después, en la
+-- siguiente; nunca más lejos. En el orden de su camino, desde su nivel (el que manda la app; si no, el guardado, con
+-- la regla de courseStartLevel). Afuera: las que ya vio en lecciones, las que el Coach ya le presentó y las que ya
+-- son un error suyo, también si son la misma palabra con otro id.
+create or replace function public.coach_new_words(p_user uuid, p_target text, p_level text, p_limit integer)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  with course as materialized (
+    select public.user_course_for(p_user, p_target) as code
+  ), start as materialized (
+    select coalesce(p_level,
+      (select uc.start_level from public.user_courses uc where uc.user_id = p_user and uc.course_code = course.code),
+      (select p.start_level from public.profiles p where p.id = p_user and p.active_course_code = course.code),
+      'A1') as level from course
+  ), units as materialized (
+    select o.unit_id, o.level, o.ord from public.curriculum_unit_order(p_user) o
+      join public.curriculum_units u on u.id = o.unit_id
+      join course on course.code = u.course_code
+  ), path as materialized (
+    select unit_id, row_number() over (order by units.level, ord, unit_id) as n from units, start
+     -- Un nivel que este curso no tiene: desde el principio, como el camino de la app.
+     where units.level >= start.level or not exists (select 1 from units x where x.level = start.level)
+  ), lessons as materialized (
+    select l.id, path.n, l.position,
+           exists (select 1 from public.user_lesson_progress p
+                    where p.user_id = p_user and p.lesson_id = l.id and p.times_completed > 0) as done
+      from path join public.lessons l on l.unit_id = path.unit_id and l.is_published
+  ), here as materialized (
+    select min(n) as n from lessons where not done
+  ), found as materialized (
+    select ew.word_id, l.n, l.position, min(e.position) as at,
+           row_number() over (partition by ew.word_id order by l.n, l.position) as nth
+      from lessons l join here on l.n in (here.n, here.n + 1)
+      join public.exercises e on e.lesson_id = l.id and e.is_published
+      join public.exercise_words ew on ew.exercise_id = e.id
+     where not l.done
+     group by ew.word_id, l.n, l.position
+  ), known as materialized (
+    select lower(w.text) as text from public.user_word_progress p join public.words w on w.id = p.word_id
+     where p.user_id = p_user and p.seen_count > 0 and w.language_code = p_target
+    union
+    select lower(i.prompt) from public.coach_items i
+     where i.user_id = p_user and i.target_language = p_target and i.unit_key like 'word:%' and i.prompt is not null
+  ), fresh as (
+    select w.*, f.n, f.position as lesson, f.at,
+           row_number() over (partition by lower(w.text) order by f.n, f.position, f.at, w.id) as twin
+      from found f join public.words w on w.id = f.word_id and w.is_published and w.language_code = p_target
+     where f.nth = 1 and btrim(coalesce(w.example_en, '')) <> ''
+       and not exists (select 1 from known k where k.text = lower(w.text))
+       and not exists (select 1 from public.coach_items i
+                        where i.user_id = p_user and i.target_language = p_target
+                          and (i.unit_key = 'word:' || w.id or w.id = any (i.word_ids)))
+       and not exists (select 1 from public.exercise_words ew join public.exercises e on e.id = ew.exercise_id
+                         join public.user_lesson_progress p on p.lesson_id = e.lesson_id
+                        where ew.word_id = w.id and p.user_id = p_user and p.times_completed > 0)
+  )
+  select coalesce(jsonb_agg(jsonb_build_object('id', x.id, 'text', x.text, 'translation_es', x.translation_es,
+           'emoji', x.emoji, 'ipa', x.ipa, 'romanization', x.romanization, 'example_en', x.example_en,
+           'example_es', x.example_es) order by x.n, x.lesson, x.at, x.id), '[]'::jsonb)
+    from (select * from fresh where twin = 1 order by n, lesson, at, id limit p_limit) x
+$$;
+
 -- ---------- 7. lo que lee la app ----------
--- Marca vista la presentación de la primera semana («Miré tus 33 errores»): una sola vez.
+-- Marca vista la presentación de sus errores: la primera («Miré tus 33 errores») y las de errores nuevos.
 create or replace function public.coach_intro_seen(p_plan uuid)
 returns void
 language sql
@@ -900,10 +952,10 @@ security definer
 set search_path = ''
 as $$
   update public.coach_plans set intro_seen_at = now()
-   where id = p_plan and user_id = (select auth.uid()) and intro_seen_at is null
+   where id = p_plan and user_id = (select auth.uid())
 $$;
 
--- Todos sus errores del curso, con su estado. Los de Ranked bloqueados, sin sus palabras.
+-- Todos sus errores del curso, con su estado.
 create or replace function public.coach_errors()
 returns jsonb
 language plpgsql
@@ -914,25 +966,23 @@ as $$
 declare
   uid uuid := auth.uid();
   c record;
-  v_plus boolean;
 begin
   if uid is null then
     raise exception 'not_authenticated' using errcode = '28000';
   end if;
   select * into c from public.coach_course(uid);
-  v_plus := public.has_plus(uid);
   return jsonb_build_object(
     'counts', public.coach_counts(uid, c.target, c.source),
     'items', coalesce((
-      select jsonb_agg(x.j order by x.state, (x.j ->> 'locked')::boolean, x.at desc nulls last) from (
+      select jsonb_agg(x.j order by x.state, x.at desc nulls last) from (
         select u.state, u.last_at as at,
-               public.coach_item_json(i, u.state, public.coach_item_visible(uid, v_plus, i)) as j
+               public.coach_item_json(i, u.state) as j
           from public.coach_units(uid, c.target, c.source) u
           join public.coach_items i on i.user_id = uid and i.target_language = c.target
            and i.source_language = c.source and i.item_key = u.item_key
         union all
         select lw.state, lw.last_at, jsonb_build_object('key', 'word:' || w.id, 'state', lw.state, 'origin', 'word',
-                 'kind', 'word', 'locked', false, 'expected', w.translation_es, 'prompt', w.text, 'fails', lw.fails,
+                 'kind', 'word', 'expected', w.translation_es, 'prompt', w.text, 'fails', lw.fails,
                  'failed_at', lw.last_at)
           from public.coach_loose_words(uid, c.target, c.source) lw join public.words w on w.id = lw.word_id
          order by 1, 2 desc nulls last limit 200) x), '[]'::jsonb));
@@ -950,19 +1000,17 @@ as $$
 declare
   uid uuid := auth.uid();
   c record;
-  v_plus boolean;
 begin
   if uid is null then
     raise exception 'not_authenticated' using errcode = '28000';
   end if;
   select * into c from public.coach_course(uid);
-  v_plus := public.has_plus(uid);
   return jsonb_build_object(
     'state', coalesce((select t.state from public.coach_topic_states(uid, c.target, c.source) t
                         where t.topic_key = p_topic_key), 0),
     'items', coalesce((
       select jsonb_agg(x.j order by x.failed_at desc) from (
-        select i.failed_at, public.coach_item_json(i, u.state, public.coach_item_visible(uid, v_plus, i)) as j
+        select i.failed_at, public.coach_item_json(i, u.state) as j
           from public.coach_units(uid, c.target, c.source) u
           join public.coach_items i on i.user_id = uid and i.target_language = c.target
            and i.source_language = c.source and i.item_key = u.item_key
@@ -1074,7 +1122,11 @@ begin
            coalesce((select array_agg(w) from jsonb_array_elements_text(
              case when jsonb_typeof(i.j -> 'word_ids') = 'array' then i.j -> 'word_ids' else '[]' end) w), '{}'),
            i.j ->> 'lesson_id', i.j ->> 'lesson_title', (i.j ->> 'battle_id')::uuid, i.j ->> 'opponent',
-           (i.j ->> 'failed_at')::timestamptz, coalesce((i.j ->> 'fails')::integer, 0)
+           -- Una palabra nueva es un error suyo recién cuando la falla: sin fecha, el plan no la trae.
+           case when i.j -> 'new' = 'true'::jsonb and not a.first then v_at
+             else (i.j ->> 'failed_at')::timestamptz end,
+           case when i.j -> 'new' = 'true'::jsonb and not a.first then 1
+             else coalesce((i.j ->> 'fails')::integer, 0) end
       from answers a
       cross join lateral (select s.payload -> 'items' -> a.id as j) i
       join lateral jsonb_array_elements(s.payload -> 'exercises') e on e ->> 'id' = a.id
@@ -1175,11 +1227,11 @@ begin
     'public.coach_plan_enabled(uuid)', 'public.coach_units(uuid, text, text)',
     'public.coach_loose_words(uuid, text, text)', 'public.coach_counts(uuid, text, text)',
     'public.coach_topic_states(uuid, text, text)',
-    'public.coach_item_visible(uuid, boolean, public.coach_items)',
-    'public.coach_item_json(public.coach_items, smallint, boolean)', 'public.coach_course(uuid)',
+    'public.coach_item_json(public.coach_items, smallint)', 'public.coach_course(uuid)',
     'public.coach_unsynced_errors(uuid, text, integer)', 'public.coach_sentence_orders(text)',
     'public.coach_valid_mistakes(uuid, text)', 'public.coach_save_items(uuid, text, bigint, jsonb, text)', 'public.coach_time_zone(uuid, text)',
     'public.coach_plan_context(uuid, text, boolean)', 'public.coach_bare_word(text)', 'public.coach_pair_phrases(text, text, text[])', 'public.coach_save_plan(uuid, integer, jsonb, jsonb)',
+    'public.coach_new_words(uuid, text, text, integer)',
     'public.coach_open_plan_session(uuid, uuid, text)', 'public.coach_week_review(uuid, uuid)',
     'public.coach_start_plan_day(uuid, uuid, uuid, integer, text, integer, jsonb)']::regprocedure[]
   loop
