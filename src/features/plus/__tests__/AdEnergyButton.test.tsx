@@ -6,6 +6,7 @@ import type { EnergyView } from '@shared/energy';
 import { AdEnergyButton } from '../components/AdEnergyButton';
 
 const mockShow = jest.fn();
+const mockAd = { lastError: null as string | null, failedInARow: 0 };
 jest.mock('@/features/ads', () => ({
   adsEnabled: true,
   adsCanServe: () => true,
@@ -13,17 +14,28 @@ jest.mock('@/features/ads', () => ({
   rewardedEnergyAd: {
     preload: jest.fn(),
     show: (...a: unknown[]) => mockShow(...a),
-    lastError: null,
+    get lastError() {
+      return mockAd.lastError;
+    },
+    get failedInARow() {
+      return mockAd.failedInARow;
+    },
   },
 }));
 const mockStart = jest.fn();
 const mockClaim = jest.fn();
+const mockRpc = jest.fn();
+jest.mock('@/lib/supabase', () => ({
+  requireSupabase: () => ({ rpc: (...a: unknown[]) => mockRpc(...a) }),
+}));
 jest.mock('../adEnergy', () => ({
+  ...jest.requireActual('../adEnergy'),
   CLAIM_RETRY_MS: 0,
   startAdWatch: () => mockStart(),
   claimAdEnergy: (t: string) => mockClaim(t),
 }));
-jest.mock('@/lib/analytics', () => ({ track: jest.fn() }));
+const mockTrack = jest.fn();
+jest.mock('@/lib/analytics', () => ({ track: (...a: unknown[]) => mockTrack(...a) }));
 
 const view: EnergyView = {
   plus: false,
@@ -45,6 +57,82 @@ beforeEach(() => {
   mockShow.mockReset();
   mockStart.mockReset().mockResolvedValue('ticket-1');
   mockClaim.mockReset();
+  mockRpc.mockReset();
+  mockTrack.mockReset();
+  Object.assign(mockAd, { lastError: null, failedInARow: 0 });
+});
+
+describe('sin video', () => {
+  const press = () =>
+    act(async () => {
+      fireEvent.press(screen.getByRole('button'));
+    });
+  const CODE = 'googleMobileAds/internal-error';
+  const USUAL = 'Ahora no hay videos disponibles. Prueba de nuevo más tarde.';
+  const AGAIN = 'El video no cargó. Prueba una vez más.';
+  const GIFT = 'Ahora no hay videos, así que esta va por nuestra cuenta: +1 de energía.';
+  const fail = (times: number) => {
+    mockShow.mockImplementation(async () => {
+      Object.assign(mockAd, { lastError: CODE, failedInARow: times });
+      return { outcome: 'not_ready' };
+    });
+  };
+  const gifts = () => mockTrack.mock.calls.filter(([e]) => e === 'ad_gift').map(([, p]) => p);
+  const answer = (status: string) => ({ data: { status }, error: null });
+
+  it('primera falla: prueba una vez más; segunda: +1 de regalo', async () => {
+    mockRpc.mockImplementation(async (fn: string) =>
+      fn === 'start_ad_gift'
+        ? { data: { status: 'ready', ticket: 't1' }, error: null }
+        : answer('granted'),
+    );
+    fail(1);
+    await renderButton();
+    await press();
+    expect(screen.getByText(AGAIN)).toBeTruthy();
+    expect(mockRpc).toHaveBeenCalledTimes(1);
+    fail(2);
+    await press();
+    expect(screen.getByText(GIFT)).toBeTruthy();
+    expect(mockRpc).toHaveBeenLastCalledWith(
+      'claim_ad_gift',
+      expect.objectContaining({ p_ticket: 't1', p_cause: CODE }),
+    );
+    expect(gifts()).toEqual([
+      { result: 'ready', code: CODE },
+      { result: 'granted', code: CODE },
+    ]);
+    expect(mockClaim).not.toHaveBeenCalled();
+  });
+
+  it.each(['used', 'full', 'plus', 'ad_free'])('%s: el mensaje de siempre', async (status) => {
+    mockRpc.mockResolvedValue(answer(status));
+    fail(2);
+    await renderButton();
+    await press();
+    expect(screen.getByText(USUAL)).toBeTruthy();
+    expect(gifts()).toEqual([{ result: status, code: CODE }]);
+  });
+
+  it('apagado o con la base vieja: como siempre, sin medir nada', async () => {
+    fail(2);
+    await renderButton();
+    for (const res of [answer('off'), { data: null, error: { code: 'PGRST202' } }]) {
+      mockRpc.mockResolvedValue(res);
+      await press();
+      expect(screen.getByText(USUAL)).toBeTruthy();
+    }
+    expect(gifts()).toEqual([]);
+  });
+
+  it('sin red: el mensaje de siempre y ningún regalo prometido', async () => {
+    mockRpc.mockResolvedValue({ data: null, error: { message: 'network' } });
+    fail(2);
+    await renderButton();
+    await press();
+    expect(screen.getByText(USUAL)).toBeTruthy();
+    expect(gifts()).toEqual([{ result: 'error', code: CODE }]);
+  });
 });
 
 describe('AdEnergyButton (energía por video)', () => {

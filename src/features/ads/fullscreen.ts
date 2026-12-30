@@ -1,4 +1,4 @@
-import { errorCode } from './state';
+import { errorCode, errorMessage } from './state';
 import type { AdReward, FullscreenAdHandle } from './types';
 
 export type ShowResult =
@@ -10,14 +10,26 @@ export type ShowResult =
   | { outcome: 'blocked' }
   | { outcome: 'error'; error: string };
 
+/** Una carga fallida, para la analítica. */
+export interface LoadFailure {
+  /** Código corto del SDK, p. ej. googleMobileAds/no-fill. */
+  code: string;
+  /** Lo que dijo Google, sin direcciones ni números largos. */
+  message: string | null;
+  /** Qué intento de la ronda fue (1 = el primero). */
+  attempt: number;
+  /** Cuánto tardó en fallar. */
+  loadMs: number;
+}
+
 export interface FullscreenSlotDeps {
   /** null si la plataforma no tiene unidad (web). */
   adUnitId: string | null;
   create: (adUnitId: string) => FullscreenAdHandle;
   /** Consulta la disponibilidad global (consentimiento + SDK + elegibilidad). */
   canServe: () => boolean;
-  /** Avisa cada carga fallida (código corto del SDK, p. ej. googleMobileAds/no-fill). */
-  onLoadError?: (code: string, attempt: number) => void;
+  /** Avisa cada carga fallida. */
+  onLoadError?: (failure: LoadFailure) => void;
   /** Esperas antes de cada reintento tras una carga fallida. Al terminarse, espera al próximo preload(). */
   retryDelaysMs?: readonly number[];
   /** Un anuncio cargado hace más que esto se descarta y se pide otro (los de Google vencen a la hora). */
@@ -32,6 +44,7 @@ export interface SlotDiagnostics {
   loading: boolean;
   ready: boolean;
   lastError: string | null;
+  lastMessage: string | null;
   lastErrorAt: number | null;
   lastLoadedAt: number | null;
 }
@@ -76,6 +89,7 @@ export function createFullscreenSlot({
   let loading = false;
   let showing = false;
   let lastError: string | null = null;
+  let lastMessage: string | null = null;
   // Excluido mientras se mostraba: descartar al cerrarse.
   let discardPending = false;
   // Para el anuncio que se está mostrando.
@@ -90,6 +104,16 @@ export function createFullscreenSlot({
   // Reintentos ya programados en esta ronda.
   let retries = 0;
   let retryTimer: ReturnType<typeof setTimeout> | null = null;
+  // Rondas seguidas sin anuncio (una ronda = la carga con sus reintentos, o una espera agotada).
+  let failedInARow = 0;
+  let roundCounted = false;
+  let loadStartedAt = 0;
+
+  function roundFailed(): void {
+    if (roundCounted) return;
+    roundCounted = true;
+    failedInARow += 1;
+  }
 
   function resetRetries(): void {
     if (retryTimer) clearTimeout(retryTimer);
@@ -102,6 +126,7 @@ export function createFullscreenSlot({
     const delay = retryDelaysMs[retries];
     if (delay === undefined) {
       retries = 0;
+      endRound();
       return;
     }
     retries += 1;
@@ -109,8 +134,17 @@ export function createFullscreenSlot({
       retryTimer = null;
       // Pasó a Plus o se quedó sin consentimiento mientras esperaba.
       if (canServe()) preload();
-      else retries = 0;
+      else {
+        retries = 0;
+        settleWaiters(false);
+      }
     }, delay);
+  }
+
+  /** No queda otro intento: quien estaba esperando el anuncio ya no lo espera más. */
+  function endRound(): void {
+    roundFailed();
+    settleWaiters(false);
   }
 
   const expired = () =>
@@ -125,14 +159,19 @@ export function createFullscreenSlot({
   function loadFailed(error: unknown): void {
     loading = false;
     lastError = errorCode(error);
+    lastMessage = errorMessage(error);
     lastErrorAt = Date.now();
     stats.failed += 1;
     try {
-      onLoadError?.(lastError, retries + 1);
+      onLoadError?.({
+        code: lastError,
+        message: lastMessage,
+        attempt: retries + 1,
+        loadMs: lastErrorAt - loadStartedAt,
+      });
     } catch {
       // El diagnóstico nunca rompe el anuncio.
     }
-    settleWaiters(false);
     scheduleRetry();
   }
 
@@ -149,8 +188,10 @@ export function createFullscreenSlot({
       h.onLoaded(() => {
         loading = false;
         lastError = null;
+        lastMessage = null;
         lastLoadedAt = Date.now();
         stats.loaded += 1;
+        failedInARow = 0;
         resetRetries();
         settleWaiters(true);
       }),
@@ -175,6 +216,10 @@ export function createFullscreenSlot({
   function preload(): void {
     if (!canServe() || showing || retryTimer) return;
     if (expired()) destroyHandle();
+    if (!loading) {
+      loadStartedAt = Date.now();
+      if (retries === 0) roundCounted = false;
+    }
     const h = ensureHandle();
     if (!h || h.loaded || loading) return;
     loading = true;
@@ -186,11 +231,14 @@ export function createFullscreenSlot({
     }
   }
 
-  /** Carga (si hace falta) y espera hasta `waitMs`: true si quedó un anuncio listo. */
+  /**
+   * Carga (si hace falta) y espera hasta `waitMs`: true si quedó un anuncio listo. Si la carga falla y
+   * queda un reintento, lo espera también, siempre dentro de `waitMs`.
+   */
   function waitUntilLoaded(waitMs: number): Promise<boolean> {
     preload();
     if (handle?.loaded) return Promise.resolve(true);
-    if (!loading) return Promise.resolve(false);
+    if (!loading && !retryTimer) return Promise.resolve(false);
     return new Promise<boolean>((resolve) => {
       let done = false;
       const finish = (ok: boolean) => {
@@ -200,7 +248,12 @@ export function createFullscreenSlot({
         loadWaiters = loadWaiters.filter((w) => w !== finish);
         resolve(ok);
       };
-      const timer = setTimeout(() => finish(false), waitMs);
+      const timer = setTimeout(() => {
+        // Se esperó todo y no apareció: cuenta como una ronda fallida aunque siga cargando.
+        roundCounted = false;
+        roundFailed();
+        finish(false);
+      }, waitMs);
       loadWaiters.push(finish);
     });
   }
@@ -291,6 +344,7 @@ export function createFullscreenSlot({
     }
     handle = null;
     loading = false;
+    failedInARow = 0;
     resetRetries();
     settleWaiters(false);
   }
@@ -317,12 +371,17 @@ export function createFullscreenSlot({
     get lastError() {
       return lastError;
     },
+    /** Rondas seguidas sin conseguir un anuncio; vuelve a 0 cuando uno carga. */
+    get failedInARow() {
+      return failedInARow;
+    },
     diagnostics(): SlotDiagnostics {
       return {
         ...stats,
         loading,
         ready: Boolean(handle?.loaded),
         lastError,
+        lastMessage,
         lastErrorAt,
         lastLoadedAt,
       };

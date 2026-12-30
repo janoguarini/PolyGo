@@ -97,6 +97,7 @@ export function AdsDiagnostics() {
       />
       <Line label="Último cargado" value={when(d.lastLoadedAt)} />
       <Line label="Último error" value={d.lastError ?? '—'} />
+      {d.lastMessage ? <Line label="Mensaje de Google" value={d.lastMessage} /> : null}
       <Line label="Cuándo" value={when(d.lastErrorAt)} />
       {d.lastError ? (
         <Text variant="caption" color="textMuted">

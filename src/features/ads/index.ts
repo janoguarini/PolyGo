@@ -13,10 +13,12 @@ import { ENERGY_CUSTOM_DATA } from '@shared/admobSsv';
 
 import { ADS_MODE, AD_UNITS } from './config';
 import { createAdsController } from './controller';
+import type { LoadFailure } from './fullscreen';
 import { createInterstitialService } from './interstitial';
 import { nativeAds } from './native';
 import { adGraceEnded, createAdPacer, inAdGrace, type AdActivity } from './pacing';
 import { createRewardedService } from './rewarded';
+import { failingAd, simulatedAdFailure } from './simulateFailure';
 import { adsCanServe, createAdsStore, type AdsState } from './state';
 import { trackingAllowedAfterConsent } from './trackingGate';
 
@@ -26,13 +28,17 @@ export const adsStore = createAdsStore(adsEnabled);
 
 const canServe = () => adsEnabled && adsCanServe(adsStore.getState());
 
+/** Por qué Google no dio un anuncio, igual para los tres lugares. Sin datos personales. */
+const reportLoadError =
+  (placement: 'interstitial' | 'energy' | 'skin') =>
+  ({ code, message, attempt, loadMs }: LoadFailure) =>
+    track('ad_load_failed', { placement, code, message, attempt, load_ms: loadMs });
+
 export const interstitialAd = createInterstitialService({
   adUnitId: AD_UNITS?.interstitial ?? null,
   createInterstitial: nativeAds.createInterstitial,
   canServe,
-  // Sin datos personales: el código de Google y qué intento de la ronda fue.
-  onLoadError: (code, attempt) =>
-    track('ad_load_failed', { placement: 'interstitial', code, attempt }),
+  onLoadError: reportLoadError('interstitial'),
 });
 
 /**
@@ -97,11 +103,13 @@ let rewardedUserId: string | null = null;
 export const rewardedEnergyAd = createRewardedService({
   placement: 'energy',
   adUnitId: AD_UNITS?.rewardedEnergy ?? null,
-  createRewarded: nativeAds.createRewarded,
+  createRewarded: (...args) => {
+    const failure = simulatedAdFailure();
+    return failure ? failingAd(failure) : nativeAds.createRewarded(...args);
+  },
   canServe,
   ssv: () => (rewardedUserId ? { userId: rewardedUserId, customData: ENERGY_CUSTOM_DATA } : null),
-  // Sin datos personales: sólo el lugar y el código de Google (p. ej. googleMobileAds/no-fill).
-  onLoadError: (code) => track('ad_load_failed', { placement: 'energy', code }),
+  onLoadError: reportLoadError('energy'),
 });
 
 /** Cambia la cuenta del pedido; un video ya cargado de otra cuenta se descarta. */
@@ -116,7 +124,7 @@ export const rewardedSkinAd = createRewardedService({
   adUnitId: AD_UNITS?.rewardedSkin ?? null,
   createRewarded: nativeAds.createRewarded,
   canServe,
-  onLoadError: (code) => track('ad_load_failed', { placement: 'skin', code }),
+  onLoadError: reportLoadError('skin'),
 });
 
 export const adsController = createAdsController({

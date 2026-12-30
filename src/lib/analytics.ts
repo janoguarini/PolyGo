@@ -79,6 +79,8 @@ export type AnalyticsEvent =
   | 'ad_load_failed'
   | 'ad_show_result'
   | 'ad_energy_claim'
+  // Sin video dos veces seguidas: qué respondió la base (+1 de energía o por qué no) y el código de Google.
+  | 'ad_gift'
   // Ingreso de cada impresión (PAID de AdMob), testigo aparte de RevenueCat (googleAds.ts).
   | 'ad_paid'
   // Coach por patrones (src/app/coach-session.tsx): si se percibe el valor y si se termina.

@@ -1,6 +1,9 @@
 import { createFullscreenSlot, type FullscreenSlotDeps } from './fullscreen';
 import type { AdReward, FullscreenAdHandle, SsvOptions } from './types';
 
+/** Un solo reintento de una carga fallida: el toque lo espera dentro de su tiempo (show con waitMs). */
+export const REWARDED_RETRY_MS = [1_500] as const;
+
 export type RewardedPlacement = 'energy' | 'skin';
 
 export type RewardedShowResult =
@@ -40,6 +43,7 @@ export function createRewardedService(deps: {
       deps.createRewarded(adUnitId, deps.ssv?.() ?? undefined, `rewarded_${deps.placement}`),
     canServe: deps.canServe,
     onLoadError: deps.onLoadError,
+    retryDelaysMs: REWARDED_RETRY_MS,
   });
   return {
     placement: deps.placement,
@@ -57,6 +61,9 @@ export function createRewardedService(deps: {
     },
     get lastError() {
       return slot.lastError;
+    },
+    get failedInARow() {
+      return slot.failedInARow;
     },
     diagnostics: slot.diagnostics,
   };

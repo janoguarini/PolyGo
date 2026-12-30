@@ -149,11 +149,16 @@ describe.each(['android', 'ios'] as const)('en %s', (os) => {
     app.setAdsGraceProgress(9, 0);
     await app.adsController.setEligibility('eligible');
     await session('review', 'r1');
-    ads[0]!.emit('error', { code: 'googleMobileAds/internal-error' });
+    ads[0]!.emit('error', {
+      code: 'googleMobileAds/internal-error',
+      message: '[googleMobileAds/internal-error] Unable to obtain a JavascriptEngine.',
+    });
     expect(track).toHaveBeenCalledWith('ad_load_failed', {
       placement: 'interstitial',
       code: 'googleMobileAds/internal-error',
+      message: 'Unable to obtain a JavascriptEngine.',
       attempt: 1,
+      load_ms: expect.any(Number),
     });
     await session('review', 'r2');
     await leave(); // sin anuncio: sigue de largo y queda pendiente

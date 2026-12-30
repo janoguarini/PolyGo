@@ -1,3 +1,4 @@
+import { isMissingRpc } from '@/lib/pendingRpc';
 import { requireSupabase } from '@/lib/supabase';
 
 /**
@@ -30,6 +31,38 @@ export async function claimAdEnergy(ticket: string): Promise<AdClaimStatus> {
   );
   if (error) throw error;
   return ((data as { status?: AdClaimStatus } | null)?.status ?? 'invalid') as AdClaimStatus;
+}
+
+/**
+ * Regalo cuando no hay video (migración 20270429120000): decide la base. 'ready' = le toca si vuelve a
+ * fallar; 'granted' = ya se sumó; el resto dice por qué no. Con el interruptor apagado o sin la
+ * migración es 'off' y la app se comporta como siempre.
+ */
+export type AdGiftStatus =
+  'ready' | 'granted' | 'used' | 'full' | 'plus' | 'ad_free' | 'invalid' | 'off';
+
+/** Intentos seguidos sin video para que haya regalo. */
+export const GIFT_AFTER_FAILURES = 2;
+
+/**
+ * Después de un intento sin video. Con la primera falla sólo pregunta si le toca (para decirle que pruebe
+ * una vez más); desde la segunda, lo cobra. `cause`: el código de Google, o 'timeout'.
+ */
+export async function adGiftAfterFailure(failures: number, cause: string): Promise<AdGiftStatus> {
+  const rpc = async (fn: string, args: object) => {
+    const { data, error } = await requireSupabase().rpc(fn as never, args as never);
+    if (error) throw error;
+    return data as unknown as { status: AdGiftStatus; ticket?: string };
+  };
+  const zone = { p_time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' };
+  try {
+    const { status, ticket } = await rpc('start_ad_gift', zone);
+    if (status !== 'ready' || failures < GIFT_AFTER_FAILURES) return status;
+    return (await rpc('claim_ad_gift', { p_ticket: ticket, p_cause: cause, ...zone })).status;
+  } catch (error) {
+    if (isMissingRpc(error)) return 'off';
+    throw error;
+  }
 }
 
 /** Espera antes de reintentar un canje «demasiado pronto» (video muy corto). */

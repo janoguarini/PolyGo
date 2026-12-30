@@ -1,4 +1,4 @@
-import { OPEN_TIMEOUT_MS, RETIRE_DELAY_MS } from '../fullscreen';
+import { OPEN_TIMEOUT_MS, RETIRE_DELAY_MS, type LoadFailure } from '../fullscreen';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
@@ -23,7 +23,7 @@ import {
   INTERSTITIAL_RETRY_MS,
 } from '../interstitial';
 import { createRewardedService } from '../rewarded';
-import { adsCanServe, createAdsStore } from '../state';
+import { adsCanServe, createAdsStore, errorMessage } from '../state';
 import type { AdReward, AdsNativeAdapter, ConsentState, FullscreenAdHandle } from '../types';
 
 const REAL_PUBLISHER = '6557649928705174';
@@ -430,11 +430,13 @@ describe('servicios de interstitial y rewarded', () => {
     ads[0]!.emit('error', { code: 'googleMobileAds/no-fill' });
     expect(service.lastError).toBe('googleMobileAds/no-fill');
     expect(ads[0]!.loads).toBe(1);
+    // Hay un reintento esperando: pedirlo de nuevo no lo adelanta.
     service.preload();
-    expect(ads[0]!.loads).toBe(2);
+    expect(ads[0]!.loads).toBe(1);
+    service.discard();
   });
 
-  const rewardedWith = (onLoadError?: (code: string) => void) => {
+  const rewardedWith = (onLoadError?: (failure: LoadFailure) => void) => {
     const { adapter, ads } = fakeAdapter();
     const service = createRewardedService({
       placement: 'energy',
@@ -461,21 +463,114 @@ describe('servicios de interstitial y rewarded', () => {
     expect(service.diagnostics()).toMatchObject({ requests: 2, loaded: 1, failed: 0 });
   });
 
-  it('con waitMs: un error de carga corta la espera, se avisa el código y queda en el diagnóstico', async () => {
-    const errors: string[] = [];
-    const { service, ads } = rewardedWith((code) => errors.push(code));
-    const shown = service.show({ waitMs: 10_000 });
-    ads[0]!.emit('error', { code: 'googleMobileAds/no-fill' });
-    expect(await shown).toEqual({ outcome: 'not_ready' });
-    expect(errors).toEqual(['googleMobileAds/no-fill']);
-    expect(service.diagnostics()).toMatchObject({
-      requests: 1,
-      loaded: 0,
-      failed: 1,
-      loading: false,
-      ready: false,
-      lastError: 'googleMobileAds/no-fill',
+  describe('reintento a 1,5 segundos', () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
+    const INTERNAL = {
+      code: 'googleMobileAds/internal-error',
+      message: '[googleMobileAds/internal-error] Unable to obtain a JavascriptEngine.',
+    };
+
+    it('el toque espera el reintento: si el segundo carga, el video sale', async () => {
+      const errors: LoadFailure[] = [];
+      const { service, ads } = rewardedWith((f) => errors.push(f));
+      const shown = service.show({ waitMs: 10_000 });
+      jest.advanceTimersByTime(700);
+      ads[0]!.emit('error', INTERNAL);
+      await jest.advanceTimersByTimeAsync(1_499);
+      expect(ads[0]!.loads).toBe(1);
+      await jest.advanceTimersByTimeAsync(1);
+      expect(ads[0]!.loads).toBe(2);
+      ads[0]!.finishLoad();
+      await jest.advanceTimersByTimeAsync(0);
+      ads[0]!.emit('earned', { type: 'energy', amount: 1 });
+      ads[0]!.emit('closed');
+      expect((await shown).outcome).toBe('watched');
+      expect(errors).toEqual([
+        {
+          code: 'googleMobileAds/internal-error',
+          message: 'Unable to obtain a JavascriptEngine.',
+          attempt: 1,
+          loadMs: 700,
+        },
+      ]);
+      expect(service.failedInARow).toBe(0);
     });
+
+    it('si el reintento también falla, avisa enseguida y no insiste más', async () => {
+      const errors: LoadFailure[] = [];
+      const { service, ads } = rewardedWith((f) => errors.push(f));
+      const shown = service.show({ waitMs: 10_000 });
+      ads[0]!.emit('error', INTERNAL);
+      await jest.advanceTimersByTimeAsync(1_500);
+      ads[0]!.emit('error', INTERNAL);
+      expect(await shown).toEqual({ outcome: 'not_ready' });
+      expect(errors.map((e) => e.attempt)).toEqual([1, 2]);
+      // Un toque con su reintento es UNA falla.
+      expect(service.failedInARow).toBe(1);
+      expect(service.diagnostics()).toMatchObject({ requests: 2, loaded: 0, failed: 2 });
+      jest.advanceTimersByTime(3_600_000);
+      expect(ads[0]!.loads).toBe(2);
+    });
+
+    it('tocar mientras espera el reintento de la carga del panel: lo espera y cuenta una falla', async () => {
+      const { service, ads } = rewardedWith();
+      service.preload();
+      ads[0]!.emit('error', INTERNAL);
+      jest.advanceTimersByTime(500);
+      const shown = service.show({ waitMs: 10_000 });
+      await jest.advanceTimersByTimeAsync(1_000);
+      ads[0]!.emit('error', INTERNAL);
+      expect(await shown).toEqual({ outcome: 'not_ready' });
+      expect(service.failedInARow).toBe(1);
+      // La segunda vez, otra ronda: dos fallas seguidas.
+      const again = service.show({ waitMs: 10_000 });
+      ads[0]!.emit('error', INTERNAL);
+      await jest.advanceTimersByTimeAsync(1_500);
+      ads[0]!.emit('error', INTERNAL);
+      await again;
+      expect(service.failedInARow).toBe(2);
+    });
+
+    it('la carga del panel que falló sola cuenta como la primera', async () => {
+      const { service, ads } = rewardedWith();
+      service.preload();
+      ads[0]!.emit('error', INTERNAL);
+      jest.advanceTimersByTime(1_500);
+      ads[0]!.emit('error', INTERNAL);
+      expect(service.failedInARow).toBe(1);
+    });
+
+    it('10 segundos sin respuesta cuentan como falla, una vez por toque, aunque después dé error', async () => {
+      const { service, ads } = rewardedWith();
+      const first = service.show({ waitMs: 10_000 });
+      await jest.advanceTimersByTimeAsync(10_000);
+      expect(await first).toEqual({ outcome: 'not_ready' });
+      expect(service.failedInARow).toBe(1);
+      ads[0]!.emit('error', INTERNAL);
+      await jest.advanceTimersByTimeAsync(1_500);
+      ads[0]!.emit('error', INTERNAL);
+      expect(service.failedInARow).toBe(1);
+      const second = service.show({ waitMs: 10_000 });
+      await jest.advanceTimersByTimeAsync(10_000);
+      await second;
+      expect(service.failedInARow).toBe(2);
+      ads[0]!.finishLoad();
+      expect(service.failedInARow).toBe(0);
+    });
+  });
+
+  it('el mensaje de Google se guarda sin direcciones ni números largos, hasta 200 letras', () => {
+    expect(
+      errorMessage(
+        new Error(
+          '[googleMobileAds/network-error] See https://goo.gl/abc?x=1 for ca-app-pub-6557649928705174/4446039596, device 1234567890, error 403.',
+        ),
+      ),
+    ).toBe('See [url] for [id], device [n], error 403.');
+    expect(errorMessage({ message: 'x '.repeat(400) })).toHaveLength(200);
+    expect(errorMessage({ code: 'googleMobileAds/no-fill' })).toBeNull();
+    expect(errorMessage(undefined)).toBeNull();
   });
 
   it('con waitMs: si no llega a tiempo, not_ready y la carga sigue para la próxima', async () => {
@@ -508,7 +603,7 @@ describe('intersticial: reintentos, vencimiento y medición', () => {
       adUnitId: 'ca-app-pub-3940256099942544/1033173712',
       createInterstitial: adapter.createInterstitial,
       canServe: () => state.serve,
-      onLoadError: (code, attempt) => errors.push([code, attempt]),
+      onLoadError: ({ code, attempt }) => errors.push([code, attempt]),
     });
     return { service, ads, state, errors };
   }

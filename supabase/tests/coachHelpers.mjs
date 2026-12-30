@@ -36,15 +36,17 @@ export async function redoFrom(db, file) {
   for (const f of COACH_FILES.filter((f) => f >= file)) await db.exec(readMigration(f));
 }
 
+/** Producción aunque sigan en pending/: los bancos de Ranked, los premios por nivel y el Coach. */
+export const LIVE_FILES = [
+  '20261227120000_word_rush_bank.sql',
+  '20270118120000_ranked_bank.sql',
+  '20270412120000_level_rewards.sql',
+  ...COACH_FILES,
+];
+
 export async function coachWorld() {
   const db = await createDb();
-  // En producción aunque sigan en pending/: los bancos de Ranked (los órdenes que valen) y los premios por nivel.
-  const live = [
-    '20261227120000_word_rush_bank.sql',
-    '20270118120000_ranked_bank.sql',
-    '20270412120000_level_rewards.sql',
-  ];
-  for (const file of [...live, ...COACH_FILES]) await db.exec(readMigration(file));
+  for (const file of LIVE_FILES) await db.exec(readMigration(file));
   // El reloj de prueba del entorno de desarrollo: corre los datos de la persona hacia atrás.
   const dev = readFileSync(at('../../tools/dev-local/dev.sql'), 'utf8');
   await db.exec('create schema if not exists dev');

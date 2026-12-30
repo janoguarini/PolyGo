@@ -58,3 +58,32 @@ export function errorCode(error: unknown): string {
   if (error instanceof Error) return error.message;
   return 'unknown';
 }
+
+/** Hasta cuánto del mensaje de Google se guarda. */
+export const ERROR_MESSAGE_MAX = 200;
+
+/**
+ * El mensaje de Google que viene con el código («internal-error» solo no dice nada), para saber la causa.
+ * Sin direcciones ni números largos (ids de unidad, de pedido o de teléfono).
+ */
+export function errorMessage(error: unknown): string | null {
+  const raw =
+    typeof error === 'string'
+      ? error
+      : error && typeof error === 'object' && 'message' in error
+        ? String(error.message)
+        : '';
+  const text = raw
+    // La librería repite el código adelante: «[googleMobileAds/no-fill] …».
+    .replace(/^\[[^\]]*\]\s*/, '')
+    .replace(/\b[a-z][a-z0-9+.-]*:\/\/\S+/gi, '[url]')
+    .replace(/\bwww\.\S+/gi, '[url]')
+    .replace(/\b\S+@\S+\.\S+/g, '[mail]')
+    .replace(/\bca-app-pub-[\w/~-]+/g, '[id]')
+    .replace(/\b(?:[0-9a-f]{4,}-){2,}[0-9a-f]{4,}\b|\b(?=[a-f]*\d)[0-9a-f]{12,}\b/gi, '[id]')
+    .replace(/\d{6,}/g, '[n]')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, ERROR_MESSAGE_MAX);
+  return text || null;
+}

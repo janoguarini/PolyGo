@@ -11,11 +11,12 @@ import { adsEnabled, rewardedEnergyAd, useAdsState, adsCanServe } from '@/featur
 import { useStrings } from '@/i18n';
 import { track } from '@/lib/analytics';
 
-import { CLAIM_RETRY_MS, claimAdEnergy, startAdWatch } from '../adEnergy';
+import { CLAIM_RETRY_MS, adGiftAfterFailure, claimAdEnergy, startAdWatch } from '../adEnergy';
 
 import { energyStrings } from '../strings';
 
-type Phase = 'idle' | 'loading' | 'crediting' | 'done' | 'late' | 'not_ready';
+type Phase =
+  'idle' | 'loading' | 'crediting' | 'done' | 'gift' | 'late' | 'not_ready' | 'try_again';
 
 /** Cada cuánto y cuántas veces se vuelve a leer la energía después del video (la suma el servidor). */
 const POLL_MS = 2_000;
@@ -31,6 +32,9 @@ const WAIT_FOR_AD_MS = 10_000;
  * COMPLETO, se canjea (claim_ad_energy, adEnergy.ts) y la energía se suma ya. Si se cierra o se sale
  * antes de terminar, el SDK no da premio y no hay canje. Si el canje no se puede (sin red, cuenta en
  * revisión), la energía llega por el aviso de Google (admob-ssv) y acá se relee hasta que aparece.
+ *
+ * Sin video dos veces seguidas (la carga que se hace sola al abrir el panel también cuenta), la base
+ * puede regalar 1 de energía, una vez por día.
  */
 export function AdEnergyButton({ view }: { view: EnergyView }) {
   const styles = useStyles();
@@ -62,11 +66,11 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
     return () => clearInterval(timer);
   }, [phase, credited, qc]);
 
-  if (credited || phase === 'done' || phase === 'late') {
-    const ok = credited || phase === 'done';
+  if (credited || phase === 'done' || phase === 'gift' || phase === 'late') {
+    const ok = credited || phase !== 'late';
     return (
       <Text variant="caption" color={ok ? 'info' : 'textMuted'} align="center">
-        {ok ? t.adDone : t.adLate}
+        {phase === 'gift' ? t.adGift : ok ? t.adDone : t.adLate}
       </Text>
     );
   }
@@ -86,6 +90,18 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
       return status === 'granted';
     } catch {
       return false;
+    }
+  };
+  /** No hubo video: +1 de regalo, «prueba una vez más» o el mensaje de siempre. */
+  const withoutVideo = async (): Promise<Phase> => {
+    const code = rewardedEnergyAd.lastError ?? 'timeout';
+    try {
+      const status = await adGiftAfterFailure(rewardedEnergyAd.failedInARow, code);
+      if (status !== 'off') track('ad_gift', { result: status, code });
+      return status === 'granted' ? 'gift' : status === 'ready' ? 'try_again' : 'not_ready';
+    } catch {
+      track('ad_gift', { result: 'error', code });
+      return 'not_ready';
     }
   };
   const watch = async () => {
@@ -109,8 +125,14 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
         setPhase('done');
       }
       void qc.invalidateQueries({ queryKey: ['learning', 'energy'] });
-    } else if (result.outcome === 'not_ready') setPhase('not_ready');
-    else setPhase('idle');
+    } else if (result.outcome === 'not_ready') {
+      const next = await withoutVideo();
+      if (next === 'gift') {
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+        void qc.invalidateQueries({ queryKey: ['learning', 'energy'] });
+      }
+      setPhase(next);
+    } else setPhase('idle');
   };
 
   return (
@@ -134,9 +156,9 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
           </Text>
         </View>
       </Pressable>
-      {phase === 'not_ready' ? (
+      {phase === 'not_ready' || phase === 'try_again' ? (
         <Text variant="caption" color="textMuted" align="center">
-          {t.adNotReady}
+          {phase === 'try_again' ? t.adTryAgain : t.adNotReady}
         </Text>
       ) : null}
     </View>
