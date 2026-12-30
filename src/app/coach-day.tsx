@@ -107,7 +107,7 @@ function CoachDayScreen() {
   const extra = params.extra !== undefined;
   const w = useStrings(coachWeekStrings);
   const next = useNextStep();
-  const home = useCoachHome().data;
+  const home = useCoachHome().known;
   const plus = home?.enabled === true && home.plus;
   /** Hoy quedan errores o palabras nuevas. */
   const left = home?.enabled === true && home.extra !== null;

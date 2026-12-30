@@ -32,7 +32,11 @@ jest.mock('@/features/plus/api', () => {
 });
 jest.mock('@/features/coach/plan/api', () => ({
   fetchWeekReview: () => mockReview(),
-  useCoachHome: () => ({ data: { enabled: mockCoach }, isLoading: false }),
+  useCoachHome: () => ({
+    data: { enabled: mockCoach },
+    known: { enabled: mockCoach },
+    isLoading: false,
+  }),
 }));
 jest.mock('@/features/coach/plan/events', () => ({ useSeen: jest.fn() }));
 jest.mock('@/features/coach/plan/simulate', () => ({ sampleReview: jest.fn() }));

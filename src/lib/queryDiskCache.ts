@@ -5,10 +5,11 @@ import { Platform } from 'react-native';
  * Caché en disco del CONTENIDO del curso (camino y banco de palabras), para no volver a bajarlo en cada
  * arranque en frío: el banco de inglés son ~2,2 MB de JSON y el camino ~570 lecciones.
  *
- * - Sólo ['learning', 'curriculum' | 'pool' | 'progress', …] y el perfil propio ['profile', 'me', …]:
+ * - Sólo ['learning', 'curriculum' | 'pool' | 'progress' | 'coach-home', …] y el perfil propio ['profile', 'me', …]:
  *   lo que hace falta para abrir la app y dibujar el camino. Con eso guardado la app abre AL INSTANTE (sin
  *   «Preparando PolyGo…» ni «Cargando tu camino…») con lo último conocido y lo actualiza por detrás. Las
  *   misiones, la energía, etc. siempre van a la red.
+ *   Del Coach, lo de otro día sólo sirve para saber que está encendido (useCoachHome).
  * - Un archivo POR CONSULTA y por usuario (v2): al terminar una lección sólo se reescribe el progreso
  *   (unos KB). En v1 todo iba en un único archivo y cada guardado volvía a serializar el banco de
  *   palabras y los caminos de todos los idiomas (~3 MB de JSON.stringify en el hilo de JS): en Android
@@ -25,7 +26,7 @@ import { Platform } from 'react-native';
 export const CACHE_VERSION = 2;
 export const LEGACY_VERSION = 1;
 export const MAX_AGE_MS = 7 * 24 * 3600_000;
-const PERSISTED = new Set<unknown>(['curriculum', 'pool', 'progress']);
+const PERSISTED = new Set<unknown>(['curriculum', 'pool', 'progress', 'coach-home']);
 const WRITE_DEBOUNCE_MS = 2_000;
 
 export interface DiskStore {

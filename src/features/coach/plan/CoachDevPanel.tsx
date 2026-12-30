@@ -9,6 +9,7 @@ import { requireSupabase } from '@/lib/supabase';
 
 import { plusHref } from '@/features/plus/plusLink';
 import { setTrialSimulation } from '@/features/plus/simulateTrial';
+import { xpKeys } from '@/features/xp/api';
 
 import { ageMoments } from './moments';
 import { setSimulation, type Simulation } from './simulate';
@@ -85,7 +86,11 @@ export function CoachDevPanel() {
       if (!res.ok) throw new Error(String(res.status));
       // Lo que se recuerda en el teléfono también es un día más viejo.
       if (data.session) await ageMoments(data.session.user.id);
-      await qc.invalidateQueries();
+      // Sólo lo que cambia con el día: volver a pedir toda la app lo hacía lento.
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ['learning'] }),
+        data.session && qc.invalidateQueries({ queryKey: xpKeys.state(data.session.user.id) }),
+      ]);
     },
   });
   if (!forceAllowed()) return null;

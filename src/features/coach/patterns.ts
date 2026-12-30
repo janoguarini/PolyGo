@@ -5,8 +5,7 @@ import { coachKit, type CoachCourse, type CoachPatternsResponse } from '@shared/
 import type { CoachStartKind, CoachStartResponse } from '@shared/coachStart';
 
 import { useAuth } from '@/features/auth/AuthProvider';
-import { isUnauthorizedFunctionError, recoverSession } from '@/lib/sessionGuard';
-import { requireSupabase } from '@/lib/supabase';
+import { invokeNearDatabase } from '@/lib/edgeFunctions';
 
 /**
  * Patrones de error del Coach (Edge Function coach-patterns, sin IA): lo que detectó en tus errores
@@ -22,21 +21,8 @@ export class CoachPatternsError extends Error {
 
 const TIMEOUT_MS = 15_000;
 
-export async function invokeCoachPatterns<T>(body: Record<string, unknown>): Promise<T> {
-  const call = () =>
-    requireSupabase().functions.invoke('coach-patterns', { body, timeout: TIMEOUT_MS });
-  let { data, error } = await call();
-  // Sesión vencida en el servidor: se renueva y se reintenta una vez (igual que learning-session).
-  if (error && isUnauthorizedFunctionError(error) && (await recoverSession())) {
-    ({ data, error } = await call());
-  }
-  if (error) {
-    const context = (error as { context?: { json?: () => Promise<unknown> } }).context;
-    const payload = (await context?.json?.().catch(() => null)) as { error?: unknown } | null;
-    throw typeof payload?.error === 'string' ? new CoachPatternsError(payload.error) : error;
-  }
-  return data as T;
-}
+export const invokeCoachPatterns = <T>(body: Record<string, unknown>) =>
+  invokeNearDatabase<T>('coach-patterns', body, TIMEOUT_MS, (code) => new CoachPatternsError(code));
 
 export async function fetchCoachPatterns(): Promise<CoachPatternsResponse> {
   const data = await invokeCoachPatterns<CoachPatternsResponse>({});

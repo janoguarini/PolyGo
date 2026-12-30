@@ -31,7 +31,7 @@ export default function TrialReminderScreen() {
   const plus = energy.view?.plus;
   const trial = useActiveTrial();
   const home = useCoachHome();
-  const coach = home.data?.enabled === true;
+  const coach = home.known?.enabled === true;
   const review = useQuery({
     queryKey: ['learning', 'coach-week-review'],
     queryFn: () => fetchWeekReview(),
