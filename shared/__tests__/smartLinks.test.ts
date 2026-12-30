@@ -57,7 +57,7 @@ describe('generar enlaces inteligentes', () => {
   });
 
   it('el logro viaja como token, nunca como texto libre', () => {
-    expect(achievementLinkToken({ kind: 'rank', tier: 'gold' })).toBe('rank-gold');
+    expect(achievementLinkToken({ kind: 'rank', tier: 'gold', language: 'en' })).toBe('rank-gold');
     expect(achievementLinkToken({ kind: 'streak', days: 30, language: 'en' })).toBe('streak-30');
     expect(achievementLinkToken({ kind: 'level', level: 'A1', language: 'pt-BR' })).toBe(
       'level-a1-pt-br',

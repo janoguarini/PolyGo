@@ -26,6 +26,8 @@ export type PendingRpc =
   | 'claim_welcome_reward'
   /** Premio por compartir un logro (20261231160000_share_rewards). */
   | 'claim_share_reward'
+  /** Si ese logro todavía paga (20270501120000_share_stories). */
+  | 'share_reward_open'
   // Colección 3 (20270121120000_catalog_rewards).
   | 'sync_cosmetic_rewards'
   | 'claim_event_item'

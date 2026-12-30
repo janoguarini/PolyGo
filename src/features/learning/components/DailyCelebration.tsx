@@ -36,7 +36,9 @@ import { acceptPushOffer } from '@/features/reminders/acceptPush';
 import { useReminderPrefs, useSetReminderPrefs } from '@/features/reminders/hooks';
 import { pushOfferStrings } from '@/features/reminders/pushOfferStrings';
 import { useStreakPushTest } from '@/features/reminders/useStreakPushTest';
-import { ShareAchievementModal, canShareImages } from '@/features/share/ShareAchievement';
+import { trackShare } from '@/features/share/events';
+import { canShareImages } from '@/features/share/native';
+import { ShareAchievementModal } from '@/features/share/ShareAchievement';
 import { shareStrings } from '@/features/share/strings';
 import { remindersSupported } from '@/features/reminders/notifications';
 import { DEFAULT_REMINDER, formatReminderTime } from '@/features/reminders/schedule';
@@ -135,12 +137,17 @@ export function DailyCelebration({
     return () => timers.forEach(clearTimeout);
   }, [celebration.streakExtended, days, big, reduceMotion]);
 
-  // Hito de racha (7, 14, 30, 50, 100…): se festeja aparte y se puede compartir como tarjeta.
+  // Hito de racha (3, 7, 14, 30, 50, 100…): se festeja aparte y se puede compartir como historia.
   const ts = useStrings(shareStrings);
   const language = useMyProfile().data?.profile.target_language;
   const milestone = celebration.streakExtended && isStreakShareMilestone(celebration.streakDays);
   const [sharing, setSharing] = useState<ShareAchievement | null>(null);
   const offerShare = milestone && canShareImages && Boolean(language);
+  const { streakDays } = celebration;
+  useEffect(() => {
+    if (offerShare && language)
+      trackShare('share_offered', { kind: 'streak', days: streakDays, language });
+  }, [offerShare, language, streakDays]);
 
   return (
     <Screen

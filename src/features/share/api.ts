@@ -1,12 +1,14 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 
-import { shareRef, type ShareAchievement } from '@shared/share';
+import { paidBeforeStories, shareRef, type ShareAchievement } from '@shared/share';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { polysKeys, type PolysState } from '@/features/polys/api';
 import { callPendingRpc, isMissingRpc } from '@/lib/pendingRpc';
 import { deviceStorage } from '@/lib/secureStorage';
+
+import { trackShare } from './events';
 
 /** Logros ya premiados en este teléfono (sólo para no prometer "+20" de nuevo; manda la base). */
 const CLAIMED_KEY = 'polygo.share.claimed';
@@ -32,6 +34,22 @@ async function markClaimed(ref: string): Promise<void> {
       await deviceStorage.setItem(CLAIMED_KEY, JSON.stringify([...list, ref]));
   } catch {
     // Sin almacenamiento sólo se vuelve a mostrar el "+20"; la base no paga dos veces.
+  }
+}
+
+/**
+ * Si compartir este logro todavía paga, para prometer el «+20» sólo cuando es cierto. Lo dice la base; con
+ * una base anterior a las historias, sólo lo que esa base ya pagaba.
+ */
+export async function shareRewardOpen(a: ShareAchievement): Promise<boolean> {
+  if (await wasShareClaimed(a)) return false;
+  try {
+    return await callPendingRpc<boolean>('share_reward_open', {
+      p_kind: a.kind,
+      p_ref: shareRef(a),
+    });
+  } catch {
+    return paidBeforeStories(a);
   }
 }
 
@@ -64,6 +82,7 @@ export function useClaimShareReward() {
         if (userId && state && Array.isArray(state.granted)) {
           qc.setQueryData<PolysState>(polysKeys.wallet(userId), state);
         }
+        if (state?.granted?.length) trackShare('share_reward_paid', a);
       } catch {
         // El premio es un extra: si falla, compartir igual salió bien.
       }

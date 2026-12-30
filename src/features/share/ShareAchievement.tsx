@@ -1,4 +1,3 @@
-import { requireOptionalNativeModule } from 'expo';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Share2 } from 'lucide-react-native';
@@ -6,10 +5,8 @@ import { useCallback, useEffect, useRef, useState, type ComponentRef, type React
 import {
   ActivityIndicator,
   Modal,
-  NativeModules,
   Platform,
   Pressable,
-  Share,
   StyleSheet,
   Text,
   View,
@@ -31,45 +28,49 @@ import { generateAchievementLink } from '@shared/smartLinks';
 import { calmEnter, PolyCoin } from '@/design-system';
 import { Confetti } from '@/features/battle/components/Confetti';
 import { useMyProfile } from '@/features/profile/hooks';
+import { recordShared } from '@/features/push/ask';
 import { useReferralStatus } from '@/features/referrals/api';
-import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { useStrings } from '@/i18n';
 import { playSound } from '@/lib/sounds';
 
 import { useClaimShareReward, wasShareClaimed } from './api';
 import { CARD_HEIGHT, CARD_WIDTH, ShareCard } from './ShareCard';
+import { failureReason, trackShare } from './events';
+import { canShareImages, capture, openShareMenu } from './native';
+import { StoryShareView } from './story/StoryShareView';
 import { shareStrings } from './strings';
 
+export { canShareImages };
+
 /**
- * Compartir imágenes necesita la app nativa con react-native-view-shot (y expo-sharing en Android).
- * Una app vieja que recibe este JS sin esos módulos nativos (dev build u OTA sobre un build anterior)
- * no debe romperse al importar: los módulos se cargan recién al compartir y, si faltan, no se ofrece.
+ * La pantalla de compartir un logro. Racha, rango y primera victoria son una historia de 1080x1920
+ * (StoryShareView); el nivel completo sigue con su tarjeta. Es una vista, no un Modal: se puede montar dentro
+ * de otro Modal (p. ej. el ascenso de rango) sin apilar modales. Para usarla sola, `ShareAchievementModal`.
  */
-function nativeShareAvailable(): boolean {
-  if (Platform.OS !== 'ios' && Platform.OS !== 'android') return false;
-  try {
-    if (NativeModules.RNViewShot == null) return false;
-    return Platform.OS === 'ios' || requireOptionalNativeModule('ExpoSharing') != null;
-  } catch {
-    return false;
-  }
+export function ShareAchievementView(props: {
+  achievement: ShareAchievement;
+  /** Título en lugar de «¡Contale a tus amigos!» (p. ej. «¡Terminaste A1!»). */
+  title?: string;
+  onClose: () => void;
+}) {
+  const { achievement, onClose } = props;
+  if (achievement.kind !== 'level')
+    return <StoryShareView achievement={achievement} onClose={onClose} />;
+  return <CardShareView {...props} achievement={achievement} />;
 }
-export const canShareImages = nativeShareAvailable();
 
 /**
  * Pantalla completa con la tarjeta del logro: entra girando como una carta, le pasa un brillo, cae
  * confeti y abajo están «Compartir · +20» y «Ahora no». Al compartir se saca la foto de la tarjeta y
  * se abre la hoja del sistema (Instagram, WhatsApp…); si se compartió, la base paga el premio una
- * vez por logro. Es una vista, no un Modal: se puede montar dentro de otro Modal (p. ej. el ascenso
- * de rango) sin apilar modales. Para usarla sola, `ShareAchievementModal`.
+ * vez por logro.
  */
-export function ShareAchievementView({
+function CardShareView({
   achievement,
   title,
   onClose,
 }: {
-  achievement: ShareAchievement;
-  /** Título en lugar de «¡Contale a tus amigos!» (p. ej. «¡Terminaste A1!»). */
+  achievement: Extract<ShareAchievement, { kind: 'level' }>;
   title?: string;
   onClose: () => void;
 }) {
@@ -95,6 +96,11 @@ export function ShareAchievementView({
   }, [achievement]);
 
   useEffect(() => {
+    if (canShareImages) trackShare('share_offered', achievement);
+    trackShare('share_opened', achievement);
+  }, [achievement]);
+
+  useEffect(() => {
     if (Platform.OS !== 'web') {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     }
@@ -114,29 +120,26 @@ export function ShareAchievementView({
     if (busy || !cardRef.current) return;
     setBusy(true);
     setError(false);
+    trackShare('share_tapped', achievement, { channel: 'system' });
     try {
-      const { captureRef } = await import('react-native-view-shot');
-      const uri = await captureRef(cardRef, { format: 'png', quality: 1, result: 'tmpfile' });
-      let shared: boolean;
-      if (Platform.OS === 'ios') {
-        // iOS: imagen + texto con el enlace inteligente (lleva el código); avisa si se canceló.
-        const link = generateAchievementLink(achievementLinkToken(achievement), code);
-        const result = await Share.share({ url: uri, message: t.shareMessage(code, link) });
-        shared = result.action === Share.sharedAction;
-      } else {
-        // Android no confirma si se compartió: cerrar la hoja cuenta. expo-sharing comparte sólo el
-        // archivo (sin texto): el enlace no viaja, pero la tarjeta muestra el código y el sitio.
-        const Sharing = await import('expo-sharing');
-        await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: t.shareDialogTitle });
-        shared = true;
-      }
+      const uri = await capture(cardRef);
+      // iOS: imagen + texto con el enlace inteligente (lleva el código). En Android el enlace no viaja,
+      // pero la tarjeta muestra el código y el sitio.
+      const link = generateAchievementLink(achievementLinkToken(achievement), code);
+      const { shared, confirmed } = await openShareMenu(
+        uri,
+        t.shareDialogTitle,
+        t.shareMessage(code, link),
+      );
       if (shared) {
-        trackSmartLinkCreated('achievement', Boolean(code));
+        trackShare('share_completed', achievement, { channel: 'system', confirmed });
+        await recordShared();
         await claim(achievement);
         setClaimed(true);
         onClose();
       }
-    } catch {
+    } catch (e) {
+      trackShare('share_failed', achievement, { channel: 'system', reason: failureReason(e) });
       setError(true);
     } finally {
       setBusy(false);

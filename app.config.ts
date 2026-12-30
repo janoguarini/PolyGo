@@ -104,20 +104,18 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   const base = config as ExpoConfig;
   const googleScheme = googleIosUrlScheme(process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID);
   const links = smartLinkConfig(base);
+  const schemes = [
+    ...((links.ios?.infoPlist?.LSApplicationQueriesSchemes as string[] | undefined) ?? []),
+    // Compartir un logro en la historia de Instagram (modules/share-story).
+    'instagram-stories',
+    ...(googleScheme ? [googleScheme] : []),
+  ];
   // La app comprueba con Linking.canOpenURL que esta build registró el esquema antes de abrir el SDK
   // de Google (sin él se cerraría): para poder preguntarlo, el esquema va también en las consultas.
-  const ios = googleScheme
-    ? {
-        ...links.ios,
-        infoPlist: {
-          ...links.ios?.infoPlist,
-          LSApplicationQueriesSchemes: [
-            ...((links.ios?.infoPlist?.LSApplicationQueriesSchemes as string[] | undefined) ?? []),
-            googleScheme,
-          ],
-        },
-      }
-    : links.ios;
+  const ios = {
+    ...links.ios,
+    infoPlist: { ...links.ios?.infoPlist, LSApplicationQueriesSchemes: [...new Set(schemes)] },
+  };
   return {
     ...base,
     ...links,
@@ -153,6 +151,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           ]
         : []),
     ],
-    extra: { ...base.extra, metaEnabled: meta },
+    // metaAppId es público (Instagram lo pide para abrir la historia); el token nunca va en extra.
+    extra: { ...base.extra, metaEnabled: meta, metaAppId: appID || null },
   };
 };

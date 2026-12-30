@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Share2 } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
@@ -16,10 +16,13 @@ import Animated, {
 import Svg, { Path } from 'react-native-svg';
 
 import { getRank, type RankInfo } from '@shared/ranking';
+import type { ShareAchievement } from '@shared/share';
 
 import { calmEnter, RankEmblem, TIER_COLORS } from '@/design-system';
 import { useRankLabels } from '@/features/ranked/strings';
-import { ShareAchievementView, canShareImages } from '@/features/share/ShareAchievement';
+import { trackShare } from '@/features/share/events';
+import { canShareImages } from '@/features/share/native';
+import { ShareAchievementView } from '@/features/share/ShareAchievement';
 import { shareStrings } from '@/features/share/strings';
 import { useStrings } from '@/i18n';
 import { playSound } from '@/lib/sounds';
@@ -50,6 +53,17 @@ export function rankUpKind(
   return after.tier.id !== before.tier.id ? 'tier' : 'division';
 }
 
+/** Lo que la celebración ofrece compartir: tu primera victoria o el rango nuevo (una división, no). */
+export function rankUpShare(
+  kind: RankUpKind | null,
+  ratingAfter: number | null | undefined,
+  language: string | null,
+): ShareAchievement | null {
+  if (!kind || ratingAfter == null || !language || !canShareImages) return null;
+  if (kind === 'placed') return { kind: 'win', language };
+  return kind === 'tier' ? { kind: 'rank', tier: getRank(ratingAfter).tier.id, language } : null;
+}
+
 const EMBLEM = 150;
 const RAYS = 14;
 const RAY_RADIUS = 320;
@@ -68,12 +82,15 @@ export function RankUpCelebration({
   ratingAfter,
   kind,
   battleId,
+  language,
   onClose,
 }: {
   ratingBefore: number;
   ratingAfter: number;
   kind: RankUpKind;
   battleId: string;
+  /** Idioma de la partida: el rating es por idioma. null: no se sabe y no se ofrece compartir. */
+  language: string | null;
   onClose: () => void;
 }) {
   const t = useStrings(battleStrings);
@@ -84,10 +101,17 @@ export function RankUpCelebration({
   const tier = TIER_COLORS[after.tier.id];
   const [revealed, setRevealed] = useState(reduceMotion);
   const [canClose, setCanClose] = useState(reduceMotion);
-  // Rango nuevo (no división): se ofrece compartir la tarjeta, en este mismo Modal.
+  // Rango nuevo o tu primera victoria (no una división): se ofrece compartir la historia, en este mismo Modal.
+  const achievement = useMemo(
+    () => rankUpShare(kind, ratingAfter, language),
+    [kind, ratingAfter, language],
+  );
   const [sharing, setSharing] = useState(false);
   const ts = useStrings(shareStrings);
-  const offerShare = kind === 'tier' && canShareImages;
+  const offerShare = achievement !== null;
+  useEffect(() => {
+    if (achievement && canClose) trackShare('share_offered', achievement);
+  }, [achievement, canClose]);
 
   useEffect(() => {
     const timers = [
@@ -117,13 +141,10 @@ export function RankUpCelebration({
     kind === 'placed' ? t.rankUpPlaced : kind === 'tier' ? t.rankUpTier : t.rankUpDivision;
   const afterLabel = ranks.label(after);
 
-  if (sharing) {
+  if (sharing && achievement) {
     return (
       <Modal visible transparent animationType="none" statusBarTranslucent onRequestClose={onClose}>
-        <ShareAchievementView
-          achievement={{ kind: 'rank', tier: after.tier.id }}
-          onClose={onClose}
-        />
+        <ShareAchievementView achievement={achievement} onClose={onClose} />
       </Modal>
     );
   }

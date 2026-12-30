@@ -129,12 +129,27 @@ export type AnalyticsEvent =
   | 'skip_level_accepted'
   // Enlaces inteligentes y referidos (shared/smartLinks.ts, src/features/referrals/smartLinks.ts).
   // `kind` = invite | achievement | victory | challenge | party: qué contenido trae más invitados.
+  // kind = achievement sale sólo cuando alguien copia el link de un logro.
   | 'smart_link_created'
   | 'smart_link_app_opened'
   | 'referral_code_captured'
   | 'referral_validated'
   | 'referral_rejected'
-  | 'referral_reward_credited';
+  | 'referral_reward_credited'
+
+  // Compartir un logro (src/features/share/events.ts). Todos llevan kind = streak | rank | win | level,
+  // value (días o rango), language y system; los que tocan un canal, channel = instagram | system | link.
+  // Se mostró el botón de compartir.
+  | 'share_offered'
+  // Se abrió la pantalla con la imagen.
+  | 'share_opened'
+  | 'share_tapped'
+  // Instagram o el menú se abrió bien; confirmed = true sólo si el sistema confirma que se compartió.
+  | 'share_completed'
+  // reason: por qué falló.
+  | 'share_failed'
+  // La base pagó los Polys del logro.
+  | 'share_reward_paid';
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 

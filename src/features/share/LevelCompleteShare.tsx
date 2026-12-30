@@ -5,7 +5,8 @@ import type { ShareAchievement } from '@shared/share';
 import { useStrings } from '@/i18n';
 import { deviceStorage } from '@/lib/secureStorage';
 
-import { ShareAchievementModal, canShareImages } from './ShareAchievement';
+import { canShareImages } from './native';
+import { ShareAchievementModal } from './ShareAchievement';
 import { shareStrings } from './strings';
 
 const seenKey = (language: string, level: string) => `polygo.share.levelSeen.${language}.${level}`;

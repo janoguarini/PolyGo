@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
-import { CircleCheckBig, Flame } from 'lucide-react-native';
+import { CircleCheckBig } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Image, Platform, StyleSheet, Text, View } from 'react-native';
 import Animated, {
@@ -19,10 +19,8 @@ import Svg, { Path } from 'react-native-svg';
 import { languageConfig } from '@shared/languages';
 import type { ShareAchievement } from '@shared/share';
 
-import { RankEmblem, TIER_COLORS } from '@/design-system';
 import { mascotCelebrate } from '@/design-system/imageData.generated';
 import { SKIN_IMAGES } from '@/design-system/skinImages';
-import { useRankLabels } from '@/features/ranked/strings';
 import { LOCALES, useInterfaceLanguage, useStrings } from '@/i18n';
 import { useLanguageName } from '@/i18n/languages';
 import { coachGameStrings } from '@/i18n/screens/coachGame';
@@ -33,9 +31,9 @@ import { shareStrings } from './strings';
 export const CARD_WIDTH = 300;
 export const CARD_HEIGHT = 480;
 
-/** Fondo de cada tipo de logro: [arriba, abajo]. El rango usa los colores de su tier. */
-const STREAK_BG = ['#FF8A1F', '#C2410C'] as const;
-const LEVEL_BG = ['#7C3AED', '#2E1065'] as const;
+/** Fondo de la tarjeta: [arriba, abajo]. */
+const BACKGROUND = ['#7C3AED', '#2E1065'] as const;
+const ACCENT = '#FFC83D';
 
 /** Arte del zorro: la skin que tenés puesta (insignia redonda) o el zorro festejando. */
 const MASCOT_ASPECT = 480 / 556;
@@ -49,12 +47,12 @@ export interface ShareCoachDay {
   count: number;
   beaten: boolean;
 }
-export type ShareCardContent = ShareAchievement | ShareCoachDay;
+/** La racha, el rango y la primera victoria son historias (story/): acá quedan el nivel y el Coach. */
+export type ShareCardContent = Extract<ShareAchievement, { kind: 'level' }> | ShareCoachDay;
 
 export function useShareTexts(a: ShareCardContent) {
   const t = useStrings(shareStrings);
   const coach = useStrings(coachGameStrings).final;
-  const ranks = useRankLabels();
   const languageName = useLanguageName();
   const ui = useInterfaceLanguage();
   const lang = (code: string) => {
@@ -63,18 +61,6 @@ export function useShareTexts(a: ShareCardContent) {
     return ui === 'en' ? name : name.toLocaleLowerCase(LOCALES[ui]);
   };
   switch (a.kind) {
-    case 'rank':
-      return {
-        overline: t.rankOverline,
-        headline: t.rankHeadline(ranks.tier(a.tier)),
-        sub: t.rankSub,
-      };
-    case 'streak':
-      return {
-        overline: t.streakOverline,
-        headline: t.streakHeadline(a.days),
-        sub: t.streakSub(lang(a.language)),
-      };
     case 'coach':
       return {
         overline: coach.cardTop,
@@ -90,18 +76,10 @@ export function useShareTexts(a: ShareCardContent) {
   }
 }
 
-function background(a: ShareCardContent): readonly [string, string] {
-  if (a.kind === 'rank') {
-    const c = TIER_COLORS[a.tier];
-    return [c.dark, '#0B0618'];
-  }
-  return a.kind === 'streak' ? STREAK_BG : LEVEL_BG;
-}
-
 /**
  * La tarjeta que se comparte como imagen. Todo lo que se ve acá sale en la foto, así que los colores
  * son fijos (no dependen del tema claro/oscuro). Con `animate` el zorro entra rebotando, el número
- * de la racha cuenta hacia arriba y las estrellas titilan; `onSettled` avisa cuando quedó quieta
+ * cuenta hacia arriba y las estrellas titilan; `onSettled` avisa cuando quedó quieta
  * (recién ahí conviene sacar la foto).
  */
 export function ShareCard({
@@ -123,13 +101,6 @@ export function ShareCard({
   const texts = useShareTexts(achievement);
   const reduceMotion = useReducedMotion();
   const moving = animate && !reduceMotion;
-  const [bg0, bg1] = background(achievement);
-  const accent =
-    achievement.kind === 'rank'
-      ? TIER_COLORS[achievement.tier].accent
-      : achievement.kind === 'streak'
-        ? '#FFE08A'
-        : '#FFC83D';
 
   useEffect(() => {
     if (!onSettled) return;
@@ -140,16 +111,16 @@ export function ShareCard({
   return (
     <View style={styles.card} accessible accessibilityLabel={t.cardA11y(texts.headline, texts.sub)}>
       <LinearGradient
-        colors={[bg0, bg1]}
+        colors={BACKGROUND}
         start={{ x: 0.5, y: 0 }}
         end={{ x: 0.5, y: 1 }}
         style={StyleSheet.absoluteFill}
       />
-      <Rays color={accent} />
+      <Rays color={ACCENT} />
 
       <View style={styles.top}>
         <Text style={styles.brand}>PolyGo</Text>
-        <Text style={[styles.overline, { color: accent }]}>{texts.overline}</Text>
+        <Text style={[styles.overline, { color: ACCENT }]}>{texts.overline}</Text>
       </View>
 
       <View style={styles.hero}>
@@ -159,7 +130,7 @@ export function ShareCard({
       <Text style={styles.headline} numberOfLines={2} adjustsFontSizeToFit>
         {texts.headline}
       </Text>
-      <Text style={[styles.sub, { color: accent }]} numberOfLines={1}>
+      <Text style={[styles.sub, { color: ACCENT }]} numberOfLines={1}>
         {texts.sub}
       </Text>
 
@@ -188,21 +159,6 @@ function Hero({ achievement, moving }: { achievement: ShareCardContent; moving: 
   }, [moving, scale]);
   const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 
-  if (achievement.kind === 'rank') {
-    return (
-      <Animated.View style={style}>
-        <RankEmblem tier={achievement.tier} division={null} size={108} />
-      </Animated.View>
-    );
-  }
-  if (achievement.kind === 'streak') {
-    return (
-      <Animated.View style={[styles.heroRow, style]}>
-        <Flame color="#FFE08A" fill="#FFB020" size={74} />
-        <CountUp to={achievement.days} moving={moving} />
-      </Animated.View>
-    );
-  }
   if (achievement.kind === 'coach') {
     return (
       <Animated.View style={[styles.heroRow, style]}>
@@ -221,7 +177,7 @@ function Hero({ achievement, moving }: { achievement: ShareCardContent; moving: 
   );
 }
 
-/** El número de la racha sube de 0 al total con un "tic" por paso (como un contador). */
+/** El número sube de 0 al total con un "tic" por paso (como un contador). */
 function CountUp({ to, moving }: { to: number; moving: boolean }) {
   const [value, setValue] = useState(0);
   useEffect(() => {

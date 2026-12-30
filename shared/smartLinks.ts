@@ -3,7 +3,7 @@
  * salas) sale de acá, con el mismo formato y el código de invitación de quien comparte.
  *
  *   https://polygoidiomas.com/invitar/?ref=PG-ABC123              invitación directa
- *   https://polygoidiomas.com/logro/?a=rank-gold&ref=PG-ABC123    logro (rango, racha, nivel)
+ *   https://polygoidiomas.com/logro/?a=rank-gold&ref=PG-ABC123    logro (rango, racha, victoria, nivel)
  *   https://polygoidiomas.com/victoria/?ref=PG-ABC123             victoria en una partida
  *   https://polygoidiomas.com/jugar/?c=HQ4RZT&ref=PG-ABC123       desafío o sala (código de partida)
  *
@@ -66,10 +66,10 @@ export function normalizeGameCode(raw: string | null | undefined): string | null
   return /^[A-Z0-9]{6}$/.test(code) ? code : null;
 }
 
-/** Logro compartido: 'rank-gold', 'streak-30', 'level-a1-en'. Sólo para mostrar y medir. */
+/** Logro compartido: 'rank-gold', 'streak-30', 'win-first', 'level-a1-en'. Sólo para mostrar y medir. */
 export function normalizeAchievementToken(raw: string | null | undefined): string | null {
   const value = (raw ?? '').trim().toLowerCase();
-  return /^(rank|streak|level)-[a-z0-9-]{1,24}$/.test(value) ? value : null;
+  return /^(rank|streak|level|win)-[a-z0-9-]{1,24}$/.test(value) ? value : null;
 }
 
 // ---------- generar ----------

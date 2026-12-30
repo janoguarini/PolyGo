@@ -31,7 +31,7 @@ import { playSound } from '@/lib/sounds';
 
 import { BattleAnalysisCard } from '../analysis/BattleAnalysis';
 import { RankUpAsk } from '@/features/push/components/PushAskSheet';
-import { RankUpCelebration, rankUpKind } from './RankUpCelebration';
+import { RankUpCelebration, rankUpKind, rankUpShare } from './RankUpCelebration';
 import { ResultHero } from './ResultHero';
 import { battleStrings } from '../strings';
 import { useAchievementTitle } from '@/features/profile/strings';
@@ -49,6 +49,8 @@ interface Props {
    * enlace, así quien se instale desde ahí queda atribuido. Sin él, el enlace sale sin código.
    */
   inviteCode?: string | null;
+  /** Idioma en que se jugó: el rango y la primera victoria son de ese idioma, no del perfil. */
+  language?: string | null;
 }
 
 const TITLES = { win: 'victory', loss: 'defeat', draw: 'draw' } as const;
@@ -62,6 +64,7 @@ export function BattleResult({
   onExit,
   reward,
   inviteCode = null,
+  language = null,
 }: Props) {
   const styles = useStyles();
   const t = useStrings(battleStrings);
@@ -212,7 +215,8 @@ export function BattleResult({
         icon={<RotateCcw color={colors.onPrimary} size={20} />}
         onPress={onPlayAgain}
       />
-      {victory ? (
+      {victory && !rankUpShare(rankUp, me.ratingAfter, language) ? (
+        // Si el festejo ya ofreció compartir la historia, no se ofrece de nuevo por la misma partida.
         <Button
           label={ts.shareVictory}
           variant="secondary"
@@ -232,6 +236,7 @@ export function BattleResult({
           ratingAfter={me.ratingAfter}
           kind={rankUp}
           battleId={result.battleId}
+          language={language}
           onClose={() => setCelebrating(false)}
         />
       ) : null}
