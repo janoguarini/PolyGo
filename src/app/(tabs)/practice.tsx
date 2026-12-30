@@ -4,6 +4,8 @@ import { useEffect } from 'react';
 import { LoadingState } from '@/design-system';
 import { useCoachHome } from '@/features/coach/plan/api';
 import { CoachTab } from '@/features/coach/plan/CoachTab';
+import { SimulationFrame } from '@/features/coach/plan/SimulationFrame';
+import { UpdatedNotice } from '@/features/coach/plan/UpdatedNotice';
 import { ReviewTab } from '@/features/learning/ReviewTab';
 import { track } from '@/lib/analytics';
 
@@ -23,11 +25,14 @@ export default function PracticeScreen() {
   // isLoading y no isPending: sin red la consulta queda en pausa, y va la pestaña de siempre.
   if (home.isLoading) return <LoadingState />;
   return home.data?.enabled ? (
-    <CoachTab
-      home={home.data}
-      refreshing={home.isRefetching}
-      onRefresh={() => void home.refetch()}
-    />
+    <SimulationFrame>
+      <CoachTab
+        home={home.data}
+        refreshing={home.isRefetching}
+        onRefresh={() => void home.refetch()}
+      />
+      <UpdatedNotice />
+    </SimulationFrame>
   ) : (
     <ReviewTab />
   );

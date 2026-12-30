@@ -5,6 +5,7 @@ import { topicCopy, type FoundRow, type PatternTopic } from '@shared/coachPlan';
 import { forceAllowed } from '@/features/experiments/force';
 import { localDateString } from '@/features/learning/api';
 import { getInterfaceLanguage } from '@/i18n';
+import { onAccountChange } from '@/lib/accountChange';
 
 import type { CoachDay, CoachHomeOn, PlanDayKind, WeekReview } from './api';
 
@@ -38,13 +39,18 @@ export interface Simulation {
 }
 
 let current: CoachHomeOn | null = null;
+/** Cómo se llama en el panel. */
+let label: string | null = null;
 const listeners = new Set<() => void>();
 
-export function setSimulation(sim: Simulation | null) {
+export function setSimulation(sim: Simulation | null, name = '') {
   if (!forceAllowed()) return;
   current = sim ? simulatedHome(sim) : null;
+  label = sim ? name : null;
   listeners.forEach((l) => l());
 }
+// Lo puso para mirar con esa cuenta: con otra parecería su Coach de verdad.
+onAccountChange(() => setSimulation(null));
 
 let previews = 0;
 
@@ -65,13 +71,24 @@ export function simulateSeen() {
   listeners.forEach((l) => l());
 }
 
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => void listeners.delete(l);
+};
+
 export function useSimulatedHome(): CoachHomeOn | null {
   return useSyncExternalStore(
-    (l) => {
-      listeners.add(l);
-      return () => listeners.delete(l);
-    },
+    subscribe,
     () => current,
+    () => null,
+  );
+}
+
+/** El caso puesto, para decirlo en pantalla. Nulo con los datos de verdad. */
+export function useSimulationLabel(): string | null {
+  return useSyncExternalStore(
+    subscribe,
+    () => label,
     () => null,
   );
 }

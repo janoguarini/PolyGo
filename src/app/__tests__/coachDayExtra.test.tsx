@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import CoachDayRoute from '../coach-day';
 
 const mockRouter = {
+  dismissTo: jest.fn(),
   replace: jest.fn(),
   back: jest.fn(),
   push: jest.fn(),
@@ -72,7 +73,7 @@ jest.mock('@/features/coach/plan/api', () => ({
   invalidateCoach: jest.fn(),
   useIntroSeen: () => jest.fn(),
   useCoachHome: () => ({
-    data: { enabled: true, plus: true, plan: { days: [] }, extra: mockLeft },
+    known: { enabled: true, plus: true, plan: { days: [] }, extra: mockLeft },
   }),
 }));
 jest.mock('@/features/coach/coachFinish', () => ({
@@ -203,5 +204,5 @@ it('si Plus venció, a Plus; si el día no está hecho, vuelve', async () => {
   );
   mockExtra.mockRejectedValue(new CoachPatternsError('plan_pending'));
   await show();
-  await waitFor(() => expect(mockRouter.back).toHaveBeenCalled());
+  await waitFor(() => expect(mockRouter.dismissTo).toHaveBeenCalledWith('/practice'));
 });

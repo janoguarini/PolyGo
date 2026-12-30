@@ -16,6 +16,7 @@ import {
 } from '@/features/coach/coachFinish';
 import { CoachPatternsError } from '@/features/coach/patterns';
 import {
+  coachHomeQuery,
   invalidateCoach,
   startExtra,
   startPlan,
@@ -35,6 +36,7 @@ import { roundMaterial, type RoundMaterial } from '@/features/coach/plan/roundGa
 import { useCoachStage } from '@/features/coach/plan/stage';
 import { extraHref } from '@/features/coach/plan/train';
 import { simulatedAsk, simulating } from '@/features/coach/plan/simulate';
+import { announceUpdated } from '@/features/coach/plan/UpdatedNotice';
 import { WeekEnd } from '@/features/coach/plan/WeekEnd';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
 import { SessionPlayer, type RemoteGrader } from '@/features/learning/components/SessionPlayer';
@@ -122,6 +124,9 @@ function CoachDayScreen() {
   const reader = useScreenReader();
   const started = useRef(false);
   const diagnostic = useRef<DiagnosticAnswer[] | undefined>(undefined);
+  /** El día que pide: el que tocó, o el que toca de verdad si su plan cambió. */
+  const asked = useRef(day);
+  const moved = useRef(false);
   const today = localDateString();
   // La XP de antes de la sesión: contra esa se cuenta lo que dio el día.
   const xp = useXp().data;
@@ -165,10 +170,30 @@ function CoachDayScreen() {
     [userId, qc, today, plus, reader],
   );
 
+  // Su plan cambió (otro teléfono, otro curso): una sola vez se busca el día que toca hoy.
+  const openToday = useCallback(
+    async (request: () => ReturnType<typeof open>) => {
+      try {
+        return await request();
+      } catch (e) {
+        const changed = e instanceof CoachPatternsError && e.code === 'plan_changed';
+        if (!changed || moved.current) throw e;
+        moved.current = true;
+        const now = await qc.fetchQuery({ ...coachHomeQuery(userId), staleTime: 0 });
+        if (!now.enabled || !now.plan || now.today.status !== 'ready' || !now.today.day) throw e;
+        asked.current = now.today.day;
+        return request();
+      }
+    },
+    [qc, userId],
+  );
+
   // Reintentar usa el mismo id: el servidor devuelve la misma sesión, sin contarla dos veces.
   const start = useCallback(async () => {
     try {
-      const res = await open(extra, sessionId, day, level ?? null, diagnostic.current);
+      const res = await openToday(() =>
+        open(extra, sessionId, asked.current, level ?? null, diagnostic.current),
+      );
       if (res.phase === 'diagnostic' || res.phase === 'none') {
         setPhase(res.phase === 'none' ? { kind: 'none' } : { kind: 'quiz', plan: res.plan });
         return;
@@ -192,14 +217,21 @@ function CoachDayScreen() {
         router.replace(plusHref(code === 'plus_only' ? 'coach_continue_today' : 'coach_day'));
         return;
       }
-      // Cambió en otro teléfono, ya lo hizo, o se apagó: la pestaña muestra lo que toca.
-      if (code && /^(plan_|session_closed|nothing_to_train)/.test(code)) {
+      // Se apagó: queda la pestaña de siempre.
+      if (code === 'plan_off') {
         leave();
+        return;
+      }
+      // Cambió en otro teléfono o ya lo hizo: la pestaña muestra lo que toca, y se lo decimos.
+      if (code && /^(plan_|session_closed|nothing_to_train)/.test(code)) {
+        void invalidateLearningProgress(qc);
+        announceUpdated();
+        router.dismissTo('/practice');
         return;
       }
       setPhase({ kind: 'error' });
     }
-  }, [sessionId, day, extra, level, qc, userId, finish, leave]);
+  }, [sessionId, extra, level, qc, userId, finish, leave, openToday]);
 
   const retry = () => {
     setPhase({ kind: 'loading' });

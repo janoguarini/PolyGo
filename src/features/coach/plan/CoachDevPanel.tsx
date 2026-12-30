@@ -94,8 +94,8 @@ export function CoachDevPanel() {
     },
   });
   if (!forceAllowed()) return null;
-  const show = (sim: Simulation | null) => {
-    setSimulation(sim);
+  const show = (sim: Simulation | null, label?: string) => {
+    setSimulation(sim, label);
     if (!sim) setTrialSimulation(null);
     router.navigate('/practice');
   };
@@ -117,7 +117,12 @@ export function CoachDevPanel() {
       <View style={styles.wrap}>
         <Button label="Datos reales" variant="secondary" onPress={() => show(null)} />
         {SIMULATIONS.map((s) => (
-          <Button key={s.label} label={s.label} variant="secondary" onPress={() => show(s.sim)} />
+          <Button
+            key={s.label}
+            label={s.label}
+            variant="secondary"
+            onPress={() => show(s.sim, s.label)}
+          />
         ))}
         <Button
           label="Prueba: disponible (7 días)"
