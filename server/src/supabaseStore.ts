@@ -622,6 +622,18 @@ export function createSupabaseStore(
       if (error) throw error;
       return typeof data === 'number' ? data : 0;
     },
+
+    async recordHits(entry) {
+      const { error } = await (db as unknown as SupabaseClient).rpc('record_battle_hits', {
+        p_user_id: entry.userId,
+        p_battle_id: entry.battleId,
+        p_language_code: entry.languageCode,
+        p_opponent_name: entry.opponentName,
+        p_hits: entry.hits.map((h) => ({ kind: h.kind, item_id: h.itemId })),
+      });
+      // La función llega con 20270424120000_coach_ranked_hits: sin ella, todo sigue como siempre.
+      if (error && error.code !== 'PGRST202') throw error;
+    },
   };
 }
 

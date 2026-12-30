@@ -59,7 +59,15 @@ interface ArcadeSeat {
   course: string | null;
   /** Sólo personas: errores de la partida (uno por formato y palabra/frase), para el análisis. */
   mistakes: Map<string, ArcadeMistake>;
+  /** Sólo personas: lo que acertó (formato y palabra/frase), para «Esta vez no se te escapó». */
+  hits: Map<string, ArcadeHit>;
 }
+
+/** Una frase o una palabra acertada. */
+export type ArcadeHit = Pick<ArcadeMistake, 'kind' | 'itemId'>;
+
+/** La misma palabra en Audio, Connect o Imagen es una sola. */
+const hitKey = (h: ArcadeHit) => `${h.kind === 'sentence' ? 'sentence' : 'word'}:${h.itemId}`;
 
 /**
  * Partida de Word Rush (motor interno Arcade, protocolo 3): 60 s, cuatro microjuegos, combo y Frenesí.
@@ -117,6 +125,7 @@ export class ArcadeBattle extends Battle {
         brain: p.isBot ? new ArcadeBotBrain(p.rating, random) : null,
         course: p.isBot ? null : (p.courseCode ?? null),
         mistakes: new Map(),
+        hits: new Map(),
       });
     }
   }
@@ -161,6 +170,7 @@ export class ArcadeBattle extends Battle {
     const result = this.resolve(seat, state, challenge, outcome);
     // Una respuesta descartada por demasiado rápida no es un error de idioma: no se anota.
     if (!result.correct && !result.tooFast) this.noteMistake(state, challenge, answer);
+    if (result.correct) this.noteHit(state, challenge, result);
     reply({ ok: true, data: result });
     this.afterAnswer(seat, state, result.done);
   }
@@ -168,6 +178,17 @@ export class ArcadeBattle extends Battle {
   /** Errores de un jugador en esta partida, en el orden en que los cometió. */
   mistakesOf(userId: string): ArcadeMistake[] {
     return [...(this.arcade.get(userId)?.mistakes.values() ?? [])];
+  }
+
+  /**
+   * Lo que acertó en esta partida, sin lo que también falló en ella. La base se queda sólo con lo que esa
+   * persona ya tenía fallado (record_battle_hits).
+   */
+  hitsOf(userId: string): ArcadeHit[] {
+    const state = this.arcade.get(userId);
+    if (!state) return [];
+    const missed = new Set([...state.mistakes.values()].map((m) => hitKey(m)));
+    return [...state.hits].flatMap(([key, hit]) => (missed.has(key) ? [] : [hit]));
   }
 
   override snapshot(userId: string): BattleSnapshot {
@@ -264,6 +285,24 @@ export class ArcadeBattle extends Battle {
     if (!mistake) return;
     const key = `${mistake.kind}:${mistake.itemId}`;
     if (!state.mistakes.has(key)) state.mistakes.set(key, mistake);
+  }
+
+  /**
+   * Anota un acierto que demuestra algo. No cuentan un Swipe (es sí o no: la mitad sale de casualidad) ni
+   * la última pareja de Connect (es la única que queda).
+   */
+  private noteHit(state: ArcadeSeat, challenge: ArcadeChallenge, result: ArcadeAnswerResult): void {
+    if (challenge.kind === 'swipe') return;
+    if (challenge.kind === 'connect' && (result.done || !result.pair)) return;
+    const itemId =
+      challenge.kind === 'sentence'
+        ? challenge.sentenceId
+        : challenge.kind === 'connect'
+          ? challenge.wordIds[result.pair![0]]
+          : challenge.wordId;
+    if (!itemId) return;
+    const hit = { kind: challenge.kind, itemId };
+    state.hits.set(hitKey(hit), hit);
   }
 
   /** Puntúa con el reloj del servidor y avanza el progreso del jugador. */

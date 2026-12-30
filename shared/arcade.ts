@@ -8,6 +8,7 @@
  */
 
 import { verdictForText } from './answers';
+import { soundsAlike } from './homophones';
 import { BOT_CONFIG, botSkill, type BotSkill } from './bots';
 import {
   RUSH_MIN_LEVEL_ITEMS,
@@ -247,6 +248,14 @@ const REORDERABLE: Record<string, readonly string[]> = {
   zh: ['和', '跟', '或者', '还是', '但是', '可是'],
 };
 
+/** La frase admite otro orden y no lo tiene cargado: corregirla sería injusto. */
+export const orderUnclear = (
+  s: Pick<ArcadeSentence, 'tokens' | 'acceptedAnswers'>,
+  languageCode: string,
+): boolean =>
+  s.acceptedAnswers.length === 0 &&
+  s.tokens.some((t) => (REORDERABLE[languageCode] ?? []).includes(t.toLowerCase()));
+
 /**
  * Fichas máximas de una frase según el rango: hasta Plata, las de siempre (6); desde Oro, hasta 8 (las
  * frases de B1/B2 son más largas). Más de 8, en 60 s, ya mide tiempo más que idioma.
@@ -273,7 +282,6 @@ export function sentencePool(
   rules: ArcadeRules = ARCADE,
 ): ArcadeSentence[] {
   const tokens = sentenceTokensFor(rating, rules);
-  const connectors = new Set(REORDERABLE[languageCode] ?? []);
   const seen = new Set<string>();
   const valid = sentences.filter((s) => {
     if (sentenceLevel(s) === null) return false;
@@ -281,8 +289,7 @@ export function sentencePool(
     if (!s.answer.trim() || !s.translation.trim()) return false;
     // Los bloques tienen que formar la respuesta: si no, el contenido está roto y no se usa.
     if (!verdictForText(s.tokens.join(' '), [s.answer], false).correct) return false;
-    const hasConnector = s.tokens.some((t) => connectors.has(t.toLowerCase()));
-    if (hasConnector && s.acceptedAnswers.length === 0) return false;
+    if (orderUnclear(s, languageCode)) return false;
     const key = s.tokens.join(' ').toLowerCase();
     if (seen.has(key)) return false;
     seen.add(key);
@@ -821,6 +828,8 @@ export interface ChallengeStreamOptions {
    * antes.
    */
   pictures?: boolean;
+  /** Idioma que se aprende: en Audio, una palabra que suena igual no puede ser opción (homophones). */
+  language?: string;
 }
 
 /**
@@ -879,6 +888,11 @@ export function createChallengeStream(
     options.closeDistractors
       ? [...candidates].sort((a, b) => closeness(word, a) - closeness(word, b))
       : candidates;
+  // Audio: suena «meet» y «carne» (meat) también sería correcta.
+  const heard = (word: RushWord) =>
+    distinctFrom(usable, [word]).filter(
+      (w) => !soundsAlike(options.language ?? '', word.text, w.text),
+    );
   const challenges: ArcadeChallenge[] = [];
   const distractorCount = rules.audioOptions - 1;
   // Ranked compartido: los cursos de los otros asientos. Vacío en una partida de un solo curso: ningún
@@ -925,13 +939,13 @@ export function createChallengeStream(
         // demasiadas, se pasa a la siguiente del mazo.
         let word = wordDeck.next();
         let distractors = unambiguousSet(
-          byCloseness(word, shuffle(distinctFrom(usable, [word]), random)),
+          byCloseness(word, shuffle(heard(word), random)),
           distractorCount,
         );
         for (let i = 0; distractors.length < distractorCount && i < usable.length; i++) {
           word = wordDeck.next();
           distractors = unambiguousSet(
-            byCloseness(word, shuffle(distinctFrom(usable, [word]), random)),
+            byCloseness(word, shuffle(heard(word), random)),
             distractorCount,
           );
         }

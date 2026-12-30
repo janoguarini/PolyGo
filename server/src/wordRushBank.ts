@@ -71,17 +71,25 @@ export function isValidVariant(tokens: readonly string[], variant: string): bool
   return false;
 }
 
-/** Variantes válidas y sin repetir (ni la respuesta ni las que ya estaban). */
-function validVariants(sentence: ArcadeSentence, candidates: readonly string[]): string[] {
+/** Variantes válidas y sin repetir. Las que la frase ya aceptaba no suman ni cuentan como descartadas. */
+function validVariants(
+  sentence: ArcadeSentence,
+  candidates: readonly string[],
+): { valid: string[]; skipped: number } {
   const known = new Set([sentence.answer, ...sentence.acceptedAnswers].map(canonicalForm));
   const out: string[] = [];
+  let skipped = 0;
   for (const v of candidates) {
     const key = canonicalForm(v);
-    if (known.has(key) || !isValidVariant(sentence.tokens, v)) continue;
+    if (known.has(key)) continue;
+    if (!isValidVariant(sentence.tokens, v)) {
+      skipped += 1;
+      continue;
+    }
     known.add(key);
     out.push(v);
   }
-  return out;
+  return { valid: out, skipped };
 }
 
 /**
@@ -132,9 +140,9 @@ export function mergeSentenceSources(
       push(s);
       continue;
     }
-    const valid = validVariants(s, more);
+    const { valid, skipped } = validVariants(s, more);
     report.variantsApplied += valid.length;
-    report.variantsSkipped += more.length - valid.length;
+    report.variantsSkipped += skipped;
     push(valid.length ? { ...s, acceptedAnswers: [...s.acceptedAnswers, ...valid] } : s);
   }
   // Variantes de ejercicios que no llegaron (de otro curso o no publicados): no se usan ni se cuentan,
@@ -174,8 +182,8 @@ export function mergeSentenceSources(
       unitId: row.unit_id,
     };
     const candidates = (row.accepted_answers ?? []) as string[];
-    const valid = validVariants(base, candidates);
-    report.variantsSkipped += candidates.length - valid.length;
+    const { valid, skipped } = validVariants(base, candidates);
+    report.variantsSkipped += skipped;
     push({ ...base, acceptedAnswers: valid });
     report.bankSentences += 1;
   }
