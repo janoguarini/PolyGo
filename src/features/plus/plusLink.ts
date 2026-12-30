@@ -30,7 +30,7 @@ export type PlusSource = (typeof PLUS_SOURCES)[number];
 /** Viene del Coach: la pantalla habla de la semana que empezó. */
 export const fromCoach = (source: string) => source.startsWith('coach');
 
-/** `focus: 'energy'`: abre con el plan mensual elegido y la energía primera en la tabla. */
+/** `focus: 'energy'`: abre con la energía primera en la tabla. */
 export function plusHref(source: PlusSource, focus?: 'energy') {
   return {
     pathname: '/plus',

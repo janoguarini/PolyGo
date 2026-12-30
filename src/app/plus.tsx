@@ -154,7 +154,8 @@ export default function PlusScreen() {
   const source = plusSource(params.source);
   // Desde «sin energía» (prueba plus-sin-energia): la energía primero.
   const energyFirst = params.focus === 'energy';
-  const [plan, setPlan] = useState<PlusPlanId>('monthly');
+  // El anual viene elegido, entre por donde entre; el mensual queda al lado, a un toque.
+  const [plan, setPlan] = useState<PlusPlanId>('annual');
   const tt = useStrings(plusTrialStrings);
   const coach = useCoachOn();
   const daysLeft =
