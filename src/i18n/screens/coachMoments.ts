@@ -23,10 +23,9 @@ export const coachMomentsStrings = defineStrings({
       `Coach: ¿todavía te sale ${ayer ? 'lo de ayer' : 'lo del otro día'}?`,
     learnTitle: (min: number) => `Hoy con tu Coach, ${min} min`,
     learnClose: 'Cerrar el aviso de tu Coach',
-    lessonTitle: (n: number) =>
-      n === 1 ? 'Ya tienes 1 error para entrenar' : `Ya tienes ${n} errores para entrenar`,
-    lessonBody: 'Tu Coach te armó un plan de la semana con ellos.',
-    lessonCta: 'Ver mi plan',
+    /** Después del número: «33 errores para entrenar». Nunca es 1. */
+    lessonErrors: 'errores para entrenar',
+    lessonCta: 'Entrenar',
     wordChose: (rival: string | null, given: string) =>
       `${rival ? `Contra ${rival}` : 'En una Ranked'} elegiste «${given}»`,
     wordMissed: (rival: string | null) =>
@@ -63,10 +62,8 @@ export const coachMomentsStrings = defineStrings({
       `Coach: do you still get ${ayer ? 'yesterday’s' : 'the ones from before'}?`,
     learnTitle: (min: number) => `Today with your Coach, ${min} min`,
     learnClose: 'Close your Coach reminder',
-    lessonTitle: (n: number) =>
-      n === 1 ? 'You have 1 mistake to train' : `You have ${n} mistakes to train`,
-    lessonBody: 'Your Coach built you a week’s plan with them.',
-    lessonCta: 'See my plan',
+    lessonErrors: 'mistakes to train',
+    lessonCta: 'Train',
     wordChose: (rival: string | null, given: string) =>
       `${rival ? `Against ${rival}` : 'In a Ranked match'} you chose “${given}”`,
     wordMissed: (rival: string | null) =>
@@ -103,10 +100,8 @@ export const coachMomentsStrings = defineStrings({
       `Coach: você ainda acerta ${ayer ? 'o de ontem' : 'o do outro dia'}?`,
     learnTitle: (min: number) => `Hoje com seu Coach, ${min} min`,
     learnClose: 'Fechar o aviso do seu Coach',
-    lessonTitle: (n: number) =>
-      n === 1 ? 'Você já tem 1 erro para treinar' : `Você já tem ${n} erros para treinar`,
-    lessonBody: 'Seu Coach montou um plano da semana com eles.',
-    lessonCta: 'Ver meu plano',
+    lessonErrors: 'erros para treinar',
+    lessonCta: 'Treinar',
     wordChose: (rival: string | null, given: string) =>
       `${rival ? `Contra ${rival}` : 'Em uma Ranked'} você escolheu «${given}»`,
     wordMissed: (rival: string | null) =>
@@ -143,10 +138,8 @@ export const coachMomentsStrings = defineStrings({
       `Coach: ti riesce ancora ${ayer ? 'quello di ieri' : 'quello dell’altro giorno'}?`,
     learnTitle: (min: number) => `Oggi con il tuo Coach, ${min} min`,
     learnClose: 'Chiudi l’avviso del tuo Coach',
-    lessonTitle: (n: number) =>
-      n === 1 ? 'Hai già 1 errore da allenare' : `Hai già ${n} errori da allenare`,
-    lessonBody: 'Il tuo Coach ti ha preparato un piano della settimana.',
-    lessonCta: 'Vedi il mio piano',
+    lessonErrors: 'errori da allenare',
+    lessonCta: 'Allenati',
     wordChose: (rival: string | null, given: string) =>
       `${rival ? `Contro ${rival}` : 'In una Ranked'} hai scelto «${given}»`,
     wordMissed: (rival: string | null) =>
@@ -183,10 +176,8 @@ export const coachMomentsStrings = defineStrings({
       `Coach : tu y arrives encore, ${ayer ? 'comme hier' : 'comme l’autre jour'} ?`,
     learnTitle: (min: number) => `Aujourd’hui avec ton Coach, ${min} min`,
     learnClose: 'Fermer le rappel de ton Coach',
-    lessonTitle: (n: number) =>
-      n === 1 ? 'Tu as déjà 1 erreur à travailler' : `Tu as déjà ${n} erreurs à travailler`,
-    lessonBody: 'Ton Coach t’a préparé un plan de la semaine avec elles.',
-    lessonCta: 'Voir mon plan',
+    lessonErrors: 'erreurs à travailler',
+    lessonCta: 'M’entraîner',
     wordChose: (rival: string | null, given: string) =>
       `${rival ? `Contre ${rival}` : 'Dans une Ranked'}, tu as choisi « ${given} »`,
     wordMissed: (rival: string | null) =>

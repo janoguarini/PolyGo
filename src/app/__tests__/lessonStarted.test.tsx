@@ -8,6 +8,7 @@ const mockTrack = jest.fn();
 let mockEnergy: unknown;
 const mockPending = { data: undefined, isPending: true, isError: false };
 
+jest.mock('@/features/coach/plan/LessonCoachNotice', () => ({ useLessonCoachNotice: () => null }));
 jest.mock('expo-router', () => ({
   router: { back: jest.fn() },
   useLocalSearchParams: () => ({ id: 'a1-u01-l01' }),

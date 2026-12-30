@@ -8,7 +8,7 @@ import { withPacedAd } from '@/features/ads';
 import { AdActivityRecorder } from '@/features/ads/AdActivity';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useAffordableNotice } from '@/features/cosmetics/affordable';
-import { LessonCoachNotice } from '@/features/coach/plan/LessonCoachNotice';
+import { LessonCoachNotice, useLessonCoachNotice } from '@/features/coach/plan/LessonCoachNotice';
 import { AffordableNotice } from '@/features/cosmetics/AffordableNotice';
 import type { AttemptInput, GradedAttemptInput, LearningSummary } from '@/features/learning/api';
 import { SessionPlayer } from '@/features/learning/components/SessionPlayer';
@@ -119,6 +119,11 @@ function LessonScreen() {
       submit.isSuccess &&
       !submit.data.achievements_unlocked?.length &&
       !levelUp.expected,
+  );
+
+  // Con la lección guardada y los resultados a la vista: cuántos errores tiene para entrenar.
+  const coachNotice = useLessonCoachNotice(
+    Boolean(finished) && submit.isSuccess && !celebration.screen && !levelUp.screen,
   );
 
   // Sólo se usa si cubre exactamente los ejercicios cargados y con la misma versión: si el contenido
@@ -285,10 +290,14 @@ function LessonScreen() {
           />
         }
         notice={
-          <LessonCoachNotice saved={submit.isSuccess}>
-            {affordable ? <AffordableNotice item={affordable} /> : null}
-          </LessonCoachNotice>
+          coachNotice ? (
+            <LessonCoachNotice errors={coachNotice.errors} onPress={coachNotice.open} />
+          ) : affordable ? (
+            <AffordableNotice item={affordable} />
+          ) : null
         }
+        // Son los mismos errores que dice la fila del Coach.
+        hideMistakeWords={coachNotice !== null}
         polys={finished.polys}
         primaryXp={xpBefore ? nextGain : undefined}
         primaryLabel={hasNext ? t.nextLesson : t.backToPath}

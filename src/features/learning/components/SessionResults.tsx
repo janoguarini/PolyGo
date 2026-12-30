@@ -57,6 +57,8 @@ interface Props {
   primaryXp?: number;
   /** Aviso debajo de la recompensa («¡Ya te alcanza!»). */
   notice?: ReactNode;
+  /** El aviso ya habla de esos errores: sin «1 palabra para repasar». */
+  hideMistakeWords?: boolean;
   /** Recompensa bajo las estadísticas (p. ej. la XP ganada: XpRewardCard). */
   reward?: ReactNode;
   primaryLabel: string;
@@ -97,6 +99,10 @@ export function splitLessonPart(
 const FOX_ASPECT = 480 / 510;
 /** Por debajo de este alto (iPhone SE y mini, Android de 800) todo se compacta para que entre sin scroll. */
 const SHORT_SCREEN = 820;
+/** iPhone SE: además, zorro y estrellas más chicos. */
+const TINY_SCREEN = 700;
+/** Teléfonos más altos que esto tienen lugar de sobra para el zorro grande. */
+const TALL_SCREEN = 880;
 
 const STAR_STEP_MS = 280;
 const STAR_START_MS = 350;
@@ -108,12 +114,15 @@ export function SessionResults(props: Props) {
   const achievementTitle = useAchievementTitle();
   const reduceMotion = useReducedMotion();
   const { stats, words } = props;
-  const mistakeWords = uniqueWords(stats.mistakes, words);
+  const mistakeWords = props.hideMistakeWords ? [] : uniqueWords(stats.mistakes, words);
   const stars = sessionStars(stats.accuracy);
   const { height } = useWindowDimensions();
   const short = height < SHORT_SCREEN;
-  const foxHeight = Math.round(Math.min(200, Math.max(96, height * (short ? 0.16 : 0.21))));
-  const starSize = short ? 34 : 42;
+  const tiny = height < TINY_SCREEN;
+  // Lo justo para que un título de dos líneas con el aviso del Coach entre sin desplazarse.
+  const foxShare = tiny ? 0.125 : short ? 0.16 : height < TALL_SCREEN ? 0.175 : 0.21;
+  const foxHeight = Math.round(Math.min(200, height * foxShare));
+  const starSize = tiny ? 28 : short ? 34 : 42;
   const lesson = splitLessonPart(props.title);
   const [showWords, setShowWords] = useState(false);
   // Una sola línea de cierre para que todo entre: aviso, logro, palabras a repasar o lo aprendido.
@@ -152,7 +161,7 @@ export function SessionResults(props: Props) {
     <Screen
       edges={['top', 'bottom']}
       bounceWhenFits={false}
-      contentStyle={short ? styles.contentShort : styles.content}
+      contentStyle={tiny ? styles.contentTiny : short ? styles.contentShort : styles.content}
       footer={
         props.levelUp ? (
           <Button
@@ -394,6 +403,7 @@ const useStyles = themedStyles(() =>
   StyleSheet.create({
     content: { gap: spacing.md },
     contentShort: { gap: spacing.sm, paddingVertical: spacing.md },
+    contentTiny: { gap: spacing.sm, paddingVertical: spacing.sm },
     // Ocupa lo que sobra: en teléfonos altos el festejo queda centrado y lo demás, abajo.
     hero: {
       flexGrow: 1,

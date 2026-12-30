@@ -43,7 +43,10 @@ export function WordOfDayCard({
   const readings = useWordReadings(word);
   const tight = useWindowDimensions().height < SHORT_SCREEN && compact;
   return (
-    <BrandCard glow contentStyle={[styles.wordCard, compact && styles.compactCard, tight && styles.tightCard]}>
+    <BrandCard
+      glow
+      contentStyle={[styles.wordCard, compact && styles.compactCard, tight && styles.tightCard]}
+    >
       {/* Todo centrado: la etiqueta, la palabra en dorado (protagonista) y su ejemplo. */}
       <View style={[styles.wordTop, tight && styles.tightTop]}>
         <View style={styles.overlinePill}>
@@ -56,7 +59,11 @@ export function WordOfDayCard({
         </View>
       </View>
       {/* Sólo la palabra, sin emoji: centrada y protagonista. */}
-      <Text style={[styles.word, compact && styles.compactWord]} numberOfLines={2} adjustsFontSizeToFit>
+      <Text
+        style={[styles.word, compact && styles.compactWord]}
+        numberOfLines={2}
+        adjustsFontSizeToFit
+      >
         {capitalize(word.text)}
       </Text>
       {readings && word.romanization ? (
