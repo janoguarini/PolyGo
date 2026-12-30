@@ -1,32 +1,35 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { BellRing, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { Button, Card, Text, colors, spacing, useTheme } from '@/design-system';
 import { FormMessage } from '@/features/auth/FormMessage';
+import type { PushAskSource } from '@/features/push/ask';
+import { pushSupported, usePhonePermission } from '@/features/push/permission';
+import { usePassiveAsk } from '@/features/push/usePassiveAsk';
+import { requestReminderPermission } from '@/features/reminders/notifications';
 import { useStrings } from '@/i18n';
 import { deviceStorage } from '@/lib/secureStorage';
 import { toUserMessage } from '@/lib/errors';
 
-import { getPushPermission, pushSupported, registerForPush } from '../push';
 import { friendsStrings } from '../strings';
 
 const DISMISSED_KEY = 'polygo.pushPromptDismissed';
-const permissionKey = ['friends', 'push-permission'] as const;
 
-/** Permiso de notificaciones de este teléfono ('unsupported' en web y Expo Go). */
-export function usePushPermission() {
-  return useQuery({ queryKey: permissionKey, queryFn: getPushPermission, staleTime: 0 });
+export type PushState = 'granted' | 'undetermined' | 'blocked' | 'unsupported';
+
+/** Cómo están los avisos del servidor en este teléfono ('unsupported' en web y Expo Go). */
+export function usePushPermission(): PushState | undefined {
+  const data = usePhonePermission();
+  if (!pushSupported) return 'unsupported';
+  if (!data) return undefined;
+  return data.granted ? 'granted' : data.canAskAgain ? 'undetermined' : 'blocked';
 }
 
-/** Pide (o reintenta) el permiso y registra el token. */
-export function useEnablePush() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: () => registerForPush({ ask: true }),
-    onSettled: () => qc.invalidateQueries({ queryKey: permissionKey }),
-  });
+/** Pide el permiso; con el sí, el teléfono se registra solo (features/push/registration.ts). */
+export function useEnablePush(source: PushAskSource | 'settings') {
+  return useMutation({ mutationFn: () => requestReminderPermission(source) });
 }
 
 /**
@@ -36,17 +39,18 @@ export function useEnablePush() {
 export function PushPromptCard() {
   useTheme();
   const t = useStrings(friendsStrings);
-  const permission = usePushPermission();
-  const enable = useEnablePush();
+  const state = usePushPermission();
+  const enable = useEnablePush('friends');
   const [dismissed, setDismissed] = useState<boolean | null>(null);
 
   useEffect(() => {
     void deviceStorage.getItem(DISMISSED_KEY).then((v) => setDismissed(v === '1'));
   }, []);
 
-  if (!pushSupported || dismissed !== false) return null;
-  const state = permission.data;
-  if (state !== 'undetermined' && state !== 'blocked') return null;
+  // Si hoy ya vio otro pedido, la tarjeta espera a mañana.
+  const asking = usePassiveAsk('friends', dismissed === false && state === 'undetermined');
+
+  if (dismissed !== false || (state !== 'blocked' && !asking)) return null;
 
   const dismiss = () => {
     setDismissed(true);

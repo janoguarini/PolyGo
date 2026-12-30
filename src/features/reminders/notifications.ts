@@ -3,9 +3,18 @@ import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { getStrings } from '@/i18n';
+import { ensureChallengeChannel } from '@/features/friends/push';
+import {
+  notificationsSupported,
+  requestPhonePermission,
+  type PermissionResult,
+} from '@/features/push/permission';
+import { onAccountChange } from '@/lib/accountChange';
 import { track } from '@/lib/analytics';
 import { deviceStorage } from '@/lib/secureStorage';
 
+import { planAvisos, type PlanContext } from './plan';
+import { loadPushTrack, savePushTrack, settleDue } from './pushTrack';
 import type { SmartContext, SmartType } from './smart';
 import {
   DEFAULT_REMINDER,
@@ -19,7 +28,7 @@ import { smartStrings } from './smartStrings';
 import { reminderStrings } from './strings';
 
 /** En web no hay notificaciones locales programadas. */
-export const remindersSupported = Platform.OS !== 'web';
+export const remindersSupported = notificationsSupported;
 
 const PREFS_KEY = 'polygo.reminder';
 const CHANNEL_ID = 'daily-reminder';
@@ -38,6 +47,8 @@ export interface PushData {
   type: string;
   variant: string;
   route: string;
+  /** Para cuándo se programó. */
+  at: number;
 }
 
 export async function loadReminderPrefs(): Promise<ReminderPrefs> {
@@ -47,6 +58,8 @@ export async function loadReminderPrefs(): Promise<ReminderPrefs> {
     const parsed = JSON.parse(raw) as Partial<ReminderPrefs>;
     return {
       enabled: parsed.enabled !== false,
+      // Lo guardado antes de esta marca ya era una hora que eligió o aceptó.
+      chosen: parsed.chosen !== false,
       hour: Number.isInteger(parsed.hour) ? parsed.hour! : DEFAULT_REMINDER.hour,
       minute: Number.isInteger(parsed.minute) ? parsed.minute! : DEFAULT_REMINDER.minute,
       smart: parsed.smart !== false,
@@ -101,20 +114,11 @@ async function ensureChannel() {
   });
 }
 
-export type PermissionResult = 'granted' | 'denied' | 'blocked';
-
-/** Pide permiso si todavía no se decidió. `blocked`: hay que habilitarlo desde Ajustes. */
-export async function requestReminderPermission(): Promise<PermissionResult> {
+/** Pide el permiso del teléfono si todavía no se decidió. `blocked`: hay que darlo desde los ajustes. */
+export async function requestReminderPermission(source: string): Promise<PermissionResult> {
   if (!remindersSupported) return 'denied';
-  await ensureChannel();
-  const current = await Notifications.getPermissionsAsync();
-  if (current.granted) return 'granted';
-  if (!current.canAskAgain) return 'blocked';
-  const asked = await Notifications.requestPermissionsAsync({
-    ios: { allowAlert: true, allowSound: true, allowBadge: false },
-  });
-  if (asked.granted) return 'granted';
-  return asked.canAskAgain ? 'denied' : 'blocked';
+  await Promise.all([ensureChannel(), ensureChallengeChannel()]);
+  return requestPhonePermission(source);
 }
 
 export async function cancelReminders() {
@@ -126,31 +130,46 @@ export async function cancelReminders() {
         (n) =>
           n.identifier.startsWith(ID_PREFIX) ||
           n.identifier.startsWith(SMART_PREFIX) ||
-          n.identifier === STREAK_ALERT_ID ||
+          n.identifier.startsWith(STREAK_ALERT_ID) ||
           n.identifier === TRIAL_ID,
       )
       .map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)),
   );
 }
 
-interface SavedPush extends PushData {
-  at: number;
+/** De a una: dos seguidas mezclarían lo que una borra con lo que la otra programa. */
+let queue: Promise<unknown> = Promise.resolve();
+function enqueue<T>(work: () => Promise<T>): Promise<T> {
+  const next = queue.then(work, work);
+  queue = next.catch(() => {});
+  return next;
 }
+
+// Los avisos hablan de la racha y el ELO de una cuenta: con otra (o sin sesión), no van.
+onAccountChange(() => {
+  account++;
+  void enqueue(cancelReminders).catch(() => {});
+});
+/** Cambia con la cuenta: lo que quedó en la cola de la anterior no se programa. */
+let account = 0;
+
+type SavedPush = PushData;
 
 /**
  * Lo programado la vez anterior cuya hora ya pasó se informa una vez a PostHog. Sólo se sabe al VOLVER
  * a abrir la app: quien no vuelve no aparece, así que no sirve para medir entregas ni retorno.
  */
-async function reportDueOnReopen(now: number) {
+async function reportDueOnReopen(now: number, practiceTimes: readonly number[]) {
   try {
     const raw = await deviceStorage.getItem(PLAN_KEY);
     const saved: unknown = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(saved)) return;
-    for (const p of saved as SavedPush[]) {
-      if (typeof p?.at === 'number' && p.at <= now) {
-        track('push_due_on_reopen', { kind: p.kind, type: p.type, variant: p.variant });
-      }
+    const due = (saved as SavedPush[]).filter((p) => typeof p?.at === 'number' && p.at <= now);
+    if (due.length === 0) return;
+    for (const p of due) {
+      track('push_due_on_reopen', { kind: p.kind, type: p.type, variant: p.variant });
     }
+    await savePushTrack(settleDue(await loadPushTrack(), due, practiceTimes, now));
   } catch {
     // Medir nunca rompe los avisos.
   }
@@ -162,6 +181,12 @@ const CHANNEL_BY_KIND: Record<NotificationKind, string> = {
   streak: STREAK_CHANNEL_ID,
   trial: CHANNEL_ID,
 };
+
+/** El calendario nuevo (prueba «avisos-nuevos»). Sin esto, el de siempre. */
+export interface CalendarInput {
+  ctx: PlanContext;
+  lastMoment: boolean;
+}
 
 /** El push inteligente: contexto del usuario, prácticas (horario de oro) y prioridad de PostHog. */
 export interface SmartInput {
@@ -175,43 +200,74 @@ export interface SmartInput {
  * aviso de racha; máximo 2 por día). No pide permiso: sin permiso concedido sólo borra los que
  * hubiera.
  */
-export async function syncReminders(
+export function syncReminders(
   prefs: ReminderPrefs,
   state: StreakState,
   smart: SmartInput | null = null,
   trial: PlannedReminder | null = null,
+  calendar: CalendarInput | null = null,
+): Promise<void> {
+  const mine = account;
+  return enqueue(async () => {
+    if (mine === account) await schedule(prefs, state, smart, trial, calendar);
+  });
+}
+
+async function schedule(
+  prefs: ReminderPrefs,
+  state: StreakState,
+  smart: SmartInput | null,
+  trial: PlannedReminder | null,
+  calendar: CalendarInput | null,
 ) {
   if (!remindersSupported) return;
   const now = new Date();
-  await reportDueOnReopen(now.getTime());
+  await reportDueOnReopen(now.getTime(), smart?.practiceTimes ?? []);
   await cancelReminders();
   await deviceStorage.removeItem(PLAN_KEY).catch(() => {});
   const permission = await Notifications.getPermissionsAsync();
   if (!permission.granted) return;
   await ensureChannel();
-  const plan = planNotifications({
-    now,
-    prefs,
-    ...state,
-    // Siempre activos: quien acepta las notificaciones de la app recibe también los inteligentes.
-    smart: smart ? { enabled: true, ...smart } : null,
-    trial,
-  });
+  const plan = calendar
+    ? planAvisos({
+        now,
+        prefs,
+        ...state,
+        ...calendar,
+        practiceTimes: smart?.practiceTimes ?? [],
+        track: await loadPushTrack(),
+        trial,
+      })
+    : planNotifications({
+        now,
+        prefs,
+        ...state,
+        // Siempre activos: quien acepta las notificaciones de la app recibe también los inteligentes.
+        smart: smart ? { enabled: true, ...smart } : null,
+        trial,
+      });
   let daily = 0;
   let smartN = 0;
+  let streakN = 0;
   const saved: SavedPush[] = [];
   await Promise.all(
     plan.map((r) => {
       const identifier =
         r.kind === 'streak'
-          ? STREAK_ALERT_ID
+          ? `${STREAK_ALERT_ID}${streakN++ || ''}`
           : r.kind === 'trial'
             ? TRIAL_ID
             : r.kind === 'smart'
               ? `${SMART_PREFIX}${smartN++}`
               : `${ID_PREFIX}${daily++}`;
-      const data: PushData = { kind: r.kind, type: r.type, variant: r.variant, route: r.route };
-      saved.push({ ...data, at: r.date.getTime() });
+      const data: PushData = {
+        kind: r.kind,
+        type: r.type,
+        variant: r.variant,
+        route: r.route,
+        at: r.date.getTime(),
+      };
+      saved.push(data);
       return Notifications.scheduleNotificationAsync({
         identifier,
         content: { title: r.title, body: r.body, data: { ...data } },

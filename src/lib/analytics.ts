@@ -32,6 +32,9 @@ export type AnalyticsEvent =
   // Avisos cuya hora ya pasó, contados al volver a abrir la app (no son entregas: ver docs/PUSH.md).
   | 'push_due_on_reopen'
   | 'push_opened'
+  | 'push_practiced'
+  | 'push_opt_in'
+  | 'push_opt_out'
   | 'push_permission'
   | 'push_prompt_shown'
   | 'push_prompt_accepted'

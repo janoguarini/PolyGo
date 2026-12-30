@@ -5,7 +5,7 @@ import { Platform } from 'react-native';
 
 import { SALES_CHANNEL_ID, SALES_SOUND } from '@shared/salesAlert';
 
-import { pushSupported } from '@/features/friends/push';
+import { pushSupported } from '@/features/push/permission';
 
 import { useIsSuperadminAccount } from './api';
 

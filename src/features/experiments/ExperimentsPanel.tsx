@@ -12,6 +12,9 @@ const TESTS: { flag: ExperimentFlag; label: string }[] = [
   { flag: EXPERIMENTS.streakPush, label: 'Avisos en la pantalla de racha' },
   { flag: EXPERIMENTS.noEnergyPlus, label: 'Plus sin energía' },
   { flag: EXPERIMENTS.nextReward, label: 'Próximo premio' },
+  { flag: EXPERIMENTS.newPushes, label: 'Avisos nuevos' },
+  { flag: EXPERIMENTS.signupPermission, label: 'Permiso al registro' },
+  { flag: EXPERIMENTS.lastMoment, label: 'Último momento (con Avisos nuevos en B)' },
 ];
 const OPTIONS: { label: string; variant: ExperimentVariant | null }[] = [
   { label: 'Normal', variant: null },

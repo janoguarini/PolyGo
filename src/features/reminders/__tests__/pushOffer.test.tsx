@@ -6,7 +6,7 @@ import { __setInterfaceLanguageForTests } from '@/i18n';
 import { claimPrompt, releasePrompt } from '@/lib/promptGate';
 
 import { PushOfferPrompt } from '../PushOfferPrompt';
-import { OFFER_AGAIN_MS, shouldOfferPush } from '../pushOffer';
+import { __forgetPushHistory, loadPushHistory } from '@/features/push/history';
 
 const mockStore = new Map<string, string>();
 jest.mock('@/lib/secureStorage', () => ({
@@ -24,11 +24,18 @@ let mockSegment = '(tabs)';
 jest.mock('expo-router', () => ({ useSegments: () => [mockSegment] }));
 const mockTrack = jest.fn();
 jest.mock('@/lib/analytics', () => ({ track: (...a: unknown[]) => mockTrack(...a) }));
-const mockRegister = jest.fn().mockResolvedValue(undefined);
-jest.mock('@/features/friends/push', () => ({
-  registerForPush: (...a: unknown[]) => mockRegister(...a),
+jest.mock('@/lib/installFile', () => ({
+  installedAt: async () => 0,
+  readInstallFile: async (k: string) => JSON.parse(mockStore.get(k) ?? 'null'),
+  writeInstallFile: async (k: string, v: unknown) => void mockStore.set(k, JSON.stringify(v)),
 }));
-jest.mock('../hooks', () => ({ permissionKey: ['reminders', 'permission'] }));
+jest.mock('@/features/auth/AuthProvider', () => ({
+  useAuth: () => ({ session: { user: { id: 'u1' } } }),
+}));
+let mockVariant: 'control' | 'test' | null = null;
+jest.mock('@/features/experiments/enter', () => ({
+  enterExperiment: async () => ({ variant: mockVariant, forced: false }),
+}));
 const mockRequest = jest.fn();
 jest.mock('../notifications', () => ({
   remindersSupported: true,
@@ -36,7 +43,6 @@ jest.mock('../notifications', () => ({
 }));
 
 const TITLE = '¿Te avisamos para que no pierdas tu racha?';
-const ASKED = 'polygo.push-permission-asked';
 const practiced = (at = Date.now()) => mockStore.set('polygo.practice-times', JSON.stringify([at]));
 
 async function show(enabled = true) {
@@ -55,7 +61,9 @@ beforeEach(() => {
   jest.useFakeTimers();
   jest.clearAllMocks();
   mockStore.clear();
+  __forgetPushHistory();
   mockSegment = '(tabs)';
+  mockVariant = null;
   __setInterfaceLanguageForTests('es');
   (Notifications.getPermissionsAsync as jest.Mock).mockResolvedValue({
     granted: false,
@@ -64,27 +72,6 @@ beforeEach(() => {
   mockRequest.mockResolvedValue('granted');
 });
 afterEach(() => jest.useRealTimers());
-
-describe('shouldOfferPush', () => {
-  const now = 1_800_000_000_000;
-  const base = { asked: false, history: { times: 0, lastAt: 0 }, practiceTimes: [now - 1], now };
-
-  it('sólo después de practicar, y nunca si ya se pidió', () => {
-    expect(shouldOfferPush(base)).toBe(true);
-    expect(shouldOfferPush({ ...base, practiceTimes: [] })).toBe(false);
-    expect(shouldOfferPush({ ...base, asked: true })).toBe(false);
-  });
-
-  it('tras «Ahora no»: una vez más, a los 3 días y con una práctica nueva', () => {
-    const lastAt = now - OFFER_AGAIN_MS;
-    expect(shouldOfferPush({ ...base, history: { times: 1, lastAt } })).toBe(true);
-    expect(shouldOfferPush({ ...base, history: { times: 1, lastAt: lastAt + 1 } })).toBe(false);
-    expect(
-      shouldOfferPush({ ...base, history: { times: 1, lastAt }, practiceTimes: [lastAt - 1] }),
-    ).toBe(false);
-    expect(shouldOfferPush({ ...base, history: { times: 2, lastAt } })).toBe(false);
-  });
-});
 
 describe('PushOfferPrompt', () => {
   it('sin prácticas, con el tutorial abierto o fuera de las pestañas no aparece', async () => {
@@ -99,7 +86,7 @@ describe('PushOfferPrompt', () => {
     expect(mockRequest).not.toHaveBeenCalled();
   });
 
-  it('«Sí» pide el permiso del sistema y registra el teléfono', async () => {
+  it('«Sí» pide el permiso del sistema', async () => {
     practiced();
     await show();
     expect(screen.getByText(TITLE)).toBeTruthy();
@@ -113,8 +100,6 @@ describe('PushOfferPrompt', () => {
       result: 'granted',
       source: 'prompt',
     });
-    expect(mockRegister).toHaveBeenCalledWith({ ask: false });
-    expect(mockStore.get(ASKED)).toBe('1');
   });
 
   it('«Ahora no» no gasta el permiso del sistema', async () => {
@@ -122,9 +107,27 @@ describe('PushOfferPrompt', () => {
     await show();
     await fireEvent.press(screen.getByText('Ahora no'));
     expect(mockRequest).not.toHaveBeenCalled();
-    expect(mockStore.has(ASKED)).toBe(false);
-    expect(JSON.parse(mockStore.get('polygo.push-offer')!).times).toBe(1);
+    expect(await loadPushHistory()).toMatchObject({ times: 1, deniedAt: null });
     expect(screen.queryByText(TITLE)).toBeNull();
+  });
+
+  it('en la prueba «permiso-al-registro» no nombra el máximo y no vuelve a quien ya vio un pedido', async () => {
+    mockVariant = 'test';
+    practiced();
+    await show();
+    expect(screen.getByText(/^Ninguno si ya practicaste/)).toBeTruthy();
+    expect(screen.queryByText(/Como máximo 2/)).toBeNull();
+    await fireEvent.press(screen.getByText('Ahora no'));
+    await screen.unmount();
+    jest.setSystemTime(Date.now() + 4 * 86_400_000);
+    practiced();
+    await show();
+    expect(screen.queryByText(TITLE)).toBeNull();
+    // Fuera de la prueba, como hoy: la segunda vez sí.
+    mockVariant = 'control';
+    await screen.unmount();
+    await show();
+    expect(screen.getByText(TITLE)).toBeTruthy();
   });
 
   it('con otro aviso abierto espera, sin gastar el ofrecimiento', async () => {
@@ -133,6 +136,6 @@ describe('PushOfferPrompt', () => {
     await show();
     releasePrompt('otro');
     expect(screen.queryByText(TITLE)).toBeNull();
-    expect(mockStore.has('polygo.push-offer')).toBe(false);
+    expect((await loadPushHistory()).times).toBe(0);
   });
 });

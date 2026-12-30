@@ -1,5 +1,6 @@
 // Lo común de las pruebas del Coach nuevo (coachPlan y coachMoments): la base con sus migraciones, personas
 // con errores reales, y los mismos pasos que da la Edge Function coach-patterns.
+import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 
@@ -214,4 +215,33 @@ export async function coachWorld() {
     MANY,
     many,
   };
+}
+
+/** Funciones, tablas, columnas, índices, disparadores y permisos: para comparar antes y después de deshacer. */
+const shape = async (db) =>
+  (
+    await db.query(`
+      select 'f' as k, p.oid::regprocedure::text as n, pg_get_functiondef(p.oid) || coalesce(p.proacl::text, '') as d
+        from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prokind = 'f'
+      union all
+      select 'c', c.oid::regclass::text || '.' || a.attname, format_type(a.atttypid, a.atttypmod) || coalesce(c.relacl::text, '')
+        from pg_class c join pg_attribute a on a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped
+       where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'i')
+      union all
+      select 't', t.tgrelid::regclass::text || '.' || t.tgname, pg_get_triggerdef(t.oid)
+        from pg_trigger t join pg_class c on c.oid = t.tgrelid
+       where c.relnamespace = 'public'::regnamespace and not t.tgisinternal
+      order by 1, 2`)
+  ).rows;
+
+/** Aplica, deshace y vuelve a aplicar (dos veces), comprobando que la base quede igual en cada vuelta. */
+export async function applyAndRehearse(db, file) {
+  const clean = await shape(db);
+  await db.exec(readMigration(file));
+  const applied = await shape(db);
+  await db.exec(readRollback(file));
+  assert.deepEqual(await shape(db), clean, 'deshacer deja la base igual que antes');
+  await db.exec(readMigration(file));
+  await db.exec(readMigration(file));
+  assert.deepEqual(await shape(db), applied, 'volver a aplicar da lo mismo');
 }

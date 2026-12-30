@@ -1,4 +1,3 @@
-import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { Bell, Check, Flame, Snowflake, Target } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
@@ -31,6 +30,8 @@ import {
 } from '@/design-system';
 import { Confetti } from '@/features/battle/components/Confetti';
 import { useMyProfile } from '@/features/profile/hooks';
+import { usePhonePermission } from '@/features/push/permission';
+import { usePassiveAsk } from '@/features/push/usePassiveAsk';
 import { acceptPushOffer } from '@/features/reminders/acceptPush';
 import { useReminderPrefs, useSetReminderPrefs } from '@/features/reminders/hooks';
 import { pushOfferStrings } from '@/features/reminders/pushOfferStrings';
@@ -86,14 +87,19 @@ export function DailyCelebration({
     summary.data?.frozen_dates ?? [],
   );
   const reminder = useReminderPrefs();
-  const setReminder = useSetReminderPrefs();
+  const setReminder = useSetReminderPrefs('reminder');
   // «¡Empezaste tu racha!»: en el grupo B, la pregunta por los avisos va acá mismo.
   const push = useStreakPushTest(celebration.streakExtended && celebration.streakDays <= 1);
-  const offerReminder =
+  const reminderOff =
+    push.settled &&
     !push.ask &&
     remindersSupported &&
     celebration.streakExtended &&
     reminder.data?.enabled === false;
+  // Sin el permiso del teléfono, activarlo es otro pedido: vale la regla de uno por día.
+  const phone = usePhonePermission();
+  const mayAsk = usePassiveAsk('reminder', reminderOff && phone?.granted === false);
+  const offerReminder = reminderOff && (phone?.granted === true || mayAsk);
 
   const reduceMotion = useReducedMotion();
   const tier = flameTier(celebration.streakDays);
@@ -265,7 +271,6 @@ function PushQuestion({ onContinue }: { onContinue: () => void }) {
   const styles = useStyles();
   const t = useStrings(streakStrings);
   const tp = useStrings(pushOfferStrings);
-  const qc = useQueryClient();
   const [asking, setAsking] = useState(false);
   return (
     <View style={styles.footer}>
@@ -282,7 +287,7 @@ function PushQuestion({ onContinue }: { onContinue: () => void }) {
         icon={<Bell color={colors.onPrimary} size={18} />}
         onPress={() => {
           setAsking(true);
-          void acceptPushOffer(qc, 'streak').then(onContinue);
+          void acceptPushOffer('streak').then(onContinue);
         }}
       />
       <Button

@@ -8,6 +8,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 import { challengeMessage } from './message.ts';
+import { sendPushes } from './push.generated.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -15,7 +16,6 @@ const CORS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
-const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 /** Canal de Android (la app lo crea con importancia alta). */
 const CHANNEL_ID = 'friend-challenges';
 
@@ -43,11 +43,6 @@ interface Claim {
   /** Desde 20270103120000_interface_languages_pt_it; sin la migración no viene. */
   interface_language?: string | null;
   h2h?: { host_wins: number; invitee_wins: number } | null;
-}
-
-interface Ticket {
-  status: 'ok' | 'error';
-  details?: { error?: string };
 }
 
 Deno.serve(async (req: Request) => {
@@ -101,32 +96,11 @@ Deno.serve(async (req: Request) => {
     ttl,
   }));
 
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
-    Accept: 'application/json',
-  };
-  const accessToken = Deno.env.get('EXPO_ACCESS_TOKEN');
-  if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
-
-  const res = await fetch(EXPO_PUSH_URL, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify(messages),
-  });
-  if (!res.ok) {
-    console.error(JSON.stringify({ message: 'expo_push_failed', status: res.status }));
-    return json({ error: 'push_failed' }, 502);
-  }
-  const tickets = ((await res.json()) as { data?: Ticket[] }).data ?? [];
-  const dead = tickets.flatMap((t, i) =>
-    t.status === 'error' && t.details?.error === 'DeviceNotRegistered' ? [claim.tokens[i]!] : [],
+  const { sent, reached } = await sendPushes(
+    { admin, accessToken: Deno.env.get('EXPO_ACCESS_TOKEN') },
+    'battle_invite',
+    messages,
   );
-  if (dead.length > 0) await admin.rpc('deactivate_push_tokens', { p_tokens: dead });
-
-  const sent = tickets.filter((t) => t.status === 'ok').length;
-  // Sin tokens en los logs: sólo cantidades.
-  console.log(
-    JSON.stringify({ message: 'battle_invite_push', sent, failed: tickets.length - sent }),
-  );
+  if (!reached) return json({ error: 'push_failed' }, 502);
   return json({ sent });
 });

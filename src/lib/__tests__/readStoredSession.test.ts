@@ -6,7 +6,6 @@ jest.mock('expo-secure-store', () => ({
   deleteItemAsync: jest.fn(async () => {}),
 }));
 
-
 const KEY = 'sb-test-auth-token';
 const storeWith = (value: string | null) => ({ getItem: jest.fn(async () => value) });
 const valid = {

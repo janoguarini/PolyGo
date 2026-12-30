@@ -1000,12 +1000,56 @@ function Notifications() {
   );
 }
 
+const PUSH_PROBLEMS: Record<string, string> = {
+  InvalidCredentials:
+    'Credenciales: falta o no vale la clave en Expo (FCM V1 en Android, APNs en iPhone)',
+  MismatchSenderId: 'Credenciales de Android: la clave es de otro proyecto de Firebase',
+};
+
+/** Envíos de los últimos 7 días y los errores que hay que mirar. Aparte: la base puede no tenerlo aún. */
+function PushHealth() {
+  const q = useAdmin('admin_push_health', {});
+  // Sin la migración no hay nada para mostrar; el resto de la pantalla sigue igual.
+  if (q.isError) return null;
+  return (
+    <AdminAsync query={q}>
+      {(d) => (
+        <>
+          <Section title={d.problems.length ? '🚨 Avisos que no salen' : 'Avisos con problemas'}>
+            <Rows
+              empty="Ninguno en 7 días. ✓"
+              rows={(d.problems as Json[]).map((r) => ({
+                key: `${r.code}-${r.platform}`,
+                label: `🚨 ${platformName(r.platform)}: ${PUSH_PROBLEMS[r.code] ?? r.code}`,
+                sub: `${r.message ?? ''} · ${fmtDateTime(r.last_at)}`,
+                value: `×${fmtInt(r.times)}`,
+              }))}
+            />
+          </Section>
+          <Section title="Avisos enviados (7 días)">
+            <Rows
+              empty="Sin envíos."
+              rows={(d.sends as Json[]).map((r) => ({
+                key: `${r.kind}-${r.platform}-${r.status}`,
+                label: `${r.kind} · ${platformName(r.platform)}`,
+                sub: r.status,
+                value: fmtInt(r.count),
+              }))}
+            />
+          </Section>
+        </>
+      )}
+    </AdminAsync>
+  );
+}
+
 function Health() {
   const q = useAdmin('admin_health', {});
   return (
     <>
       {/* Fuera de AdminAsync: es del teléfono y se ve aunque la consulta falle. */}
       <AdsDiagnostics />
+      <PushHealth />
       <AdminAsync query={q}>
         {(d) => (
           <>

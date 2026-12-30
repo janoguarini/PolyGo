@@ -58,7 +58,7 @@ export interface SmartContext {
   /** Misiones completas y cofre sin abrir. */
   chestReady: boolean;
   /** Puntos de ELO que faltan para el siguiente rango (null si está lejos o sin Ranked). */
-  rankGap: { points: number; next: string } | null;
+  rankGap: { points: number; next: string; evenWinIsEnough?: boolean } | null;
   /** Título de la próxima lección. */
   nextLesson: string | null;
   wordOfDay: string | null;
@@ -133,7 +133,8 @@ export function pickSmartMessage(input: {
     if (exclude.includes(type)) continue;
     const variants = build(type);
     if (!variants) continue;
-    const v = variantFor(date, type);
+    // «Una victoria y subes» sólo si es cierto contra alguien de su mismo nivel.
+    const v = type === 'rank' && !ctx.rankGap?.evenWinIsEnough ? 0 : variantFor(date, type);
     return { type, variant: v === 0 ? 'a' : 'b', ...variants[v], route: SMART_ROUTES[type] };
   }
   return null;
@@ -150,10 +151,18 @@ export const QUIET = { from: 9, to: 21 } as const;
  * Tu horario de oro: la hora local en la que más practicaste en las últimas semanas (con empate, la
  * más reciente). null si todavía no hay datos suficientes.
  */
-export function goldenHour(practiceTimes: readonly number[], now: Date): number | null {
+export function goldenHour(
+  practiceTimes: readonly number[],
+  now: Date,
+  { distinctDays = false }: { distinctDays?: boolean } = {},
+): number | null {
   const since = now.getTime() - GOLDEN_WINDOW_DAYS * 86_400_000;
   const recent = practiceTimes.filter((t) => t >= since && t <= now.getTime());
-  if (recent.length < GOLDEN_MIN_SAMPLES) return null;
+  // distinctDays (calendario nuevo): tres prácticas del mismo rato no son una costumbre.
+  const samples = distinctDays
+    ? new Set(recent.map((t) => new Date(t).toDateString())).size
+    : recent.length;
+  if (samples < GOLDEN_MIN_SAMPLES) return null;
   const count = new Map<number, { n: number; last: number }>();
   for (const t of recent) {
     const h = new Date(t).getHours();

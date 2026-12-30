@@ -1,14 +1,14 @@
-import * as Notifications from 'expo-notifications';
 import { useEffect, useState } from 'react';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { EXPERIMENTS, useExperiment, useForced } from '@/features/experiments';
+import { mayAskForPush, recordPushAsk } from '@/features/push/ask';
+import { getPhonePermission } from '@/features/push/permission';
 import { track } from '@/lib/analytics';
 import { deviceStorage } from '@/lib/secureStorage';
 
 import { remindersSupported } from './notifications';
 import { loadPracticeTimes } from './practiceLog';
-import { loadOfferHistory, saveOfferHistory, wasPushAsked } from './pushOffer';
 
 /** Lo que se espera a saber el grupo antes de dibujar los botones (en la práctica, milisegundos). */
 const MAX_WAIT_MS = 1000;
@@ -22,24 +22,21 @@ interface Check {
   canAsk: boolean;
   /** No aceptó ni se le ofrecieron antes. */
   undecided: boolean;
-  times: number;
 }
 
 async function check(userId: string | undefined): Promise<Check> {
-  const [seen, practice, history, asked, permission] = await Promise.all([
+  const [seen, practice, permission, undecided] = await Promise.all([
     userId ? deviceStorage.getItem(seenKey(userId)) : null,
     loadPracticeTimes(),
-    loadOfferHistory(),
-    wasPushAsked(),
-    Notifications.getPermissionsAsync(),
+    getPhonePermission(),
+    mayAskForPush('streak'),
   ]);
   // Quien ya practicó otro día está volviendo a empezar una racha, no empezando la primera.
   const today = new Date().setHours(0, 0, 0, 0);
   return {
     first: !seen && !practice.some((at) => at < today),
     canAsk: !permission.granted && permission.canAskAgain,
-    undecided: !asked && history.times === 0,
-    times: history.times,
+    undecided,
   };
 }
 
@@ -86,9 +83,10 @@ export function useStreakPushTest(active: boolean): { ask: boolean; settled: boo
     if (userId) void deviceStorage.setItem(seenKey(userId), '1').catch(() => {});
     track('streak_start_shown', { first: info.first, can_ask: info.canAsk });
     if (!ask) return;
-    track('push_prompt_shown', { times: info.times + 1, source: 'streak' });
     // Cuenta como ofrecida desde que se ve: la ventana de siempre no aparece por unos días.
-    void saveOfferHistory({ times: info.times + 1, lastAt: Date.now() }).catch(() => {});
+    void recordPushAsk('streak').then((times) =>
+      track('push_prompt_shown', { times, source: 'streak' }),
+    );
   }, [shown, info, ask, userId]);
 
   return { ask, settled };

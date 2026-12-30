@@ -37,7 +37,14 @@ beforeEach(() => {
 afterEach(() => __resetAnalyticsClient(undefined));
 
 it('los nombres son los de PostHog', () => {
-  expect(ALL).toEqual(['avisos-en-racha', 'plus-sin-energia', 'premio-manana']);
+  expect(ALL).toEqual([
+    'avisos-en-racha',
+    'plus-sin-energia',
+    'premio-manana',
+    'avisos-nuevos',
+    'permiso-al-registro',
+    'ultimo-momento',
+  ]);
 });
 
 describe.each(ALL)('%s', (flag: ExperimentFlag) => {

@@ -4,35 +4,16 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 
 import { createDb, createUser, as } from './harness.mjs';
-import { LIVE_FILES, readMigration, readRollback } from './coachHelpers.mjs';
+import { applyAndRehearse, LIVE_FILES, readMigration } from './coachHelpers.mjs';
 
 const FILE = '20270429120000_ad_gift.sql';
 const TZ = 'America/Argentina/Buenos_Aires';
 let db;
-/** Funciones, tablas, columnas, índices y permisos: para comparar antes y después de deshacer. */
-const shape = async () =>
-  (
-    await db.query(`
-      select 'f' as k, p.oid::regprocedure::text as n, pg_get_functiondef(p.oid) || coalesce(p.proacl::text, '') as d
-        from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prokind = 'f'
-      union all
-      select 'c', c.oid::regclass::text || '.' || a.attname, format_type(a.atttypid, a.atttypmod) || coalesce(c.relacl::text, '')
-        from pg_class c join pg_attribute a on a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped
-       where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'i')
-      order by 1, 2`)
-  ).rows;
 
 before(async () => {
   db = await createDb();
   for (const file of LIVE_FILES) await db.exec(readMigration(file));
-  const clean = await shape();
-  await db.exec(readMigration(FILE));
-  const applied = await shape();
-  await db.exec(readRollback(FILE));
-  assert.deepEqual(await shape(), clean, 'deshacer deja la base igual que antes');
-  await db.exec(readMigration(FILE));
-  await db.exec(readMigration(FILE));
-  assert.deepEqual(await shape(), applied, 'volver a aplicar da lo mismo');
+  await applyAndRehearse(db, FILE);
 });
 
 const one = async (sql, params = []) => (await db.query(sql, params)).rows[0];

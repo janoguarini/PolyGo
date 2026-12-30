@@ -22,6 +22,8 @@ import { PolysToast } from '@/features/polys/PolysToast';
 import { useApplySoundEffectsPref } from '@/features/preferences/soundEffects';
 import { useQueryDiskCache } from '@/features/learning/useQueryDiskCache';
 import { useMyProfile } from '@/features/profile/hooks';
+import { PushToast } from '@/features/push/PushToast';
+import { usePushRegistration } from '@/features/push/registration';
 import { ReferralBootstrap } from '@/features/referrals/ReferralBootstrap';
 import { captureInstallReferrerOnce } from '@/features/referrals/smartLinks';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
@@ -114,6 +116,8 @@ function RootNavigator() {
   useQueryDiskCache();
   const profile = useMyProfile();
   useApplySoundEffectsPref();
+  // Avisos del servidor: registra este teléfono al entrar, al volver y si cambia el permiso.
+  usePushRegistration();
   // El idioma de la interfaz guardado en el perfil (si lo eligió) manda sobre el del dispositivo.
   useApplyProfileInterfaceLanguage();
   // Fase C.5: versión mínima del servidor. No espera la respuesta: sólo bloquea un rechazo explícito.
@@ -252,6 +256,7 @@ function RootNavigator() {
       </Stack>
       {signedIn && onboarded ? <PolysToast /> : null}
       {signedIn && onboarded ? <RewardToast /> : null}
+      {signedIn && onboarded ? <PushToast /> : null}
       {signedIn && onboarded ? <XpCelebration /> : null}
       {signedIn && onboarded ? <ReferralBootstrap /> : null}
       {/* AdMob Fase 1: sólo builds de desarrollo (anuncios de prueba). Siempre montado mientras

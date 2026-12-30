@@ -5,35 +5,34 @@ import { useEffect } from 'react';
 
 import { track } from '@/lib/analytics';
 
+import { EXPERIMENTS, useExperiment } from '@/features/experiments';
 import { useLearningSummary } from '@/features/learning/hooks';
 import { trialNoticeAt, type ActiveTrial } from '@/features/plus/trial';
 import { useActiveTrial } from '@/features/plus/useTrial';
+import type { PushAskSource } from '@/features/push/ask';
+import { usePhonePermission, type PermissionResult } from '@/features/push/permission';
 import { getStrings, useInterfaceLanguage, useLocale } from '@/i18n';
 import { plusTrialStrings } from '@/i18n/screens/plusTrial';
 
 import {
-  cancelReminders,
   loadReminderPrefs,
   remindersSupported,
   requestReminderPermission,
   saveReminderPrefs,
   syncReminders,
-  type PermissionResult,
   type PushData,
 } from './notifications';
+import { lastMomentEligible } from './plan';
+import { useDayKey, usePlanContext } from './planContext';
+import { EMPTY_TRACK, markPushOpened } from './pushTrack';
 import { useSmartInput } from './smartContext';
 import type { PlannedReminder, ReminderPrefs } from './schedule';
 
 const prefsKey = ['reminders', 'prefs'] as const;
-export const permissionKey = ['reminders', 'permission'] as const;
 
 /** ¿El teléfono deja mandar avisos? (los interruptores se ven apagados sin permiso). */
-export function useNotificationsGranted() {
-  return useQuery({
-    queryKey: permissionKey,
-    queryFn: async () => (await Notifications.getPermissionsAsync()).granted,
-    enabled: remindersSupported,
-  });
+export function useNotificationsGranted(): boolean {
+  return usePhonePermission()?.granted === true;
 }
 
 export function useReminderPrefs() {
@@ -45,22 +44,25 @@ export function useReminderPrefs() {
   });
 }
 
-/**
- * Guarda la preferencia. Al activar pide permiso; si se niega, queda desactivado y se devuelve
- * el motivo para mostrarlo.
- */
-export function useSetReminderPrefs() {
+/** Sólo guarda, sin pedir nada. */
+export function useSaveReminderPrefs() {
   const qc = useQueryClient();
+  return async (prefs: ReminderPrefs) => {
+    await saveReminderPrefs({ ...prefs, chosen: prefs.chosen ?? false });
+    qc.setQueryData(prefsKey, prefs);
+  };
+}
+
+/**
+ * Guarda la preferencia y, si hay algo activado, pide el permiso; devuelve qué pasó para mostrarlo. Si
+ * dice que no, lo elegido queda guardado igual: el interruptor se ve apagado porque falta el permiso.
+ */
+export function useSetReminderPrefs(source: PushAskSource | 'settings' = 'settings') {
+  const save = useSaveReminderPrefs();
   return useMutation({
     mutationFn: async (prefs: ReminderPrefs): Promise<PermissionResult | null> => {
-      const smart = prefs.smart !== false;
-      const permission = prefs.enabled || smart ? await requestReminderPermission() : null;
-      const granted = permission === 'granted';
-      const saved = { ...prefs, enabled: prefs.enabled && granted, smart: smart && granted };
-      await saveReminderPrefs(saved);
-      qc.setQueryData(prefsKey, saved);
-      void qc.invalidateQueries({ queryKey: permissionKey });
-      return permission;
+      await save(prefs);
+      return prefs.enabled ? await requestReminderPermission(source) : null;
     },
   });
 }
@@ -76,13 +78,14 @@ function trialReminder(trial: ActiveTrial | null, locale: string): PlannedRemind
 
 /**
  * Mantiene programados los recordatorios según la racha de hoy: se reprograma al abrir la app,
- * al terminar una sesión (el resumen se refresca) y al cambiar la preferencia. Al cerrar sesión
- * (las pestañas se desmontan) se cancelan.
+ * al terminar una sesión (el resumen se refresca) y al cambiar la preferencia. Se cancelan sólo al
+ * cerrar sesión o cambiar de cuenta (notifications.ts): que las pestañas se desmonten no dice nada,
+ * Android lo hace al cerrar la app.
  */
 export function useReminderSync() {
   const prefs = useReminderPrefs();
   // Al conceder el permiso se programa enseguida: puede ser lo último que haga antes de cerrar la app.
-  const granted = useNotificationsGranted().data;
+  const granted = useNotificationsGranted();
   const summary = useLearningSummary();
   const p = prefs.data;
   const streakDays = summary.data?.streak_days;
@@ -95,6 +98,27 @@ export function useReminderSync() {
   const smart = useSmartInput(streakDays, activeToday);
   const trial = useActiveTrial().data ?? null;
   const locale = useLocale();
+  const day = useDayKey();
+  // Calendario nuevo: sólo quien puede recibir avisos entra en la prueba.
+  const inNew =
+    useExperiment(EXPERIMENTS.newPushes, granted && smart !== undefined).variant === 'test';
+  const ctx = usePlanContext(inNew, smart);
+  const lastMoment =
+    useExperiment(
+      EXPERIMENTS.lastMoment,
+      Boolean(
+        ctx &&
+        p &&
+        lastMomentEligible({
+          prefs: p,
+          track: EMPTY_TRACK,
+          streakDays: ctx.streakDays,
+          activeToday: ctx.activeToday,
+          streakFreezes,
+          freezePending,
+        }),
+      ),
+    ).variant === 'test';
 
   useEffect(() => {
     if (!p || streakDays === undefined || activeToday === undefined) return;
@@ -103,6 +127,8 @@ export function useReminderSync() {
       { streakDays, activeToday, streakFreezes, freezePending },
       smart ?? null,
       trialReminder(trial, locale),
+      // Mientras faltan sus datos, el de siempre: nunca queda sin avisos.
+      ctx ? { ctx, lastMoment } : null,
     ).catch(() => {
       // Un recordatorio que no se programa nunca debe romper la app.
     });
@@ -117,9 +143,10 @@ export function useReminderSync() {
     granted,
     trial,
     locale,
+    day,
+    ctx,
+    lastMoment,
   ]);
-
-  useEffect(() => () => void cancelReminders().catch(() => {}), []);
 }
 
 const opened = new Set<string>();
@@ -129,12 +156,15 @@ export function usePushOpen() {
   const last = Notifications.useLastNotificationResponse();
   useEffect(() => {
     if (!last) return;
-    const id = last.notification.request.identifier;
+    // El identificador se repite de un día al otro; con la fecha, no.
+    const id = `${last.notification.request.identifier}:${last.notification.date}`;
     const data = last.notification.request.content.data as Partial<PushData> | undefined;
     if (opened.has(id) || !data?.kind || !['daily', 'smart', 'streak', 'trial'].includes(data.kind))
       return;
     opened.add(id);
-    track('push_opened', { kind: data.kind, type: data.type, variant: data.variant });
+    const { kind, type = '', variant = '', at = 0 } = data;
+    track('push_opened', { kind, type, variant });
+    void markPushOpened({ kind, type, variant, due: at });
     if (data.route && data.route !== '/') router.navigate(data.route as Href);
   }, [last]);
 }

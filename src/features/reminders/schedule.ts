@@ -7,7 +7,6 @@ import {
   pickSmartMessage,
   smartSendTime,
   type SmartContext,
-  type SmartMessage,
   type SmartType,
 } from './smart';
 import { reminderStrings } from './strings';
@@ -16,6 +15,8 @@ export interface ReminderPrefs {
   enabled: boolean;
   hour: number;
   minute: number;
+  /** La eligió esta persona (no es la de fábrica). */
+  chosen?: boolean;
   /** Push inteligente (el segundo aviso del día); por defecto, activado. */
   smart?: boolean;
 }
@@ -24,7 +25,10 @@ export interface ReminderPrefs {
 export const DEFAULT_REMINDER: ReminderPrefs = { enabled: true, hour: 20, minute: 0 };
 
 /** Horarios que se ofrecen en Perfil. */
-export const REMINDER_HOURS = [8, 12, 18, 20, 21, 22] as const;
+export const REMINDER_HOURS = [8, 12, 14, 18, 20, 21, 22] as const;
+
+/** Con el calendario nuevo: nada antes de las 9 ni después de las 21. */
+export const PLAN_HOURS = [9, 12, 14, 18, 20, 21] as const;
 
 export interface PlannedReminder {
   date: Date;
@@ -141,11 +145,11 @@ const dayIndex = (now: Date, date: Date) =>
 
 /**
  * «¿Todavía te sale?»: al día siguiente de arreglar una frase, en lugar del aviso inteligente de ese día
- * (no suma otro). Nunca le gana al de la racha.
+ * (no suma otro). Le gana también al de la racha: ese día la racha ya tiene su aviso a la noche.
  */
-function coachItemMessage(ctx: SmartContext, date: Date, picked: SmartMessage) {
+function coachItemMessage(ctx: SmartContext, date: Date) {
   const item = ctx.coachItem;
-  if (!item || picked.type === 'streak') return null;
+  if (!item) return null;
   const [y, m, d] = item.on.split('-').map(Number);
   const next = new Date(y!, m! - 1, d! + 1);
   if (next.toDateString() !== date.toDateString()) return null;
@@ -206,7 +210,7 @@ export function planNotifications(
       if (date.getTime() <= now.getTime()) continue;
       const picked = pickSmartMessage({ ctx: smart.ctx, day: k, date, priority: smart.priority });
       if (!picked) continue;
-      const msg = coachItemMessage(smart.ctx, date, picked) ?? picked;
+      const msg = coachItemMessage(smart.ctx, date) ?? picked;
       plan.push({
         date,
         title: msg.title,

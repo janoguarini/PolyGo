@@ -39,10 +39,11 @@ describe('aviso con la frase que arregló', () => {
     expect(plan({ coachItem: null })).toEqual(plan());
   });
 
-  it('nunca le gana al de la racha', () => {
+  it('le gana al de la racha del turno del día, que conserva su aviso de la noche', () => {
     const today = plan({ streakDays: 5, coachItem: { ...item, on: '2026-10-28' } }, false);
     const first = today.filter((n) => n.date.getDate() === 29);
-    expect(first.some((n) => n.type === 'streak')).toBe(true);
-    expect(first.some((n) => n.type === 'coach_item')).toBe(false);
+    expect(first.some((n) => n.type === 'coach_item')).toBe(true);
+    expect(first.some((n) => n.type === 'streak')).toBe(false);
+    expect(first.some((n) => n.date.getHours() >= 20)).toBe(true);
   });
 });

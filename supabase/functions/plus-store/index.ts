@@ -22,6 +22,7 @@
 // Sin ellos responde 503 store_not_configured y no toca nada.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
+import { sendPushes } from './push.generated.js';
 import {
   SALES_ALERT_USER_IDS,
   SALES_CHANNEL_ID,
@@ -33,8 +34,6 @@ import {
   polyPurchasesFromRevenueCat,
   snapshotFromRevenueCat,
 } from './store.generated.js';
-
-const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -139,31 +138,21 @@ Deno.serve(async (req: Request) => {
       if (error) throw new Error(error.message);
       const tokens = (rows ?? []).map((r: { token: string }) => r.token);
       if (tokens.length === 0) return;
-      const headers: Record<string, string> = {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      };
-      const accessToken = Deno.env.get('EXPO_ACCESS_TOKEN');
-      if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
-      const res = await fetch(EXPO_PUSH_URL, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify(
-          tokens.map((to: string) => ({
-            to,
-            title: alert.title,
-            body: alert.body,
-            data: { type: 'sale', kind: alert.kind },
-            // El inicio de una prueba no es una venta: suena como un aviso común.
-            ...(alert.kind === 'trial'
-              ? { sound: 'default' }
-              : { sound: SALES_SOUND, channelId: SALES_CHANNEL_ID }),
-            priority: 'high',
-          })),
-        ),
-      });
-      // Sin tokens ni montos en los logs: sólo el tipo y el resultado.
-      console.log(JSON.stringify({ message: 'sale_alert', kind: alert.kind, ok: res.ok }));
+      await sendPushes(
+        { admin, accessToken: Deno.env.get('EXPO_ACCESS_TOKEN') },
+        'sale',
+        tokens.map((to: string) => ({
+          to,
+          title: alert.title,
+          body: alert.body,
+          data: { type: 'sale', kind: alert.kind },
+          // El inicio de una prueba no es una venta: suena como un aviso común.
+          ...(alert.kind === 'trial'
+            ? { sound: 'default' }
+            : { sound: SALES_SOUND, channelId: SALES_CHANNEL_ID }),
+          priority: 'high',
+        })),
+      );
     } catch (e) {
       console.error('plus-store sale alert:', e instanceof Error ? e.message : e);
     }

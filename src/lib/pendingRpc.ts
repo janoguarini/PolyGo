@@ -31,6 +31,8 @@ export type PendingRpc =
   | 'claim_event_item'
   // Premios por nivel (20270412120000_level_rewards).
   | 'sync_level_rewards'
+  // Registro del teléfono con su zona horaria (20270430120000_push_delivery).
+  | 'register_push_device'
   // Idiomas del perfil público (20270122130000_public_profile_languages).
   | 'get_public_languages';
 

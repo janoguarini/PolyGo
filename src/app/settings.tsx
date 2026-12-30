@@ -415,9 +415,8 @@ function ChallengePushSetting({
 }) {
   useTheme();
   const t = useStrings(settingsStrings);
-  const permission = usePushPermission();
-  const enable = useEnablePush();
-  const phone = permission.data;
+  const enable = useEnablePush('settings');
+  const phone = usePushPermission();
   // Sólo se explica algo cuando el teléfono las tiene apagadas (y el usuario las quiere).
   const blocked = phone === 'blocked' && enabled;
   return (

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import { getRank, isPlaced } from '@shared/ranking';
+import { computeRatingChange, getRank, isPlaced } from '@shared/ranking';
 
 import { useCoachOn } from '@/features/coach/plan/api';
 import { useCurriculum, useStudyLanguage, useWordOfTheDay } from '@/features/learning/hooks';
@@ -70,7 +70,16 @@ export function useSmartInput(
         chestReady: Boolean(missions?.all_done && !missions.claimed),
         rankGap:
           rank && rank.nextStepMin != null && nextName
-            ? { points: Math.ceil(rank.nextStepMin - rating!.rating), next: nextName }
+            ? {
+                points: Math.ceil(rank.nextStepMin - rating!.rating),
+                next: nextName,
+                evenWinIsEnough:
+                  computeRatingChange({
+                    rating: rating!.rating,
+                    opponentRating: rating!.rating,
+                    outcome: 'win',
+                  }).after >= rank.nextStepMin,
+              }
             : null,
         nextLesson: lesson?.title ?? null,
         wordOfDay: wordOfDay?.text ?? null,

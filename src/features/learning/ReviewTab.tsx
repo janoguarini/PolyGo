@@ -16,6 +16,7 @@ import {
   themedStyles,
 } from '@/design-system';
 import { WordOfDayCard } from '@/features/learning/components/WordOfDayCard';
+import { usePushedWord } from '@/features/learning/usePushedWord';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useCoachStatus } from '@/features/coach/api';
 import { coachPatternsQuery } from '@/features/coach/patterns';
@@ -145,7 +146,8 @@ export function ReviewTab() {
 
 /** La palabra del día de siempre. */
 function TodayWord() {
-  const word = useWordOfTheDay().data;
+  const today = useWordOfTheDay().data;
+  const word = usePushedWord() ?? today;
   return word ? <WordOfDayCard word={word} /> : null;
 }
 

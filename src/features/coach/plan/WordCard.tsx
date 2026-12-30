@@ -5,6 +5,7 @@ import { Pressable, StyleSheet } from 'react-native';
 import { MIN_TOUCH, Text, colors, spacing } from '@/design-system';
 import { WordOfDayCard } from '@/features/learning/components/WordOfDayCard';
 import { useWordDay } from '@/features/learning/hooks';
+import { usePushedWord } from '@/features/learning/usePushedWord';
 import { GuideSheet } from '@/features/widgets/WidgetsCard';
 import { useStrings } from '@/i18n';
 import { coachMomentsStrings } from '@/i18n/screens/coachMoments';
@@ -15,7 +16,10 @@ import { wordReason } from './moments';
 /** Palabra del día: la misma en la app, el widget y el aviso, con por qué salió. */
 export function WordCard() {
   const t = useStrings(coachMomentsStrings);
-  const today = useWordDay().data;
+  const day = useWordDay().data;
+  // Desde un aviso: la palabra que decía el aviso.
+  const pushed = usePushedWord();
+  const today = pushed ? { word: pushed, reason: null, seen: true } : day;
   const [guide, setGuide] = useState(false);
   if (!today) return null;
   const reason = wordReason(t, today);

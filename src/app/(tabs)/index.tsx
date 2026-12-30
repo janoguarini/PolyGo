@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import { ArrowDown, ArrowUp, ChevronRight, Flame, Snowflake } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import {
@@ -29,6 +29,7 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import { useAuth } from '@/features/auth/AuthProvider';
 import { LearnCoachCard } from '@/features/coach/plan/LearnCoachCard';
 import { LearnHero } from '@/features/learning/components/LearnHero';
 import { LessonPath, type PathViewport } from '@/features/learning/components/LessonPath';
@@ -51,6 +52,9 @@ import { EnergyButton, EnergyPanel } from '@/features/plus/components/Energy';
 import { useEnergy } from '@/features/plus/api';
 import { PolysChip } from '@/features/polys/PolysChip';
 import { useStreakRepair } from '@/features/polys/api';
+import { useTourPending } from '@/features/onboarding/tour';
+import { StreakLostAsk } from '@/features/push/components/PushAskSheet';
+import { useStreakLost } from '@/features/push/useStreakLost';
 import { useTabPressScroll } from '@/lib/useTabPressScroll';
 import { LevelCompleteShare } from '@/features/share/LevelCompleteShare';
 import { StreakWidgetPrompt } from '@/features/widgets/StreakWidgetPrompt';
@@ -87,6 +91,9 @@ export default function HomeScreen() {
   const missions = useDailyMissions();
   const streakRepair = useStreakRepair();
   const energy = useEnergy();
+  const lost = useStreakLost(summary.data?.streak_days, streakRepair.data?.lost_streak);
+  const focused = useIsFocused();
+  const tourPending = useTourPending(useAuth().session?.user.id);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const now = useNow();
   // Los caminos de los otros idiomas los precarga el menú de cursos (CourseMenu), un rato después de abrir.
@@ -334,6 +341,7 @@ export default function HomeScreen() {
       <LevelCompleteShare language={language.code} level={doneLevel} />
       {/* Tras la 3.ª lección, una vez: «¡Protege tu racha!» con el widget de la racha. */}
       <StreakWidgetPrompt />
+      <StreakLostAsk days={focused && !tourPending ? lost.days : null} onShown={lost.done} />
       {/* La lección que toca se precarga: al tocarla abre al instante (lessonWarmup.ts). */}
       <WarmLesson lessonId={curriculum.data.currentByLevel[level]?.id} />
       <LearnHero level={level} completed={completed} total={total} />

@@ -8,6 +8,7 @@ import type { EnergyView } from '@shared/energy';
 import PlusScreen from '@/app/plus';
 import WelcomeRewardsScreen from '@/app/welcome-rewards';
 import { DailyCelebration } from '@/features/learning/components/DailyCelebration';
+import { __forgetPushHistory, loadPushHistory, updatePushHistory } from '@/features/push/history';
 import { NoEnergyState } from '@/features/plus/components/NoEnergyState';
 import { __setInterfaceLanguageForTests } from '@/i18n';
 import { __resetAnalyticsClient, identifyUser } from '@/lib/analytics';
@@ -66,16 +67,16 @@ jest.mock('@/features/battle/components/Confetti', () => ({ Confetti: () => null
 
 // Racha
 const mockRequest = jest.fn();
-const mockRegister = jest.fn();
 jest.mock('@/features/reminders/notifications', () => ({
   remindersSupported: true,
   requestReminderPermission: () => mockRequest(),
 }));
-jest.mock('@/features/friends/push', () => ({
-  registerForPush: (...a: unknown[]) => mockRegister(...a),
+jest.mock('@/lib/installFile', () => ({
+  installedAt: async () => 0,
+  readInstallFile: async (k: string) => JSON.parse(mockStore.get(k) ?? 'null'),
+  writeInstallFile: async (k: string, v: unknown) => void mockStore.set(k, JSON.stringify(v)),
 }));
 jest.mock('@/features/reminders/hooks', () => ({
-  permissionKey: ['reminders', 'permission'],
   useReminderPrefs: () => ({ data: { enabled: true } }),
   useSetReminderPrefs: () => ({ mutate: jest.fn(), isPending: false }),
 }));
@@ -242,7 +243,7 @@ beforeEach(() => {
     canAskAgain: true,
   });
   mockRequest.mockResolvedValue('granted');
-  mockRegister.mockResolvedValue(undefined);
+  __forgetPushHistory();
 });
 afterEach(() => {
   jest.useRealTimers();
@@ -265,10 +266,10 @@ describe('prueba 1: avisos-en-racha', () => {
     expect(ph.exposures()).toEqual(seen);
     expect(ph.events('streak_start_shown')).toEqual([{ first: true, can_ask: true }]);
     // La ventana de siempre sigue disponible.
-    expect(mockStore.has('polygo.push-offer')).toBe(false);
+    expect((await loadPushHistory()).times).toBe(0);
   });
 
-  it('B, «Sí, avísame»: permiso del sistema, registro del teléfono y sigue', async () => {
+  it('B, «Sí, avísame»: permiso del sistema y sigue', async () => {
     const ph = await signIn({ [streakPush]: 'test' });
     await show(streak());
     expect(screen.getByText(QUESTION)).toBeTruthy();
@@ -277,7 +278,6 @@ describe('prueba 1: avisos-en-racha', () => {
     await fireEvent.press(screen.getByText('Sí, avísame'));
     await wait(10);
     expect(mockRequest).toHaveBeenCalledTimes(1);
-    expect(mockRegister).toHaveBeenCalledWith({ ask: false });
     expect(ph.events('push_permission')).toEqual([{ result: 'granted', source: 'streak' }]);
     expect(onContinue).toHaveBeenCalledTimes(1);
     expect(ph.exposures()).toEqual([[streakPush, 'test']]);
@@ -289,9 +289,8 @@ describe('prueba 1: avisos-en-racha', () => {
     await fireEvent.press(screen.getByText('Ahora no'));
     expect(onContinue).toHaveBeenCalledTimes(1);
     expect(mockRequest).not.toHaveBeenCalled();
-    expect(mockStore.has('polygo.push-permission-asked')).toBe(false);
-    const history = JSON.parse(mockStore.get('polygo.push-offer')!);
-    expect(history.times).toBe(1);
+    const history = await loadPushHistory();
+    expect(history).toMatchObject({ times: 1, deniedAt: null });
     expect(Date.now() - history.lastAt).toBeLessThan(1000);
   });
 
@@ -304,9 +303,9 @@ describe('prueba 1: avisos-en-racha', () => {
       await screen.unmount();
     };
     await noQuestion(2);
-    mockStore.set('polygo.push-permission-asked', '1');
+    await updatePushHistory({ deniedAt: 1 });
     await noQuestion();
-    mockStore.delete('polygo.push-permission-asked');
+    await updatePushHistory({ deniedAt: null });
     // Ya la vio en el paso anterior.
     await noQuestion();
     mockStore.delete('polygo.streak-start-seen.u1');

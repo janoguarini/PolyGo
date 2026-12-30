@@ -1,13 +1,17 @@
 import * as Linking from 'expo-linking';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { Button, Card, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { EXPERIMENTS, useExperiment } from '@/features/experiments';
 import { useStrings } from '@/i18n';
 import { toUserMessage } from '@/lib/errors';
 
 import { useNotificationsGranted, useReminderPrefs, useSetReminderPrefs } from './hooks';
 import { remindersSupported } from './notifications';
-import { DEFAULT_REMINDER, REMINDER_HOURS, formatReminderTime } from './schedule';
+import { turnTime } from './plan';
+import { loadPracticeTimes } from './practiceLog';
+import { DEFAULT_REMINDER, PLAN_HOURS, REMINDER_HOURS, formatReminderTime } from './schedule';
 import { reminderStrings } from './strings';
 
 /** Interruptor y horario del recordatorio diario (notificación local, sin servidor). */
@@ -16,13 +20,22 @@ export function ReminderSettings() {
   const t = useStrings(reminderStrings);
   const prefs = useReminderPrefs();
   const update = useSetReminderPrefs();
-  const granted = useNotificationsGranted().data === true;
+  const granted = useNotificationsGranted();
+
+  // Con el calendario nuevo se muestra la hora que de verdad vale (la suya, su costumbre o las 14).
+  const inNew = useExperiment(EXPERIMENTS.newPushes, granted).variant === 'test';
+  const [times, setTimes] = useState<number[]>([]);
+  useEffect(() => void loadPracticeTimes().then(setTimes), []);
 
   if (!remindersSupported) return null;
   const saved = prefs.data ?? DEFAULT_REMINDER;
   // Sin permiso del teléfono no llega nada: el interruptor se ve apagado (al prenderlo se pide). Los
   // avisos inteligentes no tienen interruptor: llegan solos a quien aceptó las notificaciones.
-  const current = { ...saved, enabled: saved.enabled && granted };
+  const current = {
+    ...saved,
+    ...(inNew ? turnTime(saved, times, new Date()) : null),
+    enabled: saved.enabled && granted,
+  };
   const blocked = update.data === 'blocked';
   const denied = update.data === 'denied';
 
@@ -47,7 +60,7 @@ export function ReminderSettings() {
 
       {current.enabled ? (
         <View style={styles.hours} accessibilityRole="radiogroup" accessibilityLabel={t.schedule}>
-          {REMINDER_HOURS.map((hour) => {
+          {(inNew ? PLAN_HOURS : REMINDER_HOURS).map((hour) => {
             const selected = current.hour === hour && current.minute === 0;
             return (
               <Pressable
@@ -55,7 +68,9 @@ export function ReminderSettings() {
                 accessibilityRole="radio"
                 accessibilityState={{ selected, disabled: update.isPending }}
                 disabled={update.isPending}
-                onPress={() => update.mutate({ ...saved, enabled: true, hour, minute: 0 })}
+                onPress={() =>
+                  update.mutate({ ...saved, enabled: true, chosen: true, hour, minute: 0 })
+                }
                 style={[styles.hour, selected && styles.hourSelected]}
               >
                 <Text variant="bodyStrong" color={selected ? 'onPrimary' : 'text'}>

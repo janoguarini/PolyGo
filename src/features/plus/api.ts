@@ -67,6 +67,8 @@ export interface EnergyState {
   isStale: boolean;
   /** Vencimiento de Plus según el servidor (null sin Plus o si no vence). */
   plusExpiresAt: string | null;
+  /** Cuándo vuelve al máximo (null si está llena o con Plus). */
+  fullAt: string | null;
   refetch: () => void;
 }
 
@@ -91,6 +93,7 @@ export function useEnergy(): EnergyState {
     isError: query.isError && !reading,
     isStale: Boolean(reading) && query.isError,
     plusExpiresAt: reading?.snapshot.plus_expires_at ?? null,
+    fullAt: reading?.snapshot.full_at ?? null,
     refetch: () => void query.refetch(),
   };
 }

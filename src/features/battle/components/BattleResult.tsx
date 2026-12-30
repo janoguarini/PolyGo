@@ -30,6 +30,7 @@ import { smartLinkStrings } from '@/i18n/screens/smartLink';
 import { playSound } from '@/lib/sounds';
 
 import { BattleAnalysisCard } from '../analysis/BattleAnalysis';
+import { RankUpAsk } from '@/features/push/components/PushAskSheet';
 import { RankUpCelebration, rankUpKind } from './RankUpCelebration';
 import { ResultHero } from './ResultHero';
 import { battleStrings } from '../strings';
@@ -234,6 +235,7 @@ export function BattleResult({
           onClose={() => setCelebrating(false)}
         />
       ) : null}
+      {rankUp ? <RankUpAsk active={!celebrating} rating={me.ratingAfter!} /> : null}
     </View>
   );
 }

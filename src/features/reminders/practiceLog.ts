@@ -1,5 +1,7 @@
 import { deviceStorage } from '@/lib/secureStorage';
 
+import { trackPracticeAfterPush } from './pushTrack';
+
 /**
  * Cuándo practicás (lecciones, repasos y partidas terminadas), guardado sólo en el teléfono: de acá
  * sale tu horario de oro para el push inteligente (smart.ts). Se guardan las últimas MAX_ENTRIES.
@@ -23,6 +25,7 @@ export async function recordPractice(at = Date.now()): Promise<void> {
     const times = await loadPracticeTimes();
     times.push(at);
     await deviceStorage.setItem(KEY, JSON.stringify(times.slice(-MAX_ENTRIES)));
+    await trackPracticeAfterPush(at);
   } catch {
     // Sin almacenamiento el push usa el horario por defecto.
   }

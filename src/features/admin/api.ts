@@ -36,6 +36,7 @@ export type AdminRpc =
   | 'admin_marketing'
   | 'admin_notifications'
   | 'admin_health'
+  | 'admin_push_health'
   | 'admin_content'
   | 'admin_audit';
 

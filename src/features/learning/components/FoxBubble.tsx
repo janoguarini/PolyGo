@@ -32,11 +32,14 @@ const MAX_EMOJIS = 3;
 export function FoxBubble({
   pose,
   large = false,
+  height,
   emojis,
   children,
 }: {
   pose: MascotPose;
   large?: boolean;
+  /** Alto fijo del zorro, fuera de los ejercicios. */
+  height?: number;
   emojis?: readonly string[];
   children: ReactNode;
 }) {
@@ -47,7 +50,7 @@ export function FoxBubble({
   return (
     <View style={styles.row}>
       <View style={styles.fox} accessibilityElementsHidden importantForAccessibility="no">
-        <Mascot pose={pose} height={(large ? FOX_HEIGHT_LARGE : FOX_HEIGHT)[fit]} />
+        <Mascot pose={pose} height={height ?? (large ? FOX_HEIGHT_LARGE : FOX_HEIGHT)[fit]} />
       </View>
       <View style={[styles.bubble, fit > 0 && styles.bubbleCompact]}>
         <View style={styles.tail} />

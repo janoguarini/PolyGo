@@ -1,32 +1,30 @@
-import { useQueryClient } from '@tanstack/react-query';
-import * as Notifications from 'expo-notifications';
 import { useSegments } from 'expo-router';
 import { Bell } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 
 import { Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { useAuth } from '@/features/auth/AuthProvider';
+import { openPushAsk, releasePushAsk } from '@/features/push/openAsk';
 import { useStrings } from '@/i18n';
 import { track } from '@/lib/analytics';
-import { claimPrompt, releasePrompt } from '@/lib/promptGate';
 
 import { acceptPushOffer } from './acceptPush';
 import { remindersSupported } from './notifications';
 import { loadPracticeTimes } from './practiceLog';
-import { loadOfferHistory, saveOfferHistory, shouldOfferPush, wasPushAsked } from './pushOffer';
 import { pushOfferStrings } from './pushOfferStrings';
 
-const PROMPT_ID = 'push-offer';
 /** Con una pestaña a la vista: si en ese rato se abre la recompensa diaria, espera a la vuelta. */
 const DELAY_MS = 1200;
 
 /**
  * Ofrece los avisos al volver a una pestaña después de la primera lección, repaso o partida (cuándo:
- * pushOffer.ts). Sólo «Sí» abre el permiso del sistema. Si ya está decidido, no aparece.
+ * features/push/ask.ts). Sólo «Sí» abre el permiso del sistema. Si ya está decidido, no aparece.
  */
 export function PushOfferPrompt({ enabled }: { enabled: boolean }) {
-  const qc = useQueryClient();
+  const userId = useAuth().session?.user.id;
   const [visible, setVisible] = useState(false);
+  const [test, setTest] = useState(false);
   const onTabs = useSegments()[0] === '(tabs)';
   const ready = enabled && remindersSupported && onTabs;
 
@@ -35,45 +33,31 @@ export function PushOfferPrompt({ enabled }: { enabled: boolean }) {
     let cancelled = false;
     const id = setTimeout(() => {
       void (async () => {
-        try {
-          const [asked, history, practiceTimes, permission] = await Promise.all([
-            wasPushAsked(),
-            loadOfferHistory(),
-            loadPracticeTimes(),
-            Notifications.getPermissionsAsync(),
-          ]);
-          const now = Date.now();
-          if (cancelled || permission.granted || !permission.canAskAgain) return;
-          if (!shouldOfferPush({ asked, history, practiceTimes, now })) return;
-          if (!claimPrompt(PROMPT_ID)) return;
-          setVisible(true);
-          track('push_prompt_shown', { times: history.times + 1, source: 'prompt' });
-          // Se anota al mostrarla: aunque cierre la app, cuenta como ofrecida.
-          await saveOfferHistory({ times: history.times + 1, lastAt: now });
-        } catch {
-          // Nunca rompe la app.
-        }
+        const practiceTimes = await loadPracticeTimes();
+        const ask = await openPushAsk('prompt', userId, () => cancelled, practiceTimes);
+        if (!ask) return;
+        if (cancelled) return releasePushAsk();
+        setTest(ask.test);
+        setVisible(true);
       })();
     }, DELAY_MS);
     return () => {
       cancelled = true;
       clearTimeout(id);
     };
-  }, [ready]);
+  }, [ready, userId]);
 
-  useEffect(() => () => releasePrompt(PROMPT_ID), []);
+  useEffect(() => (visible ? releasePushAsk : undefined), [visible]);
 
-  const close = () => {
-    setVisible(false);
-    releasePrompt(PROMPT_ID);
-  };
+  const close = () => setVisible(false);
 
   return (
     <PushOfferView
       visible={visible}
+      test={test}
       onAccept={() => {
         close();
-        void acceptPushOffer(qc, 'prompt');
+        void acceptPushOffer('prompt');
       }}
       onLater={() => {
         track('push_prompt_dismissed', { source: 'prompt' });
@@ -86,10 +70,13 @@ export function PushOfferPrompt({ enabled }: { enabled: boolean }) {
 /** La vista (separada para probarla sin depender de cuándo aparece). */
 export function PushOfferView({
   visible,
+  test = false,
   onAccept,
   onLater,
 }: {
   visible: boolean;
+  /** Prueba «permiso-al-registro»: sin nombrar el máximo por día. */
+  test?: boolean;
   onAccept: () => void;
   onLater: () => void;
 }) {
@@ -106,7 +93,7 @@ export function PushOfferView({
             {t.title}
           </Text>
           <Text color="text" align="center">
-            {t.body}
+            {test ? t.bodyTest : t.body}
           </Text>
           <View style={styles.actions}>
             <Button label={t.accept} size="lg" onPress={onAccept} />

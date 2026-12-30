@@ -42,6 +42,22 @@ export const FUNCTION_BUNDLES = [
     entry: 'shared/admobSsv.ts',
     out: 'supabase/functions/admob-ssv/ssv.generated.js',
   },
+  {
+    entry: 'shared/pushSend.ts',
+    out: 'supabase/functions/notify-battle-invite/push.generated.js',
+  },
+  {
+    entry: 'shared/pushSend.ts',
+    out: 'supabase/functions/notify-party-invite/push.generated.js',
+  },
+  {
+    entry: 'shared/pushSend.ts',
+    out: 'supabase/functions/plus-store/push.generated.js',
+  },
+  {
+    entry: 'shared/pushWorker.ts',
+    out: 'supabase/functions/push-worker/worker.generated.js',
+  },
 ] as const;
 
 const BANNER =
