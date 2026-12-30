@@ -10889,6 +10889,11 @@ function wrongText(i) {
   return { text: given };
 }
 var ofTopic = (ctx, key) => ctx.items.filter((i) => i.topic_key === key && i.state < 2 && i.failed_at).sort((a, b) => a.state - b.state || byRecent(a, b));
+var likeTitle = (items, pair) => {
+  if (!pair) return [...items];
+  const same5 = ({ topic }) => isPattern(topic) && topic.pair?.[0] === pair[0] && topic.pair[1] === pair[1] ? 0 : 1;
+  return [...items].sort((a, b) => same5(a) - same5(b));
+};
 var pending = (ctx) => {
   const list = ctx.items.filter((i) => i.state === 0 && i.failed_at).sort(byRecent);
   return [
@@ -10907,7 +10912,10 @@ function focusOf(ctx) {
     }
     return null;
   };
-  const topic = day.topic_key ? ofTopic(ctx, day.topic_key).slice(0, day.kind === "check" ? 3 : 4) : [];
+  const topic = day.topic_key ? likeTitle(
+    ofTopic(ctx, day.topic_key).slice(0, day.kind === "check" ? 3 : 4),
+    day.topic?.pair ?? null
+  ) : [];
   return first([escaped], "escaped") ?? (day.kind === "topic" ? first(topic, "today") : null) ?? first(ready, "ready") ?? first(topic, day.kind === "check" ? "ready" : "today") ?? // Sin tema: lo que falta entrenar, en el orden en que lo trae la sesión.
   (day.topic_key || day.kind === "before_after" ? null : first(pending(ctx), "today")) ?? // La encontraron las 6 preguntas y todavía no la practicó.
   (day.topic?.example?.said ? { text: day.topic.example.said, why: "today", on: null } : null);
@@ -10925,7 +10933,7 @@ function newsOf(ctx) {
   const left = ctx.plan.days.filter((d) => !d.done_on);
   const rest = left.find((d) => d.kind === "mistakes")?.day ?? null;
   const topics = topicsOfItems(fresh).flatMap((t) => {
-    const wrong = [...t.items].sort(byRecent).map(wrongText).find(Boolean) ?? null;
+    const wrong = likeTitle([...t.items].sort(byRecent), t.topic.pair).map(wrongText).find(Boolean) ?? null;
     if (!wrong) return [];
     const day = left.find((d) => d.topic_key === t.key)?.day ?? rest;
     return [{ title: topicCopy(t.key, t.topic, course).title, wrong, times: t.reason.times, day }];
@@ -10941,7 +10949,7 @@ function foundRows(ctx) {
   const rows = [1, 2, 4].flatMap((n) => {
     const d = ctx.plan?.days[n - 1];
     if (!d?.topic_key || !d.topic) return [];
-    const wrong = ofTopic(ctx, d.topic_key).map(wrongText).find(Boolean) ?? null;
+    const wrong = likeTitle(ofTopic(ctx, d.topic_key), d.topic.pair).map(wrongText).find(Boolean) ?? null;
     const times = topicsOfItems(ctx.items).find((t) => t.key === d.topic_key)?.reason.times ?? 1;
     return [{ title: topicCopy(d.topic_key, d.topic, course).title, wrong, times, day: n }];
   });

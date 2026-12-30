@@ -746,10 +746,7 @@ export const NEWS_EVERY = 10;
 
 /** Todavía la conoce poco: la primera semana, sin ninguna sesión todavía, con 0, 1 o 2 errores. */
 export const knowsLittle = ({ plan, counts }: PlanContext): boolean =>
-  plan?.week === 1 &&
-  !plan.started &&
-  !plan.days[0]?.done_on &&
-  counts.to_train < MIN_KNOWN_ERRORS;
+  plan?.week === 1 && !plan.started && !plan.days[0]?.done_on && counts.to_train < MIN_KNOWN_ERRORS;
 
 /** Lo que puso mal, para mostrarlo tachado. `word`: la palabra que preguntaban, si no era una frase. */
 export interface WrongText {
@@ -778,6 +775,14 @@ const ofTopic = (ctx: PlanMaterials, key: string) =>
   ctx.items
     .filter((i) => i.topic_key === key && i.state < 2 && i.failed_at)
     .sort((a, b) => a.state - b.state || byRecent(a, b));
+
+/** Primero las que muestran lo que dice el título: con «Confundes «is» con «am»», una de «is» y «am». */
+const likeTitle = (items: readonly PlanItem[], pair: PatternTopic['pair']): PlanItem[] => {
+  if (!pair) return [...items];
+  const same = ({ topic }: PlanItem) =>
+    isPattern(topic) && topic.pair?.[0] === pair[0] && topic.pair[1] === pair[1] ? 0 : 1;
+  return [...items].sort((a, b) => same(a) - same(b));
+};
 
 /** Lo que falta entrenar, como lo suma la sesión: primero lo de Ranked y después el resto. */
 const pending = (ctx: PlanMaterials) => {
@@ -808,7 +813,10 @@ export function focusOf(ctx: PlanMaterials): CoachFocus | null {
     return null;
   };
   const topic = day.topic_key
-    ? ofTopic(ctx, day.topic_key).slice(0, day.kind === 'check' ? 3 : 4)
+    ? likeTitle(
+        ofTopic(ctx, day.topic_key).slice(0, day.kind === 'check' ? 3 : 4),
+        day.topic?.pair ?? null,
+      )
     : [];
   return (
     first([escaped], 'escaped') ??
@@ -858,7 +866,10 @@ export function newsOf(ctx: PlanMaterials): { errors: number; rows: FoundRow[] }
   const left = ctx.plan.days.filter((d) => !d.done_on);
   const rest = left.find((d) => d.kind === 'mistakes')?.day ?? null;
   const topics = topicsOfItems(fresh).flatMap((t): FoundRow[] => {
-    const wrong = [...t.items].sort(byRecent).map(wrongText).find(Boolean) ?? null;
+    const wrong =
+      likeTitle([...t.items].sort(byRecent), t.topic.pair)
+        .map(wrongText)
+        .find(Boolean) ?? null;
     if (!wrong) return [];
     const day = left.find((d) => d.topic_key === t.key)?.day ?? rest;
     return [{ title: topicCopy(t.key, t.topic, course).title, wrong, times: t.reason.times, day }];
@@ -877,7 +888,8 @@ export function foundRows(ctx: PlanMaterials): FoundRow[] {
   const rows = [1, 2, 4].flatMap((n): FoundRow[] => {
     const d = ctx.plan?.days[n - 1];
     if (!d?.topic_key || !d.topic) return [];
-    const wrong = ofTopic(ctx, d.topic_key).map(wrongText).find(Boolean) ?? null;
+    const wrong =
+      likeTitle(ofTopic(ctx, d.topic_key), d.topic.pair).map(wrongText).find(Boolean) ?? null;
     const times = topicsOfItems(ctx.items).find((t) => t.key === d.topic_key)?.reason.times ?? 1;
     return [{ title: topicCopy(d.topic_key, d.topic, course).title, wrong, times, day: n }];
   });

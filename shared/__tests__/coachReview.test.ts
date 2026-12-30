@@ -100,6 +100,26 @@ describe('la frase suya de la tarjeta de hoy', () => {
     expect(focus([learned])).toEqual({ text: 'I have a car red', why: 'ready', on: null });
   });
 
+  it('con un título que nombra las dos palabras, elige una frase que las muestre', () => {
+    const of = (key: string, given: string, pair: [string, string]) =>
+      item(key, {
+        given,
+        topic_key: 'en.be_agreement',
+        topic: { pattern: 'en.be_agreement', pair, example: null },
+      });
+    const topic = {
+      pattern: 'en.be_agreement',
+      pair: ['am', 'are'] as [string, string],
+      example: null,
+    };
+    const d = day({ topic_key: 'en.be_agreement', topic });
+    const items = [
+      of('I am happy', 'I is happy', ['is', 'am']),
+      of('You are tired', 'You am tired', ['am', 'are']),
+    ];
+    expect(focus(items, d)?.text).toBe('You am tired');
+  });
+
   it('sin saber qué puso, o si puso la correcta, no inventa una frase', () => {
     expect(focus([failed('He is a doctor', '2026-12-28')])).toBeNull();
     expect(wrongText(item('He is a doctor', { given: 'he is a doctor' }))).toBeNull();
