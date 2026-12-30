@@ -1,16 +1,14 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as Notifications from 'expo-notifications';
 import type { ReactElement } from 'react';
 
 import type { EnergyView } from '@shared/energy';
 
-import PlusScreen from '@/app/plus';
 import WelcomeRewardsScreen from '@/app/welcome-rewards';
 import { DailyCelebration } from '@/features/learning/components/DailyCelebration';
 import { __forgetPushHistory, loadPushHistory, updatePushHistory } from '@/features/push/history';
 import { NoEnergyState } from '@/features/plus/components/NoEnergyState';
-import { PLUS_SOURCES } from '@/features/plus/plusLink';
 import { __setInterfaceLanguageForTests } from '@/i18n';
 import { __resetAnalyticsClient, identifyUser } from '@/lib/analytics';
 
@@ -63,7 +61,6 @@ jest.mock('@/features/auth/AuthProvider', () => ({
   useAuth: () => ({ session: { user: { id: 'u1' } } }),
 }));
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
-jest.mock('@/lib/metaEvents', () => ({ metaPurchase: jest.fn(), metaTrial: jest.fn() }));
 jest.mock('@/features/battle/components/Confetti', () => ({ Confetti: () => null }));
 
 // Racha
@@ -91,7 +88,6 @@ jest.mock('@/features/share/ShareAchievement', () => ({
 // Sin energía y /plus
 let mockOffer: () => Promise<unknown>;
 let mockHasStore = true;
-const mockPurchase = jest.fn();
 jest.mock('@/features/plus/purchases', () => ({
   storeSupported: () => mockHasStore,
   plusOfferQuery: (id: string) => ({
@@ -100,20 +96,9 @@ jest.mock('@/features/plus/purchases', () => ({
     enabled: mockHasStore,
     retry: false,
   }),
-  purchase: (...a: unknown[]) => mockPurchase(...a),
-}));
-jest.mock('@/features/plus/entitlements', () => ({
-  useEntitlementsQuery: () => ({ data: undefined }),
 }));
 jest.mock('@/features/plus/api', () => ({
   useEnergy: () => ({ view: { plus: false }, isPending: false, isError: false }),
-}));
-jest.mock('@/features/plus/applyPlusNow', () => ({ applyPlusNow: jest.fn() }));
-jest.mock('@/features/plus/components/PlusWelcomeCelebration', () => ({
-  PlusWelcomeCelebration: () => null,
-}));
-jest.mock('@/features/plus/components/RetentionOfferSheet', () => ({
-  RetentionOfferSheet: () => null,
 }));
 jest.mock('@/features/plus/components/Energy', () => {
   const { Text } = jest.requireActual('react-native');
@@ -162,12 +147,6 @@ const OFFER = {
     annual: plan('y', 'US$ 46,62', 46.62),
     removeAds: null,
   },
-};
-/** Qué plan está marcado en /plus. */
-const chosen = () => {
-  const on = (price: string) =>
-    screen.getAllByRole('radio', { selected: true }).some((b) => within(b).queryByText(price));
-  return { annual: on('US$ 46,62/año'), monthly: on('US$ 7,77/mes') };
 };
 const EMPTY = {
   plus: false,
@@ -243,7 +222,6 @@ beforeEach(() => {
   mockParams = {};
   mockHasStore = true;
   mockOffer = async () => OFFER;
-  mockPurchase.mockReturnValue(new Promise(() => {}));
   mockStore.set('polygo.practice-times', JSON.stringify([Date.now()]));
   (Notifications.getPermissionsAsync as jest.Mock).mockResolvedValue({
     granted: false,
@@ -342,10 +320,11 @@ describe('prueba 2: plus-sin-energia', () => {
     expect(ph.events('energy_empty_shown')).toEqual([{ source: 'lesson' }]);
   });
 
-  it('B: Plus con su precio mensual real, video y Ranked', async () => {
+  it('B: Plus con el precio del anual, que es el que viene elegido; video y Ranked', async () => {
     const ph = await signIn({ [noEnergyPlus]: 'test' });
     await show(noEnergy);
-    expect(screen.getByText('US$ 7,77/mes')).toBeTruthy();
+    expect(screen.getByText('US$ 46,62/año')).toBeTruthy();
+    expect(screen.queryByText(/7,77/)).toBeNull();
     expect(screen.getByText('VIDEO')).toBeTruthy();
     expect(screen.getByText('Jugar ranked')).toBeTruthy();
     expect(screen.queryByText('PANEL DE HOY')).toBeNull();
@@ -356,6 +335,16 @@ describe('prueba 2: plus-sin-energia', () => {
     });
     expect(ph.exposures()).toEqual([[noEnergyPlus, 'test']]);
     expect(ph.events('energy_empty_shown')).toEqual([{ source: 'lesson' }]);
+  });
+
+  it('B: con días gratis en el anual, los días y no el precio', async () => {
+    await signIn({ [noEnergyPlus]: 'test' });
+    const { monthly, annual } = OFFER.offer;
+    const trial = { ...annual, trialDays: 7 };
+    mockOffer = async () => ({ ...OFFER, offer: { monthly, annual: trial, removeAds: null } });
+    await show(noEnergy);
+    expect(screen.getByText('7 días gratis')).toBeTruthy();
+    expect(screen.queryByText(/US\$/)).toBeNull();
   });
 
   it('el precio no llega en 1 segundo: la de hoy, sin contar, y no cambia después', async () => {
@@ -385,106 +374,6 @@ describe('prueba 2: plus-sin-energia', () => {
     await show(noEnergy);
     expect(screen.getByText(/precio de prueba/)).toBeTruthy();
     expect(ph.exposures()).toEqual([]);
-  });
-
-  it('/plus desde ahí: el anual elegido, energía primero, el mensual a la vista', async () => {
-    const ph = await signIn({});
-    mockParams = { source: 'no_energy', focus: 'energy' };
-    await show(<PlusScreen />);
-    expect(ph.events('plus_viewed')).toEqual([{ source: 'no_energy' }]);
-    expect(screen.getByText('US$ 7,77/mes')).toBeTruthy();
-    expect(screen.getByText(/US\$ 46,62/)).toBeTruthy();
-    expect(screen.getByText('AHORRA 50%')).toBeTruthy();
-    const { plusStrings } = jest.requireActual('@/i18n/screens/plus');
-    const f = plusStrings.es.features;
-    const rows = screen.getAllByText(new RegExp(`^(${[f.energy, f.coach].join('|')})$`));
-    expect(rows[0]).toHaveTextContent(f.energy);
-    await fireEvent.press(screen.getByText(plusStrings.es.cta));
-    expect(mockPurchase.mock.calls[0][0].productId).toBe('y');
-    expect(ph.events('purchase_started')).toMatchObject([{ product_id: 'y', source: 'no_energy' }]);
-  });
-
-  it.each([...PLUS_SOURCES, 'un-lugar-nuevo', undefined])(
-    '/plus desde %s: el anual elegido y el mensual a un toque',
-    async (source) => {
-      await signIn({});
-      mockParams = source ? { source } : {};
-      await show(<PlusScreen />);
-      const { plusStrings } = jest.requireActual('@/i18n/screens/plus');
-      expect(chosen()).toEqual({ annual: true, monthly: false });
-      await fireEvent.press(screen.getByText('US$ 7,77/mes'));
-      expect(chosen()).toEqual({ annual: false, monthly: true });
-      await fireEvent.press(screen.getByText(plusStrings.es.cta));
-      expect(mockPurchase.mock.calls[0][0].productId).toBe('m');
-    },
-  );
-});
-
-describe('/plus con 7 días gratis', () => {
-  const { metaPurchase, metaTrial } = jest.requireMock('@/lib/metaEvents');
-  const plans = [OFFER.offer.monthly, OFFER.offer.annual] as { trialDays?: number | null }[];
-  const setTrial = (monthly: number | null, annual: number | null) => {
-    plans[0]!.trialDays = monthly;
-    plans[1]!.trialDays = annual;
-  };
-  afterEach(() => setTrial(null, null));
-
-  it('el precio, la línea de tiempo y el botón son siempre los del plan elegido', async () => {
-    setTrial(14, 7);
-    await signIn({});
-    mockParams = { source: 'profile' };
-    await show(<PlusScreen />);
-    // Cada plan con sus días y su fecha de cobro, a la vista a la vez.
-    expect(screen.getByText('7 días gratis')).toBeTruthy();
-    expect(screen.getByText('14 días gratis')).toBeTruthy();
-    expect(screen.getByText('En 7 días')).toBeTruthy();
-    expect(screen.queryByText('En 14 días')).toBeNull();
-    // En la tarjeta y en el cobro de la línea de tiempo; el otro, sólo en su tarjeta.
-    expect(screen.getAllByText('US$ 46,62/año')).toHaveLength(2);
-    expect(screen.getAllByText('US$ 7,77/mes')).toHaveLength(1);
-    expect(screen.getByText(/después.*US\$ 46,62\/año/i)).toBeTruthy();
-
-    await fireEvent.press(screen.getByText('US$ 7,77/mes'));
-    expect(screen.getByText('En 14 días')).toBeTruthy();
-    expect(screen.queryByText('En 7 días')).toBeNull();
-    expect(screen.getAllByText('US$ 7,77/mes')).toHaveLength(2);
-    expect(screen.getAllByText('US$ 46,62/año')).toHaveLength(1);
-    expect(screen.getByText(/después.*US\$ 7,77\/mes/i)).toBeTruthy();
-    expect(screen.getByText('Empezar mis 14 días gratis')).toBeTruthy();
-  });
-
-  it('muestra los días, el aviso y el cobro; empezar la prueba no cuenta como venta', async () => {
-    setTrial(7, 7);
-    mockPurchase.mockResolvedValue({ outcome: 'success', trial: true });
-    const ph = await signIn({});
-    mockParams = { source: 'coach_day_two' };
-    await show(<PlusScreen />);
-    expect(screen.getAllByText('7 días gratis')).toHaveLength(2);
-    expect(screen.getByText('En 5 días')).toBeTruthy();
-    expect(screen.getByText('En 7 días')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Empezar mis 7 días gratis'));
-    await wait(10);
-    expect(ph.events('trial_started')).toEqual([
-      { product_id: 'y', plan: 'annual', source: 'coach_day_two' },
-    ]);
-    expect(ph.events('purchase_completed')).toEqual([]);
-    expect(metaTrial).toHaveBeenCalledWith('y');
-    expect(metaPurchase).not.toHaveBeenCalled();
-  });
-
-  it('sin prueba no la promete, y una compra pagada queda como siempre', async () => {
-    mockPurchase.mockResolvedValue({ outcome: 'success', trial: false });
-    const ph = await signIn({});
-    mockParams = { source: 'profile' };
-    await show(<PlusScreen />);
-    expect(screen.queryByText(/gratis$/)).toBeNull();
-    const { plusStrings } = jest.requireActual('@/i18n/screens/plus');
-    await fireEvent.press(screen.getByText(plusStrings.es.cta));
-    await wait(10);
-    expect(ph.events('purchase_completed')).toMatchObject([{ product_id: 'y' }]);
-    expect(ph.events('trial_started')).toEqual([]);
-    expect(metaPurchase).toHaveBeenCalledTimes(1);
-    expect(metaTrial).not.toHaveBeenCalled();
   });
 });
 

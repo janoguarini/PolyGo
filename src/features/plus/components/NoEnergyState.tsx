@@ -11,6 +11,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { EXPERIMENTS, useExperiment, useForced } from '@/features/experiments';
 import { useStrings } from '@/i18n';
 import { plusStrings } from '@/i18n/screens/plus';
+import { plusTrialStrings } from '@/i18n/screens/plusTrial';
 import { track } from '@/lib/analytics';
 
 import { plusHref } from '../plusLink';
@@ -23,13 +24,13 @@ import { GoldButton } from './GoldButton';
 /** Lo que se espera el precio de la tienda; después, la pantalla de siempre. */
 const PRICE_WAIT_MS = 1000;
 /** Sólo al forzar B en development o preview, donde Google Play puede no dar precios. */
-const SAMPLE_PRICE = 'US$ 4,99';
+const SAMPLE_PRICE = 'US$ 29,99';
 
 /**
  * En lugar del reproductor (lección o Práctica libre) cuando no queda energía. No es un muro:
  * propone lo que sigue siendo gratis (Ranked) y deja la recarga y Plus como opciones, sin insistir.
  *
- * Prueba «plus-sin-energia», grupo B: Plus (con su precio mensual), el video y Ranked fijos abajo.
+ * Prueba «plus-sin-energia», grupo B: Plus (con los días gratis o el precio del anual), el video y Ranked fijos abajo.
  */
 export function NoEnergyState({
   view,
@@ -41,10 +42,20 @@ export function NoEnergyState({
   useTheme();
   const t = useStrings(energyStrings);
   const tp = useStrings(plusStrings);
+  const tt = useStrings(plusTrialStrings);
   const userId = useAuth().session?.user.id ?? 'anonymous';
   const offer = useQuery(plusOfferQuery(userId));
   const price =
     offer.data?.status === 'available' ? (offer.data.offer.monthly?.priceString ?? null) : null;
+  // Lo que ofrece /plus, que abre con el anual elegido: sus días gratis o su precio.
+  const annual = offer.data?.status === 'available' ? offer.data.offer.annual : null;
+  const offered = annual?.trialDays
+    ? tt.freeDays(annual.trialDays)
+    : annual
+      ? tp.perYear(annual.priceString)
+      : price !== null
+        ? tp.perMonth(price)
+        : `${tp.perYear(SAMPLE_PRICE)} · precio de prueba`;
   const forcedAll = useForced();
   const waiting = forcedAll === null || (storeSupported() && offer.isPending);
   const isForced = Boolean(forcedAll?.[EXPERIMENTS.noEnergyPlus]);
@@ -93,11 +104,7 @@ export function NoEnergyState({
           <View style={styles.actions}>
             <GoldButton
               label={t.plusNow}
-              sublabel={
-                price !== null
-                  ? tp.perMonth(price)
-                  : `${tp.perMonth(SAMPLE_PRICE)} · precio de prueba`
-              }
+              sublabel={offered}
               onPress={() => router.push(plusHref('no_energy', 'energy'))}
             />
             <AdEnergyButton view={view} />
