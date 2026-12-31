@@ -31,6 +31,7 @@ import { ReleaseDevPanel } from '@/features/devPanel/ReleaseDevPanel';
 import { forceAllowed } from '@/features/experiments/force';
 import { useEnablePush, usePushPermission } from '@/features/friends/components/PushPromptCard';
 import { useReplayTour } from '@/features/onboarding/tour';
+import { plusHref } from '@/features/plus/plusLink';
 import { useSetSoundEffects, useSoundEffectsPref } from '@/features/preferences/soundEffects';
 import { useMyProfile, useUpdateSettings } from '@/features/profile/hooks';
 import { ReminderSettings } from '@/features/reminders/ReminderSettings';
@@ -226,6 +227,13 @@ export default function SettingsScreen() {
           />
           <Divider />
           <LinkRow emoji="✏️" label={t.editProfile} onPress={() => router.push('/edit-profile')} />
+          <Divider />
+          {/* Para todos: con Plus activo, acá se administra la suscripción (el perfil ya no la muestra). */}
+          <LinkRow
+            emoji="👑"
+            label="PolyGo Plus"
+            onPress={() => router.push(plusHref('settings'))}
+          />
           {/* Para revisar cómo quedó: por cuenta y no por nombre, que se puede cambiar. */}
           {isAdmin ? (
             <>

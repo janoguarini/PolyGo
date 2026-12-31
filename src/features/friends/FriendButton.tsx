@@ -1,5 +1,5 @@
 import { Check, UserPlus } from 'lucide-react-native';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, Text, colors, spacing, useTheme } from '@/design-system';
@@ -15,15 +15,20 @@ import {
 } from './api';
 import { friendsStrings } from './strings';
 
-/** Agregar / aceptar / sacar de amigos, en el perfil de otro jugador. */
+/**
+ * Agregar / aceptar / sacar de amigos, en el perfil de otro jugador. Si ya son amigos, `beside` va en la
+ * misma fila, a la izquierda (desafiar); mientras se confirma sacarlo, deja el lugar a la pregunta.
+ */
 export function FriendButton({
   userId,
   username,
   state,
+  beside,
 }: {
   userId: string;
   username: string;
   state: FriendshipState;
+  beside?: ReactNode;
 }) {
   useTheme();
   const t = useStrings(friendsStrings);
@@ -49,13 +54,16 @@ export function FriendButton({
         <Button label={t.cancel} variant="ghost" onPress={() => setConfirmRemove(false)} />
       </>
     ) : (
-      <Button
-        label={t.areFriends}
-        variant="secondary"
-        icon={<Check color={colors.success} size={20} />}
-        accessibilityHint={t.areFriendsHint}
-        onPress={() => setConfirmRemove(true)}
-      />
+      <View style={beside ? styles.row : undefined}>
+        {beside ? <View style={styles.flex}>{beside}</View> : null}
+        <Button
+          label={beside ? t.friendsShort : t.areFriends}
+          variant="secondary"
+          icon={<Check color={colors.success} size={20} />}
+          accessibilityHint={t.areFriendsHint}
+          onPress={() => setConfirmRemove(true)}
+        />
+      </View>
     );
   } else if (state === 'outgoing') {
     content = (

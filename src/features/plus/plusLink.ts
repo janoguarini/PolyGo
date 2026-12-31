@@ -23,6 +23,7 @@ export const PLUS_SOURCES = [
   'review',
   'cosmetics',
   'profile',
+  'settings',
   'widgets',
 ] as const;
 export type PlusSource = (typeof PLUS_SOURCES)[number];

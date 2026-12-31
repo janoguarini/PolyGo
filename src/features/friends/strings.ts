@@ -241,6 +241,7 @@ export const friendsStrings = defineStrings({
     // push.ts (canal de Android)
     channelName: 'Desafíos de amigos',
     channelDescription: 'Cuando un amigo te invita a un amistoso.',
+    friendsShort: 'Amigos',
   },
   en: {
     removeConfirm: (username: string) =>
@@ -333,6 +334,7 @@ export const friendsStrings = defineStrings({
     requestSent: (username: string) => `You sent a friend request to @${username}.`,
     channelName: 'Friend challenges',
     channelDescription: 'When a friend invites you to a friendly match.',
+    friendsShort: 'Friends',
   },
   'pt-BR': {
     removeConfirm: (username: string) => `Remover @${username} dos seus amigos? Não vamos avisar.`,
@@ -424,6 +426,7 @@ export const friendsStrings = defineStrings({
     requestSent: (username: string) => `Você enviou uma solicitação para @${username}.`,
     channelName: 'Desafios de amigos',
     channelDescription: 'Quando um amigo convida você para um amistoso.',
+    friendsShort: 'Amigos',
   },
   it: {
     removeConfirm: (username: string) =>
@@ -516,6 +519,7 @@ export const friendsStrings = defineStrings({
     requestSent: (username: string) => `Hai inviato una richiesta di amicizia a @${username}.`,
     channelName: 'Sfide degli amici',
     channelDescription: 'Quando un amico ti invita a un’amichevole.',
+    friendsShort: 'Amici',
   },
   fr: {
     removeConfirm: (username: string) =>
@@ -608,6 +612,7 @@ export const friendsStrings = defineStrings({
     requestSent: (username: string) => `Tu as envoyé une demande d’ami à @${username}.`,
     channelName: 'Défis entre amis',
     channelDescription: 'Quand un ami t’invite à un match amical.',
+    friendsShort: 'Amis',
   },
 });
 

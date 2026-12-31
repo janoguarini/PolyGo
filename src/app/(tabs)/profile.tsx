@@ -1,7 +1,7 @@
 import { useRef } from 'react';
-import { StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import { StyleSheet, type ScrollViewInstance } from 'react-native';
 
-import { ErrorState, LoadingState, Screen, Text, spacing, useTheme } from '@/design-system';
+import { ErrorState, LoadingState, Screen, spacing, useTheme } from '@/design-system';
 import { LearningStats } from '@/features/learning/components/LearningStats';
 import { useLearningSummary } from '@/features/learning/hooks';
 import { usePrefetchLanguagePaths } from '@/features/profile/components/LanguagesRow';
@@ -15,25 +15,22 @@ import {
   ProfileTopBar,
   StatsRow,
 } from '@/features/profile/components/ProfileSections';
-import { PeriodStats } from '@/features/profile/components/ProfileStats';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useXp } from '@/features/xp/api';
 import { xpPreview } from '@/features/xp/previewGate';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
-import { useStrings } from '@/i18n';
-import { profileScreenStrings } from '@/i18n/screens/profile';
 import { useTabPressScroll } from '@/lib/useTabPressScroll';
 
 /**
  * Perfil propio (Perfil 2.0), en orden de prioridad: encabezado en una fila (marca, racha, Polys y
  * Ajustes); tarjeta del jugador (MyPlayerCard: avatar, marco y fondo equipados y, debajo del dibujo,
- * el nivel global con la barra de XP y lo que falta); liga y ELO con lo que falta para el
- * próximo escalón; estadísticas de ranked; idiomas; logros; Plus. Debajo, el detalle de aprendizaje y el historial competitivo.
+ * el nivel global con la barra de XP y lo que falta); rango del idioma que estudia, con su bandera;
+ * franja de ranked; idiomas; estrellas; logros; Plus (sólo quien no lo tiene) y competitivo.
+ * El rango y la franja son de un idioma; las estrellas y los logros suman todos, y lo dicen.
  * Todo con datos del servidor: el XP lo otorga la base (sync_xp) y es independiente del ELO.
  */
 export default function ProfileScreen() {
   useTheme();
-  const t = useStrings(profileScreenStrings);
   const { data, isPending, isError, refetch, isRefetching } = useMyProfile();
   const xp = useXp();
   const scrollRef = useRef<ScrollViewInstance>(null);
@@ -62,37 +59,20 @@ export default function ProfileScreen() {
       <ProfileTopBar />
       {xpPreview ? <xpPreview.XpPreviewPanel /> : null}
       <MyPlayerCard profile={profile} rating={rating} />
-      {rating ? <RankSummaryCard rating={rating} interactive /> : null}
+      {rating ? (
+        <RankSummaryCard rating={rating} language={rating.language_code} interactive />
+      ) : null}
       <StatsRow rating={rating} streak={streak ?? 0} />
       <LanguagesCard current={profile.target_language} startLevel={startLevel} />
+      <LearningStats />
       <AchievementsCard />
       <PlusCard />
-
-      <PeriodStats />
-
-      <SectionHeader title={t.learning} />
-      <LearningStats />
-
-      {rating ? (
-        <>
-          <SectionHeader title={t.competitiveHistory} />
-          <CompetitiveHistory />
-        </>
-      ) : null}
+      {rating ? <CompetitiveHistory /> : null}
     </Screen>
-  );
-}
-
-function SectionHeader({ title }: { title: string }) {
-  return (
-    <View style={styles.section}>
-      <Text variant="heading">{title}</Text>
-    </View>
   );
 }
 
 const styles = StyleSheet.create({
   // Un poco menos de aire entre secciones que el resto de la app: más información sin desplazarse.
   content: { paddingTop: spacing.xs, gap: spacing.md },
-  section: { marginTop: spacing.sm },
 });

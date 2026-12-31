@@ -12,7 +12,7 @@ import { useEnergy } from '@/features/plus/api';
 import { PolysChip } from '@/features/polys/PolysChip';
 import { qaReadOnly } from '@/features/xp/previewGate';
 import { brandLogo } from '@/design-system/imageData.generated';
-import { useLocale, useStrings } from '@/i18n';
+import { useStrings } from '@/i18n';
 import { useLanguageName } from '@/i18n/languages';
 import type { PlayerRatingRow } from '@/lib/database.types';
 
@@ -286,19 +286,21 @@ export function AchievementsCard() {
   );
 }
 
-/** PolyGo Plus: beneficios reales (los de la pantalla de Plus) o tu suscripción activa. */
+/**
+ * PolyGo Plus, sólo para quien no lo tiene (mientras no se sabe, tampoco). Con Plus activo, la suscripción
+ * se administra desde Ajustes.
+ */
 export function PlusCard() {
   const styles = useStyles();
   const t = useStrings(sectionsStrings);
-  const locale = useLocale();
   const energy = useEnergy();
-  const plus = energy.view?.plus;
+  if (energy.view?.plus !== false) return null;
   return (
     <BrandCard
-      glow={!plus}
+      glow
       highlight
       onPress={() => router.push(plusHref('profile'))}
-      accessibilityLabel={plus ? t.plusActiveA11y : t.plusLearnA11y}
+      accessibilityLabel={t.plusLearnA11y}
       contentStyle={styles.plus}
     >
       <Crown color={colors.gold} fill={colors.gold} size={40} />
@@ -307,11 +309,7 @@ export function PlusCard() {
           PolyGo Plus
         </Text>
         <Text variant="caption" color="text">
-          {plus
-            ? energy.plusExpiresAt
-              ? t.plusUntil(new Date(energy.plusExpiresAt).toLocaleDateString(locale))
-              : t.plusActive
-            : t.plusPitch}
+          {t.plusPitch}
         </Text>
       </View>
       <ChevronRight color={colors.textStrong} size={24} />
@@ -322,10 +320,13 @@ export function PlusCard() {
 export function SectionTitle({
   icon,
   title,
+  note,
   action,
 }: {
   icon?: ReactNode;
   title: string;
+  /** Al lado del título, más chico («12 de 13»). */
+  note?: string;
   action?: { label: string; onPress: () => void };
 }) {
   const styles = useStyles();
@@ -334,6 +335,11 @@ export function SectionTitle({
       {icon}
       <Text variant="heading" color="textStrong" style={styles.flex}>
         {title}
+        {note ? (
+          <Text variant="bodyStrong" color="textMuted">
+            {`  ${note}`}
+          </Text>
+        ) : null}
       </Text>
       {action ? (
         <Pressable
@@ -433,7 +439,14 @@ const useStyles = themedStyles(() =>
     goalBottom: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     goalDetail: { flexShrink: 0, maxWidth: '55%', fontVariant: ['tabular-nums'] },
     section: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    sectionAction: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+    // 44 pt para tocar, sin agrandar la fila del título.
+    sectionAction: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 2,
+      minHeight: 44,
+      marginVertical: -10,
+    },
     langRow: {
       flexDirection: 'row',
       alignItems: 'center',

@@ -339,23 +339,6 @@ export async function fetchPublicProfile(userId: string): Promise<PublicProfile 
   return (data ?? null) as unknown as PublicProfile | null;
 }
 
-export interface CompetitiveStats {
-  games: number;
-  wins: number;
-  draws: number;
-  losses: number;
-  /** Suma de variaciones de ELO en partidas ranked del período. */
-  rating_delta: number;
-  best_win_streak: number;
-}
-
-/** Estadísticas propias de los últimos `days` días (null = desde siempre). */
-export async function fetchCompetitiveStats(days: number | null): Promise<CompetitiveStats> {
-  const { data, error } = await requireSupabase().rpc('get_competitive_stats', { p_days: days });
-  if (error) throw error;
-  return data as unknown as CompetitiveStats;
-}
-
 /** ELO propio en cada idioma donde haya jugado o tenga rating. */
 export async function fetchMyRatings(userId: string): Promise<Record<string, number>> {
   const { data, error } = await requireSupabase()

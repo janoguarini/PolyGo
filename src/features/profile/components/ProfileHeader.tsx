@@ -4,6 +4,7 @@ import { Info, Pencil } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
+import { languageConfig } from '@shared/languages';
 import { flagEmoji } from '@shared/profile';
 import { getRank, isPlaced } from '@shared/ranking';
 import { BADGES } from '@shared/referrals';
@@ -26,6 +27,7 @@ import { PROFILE_ART_HEIGHT, ProfileBackdrop } from '@/features/cosmetics/Profil
 import { PlusSubscriberBadge } from '@/features/plus/components/PlusSubscriberBadge';
 import { useRankLabels } from '@/features/ranked/rankNames';
 import { useStrings } from '@/i18n';
+import { useLanguageName } from '@/i18n/languages';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
 import type { ProfileRow } from '@/lib/database.types';
 
@@ -212,13 +214,17 @@ export function ProfileHeader({
 export function RankSummaryCard({
   rating,
   interactive,
+  language,
 }: {
   rating: HeaderRating;
   interactive: boolean;
+  /** Idioma de este rango: su bandera va al lado. Sin saberlo, no va (nunca se adivina). */
+  language?: string;
 }) {
   const styles = useStyles();
   const t = useStrings(headerStrings);
   const ranks = useRankLabels();
+  const languageName = useLanguageName();
   const placement = !isPlaced(rating);
   const rank = getRank(rating.rating);
   const tier = TIER_COLORS[rank.tier.id];
@@ -229,11 +235,11 @@ export function RankSummaryCard({
   return (
     <BrandCard
       onPress={interactive ? () => router.push('/leaderboard') : undefined}
-      accessibilityLabel={
+      accessibilityLabel={`${language ? `${languageName(language)}. ` : ''}${
         placement
           ? t.unplacedA11y
           : t.rankA11y(ranks.label(rank), rating.rating, next ? ranks.label(next) : null, toNext)
-      }
+      }`}
       contentStyle={styles.rankCard}
     >
       <RankEmblem
@@ -249,6 +255,7 @@ export function RankSummaryCard({
             numberOfLines={1}
             style={[styles.rankName, { color: placement ? colors.text : tier.light }]}
           >
+            {language ? `${languageConfig(language).flag} ` : ''}
             {placement ? t.unplaced : ranks.label(rank)}
           </Text>
           <View style={styles.eloRow}>

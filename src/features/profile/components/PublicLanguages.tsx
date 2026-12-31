@@ -59,14 +59,25 @@ export function PublicLanguagesCard({ userId }: { userId: string }) {
   const t = useStrings(sectionsStrings);
   const languageName = useLanguageName();
   const rankText = useLanguageRankText();
-  const { data } = usePublicLanguages(userId);
+  const { data, isPending } = usePublicLanguages(userId);
+  const title = (
+    <SectionTitle icon={<Globe2 color={colors.primarySoft} size={20} />} title={t.theirLanguages} />
+  );
+  // Todos estudian al menos uno: mientras carga se reserva esa fila y lo de abajo no se corre.
+  if (isPending)
+    return (
+      <BrandCard>
+        {title}
+        <View style={styles.slot} />
+      </BrandCard>
+    );
   if (!data || data.length === 0) return null;
   const hasRank = data.some((l) => l.rating !== undefined);
   const standing = (l: PublicLanguage) => ({ rating: l.rating ?? null, placed: l.placed ?? false });
   const rows = hasRank ? sortByStanding(data, standing) : data;
   return (
     <BrandCard>
-      <SectionTitle icon={<Globe2 color={colors.primarySoft} size={20} />} title={t.theirLanguages} />
+      {title}
       <View style={styles.list}>
         {rows.map((l) => {
           const language = languageConfig(l.language_code);
@@ -118,6 +129,7 @@ export function PublicLanguagesCard({ userId }: { userId: string }) {
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     list: { gap: spacing.xs },
+    slot: { height: 60 },
     row: {
       flexDirection: 'row',
       alignItems: 'center',

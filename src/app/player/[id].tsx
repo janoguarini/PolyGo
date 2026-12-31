@@ -1,17 +1,18 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Ban, Lock, Star, UserX } from 'lucide-react-native';
+import { Ban, Lock, Swords, UserX } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import {
+  Button,
   Card,
   EmptyState,
   ErrorState,
   LoadingState,
   Screen,
   ScreenHeader,
-  StatTile,
   Text,
   colors,
+  radii,
   spacing,
   useTheme,
 } from '@/design-system';
@@ -20,6 +21,7 @@ import { BlockUserButton } from '@/features/blocks/BlockUserButton';
 import { useBlockedIds, useUnblockUser } from '@/features/blocks/api';
 import { useFriends } from '@/features/friends/api';
 import { FriendButton } from '@/features/friends/FriendButton';
+import { Tile } from '@/features/profile/components/CompetitiveHistory';
 import { TrophyCase } from '@/features/profile/components/TrophyCase';
 import { ProfileHeader, RankSummaryCard } from '@/features/profile/components/ProfileHeader';
 import { StatsRow } from '@/features/profile/components/ProfileSections';
@@ -36,9 +38,9 @@ import { STARTING_XP } from '@/features/xp/startingXp';
 const JOINED_OPTIONS: Intl.DateTimeFormatOptions = { month: 'long', year: 'numeric' };
 
 /**
- * Perfil de otro jugador, con el mismo formato que el propio: encabezado con avatar, nombre y rango
- * sobre su fondo, y debajo secciones. La función del servidor decide qué mostrar según su
- * visibilidad.
+ * Perfil de otro jugador, con el mismo formato que el propio: tarjeta, qué puedo hacer (desafiarlo o
+ * agregarlo), rango, franja, logros, idiomas y sus números. La función del servidor decide qué mostrar
+ * según su visibilidad.
  */
 export default function PlayerScreen() {
   useTheme();
@@ -112,6 +114,37 @@ export default function PlayerScreen() {
         ? STARTING_XP
         : { ...p.xp, level_before: p.xp.level, initial: true, granted: [], granted_total: 0 };
 
+  const friend =
+    p.friendship && p.friendship !== 'self' ? (
+      <FriendButton
+        userId={p.id}
+        username={p.username}
+        state={p.friendship}
+        beside={
+          p.is_public && p.friendship === 'friends' ? (
+            <Button
+              label={t.challenge(p.username)}
+              icon={<Swords color={colors.onPrimary} size={20} />}
+              onPress={() =>
+                router.push({
+                  pathname: '/challenge-friend',
+                  params: { friend: p.id, friendName: p.username },
+                })
+              }
+            />
+          ) : undefined
+        }
+      />
+    ) : null;
+  const numbers: [number, string][] = [];
+  if (p.learning) {
+    numbers.push(
+      [p.learning.stars_earned ?? 0, t.stars],
+      [p.learning.lessons_completed, t.lessons],
+    );
+  }
+  if (stats) numbers.push([stats.peak_rating, t.peakElo], [stats.best_win_streak, t.winsInARow]);
+
   return (
     <Screen onRefresh={() => void player.refetch()} refreshing={player.isRefetching}>
       <ScreenHeader title={t.profile} onBack={back} />
@@ -125,7 +158,8 @@ export default function PlayerScreen() {
         subtitle={xp ? <PlayerTitle xp={xp} choice={p.title_choice} /> : null}
         footer={xp ? <PlayerXpPanel xp={xp} /> : null}
       />
-      {/* Igual que el perfil propio: rango, y debajo partidas, victorias y % de victorias. */}
+      {p.is_public ? friend : null}
+      {/* Sin bandera: get_public_profile no dice de qué idioma es este rango. */}
       {headerRating ? <RankSummaryCard rating={headerRating} interactive={false} /> : null}
       {/* Victorias, partidas, % y su racha actual (🔥), todo en la misma franja. */}
       {stats || currentStreak !== undefined ? (
@@ -134,67 +168,39 @@ export default function PlayerScreen() {
           streak={currentStreak}
         />
       ) : null}
-      {p.friendship && p.friendship !== 'self' ? (
-        <FriendButton userId={p.id} username={p.username} state={p.friendship} />
-      ) : null}
-      {p.is_public ? <PublicLanguagesCard userId={p.id} /> : null}
 
       {!p.is_public ? (
-        <Card style={styles.private}>
-          <Lock color={colors.textMuted} size={20} />
-          <Text color="textMuted" style={styles.flex}>
-            {t.private}
-          </Text>
-        </Card>
+        <>
+          {friend}
+          <Card style={styles.private}>
+            <Lock color={colors.textMuted} size={20} />
+            <Text color="textMuted" style={styles.flex}>
+              {t.private}
+            </Text>
+          </Card>
+        </>
       ) : (
         <>
-          {/* Lo primero de sus estadísticas: los logros, en su vitrina (tocarla abre todos). */}
           <TrophyCase
             families={families}
             onPress={() =>
               router.push({ pathname: '/player-achievements/[id]', params: { id: p.id } })
             }
           />
-
-          {stats ? (
-            <>
-              <SectionHeader title={`⚔️ ${t.competitive}`} />
-              <View style={styles.grid}>
-                <StatTile
-                  label={t.bestStreak}
-                  value={String(stats.best_win_streak)}
-                  hint={t.winsHint}
-                />
-                <StatTile label={t.peakElo} value={String(stats.peak_rating)} />
-              </View>
-            </>
-          ) : null}
-
-          {p.learning ? (
-            <>
-              <SectionHeader title={`📚 ${t.learning}`} />
-              <View style={styles.grid}>
-                <StatTile
-                  label={t.stars}
-                  value={String(p.learning.stars_earned ?? 0)}
-                  icon={<Star color={colors.gold} fill={colors.gold} size={18} />}
-                  hint={t.golden(p.learning.golden_lessons ?? 0)}
-                />
-                <StatTile label={t.lessons} value={String(p.learning.lessons_completed)} />
-                {typeof p.learning.concepts_mastered === 'number' ? (
-                  <StatTile
-                    label={t.mastered}
-                    value={String(p.learning.concepts_mastered)}
-                    hint={t.masteredHint}
-                  />
-                ) : null}
-                <StatTile
-                  label={t.recordStreak}
-                  value={t.days(p.learning.best_streak_days)}
-                  hint={t.studyDays}
-                />
-              </View>
-            </>
+          <PublicLanguagesCard userId={p.id} />
+          {numbers.length > 0 ? (
+            <Card style={styles.numbers}>
+              <Text variant="heading">{t.numbers}</Text>
+              {[numbers.slice(0, 2), numbers.slice(2)].map((row, i) =>
+                row.length > 0 ? (
+                  <View key={i} style={styles.tiles}>
+                    {row.map(([value, label]) => (
+                      <Tile key={label} value={value.toLocaleString(locale)} label={label} />
+                    ))}
+                  </View>
+                ) : null,
+              )}
+            </Card>
           ) : null}
         </>
       )}
@@ -202,10 +208,7 @@ export default function PlayerScreen() {
       {/* Al final de todo: desde cuándo juega, y denunciar foto / bloquear. */}
       <View style={styles.meta}>
         <Text variant="caption" align="center">
-          {t.since(
-            p.public_code,
-            new Intl.DateTimeFormat(locale, JOINED_OPTIONS).format(new Date(p.created_at)),
-          )}
+          {t.since(new Intl.DateTimeFormat(locale, JOINED_OPTIONS).format(new Date(p.created_at)))}
         </Text>
         {isOther ? (
           <View style={styles.actions}>
@@ -222,20 +225,11 @@ export default function PlayerScreen() {
   );
 }
 
-/** Título de sección, igual que en el perfil propio. */
-function SectionHeader({ title }: { title: string }) {
-  return (
-    <View style={styles.section}>
-      <Text variant="heading">{title}</Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   meta: { alignItems: 'center', gap: spacing.xs, marginTop: spacing.lg },
   actions: { flexDirection: 'row', justifyContent: 'center', gap: spacing.xl },
   private: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1, gap: spacing.xxs },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-  section: { marginTop: spacing.sm },
+  numbers: { gap: spacing.md, borderRadius: radii.xl },
+  tiles: { flexDirection: 'row', gap: spacing.sm },
 });

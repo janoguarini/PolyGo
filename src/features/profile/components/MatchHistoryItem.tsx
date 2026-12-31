@@ -19,8 +19,20 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
 
 const RESULT_COLOR = { win: 'success', loss: 'danger', draw: 'textMuted' } as const;
 
-/** Una partida terminada. El resultado se nombra con texto, no sólo con color. */
-export function MatchHistoryItem({ match }: { match: MatchHistoryEntry }) {
+/** Alto de la fila `compact` (44 pt para tocar): el perfil lo reserva mientras carga. */
+export const MATCH_ROW_HEIGHT = 44;
+
+/**
+ * Una partida terminada. El resultado se nombra con texto, no sólo con color. `compact` (perfil): sólo el
+ * rival, el resultado y el ELO, en una línea; todo lo demás está en el historial.
+ */
+export function MatchHistoryItem({
+  match,
+  compact = false,
+}: {
+  match: MatchHistoryEntry;
+  compact?: boolean;
+}) {
   useTheme();
   const t = useStrings(historyStrings);
   const dateFormat = new Intl.DateTimeFormat(useLocale(), DATE_OPTIONS);
@@ -43,6 +55,28 @@ export function MatchHistoryItem({ match }: { match: MatchHistoryEntry }) {
       match.opponentScore ?? 0,
       delta,
     ) + (match.isRanked ? '' : t.noEloA11y);
+
+  const color = RESULT_COLOR[match.result ?? 'draw'];
+  if (compact)
+    return (
+      <Pressable
+        disabled={!canOpen}
+        onPress={() =>
+          opponentId && router.push({ pathname: '/player/[id]', params: { id: opponentId } })
+        }
+        accessibilityRole={canOpen ? 'button' : undefined}
+        accessibilityLabel={label}
+        style={({ pressed }) => [styles.compact, pressed && styles.pressed]}
+      >
+        <View style={[styles.marker, { backgroundColor: colors[color] }]} />
+        <Text variant="bodyStrong" color="textStrong" numberOfLines={1} style={styles.name}>
+          {opponentName}
+        </Text>
+        <Text variant="bodyStrong" color={color}>
+          {delta ? `${resultLabel} ${delta}` : resultLabel}
+        </Text>
+      </Pressable>
+    );
 
   return (
     <Pressable
@@ -92,6 +126,14 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     minHeight: 52,
   },
+  compact: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    height: MATCH_ROW_HEIGHT,
+    paddingVertical: spacing.xs,
+  },
+  name: { flex: 1 },
   pressed: { opacity: 0.8 },
   marker: { width: 4, alignSelf: 'stretch', borderRadius: radii.sm },
   body: { flex: 1, gap: spacing.xxs },

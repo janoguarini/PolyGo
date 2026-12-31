@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { familyByMetric } from '@shared/achievements';
 
@@ -66,6 +66,13 @@ describe('MatchHistoryItem', () => {
     expect(screen.getByLabelText('Victoria contra Fede Martínez, 900 a 600, +24 ELO')).toBeTruthy();
   });
 
+  it('en el perfil, una línea: rival, resultado y ELO', async () => {
+    await render(<MatchHistoryItem match={match({})} compact />);
+    expect(screen.getByText('bob')).toBeTruthy();
+    expect(screen.getByText('Victoria +24')).toBeTruthy();
+    expect(screen.queryByText('900–600 · +24')).toBeNull();
+  });
+
   it('anonimiza al rival que borró su cuenta', async () => {
     await render(
       <MatchHistoryItem match={match({ result: 'loss', ratingDelta: -18, opponent: null })} />,
@@ -113,7 +120,7 @@ describe('FamilyRow', () => {
 });
 
 describe('RatingChart', () => {
-  it('resume la serie para lectores de pantalla y muestra el último valor', async () => {
+  it('resume la serie, no repite el ELO actual y, al tocarla, muestra cada partida', async () => {
     await render(
       <RatingChart
         series={[
@@ -123,9 +130,12 @@ describe('RatingChart', () => {
         ]}
       />,
     );
-    expect(screen.getByText('1010')).toBeTruthy();
-    expect(
-      screen.getByLabelText('Evolución del ELO en 2 partidas: de 1000 a 1010, +10.'),
-    ).toBeTruthy();
+    const chart = screen.getByLabelText('Evolución del ELO en 2 partidas: de 1000 a 1010, +10.');
+    expect(screen.queryByText(/1010/)).toBeNull();
+    await fireEvent(chart, 'layout', { nativeEvent: { layout: { width: 300 } } });
+    await fireEvent(chart, 'responderGrant', { nativeEvent: { locationX: 150 } });
+    expect(screen.getByText(/^1024 · \+24/)).toBeTruthy();
+    await fireEvent(chart, 'responderRelease', {});
+    expect(screen.queryByText(/1024/)).toBeNull();
   });
 });

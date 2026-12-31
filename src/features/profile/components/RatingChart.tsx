@@ -8,16 +8,18 @@ import { useLocale, useStrings } from '@/i18n';
 import { areaPath, chartGeometry, formatDelta, nearestIndex, type RatingPoint } from '../stats';
 import { historyStrings } from '../strings';
 
-const HEIGHT = 160;
-const AXIS_WIDTH = 40;
-const PADDING = { top: 12, bottom: 12, left: 8, right: 12 };
+const HEIGHT = 96;
+/** Alto de la línea de lectura: lugar para los dos renglones del texto de ayuda. */
+const READOUT = 36;
+export const RATING_CHART_HEIGHT = HEIGHT + READOUT + spacing.xs;
+const PADDING = { top: 8, bottom: 8, left: 6, right: 6 };
 
 const DATE_OPTIONS: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' };
 
 /**
- * Evolución del ELO: una sola serie (sin leyenda; el título la nombra), línea de 2 px con lavado
- * de área al 10 %, punto final con anillo del color de superficie y líneas guía recesivas.
- * Tocar o arrastrar inspecciona cada partida.
+ * Evolución del ELO: una sola línea con su área, verde si el saldo subió y roja si bajó. Tocar o
+ * arrastrar muestra cada partida debajo (ELO, cambio y fecha); sin tocar, el resumen. El ELO actual no
+ * se repite: está en la tarjeta de rango.
  */
 export function RatingChart({ series }: { series: readonly RatingPoint[] }) {
   useTheme();
@@ -26,33 +28,20 @@ export function RatingChart({ series }: { series: readonly RatingPoint[] }) {
   const [width, setWidth] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
 
-  const plotWidth = Math.max(width - AXIS_WIDTH, 0);
-  const geo = chartGeometry(series, plotWidth, HEIGHT, PADDING);
+  const geo = chartGeometry(series, width, HEIGHT, PADDING);
   const last = series.length - 1;
-  const active = selected ?? last;
-  const point = series[active]!;
+  const point = series[selected ?? last]!;
+  const spot = geo.points[selected ?? last]!;
   const first = series[0]!;
   const total = series[last]!.rating - first.rating;
   const games = series.filter((p) => p.reason === 'battle').length;
+  const color = total >= 0 ? colors.success : colors.danger;
 
   const inspect = (e: GestureResponderEvent) =>
     setSelected(nearestIndex(geo.points, e.nativeEvent.locationX));
 
-  const yFor = (value: number) =>
-    PADDING.top +
-    (1 - (value - geo.min) / (geo.max - geo.min)) * (HEIGHT - PADDING.top - PADDING.bottom);
-
   return (
     <View style={styles.wrapper}>
-      <View style={styles.readout} accessibilityLiveRegion="polite">
-        <Text variant="stat">{point.rating}</Text>
-        <Text variant="caption">
-          {active === 0 && point.reason === 'initial'
-            ? t.start(dateFormat.format(new Date(point.at)))
-            : `${formatDelta(point.delta)} · ${dateFormat.format(new Date(point.at))}`}
-        </Text>
-      </View>
-
       <View
         style={styles.chart}
         onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
@@ -64,94 +53,71 @@ export function RatingChart({ series }: { series: readonly RatingPoint[] }) {
           series[last]!.rating,
           formatDelta(total),
         )}
+        onStartShouldSetResponder={() => true}
+        onMoveShouldSetResponder={() => true}
+        onResponderGrant={inspect}
+        onResponderMove={inspect}
+        onResponderRelease={() => setSelected(null)}
+        onResponderTerminate={() => setSelected(null)}
       >
         {width > 0 ? (
-          <>
-            <View
-              style={{ width: plotWidth, height: HEIGHT }}
-              onStartShouldSetResponder={() => true}
-              onMoveShouldSetResponder={() => true}
-              onResponderGrant={inspect}
-              onResponderMove={inspect}
-              onResponderRelease={() => setSelected(null)}
-              onResponderTerminate={() => setSelected(null)}
-            >
-              <Svg width={plotWidth} height={HEIGHT}>
-                {geo.ticks.map((t) => (
-                  <Line
-                    key={t}
-                    x1={0}
-                    x2={plotWidth}
-                    y1={yFor(t)}
-                    y2={yFor(t)}
-                    stroke={colors.border}
-                    strokeWidth={1}
-                  />
-                ))}
-                {/* Área teñida según el saldo del período: verde si subiste, rojo si bajaste. */}
-                <Path
-                  d={areaPath(geo.points, HEIGHT - PADDING.bottom)}
-                  fill={total >= 0 ? colors.success : colors.danger}
-                  fillOpacity={0.12}
+          <Svg width={width} height={HEIGHT} pointerEvents="none">
+            <Path
+              d={areaPath(geo.points, HEIGHT - PADDING.bottom)}
+              fill={color}
+              fillOpacity={0.13}
+            />
+            <Path
+              d={geo.points.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join('')}
+              fill="none"
+              stroke={color}
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {selected !== null ? (
+              <>
+                <Line
+                  x1={spot.x}
+                  x2={spot.x}
+                  y1={PADDING.top}
+                  y2={HEIGHT - PADDING.bottom}
+                  stroke={colors.textSubtle}
+                  strokeWidth={1}
                 />
-                {/* Cada tramo con su color: verde si esa partida subió el ELO, rojo si lo bajó. */}
-                {geo.points.slice(1).map((p, i) => {
-                  const prev = geo.points[i]!;
-                  const diff = series[i + 1]!.rating - series[i]!.rating;
-                  return (
-                    <Line
-                      key={i}
-                      x1={prev.x}
-                      y1={prev.y}
-                      x2={p.x}
-                      y2={p.y}
-                      stroke={
-                        diff > 0 ? colors.success : diff < 0 ? colors.danger : colors.textMuted
-                      }
-                      strokeWidth={2.5}
-                      strokeLinecap="round"
-                    />
-                  );
-                })}
-                {selected !== null ? (
-                  <Line
-                    x1={geo.points[active]!.x}
-                    x2={geo.points[active]!.x}
-                    y1={PADDING.top}
-                    y2={HEIGHT - PADDING.bottom}
-                    stroke={colors.textSubtle}
-                    strokeWidth={1}
-                  />
-                ) : null}
                 <Circle
-                  cx={geo.points[active]!.x}
-                  cy={geo.points[active]!.y}
+                  cx={spot.x}
+                  cy={spot.y}
                   r={5}
                   fill={point.delta < 0 ? colors.danger : colors.success}
                   stroke={colors.surface}
                   strokeWidth={2}
                 />
-              </Svg>
-            </View>
-            <View style={styles.axis} pointerEvents="none">
-              {geo.ticks.map((t) => (
-                <Text key={t} variant="caption" style={[styles.tick, { top: yFor(t) - 9 }]}>
-                  {t}
-                </Text>
-              ))}
-            </View>
-          </>
+              </>
+            ) : null}
+          </Svg>
         ) : null}
       </View>
-      <Text variant="caption">{t.chartFooter(games, formatDelta(total))}</Text>
+      <View style={styles.readout} accessibilityLiveRegion="polite">
+        {selected === null ? (
+          <Text variant="caption" numberOfLines={2}>
+            {t.chartFooter(games, formatDelta(total))}
+          </Text>
+        ) : (
+          <Text variant="caption" color="textStrong" numberOfLines={1} style={styles.reading}>
+            {selected === 0 && point.reason === 'initial'
+              ? `${point.rating} · ${t.start(dateFormat.format(new Date(point.at)))}`
+              : `${point.rating} · ${formatDelta(point.delta)} · ${dateFormat.format(new Date(point.at))}`}
+          </Text>
+        )}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrapper: { gap: spacing.sm },
-  readout: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
-  chart: { flexDirection: 'row', height: HEIGHT },
-  axis: { width: AXIS_WIDTH, height: HEIGHT },
-  tick: { position: 'absolute', right: 0, textAlign: 'right' },
+  wrapper: { gap: spacing.xs },
+  chart: { height: HEIGHT },
+  readout: { minHeight: READOUT },
+  reading: { fontWeight: '700', fontVariant: ['tabular-nums'] },
 });
