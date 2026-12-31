@@ -4,7 +4,8 @@
     "NSUserTrackingUsageDescription": "PolyGo uses this to measure which ads brought you to the app and to show you more relevant ads. We never sell your data.",
     "NSMicrophoneUsageDescription": "PolyGo uses the microphone only for speaking exercises: it listens to your answer and compares it with the sentence. Your voice is not stored.",
     "NSSpeechRecognitionUsageDescription": "PolyGo transcribes your voice in speaking exercises to check how you say the sentence.",
-    "NSPhotoLibraryUsageDescription": "PolyGo does not access your photos. This entry is only required by an internal library; the app never asks for this permission."
+    "NSPhotoLibraryUsageDescription": "PolyGo does not access your photos. This entry is only required by an internal library; the app never asks for this permission.",
+    "NSPhotoLibraryAddUsageDescription": "PolyGo uses this permission only to save to your photos the image you choose to save. It can’t see the photos you already have."
   },
   "android": {
     "app_name": "PolyGo"

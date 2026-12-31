@@ -27,7 +27,8 @@
       },
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
-        "NSPhotoLibraryUsageDescription": "PolyGo no accede a tus fotos. Este permiso sólo existe porque lo pide una biblioteca interna; la app nunca te lo va a solicitar."
+        "NSPhotoLibraryUsageDescription": "PolyGo no accede a tus fotos. Este permiso sólo existe porque lo pide una biblioteca interna; la app nunca te lo va a solicitar.",
+        "NSPhotoLibraryAddUsageDescription": "PolyGo usa este permiso sólo para guardar en tus fotos la imagen que tú elijas guardar. No puede ver las fotos que ya tienes."
       }
     },
     "android": {
@@ -72,10 +73,7 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      [
-        "expo-video",
-        { "supportsBackgroundPlayback": false, "supportsPictureInPicture": false }
-      ],
+      ["expo-video", { "supportsBackgroundPlayback": false, "supportsPictureInPicture": false }],
       [
         "expo-splash-screen",
         {
@@ -96,10 +94,7 @@
               "displayName": "Racha",
               "description": "Tu racha de días con PolyGo y si ya estudiaste hoy.",
               "ios": {
-                "supportedFamilies": [
-                  "systemSmall",
-                  "systemLarge"
-                ],
+                "supportedFamilies": ["systemSmall", "systemLarge"],
                 "contentMarginsDisabled": true,
                 "initialLayout": "./src/widgets/PolygoStreak.ios.tsx"
               },
@@ -138,10 +133,7 @@
               "displayName": "Pregunta rápida",
               "description": "Responde preguntas de vocabulario desde la pantalla de inicio.",
               "ios": {
-                "supportedFamilies": [
-                  "systemMedium",
-                  "systemLarge"
-                ],
+                "supportedFamilies": ["systemMedium", "systemLarge"],
                 "initialLayout": "./src/widgets/PolygoQuiz.ios.tsx"
               },
               "android": {
@@ -157,10 +149,7 @@
               "displayName": "Salva tu racha",
               "description": "En la pantalla de bloqueo: te avisa con un cronómetro cuando faltan 2 horas para perder la racha.",
               "ios": {
-                "supportedFamilies": [
-                  "accessoryRectangular",
-                  "accessoryInline"
-                ],
+                "supportedFamilies": ["accessoryRectangular", "accessoryInline"],
                 "initialLayout": "./src/widgets/PolygoStreakAlert.ios.tsx"
               },
               "android": null
@@ -184,9 +173,7 @@
           "color": "#7C3AED",
           "defaultChannel": "daily-reminder",
           "enableRemoteNotifications": true,
-          "sounds": [
-            "./assets/sounds/kching.wav"
-          ]
+          "sounds": ["./assets/sounds/kching.wav"]
         }
       ],
       "expo-web-browser",
@@ -256,20 +243,8 @@
         "expo-localization",
         {
           "supportedLocales": {
-            "ios": [
-              "es",
-              "en",
-              "pt-BR",
-              "it",
-              "fr"
-            ],
-            "android": [
-              "es",
-              "en",
-              "pt-BR",
-              "it",
-              "fr"
-            ]
+            "ios": ["es", "en", "pt-BR", "it", "fr"],
+            "android": ["es", "en", "pt-BR", "it", "fr"]
           }
         }
       ],
@@ -311,9 +286,7 @@
                   "targetName": "ExpoWidgetsTarget",
                   "bundleIdentifier": "com.polygoidiomas.app.ExpoWidgetsTarget",
                   "entitlements": {
-                    "com.apple.security.application-groups": [
-                      "group.com.polygoidiomas.app"
-                    ]
+                    "com.apple.security.application-groups": ["group.com.polygoidiomas.app"]
                   }
                 }
               ]
