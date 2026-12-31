@@ -74,7 +74,7 @@ const StreakAlertActivity = (props: StreakAlertActivityProps, environment: LiveA
 
   return {
     banner: (
-      <ZStack modifiers={[aspectRatio({ ratio: 3, contentMode: 'fit' }), activityBackgroundTint('#4A12C8')]}>
+      <ZStack modifiers={[aspectRatio({ ratio: 3, contentMode: 'fit' }), activityBackgroundTint('#24145C')]}>
         {props.image ? (
           <Image uiImage={props.image} modifiers={[resizable(), aspectRatio({ ratio: 3, contentMode: 'fit' })]} />
         ) : null}

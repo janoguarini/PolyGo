@@ -11,15 +11,15 @@ sale del resumen del servidor (`get_learning_summary`) que ya usa la app.
 | | Widget de bloqueo «Salva tu racha» | Live Activity «Salva tu racha» |
 |---|---|---|
 | Qué es | Widget WidgetKit (`accessoryRectangular`, `accessoryInline`) | Banner de ActivityKit (como el de Duolingo) + Dynamic Island |
-| Color | **Monocromo**: iOS dibuja los widgets de bloqueo en modo *vibrant* (desatura todo) | **A color**: las 3 ilustraciones del zorro |
+| Color | **Monocromo**: iOS dibuja los widgets de bloqueo en modo *vibrant* (desatura todo) | **A color**: las 4 ilustraciones del zorro triste |
 | Cómo aparece | El usuario lo agrega una vez (ver abajo) | La app la arranca; con la app cerrada, el servidor por push (parte B) |
 | Cuándo alerta | Siempre presente; alerta en las últimas 2 h si el día sigue pendiente | Sólo en las últimas 2 h, con el día pendiente |
 | Archivos | `src/widgets/PolygoStreakAlert.ios.tsx` | `src/widgets/StreakAlertActivity.ios.tsx` |
 
 Lógica pura: `src/features/widgets/streakAlert.ts` (tests: `__tests__/streakAlert.test.ts`).
 Sincronización: `streakAlertSync.ts` + `useStreakAlertSync.ts` (montado en `src/app/(tabs)/_layout.tsx`).
-Textos (5 idiomas): `streakAlertStrings.ts`. Imágenes: `assets/widgets/lock/fox-{a,b,c}.png`, generadas
-con `scripts/build-lock-widget-images.mjs` (esquinas transparentes, 1086 × 362).
+Textos (5 idiomas): `streakAlertStrings.ts`. Imágenes: `assets/widgets/lock/sad-{hourglass,please,panic,raincloud}.png`
+(1086 × 362, a sangre: iOS redondea el banner).
 
 ## Reglas
 
@@ -30,7 +30,7 @@ con `scripts/build-lock-widget-images.mjs` (esquinas transparentes, 1086 × 362)
   sistema cada segundo **sin recargar el widget** (no consume el presupuesto de WidgetKit).
 - **Al completar la lección:** la app invalida el resumen; con `active_today = true` el widget vuelve a
   discreto («Hoy ya sumaste ✓») y la Live Activity se cierra al instante.
-- **Rotación:** ilustración A → B → C → A por día local (`foxOfDay`), estable todo el día aunque se
+- **Rotación:** una ilustración por día local, en orden (`foxOfDay`), estable todo el día aunque se
   recargue. El mensaje también rota por día (`messageOfDay`, desfasado de la imagen).
 - **Sin abrir la app:** el widget recibe una línea de tiempo de 3 días (ahora, 22 h, medianoche, 22 h
   del día siguiente…) con lo que respondería el servidor sin actividad nueva, como el widget de inicio.

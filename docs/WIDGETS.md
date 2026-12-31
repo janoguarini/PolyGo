@@ -20,14 +20,14 @@
 | `src/features/widgets/streakAssets.ts` | iOS: copia los fondos y la llama a la carpeta compartida (una vez por versión) |
 | `plugins/withAndroidWidgetArt.js` | Android: zorro, llama y fondos redondeados como recursos nativos |
 | `src/features/widgets/useStreakWidgetSync.ts` | Publica la racha con el mismo resumen que la pantalla de inicio |
-| `assets/widgets/streak/` | 6 fondos JPEG 940×1041 + llama PNG (`scripts/build-streak-widget-images.ts`) |
+| `assets/widgets/streak/` | 12 fondos JPEG 940×1041 (6 tristes, 6 felices) + llama PNG. Los 6 primeros salen de `scripts/build-streak-widget-images.ts`; los 6 nuevos vinieron listos y van tal cual |
 | `app.json` → plugin `expo-widgets` | Nombres, tamaños, `initialLayout`, `enableAndroid` |
 
 ## Widgets
 
 | Widget | iOS | Android | Contenido | Toque |
 | --- | --- | --- | --- | --- |
-| **Racha** (`PolygoStreak`) | pequeño, grande (fondo a sangre: `contentMarginsDisabled`) | 2×2, redimensionable | Días de racha y llama arriba: llama y número naranjas si hoy ya estudiaste, grises si no sobre una ilustración del zorro: 3 tristes si falta el día, 3 felices si está hecho | Abre la app (`polygo://`) |
+| **Racha** (`PolygoStreak`) | pequeño, grande (fondo a sangre: `contentMarginsDisabled`) | 2×2, redimensionable | Días de racha y llama arriba: llama y número naranjas si hoy ya estudiaste, grises si no sobre una ilustración del zorro: 6 tristes si falta el día, 6 felices si está hecho | Abre la app (`polygo://`) |
 | **Palabra** (`PolygoWord`) | pequeño, mediano y **pantalla de bloqueo** (rectangular: etiqueta + palabra + traducción; en línea: «hello · hola») | 3×2 (Android no tiene widgets de pantalla de bloqueo en teléfonos) | Palabra del día → tus palabras para repasar (vencidas y con más errores primero) → palabras nuevas publicadas. Palabra, IPA, traducción y ejemplo | iOS: abre Repaso (`polygo://practice`). Android: sin deep link (expo-widgets no lo expone) |
 | **Pregunta rápida** (`PolygoQuiz`) | mediano, grande (botones: iOS 17+) | 4×3 | Ronda de 10 preguntas de 4 opciones (generador de Word Rush) con tus palabras estudiadas o, si tenés menos de 8, el currículo | Responder, ver la corrección, siguiente, resultado y «Otra ronda», **sin abrir la app** |
 
@@ -44,8 +44,8 @@ El componente marcado con `'widget'` se convierte en un string (plugin de Babel)
 ## Widget «Racha»
 
 - **Fuente de verdad:** el resumen del servidor (`get_learning_summary` con la zona horaria del teléfono), el mismo que la pantalla de inicio. `active_today` decide feliz/triste; `streak_days` es el número. No hay otra lógica de rachas en la app ni en el widget.
-- **Fondo del día:** determinista por usuario + fecha local + estado (`streakBackground`). Bloques de 3 días con orden mezclado por usuario: no cambia al refrescar, salen los tres y nunca se repite el de ayer.
-- **Imágenes en Android:** recursos nativos (`polygo_widget_*`), no archivos copiados. En la versión de tienda, las imágenes de React Native son recursos sin ruta de archivo: copiarlas fallaba y el widget salía sin zorro. El fondo es una forma con esquinas propias (`cornerRadius` no funciona antes de Android 12) y el zorro va entero debajo del número, porque Android no informa el tamaño y recorta al centro. Un zorro por estado (los 6 fondos son de iOS).
+- **Fondo del día:** determinista por usuario + fecha local + estado (`streakBackground`). Bloques de 6 días (uno por fondo) con orden mezclado por usuario: no cambia al refrescar, salen los seis y nunca se repite el de ayer.
+- **Imágenes en Android:** recursos nativos (`polygo_widget_*`), no archivos copiados. En la versión de tienda, las imágenes de React Native son recursos sin ruta de archivo: copiarlas fallaba y el widget salía sin zorro. El fondo es una forma con esquinas propias (`cornerRadius` no funciona antes de Android 12) y el zorro va entero debajo del número, porque Android no informa el tamaño y recorta al centro. Un zorro por estado (los 12 fondos son de iOS).
 - **Imágenes en iOS:** dentro de la app (sin descargas). El widget sólo lee la carpeta compartida de expo-widgets (`widgetsDirectory`): se copian una vez (`streak-v1-*`); si se cambian las imágenes, subir `STREAK_ASSETS_VERSION`.
 - **Cuándo se publica:** sólo si cambia usuario, día, número, estado, protectores o idioma (`streakSyncKey`). Terminar una lección invalida el resumen → feliz. Al volver a primer plano en otro día local, se relee el resumen una vez.
 - **Cambio de día sin abrir la app:** iOS recibe una timeline con la medianoche siguiente y dos más, proyectando la respuesta del servidor sin actividad (`nextDayWithoutActivity`: hecho → sigue el número, pendiente; pendiente → se corta salvo que alcancen los protectores). Android recibe la misma agenda en las props y pasa a gris a medianoche con el redibujo cada ~30 min.

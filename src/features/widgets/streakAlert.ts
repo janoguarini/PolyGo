@@ -20,8 +20,13 @@ import {
 /** La alerta se enciende cuando faltan esto o menos para el fin del día local. */
 export const ALERT_WINDOW_MS = 2 * 60 * 60 * 1000;
 
-/** Ilustraciones (assets/widgets/lock/<nombre>.png): rotan A → B → C → A, una por día. */
-export const STREAK_ALERT_FOXES = ['fox-a', 'fox-b', 'fox-c'] as const;
+/** Ilustraciones (assets/widgets/lock/<nombre>.png): rotan en este orden, una por día. */
+export const STREAK_ALERT_FOXES = [
+  'sad-hourglass',
+  'sad-please',
+  'sad-panic',
+  'sad-raincloud',
+] as const;
 export type StreakAlertFox = (typeof STREAK_ALERT_FOXES)[number];
 
 /** Cantidad de mensajes motivacionales (los textos están en streakAlertStrings, por idioma). */
@@ -37,7 +42,7 @@ export function dayIndex(localDate: string): number {
   return Math.round(Date.UTC(y, m - 1, d) / MS_PER_DAY);
 }
 
-/** Ilustración del día: A, B, C, A… según la fecha local. Estable todo el día. */
+/** Ilustración del día según la fecha local. Estable todo el día. */
 export function foxOfDay(localDate: string): StreakAlertFox {
   return STREAK_ALERT_FOXES[dayIndex(localDate) % STREAK_ALERT_FOXES.length]!;
 }

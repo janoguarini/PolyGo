@@ -2,6 +2,7 @@ import type { StringsDef } from '@/i18n';
 
 import {
   ALERT_WINDOW_MS,
+  STREAK_ALERT_FOXES,
   STREAK_ALERT_MESSAGES,
   alertWindow,
   buildStreakAlertTimeline,
@@ -41,10 +42,15 @@ describe('ventana de alerta', () => {
 });
 
 describe('rotación', () => {
-  it('ilustraciones A → B → C → A en días seguidos, estable todo el día', () => {
-    const seq = ['2027-01-20', '2027-01-21', '2027-01-22', '2027-01-23'].map(foxOfDay);
-    const start = ['fox-a', 'fox-b', 'fox-c'].indexOf(seq[0]!);
-    expect(seq).toEqual([0, 1, 2, 3].map((k) => ['fox-a', 'fox-b', 'fox-c'][(start + k) % 3]));
+  it('una ilustración distinta por día, en orden, estable todo el día', () => {
+    const seq = ['2027-01-20', '2027-01-21', '2027-01-22', '2027-01-23', '2027-01-24'].map(foxOfDay);
+    const n = STREAK_ALERT_FOXES.length;
+    expect(n).toBe(4);
+    expect(new Set(seq.slice(0, 4))).toEqual(
+      new Set(['sad-hourglass', 'sad-please', 'sad-panic', 'sad-raincloud']),
+    );
+    const start = STREAK_ALERT_FOXES.indexOf(seq[0]!);
+    expect(seq).toEqual(seq.map((_, k) => STREAK_ALERT_FOXES[(start + k) % n]));
     expect(foxOfDay('2027-01-20')).toBe(foxOfDay('2027-01-20'));
   });
 

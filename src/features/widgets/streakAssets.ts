@@ -17,6 +17,12 @@ const MODULES: Record<StreakFileName, number> = {
   'happy-confetti': require('../../../assets/widgets/streak/happy-confetti.jpg'),
   'happy-mountain': require('../../../assets/widgets/streak/happy-mountain.jpg'),
   'happy-park': require('../../../assets/widgets/streak/happy-park.jpg'),
+  'sad-campfire': require('../../../assets/widgets/streak/sad-campfire.jpg'),
+  'sad-blanket': require('../../../assets/widgets/streak/sad-blanket.jpg'),
+  'sad-flower': require('../../../assets/widgets/streak/sad-flower.jpg'),
+  'happy-trophy': require('../../../assets/widgets/streak/happy-trophy.jpg'),
+  'happy-surf': require('../../../assets/widgets/streak/happy-surf.jpg'),
+  'happy-rocket': require('../../../assets/widgets/streak/happy-rocket.jpg'),
   flame: require('../../../assets/widgets/streak/flame.png'),
   'flame-off': require('../../../assets/widgets/streak/flame-off.png'),
 };
@@ -29,7 +35,7 @@ const fileName = (name: string) =>
 let pending: Promise<StreakFiles | null> | null = null;
 
 /**
- * Deja los 8 archivos en la carpeta del widget y devuelve sus URIs. Se resuelve una sola vez por
+ * Deja los archivos en la carpeta del widget y devuelve sus URIs. Se resuelve una sola vez por
  * sesión de la app (los siguientes llamados reusan el resultado). null si no se pudo (sin módulo
  * nativo, sin carpeta compartida): el widget se ve igual, con el violeta de fondo.
  */

@@ -11,13 +11,27 @@ export type StreakWidgetState = 'done' | 'pending';
 
 /** Fondos (assets/widgets/streak/<nombre>.jpg). Tristes si falta el día; felices si ya está hecho. */
 export const STREAK_BACKGROUNDS = {
-  pending: ['sad-room-rain', 'sad-park-rain', 'sad-room-tea'],
-  done: ['happy-confetti', 'happy-mountain', 'happy-park'],
+  pending: [
+    'sad-room-rain',
+    'sad-park-rain',
+    'sad-room-tea',
+    'sad-campfire',
+    'sad-blanket',
+    'sad-flower',
+  ],
+  done: [
+    'happy-confetti',
+    'happy-mountain',
+    'happy-park',
+    'happy-trophy',
+    'happy-surf',
+    'happy-rocket',
+  ],
 } as const satisfies Record<StreakWidgetState, readonly string[]>;
 
 export type StreakBackground = (typeof STREAK_BACKGROUNDS)[StreakWidgetState][number];
 
-/** Archivos del widget: los 6 fondos y la llama encendida / apagada. */
+/** Archivos del widget: los fondos y la llama encendida / apagada. */
 export type StreakFileName = StreakBackground | 'flame' | 'flame-off';
 
 export const ALL_STREAK_BACKGROUNDS: readonly StreakBackground[] = [
@@ -35,16 +49,16 @@ function dayNumber(localDate: string): number {
   return Math.round(Date.UTC(y, m - 1, d) / MS_PER_DAY);
 }
 
-/** Orden de los 3 fondos de un estado en un bloque de 3 días, propio de cada usuario. */
+/** Orden de los fondos de un estado en un bloque (un día por fondo), propio de cada usuario. */
 const blockOrder = (userId: string, state: StreakWidgetState, block: number) =>
-  shuffle([0, 1, 2], `streak-widget|${userId}|${state}|${block}`);
+  shuffle([...STREAK_BACKGROUNDS[state].keys()], `streak-widget|${userId}|${state}|${block}`);
 
 /**
  * Fondo del día: determinista por usuario, fecha local y estado, así que no cambia al refrescar el
- * widget, al abrir la app ni al recibir datos nuevos. Los días se agrupan de a 3 con un orden mezclado
- * por usuario: en cada bloque salen los tres fondos y nunca se repite el del día anterior (si el
- * primero de un bloque coincide con el último del anterior, se cambia por el segundo; el último de un
- * bloque nunca se toca, así que la regla es estable).
+ * widget, al abrir la app ni al recibir datos nuevos. Los días se agrupan en bloques de tantos días como
+ * fondos (mínimo 3), con un orden mezclado por usuario: en cada bloque salen todos y nunca se repite el
+ * del día anterior (si el primero de un bloque coincide con el último del anterior, se cambia por el
+ * segundo; el último de un bloque nunca se toca, así que la regla es estable).
  */
 export function streakBackground(
   userId: string,
@@ -52,11 +66,12 @@ export function streakBackground(
   state: StreakWidgetState,
 ): StreakBackground {
   const day = dayNumber(localDate);
-  const block = Math.floor(day / 3);
+  const size = STREAK_BACKGROUNDS[state].length;
+  const block = Math.floor(day / size);
   const order = blockOrder(userId, state, block);
-  const previousLast = blockOrder(userId, state, block - 1)[2];
+  const previousLast = blockOrder(userId, state, block - 1)[size - 1];
   if (order[0] === previousLast) [order[0], order[1]] = [order[1]!, order[0]!];
-  return STREAK_BACKGROUNDS[state][order[day - block * 3]!]!;
+  return STREAK_BACKGROUNDS[state][order[day - block * size]!]!;
 }
 
 /** Lo que el widget necesita del resumen del servidor. */

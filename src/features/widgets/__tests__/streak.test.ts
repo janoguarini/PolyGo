@@ -94,11 +94,26 @@ describe('widget «Racha»: estado y fondo', () => {
     }
   });
 
-  it('cada usuario tiene su propia secuencia y en 30 días salen los tres fondos', () => {
-    const seq = (user: string) =>
-      Array.from({ length: 30 }, (_, d) => streakBackground(user, localDateOf(at(d)), 'pending'));
-    expect(seq('ana')).not.toEqual(seq('beto'));
-    expect(new Set(seq('ana')).size).toBe(3);
+  it('cada usuario tiene su propia secuencia y en 30 días salen todos los fondos', () => {
+    for (const state of ['pending', 'done'] as const) {
+      const seq = (user: string) =>
+        Array.from({ length: 30 }, (_, d) => streakBackground(user, localDateOf(at(d)), state));
+      expect(seq('ana')).not.toEqual(seq('beto'));
+      expect(new Set(seq('ana'))).toEqual(new Set(STREAK_BACKGROUNDS[state]));
+      expect(new Set(seq('ana')).size).toBe(6);
+    }
+  });
+
+  it('en cada bloque de 6 días salen los 6 fondos, en los dos estados', () => {
+    const MS_PER_DAY = 86_400_000;
+    const start = Math.ceil(Date.UTC(2027, 0, 1) / MS_PER_DAY / 6) * 6;
+    const dateOf = (day: number) => new Date(day * MS_PER_DAY).toISOString().slice(0, 10);
+    for (const state of ['pending', 'done'] as const) {
+      for (let block = 0; block < 20; block++) {
+        const days = Array.from({ length: 6 }, (_, k) => dateOf(start + block * 6 + k));
+        expect(new Set(days.map((d) => streakBackground('ana', d, state))).size).toBe(6);
+      }
+    }
   });
 
   it('6. sin racha → triste y 0', () => {

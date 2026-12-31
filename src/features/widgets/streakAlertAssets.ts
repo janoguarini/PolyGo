@@ -1,26 +1,27 @@
 import type { StreakAlertFox } from './streakAlert';
 
 /**
- * Ilustraciones de la Live Activity «Salva tu racha» (assets/widgets/lock, generadas con
- * scripts/build-lock-widget-images.mjs). La actividad corre en la extensión de widgets y sólo lee la
- * carpeta compartida (`widgetsDirectory`): se copian ahí UNA vez por versión, como las del widget
- * «Racha» de inicio (streakAssets.ts), con nombres propios para no mezclarse.
+ * Ilustraciones de la Live Activity «Salva tu racha» (assets/widgets/lock, PNG 1086 × 362 a sangre).
+ * La actividad corre en la extensión de widgets y sólo lee la carpeta compartida
+ * (`widgetsDirectory`): se copian ahí UNA vez por versión, como las del widget «Racha» de inicio
+ * (streakAssets.ts), con nombres propios para no mezclarse.
  */
 
 /** Subir al cambiar las imágenes: los nombres nuevos fuerzan una copia nueva. */
 export const STREAK_ALERT_ASSETS_VERSION = 1;
 
 const MODULES: Record<StreakAlertFox, number> = {
-  'fox-a': require('../../../assets/widgets/lock/fox-a.png'),
-  'fox-b': require('../../../assets/widgets/lock/fox-b.png'),
-  'fox-c': require('../../../assets/widgets/lock/fox-c.png'),
+  'sad-hourglass': require('../../../assets/widgets/lock/sad-hourglass.png'),
+  'sad-please': require('../../../assets/widgets/lock/sad-please.png'),
+  'sad-panic': require('../../../assets/widgets/lock/sad-panic.png'),
+  'sad-raincloud': require('../../../assets/widgets/lock/sad-raincloud.png'),
 };
 
 export type StreakAlertFiles = Readonly<Record<StreakAlertFox, string>>;
 
 let pending: Promise<StreakAlertFiles | null> | null = null;
 
-/** Deja las 3 imágenes en la carpeta del widget y devuelve sus URIs (null si no se pudo). */
+/** Deja las imágenes en la carpeta del widget y devuelve sus URIs (null si no se pudo). */
 export function ensureStreakAlertFiles(widgetsDirectory: string): Promise<StreakAlertFiles | null> {
   if (!widgetsDirectory) return Promise.resolve(null);
   pending ??= copyAll(widgetsDirectory).catch(() => {
