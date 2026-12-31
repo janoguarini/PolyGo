@@ -435,7 +435,7 @@ function UnitDivider({ unit }: { unit: UnitWithStatus }) {
       )}`}
     >
       <View style={styles.dividerLine} />
-      <Text variant="overline" color="textStrong" style={styles.dividerText}>
+      <Text variant="heading" color="textStrong" style={styles.dividerText}>
         {t.unitN(unit.position)}
       </Text>
       <View style={styles.dividerLine} />
@@ -875,7 +875,12 @@ const useStyles = themedStyles(() =>
     bannerDescription: { fontSize: 12, lineHeight: 16 },
     bannerCount: { fontSize: 12, lineHeight: 14, fontWeight: '700' },
 
-    divider: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    divider: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      paddingVertical: spacing.xs,
+    },
     dividerLine: {
       flex: 1,
       height: 2,
@@ -883,6 +888,10 @@ const useStyles = themedStyles(() =>
       backgroundColor: 'rgba(196, 181, 253, 0.4)',
     },
     dividerText: {
+      fontSize: 20,
+      lineHeight: 26,
+      fontWeight: '800',
+      letterSpacing: 1.5,
       textShadowColor: colors.backgroundDeep,
       textShadowRadius: 6,
       textShadowOffset: { width: 0, height: 1 },

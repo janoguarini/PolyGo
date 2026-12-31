@@ -131,7 +131,7 @@ export default function HomeScreen() {
         unitTops.current,
         scrollY.current,
         spacing.xs,
-        pinnedBottom.current - spacing.sm,
+        pinnedBottom.current - spacing.xl,
       ),
     );
   };
