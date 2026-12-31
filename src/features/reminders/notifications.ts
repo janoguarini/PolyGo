@@ -3,7 +3,6 @@ import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { getStrings } from '@/i18n';
-import { ensureChallengeChannel } from '@/features/friends/push';
 import {
   notificationsSupported,
   requestPhonePermission,
@@ -121,7 +120,7 @@ async function ensureChannel() {
 /** Pide el permiso del teléfono si todavía no se decidió. `blocked`: hay que darlo desde los ajustes. */
 export async function requestReminderPermission(source: string): Promise<PermissionResult> {
   if (!remindersSupported) return 'denied';
-  await Promise.all([ensureChannel(), ensureChallengeChannel()]);
+  await ensureChannel();
   return requestPhonePermission(source);
 }
 

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { AppState, Platform } from 'react-native';
 
 import { useAuth } from '@/features/auth/AuthProvider';
+import { ensureChallengeChannel } from '@/features/friends/push';
 import { rememberPushToken } from '@/features/friends/pushToken';
 import { onAccountChange } from '@/lib/accountChange';
 import { callPendingRpc, isMissingRpc } from '@/lib/pendingRpc';
@@ -33,6 +34,8 @@ const timeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
 const wanted = () => (userId && granted ? `${userId}|${timeZone()}` : null);
 
 async function register(): Promise<void> {
+  // El canal de los desafíos (Android): acá y no al pedir el permiso, que puede estar dado desde antes.
+  await ensureChallengeChannel().catch(() => {});
   const projectId =
     (Constants.expoConfig?.extra?.eas as { projectId?: string } | undefined)?.projectId ??
     Constants.easConfig?.projectId;

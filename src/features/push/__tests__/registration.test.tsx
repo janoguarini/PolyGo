@@ -15,6 +15,8 @@ jest.mock('@/lib/installFile', () => {
   };
 });
 jest.mock('@/lib/secureStorage', () => ({ deviceStorage: { getItem: async () => null } }));
+const mockChannel = jest.fn();
+jest.mock('@/features/friends/push', () => ({ ensureChallengeChannel: () => mockChannel() }));
 jest.mock('@/features/friends/pushToken', () => ({ rememberPushToken: async () => {} }));
 jest.mock('@/lib/analytics', () => ({ track: jest.fn() }));
 let mockUser: string | null = 'u1';
@@ -67,6 +69,7 @@ beforeEach(async () => {
     return { remove: () => {} } as never;
   });
   phone(true);
+  mockChannel.mockResolvedValue(undefined);
   mockNew.mockResolvedValue(null);
   mockOld.mockResolvedValue({ error: null });
   (Notifications.getExpoPushTokenAsync as jest.Mock).mockResolvedValue({ data: 'tok' });
@@ -87,6 +90,21 @@ it('registra al iniciar sesión y no repite al volver si nada cambió', async ()
   });
   await comeBack();
   await comeBack();
+  expect(mockNew).toHaveBeenCalledTimes(1);
+});
+
+it('el canal de los desafíos se crea al registrar, sin que nadie pida el permiso', async () => {
+  const order: string[] = [];
+  mockChannel.mockImplementation(async () => void order.push('canal'));
+  mockNew.mockImplementation(async () => void order.push('registro'));
+  hook = await start();
+  expect(Notifications.getPermissionsAsync).toHaveBeenCalled();
+  expect(order).toEqual(['canal', 'registro']);
+});
+
+it('si el canal falla, el teléfono se registra igual', async () => {
+  mockChannel.mockRejectedValue(new Error('canal'));
+  hook = await start();
   expect(mockNew).toHaveBeenCalledTimes(1);
 });
 
