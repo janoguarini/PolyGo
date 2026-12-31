@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { AppState } from 'react-native';
 
 import { useAuth } from '@/features/auth/AuthProvider';
+import { accountFlagsReady, loadAccountFlags, onAccountFlagsReady } from '@/lib/analytics';
 
-import type { ExperimentFlag } from './config';
+import type { ExperimentFlag, ExperimentVariant } from './config';
 import { OUT, enterExperiment, mayRun, type Decision } from './enter';
 
 /**
@@ -43,4 +45,41 @@ export function useExperiment(
   }, [open, maxWaitMs]);
 
   return { ...(decision ?? OUT), settled: !open || eligible === false };
+}
+
+/**
+ * Lo mismo para lo que se arma por detrás, sin pantalla que pueda cambiar a la vista (los avisos): si los
+ * flags de PostHog llegan después de arrancar la app, se vuelve a evaluar cuando están listos. Si esa carga
+ * falló, se vuelve a pedir al volver a la app.
+ */
+export function useBackgroundExperiment(
+  flag: ExperimentFlag,
+  eligible: boolean,
+): ExperimentVariant | null {
+  const userId = useAuth().session?.user.id;
+  const [variant, setVariant] = useState<ExperimentVariant | null>(null);
+  const open = eligible && variant === null;
+
+  useEffect(() => {
+    if (!open || !userId) return;
+    let cancelled = false;
+    const enter = () =>
+      void enterExperiment(flag, userId, () => cancelled)
+        .catch(() => OUT)
+        .then((d) => {
+          if (!cancelled && d.variant) setVariant(d.variant);
+        });
+    enter();
+    const stop = onAccountFlagsReady(enter);
+    const state = AppState.addEventListener('change', (next) => {
+      if (next === 'active' && !accountFlagsReady(userId)) loadAccountFlags(userId);
+    });
+    return () => {
+      cancelled = true;
+      stop();
+      state.remove();
+    };
+  }, [open, flag, userId]);
+
+  return variant;
 }

@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 
 import { track } from '@/lib/analytics';
 
-import { EXPERIMENTS, useExperiment } from '@/features/experiments';
+import { EXPERIMENTS, useBackgroundExperiment } from '@/features/experiments';
 import { useLearningSummary } from '@/features/learning/hooks';
 import { trialNoticeAt, type ActiveTrial } from '@/features/plus/trial';
 import { useTrialState } from '@/features/plus/useTrial';
@@ -101,10 +101,10 @@ export function useReminderSync() {
   const day = useDayKey();
   // Calendario nuevo: sólo quien puede recibir avisos entra en la prueba.
   const inNew =
-    useExperiment(EXPERIMENTS.newPushes, granted && smart !== undefined).variant === 'test';
+    useBackgroundExperiment(EXPERIMENTS.newPushes, granted && smart !== undefined) === 'test';
   const ctx = usePlanContext(inNew, smart);
   const lastMoment =
-    useExperiment(
+    useBackgroundExperiment(
       EXPERIMENTS.lastMoment,
       Boolean(
         ctx &&
@@ -118,7 +118,7 @@ export function useReminderSync() {
           freezePending,
         }),
       ),
-    ).variant === 'test';
+    ) === 'test';
 
   useEffect(() => {
     if (!p || streakDays === undefined || activeToday === undefined) return;

@@ -304,7 +304,9 @@ export function loadAccountFlags(userId: string): void {
       .then((flags) => {
         if (flagsLoading !== userId) return;
         flagsLoading = null;
-        if (flags && p.getDistinctId() === userId) flagsOwner = userId;
+        if (!flags || p.getDistinctId() !== userId) return;
+        flagsOwner = userId;
+        flagsReadyListeners.forEach((listener) => listener());
       })
       .catch(() => {
         if (flagsLoading === userId) flagsLoading = null;
@@ -312,6 +314,13 @@ export function loadAccountFlags(userId: string): void {
   } catch {
     flagsLoading = null;
   }
+}
+
+const flagsReadyListeners = new Set<() => void>();
+/** Avisa cuando llegan los flags de la cuenta (accountFlagsReady pasa a true). */
+export function onAccountFlagsReady(listener: () => void): () => void {
+  flagsReadyListeners.add(listener);
+  return () => void flagsReadyListeners.delete(listener);
 }
 
 /** ¿Los flags cargados son de esta cuenta? */
