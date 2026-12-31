@@ -5,7 +5,7 @@
  * un dispositivo, pero valida que el layout no dependa del módulo y que la ronda avance bien.
  */
 import type { QuizProps, WordCardProps } from '@/features/widgets/content';
-import type { StreakWidgetProps } from '@/features/widgets/streak';
+import { STREAK_FIGURES, type StreakWidgetProps } from '@/features/widgets/streak';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { DRAWABLES } = require('../../../plugins/withAndroidWidgetArt') as { DRAWABLES: string[] };
@@ -302,6 +302,15 @@ describe('Android: dibujos nativos', () => {
     ]);
   });
 
+  it('Racha: con la figura del día en las props (también en la agenda), sale esa', () => {
+    const fox = (props: StreakWidgetProps) =>
+      imageUri(images(layouts.PolygoStreak!(props)).at(-1)!);
+    const today: StreakWidgetProps = { ...STREAK, figure: 'polygo_widget_fox_blanket' };
+    expect(fox(today)).toBe('polygo_widget_fox_blanket');
+    const card: StreakWidgetProps = { ...STREAK, figure: 'polygo_widget_fox_flower' };
+    expect(fox({ ...today, schedule: [{ at: 0, card }] })).toBe('polygo_widget_fox_flower');
+  });
+
   it('el zorro nunca se recorta: entra entero en el espacio que sobra', () => {
     const fox = images(layouts.PolygoStreak!(STREAK)).at(-1)!;
     expect(fox.props.contentScale).toBe('fit');
@@ -311,6 +320,9 @@ describe('Android: dibujos nativos', () => {
     const used = [
       layouts.PolygoStreak!(STREAK),
       layouts.PolygoStreak!({ ...STREAK, state: 'done' }),
+      ...[...STREAK_FIGURES.pending, ...STREAK_FIGURES.done].map((figure) =>
+        layouts.PolygoStreak!({ ...STREAK, figure }),
+      ),
       layouts.PolygoWord!(CARD),
       layouts.PolygoQuiz!(QUIZ),
       layouts.PolygoQuiz!({ ...QUIZ, questions: [] }),

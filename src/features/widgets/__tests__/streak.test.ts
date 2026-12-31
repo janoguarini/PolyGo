@@ -1,11 +1,13 @@
 import {
   ALL_STREAK_BACKGROUNDS,
   STREAK_BACKGROUNDS,
+  STREAK_FIGURES,
   buildStreakTimeline,
   localDateOf,
   nextDayWithoutActivity,
   nextLocalMidnight,
   streakBackground,
+  streakFigure,
   streakProps,
   streakSyncKey,
   type StreakSummary,
@@ -114,6 +116,21 @@ describe('widget «Racha»: estado y fondo', () => {
         expect(new Set(days.map((d) => streakBackground('ana', d, state))).size).toBe(6);
       }
     }
+  });
+
+  it('Android: una figura por día según el estado, salen todas y nunca se repite la de ayer', () => {
+    for (const user of ['ana', 'beto', 'ñandú']) {
+      for (const state of ['pending', 'done'] as const) {
+        const seq = Array.from({ length: 60 }, (_, d) =>
+          streakFigure(user, localDateOf(at(d)), state),
+        );
+        expect(new Set(seq)).toEqual(new Set(STREAK_FIGURES[state]));
+        seq.forEach((figure, d) => d > 0 && expect(figure).not.toBe(seq[d - 1]));
+      }
+    }
+    const p = props(summary({ active_today: true }), NOW);
+    expect(STREAK_FIGURES.done).toContain(p.figure);
+    expect(props(summary({ active_today: true }), at(0, 23)).figure).toBe(p.figure);
   });
 
   it('6. sin racha → triste y 0', () => {

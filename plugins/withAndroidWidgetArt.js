@@ -22,6 +22,13 @@ const CORNER_RADIUS_DP = 22;
 const IMAGES = {
   polygo_widget_fox_happy: 'assets/images/fox-victory.webp',
   polygo_widget_fox_sad: 'assets/images/fox-defeat.webp',
+  // Una por día, junto con las dos de arriba (STREAK_FIGURES en src/features/widgets/streak.ts).
+  polygo_widget_fox_campfire: 'assets/widgets/streak-android/sad-campfire.webp',
+  polygo_widget_fox_blanket: 'assets/widgets/streak-android/sad-blanket.webp',
+  polygo_widget_fox_flower: 'assets/widgets/streak-android/sad-flower.webp',
+  polygo_widget_fox_trophy: 'assets/widgets/streak-android/happy-trophy.webp',
+  polygo_widget_fox_surf: 'assets/widgets/streak-android/happy-surf.webp',
+  polygo_widget_fox_rocket: 'assets/widgets/streak-android/happy-rocket.webp',
   polygo_widget_flame: 'assets/streak/flame-3d.webp',
   polygo_widget_flame_off: 'assets/streak/flame-3d-off.webp',
 };

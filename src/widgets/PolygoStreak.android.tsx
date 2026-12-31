@@ -9,7 +9,8 @@ import type { StreakWidgetProps } from '@/features/widgets/streak';
  * centro, así que una ilustración a pantalla completa deja el número sobre la cara del zorro en cuanto
  * se lo ensancha. Por eso va apilado: número y llama arriba, y el zorro ENTERO en el alto que sobre;
  * sirve en cualquier proporción (teléfono, plegable, tablet). Las imágenes son recursos nativos
- * (plugins/withAndroidWidgetArt.js); `image` y `flame` de las props son sólo para iOS.
+ * (plugins/withAndroidWidgetArt.js): `figure` dice cuál toca hoy y, si falta (props de una versión
+ * anterior), sale el zorro de siempre. `image` y `flame` de las props son sólo para iOS.
  */
 const PolygoStreak = (input: StreakWidgetProps) => {
   'widget';
@@ -52,7 +53,9 @@ const PolygoStreak = (input: StreakWidgetProps) => {
           {props.label}
         </Text>
         <Image
-          source={{ uri: done ? 'polygo_widget_fox_happy' : 'polygo_widget_fox_sad' }}
+          source={{
+            uri: props.figure || (done ? 'polygo_widget_fox_happy' : 'polygo_widget_fox_sad'),
+          }}
           contentScale="fit"
           contentDescription={null}
           modifiers={[fillMaxSize()]}

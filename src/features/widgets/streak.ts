@@ -31,6 +31,27 @@ export const STREAK_BACKGROUNDS = {
 
 export type StreakBackground = (typeof STREAK_BACKGROUNDS)[StreakWidgetState][number];
 
+/**
+ * Android: figuras recortadas, sin escena (plugins/withAndroidWidgetArt.js las guarda como recursos
+ * nativos con este mismo nombre). Rotan igual que los fondos de iOS, una por día.
+ */
+export const STREAK_FIGURES = {
+  pending: [
+    'polygo_widget_fox_sad',
+    'polygo_widget_fox_campfire',
+    'polygo_widget_fox_blanket',
+    'polygo_widget_fox_flower',
+  ],
+  done: [
+    'polygo_widget_fox_happy',
+    'polygo_widget_fox_trophy',
+    'polygo_widget_fox_surf',
+    'polygo_widget_fox_rocket',
+  ],
+} as const satisfies Record<StreakWidgetState, readonly string[]>;
+
+export type StreakFigure = (typeof STREAK_FIGURES)[StreakWidgetState][number];
+
 /** Archivos del widget: los fondos y la llama encendida / apagada. */
 export type StreakFileName = StreakBackground | 'flame' | 'flame-off';
 
@@ -49,30 +70,46 @@ function dayNumber(localDate: string): number {
   return Math.round(Date.UTC(y, m - 1, d) / MS_PER_DAY);
 }
 
-/** Orden de los fondos de un estado en un bloque (un día por fondo), propio de cada usuario. */
-const blockOrder = (userId: string, state: StreakWidgetState, block: number) =>
-  shuffle([...STREAK_BACKGROUNDS[state].keys()], `streak-widget|${userId}|${state}|${block}`);
+/** Orden de las imágenes en un bloque (un día por imagen), propio de cada usuario. */
+const blockOrder = (size: number, userId: string, state: StreakWidgetState, block: number) =>
+  shuffle([...Array(size).keys()], `streak-widget|${userId}|${state}|${block}`);
 
 /**
- * Fondo del día: determinista por usuario, fecha local y estado, así que no cambia al refrescar el
+ * Imagen del día: determinista por usuario, fecha local y estado, así que no cambia al refrescar el
  * widget, al abrir la app ni al recibir datos nuevos. Los días se agrupan en bloques de tantos días como
- * fondos (mínimo 3), con un orden mezclado por usuario: en cada bloque salen todos y nunca se repite el
- * del día anterior (si el primero de un bloque coincide con el último del anterior, se cambia por el
- * segundo; el último de un bloque nunca se toca, así que la regla es estable).
+ * imágenes (mínimo 3), con un orden mezclado por usuario: en cada bloque salen todas y nunca se repite
+ * la del día anterior (si la primera de un bloque coincide con la última del anterior, se cambia por la
+ * segunda; la última de un bloque nunca se toca, así que la regla es estable).
  */
-export function streakBackground(
+function imageOfDay<T>(
+  images: readonly T[],
   userId: string,
   localDate: string,
   state: StreakWidgetState,
-): StreakBackground {
+): T {
   const day = dayNumber(localDate);
-  const size = STREAK_BACKGROUNDS[state].length;
+  const size = images.length;
   const block = Math.floor(day / size);
-  const order = blockOrder(userId, state, block);
-  const previousLast = blockOrder(userId, state, block - 1)[size - 1];
+  const order = blockOrder(size, userId, state, block);
+  const previousLast = blockOrder(size, userId, state, block - 1)[size - 1];
   if (order[0] === previousLast) [order[0], order[1]] = [order[1]!, order[0]!];
-  return STREAK_BACKGROUNDS[state][order[day - block * size]!]!;
+  return images[order[day - block * size]!]!;
 }
+
+/** Fondo del día (iOS). */
+export const streakBackground = (
+  userId: string,
+  localDate: string,
+  state: StreakWidgetState,
+): StreakBackground =>
+  imageOfDay<StreakBackground>(STREAK_BACKGROUNDS[state], userId, localDate, state);
+
+/** Figura del día (Android). */
+export const streakFigure = (
+  userId: string,
+  localDate: string,
+  state: StreakWidgetState,
+): StreakFigure => imageOfDay<StreakFigure>(STREAK_FIGURES[state], userId, localDate, state);
 
 /** Lo que el widget necesita del resumen del servidor. */
 export type StreakSummary = Pick<
@@ -111,6 +148,8 @@ export interface StreakWidgetProps {
   /** URI local de la llama: encendida (naranja) si el día está hecho, apagada (gris) si no. '' = sin llama. */
   flame: string;
   url: string;
+  /** Android: figura del día (nombre del recurso nativo). Sin ella, el zorro de siempre. */
+  figure?: StreakFigure;
   /** Android: agenda (ahora + medianoches), ver withSchedule en content.ts. */
   schedule?: { at: number; card: StreakWidgetProps }[];
 }
@@ -154,6 +193,7 @@ export function streakProps(
     image: input.files[streakBackground(input.userId, localDate, state)] ?? '',
     flame: (state === 'done' ? input.files.flame : input.files['flame-off']) ?? '',
     url: STREAK_WIDGET_LINK,
+    figure: streakFigure(input.userId, localDate, state),
   };
 }
 
