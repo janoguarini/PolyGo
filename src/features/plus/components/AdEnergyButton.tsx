@@ -23,6 +23,8 @@ const POLL_MS = 2_000;
 const POLL_TRIES = 8;
 /** Si al tocar todavía no hay video, se lo espera hasta esto mostrando «Cargando el video…». */
 const WAIT_FOR_AD_MS = 10_000;
+/** Y a la base, para saber si hay regalo: con mala señal no se suma otra espera larga. */
+const GIFT_WAIT_MS = 3_000;
 
 /**
  * «Ver video · +1 de energía» (AdMob recompensado). Sólo aparece si hay anuncios, no es Plus, la
@@ -95,14 +97,31 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
   /** No hubo video: +1 de regalo, «prueba una vez más» o el mensaje de siempre. */
   const withoutVideo = async (): Promise<Phase> => {
     const code = rewardedEnergyAd.lastError ?? 'timeout';
-    try {
-      const status = await adGiftAfterFailure(rewardedEnergyAd.failedInARow, code);
-      if (status !== 'off') track('ad_gift', { result: status, code });
-      return status === 'granted' ? 'gift' : status === 'ready' ? 'try_again' : 'not_ready';
-    } catch {
-      track('ad_gift', { result: 'error', code });
-      return 'not_ready';
+    let late = false;
+    const answer = adGiftAfterFailure(rewardedEnergyAd.failedInARow, code, () => late).then(
+      (status) => {
+        if (status !== 'off') track('ad_gift', { result: status, code });
+        return status;
+      },
+      () => {
+        track('ad_gift', { result: 'error', code });
+        return null;
+      },
+    );
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const tooLong = new Promise<null>((resolve) => {
+      timer = setTimeout(() => {
+        late = true;
+        resolve(null);
+      }, GIFT_WAIT_MS);
+    });
+    const status = await Promise.race([answer, tooLong]);
+    clearTimeout(timer);
+    if (late) {
+      // El regalo pudo haberse dado justo ahí: cuando conteste (o se corte), se vuelve a leer la energía.
+      void answer.then(() => qc.invalidateQueries({ queryKey: ['learning', 'energy'] }));
     }
+    return status === 'granted' ? 'gift' : status === 'ready' ? 'try_again' : 'not_ready';
   };
   const watch = async () => {
     if (busy) return;

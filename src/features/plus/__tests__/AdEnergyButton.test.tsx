@@ -125,6 +125,46 @@ describe('sin video', () => {
     expect(gifts()).toEqual([]);
   });
 
+  describe('con mala señal', () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
+    const pass = (ms: number) => act(async () => void (await jest.advanceTimersByTimeAsync(ms)));
+    const slow = (ms: number, value: unknown) =>
+      new Promise((resolve) => setTimeout(() => resolve(value), ms));
+    const ready = { data: { status: 'ready', ticket: 't1' }, error: null };
+
+    it('a los 3 segundos deja de esperar y no cobra el regalo a espaldas de la persona', async () => {
+      mockRpc.mockImplementation(() => slow(20_000, ready));
+      fail(2);
+      await renderButton();
+      await press();
+      await pass(2_900);
+      expect(screen.getByText('Cargando el video…')).toBeTruthy();
+      await pass(200);
+      expect(screen.getByText(USUAL)).toBeTruthy();
+      await pass(20_000);
+      expect(mockRpc).toHaveBeenCalledTimes(1);
+      expect(screen.getByText(USUAL)).toBeTruthy();
+    });
+
+    it('si el regalo se dio justo ahí, se vuelve a leer la energía cuando contesta', async () => {
+      const reread = jest.spyOn(QueryClient.prototype, 'invalidateQueries');
+      mockRpc.mockImplementation((fn: string) =>
+        fn === 'start_ad_gift' ? Promise.resolve(ready) : slow(8_000, answer('granted')),
+      );
+      fail(2);
+      await renderButton();
+      await press();
+      await pass(3_100);
+      expect(screen.getByText(USUAL)).toBeTruthy();
+      expect(reread).not.toHaveBeenCalled();
+      await pass(6_000);
+      expect(reread).toHaveBeenCalledWith({ queryKey: ['learning', 'energy'] });
+      expect(gifts()).toEqual([{ result: 'granted', code: CODE }]);
+      reread.mockRestore();
+    });
+  });
+
   it('sin red: el mensaje de siempre y ningún regalo prometido', async () => {
     mockRpc.mockResolvedValue({ data: null, error: { message: 'network' } });
     fail(2);

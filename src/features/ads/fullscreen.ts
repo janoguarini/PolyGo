@@ -141,8 +141,12 @@ export function createFullscreenSlot({
     }, delay);
   }
 
-  /** No queda otro intento: quien estaba esperando el anuncio ya no lo espera más. */
+  /**
+   * No queda otro intento: quien estaba esperando el anuncio ya no lo espera más. Ese toque terminó sin
+   * video y cuenta, aunque la misma carga ya haya agotado la espera de un toque anterior.
+   */
   function endRound(): void {
+    if (loadWaiters.length > 0) roundCounted = false;
     roundFailed();
     settleWaiters(false);
   }

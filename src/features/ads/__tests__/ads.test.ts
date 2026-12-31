@@ -532,6 +532,20 @@ describe('servicios de interstitial y rewarded', () => {
       expect(service.failedInARow).toBe(2);
     });
 
+    it('el primer toque agota los 10 segundos y en el segundo falla esa misma carga: son dos', async () => {
+      const { service, ads } = rewardedWith();
+      const first = service.show({ waitMs: 10_000 });
+      await jest.advanceTimersByTimeAsync(10_000);
+      expect(await first).toEqual({ outcome: 'not_ready' });
+      const second = service.show({ waitMs: 10_000 });
+      ads[0]!.emit('error', INTERNAL);
+      await jest.advanceTimersByTimeAsync(1_500);
+      ads[0]!.emit('error', INTERNAL);
+      expect(await second).toEqual({ outcome: 'not_ready' });
+      expect(ads[0]!.loads).toBe(2);
+      expect(service.failedInARow).toBe(2);
+    });
+
     it('la carga del panel que falló sola cuenta como la primera', async () => {
       const { service, ads } = rewardedWith();
       service.preload();

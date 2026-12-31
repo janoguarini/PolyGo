@@ -46,9 +46,14 @@ export const GIFT_AFTER_FAILURES = 2;
 
 /**
  * Después de un intento sin video. Con la primera falla sólo pregunta si le toca (para decirle que pruebe
- * una vez más); desde la segunda, lo cobra. `cause`: el código de Google, o 'timeout'.
+ * una vez más); desde la segunda, lo cobra. `cause`: el código de Google, o 'timeout'. `late`: la persona ya
+ * no espera la respuesta, entonces no se cobra nada nuevo y el regalo queda para el próximo intento.
  */
-export async function adGiftAfterFailure(failures: number, cause: string): Promise<AdGiftStatus> {
+export async function adGiftAfterFailure(
+  failures: number,
+  cause: string,
+  late: () => boolean = () => false,
+): Promise<AdGiftStatus> {
   const rpc = async (fn: string, args: object) => {
     const { data, error } = await requireSupabase().rpc(fn as never, args as never);
     if (error) throw error;
@@ -57,7 +62,7 @@ export async function adGiftAfterFailure(failures: number, cause: string): Promi
   const zone = { p_time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' };
   try {
     const { status, ticket } = await rpc('start_ad_gift', zone);
-    if (status !== 'ready' || failures < GIFT_AFTER_FAILURES) return status;
+    if (status !== 'ready' || failures < GIFT_AFTER_FAILURES || late()) return status;
     return (await rpc('claim_ad_gift', { p_ticket: ticket, p_cause: cause, ...zone })).status;
   } catch (error) {
     if (isMissingRpc(error)) return 'off';
