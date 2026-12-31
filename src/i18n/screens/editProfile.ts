@@ -90,10 +90,6 @@ export const editProfileStrings = defineStrings({
     nameEmpty: 'El nombre no puede quedar vacío.',
     nameInvalid: 'Usa de 2 a 20 caracteres.',
     nameTaken: 'Ese nombre ya está en uso.',
-    tryingOn: (names: string[]) =>
-      `Estás probando ${names.join(' y ')}: ${
-        names.length > 1 ? 'cómpralos para que se guarden.' : 'cómpralo para que se guarde.'
-      }`,
     blockedByAvatar:
       'Ese marco o fondo combina con la skin que estás probando: se guarda cuando la tengas.',
     previewSave:
@@ -163,10 +159,6 @@ export const editProfileStrings = defineStrings({
     nameEmpty: 'Your name can’t be empty.',
     nameInvalid: 'Use 2 to 20 characters.',
     nameTaken: 'That name is already taken.',
-    tryingOn: (names: string[]) =>
-      `You’re trying on ${names.join(' and ')}: ${
-        names.length > 1 ? 'buy them to save them.' : 'buy it to save it.'
-      }`,
     blockedByAvatar:
       'That frame or background goes with the skin you’re trying on: it saves once you own it.',
     previewSave:
@@ -235,10 +227,6 @@ export const editProfileStrings = defineStrings({
     nameEmpty: 'O nome não pode ficar vazio.',
     nameInvalid: 'Use de 2 a 20 caracteres.',
     nameTaken: 'Esse nome já está em uso.',
-    tryingOn: (names: string[]) =>
-      `Você está provando ${names.join(' e ')}: ${
-        names.length > 1 ? 'compre os itens para salvá-los.' : 'compre o item para salvá-lo.'
-      }`,
     blockedByAvatar:
       'Essa moldura ou fundo combina com a skin que você está provando: ela é salva quando você tiver a skin.',
     previewSave:
@@ -307,10 +295,6 @@ export const editProfileStrings = defineStrings({
     nameEmpty: 'Il nome non può restare vuoto.',
     nameInvalid: 'Usa da 2 a 20 caratteri.',
     nameTaken: 'Questo nome è già in uso.',
-    tryingOn: (names: string[]) =>
-      `Stai provando ${names.join(' e ')}: ${
-        names.length > 1 ? 'comprali per salvarli.' : 'compralo per salvarlo.'
-      }`,
     blockedByAvatar:
       'Quella cornice o quello sfondo si abbina alla skin che stai provando: viene salvato quando la avrai.',
     previewSave:
@@ -379,12 +363,6 @@ export const editProfileStrings = defineStrings({
     nameEmpty: 'Ton nom ne peut pas être vide.',
     nameInvalid: 'Utilise 2 à 20 caractères.',
     nameTaken: 'Ce nom est déjà pris.',
-    tryingOn: (names: string[]) =>
-      `Tu essaies ${names.join(' et ')} : ${
-        names.length > 1
-          ? 'il faut les acheter pour les enregistrer.'
-          : 'il faut l’acheter pour l’enregistrer.'
-      }`,
     blockedByAvatar:
       'Ce cadre ou ce fond va avec la skin que tu essaies : il sera enregistré quand tu l’auras.',
     previewSave:

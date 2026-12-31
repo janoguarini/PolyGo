@@ -397,7 +397,7 @@ function unlockHintPt(item: CosmeticItem): string {
       return 'Disponível para assinantes do PolyGo Plus.';
     case 'referral': {
       const n = REFERRAL_ITEM_MILESTONE[item.id as CosmeticId] ?? 10;
-      return `Traga ${n} amigos válidos para desbloquear.`;
+      return `Convide ${n} amigos para o PolyGo para desbloquear.`;
     }
     case 'rank':
       return 'Vença uma partida ranqueada para estrear sua moldura de ranking.';
@@ -433,7 +433,7 @@ function unlockHintIt(item: CosmeticItem): string {
       return 'Disponibile per gli abbonati a PolyGo Plus.';
     case 'referral': {
       const n = REFERRAL_ITEM_MILESTONE[item.id as CosmeticId] ?? 10;
-      return `Porta ${n} amici validi per sbloccarlo.`;
+      return `Invita ${n} amici su PolyGo per sbloccarlo.`;
     }
     case 'rank':
       return 'Vinci una partita classificata per sfoggiare la tua cornice di rango.';
@@ -506,7 +506,7 @@ function unlockHintEn(item: CosmeticItem): string {
       return 'Available to PolyGo Plus subscribers.';
     case 'referral': {
       const n = REFERRAL_ITEM_MILESTONE[item.id as CosmeticId] ?? 10;
-      return `Bring ${n} valid friends to unlock it.`;
+      return `Invite ${n} friends to PolyGo to unlock it.`;
     }
     case 'rank':
       return 'Win a ranked match to debut your rank frame.';
@@ -725,7 +725,7 @@ function unlockHintFr(item: CosmeticItem): string {
       return 'Disponible pour les abonnés PolyGo Plus.';
     case 'referral': {
       const n = REFERRAL_ITEM_MILESTONE[item.id as CosmeticId] ?? 10;
-      return `Invite ${n} amis valides pour le débloquer.`;
+      return `Invite ${n} amis sur PolyGo pour le débloquer.`;
     }
     case 'rank':
       return 'Gagne une partie classée pour étrenner ton cadre de rang.';

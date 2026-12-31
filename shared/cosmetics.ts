@@ -304,7 +304,7 @@ export function unlockHint(item: CosmeticItem): string {
       return 'Disponible para suscriptores PolyGo Plus.';
     case 'referral': {
       const n = REFERRAL_ITEM_MILESTONE[item.id as CosmeticId] ?? 10;
-      return `Consigue ${n} amigos válidos para desbloquearlo.`;
+      return `Invita a ${n} amigos a PolyGo para desbloquearlo.`;
     }
     case 'rank':
       return 'Gana una partida ranked para estrenar tu marco de rango.';

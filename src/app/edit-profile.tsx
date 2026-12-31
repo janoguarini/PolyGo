@@ -191,7 +191,8 @@ function EditProfileForm({
   const buying = (id: string | null) => toBuy.some((item) => item.id === id);
   const price = toBuy.reduce((sum, item) => sum + (item.price ?? 0), 0);
   const missing = Math.max(0, price - balance);
-  const tryingOn = trial.filter((item) => !toBuy.includes(item)).map((item) => ct.name(item));
+  // Lo que no se vende: qué hay que hacer para conseguirlo (Diamante en tal idioma, invitar amigos…).
+  const toEarn = trial.filter((item) => !toBuy.includes(item));
   // El avatar que queda guardado: el propio o el que se compra al guardar (una skin que no se vende,
   // como la de Plus, se prueba pero no se guarda).
   const savedAvatar = usable(avatarId) || buying(avatarId) ? avatarId : profile.avatar_id;
@@ -395,10 +396,12 @@ function EditProfileForm({
         <>
           {save.isError ? <FormMessage tone="error" message={toUserMessage(save.error)} /> : null}
           {purchaseDone ? <FormMessage tone="success" message={t.purchased(boughtCount)} /> : null}
-          {tryingOn.length > 0 ? (
-            <Text variant="caption" align="center">
-              {t.tryingOn(tryingOn)}
-            </Text>
+          {toEarn.length > 0 ? (
+            toEarn.map((item) => (
+              <Text key={item.id} variant="bodyStrong" color="textStrong" align="center">
+                {`${ct.name(item)}: ${ct.unlockHint(item)}`}
+              </Text>
+            ))
           ) : blockedByAvatar ? (
             <Text variant="caption" align="center">
               {t.blockedByAvatar}

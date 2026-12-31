@@ -131,6 +131,18 @@ describe('probar un avatar cambia sólo el avatar', () => {
   });
 });
 
+describe('lo que no se compra dice cómo se consigue, arriba de «Guardar cambios»', () => {
+  it.each([
+    ['Zorro Italiano', 'Zorro Italiano: Llega a Diamante en el Ranked de italiano.'],
+    ['Explorador Social', 'Explorador Social: Invita a 5 amigos a PolyGo para desbloquearlo.'],
+  ])('%s', async (name, hint) => {
+    await render(<EditProfileScreen />, { wrapper });
+    await fireEvent.press(screen.getByText(name));
+    expect(screen.getByText(hint)).toBeTruthy();
+    expect(screen.queryByText(/cómpralo/)).toBeNull();
+  });
+});
+
 describe('cambiar el nombre', () => {
   const type = async (name: string) => {
     await render(<EditProfileScreen />, { wrapper });
