@@ -39,7 +39,7 @@ export const battleScreenStrings = defineStrings({
     noMatchesIn: (code: string | null | undefined) =>
       `Todavía no hay partidas en ${languageName(code, 'es').toLowerCase()}`,
     noMatchesBody:
-      'Las partidas se habilitan cuando el nivel A1 de este idioma esté completo. Para jugar, cambia a otro idioma desde tu perfil.',
+      'Las partidas en este idioma se habilitan muy pronto. Para jugar, cambia a otro idioma desde tu perfil.',
     back: 'Volver',
     serverMissingDev:
       'Falta o es inválida EXPO_PUBLIC_BATTLE_SERVER_URL (en desarrollo puede ser http). Los desafíos con amigos siguen funcionando.',
@@ -122,7 +122,7 @@ export const battleScreenStrings = defineStrings({
     noMatchesIn: (code: string | null | undefined) =>
       `No matches in ${languageName(code, 'en')} yet`,
     noMatchesBody:
-      'Matches open up once the A1 level for this language is complete. To play, switch to another language from your profile.',
+      'Matches in this language open very soon. To play, switch to another language from your profile.',
     back: 'Back',
     serverMissingDev:
       'EXPO_PUBLIC_BATTLE_SERVER_URL is missing or invalid (in development it can be http). Friend challenges still work.',
@@ -207,7 +207,7 @@ export const battleScreenStrings = defineStrings({
     noMatchesIn: (code: string | null | undefined) =>
       `Ainda não há partidas em ${ptLanguage(code)}`,
     noMatchesBody:
-      'As partidas são liberadas quando o nível A1 deste idioma estiver completo. Para jogar, mude para outro idioma no seu perfil.',
+      'As partidas neste idioma serão liberadas muito em breve. Para jogar, mude para outro idioma no seu perfil.',
     back: 'Voltar',
     serverMissingDev:
       'EXPO_PUBLIC_BATTLE_SERVER_URL está faltando ou é inválida (em desenvolvimento pode ser http). Os desafios com amigos continuam funcionando.',
@@ -290,7 +290,7 @@ export const battleScreenStrings = defineStrings({
     noMatchesIn: (code: string | null | undefined) =>
       `Non ci sono ancora partite in ${itLanguage(code)}`,
     noMatchesBody:
-      'Le partite si sbloccano quando il livello A1 di questa lingua è completo. Per giocare, passa a un’altra lingua dal tuo profilo.',
+      'Le partite in questa lingua si sbloccano molto presto. Per giocare, passa a un’altra lingua dal tuo profilo.',
     back: 'Indietro',
     serverMissingDev:
       'EXPO_PUBLIC_BATTLE_SERVER_URL manca o non è valida (in sviluppo può essere http). Le sfide con gli amici continuano a funzionare.',
@@ -374,7 +374,7 @@ export const battleScreenStrings = defineStrings({
     noMatchesIn: (code: string | null | undefined) =>
       `Pas encore de matchs en ${languageName(code, 'fr').toLowerCase()}`,
     noMatchesBody:
-      'Les matchs s’ouvrent quand le niveau A1 de cette langue est complet. Pour jouer, passe à une autre langue depuis ton profil.',
+      'Les matchs dans cette langue ouvrent très bientôt. Pour jouer, passe à une autre langue depuis ton profil.',
     back: 'Retour',
     serverMissingDev:
       'EXPO_PUBLIC_BATTLE_SERVER_URL manque ou est invalide (en développement, ça peut être http). Les défis entre amis marchent toujours.',

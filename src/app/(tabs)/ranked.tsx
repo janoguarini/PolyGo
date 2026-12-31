@@ -16,7 +16,6 @@ import {
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
-import { languageConfig } from '@shared/languages';
 import { getRank, isPlaced } from '@shared/ranking';
 
 import {
@@ -37,7 +36,7 @@ import {
   gradients,
 } from '@/design-system';
 import { useTraining } from '@/features/coach/plan/train';
-import { rankedDisabled } from '@/features/battle/availability';
+import { rankedDisabled, rankedOpen } from '@/features/battle/availability';
 import { warmBattleServer } from '@/features/battle/client';
 import { battleStrings } from '@/features/battle/strings';
 import { useActiveSeason, useMyProfile } from '@/features/profile/hooks';
@@ -130,8 +129,8 @@ export default function RankedScreen() {
         ) : null}
       </View>
 
-      {!languageConfig(me.data.profile.target_language).ranked ? (
-        // Idiomas en preparación: sin banco de palabras suficiente para Word Rush.
+      {!rankedOpen(me.data) ? (
+        // Idiomas en preparación.
         <Card style={styles.matchCard}>
           <Text variant="overline">{t.modeWordRush}</Text>
           <Text variant="heading">{t.comingSoon(me.data.profile.target_language)}</Text>

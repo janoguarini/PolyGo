@@ -13,7 +13,7 @@ export const rankedScreenStrings = defineStrings({
     comingSoon: (code: string | null | undefined) =>
       `Ranked en ${languageName(code, 'es').toLowerCase()} llega pronto`,
     comingSoonBody:
-      'Las partidas se habilitan cuando el nivel A1 de este idioma esté completo. Para jugar ahora, cambia a otro idioma desde tu perfil: tu progreso en cada idioma se guarda.',
+      'Las partidas en este idioma se habilitan muy pronto. Para jugar ahora, cambia a otro idioma desde tu perfil: tu progreso en cada idioma se guarda.',
     goToProfile: 'Ir al perfil',
     disabledBody:
       'Las partidas Ranked y la práctica están desactivadas en esta versión de PolyGo. Puedes seguir desafiando a tus amigos: esas partidas no mueven el ELO.',
@@ -46,7 +46,7 @@ export const rankedScreenStrings = defineStrings({
     comingSoon: (code: string | null | undefined) =>
       `Ranked in ${languageName(code, 'en')} is coming soon`,
     comingSoonBody:
-      'Matches open up once the A1 level for this language is complete. To play now, switch to another language from your profile. Your progress in each language is saved.',
+      'Matches in this language open very soon. To play now, switch to another language from your profile. Your progress in each language is saved.',
     goToProfile: 'Go to profile',
     disabledBody:
       'Ranked matches and practice are turned off in this version of PolyGo. You can still challenge your friends: those matches don’t affect ELO.',
@@ -79,7 +79,7 @@ export const rankedScreenStrings = defineStrings({
     comingSoon: (code: string | null | undefined) =>
       `Ranked em ${languageName(code, 'pt-BR').toLowerCase()} chega em breve`,
     comingSoonBody:
-      'As partidas são liberadas quando o nível A1 deste idioma estiver completo. Para jogar agora, mude para outro idioma no seu perfil: seu progresso em cada idioma fica salvo.',
+      'As partidas neste idioma serão liberadas muito em breve. Para jogar agora, mude para outro idioma no seu perfil: seu progresso em cada idioma fica salvo.',
     goToProfile: 'Ir para o perfil',
     disabledBody:
       'As partidas Ranked e o treino estão desativados nesta versão do PolyGo. Você ainda pode desafiar seus amigos: essas partidas não mexem no ELO.',
@@ -112,7 +112,7 @@ export const rankedScreenStrings = defineStrings({
     comingSoon: (code: string | null | undefined) =>
       `Ranked in ${languageName(code, 'it').toLowerCase()} arriva presto`,
     comingSoonBody:
-      'Le partite si sbloccano quando il livello A1 di questa lingua è completo. Per giocare ora, passa a un’altra lingua dal tuo profilo: i tuoi progressi in ogni lingua restano salvati.',
+      'Le partite in questa lingua si sbloccano molto presto. Per giocare ora, passa a un’altra lingua dal tuo profilo: i tuoi progressi in ogni lingua restano salvati.',
     goToProfile: 'Vai al profilo',
     disabledBody:
       'Le partite Ranked e l’allenamento sono disattivati in questa versione di PolyGo. Puoi comunque sfidare i tuoi amici: quelle partite non cambiano l’ELO.',
@@ -145,7 +145,7 @@ export const rankedScreenStrings = defineStrings({
     comingSoon: (code: string | null | undefined) =>
       `Ranked en ${languageName(code, 'fr').toLowerCase()} arrive bientôt`,
     comingSoonBody:
-      'Les matchs s’ouvrent quand le niveau A1 de cette langue est complet. Pour jouer maintenant, passe à une autre langue depuis ton profil : ta progression dans chaque langue est sauvegardée.',
+      'Les matchs dans cette langue ouvrent très bientôt. Pour jouer maintenant, passe à une autre langue depuis ton profil : ta progression dans chaque langue est sauvegardée.',
     goToProfile: 'Aller au profil',
     disabledBody:
       'Les matchs Ranked et l’entraînement sont désactivés dans cette version de PolyGo. Tu peux toujours défier tes amis : ces matchs ne touchent pas à l’ELO.',

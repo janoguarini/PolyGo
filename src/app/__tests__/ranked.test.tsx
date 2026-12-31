@@ -4,11 +4,13 @@ import RankedScreen from '../(tabs)/ranked';
 
 // Disponibilidad de Ranked según la configuración de la build: cada test elige el estado.
 let mockDisabled = false;
+let mockOpen = true;
 jest.mock('@/features/battle/availability', () => ({
   RANKED_UNAVAILABLE_TITLE: 'Ranked no está disponible en esta versión',
   get rankedDisabled() {
     return mockDisabled;
   },
+  rankedOpen: () => mockOpen,
 }));
 
 const mockPush = jest.fn();
@@ -29,7 +31,7 @@ jest.mock('@/features/profile/hooks', () => ({
     isPending: false,
     isError: false,
     isRefetching: false,
-    data: { profile: { target_language: 'en' }, rating: null },
+    data: { profile: { target_language: 'en' }, rating: { rating: 100, wins: 0, games_played: 0 } },
     refetch: jest.fn(),
   }),
   useActiveSeason: () => ({ data: null }),
@@ -71,6 +73,16 @@ describe('pestaña Ranked', () => {
       pathname: '/battle',
       params: { mode: 'practice' },
     });
+  });
+
+  it('idioma que la base todavía no abrió: «llega pronto», sin botón de jugar', async () => {
+    mockDisabled = false;
+    mockOpen = false;
+    await render(<RankedScreen />);
+    mockOpen = true;
+
+    expect(screen.getByText(/llega pronto/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Buscar partida' })).toBeNull();
   });
 
   it('un único modo, Word Rush, sin textos explicativos (sin selector ni Arcade)', async () => {

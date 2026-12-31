@@ -51,7 +51,7 @@ import { ArcadeSearching } from '@/features/battle/arcade/ArcadeSearching';
 import { ArcadeStage } from '@/features/battle/arcade/ArcadeStage';
 import { arcade, arcadeText } from '@/features/battle/arcade/theme';
 import { battleGivesXp, isRankedSearch, matchLabel, ratingNote } from '@/features/battle/labels';
-import { rankedDisabled } from '@/features/battle/availability';
+import { rankedDisabled, rankedOpen } from '@/features/battle/availability';
 import { battleErrorMessage, battleServerConfigured } from '@/features/battle/client';
 import { usesArcadeShell } from '@/features/battle/format';
 import { playerLook } from '@/features/battle/rivalLook';
@@ -149,12 +149,12 @@ export default function BattleScreen() {
     /** Dificultad elegida al crear el código en /challenge-friend (como en las salas). */
     difficulty?: string;
   }>();
-  const targetLanguage = useMyProfile().data?.profile.target_language;
+  const me = useMyProfile().data;
   const isChallenge = params.challenge === 'host' || Boolean(params.code);
-  // Idiomas sin banco de palabras suficiente: no hay Ranked. Los desafíos van en el idioma elegido al
+  // Idiomas en preparación: no hay Ranked. Los desafíos van en el idioma elegido al
   // crearlos (siempre uno con partidas; la base lo controla), no en el del perfil.
-  if (!isChallenge && targetLanguage && !languageConfig(targetLanguage).ranked) {
-    return <RankedUnavailable language={targetLanguage} />;
+  if (!isChallenge && me && !rankedOpen(me)) {
+    return <RankedUnavailable language={me.profile.target_language} />;
   }
   if (params.challenge === 'host') {
     return (
