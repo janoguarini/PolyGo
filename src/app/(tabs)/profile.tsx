@@ -6,10 +6,10 @@ import { LearningStats } from '@/features/learning/components/LearningStats';
 import { useLearningSummary } from '@/features/learning/hooks';
 import { usePrefetchLanguagePaths } from '@/features/profile/components/LanguagesRow';
 import { CompetitiveHistory } from '@/features/profile/components/CompetitiveHistory';
+import { MyAchievementsCard } from '@/features/profile/components/Medals';
 import { MyPlayerCard } from '@/features/profile/components/MyPlayerCard';
 import { RankSummaryCard } from '@/features/profile/components/ProfileHeader';
 import {
-  AchievementsCard,
   LanguagesCard,
   PlusCard,
   ProfileTopBar,
@@ -65,7 +65,7 @@ export default function ProfileScreen() {
       <StatsRow rating={rating} streak={streak ?? 0} />
       <LanguagesCard current={profile.target_language} startLevel={startLevel} />
       <LearningStats />
-      <AchievementsCard />
+      <MyAchievementsCard />
       <PlusCard />
       {rating ? <CompetitiveHistory /> : null}
     </Screen>

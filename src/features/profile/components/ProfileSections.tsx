@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { BarChart3, ChevronRight, Crown, Flame, Settings, Trophy } from 'lucide-react-native';
+import { BarChart3, ChevronRight, Crown, Flame, Settings } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Alert, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
@@ -18,12 +18,11 @@ import type { PlayerRatingRow } from '@/lib/database.types';
 
 import { useSwitchCourse } from '@/features/courses/hooks';
 
-import { useMyAchievements, useMyStandings } from '../hooks';
+import { useMyStandings } from '../hooks';
 import { flameTier } from '@/features/learning/streakLevels';
 
 import { useLanguageRows, type LanguageProgressRow } from '../languageProgress';
 import { sectionsStrings } from '../strings';
-import { AchievementsCarousel } from './AchievementsCarousel';
 import { LanguageRankBadge, sortByStanding, useLanguageRankText } from './LanguageRank';
 import { AppImage } from '@/design-system/components/AppImage';
 import { plusHref } from '@/features/plus/plusLink';
@@ -264,24 +263,6 @@ export function LanguagesCard({ current, startLevel }: { current: string; startL
           </Pressable>
         ))
       )}
-    </BrandCard>
-  );
-}
-
-/** Logros: desbloqueados sobre el total y las familias destacadas. */
-export function AchievementsCard() {
-  const t = useStrings(sectionsStrings);
-  const achievements = useMyAchievements();
-  const total = achievements.data?.length;
-  const unlocked = achievements.data?.filter((a) => a.unlockedAt).length;
-  return (
-    <BrandCard>
-      <SectionTitle
-        icon={<Trophy color={colors.gold} size={20} />}
-        title={total ? t.achievementsCount(unlocked ?? 0, total) : t.achievements}
-        action={{ label: t.seeAll, onPress: () => router.push('/achievements') }}
-      />
-      <AchievementsCarousel />
     </BrandCard>
   );
 }

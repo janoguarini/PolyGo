@@ -1,10 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import { familyByMetric } from '@shared/achievements';
-
 import type { MatchHistoryEntry } from '../api';
-import { FamilyRow } from '../components/AchievementBadge';
-import type { FamilyProgress } from '../families';
 import { MatchHistoryItem } from '../components/MatchHistoryItem';
 import { RatingChart } from '../components/RatingChart';
 
@@ -24,21 +20,6 @@ function match(overrides: Partial<MatchHistoryEntry>): MatchHistoryEntry {
     ratingAfter: 1024,
     opponent: { id: 'u2', username: 'bob', avatarId: 'flame', isBot: false },
     opponentScore: 600,
-    ...overrides,
-  };
-}
-
-function progress(metric: string, overrides: Partial<FamilyProgress> = {}): FamilyProgress {
-  const family = familyByMetric(metric)!;
-  return {
-    family,
-    level: 1,
-    maxLevel: family.tiers.length,
-    current: family.tiers[0]!,
-    next: family.tiers[1]!,
-    value: 2,
-    ratio: 0.25,
-    lastUnlockedAt: '2026-10-29T12:00:00Z',
     ...overrides,
   };
 }
@@ -80,42 +61,6 @@ describe('MatchHistoryItem', () => {
     expect(screen.getByText('Jugador eliminado')).toBeTruthy();
     expect(screen.getByText('Derrota')).toBeTruthy();
     expect(screen.getByText('900–600 · −18')).toBeTruthy();
-  });
-});
-
-describe('FamilyRow', () => {
-  it('muestra el nivel, el próximo objetivo y el avance', async () => {
-    await render(<FamilyRow progress={progress('lessons_completed')} rankedAvailable={false} />);
-    expect(screen.getByText('Erudito')).toBeTruthy();
-    expect(screen.getByText('Nivel 1/6')).toBeTruthy();
-    expect(screen.getByText('Completa 5 lecciones distintas.')).toBeTruthy();
-    expect(screen.getByText('2/5')).toBeTruthy();
-  });
-
-  it('marca los competitivos sin niveles como no disponibles mientras Ranked no abra', async () => {
-    await render(
-      <FamilyRow
-        progress={progress('wins', { level: 0, current: null, value: 0, ratio: 0 })}
-        rankedAvailable={false}
-      />,
-    );
-    expect(screen.getByText('Disponible cuando abra Ranked')).toBeTruthy();
-  });
-
-  it('una familia completa no muestra barra de avance', async () => {
-    const family = familyByMetric('reviews_completed')!;
-    await render(
-      <FamilyRow
-        progress={progress('reviews_completed', {
-          level: family.tiers.length,
-          current: family.tiers.at(-1)!,
-          next: null,
-          ratio: 1,
-        })}
-        rankedAvailable
-      />,
-    );
-    expect(screen.getByText(/^¡Completo!/)).toBeTruthy();
   });
 });
 

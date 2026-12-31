@@ -5,7 +5,7 @@ import { ACHIEVEMENT_FAMILIES } from '@shared/achievements';
 import PlayerAchievementsScreen from '../player-achievements/[id]';
 
 jest.mock('expo-router', () => ({
-  router: { back: jest.fn(), push: jest.fn() },
+  router: { back: jest.fn(), push: jest.fn(), navigate: jest.fn() },
   useLocalSearchParams: () => ({ id: 'u1' }),
 }));
 jest.mock('react-native-safe-area-context', () => {
@@ -16,8 +16,16 @@ jest.mock('react-native-safe-area-context', () => {
   };
 });
 
+jest.mock('@/features/learning/nextLesson', () => ({
+  useNextLessonId: () => undefined,
+  openLesson: jest.fn(),
+}));
+const mockTrack = jest.fn();
+jest.mock('@/lib/analytics', () => ({ track: (...a: unknown[]) => mockTrack(...a) }));
+
 const streak = ACHIEVEMENT_FAMILIES.find((f) => f.metric === 'best_streak_days')!;
 let mockProfile: unknown;
+let mockMine: unknown;
 jest.mock('@/features/profile/hooks', () => ({
   usePublicProfile: () => ({
     isPending: false,
@@ -26,12 +34,13 @@ jest.mock('@/features/profile/hooks', () => ({
     data: mockProfile,
     refetch: jest.fn(),
   }),
+  useMyAchievements: () => ({ data: mockMine }),
 }));
 
 const base = { id: 'u1', username: 'ana', is_public: true };
 
 describe('Logros de otro jugador', () => {
-  it('tocar un logro muestra qué consiguió (con fecha) y el próximo nivel', async () => {
+  it('tocar una medalla muestra qué consiguió, cuándo, y cómo voy yo', async () => {
     mockProfile = {
       ...base,
       achievements: [
@@ -51,16 +60,33 @@ describe('Logros de otro jugador', () => {
         },
       ],
     };
+    mockMine = streak.tiers.map((tier) => ({
+      id: tier.id,
+      threshold: tier.threshold,
+      progress: Math.min(27, tier.threshold),
+      unlockedAt: tier.threshold <= 27 ? '2026-12-01T12:00:00Z' : null,
+    }));
     await render(<PlayerAchievementsScreen />);
-    expect(screen.getByText('Logros de @ana')).toBeTruthy();
-    expect(screen.queryByText('LOGRADO')).toBeNull();
-    await fireEvent.press(screen.getByRole('button', { name: /^En llamas, nivel 2/ }));
-    expect(screen.getByText('LOGRADO')).toBeTruthy();
-    expect(screen.getByText(streak.tiers[0]!.description)).toBeTruthy();
-    expect(screen.getByText(streak.tiers[1]!.description)).toBeTruthy();
-    expect(screen.getByText(/NIV 1 el 3 nov/)).toBeTruthy();
-    expect(screen.getByText('PRÓXIMO')).toBeTruthy();
-    expect(screen.getByText(streak.tiers[2]!.description)).toBeTruthy();
+    expect(screen.getByText('Logros de ana')).toBeTruthy();
+    expect(screen.getByText('1 de 13')).toBeTruthy();
+    await fireEvent(screen.getByTestId('medal-grid'), 'layout', {
+      nativeEvent: { layout: { width: 360 } },
+    });
+    await fireEvent.press(screen.getByRole('button', { name: 'En llamas: 7 días seguidos' }));
+    expect(screen.getByText('Medalla de Plata: 7 días seguidos')).toBeTruthy();
+    expect(screen.getByLabelText('Bronce: 3 días seguidos, conseguido el 3 de noviembre de 2026'));
+    expect(screen.getByLabelText('Oro: 14 días seguidos, bloqueado')).toBeTruthy();
+    // Cómo voy yo, y nada para hacer.
+    expect(
+      screen.getByText('Estudia todos los días sin cortar. Tú: 27 días seguidos.'),
+    ).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Hacer una lección' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Entendido' })).toBeTruthy();
+    expect(mockTrack).toHaveBeenCalledWith('achievement_opened', {
+      achievement: 'best_streak_days',
+      level: 2,
+      owner: 'other',
+    });
   });
 
   it('perfil privado: no muestra logros', async () => {

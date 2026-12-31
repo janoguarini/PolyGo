@@ -31,31 +31,6 @@ const EN_FAMILY_TITLES: Record<string, string> = {
   peak_rating: 'Climber',
 };
 
-const s = (n: number, one: string, many: string) => (n === 1 ? one : many);
-
-const EN_TIER_DESCRIPTIONS: Record<string, (n: number, tier: AchievementTier) => string> = {
-  best_streak_days: (n) => `Study ${n} days in a row.`,
-  goal_days: (n) => `Hit your daily goal on ${n} ${s(n, 'day', 'days')}.`,
-  lessons_completed: (n) =>
-    n === 1 ? 'Complete your first lesson.' : `Complete ${n} different lessons.`,
-  perfect_lessons: (n) =>
-    n === 1
-      ? 'Finish a lesson with no mistakes (golden lesson).'
-      : `Finish ${n} different lessons with no mistakes.`,
-  stars_earned: (n) => `Collect ${n} stars on the lesson path.`,
-  fast_answers: (n) => `Answer correctly ${n} times in under 2 seconds.`,
-  words_seen: (n) => `Study ${n} words.`,
-  words_mastered: (n) => `Master ${n} words with spaced reviews.`,
-  reviews_completed: (n) => (n === 1 ? 'Complete your first review.' : `Complete ${n} reviews.`),
-  games_played: (n) => `Play ${n} ranked matches.`,
-  wins: (n) => (n === 1 ? 'Win a ranked match.' : `Win ${n} ranked matches.`),
-  best_win_streak: (n) => `Win ${n} ranked matches in a row.`,
-  peak_rating: (n, tier) => {
-    const id = tier.id.replace(/^peak_/, '') as TierId;
-    return `Reach ${tierName(id, 'en') ?? id} (${n} ELO).`;
-  },
-};
-
 const PT_FAMILY_TITLES: Record<string, string> = {
   best_streak_days: 'Pegando fogo',
   goal_days: 'Focado na meta',
@@ -118,166 +93,38 @@ const LEVEL_WORD: Partial<Record<InterfaceLanguage, string>> = {
   fr: 'Niveau',
 };
 
-const PT_TIER_DESCRIPTIONS: Record<string, (n: number, tier: AchievementTier) => string> = {
-  best_streak_days: (n) => `Estude ${n} dias seguidos.`,
-  goal_days: (n) => `Cumpra sua meta diária em ${n} ${s(n, 'dia', 'dias')}.`,
-  lessons_completed: (n) =>
-    n === 1 ? 'Complete sua primeira lição.' : `Complete ${n} lições diferentes.`,
-  perfect_lessons: (n) =>
-    n === 1
-      ? 'Termine uma lição sem erros (lição dourada).'
-      : `Termine ${n} lições diferentes sem erros.`,
-  stars_earned: (n) => `Junte ${n} estrelas na trilha de lições.`,
-  fast_answers: (n) => `Responda certo ${n} vezes em menos de 2 segundos.`,
-  words_seen: (n) => `Estude ${n} palavras.`,
-  words_mastered: (n) => `Domine ${n} palavras com revisões espaçadas.`,
-  reviews_completed: (n) =>
-    n === 1 ? 'Complete sua primeira revisão.' : `Complete ${n} revisões.`,
-  games_played: (n) => `Jogue ${n} partidas ranked.`,
-  wins: (n) => (n === 1 ? 'Vença uma partida ranked.' : `Vença ${n} partidas ranked.`),
-  best_win_streak: (n) => `Vença ${n} partidas ranked seguidas.`,
-  peak_rating: (n, tier) => {
-    const id = tier.id.replace(/^peak_/, '') as TierId;
-    return `Chegue a ${tierName(id, 'pt-BR') ?? id} (${n} ELO).`;
-  },
-};
-
-const IT_TIER_DESCRIPTIONS: Record<string, (n: number, tier: AchievementTier) => string> = {
-  best_streak_days: (n) => `Studia per ${n} giorni di fila.`,
-  goal_days: (n) => `Raggiungi il tuo obiettivo giornaliero per ${n} ${s(n, 'giorno', 'giorni')}.`,
-  lessons_completed: (n) =>
-    n === 1 ? 'Completa la tua prima lezione.' : `Completa ${n} lezioni diverse.`,
-  perfect_lessons: (n) =>
-    n === 1
-      ? 'Finisci una lezione senza errori (lezione d’oro).'
-      : `Finisci ${n} lezioni diverse senza errori.`,
-  stars_earned: (n) => `Raccogli ${n} stelle nel percorso delle lezioni.`,
-  fast_answers: (n) => `Rispondi correttamente ${n} volte in meno di 2 secondi.`,
-  words_seen: (n) => `Studia ${n} parole.`,
-  words_mastered: (n) => `Padroneggia ${n} parole con ripassi distanziati.`,
-  reviews_completed: (n) => (n === 1 ? 'Completa il tuo primo ripasso.' : `Completa ${n} ripassi.`),
-  games_played: (n) => `Gioca ${n} partite ranked.`,
-  wins: (n) => (n === 1 ? 'Vinci una partita ranked.' : `Vinci ${n} partite ranked.`),
-  best_win_streak: (n) => `Vinci ${n} partite ranked di fila.`,
-  peak_rating: (n, tier) => {
-    const id = tier.id.replace(/^peak_/, '') as TierId;
-    return `Raggiungi ${tierName(id, 'it') ?? id} (${n} ELO).`;
-  },
-};
-
-const sFr = (n: number, one: string, many: string) => (n <= 1 ? one : many);
-
-const FR_TIER_DESCRIPTIONS: Record<string, (n: number, tier: AchievementTier) => string> = {
-  best_streak_days: (n) => `Étudie ${n} ${sFr(n, 'jour', 'jours')} d’affilée.`,
-  goal_days: (n) => `Atteins ton objectif quotidien ${n} ${sFr(n, 'jour', 'jours')}.`,
-  lessons_completed: (n) =>
-    n === 1 ? 'Termine ta première leçon.' : `Termine ${n} leçons différentes.`,
-  perfect_lessons: (n) =>
-    n === 1
-      ? 'Termine une leçon sans faute (leçon dorée).'
-      : `Termine ${n} leçons différentes sans faute.`,
-  stars_earned: (n) => `Récolte ${n} ${sFr(n, 'étoile', 'étoiles')} sur le parcours de leçons.`,
-  fast_answers: (n) => `Réponds juste ${n} fois en moins de 2 secondes.`,
-  words_seen: (n) => `Étudie ${n} ${sFr(n, 'mot', 'mots')}.`,
-  words_mastered: (n) => `Maîtrise ${n} ${sFr(n, 'mot', 'mots')} grâce aux révisions espacées.`,
-  reviews_completed: (n) => (n === 1 ? 'Termine ta première révision.' : `Termine ${n} révisions.`),
-  games_played: (n) => `Joue ${n} ${sFr(n, 'partie', 'parties')} Ranked.`,
-  wins: (n) => (n === 1 ? 'Gagne une partie Ranked.' : `Gagne ${n} parties Ranked.`),
-  best_win_streak: (n) => `Gagne ${n} parties Ranked d’affilée.`,
-  peak_rating: (n, tier) => {
-    const id = tier.id.replace(/^peak_/, '') as TierId;
-    return `Atteins ${tierName(id, 'fr') ?? id} (${n} ELO).`;
-  },
-};
-
 type Family = Pick<AchievementFamilyDef, 'metric' | 'title'>;
 
 export const achievementStrings = defineStrings({
   es: {
     familyTitle: (family: Family) => family.title,
-    tierDescription: (_family: Family, tier: AchievementTier) => tier.description,
-    familyA11y: (title: string, level: number, max: number) => `${title}, nivel ${level} de ${max}`,
-    nextA11y: (description: string, value: number, threshold: number) =>
-      `Próximo: ${description} Progreso ${value} de ${threshold}.`,
-    complete: 'Completo.',
-    completeBang: '¡Completo!',
-    levelOf: (level: number, max: number) => `Nivel ${level}/${max}`,
-    pendingRanked: 'Disponible cuando abra Ranked',
-    progressOf: (title: string) => `Progreso de ${title}`,
-    ribbon: (level: number) => `NIV ${level}`,
-    seeAllA11y: 'Ver todos los logros.',
     loadError: 'No pudimos cargar tus logros.',
     loading: 'Cargando logros…',
+    seeAll: 'Ver todos',
   },
   en: {
     familyTitle: (family: Family) => EN_FAMILY_TITLES[family.metric] ?? family.title,
-    tierDescription: (family: Family, tier: AchievementTier) =>
-      EN_TIER_DESCRIPTIONS[family.metric]?.(tier.threshold, tier) ?? tier.description,
-    familyA11y: (title: string, level: number, max: number) => `${title}, level ${level} of ${max}`,
-    nextA11y: (description: string, value: number, threshold: number) =>
-      `Next: ${description} Progress ${value} of ${threshold}.`,
-    complete: 'Complete.',
-    completeBang: 'Complete!',
-    levelOf: (level: number, max: number) => `Level ${level}/${max}`,
-    pendingRanked: 'Available when Ranked opens',
-    progressOf: (title: string) => `${title} progress`,
-    ribbon: (level: number) => `LVL ${level}`,
-    seeAllA11y: 'See all achievements.',
     loadError: 'We couldn’t load your achievements.',
     loading: 'Loading achievements…',
+    seeAll: 'See all',
   },
   'pt-BR': {
     familyTitle: (family: Family) => PT_FAMILY_TITLES[family.metric] ?? family.title,
-    tierDescription: (family: Family, tier: AchievementTier) =>
-      PT_TIER_DESCRIPTIONS[family.metric]?.(tier.threshold, tier) ?? tier.description,
-    familyA11y: (title: string, level: number, max: number) => `${title}, nível ${level} de ${max}`,
-    nextA11y: (description: string, value: number, threshold: number) =>
-      `Próximo: ${description} Progresso ${value} de ${threshold}.`,
-    complete: 'Completo.',
-    completeBang: 'Completo!',
-    levelOf: (level: number, max: number) => `Nível ${level}/${max}`,
-    pendingRanked: 'Disponível quando o Ranked abrir',
-    progressOf: (title: string) => `Progresso de ${title}`,
-    ribbon: (level: number) => `NV ${level}`,
-    seeAllA11y: 'Ver todas as conquistas.',
     loadError: 'Não conseguimos carregar suas conquistas.',
     loading: 'Carregando conquistas…',
+    seeAll: 'Ver todas',
   },
   it: {
     familyTitle: (family: Family) => IT_FAMILY_TITLES[family.metric] ?? family.title,
-    tierDescription: (family: Family, tier: AchievementTier) =>
-      IT_TIER_DESCRIPTIONS[family.metric]?.(tier.threshold, tier) ?? tier.description,
-    familyA11y: (title: string, level: number, max: number) =>
-      `${title}, livello ${level} di ${max}`,
-    nextA11y: (description: string, value: number, threshold: number) =>
-      `Prossimo: ${description} Progresso ${value} di ${threshold}.`,
-    complete: 'Completato.',
-    completeBang: 'Completato!',
-    levelOf: (level: number, max: number) => `Livello ${level}/${max}`,
-    pendingRanked: 'Disponibile quando apre il Ranked',
-    progressOf: (title: string) => `Progresso di ${title}`,
-    ribbon: (level: number) => `LIV ${level}`,
-    seeAllA11y: 'Vedi tutti i traguardi.',
     loadError: 'Non siamo riusciti a caricare i tuoi traguardi.',
     loading: 'Caricamento traguardi…',
+    seeAll: 'Vedi tutti',
   },
   fr: {
     familyTitle: (family: Family) => FR_FAMILY_TITLES[family.metric] ?? family.title,
-    tierDescription: (family: Family, tier: AchievementTier) =>
-      FR_TIER_DESCRIPTIONS[family.metric]?.(tier.threshold, tier) ?? tier.description,
-    familyA11y: (title: string, level: number, max: number) =>
-      `${title}, niveau ${level} sur ${max}`,
-    nextA11y: (description: string, value: number, threshold: number) =>
-      `Prochain : ${description} Progression ${value} sur ${threshold}.`,
-    complete: 'Terminé.',
-    completeBang: 'Terminé !',
-    levelOf: (level: number, max: number) => `Niveau ${level}/${max}`,
-    pendingRanked: 'Disponible à l’ouverture du Ranked',
-    progressOf: (title: string) => `Progression de ${title}`,
-    ribbon: (level: number) => `NIV ${level}`,
-    seeAllA11y: 'Voir tous les succès.',
     loadError: 'Impossible de charger tes succès.',
     loading: 'Chargement des succès…',
+    seeAll: 'Voir tout',
   },
 });
 
@@ -430,9 +277,6 @@ export const sectionsStrings = defineStrings({
       }`,
     studying: 'Estudiando',
     levelProgress: (level: string) => `Progreso de ${level}`,
-    achievements: 'Logros',
-    achievementsCount: (unlocked: number, total: number) => `Logros (${unlocked}/${total})`,
-    seeAll: 'Ver todos',
     reachLevel: (level: number) => `Llegar al nivel ${level}`,
     xpLeft: (xp: number) => `Faltan ${xp} XP`,
     enterRanking: 'Entrar al ranking',
@@ -469,9 +313,6 @@ export const sectionsStrings = defineStrings({
       }`,
     studying: 'Studying',
     levelProgress: (level: string) => `${level} progress`,
-    achievements: 'Achievements',
-    achievementsCount: (unlocked: number, total: number) => `Achievements (${unlocked}/${total})`,
-    seeAll: 'See all',
     reachLevel: (level: number) => `Reach level ${level}`,
     xpLeft: (xp: number) => `${xp} XP to go`,
     enterRanking: 'Join the rankings',
@@ -508,9 +349,6 @@ export const sectionsStrings = defineStrings({
       }`,
     studying: 'Estudando',
     levelProgress: (level: string) => `Progresso do ${level}`,
-    achievements: 'Conquistas',
-    achievementsCount: (unlocked: number, total: number) => `Conquistas (${unlocked}/${total})`,
-    seeAll: 'Ver todas',
     reachLevel: (level: number) => `Chegar ao nível ${level}`,
     xpLeft: (xp: number) => `Faltam ${xp} XP`,
     enterRanking: 'Entrar no ranking',
@@ -547,9 +385,6 @@ export const sectionsStrings = defineStrings({
       }`,
     studying: 'Stai studiando',
     levelProgress: (level: string) => `Progresso di ${level}`,
-    achievements: 'Traguardi',
-    achievementsCount: (unlocked: number, total: number) => `Traguardi (${unlocked}/${total})`,
-    seeAll: 'Vedi tutti',
     reachLevel: (level: number) => `Raggiungi il livello ${level}`,
     xpLeft: (xp: number) => `Mancano ${xp} XP`,
     enterRanking: 'Entra in classifica',
@@ -586,9 +421,6 @@ export const sectionsStrings = defineStrings({
       }`,
     studying: 'En cours',
     levelProgress: (level: string) => `Progression ${level}`,
-    achievements: 'Succès',
-    achievementsCount: (unlocked: number, total: number) => `Succès (${unlocked}/${total})`,
-    seeAll: 'Tout voir',
     reachLevel: (level: number) => `Atteindre le niveau ${level}`,
     xpLeft: (xp: number) => `Encore ${xp} XP`,
     enterRanking: 'Entrer au classement',

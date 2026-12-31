@@ -1,0 +1,119 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import { ACHIEVEMENT_FAMILIES } from '@shared/achievements';
+
+import { __setInterfaceLanguageForTests } from '@/i18n';
+
+import { MyAchievementsCard, TheirAchievementsCard } from '../components/Medals';
+
+const mockRouter = { push: jest.fn(), navigate: jest.fn() };
+jest.mock('expo-router', () => ({
+  router: {
+    push: (x: unknown) => mockRouter.push(x),
+    navigate: (x: unknown) => mockRouter.navigate(x),
+  },
+}));
+const mockOpenLesson = jest.fn();
+jest.mock('@/features/learning/nextLesson', () => ({
+  useNextLessonId: () => 'l9',
+  openLesson: (id: unknown) => mockOpenLesson(id),
+}));
+jest.mock('react-native-safe-area-context', () => ({
+  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+}));
+jest.mock('@/lib/analytics', () => ({ track: jest.fn() }));
+jest.mock('../components/ProfileSections', () => {
+  const { Text } = jest.requireActual('react-native');
+  return {
+    SectionTitle: ({ title, note }: { title: string; note?: string }) => (
+      <Text>{`${title} ${note ?? ''}`}</Text>
+    ),
+  };
+});
+let mockMine: unknown;
+jest.mock('../hooks', () => ({ useMyAchievements: () => ({ data: mockMine }) }));
+
+const rows = (values: Record<string, number>) =>
+  ACHIEVEMENT_FAMILIES.flatMap((f) =>
+    f.tiers.map((t) => ({
+      id: t.id,
+      threshold: t.threshold,
+      progress: Math.min(values[f.metric] ?? 0, t.threshold),
+      unlockedAt: (values[f.metric] ?? 0) >= t.threshold ? '2026-12-01T12:00:00Z' : null,
+    })),
+  );
+const layout = () =>
+  fireEvent(screen.getByTestId('medal-row'), 'layout', {
+    nativeEvent: { layout: { width: 330 } },
+  });
+
+afterEach(() => __setInterfaceLanguageForTests('es'));
+
+describe('mis logros', () => {
+  it('la más cerca con lo que falta y sus Polys; las medallas dicen el número real', async () => {
+    mockMine = rows({ perfect_lessons: 14, wins: 68 });
+    await render(<MyAchievementsCard />);
+    await layout();
+    expect(screen.getByText('Logros 2 de 13')).toBeTruthy();
+    expect(screen.getByText('Suman todos tus idiomas')).toBeTruthy();
+    expect(screen.getByText('Te falta 1 para 15 lecciones perfectas')).toBeTruthy();
+    expect(screen.getByText('+30')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Campeón: 68 victorias' })).toBeTruthy();
+    expect(screen.queryByText(/NIV/)).toBeNull();
+  });
+
+  it('su hoja: qué logré, la próxima y el botón que lleva a hacerlo', async () => {
+    mockMine = rows({ wins: 68 });
+    await render(<MyAchievementsCard />);
+    await layout();
+    await fireEvent.press(screen.getByRole('button', { name: 'Campeón: 68 victorias' }));
+    expect(screen.getByText('Medalla de Platino: 68 victorias')).toBeTruthy();
+    expect(screen.getByText('Próxima: Esmeralda')).toBeTruthy();
+    expect(screen.getByText('Llevas 68 de 100 victorias')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Jugar una Ranked' }));
+    expect(mockRouter.navigate).toHaveBeenCalledWith('/ranked');
+  });
+
+  it('cuenta nueva: Erudito, y su botón abre la lección que sigue', async () => {
+    mockMine = rows({});
+    await render(<MyAchievementsCard />);
+    await layout();
+    expect(screen.getByText('Logros 0 de 13')).toBeTruthy();
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Erudito. Completa lecciones distintas. +10 Polys' }),
+    );
+    expect(screen.getAllByText('Completa lecciones distintas')).toHaveLength(2);
+    await fireEvent.press(screen.getByRole('button', { name: 'Hacer una lección' }));
+    expect(mockOpenLesson).toHaveBeenCalledWith('l9');
+  });
+
+  it('Escalador habla de rangos y de ELO', async () => {
+    mockMine = rows({ peak_rating: 828 });
+    await render(<MyAchievementsCard />);
+    await layout();
+    await fireEvent.press(screen.getByRole('button', { name: /^Escalador: Rango Oro$/ }));
+    expect(screen.getByText('Llegaste a Oro')).toBeTruthy();
+    expect(screen.getByText(/^Llega a 1\.?150 de ELO\. Hoy tienes 828\.$/)).toBeTruthy();
+  });
+});
+
+it('logros de otro: la meta de su nivel, porque el servidor no manda cuánto lleva', async () => {
+  mockMine = rows({});
+  await render(
+    <TheirAchievementsCard
+      player={
+        {
+          id: 'u2',
+          achievements: ['first_win', 'wins_10', 'wins_25', 'wins_50'].map((id) => ({
+            id,
+            unlocked_at: '2026-12-01T12:00:00Z',
+          })),
+        } as never
+      }
+    />,
+  );
+  await layout();
+  expect(screen.getByText('Logros 1 de 13')).toBeTruthy();
+  await fireEvent.press(screen.getByRole('button', { name: 'Campeón: 50 victorias' }));
+  expect(screen.getByText('Gana partidas Ranked. Tú todavía no la tienes.')).toBeTruthy();
+});

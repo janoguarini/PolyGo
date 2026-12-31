@@ -3,88 +3,108 @@ import {
   type AchievementFamilyDef,
   type AchievementTier,
 } from '@shared/achievements';
+import { POLYS } from '@shared/polys';
+import { TIERS, type TierId } from '@shared/ranking';
 
 import type { Achievement } from './api';
 
-/** Estado de una familia de logros para un usuario: nivel actual y avance al siguiente. */
-export interface FamilyProgress {
+/** Un logro (familia) de una persona: hasta qué nivel llegó y, si es mío, cuánto llevo. */
+export interface Medal {
   family: AchievementFamilyDef;
   /** Niveles desbloqueados (0 = ninguno). */
   level: number;
-  maxLevel: number;
-  /** Último nivel alcanzado; null si todavía ninguno. */
-  current: AchievementTier | null;
-  /** Próximo nivel; null si ya está completa. */
+  /** Próximo nivel; null si ya está completo. */
   next: AchievementTier | null;
-  /** Valor actual de la métrica, tope en el umbral del próximo nivel. */
-  value: number;
-  /** 0..1 desde el umbral del nivel actual hasta el del próximo (1 si está completa). */
-  ratio: number;
-  /** Fecha del último desbloqueo de la familia. */
-  lastUnlockedAt: string | null;
+  /** Cuánto lleva; null en el perfil de otro (el servidor sólo dice qué niveles tiene). */
+  value: number | null;
+  /** Cuándo desbloqueó cada nivel, en orden; null los que faltan. */
+  dates: (string | null)[];
 }
 
-const tierIndex = new Map(
+export type MyMedal = Medal & { value: number };
+
+const familyByTier = new Map(
   ACHIEVEMENT_FAMILIES.flatMap((family) => family.tiers.map((tier) => [tier.id, family] as const)),
 );
 
-export const familyOfAchievement = (id: string) => tierIndex.get(id) ?? null;
+export const familyOfAchievement = (id: string) => familyByTier.get(id) ?? null;
 
-/** Agrupa los niveles (filas de get_my_achievements) en familias, en el orden del catálogo. */
-export function familyProgress(achievements: readonly Achievement[]): FamilyProgress[] {
+/** Escalador: cada nivel es un rango, y el primero ya es Plata. */
+export const isRankFamily = (family: Pick<AchievementFamilyDef, 'icon'>) => family.icon === 'gem';
+
+/** El aro de un nivel, en la escalera de Ranked (1 = Bronce… 8 = Gran Maestro). */
+export function ringOf(
+  family: Pick<AchievementFamilyDef, 'icon'>,
+  level: number,
+): TierId | 'locked' {
+  if (level <= 0) return 'locked';
+  const index = level - 1 + (isRankFamily(family) ? 1 : 0);
+  return TIERS[Math.min(index, TIERS.length - 1)]!.id;
+}
+
+/** Polys que paga llegar a un nivel (shared/polys.ts, la misma cuenta que poly_earnings en la base). */
+export const levelPolys = (level: number) =>
+  Math.min(level * POLYS.achievement.perLevel, POLYS.achievement.max);
+
+/**
+ * Agrupa los niveles (filas de get_my_achievements) por logro, en el orden del catálogo. La base recorta
+ * el progreso en la meta de cada fila: cuánto llevo de verdad está en la última.
+ */
+export function myMedals(achievements: readonly Achievement[]): MyMedal[] {
   const byId = new Map(achievements.map((a) => [a.id, a]));
   return ACHIEVEMENT_FAMILIES.flatMap((family) => {
-    const rows = family.tiers.map((tier) => ({ tier, row: byId.get(tier.id) }));
-    if (rows.every((r) => !r.row)) return [];
-    const unlocked = rows.filter((r) => r.row?.unlockedAt);
-    const level = unlocked.length;
-    const next = rows.find((r) => !r.row?.unlockedAt) ?? null;
-    const current = level > 0 ? unlocked[level - 1]!.tier : null;
-    const from = current?.threshold ?? 0;
-    const value = next ? (next.row?.progress ?? 0) : family.tiers.at(-1)!.threshold;
-    const ratio = next
-      ? Math.min(1, Math.max(0, (value - from) / Math.max(1, next.tier.threshold - from)))
-      : 1;
-    const lastUnlockedAt =
-      unlocked
-        .map((r) => r.row!.unlockedAt!)
-        .sort()
-        .at(-1) ?? null;
+    const rows = family.tiers.map((tier) => byId.get(tier.id));
+    if (rows.every((r) => !r)) return [];
+    const level = rows.filter((r) => r?.unlockedAt).length;
     return [
       {
         family,
         level,
-        maxLevel: family.tiers.length,
-        current,
-        next: next?.tier ?? null,
-        value,
-        ratio,
-        lastUnlockedAt,
+        next: family.tiers.find((_, i) => !rows[i]?.unlockedAt) ?? null,
+        value: Math.max(0, ...rows.map((r) => r?.progress ?? 0)),
+        dates: rows.map((r) => r?.unlockedAt ?? null),
       },
     ];
   });
 }
 
-/** Niveles por familia a partir de ids desbloqueados (perfil de otro jugador). */
-export function familyLevels(unlockedIds: readonly string[]) {
-  const ids = new Set(unlockedIds);
-  return ACHIEVEMENT_FAMILIES.flatMap((family) => {
-    const level = family.tiers.filter((t) => ids.has(t.id)).length;
-    return level > 0
-      ? [{ family, level, current: family.tiers[level - 1]!, maxLevel: family.tiers.length }]
-      : [];
-  });
+/** Los logros de otro jugador, con los que todavía no tiene en nivel 0. */
+export function theirMedals(unlocked: readonly { id: string; unlocked_at: string }[]): Medal[] {
+  const dates = new Map(unlocked.map((a) => [a.id, a.unlocked_at]));
+  return ACHIEVEMENT_FAMILIES.map((family) => ({
+    family,
+    level: family.tiers.filter((t) => dates.has(t.id)).length,
+    next: family.tiers.find((t) => !dates.has(t.id)) ?? null,
+    value: null,
+    dates: family.tiers.map((t) => dates.get(t.id) ?? null),
+  }));
 }
 
+export const earnedCount = (medals: readonly Medal[]) => medals.filter((m) => m.level > 0).length;
+
+/** 0..1 hacia la próxima meta (1 si está completo). */
+export const nearness = (m: Medal) => (m.next ? Math.min(1, (m.value ?? 0) / m.next.threshold) : 1);
+
 /**
- * Familias para destacar en el perfil: primero las que subieron de nivel más recientemente,
- * después las más cerca del próximo nivel.
+ * El que tengo más cerca. Escalador no cuenta: su meta es ELO, no cantidad. Sin avance en nada, Erudito
+ * (hacer la primera lección); null si no queda ninguno.
  */
-export function featuredFamilies(families: readonly FamilyProgress[], count: number) {
-  const started = families.filter((f) => f.level > 0);
-  const pending = families.filter((f) => f.level === 0);
-  return [
-    ...started.sort((a, b) => (b.lastUnlockedAt ?? '').localeCompare(a.lastUnlockedAt ?? '')),
-    ...pending.sort((a, b) => b.ratio - a.ratio),
-  ].slice(0, count);
+export function nearestMedal(medals: readonly MyMedal[]): MyMedal | null {
+  const open = medals.filter((m) => m.next && !isRankFamily(m.family));
+  const [best] = open.filter((m) => m.value > 0).sort((a, b) => nearness(b) - nearness(a));
+  return best ?? open.find((m) => m.family.metric === 'lessons_completed') ?? null;
 }
+
+/** Las de nivel más alto; si no alcanzan, se completa con las bloqueadas más cercanas. */
+export const topMedals = <T extends Medal>(medals: readonly T[], count: number): T[] =>
+  [...medals].sort((a, b) => b.level - a.level || rankLocked(b) - rankLocked(a)).slice(0, count);
+const rankLocked = (m: Medal) => (m.level === 0 ? nearness(m) : 0);
+
+/** «Ver todos», en el mío: primero las más cercanas, después las completas y al final las sin empezar. */
+export const byNearness = <T extends Medal>(medals: readonly T[]): T[] => {
+  const key = (m: Medal) => (!m.next ? 0 : m.value ? nearness(m) : -1);
+  return [...medals].sort((a, b) => key(b) - key(a));
+};
+
+/** «Ver todos», en el de otro: primero las de nivel más alto. */
+export const byLevel = <T extends Medal>(medals: readonly T[]): T[] => topMedals(medals, Infinity);

@@ -22,12 +22,11 @@ import { useBlockedIds, useUnblockUser } from '@/features/blocks/api';
 import { useFriends } from '@/features/friends/api';
 import { FriendButton } from '@/features/friends/FriendButton';
 import { Tile } from '@/features/profile/components/CompetitiveHistory';
-import { TrophyCase } from '@/features/profile/components/TrophyCase';
+import { TheirAchievementsCard } from '@/features/profile/components/Medals';
 import { ProfileHeader, RankSummaryCard } from '@/features/profile/components/ProfileHeader';
 import { StatsRow } from '@/features/profile/components/ProfileSections';
 import { PublicLanguagesCard } from '@/features/profile/components/PublicLanguages';
 import { ReportPhotoButton } from '@/features/profile/components/ReportPhotoButton';
-import { familyLevels } from '@/features/profile/families';
 import { usePublicProfile } from '@/features/profile/hooks';
 import { useLocale, useStrings } from '@/i18n';
 import { playerStrings } from '@/i18n/screens/player';
@@ -101,7 +100,6 @@ export default function PlayerScreen() {
   }
   const stats = p.stats;
   const games = stats ? stats.wins + stats.losses + stats.draws : 0;
-  const families = familyLevels(p.achievements?.map((a) => a.id) ?? []);
   const isOther = p.id !== session?.user.id;
   const currentStreak = p.learning?.current_streak ?? friendStreak;
   // Sin estadísticas (perfil privado) no se sabe si ganó alguna: se muestra sin posicionar.
@@ -181,12 +179,7 @@ export default function PlayerScreen() {
         </>
       ) : (
         <>
-          <TrophyCase
-            families={families}
-            onPress={() =>
-              router.push({ pathname: '/player-achievements/[id]', params: { id: p.id } })
-            }
-          />
+          <TheirAchievementsCard player={p} />
           <PublicLanguagesCard userId={p.id} />
           {numbers.length > 0 ? (
             <Card style={styles.numbers}>

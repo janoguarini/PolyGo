@@ -1,7 +1,17 @@
 import { ACHIEVEMENT_FAMILIES, achievementRows } from '@shared/achievements';
 
 import type { Achievement } from '../api';
-import { familyLevels, familyOfAchievement, familyProgress, featuredFamilies } from '../families';
+import {
+  byNearness,
+  earnedCount,
+  familyOfAchievement,
+  levelPolys,
+  myMedals,
+  nearestMedal,
+  ringOf,
+  theirMedals,
+  topMedals,
+} from '../families';
 
 /** Simula get_my_achievements para un valor de métrica por familia. */
 function mine(values: Record<string, number>, unlockedAt = '2026-10-30T10:00:00Z'): Achievement[] {
@@ -41,61 +51,125 @@ describe('catálogo compartido', () => {
   });
 });
 
-describe('familyProgress', () => {
-  it('calcula nivel, próximo nivel y avance entre umbrales', () => {
-    // Racha: niveles 3, 7, 14… → con 10 días, nivel 2 y 3/7 del camino de 7 a 14.
-    const streak = familyProgress(mine({ best_streak_days: 10 })).find(
-      (f) => f.family.metric === 'best_streak_days',
-    )!;
-    expect(streak.level).toBe(2);
-    expect(streak.current?.threshold).toBe(7);
-    expect(streak.next?.threshold).toBe(14);
-    expect(streak.value).toBe(10);
-    expect(streak.ratio).toBeCloseTo(3 / 7);
+/** Los números de la muestra. */
+const JANITOGAP = {
+  wins: 68,
+  best_streak_days: 27,
+  lessons_completed: 23,
+  games_played: 86,
+  peak_rating: 828,
+  perfect_lessons: 14,
+  stars_earned: 64,
+  best_win_streak: 9,
+  fast_answers: 54,
+  words_seen: 58,
+  words_mastered: 20,
+  reviews_completed: 4,
+  goal_days: 0,
+};
+const names = (medals: { family: { metric: string } }[]) => medals.map((m) => m.family.metric);
+const of = (medals: ReturnType<typeof myMedals>, metric: string) =>
+  medals.find((m) => m.family.metric === metric)!;
+
+describe('mis medallas', () => {
+  it('cuánto llevo sale de la última fila, sin el recorte de cada nivel', () => {
+    const wins = of(myMedals(mine(JANITOGAP)), 'wins');
+    expect(wins).toMatchObject({ level: 4, value: 68 });
+    expect(wins.next?.threshold).toBe(100);
+    expect(wins.dates.filter(Boolean)).toHaveLength(4);
   });
 
-  it('sin niveles: avance desde 0 al primero', () => {
-    const goal = familyProgress(mine({})).find((f) => f.family.metric === 'goal_days')!;
-    expect(goal).toMatchObject({ level: 0, current: null, value: 0, ratio: 0 });
+  it('cuenta logros, no niveles: 12 de 13', () => {
+    const medals = myMedals(mine(JANITOGAP));
+    expect([earnedCount(medals), medals.length]).toEqual([12, 13]);
   });
 
-  it('familia completa', () => {
-    const reviews = familyProgress(mine({ reviews_completed: 500 })).find(
-      (f) => f.family.metric === 'reviews_completed',
-    )!;
-    expect(reviews).toMatchObject({ level: reviews.maxLevel, next: null, ratio: 1 });
+  it('la más cerca es valor / próxima meta, sin contar Escalador ni las completas', () => {
+    const medals = myMedals(mine(JANITOGAP));
+    expect(nearestMedal(medals)).toMatchObject({
+      family: { metric: 'perfect_lessons' },
+      value: 14,
+    });
+    // Escalador a un paso y Repasador completo: ninguno de los dos.
+    const other = myMedals(mine({ peak_rating: 1149, reviews_completed: 100, wins: 2 }));
+    expect(nearestMedal(other)?.family.metric).toBe('wins');
   });
 
-  it('una familia por métrica, en el orden del catálogo', () => {
-    expect(familyProgress(mine({})).map((f) => f.family.metric)).toEqual(
-      ACHIEVEMENT_FAMILIES.map((f) => f.metric),
-    );
+  it('cuenta nueva, sin avance en nada: Erudito', () => {
+    const medals = myMedals(mine({}));
+    expect(earnedCount(medals)).toBe(0);
+    expect(nearestMedal(medals)).toMatchObject({
+      family: { metric: 'lessons_completed' },
+      value: 0,
+      level: 0,
+    });
+  });
+
+  it('todo completo: no queda ninguna', () => {
+    const all = Object.fromEntries(ACHIEVEMENT_FAMILIES.map((f) => [f.metric, 1e6]));
+    const medals = myMedals(mine(all));
+    expect(nearestMedal(medals)).toBeNull();
+    expect(medals.every((m) => m.next === null)).toBe(true);
+  });
+
+  it('las cuatro de nivel más alto; si faltan, las bloqueadas más cercanas', () => {
+    expect(names(topMedals(myMedals(mine(JANITOGAP)), 4))).toEqual([
+      'wins',
+      'best_streak_days',
+      'lessons_completed',
+      'games_played',
+    ]);
+    // Una sola ganada; de las bloqueadas, 24 de 25 palabras y 2 de 3 días.
+    const few = myMedals(mine({ lessons_completed: 1, words_seen: 24, best_streak_days: 2 }));
+    expect(names(topMedals(few, 4)).slice(0, 3)).toEqual([
+      'lessons_completed',
+      'words_seen',
+      'best_streak_days',
+    ]);
+  });
+
+  it('«Ver todos»: lo más cercano primero, lo completo después y lo sin empezar al final', () => {
+    const order = names(byNearness(myMedals(mine({ ...JANITOGAP, reviews_completed: 100 }))));
+    expect(order[0]).toBe('perfect_lessons');
+    expect(order.at(-2)).toBe('reviews_completed');
+    expect(order.at(-1)).toBe('goal_days');
   });
 });
 
-it('familyLevels cuenta niveles por familia desde ids', () => {
-  const levels = familyLevels(['first_win', 'wins_10', 'streak_3', 'desconocido']);
-  expect(levels.map((l) => [l.family.metric, l.level])).toEqual([
-    ['best_streak_days', 1],
-    ['wins', 2],
+it('aros: la escalera de Ranked; Escalador empieza en Plata', () => {
+  const wins = familyOfAchievement('first_win')!;
+  const peak = familyOfAchievement('peak_silver')!;
+  expect(ringOf(wins, 0)).toBe('locked');
+  expect([1, 2, 3, 4, 5, 6, 7, 8].map((l) => ringOf(wins, l))).toEqual([
+    'bronze',
+    'silver',
+    'gold',
+    'platinum',
+    'emerald',
+    'diamond',
+    'master',
+    'grandmaster',
   ]);
+  // Cada nivel de Escalador lleva el aro de su propio rango.
+  expect(peak.tiers.map((t, i) => t.id === `peak_${ringOf(peak, i + 1)}`)).toEqual(
+    peak.tiers.map(() => true),
+  );
 });
 
-it('featuredFamilies prioriza lo último desbloqueado y después lo más cercano', () => {
-  const families = familyProgress([
-    ...mine({ wins: 1 }, '2026-10-01T00:00:00Z').filter(
-      (a) => a.id.startsWith('wins') || a.id === 'first_win',
-    ),
-    ...mine({ best_streak_days: 3 }, '2026-10-20T00:00:00Z').filter((a) =>
-      a.id.startsWith('streak'),
-    ),
-    // Sin niveles: 20 de 25 palabras (80 %) va antes que 0 repasos.
-    ...mine({ words_seen: 20 }).filter((a) => /^words_/.test(a.id)),
-    ...mine({ reviews_completed: 0 }).filter((a) => a.id.startsWith('reviews')),
-  ]);
-  expect(featuredFamilies(families, 3).map((f) => f.family.metric)).toEqual([
-    'best_streak_days',
-    'wins',
-    'words_seen',
-  ]);
+it('los Polys de un nivel: 10 por nivel, hasta 50', () => {
+  expect([1, 3, 5, 6, 8].map(levelPolys)).toEqual([10, 30, 50, 50, 50]);
+});
+
+it('logros de otro: niveles con su fecha, sin cuánto lleva', () => {
+  const at = '2026-11-03T12:00:00Z';
+  const medals = theirMedals(
+    ['first_win', 'wins_10', 'streak_3', 'desconocido'].map((id) => ({ id, unlocked_at: at })),
+  );
+  expect(medals).toHaveLength(ACHIEVEMENT_FAMILIES.length);
+  expect(earnedCount(medals)).toBe(2);
+  expect(medals.find((m) => m.family.metric === 'wins')).toMatchObject({
+    level: 2,
+    value: null,
+    dates: [at, at, null, null, null, null],
+  });
 });

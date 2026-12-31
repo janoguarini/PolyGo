@@ -59,6 +59,8 @@ export type AnalyticsEvent =
   | 'party_created'
   | 'party_joined'
   | 'party_finished'
+  // Perfil: qué medalla abrió, en qué nivel la tiene y si es suya o de otro.
+  | 'achievement_opened'
   // Economía de Polys v2 (src/features/polys/analytics.ts).
   | 'polys_earned'
   | 'daily_cap_reached'
