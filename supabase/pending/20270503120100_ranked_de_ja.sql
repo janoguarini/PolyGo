@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Ranked en alemán y japonés (docs/RANKED_DE_JA.md).
 --
--- ESTADO: SIN APLICAR. Va después de 20270503120000_ranked_bank_de_ja.sql y del despliegue del servidor de
+-- ESTADO: APLICADA en producción 2026-12-31 (historial 347). Fue después de 20270503120000_ranked_bank_de_ja.sql y del despliegue del servidor de
 -- partidas que conoce los dos idiomas.
 --
 --   1. ranked_available = true en de y ja. El ELO ya es por idioma (player_ratings).

@@ -317,3 +317,16 @@ test('sala: tras un reinicio, el anfitrión la reabre con el idioma y la dificul
   assert.equal(res.data.languageCode, 'fr');
   assert.equal(res.data.difficulty, 'c1');
 });
+
+test('sala en alemán y en japonés: los dos idiomas se pueden jugar', async () => {
+  for (const [languageCode, code] of [
+    ['de', 'ALEMAN'],
+    ['ja', 'JAPONE'],
+  ] as const) {
+    const { url } = await startServer(setup().withParty(code, 'ana'));
+    const ana = await client(url, 'ana');
+    const res = await ana.emitWithAck('party:host', { code, languageCode, difficulty: 'a1' });
+    assert.ok(res.ok, languageCode);
+    assert.equal(res.data.languageCode, languageCode);
+  }
+});
