@@ -103,6 +103,15 @@ export function orderByRoute<T extends { id: string; level: string; position: nu
     .sort((a, b) => a.level.localeCompare(b.level) || route.get(a.id)! - route.get(b.id)!);
 }
 
+/** La lección en su nivel, con la anterior (la que la desbloquea) y la que sigue. */
+export function lessonPlace(units: readonly UnitWithStatus[], lessonId: string) {
+  const level = units.find((u) => u.lessons.some((l) => l.id === lessonId))?.level;
+  if (!level) return undefined;
+  const ordered = units.filter((u) => u.level === level).flatMap((u) => u.lessons);
+  const i = ordered.findIndex((l) => l.id === lessonId);
+  return { level, lesson: ordered[i]!, previous: ordered[i - 1], following: ordered[i + 1] };
+}
+
 type StatusResult = ReturnType<typeof withStatus>;
 const statusCache = new WeakMap<
   readonly UnitSummary[],

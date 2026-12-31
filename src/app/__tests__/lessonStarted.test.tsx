@@ -18,6 +18,12 @@ jest.mock('react-native-safe-area-context', () => {
   return { SafeAreaView: View };
 });
 jest.mock('@tanstack/react-query', () => ({ useQueryClient: () => ({}) }));
+jest.mock('@/features/learning/lessonSaves', () => ({
+  useHasUnsavedLesson: () => false,
+  useLastSaveOf: () => undefined,
+  useLessonSave: () => undefined,
+  useOnline: () => true,
+}));
 jest.mock('@/lib/analytics', () => ({ track: (...a: unknown[]) => mockTrack(...a) }));
 jest.mock('@/lib/metaEvents', () => ({ metaFirstLesson: jest.fn() }));
 jest.mock('@/features/ads', () => ({ withPacedAd: jest.fn() }));
@@ -38,7 +44,7 @@ jest.mock('@/features/learning/components/WritingPracticeCard', () => ({
   WritingPracticeCard: () => null,
 }));
 jest.mock('@/features/learning/lessonWarmup', () => ({
-  takeWarmSession: () => null,
+  takeWarmSession: () => undefined,
   WarmLesson: () => null,
 }));
 jest.mock('@/features/learning/listeningPause', () => ({ loadListeningPause: jest.fn() }));

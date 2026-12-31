@@ -11,6 +11,24 @@ export const lessonStrings = defineStrings({
     loadError: 'No pudimos cargar la lección.',
     nextLesson: 'Siguiente lección',
     backToPath: 'Volver al camino',
+    getEnergy: 'Conseguir energía',
+    retrySave: 'Reintentar guardado',
+    energyTitle: 'Faltó energía para guardarla',
+    energyBody: (time: string) =>
+      `Tu lección quedó en este teléfono. Si consigues energía antes de las ${time}, se guarda sola con esa energía. Después ya no se puede guardar.`,
+    networkTitle: 'No se pudo guardar por la conexión',
+    networkBody: (time: string) =>
+      `Tu lección quedó en este teléfono. Se guarda sola si vuelve la conexión antes de las ${time}.`,
+    serverTitle: 'No se pudo guardar ahora',
+    serverBody: (time: string) =>
+      `Tu lección quedó en este teléfono. Inténtalo de nuevo antes de las ${time}.`,
+    rejectedTitle: 'Esta lección no se guardó',
+    rejectedBody: 'No se puede volver a enviar. No gastó energía.',
+    previousNetwork: 'Tu lección anterior no se pudo guardar por la conexión',
+    previousServer: 'Tu lección anterior todavía no se pudo guardar',
+    previousBody: 'Esta se abre apenas se guarde la anterior.',
+    previousRejected: 'Tu lección anterior no se guardó',
+    previousRejectedBody: 'Por eso esta sigue bloqueada. Vuelve al camino para hacerla de nuevo.',
   },
   en: {
     exitTitle: 'Leave the lesson?',
@@ -21,6 +39,24 @@ export const lessonStrings = defineStrings({
     loadError: 'We couldn’t load the lesson.',
     nextLesson: 'Next lesson',
     backToPath: 'Back to my path',
+    getEnergy: 'Get energy',
+    retrySave: 'Try saving again',
+    energyTitle: 'Not enough energy to save it',
+    energyBody: (time: string) =>
+      `Your lesson is still on this phone. If you get energy before ${time}, it saves itself using that energy. After that, it can’t be saved.`,
+    networkTitle: 'Couldn’t save because of your connection',
+    networkBody: (time: string) =>
+      `Your lesson is still on this phone. It saves itself if you’re back online before ${time}.`,
+    serverTitle: 'Couldn’t save right now',
+    serverBody: (time: string) => `Your lesson is still on this phone. Try again before ${time}.`,
+    rejectedTitle: 'This lesson wasn’t saved',
+    rejectedBody: 'It can’t be sent again. It didn’t use any energy.',
+    previousNetwork: 'Your last lesson couldn’t be saved because of your connection',
+    previousServer: 'Your last lesson couldn’t be saved yet',
+    previousBody: 'This one opens as soon as the last one is saved.',
+    previousRejected: 'Your last lesson wasn’t saved',
+    previousRejectedBody:
+      'That’s why this one is still locked. Go back to your path to do it again.',
   },
   'pt-BR': {
     exitTitle: 'Sair da lição?',
@@ -31,6 +67,23 @@ export const lessonStrings = defineStrings({
     loadError: 'Não conseguimos carregar a lição.',
     nextLesson: 'Próxima lição',
     backToPath: 'Voltar à trilha',
+    getEnergy: 'Conseguir energia',
+    retrySave: 'Tentar salvar de novo',
+    energyTitle: 'Faltou energia para salvar',
+    energyBody: (time: string) =>
+      `Sua lição ficou neste celular. Se você conseguir energia antes das ${time}, ela é salva sozinha com essa energia. Depois disso, não dá mais para salvar.`,
+    networkTitle: 'Não foi possível salvar por causa da conexão',
+    networkBody: (time: string) =>
+      `Sua lição ficou neste celular. Ela é salva sozinha se a conexão voltar antes das ${time}.`,
+    serverTitle: 'Não foi possível salvar agora',
+    serverBody: (time: string) => `Sua lição ficou neste celular. Tente de novo antes das ${time}.`,
+    rejectedTitle: 'Esta lição não foi salva',
+    rejectedBody: 'Não dá para enviar de novo. Ela não gastou energia.',
+    previousNetwork: 'Sua lição anterior não foi salva por causa da conexão',
+    previousServer: 'Sua lição anterior ainda não foi salva',
+    previousBody: 'Esta abre assim que a anterior for salva.',
+    previousRejected: 'Sua lição anterior não foi salva',
+    previousRejectedBody: 'Por isso esta continua bloqueada. Volte à trilha para fazer de novo.',
   },
   it: {
     exitTitle: 'Vuoi uscire dalla lezione?',
@@ -41,6 +94,24 @@ export const lessonStrings = defineStrings({
     loadError: 'Non siamo riusciti a caricare la lezione.',
     nextLesson: 'Prossima lezione',
     backToPath: 'Torna al percorso',
+    getEnergy: 'Ottieni energia',
+    retrySave: 'Riprova a salvare',
+    energyTitle: 'Non c’era energia per salvarla',
+    energyBody: (time: string) =>
+      `La lezione è rimasta su questo telefono. Se ottieni energia prima delle ${time}, si salva da sola con quella energia. Dopo non si potrà più salvare.`,
+    networkTitle: 'Impossibile salvare per la connessione',
+    networkBody: (time: string) =>
+      `La lezione è rimasta su questo telefono. Si salva da sola se la connessione torna prima delle ${time}.`,
+    serverTitle: 'Impossibile salvare adesso',
+    serverBody: (time: string) =>
+      `La lezione è rimasta su questo telefono. Riprova prima delle ${time}.`,
+    rejectedTitle: 'Questa lezione non è stata salvata',
+    rejectedBody: 'Non si può inviare di nuovo. Non ha usato energia.',
+    previousNetwork: 'La lezione precedente non è stata salvata per la connessione',
+    previousServer: 'La lezione precedente non è ancora stata salvata',
+    previousBody: 'Questa si apre appena la precedente viene salvata.',
+    previousRejected: 'La lezione precedente non è stata salvata',
+    previousRejectedBody: 'Per questo è ancora bloccata. Torna al percorso per rifarla.',
   },
   fr: {
     exitTitle: 'Quitter la leçon ?',
@@ -51,6 +122,24 @@ export const lessonStrings = defineStrings({
     loadError: 'Impossible de charger la leçon.',
     nextLesson: 'Leçon suivante',
     backToPath: 'Retour au parcours',
+    getEnergy: 'Obtenir de l’énergie',
+    retrySave: 'Réessayer d’enregistrer',
+    energyTitle: 'Pas assez d’énergie pour l’enregistrer',
+    energyBody: (time: string) =>
+      `Ta leçon est restée sur ce téléphone. Si tu obtiens de l’énergie avant ${time}, elle s’enregistre toute seule avec cette énergie. Après, ce ne sera plus possible.`,
+    networkTitle: 'Impossible d’enregistrer à cause de la connexion',
+    networkBody: (time: string) =>
+      `Ta leçon est restée sur ce téléphone. Elle s’enregistre toute seule si la connexion revient avant ${time}.`,
+    serverTitle: 'Impossible d’enregistrer pour le moment',
+    serverBody: (time: string) => `Ta leçon est restée sur ce téléphone. Réessaie avant ${time}.`,
+    rejectedTitle: 'Cette leçon n’a pas été enregistrée',
+    rejectedBody: 'On ne peut pas la renvoyer. Elle n’a pas utilisé d’énergie.',
+    previousNetwork: 'Ta leçon précédente n’a pas pu être enregistrée à cause de la connexion',
+    previousServer: 'Ta leçon précédente n’a pas encore pu être enregistrée',
+    previousBody: 'Celle-ci s’ouvre dès que la précédente est enregistrée.',
+    previousRejected: 'Ta leçon précédente n’a pas été enregistrée',
+    previousRejectedBody:
+      'C’est pour ça que celle-ci est bloquée. Reviens au parcours pour la refaire.',
   },
 });
 

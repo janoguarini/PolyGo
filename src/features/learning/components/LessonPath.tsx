@@ -405,7 +405,8 @@ function buildSections(units: UnitWithStatus[], t: Strings) {
               : t.completedStars(stars)
         }`,
         lockedMessage: t.lockedPrevious,
-        onStart: () => router.push({ pathname: '/lesson/[id]', params: { id: lesson.id } }),
+        onStart: () =>
+          router.push({ pathname: '/lesson/[id]', params: { id: lesson.id, from: 'path' } }),
       };
     });
     // Mismo alto que mapLayout (no depende del ancho).

@@ -1,9 +1,9 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 
-import { ErrorState, LoadingState, Screen } from '@/design-system';
+import { Button, EmptyState, ErrorState, LoadingState, Screen } from '@/design-system';
 import { withPacedAd } from '@/features/ads';
 import { AdActivityRecorder } from '@/features/ads/AdActivity';
 import { useAuth } from '@/features/auth/AuthProvider';
@@ -15,8 +15,10 @@ import { SessionPlayer } from '@/features/learning/components/SessionPlayer';
 import { SimulationFrame } from '@/features/coach/plan/SimulationFrame';
 import { SessionResults } from '@/features/learning/components/SessionResults';
 import { WritingPracticeCard } from '@/features/learning/components/WritingPracticeCard';
+import { lessonPlace } from '@/features/learning/curriculum';
 import {
   learningKeys,
+  lessonPresentationQuery,
   useCurriculum,
   useLessonContent,
   useLessonPresentation,
@@ -36,15 +38,26 @@ import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProv
 import { uuid } from '@/features/learning/random';
 import { takeWarmSession, WarmLesson } from '@/features/learning/lessonWarmup';
 import { useCelebrationGate } from '@/features/learning/useCelebrationGate';
+import {
+  resendLessons,
+  useHasUnsavedLesson,
+  useLastSaveOf,
+  useLessonSave,
+  useOnline,
+} from '@/features/learning/lessonSaves';
 import { useEnergy } from '@/features/plus/api';
+import { saveDeadline } from '@/features/plus/saveDeadline';
 import { grantLessonPolysInstantly } from '@/features/polys/instantLessonPolys';
 import { useXp, type XpState } from '@/features/xp/api';
 import { useLevelUpGate } from '@/features/xp/useLevelUpGate';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { NoEnergyState } from '@/features/plus/components/NoEnergyState';
-import { useStrings } from '@/i18n';
+import { useLocale, useStrings } from '@/i18n';
 import { XP } from '@shared/xp';
 import { lessonStrings } from '@/i18n/screens/lesson';
+
+/** Lo que se espera el guardado de la lección anterior antes de decir que está tardando. */
+const SLOW_SAVE_MS = 12_000;
 
 export default function LessonScreenWithLanguage() {
   return (
@@ -56,28 +69,57 @@ export default function LessonScreenWithLanguage() {
 
 function LessonScreen() {
   const t = useStrings(lessonStrings);
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const locale = useLocale();
+  const { id, from } = useLocalSearchParams<{ id: string; from?: string }>();
   const content = useLessonContent(id);
   const curriculum = useCurriculum();
   const submit = useSubmitSession();
   const celebration = useCelebrationGate(submit);
   const energy = useEnergy();
-  // Se decide al entrar (y se reevalúa mientras esperás): terminar la lección con tu última unidad
-  // no te saca a la pantalla de «sin energía». Si no se pudo leer, se juega y el servidor decide.
-  const [canPlay, setCanPlay] = useState<boolean | null>(null);
-  if (canPlay !== true && (energy.view || energy.isError)) {
-    const next = energy.view ? energy.view.canStartLesson : true;
-    if (next !== canPlay) setCanPlay(next);
-  }
+  // Se decide hasta que aparece el primer ejercicio: terminar la lección con tu última unidad no te saca a
+  // la pantalla de «sin energía». La energía ya viene sin lo que terminaste y falta confirmar (useEnergy).
+  // Si no se pudo leer, se juega y el servidor decide.
+  const [started, setStarted] = useState(false);
+  const enoughEnergy = energy.view ? energy.view.canStartLesson : energy.isError ? true : null;
+  const canPlay = started ? true : enoughEnergy;
   // Clave de idempotencia: reintentar el guardado nunca duplica la sesión. Si el camino ya precargó
   // esta lección (lessonWarmup.ts), se usa esa sesión: contenido y presentación ya están en caché y la
   // lección abre al instante.
   const qc = useQueryClient();
   const userId = useAuth().session?.user.id;
-  const [sessionId] = useState(() => takeWarmSession(qc, id) ?? uuid());
-  const [startedAt] = useState(() => new Date());
+  const [opening] = useState(() => {
+    const warm = takeWarmSession(qc, id);
+    const ready =
+      warm !== undefined &&
+      qc.getQueryData(lessonPresentationQuery(warm, id).queryKey) !== undefined &&
+      qc.getQueryData(learningKeys.lesson(id)) !== undefined;
+    return { sessionId: warm ?? uuid(), preloaded: ready, at: Date.now() };
+  });
+  const { sessionId } = opening;
+  // La hora de inicio que se le manda al servidor: cuando aparece el primer ejercicio, no lo que se
+  // esperó antes (el guardado de la anterior o que volviera la energía).
+  const [startedAt, setStartedAt] = useState(() => new Date());
+  // El servidor desbloquea esta lección al guardar la anterior: si todavía se está guardando, se espera
+  // eso en vez de mandar un pedido que va a fallar.
+  const place = curriculum.data ? lessonPlace(curriculum.data.units, id) : undefined;
+  const previousSave = useLastSaveOf(place?.previous?.id);
+  const unsaved = useHasUnsavedLesson();
+  const held =
+    !started && place?.lesson.status === 'locked' && previousSave && previousSave.state !== 'saved'
+      ? previousSave
+      : null;
+  const unknownPlace = !started && !curriculum.data && !curriculum.isError && unsaved;
+  const waiting = held !== null || unknownPlace;
+  const online = useOnline();
+  const [slow, setSlow] = useState(false);
+  const [saveTries, setSaveTries] = useState(0);
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setTimeout(() => setSlow(true), SLOW_SAVE_MS);
+    return () => clearTimeout(timer);
+  }, [waiting, saveTries]);
   // Fase 2: el servidor registra qué se presenta y corrige. Si no responde, se ofrece reintentar.
-  const presentation = useLessonPresentation(sessionId, id);
+  const presentation = useLessonPresentation(sessionId, id, !waiting);
   const [finished, setFinished] = useState<{
     state: PlayerState;
     attempts: AttemptInput[];
@@ -86,6 +128,10 @@ function LessonScreen() {
     /** Polys acreditados al instante (0: ninguno o todavía no se sabe). */
     polys: number;
   } | null>(null);
+  const saveState = useLessonSave(sessionId);
+  const saved = submit.isSuccess || saveState === 'saved';
+  /** Tocó «Conseguir energía» en los resultados. */
+  const [wantsEnergy, setWantsEnergy] = useState(false);
   // XP de antes de la lección (para mostrar cuánto ganaste y llenar la barra desde ahí). Se toma
   // mientras se juega, antes de enviar: después el servidor ya la acreditó.
   const xp = useXp();
@@ -96,8 +142,7 @@ function LessonScreen() {
   // muestran al terminar sin esperar al servidor.
   const [firstTime, setFirstTime] = useState<boolean | undefined>(undefined);
   if (firstTime === undefined && curriculum.data && !finished) {
-    const lesson = curriculum.data.units.flatMap((u) => u.lessons).find((l) => l.id === id);
-    if (lesson) setFirstTime(lesson.status !== 'completed');
+    if (place) setFirstTime(place.lesson.status !== 'completed');
   }
 
   const predictedGain =
@@ -139,8 +184,7 @@ function LessonScreen() {
     [content.data, sessionId],
   );
   // «Palabra nueva: tócala para ver qué significa»: sólo en A1, para quien arranca sin saber nada.
-  const lessonLevel = curriculum.data?.units.find((u) => u.lessons.some((l) => l.id === id))?.level;
-  const isA1 = lessonLevel === 'A1';
+  const isA1 = place?.level === 'A1';
   const lessonWordIds = useMemo(
     () =>
       content.data ? [...new Set(content.data.exercises.flatMap((e) => e.wordIds))] : undefined,
@@ -159,10 +203,28 @@ function LessonScreen() {
     void loadListeningPause();
   }, []);
 
-  // Analítica: lección empezada (la pantalla «sin energía» no cuenta) y terminada.
+  const ready = Boolean(!waiting && canPlay && content.data && presented);
+  if (ready && !started) {
+    setStarted(true);
+    setStartedAt(() => new Date());
+  }
+
+  // Analítica: lección empezada (la pantalla «sin energía» no cuenta), abierta y terminada.
+  const counts = canPlay === true && !waiting;
+  const counted = useRef(false);
   useEffect(() => {
-    if (canPlay === true) track('lesson_started', { lesson_id: id });
-  }, [id, canPlay]);
+    if (!counts || counted.current) return;
+    counted.current = true;
+    track('lesson_started', { lesson_id: id });
+  }, [id, counts]);
+  useEffect(() => {
+    if (!started) return;
+    track('lesson_opened', {
+      from: from === 'next' || from === 'path' ? from : 'other',
+      preloaded: opening.preloaded,
+      ms: Date.now() - opening.at,
+    });
+  }, [started, from, opening]);
 
   const save = useCallback(
     (attempts: AttemptInput[], graded?: GradedAttemptInput[]) =>
@@ -205,10 +267,46 @@ function LessonScreen() {
       { text: t.leave, style: 'destructive', onPress: () => router.back() },
     ]);
 
-  if (content.isPending || canPlay === null || presentation.isPending) {
+  if (!canPlay && energy.view) return <NoEnergyState view={energy.view} source="lesson" />;
+  if (held?.state === 'rejected') {
+    return (
+      <Screen edges={['top', 'bottom']} scroll={false}>
+        <EmptyState
+          title={t.previousRejected}
+          message={t.previousRejectedBody}
+          actionLabel={t.backToPath}
+          onAction={() => router.dismissTo('/')}
+        />
+      </Screen>
+    );
+  }
+  const failed = held?.state === 'server' || held?.state === 'network';
+  if (held && (failed || !online || slow)) {
+    const connection = !online || held.state === 'network' || held.state === 'sending';
+    return (
+      <Screen
+        edges={['top', 'bottom']}
+        scroll={false}
+        footer={
+          <Button label={t.backToPath} variant="ghost" onPress={() => router.dismissTo('/')} />
+        }
+      >
+        <EmptyState
+          title={connection ? t.previousNetwork : t.previousServer}
+          message={t.previousBody}
+          actionLabel={t.retrySave}
+          onAction={() => {
+            setSlow(false);
+            setSaveTries((n) => n + 1);
+            if (userId) void resendLessons(qc, userId).catch(() => {});
+          }}
+        />
+      </Screen>
+    );
+  }
+  if (waiting || content.isPending || canPlay === null || presentation.isPending) {
     return <LoadingState label={t.loading} />;
   }
-  if (!canPlay && energy.view) return <NoEnergyState view={energy.view} source="lesson" />;
   // Sin presentación registrada (el servidor no respondió o el contenido cambió entre la lectura y el
   // registro) no se juega: la lección sólo se guarda con la corrección del servidor.
   if (content.isError || !content.data || presentation.isError || !presented) {
@@ -248,14 +346,36 @@ function LessonScreen() {
   // La siguiente lección es la que toca en el mismo nivel que la que terminaste. Se sabe sin esperar
   // al guardado: si la que toca es otra (repetiste una vieja), esa; si era ésta, la que sigue en el
   // camino (al guardarse pasa a ser la que toca).
-  const level = lessonLevel;
-  const current = level ? curriculum.data?.currentByLevel[level] : undefined;
-  const ordered = (curriculum.data?.units ?? [])
-    .filter((u) => u.level === level)
-    .flatMap((u) => u.lessons);
-  const following = ordered[ordered.findIndex((l) => l.id === id) + 1];
-  const next = current && current.id !== id ? current : following;
-  const hasNext = Boolean(next && next.id !== id);
+  const current = place ? curriculum.data?.currentByLevel[place.level] : undefined;
+  const next = current && current.id !== id ? current : place?.following;
+  // Sin guardar y sin arreglo, la que sigue queda bloqueada: no se ofrece.
+  const lost = !saved && saveState === 'rejected';
+  const hasNext = Boolean(next && next.id !== id && !lost);
+
+  const deadline = saveDeadline(startedAt.getTime(), locale);
+  const needsEnergy = !saved && saveState === 'no_energy';
+  const problem = saved
+    ? null
+    : needsEnergy
+      ? { title: t.energyTitle, message: t.energyBody(deadline) }
+      : lost
+        ? { title: t.rejectedTitle, message: t.rejectedBody }
+        : saveState === 'server'
+          ? {
+              title: t.serverTitle,
+              message: t.serverBody(deadline),
+              retryLabel: t.retrySave,
+            }
+          : saveState === 'network' || (saveState === 'sending' && !online)
+            ? {
+                title: t.networkTitle,
+                message: t.networkBody(deadline),
+                retryLabel: online ? t.retrySave : undefined,
+              }
+            : null;
+  if (needsEnergy && wantsEnergy && energy.view && !energy.view.plus) {
+    return <NoEnergyState view={energy.view} source="lesson" />;
+  }
   // Lo que va a dar la siguiente: se ve en el botón y como tramo claro en la barra de nivel.
   const nextGain =
     hasNext && next
@@ -266,8 +386,8 @@ function LessonScreen() {
 
   return (
     <>
-      {/* «Siguiente lección» también abre al instante. */}
-      {hasNext && next ? <WarmLesson lessonId={next.id} /> : null}
+      {/* «Siguiente lección» también abre al instante: la presentación se pide al guardarse ésta. */}
+      {hasNext && next ? <WarmLesson lessonId={next.id} confirmed={saved} /> : null}
       {/* Intersticial cada 2 lecciones (o 3 Ranked / 2 repasos), al salir de los resultados. */}
       <AdActivityRecorder kind="lesson" sessionKey={sessionId} />
       <SimulationFrame>
@@ -278,15 +398,16 @@ function LessonScreen() {
           durationSeconds={Math.round((finished.endedAt.getTime() - startedAt.getTime()) / 1000)}
           words={content.data.words}
           saving={submit.isPending}
-          saveError={submit.error}
-          saved={submit.isSuccess}
+          saveError={null}
+          saveProblem={problem}
+          saved={saved}
           achievements={submit.data?.achievements_unlocked ?? []}
           onRetrySave={() => save(finished.attempts, finished.graded)}
           extra={<WritingPracticeCard lessonId={id} />}
           reward={
             <XpRewardCard
               before={xpBefore}
-              saved={submit.isSuccess}
+              saved={saved}
               nextGain={nextGain}
               predictedGain={predictedGain}
             />
@@ -300,19 +421,26 @@ function LessonScreen() {
           }
           // Son los mismos errores que dice la fila del Coach.
           hideMistakeWords={coachNotice !== null}
-          polys={finished.polys}
-          primaryXp={xpBefore ? nextGain : undefined}
-          primaryLabel={hasNext ? t.nextLesson : t.backToPath}
-          onPrimary={withPacedAd(
-            celebration.guard(() =>
-              hasNext && next
-                ? router.replace({ pathname: '/lesson/[id]', params: { id: next.id } })
-                : router.dismissTo('/'),
-            ),
-          )}
+          polys={needsEnergy || lost ? 0 : finished.polys}
+          primaryXp={xpBefore && !needsEnergy ? nextGain : undefined}
+          primaryLabel={needsEnergy ? t.getEnergy : hasNext ? t.nextLesson : t.backToPath}
+          onPrimary={
+            needsEnergy
+              ? () => setWantsEnergy(true)
+              : withPacedAd(
+                  celebration.guard(() =>
+                    hasNext && next
+                      ? router.replace({
+                          pathname: '/lesson/[id]',
+                          params: { id: next.id, from: 'next' },
+                        })
+                      : router.dismissTo('/'),
+                  ),
+                )
+          }
           onExit={exitResults}
           levelUp={
-            levelUp.expected
+            levelUp.expected && !problem
               ? { onNext: levelUp.guard('exit'), waiting: levelUp.waiting }
               : undefined
           }

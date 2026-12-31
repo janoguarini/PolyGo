@@ -1,0 +1,610 @@
+import {
+  focusManager,
+  onlineManager,
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { AppState } from 'react-native';
+
+import type { EnergySnapshot } from '@shared/energy';
+
+import { __resetUnconfirmed } from '@/features/plus/unconfirmed';
+import { __resetWarmLessons, WarmLesson } from '@/features/learning/lessonWarmup';
+import { LessonOutboxReplay } from '@/features/learning/LessonOutboxReplay';
+import { __setInterfaceLanguageForTests } from '@/i18n';
+
+import LessonScreen from '../lesson/[id]';
+
+/**
+ * Terminar una lección y seguir con la próxima, con todo de verdad menos el servidor: la cola del
+ * teléfono, la energía, la precarga y la pantalla. El servidor de mentira cobra, desbloquea y rechaza con
+ * los mismos códigos y en el mismo orden que submit_learning_session.
+ */
+
+const mockTrack = jest.fn();
+const mockRouter = { back: jest.fn(), replace: jest.fn(), dismissTo: jest.fn(), push: jest.fn() };
+let mockParams: { id: string; from?: string };
+
+const LESSONS = ['l1', 'l2', 'l3'];
+const mockServer = {
+  energy: 5,
+  plus: false,
+  done: new Set<string>(),
+  saved: new Set<string>(),
+  charges: 0,
+  starts: [] as string[],
+  locked: 0,
+  submits: 0,
+  /** Lo próximo que hace el guardado: esperar, cortar la red o fallar. */
+  gate: null as Promise<void> | null,
+  fail: null as Error | null,
+  now: 0,
+};
+const mockUnlocked = (id: string) =>
+  mockServer.done.has(id) || id === 'l1' || mockServer.done.has(LESSONS[LESSONS.indexOf(id) - 1]!);
+
+jest.mock('expo-router', () => ({
+  router: {
+    back: () => mockRouter.back(),
+    push: (x: unknown) => mockRouter.push(x),
+    replace: (x: unknown) => mockRouter.replace(x),
+    dismissTo: (x: unknown) => mockRouter.dismissTo(x),
+  },
+  useLocalSearchParams: () => mockParams,
+}));
+jest.mock('react-native-safe-area-context', () => {
+  const { View } = jest.requireActual('react-native');
+  return {
+    SafeAreaView: View,
+    useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+  };
+});
+jest.mock('@/lib/secureStorage', () => {
+  const m = new Map<string, string>();
+  const store = {
+    getItem: async (k: string) => m.get(k) ?? null,
+    setItem: async (k: string, v: string) => void m.set(k, v),
+    removeItem: async (k: string) => void m.delete(k),
+  };
+  return { deviceStorage: store, sessionStorage: store, mockMemory: m };
+});
+jest.mock('@/lib/analytics', () => ({ track: (...a: unknown[]) => mockTrack(...a) }));
+jest.mock('@/lib/metaEvents', () => ({ metaFirstLesson: jest.fn() }));
+jest.mock('@/lib/supabase', () => ({
+  requireSupabase: () => ({
+    rpc: async () => {
+      const { plus, energy, now } = mockServer;
+      const at = (ms: number) => new Date(now + ms).toISOString();
+      const data: EnergySnapshot = {
+        plus,
+        plus_expires_at: null,
+        energy,
+        max: 5,
+        regen_seconds: 10_800,
+        lesson_cost: 1,
+        next_unit_at: plus || energy >= 5 ? null : at(3_600_000),
+        full_at: plus || energy >= 5 ? null : at(3_600_000 + (4 - energy) * 10_800_000),
+        server_now: at(0),
+      };
+      return { data, error: null };
+    },
+  }),
+}));
+jest.mock('@/features/auth/AuthProvider', () => ({
+  useAuth: () => ({ session: { user: { id: 'u1' } } }),
+}));
+jest.mock('@/features/profile/hooks', () => ({
+  useMyProfile: () => ({
+    data: { profile: { target_language: 'en', active_course: 'en-from-es' } },
+  }),
+}));
+jest.mock('@shared/courses', () => ({
+  ...jest.requireActual('@shared/courses'),
+  activeCourseOf: () => ({ code: 'en-from-es', target: 'en' }),
+}));
+jest.mock('@/features/learning/api', () => {
+  const actual = jest.requireActual('@/features/learning/api');
+  const refuse = (code: string) => new actual.LearningSessionHttpError(code);
+  return {
+    ...actual,
+    fetchCurriculum: async () => [
+      {
+        id: 'u1',
+        level: 'A1',
+        position: 1,
+        lessons: ['l1', 'l2', 'l3'].map((id, i) => ({ id, unitId: 'u1', position: i })),
+      },
+    ],
+    fetchLessonProgress: async () =>
+      [...mockServer.done].map((lessonId) => ({ lessonId, timesCompleted: 1, bestAccuracy: 1 })),
+    fetchLessonContent: async (id: string) => ({
+      lesson: { id, title: `Lección ${id}`, takeaways: [] },
+      exercises: [],
+      words: {},
+    }),
+    fetchSeenWordIds: async () => [],
+    startLessonPresentation: async (_s: string, id: string) => {
+      mockServer.starts.push(id);
+      if (!mockUnlocked(id)) {
+        mockServer.locked++;
+        throw refuse('lesson_locked');
+      }
+      return [];
+    },
+    submitLearningSession: async (i: { sessionId: string; lessonId: string; startedAt: Date }) => {
+      mockServer.submits++;
+      if (mockServer.gate) await mockServer.gate;
+      if (mockServer.fail) throw mockServer.fail;
+      if (mockServer.saved.has(i.sessionId)) return { session_id: i.sessionId, duplicate: true };
+      if (i.startedAt.getTime() < mockServer.now - 3 * 3600_000) throw refuse('invalid_started_at');
+      if (!mockUnlocked(i.lessonId)) throw refuse('lesson_locked');
+      if (!mockServer.plus) {
+        if (mockServer.energy < 1) throw refuse('no_energy');
+        mockServer.energy--;
+        mockServer.charges++;
+      }
+      mockServer.saved.add(i.sessionId);
+      mockServer.done.add(i.lessonId);
+      return { session_id: i.sessionId, duplicate: false, achievements_unlocked: [] };
+    },
+  };
+});
+jest.mock('@/features/learning/presentation', () => ({
+  matchPresentations: (p: unknown, c: unknown) =>
+    p && c ? { byExercise: new Map(), shownOptions: {} } : null,
+  toGradedAttempts: () => [],
+}));
+jest.mock('@/features/learning/player', () => ({
+  sessionStats: () => ({ accuracy: 1, firstTryCorrect: 3, total: 3, mistakes: [] }),
+}));
+jest.mock('@/features/learning/components/SessionPlayer', () => {
+  const RN = jest.requireActual('react-native');
+  return {
+    SessionPlayer: ({ onFinished }: { onFinished: (s: unknown) => void }) => (
+      <RN.Pressable onPress={() => onFinished({ attempts: [] })}>
+        <RN.Text>JUGANDO</RN.Text>
+      </RN.Pressable>
+    ),
+  };
+});
+jest.mock('@/features/learning/components/SessionResults', () => {
+  const RN = jest.requireActual('react-native');
+  return {
+    SessionResults: (p: {
+      saved: boolean;
+      saveProblem: { title: string; retryLabel?: string } | null;
+      primaryLabel: string;
+      onPrimary: () => void;
+      onRetrySave: () => void;
+    }) => (
+      <RN.View>
+        <RN.Text>{p.saved ? 'GUARDADA' : 'SIN GUARDAR'}</RN.Text>
+        <RN.Text>{p.saveProblem?.title ?? 'sin problema'}</RN.Text>
+        {p.saveProblem?.retryLabel ? (
+          <RN.Pressable onPress={p.onRetrySave}>
+            <RN.Text>{p.saveProblem.retryLabel}</RN.Text>
+          </RN.Pressable>
+        ) : null}
+        <RN.Pressable onPress={p.onPrimary}>
+          <RN.Text>{p.primaryLabel}</RN.Text>
+        </RN.Pressable>
+      </RN.View>
+    ),
+  };
+});
+jest.mock('@/features/plus/components/NoEnergyState', () => {
+  const RN = jest.requireActual('react-native');
+  return { NoEnergyState: () => <RN.Text>SIN ENERGÍA</RN.Text> };
+});
+jest.mock('@/features/coach/coachFinish', () => ({
+  coachOutbox: { replay: async () => 0 },
+  sendCoachFinish: jest.fn(),
+}));
+jest.mock('@/features/coach/plan/LessonCoachNotice', () => ({ useLessonCoachNotice: () => null }));
+jest.mock('@/features/coach/plan/SimulationFrame', () => ({
+  SimulationFrame: ({ children }: { children: React.ReactNode }) => children,
+}));
+jest.mock('@/features/ads', () => ({ withPacedAd: (fn: () => void) => fn }));
+jest.mock('@/features/ads/AdActivity', () => ({ AdActivityRecorder: () => null }));
+jest.mock('@/features/cosmetics/affordable', () => ({ useAffordableNotice: () => null }));
+jest.mock('@/features/cosmetics/AffordableNotice', () => ({ AffordableNotice: () => null }));
+jest.mock('@/features/learning/components/WritingPracticeCard', () => ({
+  WritingPracticeCard: () => null,
+}));
+jest.mock('@/features/learning/listeningPause', () => ({ loadListeningPause: jest.fn() }));
+jest.mock('@/features/learning/speakingPause', () => ({ loadSpeakingPause: jest.fn() }));
+jest.mock('@/features/learning/SessionLanguageProvider', () => ({
+  SessionLanguageProvider: ({ children }: { children: React.ReactNode }) => children,
+}));
+jest.mock('@/features/learning/useCelebrationGate', () => ({
+  useCelebrationGate: () => ({ guard: (action: () => void) => action }),
+}));
+jest.mock('@/features/reminders/practiceLog', () => ({ recordPractice: jest.fn() }));
+jest.mock('@/features/polys/instantLessonPolys', () => ({ grantLessonPolysInstantly: () => 0 }));
+jest.mock('@/features/xp/api', () => ({ useXp: () => ({ data: undefined }) }));
+jest.mock('@/features/xp/XpRewardCard', () => ({ XpRewardCard: () => null }));
+jest.mock('@/features/xp/useLevelUpGate', () => ({
+  useLevelUpGate: () => ({ expected: false, waiting: false, screen: null, guard: () => () => {} }),
+}));
+
+let qc: QueryClient;
+/** Lo que está debajo (Aprender y el reenvío) y la lección, como en la app. */
+function App({ learn }: { learn?: string }) {
+  return (
+    <QueryClientProvider client={qc}>
+      <LessonOutboxReplay />
+      {learn ? <WarmLesson lessonId={learn} /> : null}
+      <LessonScreen key={mockParams.id} />
+    </QueryClientProvider>
+  );
+}
+const settle = (ms = 0) => act(() => jest.advanceTimersByTimeAsync(ms));
+let view: Awaited<ReturnType<typeof render>>;
+async function open(id: string, learn?: string) {
+  mockParams = { id };
+  view = await render(<App learn={learn} />);
+  await settle();
+  await settle();
+}
+const press = async (label: string) => {
+  await fireEvent.press(screen.getByText(label));
+  await settle();
+  await settle();
+};
+/** Lo que hace el router: abre la pantalla nueva con esos parámetros. */
+async function follow() {
+  const call = mockRouter.replace.mock.calls.at(-1) as [{ params: typeof mockParams }];
+  mockParams = call[0].params;
+  await view.rerender(<App />);
+  await settle();
+  await settle();
+}
+const events = (name: string) =>
+  mockTrack.mock.calls.filter(([e]) => e === name).map(([, p]) => p as object);
+const deferred = () => {
+  let done!: () => void;
+  const promise = new Promise<void>((r) => (done = r));
+  return { promise, done };
+};
+const network = () => new TypeError('Network request failed');
+let foreground: (s: string) => void = () => {};
+
+beforeEach(() => {
+  jest.useFakeTimers({ now: Date.parse('2026-12-30T12:00:00Z') });
+  __setInterfaceLanguageForTests('es');
+  __resetUnconfirmed();
+  __resetWarmLessons();
+  jest.requireMock('@/lib/secureStorage').mockMemory.clear();
+  mockTrack.mockClear();
+  Object.values(mockRouter).forEach((f) => f.mockClear());
+  Object.assign(mockServer, {
+    energy: 5,
+    plus: false,
+    done: new Set(),
+    saved: new Set(),
+    charges: 0,
+    starts: [],
+    locked: 0,
+    submits: 0,
+    gate: null,
+    fail: null,
+  });
+  Object.defineProperty(mockServer, 'now', { get: () => Date.now(), configurable: true });
+  jest.spyOn(AppState, 'addEventListener').mockImplementation((_e, fn) => {
+    foreground = fn as (s: string) => void;
+    return { remove: () => {} } as never;
+  });
+  qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  onlineManager.setOnline(true);
+  focusManager.setFocused(true);
+});
+afterEach(async () => {
+  await view.unmount();
+  qc.clear();
+  onlineManager.setOnline(true);
+  jest.useRealTimers();
+  jest.restoreAllMocks();
+});
+
+it('la presentación de la próxima se pide recién con el guardado confirmado, nunca antes', async () => {
+  const save = deferred();
+  mockServer.gate = save.promise;
+  await open('l1', 'l1');
+  const before = mockServer.starts.length;
+  await press('JUGANDO');
+  await settle(5_000);
+  expect(mockServer.starts.length).toBe(before);
+  // El contenido sí se baja enseguida.
+  expect(qc.getQueryData(['learning', 'lesson', 'l2'])).toBeTruthy();
+  save.done();
+  await settle(100);
+  expect(screen.getByText('GUARDADA')).toBeTruthy();
+  expect(mockServer.starts.slice(before)).toEqual(['l2']);
+  await press('Siguiente lección');
+  await follow();
+  expect(screen.getByText('JUGANDO')).toBeTruthy();
+  expect(mockServer.locked).toBe(0);
+  expect(events('lesson_opened').at(-1)).toEqual({
+    from: 'next',
+    preloaded: true,
+    ms: expect.any(Number),
+  });
+});
+
+it('Siguiente al instante: espera el guardado con «Cargando» y arranca apenas se confirma', async () => {
+  const save = deferred();
+  mockServer.gate = save.promise;
+  await open('l1');
+  await press('JUGANDO');
+  await press('Siguiente lección');
+  await follow();
+  await settle(2_000);
+  expect(screen.getByText('Cargando lección…')).toBeTruthy();
+  expect(mockServer.starts).toEqual(['l1']);
+  save.done();
+  await settle(100);
+  expect(screen.getByText('JUGANDO')).toBeTruthy();
+  expect(mockServer.locked).toBe(0);
+  expect(events('lesson_opened').at(-1)).toMatchObject({ from: 'next', preloaded: false });
+});
+
+it('última energía: Siguiente al instante muestra «sin energía» antes de jugar', async () => {
+  mockServer.energy = 1;
+  const save = deferred();
+  mockServer.gate = save.promise;
+  await open('l1');
+  await press('JUGANDO');
+  await press('Siguiente lección');
+  await follow();
+  expect(screen.getByText('SIN ENERGÍA')).toBeTruthy();
+  save.done();
+  await settle(100);
+  expect(screen.getByText('SIN ENERGÍA')).toBeTruthy();
+  expect(mockServer.charges).toBe(1);
+  // Con un video, sigue.
+  mockServer.energy = 1;
+  await act(() => qc.invalidateQueries({ queryKey: ['learning', 'energy'] }));
+  await settle(100);
+  expect(screen.getByText('JUGANDO')).toBeTruthy();
+});
+
+it('última energía sin red: tampoco deja jugar otra, y al volver la conexión se guarda una sola vez', async () => {
+  mockServer.energy = 1;
+  await open('l1');
+  await act(() => onlineManager.setOnline(false));
+  await press('JUGANDO');
+  expect(screen.getByText('No se pudo guardar por la conexión')).toBeTruthy();
+  await press('Siguiente lección');
+  await follow();
+  expect(screen.getByText('SIN ENERGÍA')).toBeTruthy();
+  await act(() => onlineManager.setOnline(true));
+  await settle(5_000);
+  expect(mockServer.saved.size).toBe(1);
+  expect(mockServer.charges).toBe(1);
+});
+
+it('sin red y con energía: la próxima lo dice, ofrece reintentar el guardado y arranca al volver', async () => {
+  mockServer.fail = network();
+  await open('l1');
+  await press('JUGANDO');
+  await press('Siguiente lección');
+  await follow();
+  await settle(60_000);
+  expect(screen.getByText('Tu lección anterior no se pudo guardar por la conexión')).toBeTruthy();
+  expect(screen.queryByText('No pudimos cargar la lección.')).toBeNull();
+  expect(mockServer.starts).toEqual(['l1']);
+  mockServer.fail = null;
+  await press('Reintentar guardado');
+  await settle(1_000);
+  expect(screen.getByText('JUGANDO')).toBeTruthy();
+  expect(mockServer.charges).toBe(1);
+  expect(mockServer.locked).toBe(0);
+});
+
+it('falla y se recupera desde los resultados', async () => {
+  mockServer.fail = network();
+  await open('l1');
+  await press('JUGANDO');
+  await settle(60_000);
+  expect(screen.getByText('No se pudo guardar por la conexión')).toBeTruthy();
+  mockServer.fail = null;
+  await press('Reintentar guardado');
+  await settle(1_000);
+  expect(screen.getByText('GUARDADA')).toBeTruthy();
+  expect(screen.getByText('sin problema')).toBeTruthy();
+  expect(mockServer.charges).toBe(1);
+});
+
+it('el servidor guardó pero la respuesta se perdió: el reenvío no la guarda ni la cobra otra vez', async () => {
+  await open('l1');
+  const lost = deferred();
+  mockServer.gate = lost.promise;
+  await press('JUGANDO');
+  // La primera llega a la base; al teléfono le llega un corte.
+  mockServer.gate = null;
+  lost.done();
+  await settle(100);
+  expect(mockServer.charges).toBe(1);
+  const { resendLessons } = jest.requireActual('@/features/learning/lessonSaves');
+  const { lessonOutbox } = jest.requireActual('@/features/learning/lessonOutbox');
+  await act(async () => {
+    const sessionId = [...mockServer.saved][0]!;
+    await lessonOutbox.put('u1', {
+      sessionId,
+      kind: 'lesson',
+      lessonId: 'l1',
+      startedAt: new Date(),
+      attempts: [],
+    });
+    lessonOutbox.release(sessionId);
+    await resendLessons(qc, 'u1');
+  });
+  await settle(100);
+  expect(mockServer.submits).toBe(2);
+  expect(mockServer.charges).toBe(1);
+  expect(mockServer.saved.size).toBe(1);
+});
+
+describe('energía gastada en otro teléfono', () => {
+  async function refused() {
+    mockServer.energy = 1;
+    await open('l1');
+    mockServer.energy = 0;
+    await press('JUGANDO');
+    await settle(100);
+  }
+
+  it('se queda en el teléfono, lo explica y no ofrece la siguiente', async () => {
+    await refused();
+    expect(screen.getByText('Faltó energía para guardarla')).toBeTruthy();
+    expect(screen.queryByText('Siguiente lección')).toBeNull();
+    expect(events('lesson_save_rejected')).toEqual([{ code: 'no_energy', resend: false }]);
+    await press('Conseguir energía');
+    expect(screen.getByText('SIN ENERGÍA')).toBeTruthy();
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
+  it('el video le da energía: se guarda sola con ésa, una vez, y vuelve a los resultados', async () => {
+    await refused();
+    await press('Conseguir energía');
+    mockServer.energy = 1;
+    await act(() => qc.invalidateQueries({ queryKey: ['learning', 'energy'] }));
+    await settle(1_000);
+    expect(screen.getByText('GUARDADA')).toBeTruthy();
+    expect(mockServer).toMatchObject({ charges: 1, energy: 0, locked: 0 });
+    // La energía del video se fue en la que faltaba: la próxima no se abre hasta tener otra.
+    await press('Siguiente lección');
+    await follow();
+    expect(screen.getByText('SIN ENERGÍA')).toBeTruthy();
+  });
+
+  it('con Plus se guarda sola y no gasta', async () => {
+    await refused();
+    mockServer.plus = true;
+    await act(() => qc.invalidateQueries({ queryKey: ['learning', 'energy'] }));
+    await settle(1_000);
+    expect(screen.getByText('GUARDADA')).toBeTruthy();
+    expect(mockServer.charges).toBe(0);
+  });
+
+  it('la recarga la manda sola, sin volver a leer', async () => {
+    await refused();
+    mockServer.energy = 0;
+    await settle(30 * 60_000);
+    expect(mockServer.saved.size).toBe(0);
+    mockServer.energy = 1;
+    await settle(31 * 60_000);
+    expect(mockServer.saved.size).toBe(1);
+  });
+
+  it('pasadas las 3 horas el servidor no la acepta: se descarta y devuelve la energía', async () => {
+    await refused();
+    mockServer.energy = 0;
+    await settle(3 * 3600_000 + 60_000);
+    mockServer.energy = 1;
+    await settle(6 * 60_000);
+    expect(mockServer.saved.size).toBe(0);
+    expect(screen.getByText('Esta lección no se guardó')).toBeTruthy();
+    expect(screen.getByText('Volver al camino')).toBeTruthy();
+    expect(events('lesson_save_rejected').at(-1)).toEqual({
+      code: 'invalid_started_at',
+      resend: true,
+    });
+    expect(mockServer.charges).toBe(0);
+  });
+
+  it('sin energía nueva no la manda a ciegas', async () => {
+    await refused();
+    const sent = mockServer.submits;
+    await settle(10 * 60_000);
+    expect(mockServer.submits).toBe(sent);
+  });
+});
+
+it('cerrar la app con una lección sin guardar: al abrir cuenta como gastada y se reenvía', async () => {
+  mockServer.energy = 1;
+  mockServer.fail = network();
+  await open('l1');
+  await press('JUGANDO');
+  await settle(60_000);
+  await view.unmount();
+  __resetUnconfirmed();
+  qc.clear();
+  await open('l1');
+  expect(screen.getByText('SIN ENERGÍA')).toBeTruthy();
+  mockServer.fail = null;
+  await act(async () => foreground('active'));
+  await settle(1_000);
+  expect(mockServer.charges).toBe(1);
+});
+
+it('dos lecciones seguidas y la última del nivel', async () => {
+  await open('l1');
+  for (const next of ['l2', 'l3']) {
+    await press('JUGANDO');
+    await settle(100);
+    await press('Siguiente lección');
+    await follow();
+    expect(mockParams.id).toBe(next);
+  }
+  await press('JUGANDO');
+  await settle(100);
+  expect(screen.getByText('GUARDADA')).toBeTruthy();
+  await press('Volver al camino');
+  expect(mockRouter.dismissTo).toHaveBeenCalledWith('/');
+  expect(mockServer).toMatchObject({ charges: 3, energy: 2, locked: 0 });
+});
+
+it('Plus: sigue sin descuentos', async () => {
+  Object.assign(mockServer, { plus: true, energy: 0 });
+  await open('l1');
+  await press('JUGANDO');
+  await press('Siguiente lección');
+  await follow();
+  await settle(100);
+  expect(screen.getByText('JUGANDO')).toBeTruthy();
+  expect(mockServer.charges).toBe(0);
+});
+
+it('repetir una vieja con el guardado lento: la que toca ya estaba desbloqueada y abre sin esperar', async () => {
+  mockServer.done = new Set(['l1', 'l2']);
+  const save = deferred();
+  mockServer.gate = save.promise;
+  await open('l1');
+  await press('JUGANDO');
+  await press('Siguiente lección');
+  await follow();
+  expect(mockParams.id).toBe('l3');
+  expect(screen.getByText('JUGANDO')).toBeTruthy();
+  expect(mockServer.locked).toBe(0);
+  save.done();
+  await settle(100);
+});
+
+it('rechazo definitivo con la próxima ya abierta: lo dice y no pide una bloqueada', async () => {
+  const save = deferred();
+  mockServer.gate = save.promise;
+  await open('l1');
+  await press('JUGANDO');
+  await press('Siguiente lección');
+  await follow();
+  const { LearningSessionHttpError } = jest.requireMock('@/features/learning/api');
+  mockServer.fail = new LearningSessionHttpError('incomplete_lesson');
+  save.done();
+  await settle(100);
+  expect(screen.getByText('Tu lección anterior no se guardó')).toBeTruthy();
+  expect(mockServer.starts).toEqual(['l1']);
+  expect(events('lesson_save_rejected')).toEqual([{ code: 'incomplete_lesson', resend: false }]);
+});
+
+it('los eventos no llevan contenido ni datos personales', async () => {
+  await open('l1');
+  await press('JUGANDO');
+  await settle(100);
+  for (const p of [...events('lesson_opened'), ...events('lesson_save_rejected')]) {
+    expect(
+      Object.keys(p).every((k) => ['from', 'preloaded', 'ms', 'code', 'resend'].includes(k)),
+    ).toBe(true);
+  }
+});

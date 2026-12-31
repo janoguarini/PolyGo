@@ -103,7 +103,7 @@ describe('mapa de aprendizaje', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Empezar lección' }));
     expect(mockPush).toHaveBeenCalledWith({
       pathname: '/lesson/[id]',
-      params: { id: 'a1-u01-rev1' },
+      params: { id: 'a1-u01-rev1', from: 'path' },
     });
   });
 

@@ -45,6 +45,8 @@ interface Props {
   /** Logros que desbloqueó esta sesión según el servidor. */
   achievements: { id: string; title: string; icon: string }[];
   onRetrySave: () => void;
+  /** Por qué no se guardó, con su propio texto, en lugar del mensaje de siempre. */
+  saveProblem?: { title: string; message: string; retryLabel?: string } | null;
   /** Cierre de la lección: qué aprendiste («Ahora podés…»). */
   takeaways?: string[];
   /** Texto bajo las palabras con errores (por defecto: volverán en los repasos). */
@@ -292,7 +294,25 @@ export function SessionResults(props: Props) {
         </View>
       ) : null}
 
-      {props.saveError ? (
+      {props.saveProblem ? (
+        <Card style={styles.error}>
+          <View style={styles.row}>
+            <CloudOff color={colors.danger} size={22} />
+            <Text variant="bodyStrong" color="danger" style={styles.flex}>
+              {props.saveProblem.title}
+            </Text>
+          </View>
+          <Text color="textMuted">{props.saveProblem.message}</Text>
+          {props.saveProblem.retryLabel ? (
+            <Button
+              label={props.saveProblem.retryLabel}
+              variant="secondary"
+              icon={<RotateCcw color={colors.text} size={18} />}
+              onPress={props.onRetrySave}
+            />
+          ) : null}
+        </Card>
+      ) : props.saveError ? (
         <Card style={styles.error}>
           <View style={styles.row}>
             <CloudOff color={colors.danger} size={22} />
