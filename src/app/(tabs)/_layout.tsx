@@ -13,7 +13,7 @@ import { usePresence, type PresenceInvites } from '@/features/friends/social';
 import { useSalesAlertChannel } from '@/features/admin/useSalesAlertChannel';
 import { useBackgroundWarmup } from '@/features/perf/useBackgroundWarmup';
 import { useWarmNextSteps } from '@/features/learning/reviewWarmup';
-import { useLessonOutboxReplay } from '@/features/learning/useLessonOutboxReplay';
+import { LessonOutboxReplay } from '@/features/learning/LessonOutboxReplay';
 import { useSpeechLanguage } from '@/features/learning/speech';
 import { Tutorial } from '@/features/onboarding/Tutorial';
 import { useTourPending } from '@/features/onboarding/tour';
@@ -41,8 +41,6 @@ export default function TabsLayout() {
   // Pantalla de bloqueo (iOS): alerta para salvar la racha en las últimas 2 h del día (widget + Live Activity).
   useStreakAlertSync();
   useReminderSync();
-  // Lecciones terminadas sin red que no llegaron a guardarse: se reenvían al abrir y al volver.
-  useLessonOutboxReplay();
   // Latido de "en línea"; trae las invitaciones a amistosos y a salas que te mandaron.
   const invites = usePresence().data ?? NO_INVITES;
   // Push de desafíos: registra el token y abre la partida al tocar la notificación.
@@ -164,6 +162,8 @@ export default function TabsLayout() {
           }}
         />
       </Tabs>
+      {/* Lecciones terminadas que no llegaron a guardarse: se reenvían solas. */}
+      <LessonOutboxReplay />
       <BattleInviteBanner invites={invites} />
       {/* Avisos: se ofrecen después de la primera lección o partida, antes del permiso del sistema. */}
       <PushOfferPrompt enabled={Boolean(me.data) && !tourPending} />

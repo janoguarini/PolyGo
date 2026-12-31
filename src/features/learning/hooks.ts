@@ -27,12 +27,8 @@ import {
 } from './api';
 import { withStatusCached } from './curriculum';
 import { invalidateLearningProgress } from './invalidate';
-import {
-  isTransientSubmitError,
-  lessonOutbox,
-  shouldRetrySubmit,
-  type SubmitInput,
-} from './lessonOutbox';
+import { lessonOutbox, shouldRetrySubmit, type SubmitInput } from './lessonOutbox';
+import { beginLessonSave, lessonNotSaved, lessonSaved } from './lessonSaves';
 import { reviewAnswerQueue } from './reviewAnswerQueue';
 import { activeCourseOf, courseLanguageConfig, type CourseDef } from '@shared/courses';
 import { retryDelayMs } from '@shared/retryPolicy';
@@ -222,8 +218,8 @@ export function wordPoolQuery(language: string, courseCode: string) {
  * de learningKeys para que guardar la sesión no la vuelva a pedir. Si falla, la lección se juega por
  * la ruta vieja.
  */
-export function useLessonPresentation(sessionId: string, lessonId: string) {
-  return useQuery(lessonPresentationQuery(sessionId, lessonId));
+export function useLessonPresentation(sessionId: string, lessonId: string, enabled = true) {
+  return useQuery({ ...lessonPresentationQuery(sessionId, lessonId), enabled });
 }
 
 /** La consulta de la presentación (también la usa la precarga de lessonWarmup.ts, con la misma clave). */
@@ -253,7 +249,7 @@ export function lessonContentQuery(lessonId: string) {
 export function useSubmitSession() {
   const qc = useQueryClient();
   const userId = useAuth().session?.user.id;
-  return useMutation({
+  const submit = useMutation({
     // Antes de mandar, queda guardada en el dispositivo (lessonOutbox): si la app se cierra sin red,
     // se reenvía al volver a abrirla en vez de perder la lección.
     onMutate: async (input: SubmitInput) => {
@@ -262,21 +258,20 @@ export function useSubmitSession() {
     mutationFn: submitLearningSession,
     // Los resultados no esperan al guardado (se puede seguir enseguida): si la red falla, se reintenta
     // solo. Es seguro: el envío es idempotente por session_id (un reenvío nunca duplica la sesión).
-    // Un rechazo definitivo (lección bloqueada, sin energía…) no se reintenta: daría lo mismo.
+    // Un rechazo (lección bloqueada, sin energía…) no se reintenta enseguida: daría lo mismo.
     retry: (failureCount, error) => shouldRetrySubmit(failureCount, error),
     retryDelay: (attempt, error) => retryDelayMs(attempt, error, { capMs: 8_000 }),
-    onError: (error, input) => {
-      // Lo pasajero queda en la bandeja para el reenvío; lo definitivo se descarta, como antes.
-      if (!isTransientSubmitError(error)) void lessonOutbox.remove(input.sessionId);
-    },
-    onSuccess: (_result, input) =>
-      Promise.all([
-        lessonOutbox.remove(input.sessionId),
-        invalidateLearningProgress(qc),
-        qc.invalidateQueries({ queryKey: ['profile', 'achievements'] }),
-        qc.invalidateQueries({ queryKey: ['profile', 'player'] }),
-      ]),
+    onError: (error, input) => lessonNotSaved(qc, input.sessionId, error, false),
+    onSuccess: (_result, input) => lessonSaved(qc, input.sessionId),
   });
+  return {
+    ...submit,
+    mutate: (input: SubmitInput) => {
+      // En el mismo toque: la energía y la lección siguiente ya cuentan con que ésta está sin guardar.
+      if (userId) beginLessonSave(userId, input);
+      submit.mutate(input);
+    },
+  };
 }
 
 /** Estados visibles del motor y «Para repasar» del SRS vigente (fase 4). */

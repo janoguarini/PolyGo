@@ -21,7 +21,9 @@ import {
  *
  * - Seguro de repetir: el servidor es idempotente por session_id (un reenvío devuelve duplicate).
  * - Por cuenta: cada envío guarda su userId y sólo se reenvía con esa misma sesión iniciada.
- * - Rechazo definitivo (lección bloqueada, sin energía, inicio vencido…): se descarta, como antes.
+ * - Sin energía (la gastó en otro teléfono): se conserva y sale sola cuando haya (LessonOutboxReplay).
+ * - Rechazo definitivo (lección bloqueada, inicio vencido…): se descarta. El servidor no acepta lecciones
+ *   empezadas hace más de 3 horas, así que lo guardado acá sirve hasta entonces.
  * - Tope de tamaño y de antigüedad: nunca crece sin límite.
  */
 
@@ -41,7 +43,8 @@ const TRANSIENT_CODES = new Set(['server_error', 'unauthorized', 'not_authentica
 
 /** ¿Conservar el envío para reenviarlo? Todo lo que no sea un rechazo definitivo (incluido un envío cancelado). */
 export function isTransientSubmitError(err: unknown): boolean {
-  if (err instanceof LearningSessionHttpError) return TRANSIENT_CODES.has(err.code);
+  if (err instanceof LearningSessionHttpError)
+    return TRANSIENT_CODES.has(err.code) || err.code === 'no_energy';
   return !isPermanentError(err);
 }
 
@@ -55,6 +58,8 @@ export function shouldRetrySubmit(failureCount: number, err: unknown, max = 3): 
   return shouldRetryError(failureCount, err, { maxTransient: max });
 }
 
+const revive = (e: Stored): SubmitInput => ({ ...e, startedAt: new Date(e.startedAt) });
+
 type Stored = Omit<SubmitInput, 'startedAt'> & { startedAt: string };
 
 export function createLessonOutbox(storage?: KeyValueStorage, now?: () => number) {
@@ -63,11 +68,14 @@ export function createLessonOutbox(storage?: KeyValueStorage, now?: () => number
     put: (userId: string, input: SubmitInput) =>
       box.put(userId, input.sessionId, { ...input, startedAt: input.startedAt.toISOString() }),
     remove: box.remove,
+    release: box.release,
     pending: box.pending,
+    entries: async (userId: string) =>
+      (await box.entries(userId)).map(({ id, input }) => ({ id, input: revive(input) })),
     replay: (
       userId: string,
       send: (input: SubmitInput) => Promise<unknown> = submitLearningSession,
-    ) => box.replay(userId, (e) => send({ ...e, startedAt: new Date(e.startedAt) })),
+    ) => box.replay(userId, (e) => send(revive(e))),
   };
 }
 

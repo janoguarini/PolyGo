@@ -13,8 +13,11 @@ export interface Outbox<T> {
   /** Guarda el envío antes de mandarlo. Si el dispositivo no puede guardar, el envío sigue igual. */
   put(userId: string, id: string, input: T): Promise<void>;
   remove(id: string): Promise<void>;
-  /** Pendientes (para pruebas y diagnóstico). */
+  /** El envío en vivo terminó sin guardarse: ya se puede reenviar, sin esperar REPLAY_AFTER_MS. */
+  release(id: string): void;
   pending(): Promise<string[]>;
+  /** Lo que `userId` tiene pendiente en este teléfono, en orden. */
+  entries(userId: string): Promise<{ id: string; input: T }[]>;
   /**
    * Reenvía lo pendiente de `userId`, en orden. Para en el primer error pasajero (sin red no tiene
    * sentido seguir); descarta los rechazos definitivos y lo vencido. Devuelve cuántos se guardaron.
@@ -40,6 +43,10 @@ export function createOutbox<T>(
     input: T;
   }
   const entryKey = (id: string) => `${key}.${id}`;
+
+  // Los que se están mandando ahora mismo desde esta misma app abierta. Lo que quedó de antes de cerrarla
+  // no tiene ningún envío en marcha.
+  const live = new Set<string>();
 
   // Una operación a la vez sobre el índice (guardar y reenviar pueden cruzarse).
   let chain: Promise<unknown> = Promise.resolve();
@@ -76,8 +83,9 @@ export function createOutbox<T>(
   };
 
   return {
-    put: (userId, id, input) =>
-      serial(async () => {
+    put: (userId, id, input) => {
+      live.add(id);
+      return serial(async () => {
         try {
           const entry: Entry = { userId, savedAt: now(), input };
           await storage.setItem(entryKey(id), JSON.stringify(entry));
@@ -89,18 +97,33 @@ export function createOutbox<T>(
         } catch {
           // Sin almacenamiento: queda el reintento en memoria de siempre.
         }
-      }),
+      });
+    },
 
-    remove: (id) =>
-      serial(async () => {
+    release: (id) => void live.delete(id),
+
+    remove: (id) => {
+      live.delete(id);
+      return serial(async () => {
         try {
           await removeUnlocked(id);
         } catch {
           // Peor caso: se reenvía y el servidor responde duplicate.
         }
-      }),
+      });
+    },
 
     pending: () => serial(readIndex),
+
+    entries: (userId) =>
+      serial(async () => {
+        const found: { id: string; input: T }[] = [];
+        for (const id of await readIndex()) {
+          const entry = await readEntry(id);
+          if (entry?.userId === userId) found.push({ id, input: entry.input });
+        }
+        return found;
+      }),
 
     replay: (userId, send) =>
       serial(async () => {
@@ -111,7 +134,8 @@ export function createOutbox<T>(
             await removeUnlocked(id);
             continue;
           }
-          if (entry.userId !== userId || now() - entry.savedAt < REPLAY_AFTER_MS) continue;
+          const inFlight = live.has(id) && now() - entry.savedAt < REPLAY_AFTER_MS;
+          if (entry.userId !== userId || inFlight) continue;
           try {
             await send(entry.input);
             await removeUnlocked(id);

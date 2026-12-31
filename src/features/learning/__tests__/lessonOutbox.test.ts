@@ -7,6 +7,7 @@ import {
   REPLAY_AFTER_MS,
   createLessonOutbox,
   isTransientSubmitError,
+  shouldRetrySubmit,
   type SubmitInput,
 } from '../lessonOutbox';
 
@@ -137,4 +138,28 @@ test('clasificación de errores', () => {
   expect(isTransientSubmitError(new LearningSessionHttpError('lesson_locked'))).toBe(false);
   expect(isTransientSubmitError({ code: 'P0001', message: 'no energy' })).toBe(false);
   expect(isTransientSubmitError({ code: '40P01' })).toBe(true);
+});
+
+test('sin energía se conserva; al liberarla se puede reenviar sin esperar los 3 minutos', async () => {
+  expect(isTransientSubmitError(new LearningSessionHttpError('no_energy'))).toBe(true);
+  expect(shouldRetrySubmit(0, new LearningSessionHttpError('no_energy'))).toBe(false);
+  const { box } = setup();
+  await box.put('u1', input('s1'));
+  const send = jest.fn(async () => ({}));
+  expect(await box.replay('u1', send)).toBe(0);
+  box.release('s1');
+  send.mockRejectedValueOnce(new LearningSessionHttpError('no_energy'));
+  expect(await box.replay('u1', send)).toBe(0);
+  expect(await box.pending()).toEqual(['s1']);
+  expect(await box.replay('u1', send)).toBe(1);
+  expect(await box.pending()).toEqual([]);
+});
+
+test('lo que quedó de antes de cerrar la app se lista y se reenvía al abrir', async () => {
+  const { box, storage } = setup();
+  await box.put('u1', input('s1'));
+  const reopened = createLessonOutbox(storage, () => 1_000_001);
+  expect(await reopened.entries('u2')).toEqual([]);
+  expect(await reopened.entries('u1')).toEqual([{ id: 's1', input: input('s1') }]);
+  expect(await reopened.replay('u1', async () => ({}))).toBe(1);
 });

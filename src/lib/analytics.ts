@@ -46,6 +46,11 @@ export type AnalyticsEvent =
   | 'welcome_reward_claimed'
   | 'lesson_started'
   | 'lesson_completed'
+  // La lección quedó lista para jugar: from = next (botón Siguiente) | path (Aprender) | other; si estaba
+  // precargada y cuánto tardó (ms). Sin contenido.
+  | 'lesson_opened'
+  // El servidor no guardó una lección terminada: el código, y si era un reenvío.
+  | 'lesson_save_rejected'
   | 'review_started'
   | 'review_completed'
   | 'battle_started'
