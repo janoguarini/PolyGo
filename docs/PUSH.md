@@ -77,11 +77,16 @@ entrar, uno.
 - **Última llamada** a las 21, desde 1 día de racha. Quien eligió las 21 recibe una sola. Si un protector
   cubre el día, lo dice y sale sólo la primera noche.
 - Quien se va: días 2 a 7, 10, 14, 21 y 30; después, silencio.
+- Un aviso cuenta como ignorado recién una hora después de sonar, si en esa hora no lo tocó ni practicó.
 - 5 ignorados seguidos (entrando igual a la app): una semana sin el del turno; la última llamada sigue
   (`pushTrack.ts`).
 - **`ultimo-momento`** (sólo dentro de `avisos-nuevos`): en lugar de la de las 21, a las 23:20 en iPhone
   («muere en 40 minutos») o a las 22:50 en Android («a medianoche»: sin permiso de alarmas exactas puede
   llegar tarde). Dos noches ignoradas y vuelve a las 21.
+
+El día del aviso «tu prueba termina» (2 días antes del cobro) es sólo suyo en los dos calendarios, haya sonado
+o no. Mientras no se sabe si hay prueba (sin red, la tienda no contesta), el ya programado no se toca:
+`useTrialState` separa «no hay» de «no se sabe» y `polygo.trial-push` recuerda la fecha.
 
 ## El permiso (prueba `permiso-al-registro`)
 

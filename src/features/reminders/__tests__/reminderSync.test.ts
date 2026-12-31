@@ -3,6 +3,8 @@ import * as Notifications from 'expo-notifications';
 import { accountChanged } from '@/lib/accountChange';
 
 import { scheduleTrialNotice, syncReminders } from '../notifications';
+import { recordPractice } from '../practiceLog';
+import { loadPushTrack, markPushOpened } from '../pushTrack';
 import type { TrialReminder } from '../schedule';
 
 /** El teléfono de mentira: lo programado de verdad y lo guardado, entre una apertura y otra. */
@@ -167,4 +169,58 @@ describe.each([
 it('nunca hubo prueba y no se sabe: los avisos de siempre salen igual', async () => {
   await sync(undefined, null);
   expect(on(0)).toEqual(['daily-reminder-0 20']);
+});
+
+describe('avisos ignorados, de una apertura a la otra', () => {
+  const minutes = (m: number) => new Date(NOW.getTime() + m * 60_000);
+  /** Sin racha: por día sale sólo el de las 20. */
+  const again = () => syncReminders(PREFS, { ...STATE, streakDays: 0 }, null, null, null);
+  /** Programó uno para las 20 y lo abrió por el ícono 5 minutos después de que sonó. */
+  const reopened = async () => {
+    await again();
+    jest.setSystemTime(minutes(10 * 60 + 5));
+    await again();
+    return loadPushTrack();
+  };
+
+  it('entró y practicó dentro de la hora: no es ignorado, aunque se sepa al día siguiente', async () => {
+    const waiting = await reopened();
+    expect(waiting.ignored).toBe(0);
+    expect(waiting.pending).toHaveLength(1);
+    jest.setSystemTime(minutes(10 * 60 + 20));
+    await recordPractice();
+    await again();
+    expect((await loadPushTrack()).pending).toHaveLength(1);
+    jest.setSystemTime(minutes(24 * 60));
+    await again();
+    expect(await loadPushTrack()).toMatchObject({ ignored: 0, pending: [] });
+  });
+
+  it('entró y no practicó: cuenta cuando pasó la hora', async () => {
+    await reopened();
+    jest.setSystemTime(minutes(11 * 60 + 1));
+    await again();
+    expect(await loadPushTrack()).toMatchObject({ ignored: 1, pending: [] });
+  });
+
+  it('tocar el aviso y reprogramar a la vez no se pisan', async () => {
+    await again();
+    const due = minutes(10 * 60).getTime();
+    jest.setSystemTime(minutes(10 * 60 + 5));
+    await Promise.all([
+      markPushOpened({ kind: 'daily', type: 'daily', variant: 'a', due }),
+      again(),
+    ]);
+    const now = await loadPushTrack();
+    expect(now.pending).toHaveLength(1);
+    expect(now.opened?.due).toBe(due);
+  });
+
+  it('otra cuenta no hereda lo que salió para la anterior', async () => {
+    await again();
+    accountChanged();
+    jest.setSystemTime(minutes(12 * 60));
+    await again();
+    expect(await loadPushTrack()).toMatchObject({ ignored: 0, pending: [] });
+  });
 });

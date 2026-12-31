@@ -15,7 +15,8 @@ jest.mock('@/lib/secureStorage', () => ({ deviceStorage: {} }));
 
 /** Un martes a las 10 de la mañana. */
 const NOW = new Date(2027, 4, 11, 10);
-const DAY = 86_400_000;
+const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
 const CTX: PlanContext = {
   streakDays: 0,
   activeToday: false,
@@ -337,8 +338,44 @@ describe('lo que hace con ellos', () => {
   it('practicar dentro de la hora o tocarlo vuelve a cero', () => {
     const ignored = { ...EMPTY_TRACK, ignored: 4 };
     expect(settleDue(ignored, [due(0)], [due(0).at + 60_000], due(1).at).ignored).toBe(0);
-    const opened = { at: due(0).at, due: due(0).at, kind: 'smart', type: 'streak', variant: 'a' };
-    expect(settleDue({ ...ignored, opened }, [due(0)], [], due(1).at).ignored).toBe(0);
+    const tapped = [due(0).at];
+    expect(settleDue({ ...ignored, tapped }, [due(0)], [], due(1).at).ignored).toBe(0);
+  });
+  it('hasta que pasa una hora no se decide nada, y lo pendiente no se pierde', () => {
+    const first = due(0);
+    const { at } = first;
+    const opened = settleDue({ ...EMPTY_TRACK, ignored: 4 }, [first], [], at + 5 * 60_000);
+    expect(opened).toMatchObject({ ignored: 4, pausedUntil: 0, variants: { streak: 'a' } });
+    expect(opened.pending).toHaveLength(1);
+    // Se vuelve a mirar antes de la hora, aunque llegue repetido: sigue siendo uno.
+    const again = settleDue(opened, [first], [], at + 30 * 60_000);
+    expect(again.pending).toHaveLength(1);
+    // Pasada la hora manda lo que practicó dentro de esa hora.
+    expect(settleDue(again, [], [at + 40 * 60_000], at + HOUR)).toMatchObject({
+      ignored: 0,
+      pausedUntil: 0,
+      pending: [],
+    });
+    expect(settleDue(again, [], [at + 2 * HOUR], at + 3 * HOUR).pausedUntil).toBeGreaterThan(0);
+  });
+  it('entrar por el ícono y practicar todos los días: nunca una pausa', () => {
+    let s = EMPTY_TRACK;
+    const practices: number[] = [];
+    for (let i = 0; i < 12; i++) {
+      s = settleDue(s, [due(i)], practices, due(i).at + 60_000);
+      practices.push(due(i).at + 15 * 60_000);
+      s = settleDue(s, [], practices, due(i).at + 16 * 60_000);
+      expect(s).toMatchObject({ ignored: 0, pausedUntil: 0 });
+    }
+  });
+  it('último momento: salvar la racha entrando por el ícono no cuenta como noche ignorada', () => {
+    let s = EMPTY_TRACK;
+    const practices: number[] = [];
+    for (let i = 0; i < 4; i++) {
+      s = settleDue(s, [due(i, 'last_moment')], practices, due(i).at + 60_000);
+      practices.push(due(i).at + 10 * 60_000);
+      expect(s.nights).toBe(0);
+    }
   });
   it('lo que salió mientras no entraba no cuenta', () => {
     const away = [0, 1, 2, 3, 4, 5].map((i) => due(i));

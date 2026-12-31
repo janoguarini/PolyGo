@@ -14,7 +14,8 @@ import { track } from '@/lib/analytics';
 import { deviceStorage } from '@/lib/secureStorage';
 
 import { planAvisos, type PlanContext } from './plan';
-import { loadPushTrack, savePushTrack, settleDue } from './pushTrack';
+import { loadPracticeTimes } from './practiceLog';
+import { loadPushTrack, settleDue, updatePushTrack } from './pushTrack';
 import type { SmartContext, SmartType } from './smart';
 import {
   DEFAULT_REMINDER,
@@ -201,6 +202,8 @@ onAccountChange(() => {
   account++;
   void enqueue(async () => {
     await forgetTrialPush();
+    // Lo que salió para la cuenta anterior no es de la que entra.
+    await deviceStorage.removeItem(PLAN_KEY).catch(() => {});
     await cancelReminders();
   }).catch(() => {});
 });
@@ -213,17 +216,18 @@ type SavedPush = PushData;
  * Lo programado la vez anterior cuya hora ya pasó se informa una vez a PostHog. Sólo se sabe al VOLVER
  * a abrir la app: quien no vuelve no aparece, así que no sirve para medir entregas ni retorno.
  */
-async function reportDueOnReopen(now: number, practiceTimes: readonly number[]) {
+async function reportDueOnReopen(now: number) {
   try {
     const raw = await deviceStorage.getItem(PLAN_KEY);
     const saved: unknown = raw ? JSON.parse(raw) : [];
-    if (!Array.isArray(saved)) return;
-    const due = (saved as SavedPush[]).filter((p) => typeof p?.at === 'number' && p.at <= now);
-    if (due.length === 0) return;
+    const due = (Array.isArray(saved) ? (saved as SavedPush[]) : []).filter(
+      (p) => typeof p?.at === 'number' && p.at <= now,
+    );
     for (const p of due) {
       track('push_due_on_reopen', { kind: p.kind, type: p.type, variant: p.variant });
     }
-    await savePushTrack(settleDue(await loadPushTrack(), due, practiceTimes, now));
+    // También sin nada nuevo: puede haber alguno de antes que recién ahora cumplió la hora.
+    await updatePushTrack(async (state) => settleDue(state, due, await loadPracticeTimes(), now));
   } catch {
     // Medir nunca rompe los avisos.
   }
@@ -300,7 +304,7 @@ async function schedule(
 ) {
   if (!remindersSupported) return;
   const now = new Date();
-  await reportDueOnReopen(now.getTime(), smart?.practiceTimes ?? []);
+  await reportDueOnReopen(now.getTime());
   const noted = await loadTrialPush();
   const sounded = noted !== null && noted.at <= now.getTime();
   // Si no se sabe si hay prueba, manda lo que quedó anotado; y si ya sonó, su día no cambia aunque cancele.
