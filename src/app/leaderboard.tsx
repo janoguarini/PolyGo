@@ -177,6 +177,7 @@ export default function LeaderboardScreen() {
               <Pressable
                 key={l.code}
                 accessibilityRole="menuitem"
+                accessibilityLabel={languageName(l.code, ui)}
                 accessibilityState={{ selected }}
                 onPress={() => {
                   setPickedLanguage(l.code);
@@ -189,15 +190,7 @@ export default function LeaderboardScreen() {
                   pressed && styles.pressed,
                 ]}
               >
-                <Text style={styles.tabFlag}>{l.flag}</Text>
-                <Text
-                  variant="bodyStrong"
-                  color={selected ? 'textStrong' : 'text'}
-                  numberOfLines={1}
-                  style={styles.shrink}
-                >
-                  {languageName(l.code, ui)}
-                </Text>
+                <Text style={styles.chipFlag}>{l.flag}</Text>
               </Pressable>
             );
           })}
@@ -342,6 +335,7 @@ const useStyles = themedStyles(() =>
     tabLabelActive: { color: '#FFFFFF' },
     tabLabelIdle: { color: colors.textMuted },
     tabFlag: { fontSize: 17, lineHeight: 21 },
+    chipFlag: { fontSize: 24, lineHeight: 30 },
     chevronOpen: { transform: [{ rotate: '180deg' }] },
     picker: {
       flexDirection: 'row',
@@ -353,14 +347,13 @@ const useStyles = themedStyles(() =>
       borderWidth: 1,
       borderColor: colors.border,
     },
+    // Sólo la bandera, cuatro por fila (el nombre del elegido está en la pestaña).
     chip: {
-      flexBasis: '31%',
+      flexBasis: '22%',
       flexGrow: 1,
-      flexDirection: 'row',
       alignItems: 'center',
-      gap: spacing.xs,
-      height: 42,
-      paddingHorizontal: spacing.sm,
+      justifyContent: 'center',
+      height: 44,
       borderRadius: radii.md,
       backgroundColor: colors.surfaceRaised,
       borderWidth: 1.5,
