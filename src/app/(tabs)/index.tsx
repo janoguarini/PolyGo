@@ -73,7 +73,7 @@ import { learnStrings } from '@/i18n/screens/learn';
 /** Fracción del alto visible donde queda la lección actual al centrarla. */
 const FOCUS_RATIO = 0.4;
 /** Alto aproximado del título de unidad fijo: lo que queda debajo no se ve. */
-const PINNED_HEIGHT = 96;
+const PINNED_HEIGHT = 72;
 /**
  * Android: el camino de un nivel son ~170 lecciones y cada una dibuja varios SVG (ícono, candado,
  * estrellas, tramos). En Android cada SVG es una vista que se pinta en su propio bitmap: montarlas todas
@@ -189,8 +189,6 @@ export default function HomeScreen() {
       .at(-1) ?? null;
   // Idiomas en preparación: el nivel no se muestra como completo si le faltan unidades.
   const pendingUnits = Math.max(0, PLANNED_UNITS_PER_LEVEL - units.length);
-  const total = units.reduce((n, u) => n + u.lessons.length, 0);
-  const completed = units.reduce((n, u) => n + u.completedCount, 0);
   const streak = summary.data?.streak_days ?? 0;
   const activeToday = Boolean(summary.data?.active_today);
   const freezes = summary.data?.streak_freezes ?? 0;
@@ -379,7 +377,7 @@ export default function HomeScreen() {
       <StreakLostAsk days={focused && !tourPending ? lost.days : null} onShown={lost.done} />
       {/* La lección que toca se precarga: al tocarla abre al instante (lessonWarmup.ts). */}
       <WarmLesson lessonId={curriculum.data.currentByLevel[level]?.id} />
-      <LearnHero level={level} completed={completed} total={total} />
+      <LearnHero />
       {units.length === 0 ? (
         <EmptyState title={t.noUnits} />
       ) : (

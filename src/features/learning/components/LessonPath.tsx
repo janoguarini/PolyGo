@@ -430,10 +430,7 @@ export function UnitHeader({ unit }: { unit: UnitWithStatus }) {
   const total = unit.lessons.length;
   return (
     <UnitBanner
-      overline={t.unitN(unit.position)}
-      level={unit.level}
-      lessons={total}
-      emoji={unit.emoji}
+      overline={`${t.unitN(unit.position)} · ${unit.level}`}
       title={`${unit.emoji} ${unit.title}`}
       progress={total ? unit.completedCount / total : 0}
       progressLabel={`${unit.completedCount}/${total}`}
@@ -441,14 +438,11 @@ export function UnitHeader({ unit }: { unit: UnitWithStatus }) {
   );
 }
 
-/** Tarjeta de la unidad: degradado violeta, nivel, cantidad de lecciones y progreso real. */
+/** Tarjeta de la unidad, lo más baja posible: número y nivel, título y progreso real. */
 const UnitBanner = memo(function UnitBanner(props: {
   /** Banner gris de lo que todavía no existe: texto del tema (en claro el fondo es claro). */
   locked?: boolean;
   overline: string;
-  level?: string;
-  lessons?: number;
-  emoji?: string;
   title: string;
   /** Sólo en lo que todavía no existe: explica qué falta. */
   description?: string;
@@ -468,84 +462,31 @@ const UnitBanner = memo(function UnitBanner(props: {
         <Text variant="overline" color={strong} style={styles.flex} numberOfLines={1}>
           {props.overline}
         </Text>
-        {props.level ? (
-          <View style={styles.pill}>
-            <Text variant="caption" color="onPrimary" style={styles.pillText}>
-              {props.level}
-            </Text>
-          </View>
-        ) : null}
-        {props.lessons ? (
-          <View style={styles.pill}>
-            <BookOpen color={colors.onPrimary} size={13} />
-            <Text variant="caption" color="onPrimary" style={styles.pillText}>
-              {t.lessonsCount(props.lessons)}
-            </Text>
-          </View>
-        ) : null}
-      </View>
-      <View style={styles.bannerMain}>
-        <View style={styles.bannerText}>
-          <Text variant="heading" color={strong} numberOfLines={1} style={styles.bannerTitle}>
-            {props.title}
-          </Text>
-          {props.description ? (
-            <Text variant="caption" color="text" numberOfLines={2} style={styles.bannerDescription}>
-              {props.description}
-            </Text>
-          ) : null}
-        </View>
-        {props.emoji && !props.locked ? <UnitIllustration emoji={props.emoji} /> : null}
-      </View>
-      {props.progress !== undefined ? (
-        <View style={styles.bannerProgress}>
-          <View style={styles.flex}>
-            <ProgressBar
-              value={props.progress}
-              height={6}
-              colors={[colors.onPrimary, '#DDD6FE']}
-              accessibilityLabel={t.unitProgress(props.progressLabel ?? '')}
-            />
-          </View>
+        {props.progressLabel ? (
           <Text variant="caption" color={strong} style={[styles.tabular, styles.bannerCount]}>
             {props.progressLabel}
           </Text>
-        </View>
+        ) : null}
+      </View>
+      <Text variant="heading" color={strong} numberOfLines={1} style={styles.bannerTitle}>
+        {props.title}
+      </Text>
+      {props.description ? (
+        <Text variant="caption" color="text" numberOfLines={2} style={styles.bannerDescription}>
+          {props.description}
+        </Text>
+      ) : null}
+      {props.progress !== undefined ? (
+        <ProgressBar
+          value={props.progress}
+          height={4}
+          colors={[colors.onPrimary, '#DDD6FE']}
+          accessibilityLabel={t.unitProgress(props.progressLabel ?? '')}
+        />
       ) : null}
     </Card>
   );
 });
-
-/** Globitos de diálogo con el emoji de la unidad (decoración). */
-function UnitIllustration({ emoji }: { emoji: string }) {
-  const styles = useStyles();
-  return (
-    <View
-      style={styles.illustrationSlot}
-      accessible={false}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-    >
-      <View style={styles.illustration}>
-        <View style={[styles.bubble, styles.bubbleMain]}>
-          <View style={[styles.bubbleTail, styles.bubbleTailMain]} />
-          <Text style={styles.bubbleEmoji}>{emoji}</Text>
-        </View>
-        <View style={[styles.bubble, styles.bubbleSmall]}>
-          <View style={[styles.bubbleTail, styles.bubbleTailSmall]} />
-          {[0, 1, 2].map((i) => (
-            <View key={i} style={styles.dot} />
-          ))}
-        </View>
-        <Svg width={22} height={22} viewBox="0 0 22 22" style={styles.illustrationSparks}>
-          <Path d="M4 14 L2 8" stroke={colors.gold} strokeWidth={3} strokeLinecap="round" />
-          <Path d="M10 10 L11 2" stroke={colors.gold} strokeWidth={3} strokeLinecap="round" />
-          <Path d="M15 14 L20 9" stroke={colors.gold} strokeWidth={3} strokeLinecap="round" />
-        </Svg>
-      </View>
-    </View>
-  );
-}
 
 /** Tramos entre nodos: los andados (hasta la lección actual) como camino luminoso; el resto, puntos. */
 const PathTrail = memo(function PathTrail({
@@ -908,73 +849,12 @@ const useStyles = themedStyles(() =>
     tabular: { fontVariant: ['tabular-nums'] },
 
     // Tarjeta compacta: deja ver más lecciones del recorrido en la primera pantalla.
-    banner: { gap: spacing.xs, paddingVertical: spacing.md, paddingHorizontal: spacing.lg },
+    banner: { gap: spacing.xs, paddingVertical: spacing.sm, paddingHorizontal: spacing.lg },
     bannerBrand: { borderColor: 'rgba(196, 181, 253, 0.55)', ...elevation.glow },
-    bannerTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-    bannerMain: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    bannerText: { flex: 1, gap: 2 },
-    bannerTitle: { fontSize: 17, lineHeight: 22 },
+    bannerTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    bannerTitle: { fontSize: 16, lineHeight: 20 },
     bannerDescription: { fontSize: 12, lineHeight: 16 },
-    bannerCount: { fontWeight: '700' },
-    bannerProgress: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.md,
-      marginTop: 2,
-    },
-    pill: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 4,
-      paddingHorizontal: spacing.sm,
-      paddingVertical: 1,
-      borderRadius: radii.pill,
-      backgroundColor: 'rgba(255, 255, 255, 0.18)',
-      borderWidth: 1,
-      borderColor: 'rgba(255, 255, 255, 0.25)',
-    },
-    pillText: { fontSize: 11, lineHeight: 15, fontWeight: '700' },
-
-    // Los globitos se dibujan a 86×74 y se muestran al 46 % dentro de un hueco de 42×34.
-    illustrationSlot: { width: 42, height: 34 },
-    illustration: {
-      position: 'absolute',
-      left: (42 - 86) / 2,
-      top: (34 - 74) / 2,
-      width: 86,
-      height: 74,
-      transform: [{ scale: 0.46 }],
-    },
-    bubble: {
-      position: 'absolute',
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: radii.md,
-    },
-    bubbleMain: {
-      left: 0,
-      top: 6,
-      width: 56,
-      height: 44,
-      backgroundColor: '#FFFFFF',
-      transform: [{ rotate: '-8deg' }],
-    },
-    bubbleSmall: {
-      right: 0,
-      bottom: 2,
-      width: 46,
-      height: 28,
-      flexDirection: 'row',
-      gap: 4,
-      backgroundColor: '#EDE9FE',
-      transform: [{ rotate: '7deg' }],
-    },
-    bubbleEmoji: { fontSize: 24, lineHeight: 30 },
-    bubbleTail: { position: 'absolute', width: 10, height: 10, transform: [{ rotate: '45deg' }] },
-    bubbleTailMain: { bottom: -4, left: 12, backgroundColor: '#FFFFFF' },
-    bubbleTailSmall: { bottom: -4, right: 10, backgroundColor: '#EDE9FE' },
-    dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#7C3AED' },
-    illustrationSparks: { position: 'absolute', right: 2, top: -6 },
+    bannerCount: { fontSize: 12, lineHeight: 14, fontWeight: '700' },
 
     path: { width: '100%' },
     nodeSlot: { position: 'absolute', width: MAP_NODE_SIZE, alignItems: 'center' },

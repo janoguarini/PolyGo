@@ -59,9 +59,8 @@ describe('mapa de aprendizaje', () => {
   it('muestra la unidad con sus datos reales y el estado de cada lección', async () => {
     await renderMap();
 
-    expect(screen.getByText('UNIDAD 1')).toBeTruthy();
+    expect(screen.getByText('UNIDAD 1 · A1')).toBeTruthy();
     expect(screen.getByText('👋 Saludos y presentaciones')).toBeTruthy();
-    expect(screen.getByText('4 lecciones')).toBeTruthy();
     expect(screen.getByText('2/4')).toBeTruthy();
     // Sin subtítulo, y las lecciones sin texto en el camino: sólo lo dice cada nodo al lector de pantalla.
     expect(screen.queryByText(unit.description)).toBeNull();

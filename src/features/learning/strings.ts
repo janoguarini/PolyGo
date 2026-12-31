@@ -1250,7 +1250,6 @@ export const pathStrings = defineStrings({
       `Cuando termines ${level}, sigues directo con las unidades de ${next}.`,
     nextPendingDescription:
       'Estamos preparando las próximas unidades. Mientras tanto, repasa y juega ranked para no perder la racha.',
-    lessonsCount: (n: number) => `${n} lecciones`,
     unitProgress: (label: string) => `Progreso de la unidad: ${label}`,
     statusPending: 'Sin completar',
     statusDone: 'Completado',
@@ -1294,7 +1293,6 @@ export const pathStrings = defineStrings({
       `When you finish ${level}, you go straight on to the ${next} units.`,
     nextPendingDescription:
       'We’re preparing the next units. In the meantime, review and play Ranked to keep your streak.',
-    lessonsCount: (n: number) => `${n} lessons`,
     unitProgress: (label: string) => `Unit progress: ${label}`,
     statusPending: 'Not completed',
     statusDone: 'Completed',
@@ -1339,7 +1337,6 @@ export const pathStrings = defineStrings({
       `Quando terminar o ${level}, você segue direto para as unidades do ${next}.`,
     nextPendingDescription:
       'Estamos preparando as próximas unidades. Enquanto isso, revise e jogue Ranked para não perder a sequência.',
-    lessonsCount: (n: number) => `${n} lições`,
     unitProgress: (label: string) => `Progresso da unidade: ${label}`,
     statusPending: 'Não concluído',
     statusDone: 'Concluído',
@@ -1384,7 +1381,6 @@ export const pathStrings = defineStrings({
       `Quando completi il livello ${level}, passi subito alle unità del livello ${next}.`,
     nextPendingDescription:
       'Stiamo preparando le prossime unità. Nel frattempo, ripassa e gioca a Ranked per non perdere la serie.',
-    lessonsCount: (n: number) => `${n} lezioni`,
     unitProgress: (label: string) => `Avanzamento dell’unità: ${label}`,
     statusPending: 'Non completato',
     statusDone: 'Completato',
@@ -1431,7 +1427,6 @@ export const pathStrings = defineStrings({
       `Quand tu termines le niveau ${level}, tu enchaînes directement avec les unités du niveau ${next}.`,
     nextPendingDescription:
       'On prépare les prochaines unités. En attendant, révise et joue en Ranked pour ne pas perdre ta série.',
-    lessonsCount: (n: number) => `${n} ${n <= 1 ? 'leçon' : 'leçons'}`,
     unitProgress: (label: string) => `Progression de l’unité : ${label}`,
     statusPending: 'Non terminé',
     statusDone: 'Terminé',
@@ -1449,84 +1444,34 @@ export const pathStrings = defineStrings({
 /** Cabecera del mapa (LearnHero). */
 export const heroStrings = defineStrings({
   es: {
-    levelNames: {
-      A1: 'Principiante',
-      A2: 'Elemental',
-      B1: 'Intermedio',
-      B2: 'Intermedio alto',
-      C1: 'Avanzado',
-      C2: 'Maestría',
-    } as Record<string, string>,
     a11y: 'Tu camino de aprendizaje. Completa unidades y gana XP.',
     titleTop: 'Tu camino de',
     titleAccent: 'aprendizaje',
     subtitle: 'Completa unidades y gana XP',
-    levelA11y: (level: string, name: string, completed: number, total: number, percent: number) =>
-      `Nivel ${level}${name ? `, ${name}` : ''}: ${completed} de ${total} lecciones, ${percent} %`,
   },
   en: {
-    levelNames: {
-      A1: 'Beginner',
-      A2: 'Elementary',
-      B1: 'Intermediate',
-      B2: 'Upper intermediate',
-      C1: 'Advanced',
-      C2: 'Proficient',
-    } as Record<string, string>,
     a11y: 'Your learning path. Complete units and earn XP.',
     titleTop: 'Your learning',
     titleAccent: 'path',
     subtitle: 'Complete units and earn XP',
-    levelA11y: (level: string, name: string, completed: number, total: number, percent: number) =>
-      `Level ${level}${name ? `, ${name}` : ''}: ${completed} of ${total} lessons, ${percent}%`,
   },
   'pt-BR': {
-    levelNames: {
-      A1: 'Iniciante',
-      A2: 'Elementar',
-      B1: 'Intermediário',
-      B2: 'Intermediário avançado',
-      C1: 'Avançado',
-      C2: 'Proficiente',
-    } as Record<string, string>,
     a11y: 'Sua trilha de aprendizado. Conclua unidades e ganhe XP.',
     titleTop: 'Sua trilha de',
     titleAccent: 'aprendizado',
     subtitle: 'Conclua unidades e ganhe XP',
-    levelA11y: (level: string, name: string, completed: number, total: number, percent: number) =>
-      `Nível ${level}${name ? `, ${name}` : ''}: ${completed} de ${total} lições, ${percent}%`,
   },
   it: {
-    levelNames: {
-      A1: 'Principiante',
-      A2: 'Elementare',
-      B1: 'Intermedio',
-      B2: 'Intermedio superiore',
-      C1: 'Avanzato',
-      C2: 'Padronanza',
-    } as Record<string, string>,
     a11y: 'Il tuo percorso di apprendimento. Completa le unità e guadagna XP.',
     titleTop: 'Il tuo percorso di',
     titleAccent: 'apprendimento',
     subtitle: 'Completa le unità e guadagna XP',
-    levelA11y: (level: string, name: string, completed: number, total: number, percent: number) =>
-      `Livello ${level}${name ? `, ${name}` : ''}: ${completed} di ${total} lezioni, ${percent}%`,
   },
   fr: {
-    levelNames: {
-      A1: 'Débutant',
-      A2: 'Élémentaire',
-      B1: 'Intermédiaire',
-      B2: 'Intermédiaire avancé',
-      C1: 'Avancé',
-      C2: 'Maîtrise',
-    } as Record<string, string>,
     a11y: 'Ton parcours d’apprentissage. Termine des unités et gagne de l’XP.',
     titleTop: 'Ton parcours',
     titleAccent: 'd’apprentissage',
     subtitle: 'Termine des unités et gagne de l’XP',
-    levelA11y: (level: string, name: string, completed: number, total: number, percent: number) =>
-      `Niveau ${level}${name ? `, ${name}` : ''} : ${completed} ${completed <= 1 ? 'leçon' : 'leçons'} sur ${total}, ${percent} %`,
   },
 });
 
