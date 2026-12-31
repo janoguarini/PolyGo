@@ -132,6 +132,7 @@
     "content:zh-b1-publish": "tsx scripts/build-zh-b1-publish-sql.ts",
     "content:visual": "tsx scripts/stimulus-visual-info.ts",
     "content:placement": "tsx scripts/build-placement-bank.ts",
+    "content:trial": "tsx scripts/build-trial-bank.ts",
     "test:server": "npm --prefix server run typecheck && npm --prefix server test",
     "website:build": "node website/build.mjs",
     "website:check": "node website/build.mjs && node website/check.mjs",

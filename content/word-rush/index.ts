@@ -61,9 +61,14 @@ export interface LessonSentence extends ArcadeSentence {
 
 /** order_words de las lecciones publicadas, con el mismo id que en la base. Sin variantes. */
 export function lessonSentences(language: WordRushLanguage): LessonSentence[] {
+  return pathSentences(PUBLISHED_PATHS[language]);
+}
+
+/** Lo mismo para las unidades de cualquier curso (los que parten de otro idioma tienen su propio camino). */
+export function pathSentences(path: readonly PathUnit[]): LessonSentence[] {
   const out: LessonSentence[] = [];
-  for (const u of PUBLISHED_PATHS[language]) {
-    const unitId = unitIdOf(language, u.level, u.unit.position);
+  for (const u of path) {
+    const unitId = unitIdOf(u.language, u.level, u.unit.position);
     for (const lesson of u.lessons) {
       lesson.exercises.forEach((e, i) => {
         if (e.type !== 'order_words') return;

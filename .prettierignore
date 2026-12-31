@@ -18,4 +18,6 @@ supabase/functions/learning-session/*.generated.js
 supabase/functions/coach-patterns/*.generated.js
 # Banco del test de nivel: lo escribe scripts/build-placement-bank.ts y placement.test.ts lo compara byte a byte.
 content/placement/banks.generated.ts
+# Banco de la partida de prueba: lo escribe scripts/build-trial-bank.ts y trialBank.test.ts lo compara byte a byte.
+content/trial-bank/banks.generated.ts
 src/features/share/story/glyphs.generated.json

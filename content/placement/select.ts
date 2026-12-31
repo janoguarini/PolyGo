@@ -68,7 +68,7 @@ const pilotPlus = (language: string, rest: readonly PathUnit[]): CourseSource =>
 });
 
 /** De dónde sale el contenido publicado de cada curso con más de un nivel. */
-const SOURCES: Record<string, CourseSource> = {
+export const SOURCES: Record<string, CourseSource> = {
   'en-from-es': {
     path: [...CURRICULUM_PATH.filter((u) => u.language === 'en'), ...B1_PATH, ...B2_PATH],
     declaredIdsPublished: false,
