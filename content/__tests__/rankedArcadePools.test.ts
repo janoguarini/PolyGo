@@ -15,16 +15,18 @@ import {
 import { LANGUAGES } from '../../shared/languages';
 import { TIERS } from '../../shared/ranking';
 import { rushLabel, rushPool, wordLevel, type RushWord } from '../../shared/wordRush';
+import { DE_PATH } from '../de-course';
 import { ES_PATH } from '../es-course';
 import { FR_PATH } from '../fr-course';
 import { CURRICULUM_PATH, type PathUnit } from '../index';
 import { IT_PATH } from '../it-course';
 import { lessonExerciseIndex, pathExerciseId } from '../path';
+import { JA_PATH } from '../ja-course';
 import { PT_PATH } from '../pt-course';
 import { ZH_PATH } from '../zh-course';
 
 /**
- * Word Rush (motor Arcade) con el contenido real de los seis cursos, en las dos franjas de nivel
+ * Word Rush (motor Arcade) con el contenido real de los ocho idiomas, en las dos franjas de nivel
  * (Bronce: A1; desde Plata: A1 + A2). Mismas funciones que el servidor de partidas: rushPool →
  * sentencePool → createChallengeStream. Las palabras y frases salen del contenido local que carga la
  * base (mismas unidades que rankedPools.test.ts); el filtro de unidades por jugador (C.7) no se
@@ -38,6 +40,8 @@ const PATHS: Record<string, readonly PathUnit[]> = {
   pt: [...CURRICULUM_PATH.filter((u) => u.language === 'pt'), ...PT_PATH],
   zh: [...CURRICULUM_PATH.filter((u) => u.language === 'zh'), ...ZH_PATH],
   es: ES_PATH,
+  de: DE_PATH,
+  ja: JA_PATH,
 };
 
 const unitIdOf = (u: PathUnit) =>
@@ -97,8 +101,8 @@ const BANDS = [
 ] as const;
 const RANKED = LANGUAGES.filter((l) => l.ranked).map((l) => l.code);
 
-it('los seis cursos tienen Word Rush', () => {
-  expect([...RANKED].sort()).toEqual(['en', 'es', 'fr', 'it', 'pt', 'zh']);
+it('todos los idiomas con curso tienen Word Rush', () => {
+  expect([...RANKED].sort()).toEqual(['de', 'en', 'es', 'fr', 'it', 'ja', 'pt', 'zh']);
 });
 
 describe.each(RANKED.map((c) => [c]))('%s', (language) => {

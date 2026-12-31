@@ -12,7 +12,7 @@ import { jaProblems } from '../ja-checks';
 import { AUTHORED_ID } from '../ids-lock';
 
 /**
- * Japonés A1 U1–U16 y A2 U1–U12 (docs/JA_A1_A2.md). Abierto en la app desde la versión 1.0 (A1–B1, sin Ranked).
+ * Japonés A1 U1–U16 y A2 U1–U12 (docs/JA_A1_A2.md). Abierto en la app desde la versión 1.0 (A1–B1).
  */
 
 const a1 = JA_COURSE.find((l) => l.level === 'A1')!;
@@ -26,12 +26,12 @@ describe('japonés A1 y A2 (content/ja-course.ts)', () => {
     expect(jaProblems()).toEqual([]);
   });
 
-  it('el idioma está abierto en la app con A1–B1 y su curso desde español, pero sin Ranked', () => {
+  it('el idioma está abierto en la app con A1–B1 y su curso desde español, y con Ranked', () => {
     const ja = languageConfig('ja');
     expect([ja.code, ja.status, ja.ranked, ja.speechLocale, ja.script, [...ja.levels]]).toEqual([
       'ja',
       'available',
-      false,
+      true,
       'ja-JP',
       'ja',
       ['A1', 'A2', 'B1'],

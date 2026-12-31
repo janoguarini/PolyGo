@@ -9,16 +9,15 @@ import { readingDictionary, segmentReadings } from '../../shared/readings';
 import { rushLabel, rushPool, wordLevel, type RushWord } from '../../shared/wordRush';
 import { withSentenceSupport, withWordSupport } from '../../server/src/sharedPool';
 import type { PathUnit } from '../index';
+import { jaReadings } from '../ja-course';
 import { lessonExerciseId } from '../path';
 import { SOURCES } from '../placement/select';
 import { rankedBankSentences, rankedBankWords, type RankedBankLanguage } from '../ranked-bank';
-import { PICTURE_OBJECTS } from '../ranked-bank/pictures';
 import { pathSentences, unitIdOf, wordRushSentences, type WordRushLanguage } from '../word-rush';
 import { EN_WORD_RUSH_SUPPORT, type WordRushSupportLanguage } from '../word-rush/en-support';
 import { ES_WORD_RUSH_SUPPORT_FR } from '../word-rush/es-support';
 import { ES_WORD_RUSH_SUPPORT_IT } from '../word-rush/es-support-it';
 import { ES_WORD_RUSH_SUPPORT_PT } from '../word-rush/es-support-pt';
-import { DE_JA_PICTURES } from './deJaPictures';
 import type { TrialBank } from './types';
 
 /**
@@ -26,9 +25,6 @@ import type { TrialBank } from './types';
  * inicial (Bronce III). No se escribe contenido nuevo: se arma el mismo mazo que el servidor de partidas
  * (contenido publicado del curso canónico + banco de Ranked, con las traducciones de los demás cursos),
  * pasa por rushPool / sentencePool y de ahí se toman palabras y frases repartidas por todas las unidades.
- *
- * Alemán y japonés no tienen Ranked: palabras del A1 de sus lecciones y las imágenes de deJaPictures.ts,
- * sin frases (no está revisado qué otros órdenes son correctos).
  *
  * Determinista: scripts/build-trial-bank.ts lo vuelca en banks.generated.ts y
  * content/__tests__/trialBank.test.ts falla si ese archivo quedó viejo.
@@ -106,11 +102,10 @@ export function buildTrialBank(target: string): TrialBank {
   const canonical = defaultCourseFor(target);
   const foreign = COURSES.filter((c) => c.target === target && c.code !== canonical.code);
   const sources = [canonical.source, ...foreign.map((c) => c.source)];
-  const config = languageConfig(target);
   const path = a1Of(canonical);
 
   let words = wordsOf(path);
-  let sentences: ArcadeSentence[] = config.ranked ? canonicalSentences(canonical, path) : [];
+  let sentences: ArcadeSentence[] = canonicalSentences(canonical, path);
   for (const c of foreign) {
     words = withWordSupport(words, c.code, wordsOf(a1Of(c))).words;
     const wordRush = sentences.flatMap((s) => {
@@ -122,12 +117,10 @@ export function buildTrialBank(target: string): TrialBank {
       ...wordRush,
     ]).sentences;
   }
-  const bank = config.ranked
-    ? {
-        words: rankedBankWords(target as RankedBankLanguage),
-        sentences: rankedBankSentences(target as RankedBankLanguage),
-      }
-    : { words: deJaPictureWords(target as 'de' | 'ja', sources), sentences: [] };
+  const bank = {
+    words: rankedBankWords(target as RankedBankLanguage),
+    sentences: rankedBankSentences(target as RankedBankLanguage),
+  };
   const all = withRankedBank(
     { words, sentences },
     bank,
@@ -200,29 +193,6 @@ export function buildTrialBank(target: string): TrialBank {
   return Object.keys(readings).length ? { ...result, readings } : result;
 }
 
-/** Las imágenes de alemán y japonés, con las traducciones de la lista de objetos de Ranked. */
-function deJaPictureWords(target: 'de' | 'ja', sources: readonly string[]) {
-  const column: Record<string, 2 | 3 | 4 | 5 | 6 | 7> = {
-    en: 2,
-    es: 3,
-    pt: 4,
-    it: 5,
-    fr: 6,
-    zh: 7,
-  };
-  return DE_JA_PICTURES.map(([en, de, ja]) => {
-    const row = PICTURE_OBJECTS.find((r) => r[2] === en);
-    if (!row) throw new Error(`sin objeto con imagen: ${en}`);
-    return {
-      id: `${target}.pic.${en}`,
-      level: row[1],
-      text: target === 'de' ? de : ja,
-      translations: Object.fromEntries(sources.map((s) => [s, row[column[s]!]])),
-      emoji: row[0],
-    };
-  });
-}
-
 /** Lecturas de lo que el banco muestra: las del vocabulario del curso, como en las lecciones. */
 function readingsOf(
   target: string,
@@ -249,6 +219,12 @@ function readingsOf(
         (HAN.test(w.text) || !hasKana(w.text) || kanaToRomaji(w.text) !== w.romanization)
       )
         used.set(w.text, w.romanization);
+    // Las palabras con kanji de las frases, también conjugadas (飲みます).
+    const course = jaReadings();
+    for (const token of bank.sentences.flatMap((s) => s[0].split('|'))) {
+      const reading = HAN.test(token) && !used.has(token) ? course.get(token) : undefined;
+      if (reading) used.set(token, reading);
+    }
   }
   return Object.fromEntries([...used].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }

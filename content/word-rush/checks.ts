@@ -55,6 +55,8 @@ export const MOVABLE: Record<WordRushLanguage, readonly string[]> = {
   pt: ['hoje', 'amanhã', 'ontem', 'agora'],
   fr: ["aujourd'hui", 'demain', 'hier', 'maintenant'],
   zh: ['今天', '明天', '昨天', '现在', '早上', '晚上', '中午', '下午', '上午'],
+  de: ['heute', 'morgen', 'gestern', 'jetzt', 'manchmal', 'abends', 'morgens'],
+  ja: ['きょう', 'あした', 'きのう', 'いま', 'まいにち', 'ときどき'],
 };
 
 /** Conectores que permiten reordenar (mismo criterio que sentencePool en shared/arcade.ts). */
@@ -65,6 +67,8 @@ export const CONNECTORS: Record<WordRushLanguage, readonly string[]> = {
   it: ['e', 'ed', 'o', 'ma'],
   pt: ['e', 'ou', 'mas'],
   zh: ['和', '跟', '或者', '还是', '但是', '可是'],
+  de: ['und', 'oder', 'aber'],
+  ja: ['と', 'や'],
 };
 
 /** Formas del voseo que no van en el español neutro (con tú) del curso de español. */

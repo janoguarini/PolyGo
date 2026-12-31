@@ -5,19 +5,24 @@
  */
 import { verdictForText } from '../../shared/answers';
 import { isDescriptiveTranslation } from '../../shared/arcade';
+import { hasKana, jaFold, jaTokenReading, jaTokens } from '../../shared/japanese';
+import { HAN, languageConfig } from '../../shared/languages';
 import { A2_EXPANSION_PATH } from '../a2-expansion';
 import { B1_PATH } from '../b1';
 import { B2_PATH } from '../b2';
+import { DE_B1_PATH, DE_PATH } from '../de-course';
 import { ES_B1_PATH, ES_PATH } from '../es-course';
 import { FR_PATH } from '../fr-course';
 import { CURRICULUM_PATH, type PathUnit } from '../index';
 import { IT_PATH } from '../it-course';
+import { JA_B1_PATH, JA_PATH, jaReadings } from '../ja-course';
 import { PT_PATH } from '../pt-course';
 import { ZH_PATH } from '../zh-course';
 import { PLANNED_PATH } from '../planned';
 import { SUPPLEMENT_PATH } from '../supplement';
 import {
   RANKED_BANK_SOURCES,
+  jaBankReadings,
   rankedBankSentences,
   rankedBankWords,
   type RankedBankLanguage,
@@ -41,6 +46,8 @@ const CONNECTORS: Record<RankedBankLanguage, readonly string[]> = {
   it: ['e', 'ed', 'o', 'ma'],
   pt: ['e', 'ou', 'mas'],
   zh: ['和', '跟', '或者', '还是', '但是', '可是'],
+  de: ['und', 'oder', 'aber'],
+  ja: ['と', 'や'],
 };
 
 /** Mismo corte en fichas que content/builders.ts (tokensOf), también para los órdenes alternativos. */
@@ -50,7 +57,6 @@ const tilesOf = (s: string) =>
     .replace(/[,，]/g, '')
     .split(/\s+/)
     .filter(Boolean);
-const HAN = /\p{Script=Han}/u;
 
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
 const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
@@ -71,6 +77,10 @@ export function courseWordTexts(language: RankedBankLanguage): Set<string> {
     ...IT_PATH,
     ...PT_PATH,
     ...ZH_PATH,
+    ...DE_PATH,
+    ...DE_B1_PATH,
+    ...JA_PATH,
+    ...JA_B1_PATH,
     ...A2_EXPANSION_PATH,
     ...B1_PATH,
     ...B2_PATH,
@@ -108,10 +118,39 @@ function translationProblems(
   return problems;
 }
 
+/**
+ * Romaji del japonés: una lectura por palabra, y cada palabra se lee siempre igual (acá y en el curso): la app busca la lectura por palabra, sin ver la frase.
+ */
+function jaReadingProblems(): string[] {
+  const problems: string[] = [];
+  const course = jaReadings();
+  const known = new Map<string, string>();
+  for (const [text, romaji] of jaBankReadings()) {
+    const tokens = jaTokens(text);
+    const parts = romaji.trim().split(/\s+/);
+    if (tokens.length !== parts.length) {
+      problems.push(
+        `«${text}»: ${tokens.length} palabras y ${parts.length} lecturas («${romaji}»)`,
+      );
+      continue;
+    }
+    if (hasKana(romaji) || HAN.test(romaji)) problems.push(`«${text}»: romaji con japonés`);
+    tokens.forEach((t, i) => {
+      const reading = parts[i]!;
+      const kana = HAN.test(t) ? undefined : (jaTokenReading(t, () => null) ?? undefined);
+      const other = course.get(t) ?? known.get(t) ?? kana;
+      if (other && jaFold(other) !== jaFold(reading))
+        problems.push(`«${text}»: ${t} se lee «${reading}» acá y «${other}» en otro lado`);
+      known.set(t, reading);
+    });
+  }
+  return problems;
+}
+
 /** Problemas del banco de un idioma; vacío = listo. */
 export function rankedBankProblems(language: RankedBankLanguage): string[] {
   const sources = RANKED_BANK_SOURCES[language];
-  const problems: string[] = [];
+  const problems: string[] = language === 'ja' ? jaReadingProblems() : [];
   const words = rankedBankWords(language);
   const sentences = rankedBankSentences(language);
   const course = courseWordTexts(language);
@@ -155,9 +194,12 @@ export function rankedBankProblems(language: RankedBankLanguage): string[] {
       problems.push(
         `${where}: ${n} fichas (permitido ${BANK_SENTENCE_TOKENS.min}–${BANK_SENTENCE_TOKENS.max})`,
       );
-    const han = HAN.test(s.answer);
-    // Mayúscula inicial (después de ¿ ¡), salvo en chino.
-    if (!han && !/^\p{Lu}/u.test(s.answer.replace(/^[¿¡“"«]+/, '')))
+    const han = languageConfig(language).script === 'han';
+    // Mayúscula inicial (después de ¿ ¡), salvo en chino y japonés.
+    if (
+      languageConfig(language).script === 'latin' &&
+      !/^\p{Lu}/u.test(s.answer.replace(/^[¿¡“"«]+/, ''))
+    )
       problems.push(`${where}: mayúscula inicial`);
     if (!/[.!?。！？]$/.test(s.answer)) problems.push(`${where}: puntuación final`);
     if (!verdictForText(s.tokens.join(' '), [s.answer], false).correct)

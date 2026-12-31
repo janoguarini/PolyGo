@@ -1,12 +1,15 @@
 import { HAN } from '@shared/languages';
 import { hasKana, kanaToRomaji } from '@shared/japanese';
 
+import { JA_RANKED_READINGS } from './jaRankedReadings.generated';
+
 /**
  * Romaji encima del japonés (como el pinyin del chino). El contenido se escribe con espacios entre
  * palabras y partículas (docs/JA_A1_A2.md §2), así que cada palabra lleva su romaji:
  *
  * - la palabra está en el diccionario de la sesión (banco de palabras + jaExtraReadings.generated.ts):
  *   su romaji (学生 → gakusei, 東京 → Tōkyō, 3時 → sanji);
+ * - si no, y es del banco de Ranked, la que trae ese banco (jaRankedReadings.generated.ts);
  * - si no, se arma por partes: el kana se convierte solo y cada grupo de kanji toma la lectura que tiene
  *   en las palabras del banco (食べました = 食 «ta» + べました, 行って = 行 «i» + って);
  * - las partículas sueltas は / へ / を se leen wa / e / o.
@@ -68,7 +71,7 @@ function lookupFor(dict: JaDictionary): Lookup {
 export function jaWordReading(word: string, dict: JaDictionary): string | null {
   if (!word) return null;
   const { words, stems } = lookupFor(dict);
-  const known = words.get(word);
+  const known = words.get(word) ?? JA_RANKED_READINGS.get(word);
   if (known) return known;
   const particle = PARTICLES[word];
   if (particle) return particle;

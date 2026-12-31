@@ -58,7 +58,7 @@ describe('objetos con imagen', () => {
   it('no hay dos objetos con el mismo emoji ni el mismo nombre en un idioma', () => {
     const emojis = PICTURE_OBJECTS.map(([e]) => e);
     expect(new Set(emojis).size).toBe(emojis.length);
-    for (const col of [2, 3, 4, 5, 6, 7] as const) {
+    for (const col of [2, 3, 4, 5, 6, 7, 8, 9] as const) {
       const names = PICTURE_OBJECTS.map((row) => row[col].split(' / ')[0]!.trim().toLowerCase());
       expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
     }

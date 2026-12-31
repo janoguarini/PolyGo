@@ -83,3 +83,31 @@ export type BankSentenceRow = readonly [
  * Las frases se traducen enteras, con su puntuación final.
  */
 export type BankSupport = Readonly<Record<string, string>>;
+
+/**
+ * Alemán y japonés: los cinco idiomas de apoyo de sus cursos vienen en las columnas, en este orden.
+ * - Alemán: [alemán, es, en, fr, pt, it]. Sustantivos con artículo («die Umwelt»), como en el curso.
+ * - Japonés: [japonés, romaji, es, en, fr, pt, it]. Escrito con espacios entre palabras y partículas
+ *   (docs/JA_A1_A2.md §2) y el romaji Hepburn con los mismos espacios: una lectura por palabra.
+ * Frases: lo mismo, con los otros órdenes igual de correctos al final (opcional).
+ */
+export const DE_JA_BANK_SOURCES = ['es', 'en', 'fr', 'pt', 'it'] as const;
+export type DeBankWordRow = readonly [
+  de: string,
+  es: string,
+  en: string,
+  fr: string,
+  pt: string,
+  it: string,
+];
+export type DeBankSentenceRow = readonly [...DeBankWordRow, accepted?: readonly string[]];
+export type JaBankWordRow = readonly [
+  ja: string,
+  romaji: string,
+  es: string,
+  en: string,
+  fr: string,
+  pt: string,
+  it: string,
+];
+export type JaBankSentenceRow = readonly [...JaBankWordRow, accepted?: readonly string[]];

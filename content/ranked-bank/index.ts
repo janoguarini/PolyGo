@@ -3,14 +3,19 @@
  * apoyo. Lo cargan scripts/build-ranked-bank-sql.ts (SQL) y los controles de checks.ts.
  */
 import { translationsOverlap } from '../../shared/arcade';
+import { languageConfig } from '../../shared/languages';
 import { joinHan, tokensOf } from '../builders';
 import { withOrderVariants } from '../order-variants';
+import { DE_B2_SENTENCES, DE_C1_SENTENCES, DE_IDIOM_SENTENCES } from './de/sentences';
+import { DE_B2_WORDS, DE_C1_WORDS, DE_IDIOMS } from './de/words';
 import { EN_C1_NOUNS } from './en/c1-words-nouns';
 import { EN_C1_VERBS_ADJECTIVES } from './en/c1-words-verbs-adjectives';
 import { EN_IDIOMS } from './en/idioms';
 import { EN_C1_SENTENCES, EN_IDIOM_SENTENCES } from './en/sentences';
 import { ES_B2_WORDS } from './es/b2-words';
-import { PICTURE_OBJECTS, type PictureRow } from './pictures';
+import { JA_B2_SENTENCES, JA_C1_SENTENCES, JA_IDIOM_SENTENCES } from './ja/sentences';
+import { JA_B2_WORDS, JA_C1_WORDS, JA_IDIOMS } from './ja/words';
+import { PICTURE_OBJECTS, PICTURE_READINGS, type PictureRow } from './pictures';
 import { ES_C1_WORDS } from './es/c1-words';
 import { ES_IDIOMS } from './es/idioms';
 import { ES_B1_SENTENCES, ES_B2_SENTENCES } from './es/sentences-b';
@@ -40,6 +45,7 @@ import {
   PT_IDIOM_SENTENCES,
 } from './pt/sentences';
 import {
+  DE_JA_BANK_SOURCES,
   EN_BANK_SOURCES,
   ES_BANK_SOURCES,
   FROM_ES_BANK_SOURCES,
@@ -73,7 +79,9 @@ import {
 
 export type { RankedBankLevel } from './types';
 
-export const RANKED_BANK_LANGUAGES = ['en', 'es', 'fr', 'it', 'pt', 'zh'] as const;
+export const RANKED_BANK_LANGUAGES = ['en', 'es', 'fr', 'it', 'pt', 'zh', 'de', 'ja'] as const;
+/** Los que ya están cargados en producción (20270118120100 y 20270221120100): sus archivos no cambian. */
+export const FIRST_BANK_LANGUAGES = ['en', 'es', 'fr', 'it', 'pt', 'zh'] as const;
 export type RankedBankLanguage = (typeof RANKED_BANK_LANGUAGES)[number];
 
 /** Idiomas de apoyo que vienen en las columnas de las filas (en ese orden). */
@@ -84,6 +92,8 @@ const ROW_SOURCES: Record<RankedBankLanguage, readonly string[]> = {
   it: FROM_ES_BANK_SOURCES,
   pt: FROM_ES_BANK_SOURCES,
   zh: FROM_ES_BANK_SOURCES,
+  de: DE_JA_BANK_SOURCES,
+  ja: DE_JA_BANK_SOURCES,
 };
 
 /**
@@ -97,6 +107,8 @@ const EXTRA_SUPPORT: Record<RankedBankLanguage, Readonly<Record<string, BankSupp
   it: { en: IT_BANK_EN, fr: IT_BANK_FR, pt: IT_BANK_PT },
   pt: { en: PT_BANK_EN, fr: PT_BANK_FR, it: PT_BANK_IT },
   zh: { en: ZH_BANK_EN, fr: ZH_BANK_FR, pt: ZH_BANK_PT, it: ZH_BANK_IT },
+  de: {},
+  ja: {},
 };
 
 /** Idiomas de apoyo de los cursos de cada idioma: los de las columnas y después los de support-*.ts. */
@@ -118,9 +130,7 @@ function extraTranslations(language: RankedBankLanguage, text: string): Record<s
   );
 }
 
-const HAN = /\p{Script=Han}/u;
-
-/** Hash estable (FNV-1a, 32 bits) para ids de textos sin letras latinas (chino). */
+/** Hash estable (FNV-1a, 32 bits) para ids de textos sin letras latinas (chino, japonés). */
 function stableHash(text: string): string {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) {
@@ -167,8 +177,14 @@ export function bankSlug(text: string): string {
     .replace(/-+$/g, '');
 }
 
-/** Slug del id: el legible si el texto tiene letras latinas; si no (chino), un hash estable. */
-const idSlug = (text: string) => bankSlug(text) || `h${stableHash(text.trim())}`;
+/** «ä ö ü ß» → «ae oe ue ss»: «schon» y «schön» no pueden dar el mismo id. */
+const germanLatin = (text: string) =>
+  text.replace(/[äöüÄÖÜ]/g, (c) => `${c.normalize('NFD')[0]}e`).replace(/ß/g, 'ss');
+
+/** Slug del id: el legible si el texto tiene letras latinas; en chino y japonés, un hash estable. */
+const idSlug = (language: RankedBankLanguage, text: string) =>
+  (language === 'ja' ? '' : bankSlug(language === 'de' ? germanLatin(text) : text)) ||
+  `h${stableHash(text.trim())}`;
 
 function translationsOf(
   sources: readonly string[],
@@ -192,13 +208,15 @@ const LEVEL_KEY: Record<RankedBankLevel, string> = {
 };
 
 /** Columna de cada idioma en una fila de pictures.ts. */
-const PICTURE_COLUMN: Record<RankedBankLanguage, 2 | 3 | 4 | 5 | 6 | 7> = {
+const PICTURE_COLUMN: Record<RankedBankLanguage, 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9> = {
   en: 2,
   es: 3,
   pt: 4,
   it: 5,
   fr: 6,
   zh: 7,
+  de: 8,
+  ja: 9,
 };
 
 /** Primera alternativa de «a / b»: el nombre que se muestra cuando ese idioma es el que se aprende. */
@@ -238,7 +256,7 @@ function words(
   rows: readonly WordRow[],
 ): RankedBankWord[] {
   return rows.map(([text = '', ...rest]) => ({
-    id: `${language}.rb.${LEVEL_KEY[level]}.${idSlug(text)}`,
+    id: `${language}.rb.${LEVEL_KEY[level]}.${idSlug(language, text)}`,
     language,
     level,
     text: text.trim(),
@@ -259,10 +277,11 @@ function sentences(
     const sentence = String(row[0] ?? '');
     const accepted = row[1 + n];
     // Chino: las fichas van separadas por espacios (como las lecciones); la respuesta, sin espacios.
-    const han = HAN.test(sentence);
+    // En japonés los espacios quedan: separan las palabras de su lectura.
+    const han = languageConfig(language).script === 'han';
     const answerOf = (text: string) => (han ? joinHan(text.trim()) : text.trim());
     return {
-      id: `${language}.rb.${LEVEL_KEY[level]}-s.${idSlug(sentence)}`,
+      id: `${language}.rb.${LEVEL_KEY[level]}-s.${idSlug(language, sentence)}`,
       language,
       level,
       tokens: tokensOf(sentence),
@@ -305,6 +324,22 @@ const FROM_ES = {
 } as const;
 const FROM_ES_LEVELS: readonly RankedBankLevel[] = ['B1', 'B2', 'C1', 'IDIOM'];
 
+/** Alemán y japonés: B2, C1 y dichos (sus cursos llegan a B1). */
+const DE_JA_LEVELS: readonly RankedBankLevel[] = ['B2', 'C1', 'IDIOM'];
+const JA_WORD_ROWS = [JA_B2_WORDS, JA_C1_WORDS, JA_IDIOMS];
+const JA_SENTENCE_ROWS = [JA_B2_SENTENCES, JA_C1_SENTENCES, JA_IDIOM_SENTENCES];
+/** Las filas de japonés traen el romaji en la segunda columna: aparte (jaBankReadings). */
+const withoutRomaji = (rows: readonly SentenceRow[]) =>
+  rows.map(([text, , ...rest]): SentenceRow => [text, ...rest]);
+
+/** Todo el japonés del banco con su romaji (los mismos espacios en los dos). */
+export function jaBankReadings(): (readonly [text: string, romaji: string])[] {
+  return [
+    ...Object.entries(PICTURE_READINGS),
+    ...[...JA_WORD_ROWS, ...JA_SENTENCE_ROWS].flat().map((r) => [r[0], r[1]] as const),
+  ];
+}
+
 /**
  * Todo el banco de palabras de un idioma: el vocabulario avanzado y los objetos con imagen. Un objeto
  * cuyo texto ya está en el vocabulario avanzado no se repite (el texto es único por idioma):
@@ -339,6 +374,14 @@ export function advancedWords(language: RankedBankLanguage): RankedBankWord[] {
       return FROM_ES[language].words.flatMap((rows, i) =>
         words(language, FROM_ES_LEVELS[i]!, rows),
       );
+    case 'de':
+      return [DE_B2_WORDS, DE_C1_WORDS, DE_IDIOMS].flatMap((rows, i) =>
+        words('de', DE_JA_LEVELS[i]!, rows),
+      );
+    case 'ja':
+      return JA_WORD_ROWS.flatMap((rows, i) =>
+        words('ja', DE_JA_LEVELS[i]!, withoutRomaji(rows) as WordRow[]),
+      );
     case 'en':
       return [
         ...words('en', 'C1', EN_C1_NOUNS),
@@ -362,6 +405,14 @@ export function rankedBankSentences(language: RankedBankLanguage): RankedBankSen
     case 'zh':
       return FROM_ES[language].sentences.flatMap((rows, i) =>
         sentences(language, FROM_ES_LEVELS[i]!, rows),
+      );
+    case 'de':
+      return [DE_B2_SENTENCES, DE_C1_SENTENCES, DE_IDIOM_SENTENCES].flatMap((rows, i) =>
+        sentences('de', DE_JA_LEVELS[i]!, rows),
+      );
+    case 'ja':
+      return JA_SENTENCE_ROWS.flatMap((rows, i) =>
+        sentences('ja', DE_JA_LEVELS[i]!, withoutRomaji(rows)),
       );
     case 'en':
       return [

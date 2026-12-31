@@ -14,10 +14,12 @@ import {
   writingEnabled,
   type RushWord,
 } from '../../shared/wordRush';
+import { DE_PATH } from '../de-course';
 import { ES_PATH } from '../es-course';
 import { FR_PATH } from '../fr-course';
 import { CURRICULUM_PATH, type PathUnit } from '../index';
 import { IT_PATH } from '../it-course';
+import { JA_PATH } from '../ja-course';
 import { PT_PATH } from '../pt-course';
 import { ZH_PATH } from '../zh-course';
 
@@ -36,6 +38,8 @@ const PATHS: Record<string, readonly PathUnit[]> = {
   pt: [...CURRICULUM_PATH.filter((u) => u.language === 'pt'), ...PT_PATH],
   zh: [...CURRICULUM_PATH.filter((u) => u.language === 'zh'), ...ZH_PATH],
   es: ES_PATH,
+  de: DE_PATH,
+  ja: JA_PATH,
 };
 
 const unitIdOf = (u: PathUnit) =>
@@ -68,7 +72,7 @@ const norm = (s: string) => s.trim().toLowerCase();
 const RANKED = LANGUAGES.filter((l) => l.ranked).map((l) => l.code);
 
 it('todos los idiomas con curso tienen Ranked', () => {
-  expect(RANKED.sort()).toEqual(['en', 'es', 'fr', 'it', 'pt', 'zh']);
+  expect(RANKED.sort()).toEqual(['de', 'en', 'es', 'fr', 'it', 'ja', 'pt', 'zh']);
 });
 
 describe.each(RANKED.map((c) => [c]))('%s', (language) => {
@@ -83,7 +87,7 @@ describe.each(RANKED.map((c) => [c]))('%s', (language) => {
   });
 
   // Un rango por mezcla distinta con este contenido (A1/A2): Bronce (A1), Plata (A1+A2), Oro (A1+A2 con
-  // el B1 pasado al A2, y escritura salvo en chino) y Esmeralda (de ahí arriba todo cae al A2). Probar
+  // el B1 pasado al A2, y escritura salvo en chino y japonés) y Esmeralda (de ahí arriba todo cae al A2). Probar
   // los 8 rangos daría lo mismo y triplica el tiempo.
   const ratings = ['bronze', 'silver', 'gold', 'emerald'].map((id) =>
     Math.max(TIERS.find((t) => t.id === id)!.minRating, 100),
@@ -114,7 +118,7 @@ describe.each(RANKED.map((c) => [c]))('%s', (language) => {
         const label = rushLabel(word.translationEs);
         if (q.write) {
           // Escribir: el enunciado es la traducción y la única opción, la palabra del idioma.
-          expect(language).not.toBe('zh');
+          expect(['zh', 'ja']).not.toContain(language);
           expect(q.options).toEqual([word.text]);
           expect(q.prompt).toBe(label);
           continue;

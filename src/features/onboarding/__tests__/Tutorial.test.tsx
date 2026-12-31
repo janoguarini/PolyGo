@@ -164,13 +164,13 @@ it('saltarla antes de empezar, también en la cuenta regresiva, se cuenta desde 
   expect(track).not.toHaveBeenCalledWith('trial_match_finished', expect.anything());
 });
 
-it.each(['de-from-es', 'ja-from-es'])('%s: sin Ranked, el cartel no la ofrece', async (code) => {
+it.each(['de-from-es', 'ja-from-es'])('%s: el cartel también ofrece la Ranked', async (code) => {
   mockCourse = code;
   await render(<Tutorial userId="u1" />, { wrapper });
   await fireEvent.press(screen.getByText('Saltar'));
   await wait(12_000);
   expect(screen.getByText('Empezar lección')).toBeTruthy();
-  expect(screen.queryByText('Jugar una Ranked')).toBeNull();
+  expect(screen.getByText('Jugar una Ranked')).toBeTruthy();
 });
 
 it('«Ahora no» del cartel cierra el tutorial (con sus Polys) y se queda en el inicio', async () => {

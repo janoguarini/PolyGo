@@ -5,7 +5,7 @@
  * Idempotente: on conflict actualiza la fila; lo que ya no está en el contenido se despublica.
  */
 import {
-  RANKED_BANK_LANGUAGES,
+  FIRST_BANK_LANGUAGES,
   advancedWords,
   rankedBankSentences,
   rankedBankWords,
@@ -72,7 +72,7 @@ $$;
 }
 
 export function rankedBankSql(
-  languages: readonly RankedBankLanguage[] = RANKED_BANK_LANGUAGES,
+  languages: readonly RankedBankLanguage[] = FIRST_BANK_LANGUAGES,
 ): string {
   const header = `-- Generado por scripts/build-ranked-bank-sql.ts desde content/ranked-bank/ — no editar a mano.
 -- Datos del banco de Ranked avanzado (tablas de 20270118120000_ranked_bank.sql). Idiomas: ${languages.join(', ')}.
@@ -99,7 +99,7 @@ const mergedOf = (language: RankedBankLanguage) => {
  * Postcheck: cada idioma queda con todo su banco publicado y con sus objetos con emoji.
  */
 export function rankedPicturesSql(
-  languages: readonly RankedBankLanguage[] = RANKED_BANK_LANGUAGES,
+  languages: readonly RankedBankLanguage[] = FIRST_BANK_LANGUAGES,
 ): string {
   const header = `-- Generado por scripts/build-ranked-bank-sql.ts --pictures desde content/ranked-bank/ — no editar a mano.
 -- Objetos con imagen de Ranked (microjuego «Imagen»). Idiomas: ${languages.join(', ')}.
@@ -127,7 +127,7 @@ $$;
  * del vocabulario avanzado (sin emoji).
  */
 export function rankedPicturesRollbackSql(
-  languages: readonly RankedBankLanguage[] = RANKED_BANK_LANGUAGES,
+  languages: readonly RankedBankLanguage[] = FIRST_BANK_LANGUAGES,
 ): string {
   const header = `-- Generado por scripts/build-ranked-bank-sql.ts --pictures desde content/ranked-bank/ — no editar a mano.
 -- Reversión de 20270221120100_ranked_pictures_data.sql: borra los objetos nuevos y devuelve las filas
@@ -143,3 +143,21 @@ export function rankedPicturesRollbackSql(
     }),
   ].join('\n');
 }
+
+/** Alemán y japonés: todo su banco (palabras avanzadas, objetos con imagen y frases) en una carga. */
+export const deJaBankSql = (): string =>
+  [
+    `-- Generado por scripts/build-ranked-bank-sql.ts --de-ja desde content/ranked-bank/ — no editar a mano.
+-- Banco de Ranked de alemán y japonés. Requiere 20270221120000_ranked_pictures.sql (columna emoji). Sin
+-- efecto hasta 20270503120100_ranked_de_ja.sql, que les abre Ranked. Idempotente.
+-- Reversión: supabase/rollback/20270503120000_ranked_bank_de_ja.down.sql.
+`,
+    ...(['de', 'ja'] as const).flatMap((l) => [wordsSql(l), sentencesSql(l), postcheckSql(l)]),
+  ].join('\n');
+
+export const deJaBankRollbackSql =
+  (): string => `-- Reversión de 20270503120000_ranked_bank_de_ja.sql: borra el banco de alemán y japonés. Antes, la de
+-- 20270503120100_ranked_de_ja.sql (cierra Ranked en esos idiomas).
+delete from public.ranked_bank_words where language_code in ('de', 'ja');
+delete from public.ranked_bank_sentences where language_code in ('de', 'ja');
+`;

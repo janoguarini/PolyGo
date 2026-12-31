@@ -3,13 +3,11 @@ import { join } from 'node:path';
 
 import { ARCADE, availableKinds, sentencePool } from '../../shared/arcade';
 import { COURSES, isCourseSelectable } from '../../shared/courses';
-import { languageConfig } from '../../shared/languages';
 import { RATING_CONFIG, getRank } from '../../shared/ranking';
 import { rushLabel, rushPool } from '../../shared/wordRush';
 import { trialContent } from '../../src/features/onboarding/trial/content';
 import { SOURCES } from '../placement/select';
 import { TRIAL_BANKS } from '../trial-bank/banks.generated';
-import { DE_JA_PICTURES } from '../trial-bank/deJaPictures';
 import { renderTrialBanks } from '../trial-bank/render';
 import { TRIAL_SIZE, fitsButton } from '../trial-bank/select';
 
@@ -42,16 +40,8 @@ it('cubre los 35 cursos disponibles, con el rating de quien nunca jugó', () => 
   for (const c of available) expect(TRIAL_BANKS[c.target]!.sources).toContain(c.source);
 });
 
-it.each(['de', 'ja'])('%s: las imágenes que ya tenía, sin frases', (target) => {
-  const bank = TRIAL_BANKS[target]!;
-  expect(bank.sentences).toHaveLength(0);
-  const names = bank.words.filter((w) => w[2]).map((w) => w[0]);
-  expect(names.sort()).toEqual(DE_JA_PICTURES.map((r) => r[target === 'de' ? 1 : 2]).sort());
-});
-
 describe.each(available.map((c) => [c.code, c] as const))('%s', (_, course) => {
   const content = trialContent(course);
-  const ranked = languageConfig(course.target).ranked;
   const pool = rushPool(content.words, RATING);
   const sentences = sentencePool(content.sentences, course.target, RATING);
 
@@ -61,13 +51,11 @@ describe.each(available.map((c) => [c.code, c] as const))('%s', (_, course) => {
     expect(sentences).toHaveLength(content.sentences.length);
     expect(content.words.length).toBeGreaterThanOrEqual(100);
     expect(content.words.filter((w) => w.picture).length).toBeGreaterThanOrEqual(
-      ranked ? TRIAL_SIZE.pictures : DE_JA_PICTURES.length,
+      TRIAL_SIZE.pictures,
     );
-    expect(content.sentences).toHaveLength(ranked ? TRIAL_SIZE.sentences : 0);
+    expect(content.sentences).toHaveLength(TRIAL_SIZE.sentences);
     const kinds = availableKinds(pool, sentences, ARCADE, { pictures: true });
-    expect([...kinds].sort()).toEqual(
-      ['audio', 'connect', 'picture', 'swipe', ...(ranked ? ['sentence'] : [])].sort(),
-    );
+    expect([...kinds].sort()).toEqual(['audio', 'connect', 'picture', 'sentence', 'swipe']);
 
     const canonical = COURSES.find((c) => c.target === course.target && c.isDefault)!;
     const a1 = new Map(

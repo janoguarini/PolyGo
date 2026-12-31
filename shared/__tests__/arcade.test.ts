@@ -565,10 +565,10 @@ describe('frases aptas', () => {
   });
 });
 
-describe('los seis cursos', () => {
+describe('los ocho idiomas', () => {
   it('todos los cursos con Ranked arman una partida con los cuatro microjuegos', () => {
     const ranked = LANGUAGES.filter((l) => l.ranked);
-    expect(ranked.map((l) => l.code).sort()).toEqual(['en', 'es', 'fr', 'it', 'pt', 'zh']);
+    expect(ranked.map((l) => l.code).sort()).toEqual(['de', 'en', 'es', 'fr', 'it', 'ja', 'pt', 'zh']);
     for (const lang of ranked) {
       const unit = lang.code === 'en' ? 'a1-u01' : `${lang.code}-a1-u01`;
       const sentences = SENTENCES.map((s) => ({ ...s, unitId: unit }));

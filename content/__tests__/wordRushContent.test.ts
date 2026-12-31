@@ -45,6 +45,8 @@ const MINIMUM: Record<WordRushLanguage, Record<Band, number>> = {
   pt: { A1: 47, 'A1+A2': 79 },
   fr: { A1: 51, 'A1+A2': 80 },
   zh: { A1: 59, 'A1+A2': 71 },
+  de: { A1: 40, 'A1+A2': 76 },
+  ja: { A1: 47, 'A1+A2': 70 },
 };
 
 const pool = (language: WordRushLanguage, band: Band) =>
@@ -73,8 +75,8 @@ function orderFor(tokens: readonly string[], spaced: string): number[] | null {
   return order.length === tokens.length ? order : null;
 }
 
-it('cubre los seis cursos', () => {
-  expect([...WORD_RUSH_LANGUAGES].sort()).toEqual(['en', 'es', 'fr', 'it', 'pt', 'zh']);
+it('cubre los ocho idiomas', () => {
+  expect([...WORD_RUSH_LANGUAGES].sort()).toEqual(['de', 'en', 'es', 'fr', 'it', 'ja', 'pt', 'zh']);
 });
 
 describe.each(WORD_RUSH_LANGUAGES.map((l) => [l]))('%s', (language) => {
@@ -222,6 +224,9 @@ const CONNECTOR_ONLY_ORDER: Record<WordRushLanguage, string[]> = {
   ],
   fr: [],
   zh: [],
+  de: [],
+  // «Creo que…»: と cierra lo que se cree, no une dos cosas.
+  ja: ['ja-a2-u09-l04-e07', 'ja-a2-u09-rev2-e01'],
 };
 
 describe('lo que queda fuera por el conector es sólo lo revisado (orden único)', () => {

@@ -1,7 +1,10 @@
 import { isJapaneseText, jaFold, jaTokens } from '@shared/japanese';
 
 import { JA_ALL_COURSE, JA_B1_PATH, JA_PATH, jaRomaji } from '../../../../content/ja-course';
+import { jaRankedReadings } from '../../../../content/ja-ranked-readings';
+import { jaBankReadings } from '../../../../content/ranked-bank';
 import { JA_EXTRA_READINGS } from '../jaExtraReadings.generated';
+import { JA_RANKED_READINGS } from '../jaRankedReadings.generated';
 import { jaDisplaySegments, jaWordReading, type JaDictionary } from '../jaReadings';
 
 const small: JaDictionary = new Map([
@@ -39,7 +42,7 @@ describe('romaji encima del japonés', () => {
   });
 
   it('lo que no se puede leer va sin romaji', () => {
-    expect(jaWordReading('猫', small)).toBeNull();
+    expect(jaWordReading('鷲', small)).toBeNull();
     expect(jaWordReading('5', small)).toBeNull();
   });
 });
@@ -79,6 +82,15 @@ describe('todo el japonés del curso lleva su romaji', () => {
       return shown !== null && jaFold(shown) === jaFold(expected)
         ? []
         : [`${t}: ${shown} ≠ ${expected}`];
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  it('Ranked: el archivo está al día y cada palabra del banco se lee como dice el banco', () => {
+    expect(Object.fromEntries(JA_RANKED_READINGS)).toEqual(jaRankedReadings());
+    const wrong = jaBankReadings().flatMap(([text, romaji]) => {
+      const shown = jaDisplaySegments(text, dict).map((x) => x.reading ?? '¿?');
+      return jaFold(shown.join(' ')) === jaFold(romaji) ? [] : [`${text}: ${shown.join(' ')} ≠ ${romaji}`];
     });
     expect(wrong).toEqual([]);
   });

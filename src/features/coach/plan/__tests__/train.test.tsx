@@ -69,7 +69,7 @@ jest.mock('@/features/profile/hooks', () => ({
   useMyProfile: () => ({
     isPending: false,
     isError: false,
-    data: { profile: { target_language: 'en' }, rating: null },
+    data: { profile: { target_language: 'en' }, rating: { rating: 100, wins: 0, games_played: 0 } },
     refetch: jest.fn(),
   }),
   useActiveSeason: () => ({ data: null }),

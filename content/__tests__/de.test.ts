@@ -12,7 +12,7 @@ import { deLemmas, deProblems, deWritingProblems } from '../de-checks';
 import { AUTHORED_ID } from '../ids-lock';
 
 /**
- * Alemán A1 U1–U17 y A2 U1–U13 (docs/DE_A1_A2.md). Abierto en la app desde la versión 1.0 (A1–B1, sin Ranked).
+ * Alemán A1 U1–U17 y A2 U1–U13 (docs/DE_A1_A2.md). Abierto en la app desde la versión 1.0 (A1–B1).
  */
 
 const a1 = DE_COURSE.find((l) => l.level === 'A1')!;
@@ -27,12 +27,12 @@ describe('alemán A1 y A2 (content/de-course.ts)', () => {
     expect(deWritingProblems()).toEqual([]);
   });
 
-  it('el idioma está abierto en la app con A1–B1 y su curso desde español, pero sin Ranked', () => {
+  it('el idioma está abierto en la app con A1–B1 y su curso desde español, y con Ranked', () => {
     const de = languageConfig('de');
     expect([de.code, de.status, de.ranked, de.speechLocale, [...de.levels]]).toEqual([
       'de',
       'available',
-      false,
+      true,
       'de-DE',
       ['A1', 'A2', 'B1'],
     ]);

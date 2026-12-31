@@ -209,10 +209,7 @@ describe('como una Ranked de Bronce III', () => {
         expect(by.reduce((n, k) => n + k.answered, 0)).toBe(r.answered);
         expect(by.reduce((n, k) => n + k.correct, 0)).toBe(r.correct);
       }
-      const sentence = /^(de|ja)/.test(code) ? [] : ['sentence'];
-      expect([...kinds].sort()).toEqual(
-        ['audio', 'connect', 'picture', 'swipe', ...sentence].sort(),
-      );
+      expect([...kinds].sort()).toEqual(['audio', 'connect', 'picture', 'sentence', 'swipe']);
     },
   );
 

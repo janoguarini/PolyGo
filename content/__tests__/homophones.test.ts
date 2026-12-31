@@ -1,4 +1,5 @@
 import { soundsAlike } from '../../shared/homophones';
+import { kanaToRomaji } from '../../shared/japanese';
 import { ARCADE, createChallengeStream } from '../../shared/arcade';
 import { rankedExercises } from '../../shared/coachSession';
 import { coachText } from '../../shared/coachText';
@@ -6,6 +7,8 @@ import { CURRICULUM_PATH } from '../index';
 import { A2_EXPANSION_PATH } from '../a2-expansion';
 import { B1_PATH } from '../b1';
 import { B2_PATH } from '../b2';
+import { JA_B1_PATH, JA_PATH, jaRomaji } from '../ja-course';
+import { jaBankReadings, rankedBankWords } from '../ranked-bank';
 import { ZH_PATH } from '../zh-course';
 
 const paths = [...CURRICULUM_PATH, ...A2_EXPANSION_PATH, ...B1_PATH, ...B2_PATH, ...ZH_PATH];
@@ -21,6 +24,26 @@ test('dos palabras del contenido con la misma pronunciación están en la lista'
     }
   const missing = [...groups.values()].flatMap(({ language, texts }) =>
     [...texts].flatMap((a) => [...texts].filter((b) => a < b && !soundsAlike(language, a, b))),
+  );
+  expect(missing).toEqual([]);
+});
+
+test('japonés: las palabras del curso y del banco de Ranked que suenan igual están en la lista', () => {
+  const bank = new Map(jaBankReadings());
+  const sounds = new Map<string, Set<string>>();
+  for (const text of [
+    ...[...JA_PATH, ...JA_B1_PATH].flatMap((u) => u.unit.words.map((w) => w.text)),
+    ...rankedBankWords('ja').map((w) => w.text),
+  ]) {
+    const sound = (bank.get(text) ?? jaRomaji(text) ?? kanaToRomaji(text))
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/\u0304/g, (_, at, all: string) => (all[at - 1] === 'o' ? 'u' : all[at - 1]!))
+      .replace(/oo/g, 'ou');
+    sounds.set(sound, (sounds.get(sound) ?? new Set()).add(text));
+  }
+  const missing = [...sounds.values()].flatMap((texts) =>
+    [...texts].flatMap((a) => [...texts].filter((b) => a < b && !soundsAlike('ja', a, b))),
   );
   expect(missing).toEqual([]);
 });

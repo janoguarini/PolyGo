@@ -1,10 +1,13 @@
 import type { ArcadeSentence } from '../../shared/arcade';
 import { A2_EXPANSION_PATH } from '../a2-expansion';
 import { joinHan, tokensOf } from '../builders';
+import { languageConfig } from '../../shared/languages';
+import { DE_B1_PATH, DE_PATH } from '../de-course';
 import { ES_PATH } from '../es-course';
 import { FR_PATH } from '../fr-course';
 import { CURRICULUM_PATH, idPrefix, type PathUnit } from '../index';
 import { IT_PATH } from '../it-course';
+import { JA_B1_PATH, JA_PATH } from '../ja-course';
 import { lessonExerciseId } from '../path';
 import { withOrderVariants } from '../order-variants';
 import { PT_PATH } from '../pt-course';
@@ -19,7 +22,7 @@ import { ZH_WORD_RUSH } from './zh';
 
 export type { WordRushBank, WordRushSentenceDef, WordRushVariantDef } from './types';
 
-export const WORD_RUSH_LANGUAGES = ['en', 'es', 'it', 'pt', 'fr', 'zh'] as const;
+export const WORD_RUSH_LANGUAGES = ['en', 'es', 'it', 'pt', 'fr', 'zh', 'de', 'ja'] as const;
 export type WordRushLanguage = (typeof WORD_RUSH_LANGUAGES)[number];
 
 export const WORD_RUSH_BANKS: Record<WordRushLanguage, WordRushBank> = {
@@ -29,12 +32,27 @@ export const WORD_RUSH_BANKS: Record<WordRushLanguage, WordRushBank> = {
   pt: PT_WORD_RUSH,
   fr: FR_WORD_RUSH,
   zh: ZH_WORD_RUSH,
+  // Alemán y japonés: alcanzan las frases de las lecciones (A1–B1) y el banco avanzado.
+  de: { language: 'de', sentences: [], variants: [], names: [] },
+  ja: {
+    language: 'ja',
+    sentences: [],
+    variants: [],
+    names: [],
+    onlyOrder: [
+      { exercise: 'ja-a1-u07-l01-e08', reason: 'いま va antes de lo que se pregunta' },
+      { exercise: 'ja-a1-u07-l02-e07', reason: 'いま va antes de la hora' },
+      { exercise: 'ja-a1-u13-l01-e07', reason: 'el día es el tema de la frase (は)' },
+      { exercise: 'ja-a1-u14-l03-e07', reason: 'el día es el tema de la frase (は)' },
+      { exercise: 'ja-a1-u14-l05-e08', reason: 'きのう の depende de てんき' },
+    ],
+  },
 };
 
 /**
  * Unidades publicadas de cada curso, según el contenido local y la última integración registrada
  * (2026-11-23): inglés A1 U1–U12 y A2 U1–U17 (U13–U14 de A1 y el cierre están cargados sin publicar);
- * italiano, portugués y chino A1 U1–U16 y A2; francés y español A1 y A2. Es lo que lee
+ * italiano, portugués y chino A1 U1–U16 y A2; francés y español A1 y A2; alemán y japonés A1–B1. Es lo que lee
  * loadSentences (order_words de lecciones publicadas). No se verificó contra la base de producción.
  */
 export const PUBLISHED_PATHS: Record<WordRushLanguage, readonly PathUnit[]> = {
@@ -47,9 +65,12 @@ export const PUBLISHED_PATHS: Record<WordRushLanguage, readonly PathUnit[]> = {
   zh: [...CURRICULUM_PATH.filter((u) => u.language === 'zh'), ...ZH_PATH],
   fr: FR_PATH,
   es: ES_PATH,
+  de: [...DE_PATH, ...DE_B1_PATH],
+  ja: [...JA_PATH, ...JA_B1_PATH],
 };
 
-const HAN = /\p{Script=Han}/u;
+/** En chino la respuesta va sin espacios; en japonés quedan (separan cada palabra y su lectura). */
+const joinsHan = (language: string) => languageConfig(language).script === 'han';
 
 export const unitIdOf = (language: string, level: WordRushLevel | string, position: number) =>
   `${idPrefix(language)}${level.toLowerCase()}-u${String(position).padStart(2, '0')}`;
@@ -92,7 +113,7 @@ export function pathSentences(path: readonly PathUnit[]): LessonSentence[] {
 
 /** Una frase nueva del banco como la leería el servidor. */
 export function bankSentence(language: string, def: WordRushSentenceDef): ArcadeSentence {
-  const han = HAN.test(def.sentence);
+  const han = joinsHan(language);
   const answer = han ? joinHan(def.sentence) : def.sentence;
   return {
     id: def.id,
@@ -120,7 +141,7 @@ export function wordRushSentences(language: WordRushLanguage): ArcadeSentence[] 
     extra.set(v.exercise, [...(extra.get(v.exercise) ?? []), ...v.accepted]);
   const lessons = lessonSentences(language).map(({ lessonId: _lesson, ...s }): ArcadeSentence => {
     const more = extra.get(s.id) ?? [];
-    const han = HAN.test(s.answer);
+    const han = joinsHan(language);
     const accepted = [...s.acceptedAnswers, ...more.map((a) => (han ? joinHan(a) : a))];
     return { ...s, acceptedAnswers: [...new Set(accepted)] };
   });
