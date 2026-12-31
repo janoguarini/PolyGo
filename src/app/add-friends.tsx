@@ -17,11 +17,15 @@ import {
   themedStyles,
 } from '@/design-system';
 import { FormMessage } from '@/features/auth/FormMessage';
-import { useFriends } from '@/features/friends/api';
+import { useFriendSuggestions, useFriends } from '@/features/friends/api';
 import { IncomingRequestCard } from '@/features/friends/components/IncomingRequestCard';
 import { PlayerRow } from '@/features/friends/components/PlayerRow';
 import { PlayerSearchResults, SearchBar } from '@/features/friends/components/PlayerSearch';
-import { CancelRequest, type Feedback } from '@/features/friends/components/RequestActions';
+import {
+  CancelRequest,
+  SearchAction,
+  type Feedback,
+} from '@/features/friends/components/RequestActions';
 import { useStrings } from '@/i18n';
 import { addFriendsStrings } from '@/i18n/screens/add-friends';
 
@@ -36,8 +40,11 @@ export default function AddFriendsScreen() {
   const styles = useStyles();
   const s = useStrings(addFriendsStrings);
   // Desde «Solicitudes» (Amigos) el título es ése; desde Invitar → buscar, «Agregar amigos».
-  const { view } = useLocalSearchParams<{ view?: string }>();
+  // `focus`: se llega tocando la barra de Invitar amigos, así que el teclado ya se abre.
+  const { view, focus } = useLocalSearchParams<{ view?: string; focus?: string }>();
   const friends = useFriends();
+  const suggestionsQuery = useFriendSuggestions();
+  const suggestions = suggestionsQuery.data ?? [];
   const [query, setQuery] = useState('');
   const [feedback, setFeedback] = useState<Feedback | null>(null);
 
@@ -47,6 +54,10 @@ export default function AddFriendsScreen() {
     return () => clearTimeout(t);
   }, [feedback]);
 
+  const refresh = () => {
+    void friends.refetch();
+    void suggestionsQuery.refetch();
+  };
   const back = () => (router.canGoBack() ? router.back() : router.replace('/friends'));
 
   if (friends.isPending) return <LoadingState />;
@@ -70,11 +81,36 @@ export default function AddFriendsScreen() {
     </Section>
   );
 
+  // Amigos de tus amigos. Sin ninguno (o si no cargaron) no ocupa lugar.
+  const suggested =
+    suggestions.length > 0 ? (
+      <Section emoji="👋" title={s.suggested} count={0}>
+        {suggestions.map((p) => (
+          <Card key={p.userId} style={styles.sentCard}>
+            <PlayerRow
+              player={p}
+              mutual={p.mutual}
+              trailing={
+                <SearchAction
+                  userId={p.userId}
+                  username={p.username}
+                  state="none"
+                  onFeedback={setFeedback}
+                />
+              }
+            />
+          </Card>
+        ))}
+      </Section>
+    ) : null;
+  // Lo que espera tu respuesta va primero; si no hay nada, primero a quién sumar.
+  const receivedFirst = pending || view === 'requests';
+
   return (
-    <Screen onRefresh={() => void friends.refetch()} refreshing={friends.isRefetching}>
+    <Screen onRefresh={refresh} refreshing={friends.isRefetching}>
       <ScreenHeader title={view === 'requests' ? s.requestsTitle : s.title} onBack={back} />
 
-      <SearchBar query={query} onChange={setQuery} />
+      <SearchBar query={query} onChange={setQuery} autoFocus={focus === '1'} />
 
       {feedback ? (
         <Animated.View entering={calmEnter()} exiting={FadeOut.duration(200)}>
@@ -86,7 +122,8 @@ export default function AddFriendsScreen() {
         <PlayerSearchResults query={query} onFeedback={setFeedback} />
       ) : (
         <Animated.View entering={calmEnter()} style={styles.sections}>
-          {received}
+          {receivedFirst ? received : suggested}
+          {receivedFirst ? suggested : received}
 
           <Section emoji="⏳" title={s.sent} count={outgoing.length}>
             {outgoing.length === 0 ? (

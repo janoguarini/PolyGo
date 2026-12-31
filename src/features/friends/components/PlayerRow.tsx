@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { Users } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -89,12 +90,15 @@ export function PlayerRow({
   trailing,
   online,
   subtitle,
+  mutual,
 }: {
   player: RowPlayer;
   trailing?: ReactNode;
   online?: boolean;
   /** Reemplaza el texto que va después de la liga. */
   subtitle?: string;
+  /** Sugerencias: amigos en común, en lugar de la liga. */
+  mutual?: number;
 }) {
   const styles = useStyles();
   const t = useStrings(friendsStrings);
@@ -103,7 +107,7 @@ export function PlayerRow({
       <Pressable
         style={({ pressed }) => [styles.identity, pressed && styles.pressed]}
         accessibilityRole="button"
-        accessibilityLabel={`${player.username}, ${leagueLabel(player.rating, player.placed)}${subtitle ? `, ${subtitle}` : ''}. ${t.viewProfile}`}
+        accessibilityLabel={`${player.username}, ${mutual ? t.mutualFriends(mutual) : leagueLabel(player.rating, player.placed)}${subtitle ? `, ${subtitle}` : ''}. ${t.viewProfile}`}
         onPress={() => openPlayer(player.userId)}
       >
         <StatusAvatar player={player} size={42} online={online} />
@@ -111,7 +115,16 @@ export function PlayerRow({
           <Text variant="bodyStrong" color="textStrong" numberOfLines={1}>
             {player.username}
           </Text>
-          <LeagueLine player={player} extra={subtitle} />
+          {mutual ? (
+            <View style={styles.sub}>
+              <Users color={colors.primarySoft} size={14} />
+              <Text variant="caption" numberOfLines={1} style={styles.shrink}>
+                {t.mutualFriends(mutual)}
+              </Text>
+            </View>
+          ) : (
+            <LeagueLine player={player} extra={subtitle} />
+          )}
         </View>
       </Pressable>
       {trailing}

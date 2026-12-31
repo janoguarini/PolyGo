@@ -5,6 +5,7 @@ export const addFriendsStrings = defineStrings({
   es: {
     title: 'Agregar amigos',
     requestsTitle: 'Solicitudes de amistad',
+    suggested: 'Sugerencias para ti',
     received: 'Solicitudes recibidas',
     receivedEmpty: 'No tienes solicitudes nuevas.',
     sent: 'Solicitudes enviadas',
@@ -15,6 +16,7 @@ export const addFriendsStrings = defineStrings({
   en: {
     title: 'Add friends',
     requestsTitle: 'Friend requests',
+    suggested: 'Suggested for you',
     received: 'Requests received',
     receivedEmpty: 'You don’t have any new requests.',
     sent: 'Requests sent',
@@ -25,6 +27,7 @@ export const addFriendsStrings = defineStrings({
   'pt-BR': {
     title: 'Adicionar amigos',
     requestsTitle: 'Solicitações de amizade',
+    suggested: 'Sugestões para você',
     received: 'Solicitações recebidas',
     receivedEmpty: 'Você não tem solicitações novas.',
     sent: 'Solicitações enviadas',
@@ -35,6 +38,7 @@ export const addFriendsStrings = defineStrings({
   it: {
     title: 'Aggiungi amici',
     requestsTitle: 'Richieste di amicizia',
+    suggested: 'Suggeriti per te',
     received: 'Richieste ricevute',
     receivedEmpty: 'Non hai nuove richieste.',
     sent: 'Richieste inviate',
@@ -45,6 +49,7 @@ export const addFriendsStrings = defineStrings({
   fr: {
     title: 'Ajouter des amis',
     requestsTitle: 'Demandes d’ami',
+    suggested: 'Suggestions pour toi',
     received: 'Demandes reçues',
     receivedEmpty: 'Tu n’as pas de nouvelle demande.',
     sent: 'Demandes envoyées',

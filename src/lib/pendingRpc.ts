@@ -31,6 +31,8 @@ export type PendingRpc =
   /** Cofres de estrellas (20270505120000_star_chests). */
   | 'get_star_chests'
   | 'open_star_chest'
+  /** Sugerencias por amigos en común (20270509120000_friend_suggestions). */
+  | 'get_friend_suggestions'
   // Colección 3 (20270121120000_catalog_rewards).
   | 'sync_cosmetic_rewards'
   | 'claim_event_item'

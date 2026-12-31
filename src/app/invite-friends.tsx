@@ -405,7 +405,7 @@ function SearchLink() {
       accessibilityRole="button"
       accessibilityHint={s.searchHint}
       hitSlop={8}
-      onPress={() => router.push('/add-friends')}
+      onPress={() => router.push({ pathname: '/add-friends', params: { focus: '1' } })}
       style={({ pressed }) => [styles.searchLink, pressed && styles.pressed]}
     >
       <Search color={colors.primarySoft} size={18} />

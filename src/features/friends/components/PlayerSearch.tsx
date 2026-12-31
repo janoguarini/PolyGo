@@ -1,6 +1,13 @@
 import { Search, SearchX, X } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+  type TextInputInstance,
+} from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 import {
@@ -39,10 +46,17 @@ export function SearchBar({
   const styles = useStyles();
   const t = useStrings(friendsStrings);
   const [focused, setFocused] = useState(false);
+  const input = useRef<TextInputInstance>(null);
   return (
-    <View style={[styles.bar, focused && styles.barFocused]}>
+    // Tocar la lupa o el borde también abre el teclado: toda la barra es el campo.
+    <Pressable
+      accessible={false}
+      onPress={() => input.current?.focus()}
+      style={[styles.bar, focused && styles.barFocused]}
+    >
       <Search color={focused ? colors.primarySoft : colors.textMuted} size={20} />
       <TextInput
+        ref={input}
         value={query}
         onChangeText={onChange}
         placeholder={t.searchPlaceholder}
@@ -68,7 +82,7 @@ export function SearchBar({
           <X color={colors.text} size={16} />
         </Pressable>
       ) : null}
-    </View>
+    </Pressable>
   );
 }
 

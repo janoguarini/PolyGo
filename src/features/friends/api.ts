@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useAuth } from '@/features/auth/AuthProvider';
+import { callPendingRpc, isMissingRpc } from '@/lib/pendingRpc';
 import { requireSupabase } from '@/lib/supabase';
 
 /** Desde mi lado: amigos, solicitud que mandé, solicitud que recibí o nada. */
@@ -76,6 +77,42 @@ export async function searchPlayers(query: string): Promise<PlayerSearchResult[]
   }));
 }
 
+export interface FriendSuggestion extends Omit<PlayerSearchResult, 'state'> {
+  /** Cuántos amigos tenemos en común. */
+  mutual: number;
+}
+
+/** Amigos de mis amigos. Si la base todavía no tiene la función, no hay sugerencias. */
+export async function fetchFriendSuggestions(): Promise<FriendSuggestion[]> {
+  try {
+    const data = await callPendingRpc<
+      {
+        user_id: string;
+        username: string;
+        avatar_id: string;
+        avatar_path: string | null;
+        frame_id: string | null;
+        rating: number | null;
+        placed: boolean;
+        mutual: number;
+      }[]
+    >('get_friend_suggestions');
+    return (data ?? []).map((r) => ({
+      userId: r.user_id,
+      username: r.username,
+      avatarId: r.avatar_id,
+      avatarPath: r.avatar_path,
+      frameId: r.frame_id,
+      rating: r.rating,
+      placed: r.placed,
+      mutual: r.mutual,
+    }));
+  } catch (error) {
+    if (isMissingRpc(error)) return [];
+    throw error;
+  }
+}
+
 export async function sendFriendRequest(userId: string) {
   const { error } = await requireSupabase().rpc('send_friend_request', { p_user_id: userId });
   if (error) throw error;
@@ -108,6 +145,17 @@ export function useFriends() {
     queryKey: ['friends', userId ?? 'anonymous'],
     queryFn: fetchFriends,
     enabled: Boolean(userId),
+  });
+}
+
+/** Bajo la clave ['friends']: mandar o responder una solicitud las vuelve a pedir. */
+export function useFriendSuggestions() {
+  const userId = useAuth().session?.user.id;
+  return useQuery({
+    queryKey: ['friends', 'suggestions', userId ?? 'anonymous'],
+    queryFn: fetchFriendSuggestions,
+    enabled: Boolean(userId),
+    staleTime: 5 * 60_000,
   });
 }
 
