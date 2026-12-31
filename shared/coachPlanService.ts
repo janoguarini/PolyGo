@@ -75,11 +75,22 @@ export interface CoachHomeDay {
   charged?: boolean;
 }
 
-export interface CoachChest {
+/** Qué trae el cofre número `chest` de la persona (coach_chest_reward). */
+export interface ChestReward {
+  chest: number;
   polys: number;
-  /** Todavía no tiene el marco: el próximo cofre lo trae. */
+  item: string | null;
+}
+
+export interface CoachChest {
+  /** Los del próximo cofre. */
+  polys: number;
+  /** El próximo trae un marco. */
   frame: boolean;
   pending: { plan: string; week: number } | null;
+  /** El próximo que abra, y los cuatro de su mes (20270504120000; ausentes con una base anterior). */
+  next?: ChestReward;
+  month?: ChestReward[];
 }
 
 export type CoachHome =

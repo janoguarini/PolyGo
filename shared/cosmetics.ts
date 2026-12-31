@@ -15,7 +15,7 @@
  *   jugador (shared/ranking.ts). Nunca se elige un rango: sale del rating.
  */
 
-import { COURSE_FOR, STREAK_DAYS_FOR } from './cosmeticRewards';
+import { COACH_WEEKS_FOR, COURSE_FOR, STREAK_DAYS_FOR } from './cosmeticRewards';
 import { levelForItem } from './levelRewards';
 import { VISIBLE_LANGUAGES } from './languages';
 
@@ -38,7 +38,7 @@ export type CosmeticSource =
   | 'course'
   /** Nivel de XP alcanzado (shared/levelRewards.ts). */
   | 'level'
-  /** Semana terminada con el Coach (coach_week_reward, 20270427120000). */
+  /** Cofre de una semana terminada con el Coach (shared/cosmeticRewards.ts). */
   | 'coach';
 
 export interface CosmeticItem {
@@ -141,7 +141,14 @@ const ROWS = [
   ['bg_level_45', 'background', 'exclusive', 'Brasa', null, 'level'],
   ['bg_level_65', 'background', 'exclusive', 'Jungla', null, 'level'],
   ['bg_level_85', 'background', 'exclusive', 'Nebulosa', null, 'level'],
+  // ---------- cofres del Coach (posiciones 65–71; shared/cosmeticRewards.ts). No se venden. ----------
   ['frame_coach_week_1', 'frame', 'exclusive', 'Semana 1', null, 'coach'],
+  ['bg_coach_sunrise', 'background', 'exclusive', 'Amanecer', null, 'coach'],
+  ['skin-coach', 'skin', 'exclusive', 'Entrenador', null, 'coach'],
+  ['bg_coach_harbor', 'background', 'exclusive', 'Puerto', null, 'coach'],
+  ['frame_coach_wave', 'frame', 'exclusive', 'Ola', null, 'coach'],
+  ['skin-astronaut', 'skin', 'exclusive', 'Astronauta', null, 'coach'],
+  ['bg_coach_moon', 'background', 'exclusive', 'Luna', null, 'coach'],
   // ---------- catálogo anterior: retirado, lo conserva quien lo tiene ----------
   ['frame_mint', 'frame', 'common', 'Menta', 150, 'polys', 'retired'],
   ['frame_coral', 'frame', 'common', 'Coral', 150, 'polys', 'retired'],
@@ -212,7 +219,7 @@ export function isHiddenCourseItem(item: Pick<CosmeticItem, 'id' | 'source'>): b
 export function visibleCosmetics(
   kind: CosmeticKind,
   owned: ReadonlySet<string>,
-  /** El Coach nuevo está encendido para esta persona: si no, su marco no se podría ganar. */
+  /** El Coach nuevo está encendido para esta persona: si no, sus premios no se podrían ganar. */
   coach = false,
 ): CosmeticItem[] {
   const shown = (c: CosmeticItem) =>
@@ -308,8 +315,12 @@ export function unlockHint(item: CosmeticItem): string {
       return `Completa 12 unidades de ${courseLabel(item.id)}.`;
     case 'level':
       return `Llega al nivel ${levelForItem(item.id) ?? 10}.`;
-    case 'coach':
-      return 'Termina tu primera semana con el Coach.';
+    case 'coach': {
+      const weeks = COACH_WEEKS_FOR(item.id) ?? 1;
+      return weeks === 1
+        ? 'Termina tu primera semana con el Coach.'
+        : `Completa ${weeks} semanas con el Coach.`;
+    }
     case 'premium':
       return 'Edición especial.';
   }

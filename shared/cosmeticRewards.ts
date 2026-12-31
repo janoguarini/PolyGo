@@ -33,6 +33,20 @@ export const COURSE_SKIN_REWARDS = [
   { item: 'skin-japanese', language: 'ja', level: 'A2' },
 ] as const;
 
+/**
+ * Exclusivos del cofre del Coach, por número de cofre de la persona. Los entrega la base (public.coach_rewards,
+ * 20270504120000); acá, para decir en Personalizar cómo se consigue cada uno. Un test compara ambos lados.
+ */
+export const COACH_CHEST_REWARDS = [
+  { chest: 1, item: 'frame_coach_week_1' },
+  { chest: 4, item: 'bg_coach_sunrise' },
+  { chest: 8, item: 'skin-coach' },
+  { chest: 12, item: 'bg_coach_harbor' },
+  { chest: 16, item: 'frame_coach_wave' },
+  { chest: 20, item: 'skin-astronaut' },
+  { chest: 24, item: 'bg_coach_moon' },
+] as const;
+
 /** Mínimo de unidades de un nivel completo (PLANNED_UNITS_PER_LEVEL); la meta real la manda el servidor. */
 export const UNITS_PER_LEVEL = 12;
 
@@ -57,6 +71,10 @@ export const SEASON_1_REWARDS: readonly {
 
 export const STREAK_DAYS_FOR = (item: string): number | undefined =>
   STREAK_FRAME_REWARDS.find((r) => r.item === item)?.days;
+
+/** Con cuántas semanas terminadas con el Coach se consigue. */
+export const COACH_WEEKS_FOR = (item: string): number | undefined =>
+  COACH_CHEST_REWARDS.find((r) => r.item === item)?.chest;
 
 export const COURSE_FOR = (item: string): { language: string; level: string } | undefined =>
   COURSE_SKIN_REWARDS.find((r) => r.item === item);

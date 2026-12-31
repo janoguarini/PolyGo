@@ -27,12 +27,6 @@ export interface BackgroundStyle {
 export const FRAME_STYLES: Record<string, FrameStyle> = {
   // Gratis: aro violeta limpio.
   frame_basic: { colors: ['#C4B5FD', '#7C3AED', '#4C1D95'] },
-  // El cofre del Coach: la primera semana terminada. No se vende.
-  frame_coach_week_1: {
-    colors: ['#FDE68A', '#A855F7', '#22D3EE', '#7C3AED', '#F5C542'],
-    ornament: 'crown',
-    accent: '#F5C542',
-  },
   // Premios por nivel (shared/levelRewards.ts): el color del rombo de esa etapa.
   frame_level_10: {
     colors: ['#C4A1FF', '#8B4DF0', '#4C1D95'],

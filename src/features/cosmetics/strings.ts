@@ -14,7 +14,7 @@ import { levelForItem } from '@shared/levelRewards';
 
 import { defineStrings } from '@/i18n';
 
-import { STREAK_DAYS_FOR } from '@shared/cosmeticRewards';
+import { COACH_WEEKS_FOR, STREAK_DAYS_FOR } from '@shared/cosmeticRewards';
 import { courseLabel } from '@shared/cosmetics';
 
 import type { CosmeticStatus } from './state';
@@ -84,6 +84,12 @@ const NAMES_EN: Record<CosmeticId, string> = {
   bg_level_65: 'Jungle',
   bg_level_85: 'Nebula',
   frame_coach_week_1: 'Week 1',
+  bg_coach_sunrise: 'Sunrise',
+  'skin-coach': 'Coach',
+  bg_coach_harbor: 'Harbor',
+  frame_coach_wave: 'Wave',
+  'skin-astronaut': 'Astronaut',
+  bg_coach_moon: 'Moon',
   'skin-classic': 'Classic',
   'skin-ninja': 'Ninja',
   'skin-explorer': 'Explorer',
@@ -167,6 +173,12 @@ const NAMES_PT: Record<CosmeticId, string> = {
   bg_level_65: 'Selva',
   bg_level_85: 'Nebulosa',
   frame_coach_week_1: 'Semana 1',
+  bg_coach_sunrise: 'Amanhecer',
+  'skin-coach': 'Treinador',
+  bg_coach_harbor: 'Porto',
+  frame_coach_wave: 'Onda',
+  'skin-astronaut': 'Astronauta',
+  bg_coach_moon: 'Lua',
   'skin-classic': 'Clássico',
   'skin-ninja': 'Ninja',
   'skin-explorer': 'Explorador',
@@ -250,6 +262,12 @@ const NAMES_IT: Record<CosmeticId, string> = {
   bg_level_65: 'Giungla',
   bg_level_85: 'Nebulosa',
   frame_coach_week_1: 'Settimana 1',
+  bg_coach_sunrise: 'Alba',
+  'skin-coach': 'Allenatore',
+  bg_coach_harbor: 'Porto',
+  frame_coach_wave: 'Onda',
+  'skin-astronaut': 'Astronauta',
+  bg_coach_moon: 'Luna',
   'skin-classic': 'Classico',
   'skin-ninja': 'Ninja',
   'skin-explorer': 'Esploratore',
@@ -393,8 +411,12 @@ function unlockHintPt(item: CosmeticItem): string {
       return `Conclua 12 unidades de ${courseLabel(item.id, LANGUAGE_NAMES_PT)}.`;
     case 'level':
       return `Chegue ao nível ${levelForItem(item.id) ?? 10}.`;
-    case 'coach':
-      return 'Termine sua primeira semana com o Coach.';
+    case 'coach': {
+      const weeks = COACH_WEEKS_FOR(item.id) ?? 1;
+      return weeks === 1
+        ? 'Termine sua primeira semana com o Coach.'
+        : `Complete ${weeks} semanas com o Coach.`;
+    }
     case 'premium':
       return 'Edição especial.';
   }
@@ -425,8 +447,12 @@ function unlockHintIt(item: CosmeticItem): string {
       return `Completa 12 unità di ${courseLabel(item.id, LANGUAGE_NAMES_IT)}.`;
     case 'level':
       return `Raggiungi il livello ${levelForItem(item.id) ?? 10}.`;
-    case 'coach':
-      return 'Completa la tua prima settimana con il Coach.';
+    case 'coach': {
+      const weeks = COACH_WEEKS_FOR(item.id) ?? 1;
+      return weeks === 1
+        ? 'Completa la tua prima settimana con il Coach.'
+        : `Completa ${weeks} settimane con il Coach.`;
+    }
     case 'premium':
       return 'Edizione speciale.';
   }
@@ -494,8 +520,12 @@ function unlockHintEn(item: CosmeticItem): string {
       return `Complete 12 units of ${courseLabel(item.id, LANGUAGE_NAMES_EN)}.`;
     case 'level':
       return `Reach level ${levelForItem(item.id) ?? 10}.`;
-    case 'coach':
-      return 'Finish your first week with the Coach.';
+    case 'coach': {
+      const weeks = COACH_WEEKS_FOR(item.id) ?? 1;
+      return weeks === 1
+        ? 'Finish your first week with the Coach.'
+        : `Complete ${weeks} weeks with the Coach.`;
+    }
     case 'premium':
       return 'Special edition.';
   }
@@ -586,6 +616,12 @@ const NAMES_FR: Record<CosmeticId, string> = {
   bg_level_65: 'Jungle',
   bg_level_85: 'Nébuleuse',
   frame_coach_week_1: 'Semaine 1',
+  bg_coach_sunrise: 'Aube',
+  'skin-coach': 'Entraîneur',
+  bg_coach_harbor: 'Port',
+  frame_coach_wave: 'Vague',
+  'skin-astronaut': 'Astronaute',
+  bg_coach_moon: 'Lune',
   'skin-classic': 'Classique',
   'skin-ninja': 'Ninja',
   'skin-explorer': 'Explorateur',
@@ -703,8 +739,12 @@ function unlockHintFr(item: CosmeticItem): string {
       return `Termine 12 unités ${deFr(courseLabel(item.id, LANGUAGE_NAMES_FR))}.`;
     case 'level':
       return `Atteins le niveau ${levelForItem(item.id) ?? 10}.`;
-    case 'coach':
-      return 'Termine ta première semaine avec le Coach.';
+    case 'coach': {
+      const weeks = COACH_WEEKS_FOR(item.id) ?? 1;
+      return weeks === 1
+        ? 'Termine ta première semaine avec le Coach.'
+        : `Termine ${weeks} semaines avec le Coach.`;
+    }
     case 'premium':
       return 'Édition spéciale.';
   }

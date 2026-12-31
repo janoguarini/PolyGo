@@ -1,4 +1,6 @@
-import { COSMETICS, visibleCosmetics } from '@shared/cosmetics';
+import { BOT_IDENTITIES } from '@shared/botIdentities';
+import { COACH_CHEST_REWARDS } from '@shared/cosmeticRewards';
+import { COSMETICS, unlockHint, visibleCosmetics } from '@shared/cosmetics';
 import { TIERS } from '@shared/ranking';
 
 import { SKIN_IMAGES } from '@/design-system/skinImages';
@@ -86,6 +88,17 @@ describe('catálogo de cosméticos', () => {
     const sees = (owned: string[], coach?: boolean) =>
       visibleCosmetics('frame', new Set(owned), coach).some((c) => c.id === 'frame_coach_week_1');
     expect([sees([]), sees([], true), sees(['frame_coach_week_1'])]).toEqual([false, true, true]);
+  });
+
+  it('cada exclusivo del Coach dice con cuántas semanas se consigue, y ningún bot lo usa', () => {
+    const coach = COSMETICS.filter((c) => c.source === 'coach');
+    expect(coach.map((c) => c.id).sort()).toEqual(COACH_CHEST_REWARDS.map((r) => r.item).sort());
+    expect(coach.map((c) => unlockHint(c))).toEqual([
+      'Termina tu primera semana con el Coach.',
+      ...[4, 8, 12, 16, 20, 24].map((n) => `Completa ${n} semanas con el Coach.`),
+    ]);
+    const bots = JSON.stringify(BOT_IDENTITIES);
+    for (const { id } of coach) expect(bots).not.toContain(`"${id}"`);
   });
 
   it('ids desconocidos no dibujan nada', () => {

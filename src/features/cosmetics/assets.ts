@@ -63,6 +63,10 @@ export const FRAME_ART: Record<string, FrameArt> = {
   frame_streak_100: art(require('../../../assets/profile/frames/exclusive/streak-100.webp'), 0.4996, 0.5234, 0.2973),
   frame_streak_365: art(require('../../../assets/profile/frames/exclusive/streak-365.webp'), 0.4991, 0.5114, 0.282),
   frame_season_1: art(require('../../../assets/profile/frames/exclusive/season-1.webp'), 0.4992, 0.5023, 0.2833),
+  // Los del cofre del Coach. Medidos a mano: el silbato, la espuma y el timón entran un poco en el hueco y le
+  // corren la cuenta a measure-frame-hole.cjs.
+  frame_coach_week_1: art(require('../../../assets/profile/frames/cosmetic/coach-week-1.webp'), 0.4986, 0.4723, 0.3081),
+  frame_coach_wave: art(require('../../../assets/profile/frames/cosmetic/coach-wave.webp'), 0.4996, 0.4753, 0.2908),
 };
 
 export const RANK_FRAME_ART: Record<TierId, FrameArt> = {
@@ -97,6 +101,10 @@ export const BACKGROUND_IMAGES: Record<string, ImageSourcePropType> = {
   bg_level_45: require('../../../assets/profile/backgrounds/ember.webp'),
   bg_level_65: require('../../../assets/profile/backgrounds/jungle.webp'),
   bg_level_85: require('../../../assets/profile/backgrounds/nebula.webp'),
+  // Los del cofre del Coach.
+  bg_coach_sunrise: require('../../../assets/profile/backgrounds/coach-sunrise.webp'),
+  bg_coach_harbor: require('../../../assets/profile/backgrounds/coach-harbor.webp'),
+  bg_coach_moon: require('../../../assets/profile/backgrounds/coach-moon.webp'),
 };
 
 /**
@@ -140,6 +148,9 @@ export const BACKGROUND_FOCUS: Record<string, { x: number; y: number; zoom: numb
   bg_level_65: { x: 0.53, y: 0.5, zoom: 1 },
   // La cabeza de la ballena, su ojo y la galaxia.
   bg_level_85: { x: 0.62, y: 0.5, zoom: 1 },
+  bg_coach_sunrise: { x: 0.655, y: 0.42, zoom: 1 },
+  bg_coach_harbor: { x: 0.6, y: 0.42, zoom: 1 },
+  bg_coach_moon: { x: 0.66, y: 0.4, zoom: 1 },
 };
 
 /** Insignias ilustradas del perfil (assets/profile/badges, 256 × 256). */
