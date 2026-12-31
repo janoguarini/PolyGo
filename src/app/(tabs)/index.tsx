@@ -32,7 +32,12 @@ import {
 import { useAuth } from '@/features/auth/AuthProvider';
 import { LearnCoachCard } from '@/features/coach/plan/LearnCoachCard';
 import { LearnHero } from '@/features/learning/components/LearnHero';
-import { LessonPath, type PathViewport } from '@/features/learning/components/LessonPath';
+import {
+  LessonPath,
+  UnitHeader,
+  type PathViewport,
+  type UnitTop,
+} from '@/features/learning/components/LessonPath';
 import { PathScenery } from '@/features/learning/components/PathScenery';
 import { StreakCalendar } from '@/features/learning/components/StreakCalendar';
 import {
@@ -67,6 +72,8 @@ import { learnStrings } from '@/i18n/screens/learn';
 
 /** Fracción del alto visible donde queda la lección actual al centrarla. */
 const FOCUS_RATIO = 0.4;
+/** Alto aproximado del título de unidad fijo: lo que queda debajo no se ve. */
+const PINNED_HEIGHT = 96;
 /**
  * Android: el camino de un nivel son ~170 lecciones y cada una dibuja varios SVG (ícono, candado,
  * estrellas, tramos). En Android cada SVG es una vista que se pinta en su propio bitmap: montarlas todas
@@ -111,6 +118,15 @@ export default function HomeScreen() {
   // cercanas (LessonPath → viewport). En iOS se dibuja todo, como siempre.
   const [pathViewport, setPathViewport] = useState<PathViewport | null>(null);
 
+  // Unidad cuyo título ya pasó por arriba: queda fijo hasta que llega el de la siguiente.
+  const unitTops = useRef<UnitTop[]>([]);
+  const scrollY = useRef(0);
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
+  const updatePinned = () => {
+    const passed = unitTops.current.filter((u) => u.top < scrollY.current + spacing.xs);
+    setPinnedId(passed.at(-1)?.unitId ?? null);
+  };
+
   const scrollToCurrent = (animated: boolean) => {
     if (currentY.current === null) return;
     const y = Math.max(0, currentY.current - viewport.current * FOCUS_RATIO);
@@ -123,11 +139,13 @@ export default function HomeScreen() {
   const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { contentOffset, layoutMeasurement } = e.nativeEvent;
     viewport.current = layoutMeasurement.height;
+    scrollY.current = contentOffset.y;
+    updatePinned();
     const y = currentY.current;
     const next =
       y === null
         ? null
-        : y < contentOffset.y
+        : y < contentOffset.y + (pinnedId ? PINNED_HEIGHT : 0)
           ? 'up'
           : y > contentOffset.y + layoutMeasurement.height
             ? 'down'
@@ -154,6 +172,7 @@ export default function HomeScreen() {
   const startLevel = courseLevel ?? profile.start_level;
   const { level, levels, reachable } = pathLevel(allUnits, startLevel);
   const units = allUnits.filter((u) => u.level === level);
+  const pinnedUnit = units.find((u) => u.id === pinnedId);
   const following = nextStartLevel(level);
   const nextLevel = following ? { id: following.id, ready: levels.includes(following.id) } : null;
   const language = languageConfig(profile.target_language);
@@ -311,30 +330,46 @@ export default function HomeScreen() {
       // Tocar en cualquier parte del camino cierra el recuadro (el recuadro frena sus propios toques).
       onTouchStart={openLesson ? closeLesson : undefined}
       overlay={
-        away ? (
-          <Animated.View
-            entering={calmEnter()}
-            exiting={FadeOutDown.duration(140)}
-            style={styles.fabWrap}
-            pointerEvents="box-none"
-          >
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t.goToLesson}
-              onPress={() => scrollToCurrent(true)}
-              style={({ pressed }) => [styles.fab, pressed && styles.fabPressed]}
+        <>
+          {pinnedUnit ? (
+            // Copia fija del título que ya pasó: el lector de pantalla lee el del camino.
+            <View
+              testID="pinned-unit"
+              style={styles.pinned}
+              pointerEvents="box-none"
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
             >
-              {away === 'up' ? (
-                <ArrowUp color={colors.onPrimary} size={20} strokeWidth={3} />
-              ) : (
-                <ArrowDown color={colors.onPrimary} size={20} strokeWidth={3} />
-              )}
-              <Text variant="bodyStrong" color="onPrimary">
-                {t.myLesson}
-              </Text>
-            </Pressable>
-          </Animated.View>
-        ) : null
+              <View style={styles.pinnedColumn}>
+                <UnitHeader unit={pinnedUnit} />
+              </View>
+            </View>
+          ) : null}
+          {away ? (
+            <Animated.View
+              entering={calmEnter()}
+              exiting={FadeOutDown.duration(140)}
+              style={styles.fabWrap}
+              pointerEvents="box-none"
+            >
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t.goToLesson}
+                onPress={() => scrollToCurrent(true)}
+                style={({ pressed }) => [styles.fab, pressed && styles.fabPressed]}
+              >
+                {away === 'up' ? (
+                  <ArrowUp color={colors.onPrimary} size={20} strokeWidth={3} />
+                ) : (
+                  <ArrowDown color={colors.onPrimary} size={20} strokeWidth={3} />
+                )}
+                <Text variant="bodyStrong" color="onPrimary">
+                  {t.myLesson}
+                </Text>
+              </Pressable>
+            </Animated.View>
+          ) : null}
+        </>
       }
     >
       {/* Terminaste un nivel entero: festejo con la tarjeta para compartir (una vez). */}
@@ -355,6 +390,10 @@ export default function HomeScreen() {
           pendingUnits={pendingUnits}
           viewport={WINDOWED_PATH ? pathViewport : undefined}
           selected={openLesson}
+          onUnitTops={(tops) => {
+            unitTops.current = tops;
+            updatePinned();
+          }}
           onSelectedChange={setOpenLesson}
           onCurrentLayout={(y) => {
             const first = currentY.current === null;
@@ -410,6 +449,13 @@ const useStyles = themedStyles(() =>
     freezeBadge: { flexDirection: 'row', alignItems: 'center', gap: 2, marginLeft: 2 },
     riskPressed: { opacity: 0.85 },
     content: { paddingTop: spacing.sm, paddingBottom: spacing.huge * 2 },
+    pinned: { position: 'absolute', top: spacing.xs, left: 0, right: 0, alignItems: 'center' },
+    // Mismo ancho que el contenido del scroll (en la web, la columna centrada de Screen).
+    pinnedColumn: {
+      width: '100%',
+      maxWidth: Platform.OS === 'web' ? 680 : undefined,
+      paddingHorizontal: spacing.xl,
+    },
     fabWrap: { position: 'absolute', bottom: spacing.lg, left: 0, right: 0, alignItems: 'center' },
     fab: {
       flexDirection: 'row',

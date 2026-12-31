@@ -63,13 +63,12 @@ describe('mapa de aprendizaje', () => {
     expect(screen.getByText('👋 Saludos y presentaciones')).toBeTruthy();
     expect(screen.getByText('4 lecciones')).toBeTruthy();
     expect(screen.getByText('2/4')).toBeTruthy();
-    // Los textos al costado del nodo están ocultos para lectores de pantalla (el nodo ya lo dice).
+    // Sin subtítulo, y las lecciones sin texto en el camino: sólo lo dice cada nodo al lector de pantalla.
+    expect(screen.queryByText(unit.description)).toBeNull();
     const hidden = { includeHiddenElements: true };
-    expect(screen.getAllByText('Completado', hidden)).toHaveLength(2);
-    expect(screen.getByText('Bloqueado', hidden)).toBeTruthy();
-    // La actual se ve como las demás: título y «Sin completar», sin ficha abierta ni EMPEZAR.
-    expect(screen.getByText('Sin completar', hidden)).toBeTruthy();
-    expect(screen.queryByText('Objetivo de Repaso 1')).toBeNull();
+    expect(screen.queryByText(/Hola y adiós/, hidden)).toBeNull();
+    expect(screen.queryByText(/Completado|Bloquead|Sin completar/, hidden)).toBeNull();
+    expect(screen.getByRole('button', { name: /^LECCIÓN 1: Hola y adiós\. .*3/ })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Empezar lección' })).toBeNull();
   });
 
@@ -100,6 +99,9 @@ describe('mapa de aprendizaje', () => {
       );
     }
 
+    // Al tocarla aparece lo que antes estaba siempre en el camino: título y estado.
+    expect(screen.getByText('Repaso 1')).toBeTruthy();
+    expect(screen.getByText('REPASO · Sin completar')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Empezar lección' }));
     expect(mockPush).toHaveBeenCalledWith({
       pathname: '/lesson/[id]',
@@ -120,6 +122,8 @@ describe('mapa de aprendizaje', () => {
       );
     }
 
+    expect(screen.getByText('Me llamo…')).toBeTruthy();
+    expect(screen.getByText('LECCIÓN 3 · Bloqueada')).toBeTruthy();
     expect(screen.getByText('Completa las lecciones anteriores para desbloquearla.')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Empezar lección' })).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'LECCIÓN 3: Me llamo…. Bloqueada' }));
@@ -155,7 +159,7 @@ describe('ventana de dibujo (Android)', () => {
     unitN(5, 'locked'),
     unitN(6, 'locked'),
   ];
-  const hidden = { includeHiddenElements: true };
+  const firstOf = (n: number) => new RegExp(`: Lección ${n}\\.1\\.`);
 
   async function layoutAll() {
     for (const path of screen.getAllByTestId('lesson-map-path')) {
@@ -171,7 +175,7 @@ describe('ventana de dibujo (Android)', () => {
     await render(<LessonPath units={units} selected={null} onSelectedChange={() => {}} />);
     await layoutAll();
     for (const n of [1, 2, 3, 4, 5, 6])
-      expect(screen.getByText(`1. Lección ${n}.1`, hidden)).toBeTruthy();
+      expect(screen.getByRole('button', { name: firstOf(n) })).toBeTruthy();
   });
 
   it('con ventana y antes de scrollear: la unidad actual y sus vecinas; las demás dejan su hueco', async () => {
@@ -179,11 +183,41 @@ describe('ventana de dibujo (Android)', () => {
       <LessonPath units={units} selected={null} onSelectedChange={() => {}} viewport={null} />,
     );
     await layoutAll();
-    for (const n of [2, 3, 4]) expect(screen.getByText(`1. Lección ${n}.1`, hidden)).toBeTruthy();
-    for (const n of [1, 5, 6]) expect(screen.queryByText(`1. Lección ${n}.1`, hidden)).toBeNull();
+    for (const n of [2, 3, 4])
+      expect(screen.getByRole('button', { name: firstOf(n) })).toBeTruthy();
+    for (const n of [1, 5, 6])
+      expect(screen.queryByRole('button', { name: firstOf(n) })).toBeNull();
     // Las tarjetas de todas las unidades siguen, y cada recorrido conserva su lugar.
     for (const n of [1, 5, 6]) expect(screen.getByText(`👋 Unidad ${n}`)).toBeTruthy();
     expect(screen.getAllByTestId('lesson-map-path')).toHaveLength(units.length);
+  });
+
+  it('avisa dónde empieza cada unidad y lo que sigue a la última, para fijar el título arriba', async () => {
+    const onUnitTops = jest.fn();
+    await render(
+      <LessonPath
+        units={units.slice(0, 2)}
+        selected={null}
+        onSelectedChange={() => {}}
+        onUnitTops={onUnitTops}
+        nextLevel={{ id: 'A2', ready: false }}
+      />,
+    );
+    const y = (value: number) => ({
+      nativeEvent: { layout: { x: 0, y: value, width: 335, height: 9 } },
+    });
+    const map = screen.getByTestId('lesson-map');
+    const sections = screen.getAllByTestId('lesson-map-section');
+    for (const [i, section] of sections.entries())
+      await act(() => fireEvent(section, 'layout', y(i * 500)));
+    // Sin la posición del camino todavía no se puede saber.
+    expect(onUnitTops).not.toHaveBeenCalled();
+    await act(() => fireEvent(map, 'layout', y(200)));
+    expect(onUnitTops).toHaveBeenLastCalledWith([
+      { unitId: 'a1-u01', top: 200 },
+      { unitId: 'a1-u02', top: 700 },
+      { unitId: null, top: 1200 },
+    ]);
   });
 
   it('al final del nivel ofrece la prueba para saltar, sólo si el siguiente ya existe', async () => {

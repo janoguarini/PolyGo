@@ -1,7 +1,6 @@
 /**
- * Geometría del mapa de aprendizaje: un sendero sinuoso que cruza de izquierda a derecha. Cada nodo
- * deja libre el lado opuesto para el título de su lección, y la onda continúa entre unidades porque
- * el índice es global. La lección actual ocupa una fila más alta (su nodo es más grande y tiene
+ * Geometría del mapa de aprendizaje: un sendero sinuoso que cruza de izquierda a derecha. La onda
+ * continúa entre unidades porque el índice es global. La lección actual ocupa una fila más alta (su nodo es más grande y tiene
  * brillo) y se arrima a su borde.
  */
 
@@ -13,14 +12,10 @@ export const MAP_NODE_SIZE = 64;
 export const MAP_CURRENT_SIZE = 96;
 export const MAP_ROW_HEIGHT = 96;
 export const MAP_CURRENT_ROW_HEIGHT = 136;
-/** Espacio entre el borde de un nodo y el texto que lo acompaña. */
-export const MAP_LABEL_GAP = 14;
 
 export interface PathPoint {
   x: number;
   y: number;
-  /** Lado del contenedor donde quedó el nodo: su texto va del lado contrario. */
-  side: 'left' | 'right';
 }
 
 export function mapRowHeight(status: LessonStatus): number {
@@ -29,7 +24,7 @@ export function mapRowHeight(status: LessonStatus): number {
 
 /**
  * Posición en la onda del nodo `globalIndex`, entre -1 (izquierda) y 1 (derecha). Con este desfase
- * nunca cae en el centro: ±0.5 o ±1, así siempre queda un lado ancho para el texto.
+ * nunca cae en el centro: ±0.5 o ±1.
  */
 export function mapWave(globalIndex: number): number {
   // Negativo al principio: el recorrido arranca a la izquierda y cruza hacia la derecha.
@@ -40,7 +35,7 @@ export function mapWave(globalIndex: number): number {
 export function mapNodeX(globalIndex: number, width: number, status: LessonStatus): number {
   const wave = mapWave(globalIndex);
   const edge = MAP_CURRENT_SIZE / 2 + 2;
-  // La lección actual se arrima a su borde (como un extremo de la onda) para dejar sitio a la tarjeta.
+  // La lección actual se arrima a su borde (como un extremo de la onda).
   const reach = status === 'current' ? Math.sign(wave) : wave;
   const amplitude = Math.max(0, Math.min(width * 0.3, width / 2 - edge));
   return Math.round(width / 2 + reach * amplitude);
@@ -56,22 +51,11 @@ export function mapLayout(
   const points = statuses.map((status, i): PathPoint => {
     const row = mapRowHeight(status);
     const x = mapNodeX(firstIndex + i, width, status);
-    const point: PathPoint = { x, y: y + row / 2, side: x > width / 2 ? 'right' : 'left' };
+    const point: PathPoint = { x, y: y + row / 2 };
     y += row;
     return point;
   });
   return { points, height: y };
-}
-
-/**
- * Espacio libre para el texto de un nodo (del lado contrario al nodo): desde el borde del contenedor
- * hasta `MAP_LABEL_GAP` antes del nodo.
- */
-export function mapLabelBox(point: PathPoint, width: number, nodeSize: number) {
-  const reach = nodeSize / 2 + MAP_LABEL_GAP;
-  return point.side === 'left'
-    ? { left: point.x + reach, right: 0 }
-    : { left: 0, right: width - point.x + reach };
 }
 
 /** Curva SVG entre dos centros con tangentes verticales (tramo suave). */

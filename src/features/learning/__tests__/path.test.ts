@@ -1,11 +1,9 @@
 import {
   MAP_CURRENT_ROW_HEIGHT,
   MAP_CURRENT_SIZE,
-  MAP_NODE_SIZE,
   MAP_ROW_HEIGHT,
   lessonKind,
   lessonStars,
-  mapLabelBox,
   mapLayout,
   mapNodeX,
 } from '../path';
@@ -19,7 +17,7 @@ describe('camino de lecciones', () => {
           const x = mapNodeX(i, width, status);
           expect(x - MAP_CURRENT_SIZE / 2).toBeGreaterThanOrEqual(0);
           expect(x + MAP_CURRENT_SIZE / 2).toBeLessThanOrEqual(width);
-          // Nunca en el centro: siempre queda un lado ancho para el texto.
+          // Nunca en el centro: el camino siempre serpentea.
           expect(Math.abs(x - width / 2)).toBeGreaterThan(width * 0.1);
           sides.add(x > width / 2 ? 'right' : 'left');
         }
@@ -30,26 +28,13 @@ describe('camino de lecciones', () => {
 
   it('arranca a la izquierda y cruza hacia la derecha', () => {
     const { points } = mapLayout(0, ['current', 'locked', 'locked', 'locked', 'locked'], 335);
-    expect(points.map((p) => p.side)).toEqual(['left', 'left', 'left', 'right', 'right']);
-  });
-
-  it('pone el texto del lado contrario al nodo, con lugar suficiente', () => {
-    const width = 335;
-    const { points } = mapLayout(
-      0,
-      Array.from({ length: 6 }, () => 'locked' as const),
-      width,
-    );
-    for (const point of points) {
-      const box = mapLabelBox(point, width, MAP_NODE_SIZE);
-      expect(width - box.left - box.right).toBeGreaterThanOrEqual(150);
-      if (point.side === 'left') expect(box.left).toBeGreaterThan(point.x + MAP_NODE_SIZE / 2);
-      else expect(width - box.right).toBeLessThan(point.x - MAP_NODE_SIZE / 2);
-    }
-    // La lección actual se arrima a su borde: su tarjeta tiene más ancho que un texto común.
-    const current = mapLayout(2, ['current'], width).points[0]!;
-    const card = mapLabelBox(current, width, MAP_CURRENT_SIZE);
-    expect(width - card.left - card.right).toBeGreaterThanOrEqual(190);
+    expect(points.map((p) => (p.x > 335 / 2 ? 'right' : 'left'))).toEqual([
+      'left',
+      'left',
+      'left',
+      'right',
+      'right',
+    ]);
   });
 
   it('continúa la onda entre unidades y agranda la fila de la lección actual', () => {

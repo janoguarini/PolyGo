@@ -86,7 +86,7 @@ const NEAR_RIDGE =
  * encabezado) y abajo (se funde con las pestañas). En claro, un velo claro para el texto oscuro.
  */
 const VEILS = {
-  dark: ['rgba(10,7,32,0.65)', 'rgba(10,7,32,0.45)', 'rgba(10,7,32,0.5)', 'rgba(7,6,15,0.88)'],
+  dark: ['rgba(10,7,32,0.8)', 'rgba(10,7,32,0.55)', 'rgba(10,7,32,0.58)', 'rgba(7,6,15,0.9)'],
   light: [
     'rgba(246,245,251,0.82)',
     'rgba(246,245,251,0.6)',

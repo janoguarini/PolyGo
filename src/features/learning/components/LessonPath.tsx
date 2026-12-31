@@ -3,7 +3,6 @@ import {
   BookOpen,
   Check,
   Dumbbell,
-  FileText,
   Headphones,
   Lock,
   Play,
@@ -49,10 +48,8 @@ import type { LessonStatus, UnitWithStatus } from '../curriculum';
 import {
   MAP_CURRENT_SIZE,
   MAP_NODE_SIZE,
-  MAP_ROW_HEIGHT,
   lessonKind,
   lessonStars,
-  mapLabelBox,
   mapLayout,
   mapRowHeight,
   segmentPath,
@@ -83,15 +80,6 @@ const KIND_ICON: Record<LessonKind, LucideIcon> = {
   final: Trophy,
 };
 
-/** Ícono junto al título de cada lección. */
-const LABEL_ICON: Record<LessonKind, LucideIcon> = {
-  lesson: FileText,
-  review: Dumbbell,
-  listening: Headphones,
-  words: BookOpen,
-  final: Trophy,
-};
-
 interface PathNode {
   key: string;
   status: LessonStatus;
@@ -99,11 +87,7 @@ interface PathNode {
   label: string;
   /** Encabezado del recuadro: «LECCIÓN 3», «REPASO»… */
   overline: string;
-  /** Número de la lección dentro de su unidad (1…n); null en los nodos de muestra. */
-  number: number | null;
   title: string;
-  /** Objetivo de la lección (se muestra en la tarjeta de la lección actual). */
-  objective: string;
   bestAccuracy: number | null;
   stars: 0 | 1 | 2 | 3;
   /** Texto del recuadro cuando está bloqueada. */
@@ -117,8 +101,16 @@ export interface PathViewport {
   bottom: number;
 }
 
+/** Dónde empieza una unidad, en coordenadas del contenido; `unitId` null: lo que sigue a la última. */
+export interface UnitTop {
+  unitId: string | null;
+  top: number;
+}
+
 interface Props {
   units: UnitWithStatus[];
+  /** Dónde empieza cada unidad, en orden: la pantalla fija arriba el título de la que estás viendo. */
+  onUnitTops?: (tops: UnitTop[]) => void;
   /**
    * Posición Y (dentro del contenido del scroll) del nodo actual. Se informa al medir el camino
    * y otra vez cada vez que cambia la lección actual (p. ej. al volver de completar una).
@@ -146,6 +138,9 @@ interface Props {
   viewport?: PathViewport | null;
 }
 
+/** Clave de la sección final (lo que viene después de la última unidad) entre las medidas. */
+const END_SECTION = 'end';
+
 /** Margen de recorridos dibujados por encima y por debajo de lo visible, en altos de pantalla. */
 const WINDOW_MARGIN_SCREENS = 1.5;
 
@@ -158,10 +153,11 @@ interface PathMeasures {
 
 /**
  * Mapa de aprendizaje: por cada unidad, su tarjeta y el recorrido de sus lecciones (en el orden real
- * del currículo) con nodos que ondulan a la izquierda y el título de cada lección al costado.
+ * del currículo). Los nodos van sin texto: el título y las estrellas aparecen al tocar cada uno.
  */
 export function LessonPath({
   units,
+  onUnitTops,
   onCurrentLayout,
   selected,
   onSelectedChange,
@@ -193,6 +189,20 @@ export function LessonPath({
     if (rootY.current === null || s === undefined || p === undefined) return;
     reportedKey.current = currentKey;
     onCurrentLayout(rootY.current + s + p + currentNodeY);
+  };
+
+  const reportTops = () => {
+    const root = rootY.current;
+    if (!onUnitTops || root === null) return;
+    const tops: UnitTop[] = [];
+    for (const { unit } of sections) {
+      const top = sectionY.current.get(unit.id);
+      if (top === undefined) return;
+      tops.push({ unitId: unit.id, top: root + top });
+    }
+    const end = sectionY.current.get(END_SECTION);
+    if (end !== undefined) tops.push({ unitId: null, top: root + end });
+    onUnitTops(tops);
   };
 
   // Ventana (sólo con `viewport`): las medidas pasan a estado una vez por cuadro, no por cada onLayout.
@@ -242,9 +252,7 @@ export function LessonPath({
         kind: i === UPCOMING_NODES - 1 ? 'final' : 'lesson',
         label: t.soonLocked,
         overline: upcomingOverline,
-        number: null,
         title: t.soon,
-        objective: '',
         bestAccuracy: null,
         stars: 0,
         lockedMessage,
@@ -281,10 +289,12 @@ export function LessonPath({
 
   return (
     <View
+      testID="lesson-map"
       style={styles.root}
       onLayout={(e) => {
         rootY.current = e.nativeEvent.layout.y;
         tryReport();
+        reportTops();
         scheduleMeasures();
       }}
     >
@@ -293,24 +303,17 @@ export function LessonPath({
         return (
           <View
             key={unit.id}
+            testID="lesson-map-section"
             // La sección con el recuadro abierto va por encima de las siguientes.
             style={[styles.section, owned && styles.raised]}
             onLayout={(e) => {
               sectionY.current.set(unit.id, e.nativeEvent.layout.y);
               tryReport();
+              reportTops();
               scheduleMeasures();
             }}
           >
-            <UnitBanner
-              overline={t.unitN(unit.position)}
-              level={unit.level}
-              lessons={unit.lessons.length}
-              emoji={unit.emoji}
-              title={`${unit.emoji} ${unit.title}`}
-              description={unit.description}
-              progress={unit.lessons.length ? unit.completedCount / unit.lessons.length : 0}
-              progressLabel={`${unit.completedCount}/${unit.lessons.length}`}
-            />
+            <UnitHeader unit={unit} />
             <PathSection
               unitId={unit.id}
               firstIndex={first}
@@ -326,7 +329,14 @@ export function LessonPath({
       })}
 
       {pending || nextLevel ? (
-        <View style={[styles.section, owns(upcoming) && styles.raised]}>
+        <View
+          testID="lesson-map-section"
+          style={[styles.section, owns(upcoming) && styles.raised]}
+          onLayout={(e) => {
+            sectionY.current.set(END_SECTION, e.nativeEvent.layout.y);
+            reportTops();
+          }}
+        >
           <UnitBanner
             locked
             overline={
@@ -382,7 +392,7 @@ function buildSections(units: UnitWithStatus[], t: Strings) {
         mapRowHeight('current') / 2;
     }
     let lessonNumber = 0;
-    const nodes = unit.lessons.map((lesson, index): PathNode => {
+    const nodes = unit.lessons.map((lesson): PathNode => {
       const kind = lessonKind(lesson.id);
       if (kind === 'lesson') lessonNumber += 1;
       const overline = kind === 'lesson' ? t.lessonN(lessonNumber) : t.kinds[kind];
@@ -392,9 +402,7 @@ function buildSections(units: UnitWithStatus[], t: Strings) {
         status: lesson.status,
         kind,
         overline,
-        number: index + 1,
         title: lesson.title,
-        objective: lesson.objective,
         bestAccuracy: lesson.bestAccuracy,
         stars,
         label: `${overline}: ${lesson.title}. ${
@@ -416,6 +424,23 @@ function buildSections(units: UnitWithStatus[], t: Strings) {
   return { sections, nextIndex, currentUnitId: currentUnitId as string | null, currentNodeY };
 }
 
+/** Título de una unidad: el mismo en el camino y fijo arriba mientras se recorre (Aprender). */
+export function UnitHeader({ unit }: { unit: UnitWithStatus }) {
+  const t = useStrings(pathStrings);
+  const total = unit.lessons.length;
+  return (
+    <UnitBanner
+      overline={t.unitN(unit.position)}
+      level={unit.level}
+      lessons={total}
+      emoji={unit.emoji}
+      title={`${unit.emoji} ${unit.title}`}
+      progress={total ? unit.completedCount / total : 0}
+      progressLabel={`${unit.completedCount}/${total}`}
+    />
+  );
+}
+
 /** Tarjeta de la unidad: degradado violeta, nivel, cantidad de lecciones y progreso real. */
 const UnitBanner = memo(function UnitBanner(props: {
   /** Banner gris de lo que todavía no existe: texto del tema (en claro el fondo es claro). */
@@ -425,7 +450,8 @@ const UnitBanner = memo(function UnitBanner(props: {
   lessons?: number;
   emoji?: string;
   title: string;
-  description: string;
+  /** Sólo en lo que todavía no existe: explica qué falta. */
+  description?: string;
   progress?: number;
   progressLabel?: string;
 }) {
@@ -433,7 +459,6 @@ const UnitBanner = memo(function UnitBanner(props: {
   const t = useStrings(pathStrings);
   // Sobre el violeta de la unidad el texto va blanco en los dos temas.
   const strong = props.locked ? 'textStrong' : 'onPrimary';
-  const body = props.locked ? 'text' : 'onPrimary';
   return (
     <Card
       gradient={props.locked ? gradients.locked : UNIT_GRADIENT}
@@ -464,14 +489,11 @@ const UnitBanner = memo(function UnitBanner(props: {
           <Text variant="heading" color={strong} numberOfLines={1} style={styles.bannerTitle}>
             {props.title}
           </Text>
-          <Text
-            variant="caption"
-            color={body}
-            numberOfLines={props.locked ? 2 : 1}
-            style={[styles.bannerDescription, !props.locked && styles.bannerBody]}
-          >
-            {props.description}
-          </Text>
+          {props.description ? (
+            <Text variant="caption" color="text" numberOfLines={2} style={styles.bannerDescription}>
+              {props.description}
+            </Text>
+          ) : null}
         </View>
         {props.emoji && !props.locked ? <UnitIllustration emoji={props.emoji} /> : null}
       </View>
@@ -591,7 +613,7 @@ const PathTrail = memo(function PathTrail({
 
 /**
  * Recorrido de una unidad. Con `active` en false (ventana de Android, lejos de lo visible) queda sólo
- * su hueco, con el mismo alto: ni nodos, ni títulos, ni trazos (cada ícono y estrella es un SVG).
+ * su hueco, con el mismo alto: ni nodos ni trazos (cada ícono y estrella es un SVG).
  */
 const PathSection = memo(function PathSection({
   unitId,
@@ -649,12 +671,6 @@ const PathSection = memo(function PathSection({
             />
           ))}
 
-          {nodes.map((node, i) => {
-            const point = points[i];
-            if (!point) return null;
-            return <NodeLabel key={`label-${node.key}`} node={node} point={point} width={width} />;
-          })}
-
           {open && openPoint ? (
             <LessonPopover
               // Una instancia por lección: al pasar de una a otra se vuelve a abrir con su animación.
@@ -671,97 +687,6 @@ const PathSection = memo(function PathSection({
           ) : null}
         </>
       ) : null}
-    </View>
-  );
-});
-
-/**
- * Título de la lección al costado del nodo, con su estado («Completado» / «Sin completar» /
- * «Bloqueado»). Sólo se lee: la lección se abre únicamente tocando el círculo, así un toque
- * al pasar por el texto (al hacer scroll) no abre fichas sin querer.
- */
-const NodeLabel = memo(function NodeLabel({
-  node,
-  point,
-  width,
-}: {
-  node: PathNode;
-  point: PathPoint;
-  width: number;
-}) {
-  const styles = useStyles();
-  const box = mapLabelBox(
-    point,
-    width,
-    node.status === 'current' ? MAP_CURRENT_SIZE : MAP_NODE_SIZE,
-  );
-  // Del lado izquierdo el texto se alinea hacia su nodo.
-  const alignEnd = point.side === 'right';
-  const centerY = point.y;
-  const t = useStrings(pathStrings);
-  const locked = node.status === 'locked';
-  const Icon = LABEL_ICON[node.kind];
-  return (
-    <View
-      // El nodo ya es el elemento accesible; el texto no recibe toques.
-      pointerEvents="none"
-      accessible={false}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={[styles.label, box, { top: centerY - LABEL_HEIGHT / 2 }, alignEnd && styles.labelEnd]}
-    >
-      <View style={[styles.labelTitle, alignEnd && styles.labelTitleEnd]}>
-        <Icon color={locked ? colors.textMuted : colors.text} size={18} />
-        <Text
-          variant="bodyStrong"
-          // Bloqueadas en tono claro (no gris): se leen sobre el paisaje; el candado ya marca el estado.
-          color={locked ? 'text' : 'textStrong'}
-          numberOfLines={2}
-          align={alignEnd ? 'right' : undefined}
-          style={[styles.labelText, styles.readable]}
-        >
-          {node.number ? `${node.number}. ` : ''}
-          {node.title}
-        </Text>
-      </View>
-      {locked ? (
-        <View style={[styles.status, alignEnd && styles.statusEnd, styles.statusLocked]}>
-          <Lock color={colors.text} size={12} strokeWidth={2.5} />
-          <Text variant="caption" color="text" style={styles.statusText}>
-            {t.statusLocked}
-          </Text>
-        </View>
-      ) : node.status === 'current' ? (
-        <View style={[styles.status, alignEnd && styles.statusEnd, styles.statusPending]}>
-          <Text variant="caption" color="textStrong" style={styles.statusText}>
-            {t.statusPending}
-          </Text>
-          <View style={styles.statusStars}>
-            {[1, 2, 3].map((n) => (
-              <Star key={n} size={11} color={colors.textSubtle} fill="transparent" />
-            ))}
-          </View>
-        </View>
-      ) : (
-        <View style={[styles.status, alignEnd && styles.statusEnd, styles.statusDone]}>
-          <Check color={colors.success} size={13} strokeWidth={3} />
-          <Text variant="caption" color="success" style={styles.statusText}>
-            {t.statusDone}
-          </Text>
-          {node.stars ? (
-            <View style={styles.statusStars}>
-              {[1, 2, 3].map((n) => (
-                <Star
-                  key={n}
-                  size={11}
-                  color={n <= node.stars ? colors.gold : colors.textSubtle}
-                  fill={n <= node.stars ? colors.gold : 'transparent'}
-                />
-              ))}
-            </View>
-          ) : null}
-        </View>
-      )}
     </View>
   );
 });
@@ -875,7 +800,7 @@ const LessonNode = memo(function LessonNode({
   );
 });
 
-/** Recuadro bajo una lección: estrellas y empezar/repetir, o qué falta si está bloqueada. */
+/** Recuadro bajo una lección: título, estado, estrellas y empezar/repetir, o qué falta si está bloqueada. */
 function LessonPopover({
   node,
   x,
@@ -912,9 +837,9 @@ function LessonPopover({
         style={[styles.arrow, { left: x - ARROW / 2 - 1 }, !locked && { borderColor: accent.fill }]}
       />
       <Text variant="overline" color={locked ? 'textMuted' : perfect ? 'gold' : 'primarySoft'}>
-        {node.overline}
+        {node.overline} · {locked ? t.locked : current ? t.statusPending : t.statusDone}
       </Text>
-      <Text variant="heading">{locked ? t.locked : node.title}</Text>
+      <Text variant="heading">{node.title}</Text>
 
       {locked ? (
         <Text color="textMuted">{node.lockedMessage}</Text>
@@ -974,9 +899,6 @@ function PulseRing({ color }: { color: string }) {
 }
 
 const ARROW = 16;
-/** Alto de la zona tocable del título de cada lección. */
-const LABEL_HEIGHT = MAP_ROW_HEIGHT - spacing.md;
-
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     root: { gap: spacing.xxl },
@@ -993,7 +915,6 @@ const useStyles = themedStyles(() =>
     bannerText: { flex: 1, gap: 2 },
     bannerTitle: { fontSize: 17, lineHeight: 22 },
     bannerDescription: { fontSize: 12, lineHeight: 16 },
-    bannerBody: { opacity: 0.92 },
     bannerCount: { fontWeight: '700' },
     bannerProgress: {
       flexDirection: 'row',
@@ -1014,15 +935,15 @@ const useStyles = themedStyles(() =>
     },
     pillText: { fontSize: 11, lineHeight: 15, fontWeight: '700' },
 
-    // Los globitos se dibujan a 86×74 y se muestran al 60 % dentro de un hueco de 52×44.
-    illustrationSlot: { width: 52, height: 44 },
+    // Los globitos se dibujan a 86×74 y se muestran al 46 % dentro de un hueco de 42×34.
+    illustrationSlot: { width: 42, height: 34 },
     illustration: {
       position: 'absolute',
-      left: (52 - 86) / 2,
-      top: (44 - 74) / 2,
+      left: (42 - 86) / 2,
+      top: (34 - 74) / 2,
       width: 86,
       height: 74,
-      transform: [{ scale: 0.6 }],
+      transform: [{ scale: 0.46 }],
     },
     bubble: {
       position: 'absolute',
@@ -1110,62 +1031,6 @@ const useStyles = themedStyles(() =>
       borderRadius: MAP_CURRENT_SIZE / 2,
       borderWidth: 4,
     },
-
-    label: {
-      position: 'absolute',
-      height: LABEL_HEIGHT,
-      justifyContent: 'center',
-      gap: spacing.xs,
-    },
-    // Pastilla gris translúcida detrás del título: ayuda a leerlo sin tapar el fondo del idioma.
-    labelTitle: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      alignSelf: 'flex-start',
-      gap: spacing.sm,
-      paddingHorizontal: spacing.sm,
-      paddingVertical: 3,
-      borderRadius: radii.md,
-      backgroundColor: `${colors.surfaceRaised}8C`,
-    },
-    labelTitleEnd: { justifyContent: 'flex-end', alignSelf: 'flex-end' },
-    labelText: { flexShrink: 1 },
-    labelEnd: { alignItems: 'flex-end' },
-    status: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      alignSelf: 'flex-start',
-      gap: 4,
-      marginLeft: 26 + spacing.sm,
-      marginRight: 0,
-      paddingHorizontal: spacing.sm,
-      paddingVertical: 2,
-      borderRadius: radii.pill,
-    },
-    statusEnd: { alignSelf: 'flex-end', marginLeft: 0, marginRight: spacing.sm },
-    statusDone: {
-      backgroundColor: colors.surfaceRaised,
-      borderWidth: 1,
-      borderColor: 'rgba(52, 211, 153, 0.45)',
-    },
-    statusLocked: {
-      backgroundColor: colors.surfaceRaised,
-      borderWidth: 1,
-      borderColor: colors.borderStrong,
-    },
-    statusPending: {
-      backgroundColor: colors.surfaceRaised,
-      borderWidth: 1,
-      borderColor: colors.brandBorder,
-    },
-    // Sombra suave del color del fondo: separa el texto de las montañas y nubes de atrás.
-    readable: {
-      textShadowColor: colors.backgroundDeep,
-      textShadowRadius: 6,
-      textShadowOffset: { width: 0, height: 1 },
-    },
-    statusText: { fontSize: 12, lineHeight: 16, fontWeight: '600' },
-    statusStars: { flexDirection: 'row', gap: 1, marginLeft: 2 },
 
     popover: {
       position: 'absolute',

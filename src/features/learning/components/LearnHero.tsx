@@ -37,7 +37,11 @@ export function LearnHero({
   // una línea; si igual no entra (fuente grande del sistema), se achica en vez de cortarse.
   const textWidth = width - spacing.xl * 2 - foxWidth;
   const titleSize = Math.round(Math.min(30, Math.max(24, textWidth / 6.9)));
-  const titleStyle = [styles.title, { fontSize: titleSize, lineHeight: titleSize + 6 }];
+  const titleStyle = [
+    styles.title,
+    styles.readable,
+    { fontSize: titleSize, lineHeight: titleSize + 6 },
+  ];
   const percent = total ? Math.round((completed / total) * 100) : 0;
   // Nombre de cada nivel MCER (sólo presentación).
   const name = t.levelNames[level];
@@ -63,8 +67,8 @@ export function LearnHero({
             {t.titleAccent}
           </Text>
           <Text
-            color="textMuted"
-            style={styles.subtitle}
+            color="text"
+            style={[styles.subtitle, styles.readable]}
             numberOfLines={1}
             adjustsFontSizeToFit
             minimumFontScale={0.8}
@@ -121,7 +125,7 @@ export function LearnHero({
               {level}
               {name ? ` · ${name}` : ''}
             </Text>
-            <Text variant="caption" color="textMuted" style={styles.tabular}>
+            <Text variant="caption" color="text" style={styles.tabular}>
               {percent}% ({completed}/{total})
             </Text>
           </View>
@@ -167,7 +171,14 @@ const useStyles = themedStyles(() =>
     subtitle: { marginTop: spacing.xs, fontSize: 15, lineHeight: 21 },
     flex: { flex: 1 },
     title: { fontWeight: '800', letterSpacing: -0.5, color: colors.textStrong },
-    accent: { color: colors.primaryBright },
+    // Violeta claro: el fuerte se perdía sobre las escenas violetas.
+    accent: { color: colors.primarySoft },
+    // Sombra del color del fondo: separa el texto de la escena de atrás.
+    readable: {
+      textShadowColor: colors.backgroundDeep,
+      textShadowRadius: 8,
+      textShadowOffset: { width: 0, height: 1 },
+    },
     // Se mete unos puntos detrás de la tarjeta de nivel: queda «parado» sobre ella sin tapar texto.
     fox: { marginRight: -spacing.sm, marginBottom: -FOX_TUCK, zIndex: 0 },
     sparks: { position: 'absolute', top: 0, right: 2 },
