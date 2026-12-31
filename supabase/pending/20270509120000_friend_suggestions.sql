@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Agregar amigos: sugerencias por amigos en común y búsqueda por cualquier parte del nombre.
 --
--- ESTADO: PREPARADA, NO APLICADA. Rollback: supabase/rollback/20270509120000_friend_suggestions.down.sql.
+-- ESTADO: APLICADA en producción el 2026-12-31 (historial 353). Rollback: supabase/rollback/20270509120000_friend_suggestions.down.sql.
 --
 --   * get_friend_suggestions(): amigos de mis amigos, con CUÁNTOS amigos tenemos en común. Nunca dice
 --     quiénes son: así no se revela la lista de amigos de nadie.

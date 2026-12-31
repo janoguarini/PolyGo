@@ -208,9 +208,28 @@ function ChallengeHub() {
 
       <View style={styles.sectionHead}>
         <Users color={colors.primarySoft} size={18} />
-        <Text variant="overline" color="textStrong" style={styles.overline}>
+        <Text
+          variant="overline"
+          color="textStrong"
+          style={[styles.overline, styles.sectionTitle]}
+          numberOfLines={1}
+        >
           {s.yourFriends}
         </Text>
+        {/* Sin amigos, el botón ya está en la tarjeta de abajo. */}
+        {list.length > 0 ? (
+          <Pressable
+            accessibilityRole="button"
+            hitSlop={8}
+            onPress={() => router.push('/add-friends')}
+            style={({ pressed }) => [styles.addFriends, pressed && styles.pressed]}
+          >
+            <UserPlus color={colors.primarySoft} size={16} />
+            <Text variant="caption" color="primarySoft" style={styles.addFriendsText}>
+              {s.addFriends}
+            </Text>
+          </Pressable>
+        ) : null}
       </View>
       {list.length === 0 ? (
         friends.isPending ? null : (
@@ -545,6 +564,19 @@ const useStyles = themedStyles(() =>
     },
     plusBadgeText: { color: '#1A1033', fontWeight: '900' },
     sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    sectionTitle: { flex: 1 },
+    addFriends: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.xs,
+      minHeight: 36,
+      paddingHorizontal: spacing.md,
+      borderRadius: radii.pill,
+      backgroundColor: colors.surfaceRaised,
+      borderWidth: 1,
+      borderColor: colors.brandBorder,
+    },
+    addFriendsText: { fontWeight: '800' },
     hint: { marginTop: -spacing.sm },
     list: { gap: spacing.sm },
     friend: {

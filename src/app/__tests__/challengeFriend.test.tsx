@@ -229,3 +229,11 @@ describe('Desafiar (centro de desafíos)', () => {
     });
   });
 });
+
+it('con amigos, «Agregar amigos» está al lado de «Tus amigos» y abre el buscador', async () => {
+  mockParams = {};
+  mockFriends = [friend({})];
+  await render(<ChallengeFriendScreen />);
+  await fireEvent.press(screen.getByText('Agregar amigos'));
+  expect(mockPush).toHaveBeenCalledWith('/add-friends');
+});
