@@ -36,8 +36,6 @@ describe('semana de cofres', () => {
   });
 
   it('sin bonus de esta semana, null', () => {
-    expect(
-      buildWeek('2026-11-21', [{ reason: 'weekly', ref: '2026-46', amount: 50 }]).weeklyBonus,
-    ).toBeNull();
+    expect(buildWeek('2026-11-21', [{ reason: 'weekly', ref: '2026-46', amount: 50 }]).weeklyBonus).toBeNull();
   });
 });

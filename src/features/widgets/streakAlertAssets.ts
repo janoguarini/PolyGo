@@ -37,10 +37,7 @@ async function copyAll(widgetsDirectory: string): Promise<StreakAlertFiles> {
   /* eslint-enable @typescript-eslint/no-require-imports */
   const out = {} as Record<StreakAlertFox, string>;
   for (const [name, mod] of Object.entries(MODULES) as [StreakAlertFox, number][]) {
-    const target = new File(
-      widgetsDirectory,
-      `streak-alert-v${STREAK_ALERT_ASSETS_VERSION}-${name}.png`,
-    );
+    const target = new File(widgetsDirectory, `streak-alert-v${STREAK_ALERT_ASSETS_VERSION}-${name}.png`);
     if (!target.exists) {
       const asset = await Asset.fromModule(mod).downloadAsync();
       if (!asset.localUri) throw new Error(`streak alert: sin archivo local para ${name}`);

@@ -80,14 +80,7 @@ describe('camino de lecciones', () => {
 
   it('suma estrellas y lecciones doradas', () => {
     const units = [
-      {
-        lessons: [
-          { bestAccuracy: 1 },
-          { bestAccuracy: 0.92 },
-          { bestAccuracy: 0.5 },
-          { bestAccuracy: null },
-        ],
-      },
+      { lessons: [{ bestAccuracy: 1 }, { bestAccuracy: 0.92 }, { bestAccuracy: 0.5 }, { bestAccuracy: null }] },
     ];
     expect(starTotals(units)).toEqual({ earned: 7, max: 12, golden: 2 });
   });

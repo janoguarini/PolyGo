@@ -1,6 +1,10 @@
 import type { Exercise } from '@shared/exercises';
 
-import { startLessonPresentation, submitLearningSession, type LessonPresentation } from '../api';
+import {
+  startLessonPresentation,
+  submitLearningSession,
+  type LessonPresentation,
+} from '../api';
 import { createPlayer, playerReducer } from '../player';
 import { matchPresentations, toGradedAttempts } from '../presentation';
 
@@ -90,10 +94,7 @@ describe('submitLearningSession', () => {
   });
 
   it.each([
-    [
-      'red o tiempo agotado',
-      { data: null, error: { name: 'FunctionsFetchError', message: 'timeout' } },
-    ],
+    ['red o tiempo agotado', { data: null, error: { name: 'FunctionsFetchError', message: 'timeout' } }],
     ['función caída', httpError('server_error')],
     ['rechazo del corrector', httpError('invalid_sequence')],
     ['no_energy', httpError('no_energy')],

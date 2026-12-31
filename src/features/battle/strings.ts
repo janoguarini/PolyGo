@@ -124,8 +124,7 @@ export const battleErrorStrings = defineStrings<Record<ErrorKey, string>>({
     challenge_declined: 'Seu amigo não pode jogar agora. Tente mais tarde.',
     not_friends: 'Você só pode convidar jogadores da sua lista de amigos.',
     plus_required: 'Criar salas faz parte do PolyGo Plus. Entrar em uma é grátis.',
-    party_not_found:
-      'Não encontramos essa sala. Confira o código ou peça para o anfitrião abri-la.',
+    party_not_found: 'Não encontramos essa sala. Confira o código ou peça para o anfitrião abri-la.',
     party_full: 'A sala está cheia.',
     party_too_small: 'São necessários pelo menos 2 jogadores para começar.',
     not_party_host: 'Só o anfitrião pode começar a partida.',
@@ -155,8 +154,7 @@ export const battleErrorStrings = defineStrings<Record<ErrorKey, string>>({
     challenge_declined: 'Il tuo amico non può giocare ora. Riprova più tardi.',
     not_friends: 'Puoi invitare solo giocatori della tua lista di amici.',
     plus_required: 'Creare stanze fa parte di PolyGo Plus. Entrare in una è gratis.',
-    party_not_found:
-      'Non abbiamo trovato quella stanza. Controlla il codice o chiedi all’host di aprirla.',
+    party_not_found: 'Non abbiamo trovato quella stanza. Controlla il codice o chiedi all’host di aprirla.',
     party_full: 'La stanza è piena.',
     party_too_small: 'Servono almeno 2 giocatori per iniziare.',
     not_party_host: 'Solo l’host può avviare la partita.',

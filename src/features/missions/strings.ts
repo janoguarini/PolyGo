@@ -110,9 +110,7 @@ export const missionStrings = defineStrings({
   fr: {
     title: (id: MissionId, target: number) => missionTitleFr(id, target),
     goal: (metric: MissionMetric, n: number) =>
-      metric === 'review'
-        ? `Fais ${n} ${s(n, 'révision', 'révisions')}`
-        : missionTitleFr(metric, n),
+      metric === 'review' ? `Fais ${n} ${s(n, 'révision', 'révisions')}` : missionTitleFr(metric, n),
     slot: { learn: 'Apprendre', compete: 'Rivaliser', combo: 'Mission combinée' },
   },
 });
@@ -137,8 +135,7 @@ export const dailyRewardStrings = defineStrings({
     // Economía v2: el 5.º cofre de la semana da un protector de racha.
     introFreeze: (total: number, days: number) =>
       `Completa las ${total} misiones y abre el cofre del día.\nÁbrelo ${days} días de la semana y gana un protector de racha.`,
-    weeklyFreezeProgress: (opened: number, days: number) =>
-      `Protector semanal: ${opened}/${days} cofres`,
+    weeklyFreezeProgress: (opened: number, days: number) => `Protector semanal: ${opened}/${days} cofres`,
     weeklyFreezeClaimed: 'Protector semanal cobrado',
     includesFreeze: 'Incluye un protector de racha',
     opened: '¡Cofre abierto!',
@@ -163,8 +160,7 @@ export const dailyRewardStrings = defineStrings({
     includesWeekly: (bonus: number) => `Includes the weekly bonus (+${bonus})`,
     introFreeze: (total: number, days: number) =>
       `Complete all ${total} missions and open today’s chest.\nOpen it ${days} days this week to earn a streak freeze.`,
-    weeklyFreezeProgress: (opened: number, days: number) =>
-      `Weekly freeze: ${opened}/${days} chests`,
+    weeklyFreezeProgress: (opened: number, days: number) => `Weekly freeze: ${opened}/${days} chests`,
     weeklyFreezeClaimed: 'Weekly freeze claimed',
     includesFreeze: 'Includes a streak freeze',
     opened: 'Chest opened!',
@@ -189,8 +185,7 @@ export const dailyRewardStrings = defineStrings({
     includesWeekly: (bonus: number) => `Inclui o bônus semanal (+${bonus})`,
     introFreeze: (total: number, days: number) =>
       `Complete as ${total} missões e abra o baú do dia.\nAbra ${days} dias na semana e ganhe um protetor de sequência.`,
-    weeklyFreezeProgress: (opened: number, days: number) =>
-      `Protetor semanal: ${opened}/${days} baús`,
+    weeklyFreezeProgress: (opened: number, days: number) => `Protetor semanal: ${opened}/${days} baús`,
     weeklyFreezeClaimed: 'Protetor semanal resgatado',
     includesFreeze: 'Inclui um protetor de sequência',
     opened: 'Baú aberto!',

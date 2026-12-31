@@ -15,10 +15,7 @@ export interface LanguageStanding {
  * De mayor a menor ELO; los sin posicionar al final. Estable: a igual ELO queda el orden que traía
  * (el idioma que estudia ahora primero).
  */
-export function sortByStanding<T>(
-  items: readonly T[],
-  standing: (item: T) => LanguageStanding,
-): T[] {
+export function sortByStanding<T>(items: readonly T[], standing: (item: T) => LanguageStanding): T[] {
   const score = (s: LanguageStanding) => (s.placed && s.rating !== null ? s.rating : -1);
   return items
     .map((item, index) => ({ item, index, score: score(standing(item)) }))

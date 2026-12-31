@@ -104,9 +104,7 @@ function BucketRow({
           <ProgressBar
             value={progress.cap ? progress.earned / progress.cap : 0}
             height={8}
-            colors={
-              full ? [colors.success, colors.successStrong] : [colors.gold, colors.goldStrong]
-            }
+            colors={full ? [colors.success, colors.successStrong] : [colors.gold, colors.goldStrong]}
           />
         </View>
         <Text variant="caption" color={full ? 'success' : 'text'} style={styles.tabular}>

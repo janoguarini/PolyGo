@@ -33,9 +33,8 @@ function loadWidget(): Widget<StreakAlertProps> | null {
   if (!streakAlertSupported) return (widget = null);
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    widget = (
-      require('@/widgets/PolygoStreakAlert') as { default: Widget<StreakAlertProps> | null }
-    ).default;
+    widget = (require('@/widgets/PolygoStreakAlert') as { default: Widget<StreakAlertProps> | null })
+      .default;
   } catch {
     widget = null;
   }
@@ -47,8 +46,8 @@ export function loadStreakAlertActivity(): LiveActivityFactory<StreakAlertActivi
   if (activity !== undefined) return activity;
   if (!streakAlertSupported) return (activity = null);
   try {
-    activity = // eslint-disable-next-line @typescript-eslint/no-require-imports
-    (
+    activity = (
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       require('@/widgets/StreakAlertActivity') as {
         default: LiveActivityFactory<StreakAlertActivityProps> | null;
       }
@@ -125,17 +124,13 @@ export function watchPushToStartToken(timeZone: string): void {
   if (!streakAlertSupported || tokenSubscription) return;
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { addPushToStartTokenListener } =
-      require('expo-widgets') as typeof import('expo-widgets');
+    const { addPushToStartTokenListener } = require('expo-widgets') as typeof import('expo-widgets');
     tokenSubscription = addPushToStartTokenListener((event) => {
       const token = event.activityPushToStartToken;
       if (!token || token === lastToken) return;
       lastToken = token;
       void requireSupabase()
-        .rpc(
-          'register_live_activity_token' as never,
-          { p_token: token, p_time_zone: timeZone } as never,
-        )
+        .rpc('register_live_activity_token' as never, { p_token: token, p_time_zone: timeZone } as never)
         .then(({ error }) => {
           if (error) lastToken = null; // se reintenta con el próximo evento
         });

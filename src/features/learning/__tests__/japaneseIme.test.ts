@@ -30,12 +30,7 @@ const pick = (value: string, text: string) => {
 
 /** Lo que alguien escribe con el teclado normal: sin macrones. */
 const ascii = (romaji: string, long = 'ou') =>
-  romaji
-    .replace(/ā/g, 'aa')
-    .replace(/ī/g, 'ii')
-    .replace(/ū/g, 'uu')
-    .replace(/ē/g, 'ee')
-    .replace(/ō/g, long);
+  romaji.replace(/ā/g, 'aa').replace(/ī/g, 'ii').replace(/ū/g, 'uu').replace(/ē/g, 'ee').replace(/ō/g, long);
 
 describe('romaji → kana (como un teclado japonés)', () => {
   it.each([
@@ -106,9 +101,9 @@ describe('cubre todo el curso de japonés', () => {
   // Como en la app (SessionLanguageProvider): el banco de palabras más las lecturas generadas.
   const dict: JaDictionary = new Map([
     ...JA_EXTRA_READINGS,
-    ...[...JA_PATH, ...JA_B1_PATH]
-      .flatMap((p) => p.unit.words)
-      .flatMap((w) => (w.romanization ? [[w.text, w.romanization] as const] : [])),
+    ...[...JA_PATH, ...JA_B1_PATH].flatMap((p) => p.unit.words).flatMap((w) =>
+      w.romanization ? [[w.text, w.romanization] as const] : [],
+    ),
   ]);
 
   it('las lecturas generadas están al día (npm run content:ja-ime)', () => {
@@ -133,8 +128,7 @@ describe('cubre todo el curso de japonés', () => {
 
   const tokens = [
     ...new Set(
-      [...JA_PATH, ...JA_B1_PATH]
-        .flatMap((p) => p.lessons.flatMap((l) => l.exercises))
+      [...JA_PATH, ...JA_B1_PATH].flatMap((p) => p.lessons.flatMap((l) => l.exercises))
         .filter((e) => e.type === 'translate_write' || e.type === 'short_answer')
         .flatMap((e) => (isJapaneseText(e.answer) ? jaTokens(e.answer) : [])),
     ),

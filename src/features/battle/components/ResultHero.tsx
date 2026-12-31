@@ -90,7 +90,10 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
           <Crown color={colors.primaryBright} size={34} strokeWidth={2.2} />
         </Animated.View>
       ) : null}
-      <Animated.View entering={enter()} style={[styles.titles, !win && styles.lossTitles]}>
+      <Animated.View
+        entering={enter()}
+        style={[styles.titles, !win && styles.lossTitles]}
+      >
         <Text variant="display" align="center" color="textStrong" style={styles.title}>
           {win ? t.victory : t.defeat}
         </Text>

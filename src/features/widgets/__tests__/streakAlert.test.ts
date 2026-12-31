@@ -57,12 +57,7 @@ describe('rotación', () => {
 
 describe('línea de tiempo del widget de bloqueo', () => {
   it('día pendiente con racha: discreto ahora y alerta a las 22 h, con el cronómetro hasta medianoche', () => {
-    const t = buildStreakAlertTimeline({
-      summary: summary(false, 12),
-      now: at(2027, 1, 20, 15),
-      texts,
-      days: 1,
-    });
+    const t = buildStreakAlertTimeline({ summary: summary(false, 12), now: at(2027, 1, 20, 15), texts, days: 1 });
     expect(t.map((e) => [e.date.getTime(), e.props.mode])).toEqual([
       [at(2027, 1, 20, 15).getTime(), 'calm'],
       [at(2027, 1, 20, 22).getTime(), 'alert'],
@@ -76,44 +71,24 @@ describe('línea de tiempo del widget de bloqueo', () => {
   });
 
   it('ya dentro de las 2 h: alerta desde ahora', () => {
-    const t = buildStreakAlertTimeline({
-      summary: summary(false, 3),
-      now: at(2027, 1, 20, 22, 45),
-      texts,
-      days: 1,
-    });
+    const t = buildStreakAlertTimeline({ summary: summary(false, 3), now: at(2027, 1, 20, 22, 45), texts, days: 1 });
     expect(t.map((e) => e.props.mode)).toEqual(['alert']);
   });
 
   it('lección hecha: discreto, sin alerta ese día', () => {
-    const t = buildStreakAlertTimeline({
-      summary: summary(true, 12),
-      now: at(2027, 1, 20, 22, 30),
-      texts,
-      days: 1,
-    });
+    const t = buildStreakAlertTimeline({ summary: summary(true, 12), now: at(2027, 1, 20, 22, 30), texts, days: 1 });
     expect(t.map((e) => e.props.mode)).toEqual(['calm']);
     expect(t[0]!.props.calm).toBe('hecho');
   });
 
   it('sin racha no hay nada que salvar: nunca alerta', () => {
-    const t = buildStreakAlertTimeline({
-      summary: summary(false, 0),
-      now: at(2027, 1, 20, 23),
-      texts,
-      days: 2,
-    });
+    const t = buildStreakAlertTimeline({ summary: summary(false, 0), now: at(2027, 1, 20, 23), texts, days: 2 });
     expect(t.every((e) => e.props.mode === 'calm')).toBe(true);
     expect(t[0]!.props.calm).toBe('empieza');
   });
 
   it('programa los días siguientes sin abrir la app: medianoche discreta y alerta a las 22 h', () => {
-    const t = buildStreakAlertTimeline({
-      summary: summary(true, 12),
-      now: at(2027, 1, 20, 18),
-      texts,
-      days: 2,
-    });
+    const t = buildStreakAlertTimeline({ summary: summary(true, 12), now: at(2027, 1, 20, 18), texts, days: 2 });
     expect(t.map((e) => [e.date.getTime(), e.props.mode, e.props.days])).toEqual([
       [at(2027, 1, 20, 18).getTime(), 'calm', 12],
       // Mañana sin actividad nueva: la racha sigue (hoy se hizo) y queda pendiente.
@@ -127,9 +102,7 @@ describe('Live Activity', () => {
   const image = (fox: string) => `file://${fox}.png`;
 
   it('se muestra sólo en las últimas 2 h, con racha y el día pendiente', () => {
-    expect(liveActivityPlan(summary(false, 5), at(2027, 1, 20, 21, 59), texts, image).action).toBe(
-      'end',
-    );
+    expect(liveActivityPlan(summary(false, 5), at(2027, 1, 20, 21, 59), texts, image).action).toBe('end');
     const plan = liveActivityPlan(summary(false, 5), at(2027, 1, 20, 22, 30), texts, image);
     expect(plan.action).toBe('show');
     if (plan.action === 'show') {
@@ -140,12 +113,8 @@ describe('Live Activity', () => {
   });
 
   it('se cierra al completar la lección o sin racha', () => {
-    expect(liveActivityPlan(summary(true, 5), at(2027, 1, 20, 23), texts, image).action).toBe(
-      'end',
-    );
-    expect(liveActivityPlan(summary(false, 0), at(2027, 1, 20, 23), texts, image).action).toBe(
-      'end',
-    );
+    expect(liveActivityPlan(summary(true, 5), at(2027, 1, 20, 23), texts, image).action).toBe('end');
+    expect(liveActivityPlan(summary(false, 0), at(2027, 1, 20, 23), texts, image).action).toBe('end');
   });
 });
 
@@ -154,9 +123,7 @@ describe('sincronización', () => {
     const base = { summary: summary(false, 5), texts };
     const a = streakAlertSyncKey({ ...base, now: at(2027, 1, 20, 10) }, 'es');
     expect(streakAlertSyncKey({ ...base, now: at(2027, 1, 20, 23) }, 'es')).toBe(a);
-    expect(
-      streakAlertSyncKey({ ...base, summary: summary(true, 5), now: at(2027, 1, 20, 10) }, 'es'),
-    ).not.toBe(a);
+    expect(streakAlertSyncKey({ ...base, summary: summary(true, 5), now: at(2027, 1, 20, 10) }, 'es')).not.toBe(a);
     expect(streakAlertSyncKey({ ...base, now: at(2027, 1, 21, 10) }, 'es')).not.toBe(a);
   });
 });
