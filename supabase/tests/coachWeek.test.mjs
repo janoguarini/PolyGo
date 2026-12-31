@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 
 import { as } from './harness.mjs';
-import { coachWorld, readMigration, readRollback, redoFrom, undoTo } from './coachHelpers.mjs';
+import { coachWorld, redoFrom, undoTo } from './coachHelpers.mjs';
 import { weekReview } from '../../shared/coachPlanService.ts';
 
 const CHEST = '20270427120000_coach_chest.sql';
@@ -51,6 +51,11 @@ async function week(user, right = () => true) {
   }
   return plan.id;
 }
+/** Lo que ya leían las versiones de antes (los premios, en coachRewards.test.mjs). */
+const chestOf = async (user) => {
+  const { polys, frame, pending } = (await home(user)).chest;
+  return { polys, frame, pending };
+};
 async function plus() {
   const user = await learner();
   await many(user);
@@ -117,11 +122,11 @@ test('de noche en Argentina: el día siguiente se abre a su medianoche, no a la 
 
 test('el cofre: 50 Polys por semana y el marco la primera vez', async () => {
   const user = await plus();
-  const { plan, chest } = await home(user);
-  assert.deepEqual(chest, { polys: 50, frame: true, pending: null });
+  const { plan } = await home(user);
+  assert.deepEqual(await chestOf(user), { polys: 50, frame: true, pending: null });
   await assert.rejects(open(user, plan.id), /week_not_finished/);
   const id = await week(user);
-  assert.deepEqual((await home(user)).chest, {
+  assert.deepEqual(await chestOf(user), {
     polys: 50,
     frame: true,
     pending: { plan: id, week: 1 },
@@ -135,7 +140,7 @@ test('el cofre: 50 Polys por semana y el marco la primera vez', async () => {
   assert.equal(await polys(user), 50);
   assert.equal((await wallet(user)) - before, 50);
   assert.equal(await owns(user), 1);
-  assert.deepEqual((await home(user)).chest, { polys: 50, frame: false, pending: null });
+  assert.deepEqual(await chestOf(user), { polys: 50, frame: false, pending: null });
 
   // Se lo puede poner.
   await as(db, 'authenticated', user, () => h.call('equip_cosmetic', ['frame', FRAME]));
@@ -226,7 +231,7 @@ test('deshacer: sin cofres abiertos no queda nada; con uno, se conserva y no se 
     await db.query('delete from public.coach_week_rewards');
     await db.query(`delete from public.user_cosmetics where source = 'coach'`);
     await db.query(`delete from public.poly_transactions where reason = 'coach_week'`);
-    await db.exec(readRollback(CHEST));
+    await undoTo(db, CHEST);
     const back = await shape();
     assert.ok(
       back.every((r) => !/coach/.test(`${r.k}${r.v}`)),
@@ -240,10 +245,10 @@ test('deshacer: sin cofres abiertos no queda nada; con uno, se conserva y no se 
   const id = await week(user);
   await open(user, id);
   const before = await shape();
-  await db.exec(readRollback(CHEST));
+  await undoTo(db, CHEST);
   assert.equal(await polys(user), 50);
   assert.equal(await owns(user), 1);
-  await db.exec(readMigration(CHEST));
+  await redoFrom(db, CHEST);
   assert.deepEqual(await shape(), before);
   assert.equal((await open(user, id)).duplicate, true);
   assert.equal(await polys(user), 50);

@@ -139,14 +139,13 @@ export const SHARED_MIRROR_PENDING = [
 ];
 
 /**
- * El marco del cofre del Coach: del archivo, sólo la parte del catálogo (lo demás necesita el plan y los
- * bancos de Ranked, que coachHelpers.mjs arma completo).
+ * Los exclusivos del cofre del Coach: de cada archivo, sólo la parte del catálogo (lo demás necesita el plan
+ * y los bancos de Ranked, que coachHelpers.mjs arma completo).
  */
-const chestCatalog = () =>
-  readFileSync(
-    join(MIGRATIONS_DIR, '..', 'pending', '20270427120000_coach_chest.sql'),
-    'utf8',
-  ).split('-- ---------- la entrega ----------')[0];
+const CHEST_CATALOGS = {
+  '20270427120000_coach_chest.sql': '-- ---------- la entrega ----------',
+  '20270504120000_coach_rewards.sql': '-- ---------- los premios ----------',
+};
 
 export async function applySharedMirrorPending(db) {
   for (const file of SHARED_MIRROR_PENDING) {
@@ -154,7 +153,10 @@ export async function applySharedMirrorPending(db) {
     if (EXTRA_PENDING.includes(file)) continue;
     await db.exec(readFileSync(join(MIGRATIONS_DIR, '..', 'pending', file), 'utf8'));
   }
-  if (!EXTRA_PENDING.includes('20270427120000_coach_chest.sql')) await db.exec(chestCatalog());
+  for (const [file, end] of Object.entries(CHEST_CATALOGS)) {
+    if (EXTRA_PENDING.includes(file)) continue;
+    await db.exec(readFileSync(join(MIGRATIONS_DIR, '..', 'pending', file), 'utf8').split(end)[0]);
+  }
 }
 
 /**

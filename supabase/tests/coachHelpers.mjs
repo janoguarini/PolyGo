@@ -27,6 +27,7 @@ export const COACH_FILES = [
   '20270426120000_coach_one_day.sql',
   '20270427120000_coach_chest.sql',
   '20270428120000_coach_extra.sql',
+  '20270504120000_coach_rewards.sql',
 ];
 /** Vuelve atrás hasta `file` inclusive, de la más nueva a la más vieja. */
 export async function undoTo(db, file) {
