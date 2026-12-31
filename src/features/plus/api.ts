@@ -1,10 +1,23 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 
+import type { QueryClient } from '@tanstack/react-query';
+
 import { projectEnergy, type EnergySnapshot, type EnergyView } from '@shared/energy';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { requireSupabase } from '@/lib/supabase';
+
+import {
+  energyTick,
+  fullAtWith,
+  missingCharges,
+  putUnconfirmed,
+  setUnconfirmed,
+  useUnconfirmed,
+  withUnconfirmed,
+  type EnergyNow,
+} from './unconfirmed';
 
 /**
  * Dentro de ['learning']: guardar una lección invalida todo ese prefijo, así que la energía se
@@ -21,16 +34,19 @@ export interface EnergyReading {
    * del servidor: adelantar el reloj del teléfono no cambia nada (y el servidor decide igual).
    */
   offsetMs: number;
+  /** Cuándo se pidió (energyTick): lo confirmado después todavía no está en esta lectura. */
+  askedAt: number;
 }
 
 export async function fetchEnergy(): Promise<EnergyReading> {
   const sentAt = Date.now();
+  const askedAt = energyTick();
   const { data, error } = await requireSupabase().rpc('get_energy');
   if (error) throw error;
   const snapshot = data as unknown as EnergySnapshot;
   const receivedAt = Date.now();
   const offsetMs = new Date(snapshot.server_now).getTime() - (sentAt + receivedAt) / 2;
-  return { snapshot, offsetMs };
+  return { snapshot, offsetMs, askedAt };
 }
 
 /**
@@ -42,6 +58,27 @@ export async function consumePracticeEnergy(sessionId: string): Promise<void> {
     p_session_id: sessionId,
   });
   if (error) throw error;
+}
+
+/**
+ * consumePracticeEnergy descontando la energía en el momento, no cuando vuelve la lectura. Si no se pudo
+ * cobrar, deja de descontarse (la práctica no queda pendiente).
+ */
+export async function chargePracticeEnergy(
+  qc: QueryClient,
+  userId: string,
+  sessionId: string,
+): Promise<void> {
+  putUnconfirmed({ id: sessionId, userId, lessonId: null, startedAt: null, state: 'sending' });
+  try {
+    await consumePracticeEnergy(sessionId);
+    setUnconfirmed(sessionId, 'saved');
+  } catch (error) {
+    setUnconfirmed(sessionId, 'rejected');
+    throw error;
+  } finally {
+    void qc.invalidateQueries({ queryKey: energyKeys.state(userId) });
+  }
 }
 
 /** Re-render periódico para que la cuenta regresiva avance. */
@@ -56,8 +93,10 @@ function useNow(intervalMs: number | null): number {
 }
 
 export interface EnergyState {
-  /** null mientras carga o si nunca se pudo leer. */
-  view: EnergyView | null;
+  /** Lo que queda ya: la lectura del servidor menos lo sin confirmar. null si nunca se pudo leer. */
+  view: EnergyNow | null;
+  /** La lectura del servidor sin descontar nada, y cuándo se pidió: decide cuándo reenviar una lección. */
+  server: { view: EnergyView; askedAt: number } | null;
   isPending: boolean;
   /** Sin red y sin ningún dato: la consulta espera a que vuelva la conexión. */
   isPaused: boolean;
@@ -72,7 +111,7 @@ export interface EnergyState {
   refetch: () => void;
 }
 
-/** Energía y estado de Plus del usuario, según el servidor. */
+/** Energía y estado de Plus del usuario: lo que dice el servidor menos lo terminado sin confirmar. */
 export function useEnergy(): EnergyState {
   const { session } = useAuth();
   const userId = session?.user.id;
@@ -86,14 +125,18 @@ export function useEnergy(): EnergyState {
   const reading = query.data;
   const ticking = reading && !reading.snapshot.plus && reading.snapshot.next_unit_at;
   const now = useNow(ticking ? 15_000 : null);
+  const charges = useUnconfirmed((all) => missingCharges(all, userId, reading?.askedAt ?? 0));
+  const server = reading ? projectEnergy(reading.snapshot, now + reading.offsetMs) : null;
+  const view = reading && server ? withUnconfirmed(server, reading.snapshot, charges) : null;
   return {
-    view: reading ? projectEnergy(reading.snapshot, now + reading.offsetMs) : null,
+    view,
+    server: reading && server ? { view: server, askedAt: reading.askedAt } : null,
     isPending: query.isPending,
     isPaused: query.isPending && query.isPaused,
     isError: query.isError && !reading,
     isStale: Boolean(reading) && query.isError,
     plusExpiresAt: reading?.snapshot.plus_expires_at ?? null,
-    fullAt: reading?.snapshot.full_at ?? null,
+    fullAt: reading ? fullAtWith(reading.snapshot, view?.reserved ?? 0) : null,
     refetch: () => void query.refetch(),
   };
 }

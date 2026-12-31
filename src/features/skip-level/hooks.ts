@@ -7,7 +7,7 @@ import type { CourseEnrollment } from '@/features/courses/level';
 import type { UnitWithStatus } from '@/features/learning/curriculum';
 import type { MyProfile } from '@/features/profile/api';
 import { profileKeys } from '@/features/profile/hooks';
-import { consumePracticeEnergy } from '@/features/plus/api';
+import { chargePracticeEnergy } from '@/features/plus/api';
 
 import { fetchSkipExercises } from './api';
 import { pickSkipQuestions, skipSources } from './questions';
@@ -35,9 +35,9 @@ export function useSkipQuestions(
  */
 export function usePaySkipAttempt() {
   const qc = useQueryClient();
+  const userId = useAuth().session?.user.id ?? 'anonymous';
   return useMutation({
-    mutationFn: (attemptId: string) => consumePracticeEnergy(attemptId),
-    onSettled: () => void qc.invalidateQueries({ queryKey: ['learning', 'energy'] }),
+    mutationFn: (attemptId: string) => chargePracticeEnergy(qc, userId, attemptId),
   });
 }
 

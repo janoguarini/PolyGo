@@ -4,12 +4,12 @@ import { Swords, Zap } from 'lucide-react-native';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { ENERGY, type EnergyView } from '@shared/energy';
+import { ENERGY } from '@shared/energy';
 
 import { Button, LoadingState, Screen, Text, colors, spacing, useTheme } from '@/design-system';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { EXPERIMENTS, useExperiment, useForced } from '@/features/experiments';
-import { useStrings } from '@/i18n';
+import { useLocale, useStrings } from '@/i18n';
 import { plusStrings } from '@/i18n/screens/plus';
 import { plusTrialStrings } from '@/i18n/screens/plusTrial';
 import { track } from '@/lib/analytics';
@@ -17,8 +17,10 @@ import { track } from '@/lib/analytics';
 import { plusHref } from '../plusLink';
 import { plusOfferQuery, storeSupported } from '../purchases';
 import { energyStrings, energyWait } from '../strings';
+import { useUnconfirmed, type EnergyNow } from '../unconfirmed';
 import { AdEnergyButton } from './AdEnergyButton';
 import { EnergyPanel } from './Energy';
+import { saveDeadline } from '../saveDeadline';
 import { GoldButton } from './GoldButton';
 
 /** Lo que se espera el precio de la tienda; después, la pantalla de siempre. */
@@ -36,7 +38,7 @@ export function NoEnergyState({
   view,
   source,
 }: {
-  view: EnergyView;
+  view: EnergyNow;
   source: 'lesson' | 'practice' | 'skip_level';
 }) {
   useTheme();
@@ -44,6 +46,11 @@ export function NoEnergyState({
   const tp = useStrings(plusStrings);
   const tt = useStrings(plusTrialStrings);
   const userId = useAuth().session?.user.id ?? 'anonymous';
+  const locale = useLocale();
+  // Una lección terminada que quedó sin guardar por esto: la próxima energía es para ella.
+  const unsaved = useUnconfirmed((all) =>
+    all.find((e) => e.userId === userId && e.state === 'no_energy'),
+  );
   const offer = useQuery(plusOfferQuery(userId));
   const price =
     offer.data?.status === 'available' ? (offer.data.offer.monthly?.priceString ?? null) : null;
@@ -74,6 +81,7 @@ export function NoEnergyState({
   if (!settled) return <LoadingState />;
 
   const wait = view.msToNext === null ? null : energyWait(view.msToNext);
+  const recharge = wait ? t.outWait(wait) : t.outRecharging;
   const hero = (
     <View style={styles.hero}>
       <Zap color={colors.textSubtle} size={52} />
@@ -81,7 +89,9 @@ export function NoEnergyState({
         {t.outTitle}
       </Text>
       <Text color="textMuted" align="center">
-        {wait ? t.outWait(wait) : t.outRecharging} {t.outMeanwhile}
+        {unsaved?.startedAt
+          ? t.outUnsaved(saveDeadline(unsaved.startedAt, locale))
+          : `${recharge} ${t.outMeanwhile}`}
       </Text>
     </View>
   );

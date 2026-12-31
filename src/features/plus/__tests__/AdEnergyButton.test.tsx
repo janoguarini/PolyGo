@@ -62,6 +62,25 @@ beforeEach(() => {
   Object.assign(mockAd, { lastError: null, failedInARow: 0 });
 });
 
+it('con una lección sin guardar: ve llegar la energía del video, y al usarse en ella ofrece otro', async () => {
+  mockShow.mockResolvedValue({ outcome: 'watched' });
+  // El canje no contesta: la energía llega por el aviso de Google.
+  mockClaim.mockResolvedValue('pending');
+  const client = new QueryClient();
+  const at = (energy: number, reserved: number) => (
+    <QueryClientProvider client={client}>
+      <AdEnergyButton view={{ ...view, energy, reserved }} />
+    </QueryClientProvider>
+  );
+  const button = await render(at(0, 0));
+  await act(async () => void fireEvent.press(screen.getByRole('button')));
+  await waitFor(() => expect(screen.getByText('Sumando tu energía…')).toBeTruthy());
+  await button.rerender(at(0, 1));
+  expect(screen.getByText('¡+1 de energía!')).toBeTruthy();
+  await button.rerender(at(0, 0));
+  expect(screen.getByText('Ver video · +1 de energía')).toBeTruthy();
+});
+
 describe('sin video', () => {
   const press = () =>
     act(async () => {

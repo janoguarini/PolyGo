@@ -30,6 +30,7 @@ import {
   type RemoteGrader,
 } from '@/features/learning/components/SessionPlayer';
 import { withPacedAd } from '@/features/ads';
+import { useAuth } from '@/features/auth/AuthProvider';
 import { AdActivityRecorder } from '@/features/ads/AdActivity';
 import { SessionResults } from '@/features/learning/components/SessionResults';
 import {
@@ -77,7 +78,7 @@ import { buildReviewExercises } from '@/features/learning/review';
 import { pickSpeakingExercises } from '@/features/learning/speaking';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { useCelebrationGate } from '@/features/learning/useCelebrationGate';
-import { consumePracticeEnergy, useEnergy } from '@/features/plus/api';
+import { chargePracticeEnergy, useEnergy } from '@/features/plus/api';
 import { NoEnergyState } from '@/features/plus/components/NoEnergyState';
 import { plusHref } from '@/features/plus/plusLink';
 import { useXp, type XpState } from '@/features/xp/api';
@@ -564,9 +565,7 @@ function ServerReviewScreen({ mode, focus }: { mode: ReviewMode; focus?: ReviewF
         onPrimary={exitResults}
         onExit={exitResults}
         levelUp={
-          levelUp.expected
-            ? { onNext: levelUp.guard('exit'), waiting: levelUp.waiting }
-            : undefined
+          levelUp.expected ? { onNext: levelUp.guard('exit'), waiting: levelUp.waiting } : undefined
         }
       />
     </>
@@ -654,6 +653,7 @@ function LegacyReviewScreen({ mode, unit }: { mode: 'practice' | 'mistakes'; uni
   const charges = mode === 'practice';
   const energy = useEnergy();
   const qc = useQueryClient();
+  const userId = useAuth().session?.user.id;
   const [canPlay, setCanPlay] = useState<boolean | null>(charges ? null : true);
   if (canPlay !== true && (energy.view || energy.isError)) {
     const next = energy.view ? energy.view.canStartLesson : true;
@@ -669,14 +669,10 @@ function LegacyReviewScreen({ mode, unit }: { mode: 'practice' | 'mistakes'; uni
       void recordPractice();
       track('review_completed', { mode, accuracy: sessionStats(state).accuracy });
       setFinished({ state, endedAt: new Date() });
-      if (charges) {
-        // Sin red o sin energía (otro dispositivo la gastó) no se bloquea el resultado.
-        void consumePracticeEnergy(sessionId)
-          .catch(() => {})
-          .finally(() => void qc.invalidateQueries({ queryKey: ['learning', 'energy'] }));
-      }
+      // Sin red o sin energía (otro dispositivo la gastó) no se bloquea el resultado.
+      if (charges && userId) void chargePracticeEnergy(qc, userId, sessionId).catch(() => {});
     },
-    [mode, charges, sessionId, qc],
+    [mode, charges, sessionId, qc, userId],
   );
 
   if (

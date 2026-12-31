@@ -9,6 +9,7 @@ const mockMutate = jest.fn();
 const mockGoToLearn = jest.fn();
 const mockPay = jest.fn();
 let mockCanStart = true;
+let mockPaying = false;
 let mockSkip = { isPending: false, isError: false };
 let mockUnits: { id: string; level: string }[] = [];
 
@@ -55,7 +56,7 @@ jest.mock('@/features/plus/components/NoEnergyState', () => {
 jest.mock('@/features/skip-level/hooks', () => ({
   usePaySkipAttempt: () => ({
     mutate: mockPay,
-    isPending: false,
+    isPending: mockPaying,
     isError: false,
     reset: jest.fn(),
   }),
@@ -91,6 +92,7 @@ async function answer(correct: boolean) {
 beforeEach(() => {
   jest.clearAllMocks();
   mockCanStart = true;
+  mockPaying = false;
   mockPay.mockImplementation((_id, { onSuccess }) => onSuccess());
   mockSkip = { isPending: false, isError: false };
   mockUnits = [
@@ -143,6 +145,13 @@ it('no empieza hasta cobrar la energía; sin energía no hay prueba', async () =
   mockCanStart = false;
   await view.rerender(<SkipLevelScreen />);
   expect(screen.getByText('SIN ENERGÍA')).toBeTruthy();
+});
+
+it('mientras se cobra la última energía no aparece «sin energía»', async () => {
+  mockPaying = true;
+  mockCanStart = false;
+  await render(<SkipLevelScreen />);
+  expect(screen.queryByText('SIN ENERGÍA')).toBeNull();
 });
 
 it('gastar la última energía no corta la prueba ya empezada', async () => {

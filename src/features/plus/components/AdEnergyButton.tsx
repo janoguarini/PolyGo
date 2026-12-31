@@ -4,14 +4,13 @@ import { PlayCircle } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
-import type { EnergyView } from '@shared/energy';
-
 import { Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { adsEnabled, rewardedEnergyAd, useAdsState, adsCanServe } from '@/features/ads';
 import { useStrings } from '@/i18n';
 import { track } from '@/lib/analytics';
 
 import { CLAIM_RETRY_MS, adGiftAfterFailure, claimAdEnergy, startAdWatch } from '../adEnergy';
+import type { EnergyNow } from '../unconfirmed';
 
 import { energyStrings } from '../strings';
 
@@ -38,14 +37,26 @@ const GIFT_WAIT_MS = 3_000;
  * Sin video dos veces seguidas (la carga que se hace sola al abrir el panel también cuenta), la base
  * puede regalar 1 de energía, una vez por día.
  */
-export function AdEnergyButton({ view }: { view: EnergyView }) {
+export function AdEnergyButton({ view }: { view: EnergyNow }) {
   const styles = useStyles();
   const t = useStrings(energyStrings);
   const qc = useQueryClient();
   const canServe = useAdsState(adsCanServe);
-  const offer = adsEnabled && canServe && !view.plus && view.energy < view.max;
+  // Lo que tiene el servidor: con una lección sin guardar, la energía del video se ve acá aunque ya
+  // esté destinada a esa lección.
+  const serverEnergy = view.energy + (view.reserved ?? 0);
+  const offer = adsEnabled && canServe && !view.plus && serverEnergy < view.max;
   const [phase, setPhase] = useState<Phase>('idle');
-  const [energyAtStart, setEnergyAtStart] = useState(view.energy);
+  const [energyAtStart, setEnergyAtStart] = useState(serverEnergy);
+  // La energía del video ya se usó (guardó una lección pendiente): se puede ver otro.
+  const [seenEnergy, setSeenEnergy] = useState(serverEnergy);
+  if (seenEnergy !== serverEnergy) {
+    setSeenEnergy(serverEnergy);
+    if (serverEnergy < seenEnergy && phase !== 'loading') {
+      setPhase('idle');
+      setEnergyAtStart(serverEnergy);
+    }
+  }
 
   // Deja el video cargado mientras el panel está abierto: al tocar, sale enseguida.
   useEffect(() => {
@@ -53,7 +64,7 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
   }, [offer]);
 
   // Después del video: se relee la energía hasta que el servidor la suma (o se avisa que tarda).
-  const credited = phase === 'crediting' && view.energy > energyAtStart;
+  const credited = phase === 'crediting' && serverEnergy > energyAtStart;
   useEffect(() => {
     if (phase !== 'crediting' || credited) return;
     let tries = 0;
@@ -126,7 +137,7 @@ export function AdEnergyButton({ view }: { view: EnergyView }) {
   const watch = async () => {
     if (busy) return;
     setPhase('loading');
-    setEnergyAtStart(view.energy);
+    setEnergyAtStart(serverEnergy);
     const startedAt = Date.now();
     // El ticket se pide en paralelo: no demora el video.
     const ticket = startAdWatch().catch(() => null);

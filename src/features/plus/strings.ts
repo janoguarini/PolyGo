@@ -39,6 +39,8 @@ export const energyStrings = defineStrings({
     plusNow: 'Seguir ahora con Plus',
     outWait: (wait: string) => `Recuperas 1 en ${wait} y podrás seguir con esta lección.`,
     outRecharging: 'Ya se está recargando.',
+    outUnsaved: (time: string) =>
+      `Tu última lección quedó sin guardar en este teléfono. La próxima energía se usa para guardarla, si llega antes de las ${time}.`,
     outMeanwhile: 'Mientras tanto, Ranked y Amigos son gratis y no usan energía.',
     playRanked: 'Jugar ranked',
     backToPath: 'Volver al camino',
@@ -81,6 +83,8 @@ export const energyStrings = defineStrings({
     plusNow: 'Keep going with Plus',
     outWait: (wait: string) => `You’ll get 1 back in ${wait} and can continue this lesson.`,
     outRecharging: 'It’s already recharging.',
+    outUnsaved: (time: string) =>
+      `Your last lesson is on this phone but hasn’t been saved. Your next energy will be used to save it, if it arrives before ${time}.`,
     outMeanwhile: 'In the meantime, Ranked and Friends are free and don’t use energy.',
     playRanked: 'Play Ranked',
     backToPath: 'Back to the path',
@@ -123,6 +127,8 @@ export const energyStrings = defineStrings({
     plusNow: 'Continuar agora com o Plus',
     outWait: (wait: string) => `Você recupera 1 em ${wait} e vai poder continuar esta lição.`,
     outRecharging: 'Ela já está recarregando.',
+    outUnsaved: (time: string) =>
+      `Sua última lição ficou neste celular, sem salvar. A próxima energia vai ser usada para salvá-la, se chegar antes das ${time}.`,
     outMeanwhile: 'Enquanto isso, Ranked e Amigos são grátis e não usam energia.',
     playRanked: 'Jogar Ranked',
     backToPath: 'Voltar à trilha',
@@ -164,6 +170,8 @@ export const energyStrings = defineStrings({
     plusNow: 'Continua ora con Plus',
     outWait: (wait: string) => `Ne recuperi 1 tra ${wait} e potrai continuare questa lezione.`,
     outRecharging: 'Si sta già ricaricando.',
+    outUnsaved: (time: string) =>
+      `La tua ultima lezione è su questo telefono, ma non è salvata. La prossima energia servirà a salvarla, se arriva prima delle ${time}.`,
     outMeanwhile: 'Nel frattempo, Ranked e Amici sono gratis e non usano energia.',
     playRanked: 'Gioca a Ranked',
     backToPath: 'Torna al percorso',
@@ -208,6 +216,8 @@ export const energyStrings = defineStrings({
     outWait: (wait: string) =>
       `Tu en récupères 1 dans ${wait} et tu pourras continuer cette leçon.`,
     outRecharging: 'Elle est déjà en train de se recharger.',
+    outUnsaved: (time: string) =>
+      `Ta dernière leçon est sur ce téléphone, mais pas enregistrée. Ta prochaine énergie servira à l’enregistrer, si elle arrive avant ${time}.`,
     outMeanwhile: 'En attendant, Ranked et Amis sont gratuits et n’utilisent pas d’énergie.',
     playRanked: 'Jouer en Ranked',
     backToPath: 'Retour au parcours',

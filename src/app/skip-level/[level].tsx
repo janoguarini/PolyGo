@@ -57,8 +57,10 @@ export default function SkipLevelScreen() {
       </Screen>
     );
   }
-  // Sólo antes de empezar: el intento ya cobrado sigue aunque haya gastado la última energía.
-  if (!attempt.started && energy.view && !energy.view.canStartLesson) {
+  // Sólo antes de empezar: el intento que se está cobrando o ya se cobró sigue aunque haya gastado la
+  // última energía.
+  const charging = attempt.started || pay.isPending || pay.isSuccess;
+  if (!charging && energy.view && !energy.view.canStartLesson) {
     return <NoEnergyState view={energy.view} source="skip_level" />;
   }
   if (!questions.data) return <LoadingState label={t.loading} />;
