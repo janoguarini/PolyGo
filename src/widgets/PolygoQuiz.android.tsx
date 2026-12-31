@@ -1,6 +1,6 @@
-import { Button, Column, Row, Spacer, Text } from '@expo/ui/jetpack-compose';
+import { Box, Button, Column, Image, Row, Spacer, Text } from '@expo/ui/jetpack-compose';
 import {
-  background,
+  cornerRadius,
   fillMaxSize,
   fillMaxWidth,
   height,
@@ -17,7 +17,16 @@ import type { QuizProps } from '@/features/widgets/content';
  */
 const PolygoQuiz = (props: QuizProps) => {
   'widget';
-  const container = [fillMaxSize(), background('#17142F'), paddingAll(12)];
+  const container = [fillMaxSize(), paddingAll(12)];
+  // Fondo con esquinas redondeadas propias (plugins/withAndroidWidgetArt.js), debajo del contenido.
+  const card = (
+    <Image
+      source={{ uri: 'polygo_widget_quiz' }}
+      contentScale="fillBounds"
+      contentDescription={null}
+      modifiers={[fillMaxSize()]}
+    />
+  );
   const optionColors = { containerColor: '#2F2A58', contentColor: '#E7E5F7' };
   const primaryColors = { containerColor: '#7C3AED', contentColor: '#FFFFFF' };
   const total = props.questions.length;
@@ -35,30 +44,36 @@ const PolygoQuiz = (props: QuizProps) => {
 
   if (total === 0) {
     return (
-      <Column modifiers={container}>
-        <Text color="#FFFFFF" style={{ fontSize: 15, fontWeight: '600' }}>
-          {ui.empty}
-        </Text>
-      </Column>
+      <Box modifiers={[fillMaxSize()]}>
+        {card}
+        <Column modifiers={container}>
+          <Text color="#FFFFFF" style={{ fontSize: 15, fontWeight: '600' }}>
+            {ui.empty}
+          </Text>
+        </Column>
+      </Box>
     );
   }
 
   if (props.index >= total) {
     return (
-      <Column modifiers={container} horizontalAlignment="center" verticalArrangement="center">
-        <Text color="#A78BFA" style={{ fontSize: 11, fontWeight: 'bold' }}>
-          {ui.done}
-        </Text>
-        <Text color="#FFFFFF" style={{ fontSize: 28, fontWeight: '800' }}>
-          {`${props.correctCount}/${total}`}
-        </Text>
-        <Button
-          colors={primaryColors}
-          onClick={() => ({ ...props, index: 0, chosen: -1, correctCount: 0 })}
-        >
-          <Text>{ui.again}</Text>
-        </Button>
-      </Column>
+      <Box modifiers={[fillMaxSize()]}>
+        {card}
+        <Column modifiers={container} horizontalAlignment="center" verticalArrangement="center">
+          <Text color="#A78BFA" style={{ fontSize: 11, fontWeight: 'bold' }}>
+            {ui.done}
+          </Text>
+          <Text color="#FFFFFF" style={{ fontSize: 28, fontWeight: '800' }}>
+            {`${props.correctCount}/${total}`}
+          </Text>
+          <Button
+            colors={primaryColors}
+            onClick={() => ({ ...props, index: 0, chosen: -1, correctCount: 0 })}
+          >
+            <Text>{ui.again}</Text>
+          </Button>
+        </Column>
+      </Box>
     );
   }
 
@@ -75,62 +90,74 @@ const PolygoQuiz = (props: QuizProps) => {
     <Button
       key={`opt-${i}`}
       colors={optionColors}
-      modifiers={[fillMaxWidth()]}
+      modifiers={[fillMaxWidth(), height(36), cornerRadius(12)]}
       onClick={() => ({
         ...props,
         chosen: i,
         correctCount: props.correctCount + (i === q.correct ? 1 : 0),
       })}
     >
-      <Text maxLines={1}>{withReading(i)}</Text>
+      {/* Con una caja adentro, Glance no usa el botón del sistema (48 dp de alto mínimo): así entran
+          las cuatro opciones en los widgets más bajos. */}
+      <Box>
+        <Text color="#E7E5F7" maxLines={1} style={{ fontSize: 14, fontWeight: 'bold' }}>
+          {withReading(i)}
+        </Text>
+      </Box>
     </Button>
   );
 
   return (
-    <Column modifiers={container}>
-      <Row modifiers={[fillMaxWidth()]} horizontalArrangement="spaceBetween">
-        <Text color="#A78BFA" style={{ fontSize: 11, fontWeight: 'bold' }}>
-          {`${ui.question} ${props.index + 1}/${total}`}
-        </Text>
-        <Spacer modifiers={[width(8)]} />
-        <Text color="#8D88B5" style={{ fontSize: 11, fontWeight: 'bold' }}>
-          {`✓ ${props.correctCount}`}
-        </Text>
-      </Row>
-      <Text color="#FFFFFF" maxLines={1} style={{ fontSize: 22, fontWeight: '800' }}>
-        {q.prompt}
-      </Text>
-      {q.promptReading ? (
-        <Text color="#8D88B5" maxLines={1} style={{ fontSize: 12 }}>
-          {q.promptReading}
-        </Text>
-      ) : null}
-      <Spacer modifiers={[height(4)]} />
-      {answered ? (
-        <Column modifiers={[fillMaxWidth()]}>
-          <Text
-            color={right ? '#34D399' : '#F87171'}
-            maxLines={1}
-            style={{ fontSize: 15, fontWeight: '600' }}
-          >
-            {right ? ui.correct : `${ui.was} ${withReading(q.correct)}`}
+    <Box modifiers={[fillMaxSize()]}>
+      {card}
+      <Column modifiers={container}>
+        <Row modifiers={[fillMaxWidth()]} horizontalArrangement="spaceBetween">
+          <Text color="#A78BFA" style={{ fontSize: 11, fontWeight: 'bold' }}>
+            {`${ui.question} ${props.index + 1}/${total}`}
           </Text>
-          <Button
-            colors={primaryColors}
-            onClick={() => ({ ...props, index: props.index + 1, chosen: -1 })}
-          >
-            <Text>{props.index + 1 >= total ? ui.result : ui.next}</Text>
-          </Button>
-        </Column>
-      ) : (
-        <Column modifiers={[fillMaxWidth()]}>
-          {option(0)}
-          {option(1)}
-          {option(2)}
-          {option(3)}
-        </Column>
-      )}
-    </Column>
+          <Spacer modifiers={[width(8)]} />
+          <Text color="#8D88B5" style={{ fontSize: 11, fontWeight: 'bold' }}>
+            {`✓ ${props.correctCount}`}
+          </Text>
+        </Row>
+        <Text color="#FFFFFF" maxLines={1} style={{ fontSize: 22, fontWeight: '800' }}>
+          {q.prompt}
+        </Text>
+        {q.promptReading ? (
+          <Text color="#8D88B5" maxLines={1} style={{ fontSize: 12 }}>
+            {q.promptReading}
+          </Text>
+        ) : null}
+        <Spacer modifiers={[height(4)]} />
+        {answered ? (
+          <Column modifiers={[fillMaxWidth()]}>
+            <Text
+              color={right ? '#34D399' : '#F87171'}
+              maxLines={1}
+              style={{ fontSize: 15, fontWeight: '600' }}
+            >
+              {right ? ui.correct : `${ui.was} ${withReading(q.correct)}`}
+            </Text>
+            <Button
+              colors={primaryColors}
+              onClick={() => ({ ...props, index: props.index + 1, chosen: -1 })}
+            >
+              <Text>{props.index + 1 >= total ? ui.result : ui.next}</Text>
+            </Button>
+          </Column>
+        ) : (
+          <Column modifiers={[fillMaxWidth()]}>
+            {option(0)}
+            <Spacer modifiers={[height(4)]} />
+            {option(1)}
+            <Spacer modifiers={[height(4)]} />
+            {option(2)}
+            <Spacer modifiers={[height(4)]} />
+            {option(3)}
+          </Column>
+        )}
+      </Column>
+    </Box>
   );
 };
 

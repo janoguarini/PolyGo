@@ -84,6 +84,7 @@
         }
       ],
       "./plugins/withWidgetUpdatePeriod",
+      "./plugins/withAndroidWidgetArt",
       [
         "expo-widgets",
         {

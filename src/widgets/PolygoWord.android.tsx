@@ -1,5 +1,5 @@
-import { Column, Spacer, Text } from '@expo/ui/jetpack-compose';
-import { background, fillMaxSize, height, paddingAll } from '@expo/ui/jetpack-compose/modifiers';
+import { Box, Column, Image, Spacer, Text } from '@expo/ui/jetpack-compose';
+import { fillMaxSize, height, paddingAll } from '@expo/ui/jetpack-compose/modifiers';
 import { createWidget } from 'expo-widgets';
 
 import type { WordCardProps } from '@/features/widgets/content';
@@ -24,33 +24,41 @@ const PolygoWord = (input: WordCardProps) => {
   }
   const title = props.emoji ? `${props.emoji} ${props.text}` : props.text;
   return (
-    <Column modifiers={[fillMaxSize(), background('#6D28D9'), paddingAll(14)]}>
-      <Text color="#DDD6FE" style={{ fontSize: 11, fontWeight: 'bold' }}>
-        {props.label}
-      </Text>
-      <Spacer modifiers={[height(6)]} />
-      <Text color="#FFFFFF" maxLines={1} style={{ fontSize: 26, fontWeight: '800' }}>
-        {title}
-      </Text>
-      {props.ipa ? (
-        <Text color="#C4B5FD" maxLines={1} style={{ fontSize: 12 }}>
-          {props.ipa}
+    <Box modifiers={[fillMaxSize()]}>
+      <Image
+        source={{ uri: 'polygo_widget_word' }}
+        contentScale="fillBounds"
+        contentDescription={null}
+        modifiers={[fillMaxSize()]}
+      />
+      <Column modifiers={[fillMaxSize(), paddingAll(14)]}>
+        <Text color="#DDD6FE" style={{ fontSize: 11, fontWeight: 'bold' }}>
+          {props.label}
         </Text>
-      ) : null}
-      <Text color="#F5F3FF" maxLines={2} style={{ fontSize: 16, fontWeight: '600' }}>
-        {props.translation}
-      </Text>
-      {props.example ? (
-        <Text color="#C4B5FD" maxLines={2} style={{ fontSize: 12 }}>
-          {`“${props.example}”`}
+        <Spacer modifiers={[height(6)]} />
+        <Text color="#FFFFFF" maxLines={1} style={{ fontSize: 26, fontWeight: '800' }}>
+          {title}
         </Text>
-      ) : null}
-      {props.example && props.examplePinyin ? (
-        <Text color="#DDD6FE" maxLines={2} style={{ fontSize: 11 }}>
-          {props.examplePinyin}
+        {props.ipa ? (
+          <Text color="#C4B5FD" maxLines={1} style={{ fontSize: 12 }}>
+            {props.ipa}
+          </Text>
+        ) : null}
+        <Text color="#F5F3FF" maxLines={2} style={{ fontSize: 16, fontWeight: '600' }}>
+          {props.translation}
         </Text>
-      ) : null}
-    </Column>
+        {props.example ? (
+          <Text color="#C4B5FD" maxLines={2} style={{ fontSize: 12 }}>
+            {`“${props.example}”`}
+          </Text>
+        ) : null}
+        {props.example && props.examplePinyin ? (
+          <Text color="#DDD6FE" maxLines={2} style={{ fontSize: 11 }}>
+            {props.examplePinyin}
+          </Text>
+        ) : null}
+      </Column>
+    </Box>
   );
 };
 

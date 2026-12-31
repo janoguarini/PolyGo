@@ -1,19 +1,15 @@
 import { Box, Column, Image, Row, Spacer, Text } from '@expo/ui/jetpack-compose';
-import {
-  background,
-  fillMaxSize,
-  paddingAll,
-  size,
-  width,
-} from '@expo/ui/jetpack-compose/modifiers';
+import { fillMaxSize, padding, size, width } from '@expo/ui/jetpack-compose/modifiers';
 import { createWidget } from 'expo-widgets';
 
 import type { StreakWidgetProps } from '@/features/widgets/streak';
 
 /**
- * Widget «Racha» (Android, Glance). Mismo diseño que iOS: fondo recortado a pantalla completa, número
- * y llama arriba al centro. Una Image sin archivo dibuja un error, así que sólo se pone si hay
- * URI.
+ * Widget «Racha» (Android, Glance). Android no avisa el tamaño del widget y recorta las imágenes al
+ * centro, así que una ilustración a pantalla completa deja el número sobre la cara del zorro en cuanto
+ * se lo ensancha. Por eso va apilado: número y llama arriba, y el zorro ENTERO en el alto que sobre;
+ * sirve en cualquier proporción (teléfono, plegable, tablet). Las imágenes son recursos nativos
+ * (plugins/withAndroidWidgetArt.js); `image` y `flame` de las props son sólo para iOS.
  */
 const PolygoStreak = (input: StreakWidgetProps) => {
   'widget';
@@ -32,36 +28,35 @@ const PolygoStreak = (input: StreakWidgetProps) => {
   // Día hecho: llama y número naranjas (encendidos). Pendiente: los dos en gris (apagados).
   const color = done ? '#FF9600' : '#D9D5E4';
   return (
-    <Box
-      contentAlignment="topCenter"
-      modifiers={[fillMaxSize(), background(done ? '#7C4DFF' : '#6A4BD8')]}
-    >
-      {props.image ? (
-        <Image
-          source={{ uri: props.image }}
-          contentScale="crop"
-          contentDescription={null}
-          modifiers={[fillMaxSize()]}
-        />
-      ) : null}
-      <Column horizontalAlignment="center" modifiers={[paddingAll(14)]}>
+    <Box contentAlignment="topCenter" modifiers={[fillMaxSize()]}>
+      <Image
+        source={{ uri: done ? 'polygo_widget_streak_done' : 'polygo_widget_streak_pending' }}
+        contentScale="fillBounds"
+        contentDescription={null}
+        modifiers={[fillMaxSize()]}
+      />
+      <Column horizontalAlignment="center" modifiers={[fillMaxSize(), padding(8, 10, 8, 4)]}>
         <Row verticalAlignment="center">
-          {props.flame ? (
-            <Image
-              source={{ uri: props.flame }}
-              contentScale="fit"
-              contentDescription={null}
-              modifiers={[size(30, 30)]}
-            />
-          ) : null}
+          <Image
+            source={{ uri: done ? 'polygo_widget_flame' : 'polygo_widget_flame_off' }}
+            contentScale="fit"
+            contentDescription={null}
+            modifiers={[size(32, 32)]}
+          />
           <Spacer modifiers={[width(4)]} />
           <Text color={color} maxLines={1} style={{ fontSize: 34, fontWeight: '800' }}>
             {String(props.days)}
           </Text>
         </Row>
-        <Text color={color} maxLines={1} style={{ fontSize: 13, fontWeight: 'bold' }}>
+        <Text color={color} maxLines={1} style={{ fontSize: 14, fontWeight: 'bold' }}>
           {props.label}
         </Text>
+        <Image
+          source={{ uri: done ? 'polygo_widget_fox_happy' : 'polygo_widget_fox_sad' }}
+          contentScale="fit"
+          contentDescription={null}
+          modifiers={[fillMaxSize()]}
+        />
       </Column>
     </Box>
   );

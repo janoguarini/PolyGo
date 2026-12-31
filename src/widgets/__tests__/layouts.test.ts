@@ -7,6 +7,9 @@
 import type { QuizProps, WordCardProps } from '@/features/widgets/content';
 import type { StreakWidgetProps } from '@/features/widgets/streak';
 
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { DRAWABLES } = require('../../../plugins/withAndroidWidgetArt') as { DRAWABLES: string[] };
+
 interface Node {
   type: string;
   props: Record<string, unknown> & { children?: unknown };
@@ -37,6 +40,7 @@ const COMPONENTS = [
 const MODIFIERS = [
   'aspectRatio',
   'clipped',
+  'cornerRadius',
   'frame',
   'opacity',
   'padding',
@@ -246,6 +250,7 @@ describe.each(['ios', 'android'] as const)('widget Racha %s', (platform) => {
   it.each(['systemSmall', 'systemLarge'])('9. número, texto, fondo y llama en %s', (family) => {
     const tree = streak(STREAK, { widgetFamily: family });
     expect(texts(tree)).toEqual(expect.arrayContaining(['5', 'días de racha']));
+    if (platform === 'android') return; // recursos nativos: ver «Android: dibujos nativos»
     const [background, flame] = images(tree);
     // El fondo va primero (abajo de todo en la pila) y el número después, encima.
     expect(imageUri(background!)).toBe(STREAK.image);
@@ -261,8 +266,57 @@ describe.each(['ios', 'android'] as const)('widget Racha %s', (platform) => {
 
   it('sin archivos (o props iniciales): no dibuja imágenes vacías e invita a abrir la app', () => {
     const tree = streak(registered.PolygoStreak!.initialProps as StreakWidgetProps, {});
-    expect(images(tree)).toHaveLength(0);
+    expect(images(tree).map(imageUri)).not.toContain('');
     expect(texts(tree)).toEqual(expect.arrayContaining(['0', 'Abre PolyGo']));
+  });
+});
+
+describe('Android: dibujos nativos', () => {
+  const layouts: Record<string, Layout> = {};
+
+  beforeAll(() => {
+    jest.isolateModules(() => {
+      /* eslint-disable @typescript-eslint/no-require-imports */
+      require('../PolygoStreak.android');
+      require('../PolygoWord.android');
+      require('../PolygoQuiz.android');
+      /* eslint-enable @typescript-eslint/no-require-imports */
+    });
+    for (const name of ['PolygoStreak', 'PolygoWord', 'PolygoQuiz']) {
+      layouts[name] = compile(registered[name]!.layout);
+    }
+  });
+
+  it('Racha: tarjeta, llama y zorro según el estado, aunque la app no haya mandado imágenes', () => {
+    const uris = (state: 'done' | 'pending') =>
+      images(layouts.PolygoStreak!({ ...STREAK, state, image: '', flame: '' })).map(imageUri);
+    expect(uris('done')).toEqual([
+      'polygo_widget_streak_done',
+      'polygo_widget_flame',
+      'polygo_widget_fox_happy',
+    ]);
+    expect(uris('pending')).toEqual([
+      'polygo_widget_streak_pending',
+      'polygo_widget_flame_off',
+      'polygo_widget_fox_sad',
+    ]);
+  });
+
+  it('el zorro nunca se recorta: entra entero en el espacio que sobra', () => {
+    const fox = images(layouts.PolygoStreak!(STREAK)).at(-1)!;
+    expect(fox.props.contentScale).toBe('fit');
+  });
+
+  it('todos los dibujos que piden los widgets los crea el plugin', () => {
+    const used = [
+      layouts.PolygoStreak!(STREAK),
+      layouts.PolygoStreak!({ ...STREAK, state: 'done' }),
+      layouts.PolygoWord!(CARD),
+      layouts.PolygoQuiz!(QUIZ),
+      layouts.PolygoQuiz!({ ...QUIZ, questions: [] }),
+      layouts.PolygoQuiz!({ ...QUIZ, index: 2 }),
+    ].flatMap((tree) => images(tree).map(imageUri));
+    expect(new Set(used)).toEqual(new Set(DRAWABLES));
   });
 });
 

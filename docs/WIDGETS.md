@@ -17,7 +17,8 @@
 | `src/features/widgets/sync.ts` | Publica el contenido en los widgets; no-op en Expo Go/web |
 | `src/features/widgets/useWidgetSync.ts` | Sincroniza al cargar datos, al cambiar y al volver a primer plano |
 | `src/features/widgets/streak.ts` | Racha: estado, fondo del día, proyección de medianoche (lógica pura) |
-| `src/features/widgets/streakAssets.ts` | Copia los fondos y la llama a la carpeta compartida (una vez por versión) |
+| `src/features/widgets/streakAssets.ts` | iOS: copia los fondos y la llama a la carpeta compartida (una vez por versión) |
+| `plugins/withAndroidWidgetArt.js` | Android: zorro, llama y fondos redondeados como recursos nativos |
 | `src/features/widgets/useStreakWidgetSync.ts` | Publica la racha con el mismo resumen que la pantalla de inicio |
 | `assets/widgets/streak/` | 6 fondos JPEG 940×1041 + llama PNG (`scripts/build-streak-widget-images.ts`) |
 | `app.json` → plugin `expo-widgets` | Nombres, tamaños, `initialLayout`, `enableAndroid` |
@@ -44,7 +45,8 @@ El componente marcado con `'widget'` se convierte en un string (plugin de Babel)
 
 - **Fuente de verdad:** el resumen del servidor (`get_learning_summary` con la zona horaria del teléfono), el mismo que la pantalla de inicio. `active_today` decide feliz/triste; `streak_days` es el número. No hay otra lógica de rachas en la app ni en el widget.
 - **Fondo del día:** determinista por usuario + fecha local + estado (`streakBackground`). Bloques de 3 días con orden mezclado por usuario: no cambia al refrescar, salen los tres y nunca se repite el de ayer.
-- **Imágenes:** dentro de la app (sin descargas). El widget sólo lee la carpeta compartida de expo-widgets (`widgetsDirectory`): se copian una vez (`streak-v1-*`); si se cambian las imágenes, subir `STREAK_ASSETS_VERSION`.
+- **Imágenes en Android:** recursos nativos (`polygo_widget_*`), no archivos copiados. En la versión de tienda, las imágenes de React Native son recursos sin ruta de archivo: copiarlas fallaba y el widget salía sin zorro. El fondo es una forma con esquinas propias (`cornerRadius` no funciona antes de Android 12) y el zorro va entero debajo del número, porque Android no informa el tamaño y recorta al centro. Un zorro por estado (los 6 fondos son de iOS).
+- **Imágenes en iOS:** dentro de la app (sin descargas). El widget sólo lee la carpeta compartida de expo-widgets (`widgetsDirectory`): se copian una vez (`streak-v1-*`); si se cambian las imágenes, subir `STREAK_ASSETS_VERSION`.
 - **Cuándo se publica:** sólo si cambia usuario, día, número, estado, protectores o idioma (`streakSyncKey`). Terminar una lección invalida el resumen → feliz. Al volver a primer plano en otro día local, se relee el resumen una vez.
 - **Cambio de día sin abrir la app:** iOS recibe una timeline con la medianoche siguiente y dos más, proyectando la respuesta del servidor sin actividad (`nextDayWithoutActivity`: hecho → sigue el número, pendiente; pendiente → se corta salvo que alcancen los protectores). Android recibe la misma agenda en las props y pasa a gris a medianoche con el redibujo cada ~30 min.
 - **Cerrar sesión:** 0 días, sin fondo.
