@@ -1,7 +1,7 @@
 -- =====================================================================
 -- «Temporada Beta» pasa a llamarse «Temporada 1» y termina el 1 de junio de 2027 (23:59:59, Buenos Aires).
 --
--- ESTADO: PREPARADA, sin aplicar.
+-- ESTADO: APLICADA en producción el 2026-12-31 (historial 345).
 --
 -- Es la misma temporada (mismo id): no cambian rangos, historial ni premios. La app nueva traduce el
 -- nombre; la 1.0.0 y la 1.0.1 lo muestran tal cual está acá. No se cierra sola: después de esa fecha,
