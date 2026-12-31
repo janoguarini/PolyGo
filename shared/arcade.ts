@@ -830,6 +830,21 @@ export interface ChallengeStreamOptions {
   pictures?: boolean;
   /** Idioma que se aprende: en Audio, una palabra que suena igual no puede ser opción (homophones). */
   language?: string;
+  /**
+   * Partida de prueba del registro: ninguna palabra vuelve a preguntarse, tampoco en otro microjuego,
+   * mientras quede alguna sin salir. Sin esto (Ranked), «Imagen» y los demás tienen mazos separados.
+   */
+  noRepeat?: boolean;
+}
+
+/** Desafíos más allá de la ventana cuyos audios se piden en la cuenta regresiva. */
+const PRELOAD_EXTRA = 2;
+
+/** Los audios de los primeros desafíos: se bajan en la cuenta regresiva para que suenen al instante. */
+export function openingAudio(stream: ChallengeStream, rules: ArcadeRules = ARCADE): string[] {
+  const end = rules.lookahead + PRELOAD_EXTRA;
+  stream.ensure(end);
+  return stream.challenges.slice(0, end).flatMap((c) => (c.kind === 'audio' ? [c.prompt] : []));
 }
 
 /**
@@ -853,7 +868,7 @@ export function createChallengeStream(
   // Mazo propio de «Imagen» (con la mezcla de niveles del rango y la memoria de lo visto). Crearlo no
   // consume `random`: sin «Imagen» la secuencia es exactamente la de antes.
   const pictures = kinds.includes('picture') ? pictureWords(usable) : [];
-  const pictureDeck = leveledDeck(
+  let pictureDeck = leveledDeck(
     pictures,
     (w) => w.level,
     options.levelMix,
@@ -861,7 +876,7 @@ export function createChallengeStream(
     (w) => w.id,
     options.recent?.words,
   );
-  const wordDeck = leveledDeck(
+  let wordDeck = leveledDeck(
     usable,
     (w) => w.level,
     options.levelMix,
@@ -869,6 +884,20 @@ export function createChallengeStream(
     (w) => w.id,
     options.recent?.words,
   );
+  const asked = new Set<string>();
+  if (options.noRepeat) {
+    const wasAsked = (w: RushWord) => asked.has(w.id);
+    const drawable = new Set(pictures.map((w) => w.id));
+    // Los demás microjuegos le dejan a «Imagen» un mazo suyo (más lo que puede llevarse un tablero).
+    const reserve = rules.minPictures + rules.connectPairs - 1;
+    pictureDeck = freshDeck(pictureDeck, pictures, wasAsked);
+    wordDeck = freshDeck(
+      wordDeck,
+      usable,
+      wasAsked,
+      (w) => drawable.has(w.id) && pictures.filter((p) => !wasAsked(p)).length <= reserve,
+    );
+  }
   const sentenceDeck = leveledDeck(
     sentences,
     sentenceLevel,
@@ -904,7 +933,7 @@ export function createChallengeStream(
       ? {}
       : { localized: Object.fromEntries(courses.map((course) => [course, make(course)])) };
 
-  const build = (index: number): ArcadeChallenge => {
+  const make = (index: number): ArcadeChallenge => {
     const kind = rotation.next();
     switch (kind) {
       case 'swipe': {
@@ -1036,6 +1065,12 @@ export function createChallengeStream(
         };
       }
     }
+  };
+
+  const build = (index: number): ArcadeChallenge => {
+    const challenge = make(index);
+    if (options.noRepeat) for (const id of contentIds([challenge]).words) asked.add(id);
+    return challenge;
   };
 
   const stream: ChallengeStream = {
@@ -1493,6 +1528,31 @@ function leveledDeck<T>(
         if (r < 0) return d.deck.next();
       }
       return decks[decks.length - 1]!.deck.next();
+    },
+  };
+}
+
+/**
+ * Mazo que no repite preguntas (ChallengeStreamOptions.noRepeat): saltea lo que ya se preguntó en cualquier
+ * microjuego (`asked`) y, si queda otra cosa, lo reservado para otro mazo. Cuando todo salió, sigue como
+ * siempre.
+ */
+function freshDeck<T>(
+  deck: { next(): T },
+  items: readonly T[],
+  asked: (item: T) => boolean,
+  reserved: (item: T) => boolean = () => false,
+): { next(): T } {
+  return {
+    next() {
+      const pending = items.filter((item) => !asked(item));
+      const free = pending.filter((item) => !reserved(item));
+      const wanted = new Set(free.length > 0 ? free : pending);
+      let item = deck.next();
+      // Dos vueltas del mazo alcanzan para dar con cualquiera de las que faltan.
+      for (let i = 0; wanted.size > 0 && !wanted.has(item) && i < items.length * 2; i++)
+        item = deck.next();
+      return item;
     },
   };
 }

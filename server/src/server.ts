@@ -30,6 +30,7 @@ import {
 import { pickBotCountry, pickBotIdentity } from '../../shared/botIdentities';
 import { LANGUAGES } from '../../shared/languages';
 import { botTargetScore } from '../../shared/botPacing';
+import { withRankedBank } from '../../shared/rankedPool';
 import { BOT_CALIBRATION, BOT_CONFIG, BOT_ID_PREFIX, pickBot } from '../../shared/bots';
 import {
   RUSH_MIN_LEVEL_ITEMS,
@@ -880,52 +881,14 @@ export function createBattleServer(options: BattleServerOptions): BattleServer {
         const bank = await rankedBankFor(languageCode);
         if (bank) {
           const source = canonical?.sourceLanguage ?? (languageCode === 'es' ? 'en' : 'es');
-          const supportOf = (tr: Readonly<Record<string, string>>) => {
-            const entries = foreign.flatMap((c) =>
-              tr[c.sourceLanguage] ? [[c.code, tr[c.sourceLanguage]!] as const] : [],
-            );
-            return entries.length ? { support: Object.fromEntries(entries) } : {};
-          };
-          const key = (text: string) => text.trim().toLowerCase();
-          const known = new Set(words.map((w) => key(w.text)));
-          // Objetos con imagen (microjuego «Imagen»): si la palabra ya está en el curso («apple»), esa
-          // misma palabra lleva la imagen; si no, entra la del banco. La imagen pregunta por el texto en
-          // el idioma que se aprende, que es el mismo en los dos casos.
-          const pictureOf = new Map(
-            bank.words.filter((w) => w.emoji).map((w) => [key(w.text), w.emoji!] as const),
+          const pool = withRankedBank(
+            { words, sentences: canonicalSentences },
+            bank,
+            source,
+            foreign,
           );
-          words = [
-            ...words.map((w) => {
-              const picture = pictureOf.get(key(w.text));
-              return picture ? { ...w, picture } : w;
-            }),
-            ...bank.words
-              .filter((w) => w.translations[source] && !known.has(key(w.text)))
-              .map((w): RushWord => ({
-                id: w.id,
-                text: w.text,
-                translationEs: w.translations[source]!,
-                level: w.level,
-                unitId: null,
-                ...(w.emoji ? { picture: w.emoji } : {}),
-                ...supportOf(w.translations),
-              })),
-          ];
-          canonicalSentences = [
-            ...canonicalSentences,
-            ...bank.sentences
-              .filter((x) => x.translations[source])
-              .map((x): ArcadeSentence => ({
-                id: x.id,
-                tokens: x.tokens,
-                answer: x.answer,
-                acceptedAnswers: x.acceptedAnswers,
-                translation: x.translations[source]!,
-                unitId: null,
-                level: x.level,
-                ...supportOf(x.translations),
-              })),
-          ];
+          words = pool.words;
+          canonicalSentences = pool.sentences;
         }
       }
       // Word Rush: la misma secuencia para todos, como flujo continuo. Las frases pasan por el mismo

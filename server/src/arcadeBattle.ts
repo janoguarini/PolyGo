@@ -5,6 +5,7 @@ import {
   gradeArcade,
   isFrenzy,
   localizeChallenge,
+  openingAudio,
   MAX_MISTAKES_PER_BATTLE,
   toChallengeView,
   type ArcadeAnswerResult,
@@ -32,8 +33,6 @@ export type { ArcadeRules } from '../../shared/arcade';
 
 /** Si a un bot no se le puede armar ninguna respuesta válida (contenido roto), reintenta así. */
 const BOT_RETRY_MS = 400;
-/** Desafíos más allá de la ventana cuyos audios se avisan en la cuenta regresiva. */
-const PRELOAD_EXTRA = 2;
 
 /** Progreso propio de cada jugador en la partida. */
 interface ArcadeSeat {
@@ -224,13 +223,7 @@ export class ArcadeBattle extends Battle {
    * (arcade:preload): el teléfono los baja y el primero suena al instante cuando arranca la partida.
    */
   protected override onCountdown(): void {
-    const end = this.arcadeRules.lookahead + PRELOAD_EXTRA;
-    this.stream.ensure(end);
-    const audio: string[] = [];
-    for (let i = 0; i < end; i++) {
-      const challenge = this.stream.at(i);
-      if (challenge.kind === 'audio') audio.push(challenge.prompt);
-    }
+    const audio = openingAudio(this.stream, this.arcadeRules);
     if (audio.length === 0) return;
     for (const seat of this.seats) {
       if (!seat.info.isBot && seat.connected) {
