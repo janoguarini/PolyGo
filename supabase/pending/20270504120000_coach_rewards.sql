@@ -1,7 +1,7 @@
 -- =====================================================================
 -- El cofre del Coach: un exclusivo por mes, durante seis meses.
 --
--- ESTADO: PREPARADA, NO APLICADA. Va después de 20270427120000_coach_chest (en producción). Rollback:
+-- ESTADO: APLICADA en producción el 2026-12-31 (historial 348). Va después de 20270427120000_coach_chest (en producción). Rollback:
 -- supabase/rollback/20270504120000_coach_rewards.down.sql.
 --
 --   * El número de cofre es de la persona, no del curso: los que ya abrió, más uno (coach_plans.week se
