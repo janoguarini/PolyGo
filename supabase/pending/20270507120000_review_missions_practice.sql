@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Las misiones de repasar cuentan la práctica libre, para que las pueda hacer cualquiera.
 --
--- ESTADO: PREPARADA, NO APLICADA. Rollback:
+-- ESTADO: APLICADA en producción el 2026-12-31 (historial 351). Rollback:
 -- supabase/rollback/20270507120000_review_missions_practice.down.sql.
 --
 --   * «Repasa 20 palabras» (Amigos) y «Haz 1 repaso» (misiones del día) sólo miraban los repasos que
