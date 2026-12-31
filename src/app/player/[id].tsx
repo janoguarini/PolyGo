@@ -38,7 +38,7 @@ const JOINED_OPTIONS: Intl.DateTimeFormatOptions = { month: 'long', year: 'numer
 
 /**
  * Perfil de otro jugador, con el mismo formato que el propio: tarjeta, qué puedo hacer (desafiarlo o
- * agregarlo), rango, franja, logros, idiomas y sus números. La función del servidor decide qué mostrar
+ * agregarlo), rango, franja, idiomas, logros y sus números. La función del servidor decide qué mostrar
  * según su visibilidad.
  */
 export default function PlayerScreen() {
@@ -134,14 +134,15 @@ export default function PlayerScreen() {
         }
       />
     ) : null;
-  const numbers: [number, string][] = [];
+  const numbers: [number, string, string][] = [];
   if (p.learning) {
     numbers.push(
-      [p.learning.stars_earned ?? 0, t.stars],
-      [p.learning.lessons_completed, t.lessons],
+      [p.learning.stars_earned ?? 0, t.stars, '⭐'],
+      [p.learning.lessons_completed, t.lessons, '📚'],
     );
   }
-  if (stats) numbers.push([stats.peak_rating, t.peakElo], [stats.best_win_streak, t.winsInARow]);
+  if (stats)
+    numbers.push([stats.peak_rating, t.peakElo, '📈'], [stats.best_win_streak, t.winsInARow, '⚡']);
 
   return (
     <Screen onRefresh={() => void player.refetch()} refreshing={player.isRefetching}>
@@ -179,16 +180,21 @@ export default function PlayerScreen() {
         </>
       ) : (
         <>
-          <TheirAchievementsCard player={p} />
           <PublicLanguagesCard userId={p.id} />
+          <TheirAchievementsCard player={p} />
           {numbers.length > 0 ? (
             <Card style={styles.numbers}>
               <Text variant="heading">{t.numbers}</Text>
               {[numbers.slice(0, 2), numbers.slice(2)].map((row, i) =>
                 row.length > 0 ? (
                   <View key={i} style={styles.tiles}>
-                    {row.map(([value, label]) => (
-                      <Tile key={label} value={value.toLocaleString(locale)} label={label} />
+                    {row.map(([value, label, emoji]) => (
+                      <Tile
+                        key={label}
+                        value={value.toLocaleString(locale)}
+                        label={label}
+                        emoji={emoji}
+                      />
                     ))}
                   </View>
                 ) : null,

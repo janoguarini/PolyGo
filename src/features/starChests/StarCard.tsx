@@ -37,8 +37,8 @@ export const STAR_CARD = {
 };
 
 /**
- * Tarjeta de estrellas del perfil: el total, la barra al próximo cofre y lo que falta; con cofres
- * listos, el botón para abrirlos. Con los cofres apagados muestra el total y la próxima meta, sin
+ * Tarjeta de estrellas del perfil: el total, la barra, lo que falta y cuál es el próximo premio; con
+ * cofres listos, además, el botón para abrirlos. Con los cofres apagados muestra el total y la próxima meta, sin
  * nombrarlos. Tocarla abre la lista y «Sumar estrellas».
  */
 export function StarCard() {
@@ -60,11 +60,14 @@ export function StarCard() {
   const ready = waiting.length;
   const left = next.stars - total;
   const missing = chests ? t.left(left) : t.leftStars(left, next.stars);
+  const prize = chests
+    ? ` ${t.nextPrize}: ${t.chestOf(nf.format(next.stars))}, +${next.polys} Polys.`
+    : '';
   return (
     <View style={styles.box}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${nf.format(total)} ${t.stars(total)}. ${t.all}.${ready ? '' : ` ${missing}.`}`}
+        accessibilityLabel={`${nf.format(total)} ${t.stars(total)}. ${t.all}. ${missing}.${prize}`}
         onPress={() => {
           track('star_card_opened', { total, ready });
           setList(true);
@@ -89,29 +92,29 @@ export function StarCard() {
                 {t.all}
               </Text>
             </View>
-            {chests && !ready ? <PolyAmount amount={next.polys} /> : null}
           </View>
-          {ready ? null : (
-            <>
-              <View style={styles.road}>
-                <View style={styles.flex}>
-                  <ProgressBar
-                    value={starProgress(total, next.stars)}
-                    height={16}
-                    colors={gradients.gold}
-                  />
-                </View>
-                {chests ? (
-                  <AppImage
-                    source={STAR_CHEST_ART.closed}
-                    style={styles.chest}
-                    resizeMode="contain"
-                  />
-                ) : null}
+          <ProgressBar
+            value={starProgress(total, next.stars)}
+            height={16}
+            colors={gradients.gold}
+          />
+          <Text style={styles.missing}>{missing}</Text>
+          {chests ? (
+            <View style={styles.prize}>
+              <AppImage
+                source={STAR_CHEST_ART.closedSmall}
+                style={styles.chest}
+                resizeMode="contain"
+              />
+              <View style={styles.flex}>
+                <Text variant="caption" style={styles.all}>
+                  {t.nextPrize}
+                </Text>
+                <Text style={styles.prizeName}>{t.chestOf(nf.format(next.stars))}</Text>
               </View>
-              <Text style={styles.missing}>{missing}</Text>
-            </>
-          )}
+              <PolyAmount amount={next.polys} size={20} />
+            </View>
+          ) : null}
         </LinearGradient>
       </Pressable>
       {ready ? (
@@ -274,8 +277,16 @@ const useStyles = themedStyles(() =>
     },
     unit: { color: STAR_CARD.soft, fontSize: 16, fontWeight: '700' },
     all: { color: '#DDD6FE' },
-    road: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 46 },
-    chest: { width: 66, height: 66, marginVertical: -10, marginRight: -4 },
+    prize: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      paddingTop: spacing.md,
+      borderTopWidth: 1,
+      borderTopColor: STAR_CARD.border,
+    },
+    prizeName: { color: '#FFFFFF', fontWeight: '800', fontSize: 16, lineHeight: 21 },
+    chest: { width: 48, height: 48, marginVertical: -4 },
     missing: { color: STAR_CARD.soft, fontWeight: '700', fontSize: 15, lineHeight: 20 },
     buttonChest: { marginVertical: -8 },
     title: { paddingHorizontal: 40 },

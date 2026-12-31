@@ -120,7 +120,18 @@ export function CompetitiveHistory() {
 }
 
 /** Número grande y su nombre debajo. También en «Sus números», en el perfil de otro jugador. */
-export function Tile({ value, label, a11y }: { value: string; label: string; a11y?: string }) {
+export function Tile({
+  value,
+  label,
+  a11y,
+  emoji,
+}: {
+  value: string;
+  label: string;
+  a11y?: string;
+  /** Arriba del número; el lector de pantalla no lo dice. */
+  emoji?: string;
+}) {
   const styles = useStyles();
   return (
     <View
@@ -128,6 +139,7 @@ export function Tile({ value, label, a11y }: { value: string; label: string; a11
       accessible
       accessibilityLabel={a11y ? `${a11y}: ${value} ${label}` : `${label}: ${value}`}
     >
+      {emoji ? <Text style={styles.tileEmoji}>{emoji}</Text> : null}
       <Text style={styles.tileValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
         {value}
       </Text>
@@ -151,6 +163,7 @@ const useStyles = themedStyles(() =>
       borderRadius: 14,
       backgroundColor: colors.surfaceRaised,
     },
+    tileEmoji: { fontSize: 24, lineHeight: 31 },
     // lineHeight explícito: sin él los números grandes se cortan arriba en iOS.
     tileValue: {
       alignSelf: 'stretch',

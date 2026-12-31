@@ -96,6 +96,7 @@ describe('perfil de otro jugador', () => {
       'Victorias seguidas: 6',
     ])
       expect(screen.getByLabelText(label)).toBeTruthy();
+    for (const emoji of ['⭐', '📚', '📈', '⚡']) expect(screen.getByText(emoji)).toBeTruthy();
     expect(screen.getByText(/^Juega desde noviembre de 2026$/)).toBeTruthy();
     expect(screen.queryByText(/🇺🇸/)).toBeNull();
   });

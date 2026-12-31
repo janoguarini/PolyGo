@@ -165,6 +165,8 @@ it('sin cofres listos: lo que falta, los Polys y la lista', async () => {
   server({ total: 64, ready: [] });
   await show();
   expect(await screen.findByText('Te faltan 36 para abrir el próximo cofre')).toBeTruthy();
+  expect(screen.getByText('Tu próximo premio')).toBeTruthy();
+  expect(screen.getByText('Cofre de 100 estrellas')).toBeTruthy();
   expect(screen.getByText('+50')).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: /^64 estrellas/ }));
   expect(screen.getByLabelText('100 estrellas: +50 Polys')).toBeTruthy();
@@ -175,6 +177,8 @@ it('tres cofres juntos: de a uno, con el saldo del servidor, y al final lo que l
   server({ total: 64, ready: [10, 25, 50] });
   mockItem = { id: 'x' };
   await show();
+  // Con cofres listos también dice cuál es el próximo.
+  expect(await screen.findByText('Cofre de 100 estrellas')).toBeTruthy();
   await fireEvent.press(await screen.findByRole('button', { name: 'Abrir tus 3 cofres' }));
   expect(screen.getByText('¡10 estrellas!')).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Abrir' }));
