@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Avatares de idioma: se ganan llegando a Diamante en el Ranked de ese idioma.
 --
--- ESTADO: PREPARADA, NO APLICADA. Rollback: supabase/rollback/20270508120000_course_skins_diamond.down.sql.
+-- ESTADO: APLICADA en producción el 2026-12-31 (historial 352). Rollback: supabase/rollback/20270508120000_course_skins_diamond.down.sql.
 --
 --   * La app nueva llama sync_cosmetic_rewards(p_course_by_rank => true): la regla es el mejor rating
 --     (peak_rating) en el idioma del avatar, desde el piso de Diamante (season_tier_floor).
