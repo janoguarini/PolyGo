@@ -246,6 +246,8 @@ const REORDERABLE: Record<string, readonly string[]> = {
   it: ['e', 'ed', 'o', 'ma'],
   pt: ['e', 'ou', 'mas'],
   zh: ['和', '跟', '或者', '还是', '但是', '可是'],
+  de: ['und', 'oder', 'aber'],
+  ja: ['と', 'や'],
 };
 
 /** La frase admite otro orden y no lo tiene cargado: corregirla sería injusto. */
