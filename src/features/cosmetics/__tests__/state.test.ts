@@ -83,7 +83,7 @@ describe('estado de un cosmético', () => {
 });
 
 describe('recompensas de racha e idioma', () => {
-  const progress = { bestStreak: 18, courseUnits: { 'skin-italian': 7 } };
+  const progress = { bestStreak: 18, courseRatings: { 'skin-italian': 820 } };
   it('muestran el requisito con el avance del servidor', () => {
     const streak = COSMETICS.find((c) => c.id === 'frame_streak_30')!;
     expect(cosmeticStatus(streak, { owned: new Set(), plus: false, placed: false, progress }, null)).toMatchObject({
@@ -95,16 +95,17 @@ describe('recompensas de racha e idioma', () => {
     expect(cosmeticStatus(skin, { owned: new Set(), plus: false, placed: false, progress }, null)).toMatchObject({
       kind: 'locked',
       reason: 'course',
-      progress: { done: 7, goal: 12 },
+      progress: { done: 820, goal: 2100 },
     });
   });
-  it('idioma: la meta es siempre 12, aunque el nivel tenga más (Francés A2 tiene 13)', () => {
+  it('idioma: base sin la regla por rango → dice cómo se gana, sin inventar un avance', () => {
     const skin = COSMETICS.find((c) => c.id === 'skin-french')!;
-    const p = { bestStreak: 0, courseUnits: { 'skin-french': 11 }, courseTotals: { 'skin-french': 13 } };
+    const p = { bestStreak: 0 };
     expect(cosmeticStatus(skin, { owned: new Set(), plus: false, placed: false, progress: p }, null)).toMatchObject({
       kind: 'locked',
       reason: 'course',
-      progress: { done: 11, goal: 12 },
+      progress: undefined,
+      hint: 'Llega a Diamante en el Ranked de francés.',
     });
   });
   it('ganadas: se usan; y nunca se venden', () => {

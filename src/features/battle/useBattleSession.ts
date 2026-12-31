@@ -77,6 +77,8 @@ export function useBattleSession() {
         void queryClient.invalidateQueries({ queryKey: ['learning', 'polys'] });
         // Y XP (ganar o perder una ranked suma experiencia; lo decide la base).
         void queryClient.invalidateQueries({ queryKey: ['learning', 'xp'] });
+        // Llegar a Diamante entrega el avatar de ese idioma.
+        void queryClient.invalidateQueries({ queryKey: ['learning', 'cosmetic-rewards'] });
       }
     },
     [dispatch, queryClient],

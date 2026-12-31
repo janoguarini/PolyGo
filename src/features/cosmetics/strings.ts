@@ -15,7 +15,7 @@ import { levelForItem } from '@shared/levelRewards';
 import { defineStrings } from '@/i18n';
 
 import { COACH_WEEKS_FOR, STREAK_DAYS_FOR } from '@shared/cosmeticRewards';
-import { courseLabel } from '@shared/cosmetics';
+import { courseLanguage } from '@shared/cosmetics';
 
 import type { CosmeticStatus } from './state';
 
@@ -60,7 +60,7 @@ const LANGUAGE_NAMES_FR: Record<string, string> = {
   de: 'Allemand',
   ja: 'Japonais',
 };
-/** «de Français», pero «d’Anglais» (elisión ante vocal). */
+/** «de français», pero «d’anglais» (elisión ante vocal). */
 const deFr = (label: string) => (/^[AEIOUÉ]/i.test(label) ? `d’${label}` : `de ${label}`);
 
 /**
@@ -408,7 +408,7 @@ function unlockHintPt(item: CosmeticItem): string {
     case 'streak':
       return `Alcance uma sequência de ${STREAK_DAYS_FOR(item.id) ?? 30} dias.`;
     case 'course':
-      return `Conclua 12 unidades de ${courseLabel(item.id, LANGUAGE_NAMES_PT)}.`;
+      return `Chegue ao Diamante no Ranked de ${courseLanguage(item.id, LANGUAGE_NAMES_PT).toLowerCase()}.`;
     case 'level':
       return `Chegue ao nível ${levelForItem(item.id) ?? 10}.`;
     case 'coach': {
@@ -444,7 +444,7 @@ function unlockHintIt(item: CosmeticItem): string {
     case 'streak':
       return `Raggiungi una serie di ${STREAK_DAYS_FOR(item.id) ?? 30} giorni.`;
     case 'course':
-      return `Completa 12 unità di ${courseLabel(item.id, LANGUAGE_NAMES_IT)}.`;
+      return `Raggiungi il rango Diamante in Ranked di ${courseLanguage(item.id, LANGUAGE_NAMES_IT).toLowerCase()}.`;
     case 'level':
       return `Raggiungi il livello ${levelForItem(item.id) ?? 10}.`;
     case 'coach': {
@@ -517,7 +517,7 @@ function unlockHintEn(item: CosmeticItem): string {
     case 'streak':
       return `Reach a ${STREAK_DAYS_FOR(item.id) ?? 30}-day streak.`;
     case 'course':
-      return `Complete 12 units of ${courseLabel(item.id, LANGUAGE_NAMES_EN)}.`;
+      return `Reach Diamond in ${courseLanguage(item.id, LANGUAGE_NAMES_EN)} Ranked.`;
     case 'level':
       return `Reach level ${levelForItem(item.id) ?? 10}.`;
     case 'coach': {
@@ -551,7 +551,7 @@ const STATUS_ES = {
   missing_art: 'Próximamente',
   season: 'Temporada',
   streak: 'Racha',
-  course: 'Idioma',
+  course: 'Diamante',
 } as const;
 
 const STATUS_EN: Record<keyof typeof STATUS_ES, string> = {
@@ -565,7 +565,7 @@ const STATUS_EN: Record<keyof typeof STATUS_ES, string> = {
   rank: 'Ranked',
   missing_art: 'Coming soon',
   streak: 'Streak',
-  course: 'Language',
+  course: 'Diamond',
   season: 'Season',
 };
 
@@ -580,7 +580,7 @@ const STATUS_PT: Record<keyof typeof STATUS_ES, string> = {
   rank: 'Ranked',
   missing_art: 'Em breve',
   streak: 'Sequência',
-  course: 'Idioma',
+  course: 'Diamante',
   season: 'Temporada',
 };
 
@@ -595,7 +595,7 @@ const STATUS_IT: Record<keyof typeof STATUS_ES, string> = {
   rank: 'Ranked',
   missing_art: 'In arrivo',
   streak: 'Serie',
-  course: 'Lingua',
+  course: 'Diamante',
   season: 'Stagione',
 };
 
@@ -736,7 +736,7 @@ function unlockHintFr(item: CosmeticItem): string {
     case 'streak':
       return `Atteins une série de ${STREAK_DAYS_FOR(item.id) ?? 30} jours.`;
     case 'course':
-      return `Termine 12 unités ${deFr(courseLabel(item.id, LANGUAGE_NAMES_FR))}.`;
+      return `Atteins le rang Diamant en Ranked ${deFr(courseLanguage(item.id, LANGUAGE_NAMES_FR).toLowerCase())}.`;
     case 'level':
       return `Atteins le niveau ${levelForItem(item.id) ?? 10}.`;
     case 'coach': {
@@ -763,7 +763,7 @@ const STATUS_FR: Record<keyof typeof STATUS_ES, string> = {
   rank: 'Ranked',
   missing_art: 'Bientôt',
   streak: 'Série',
-  course: 'Langue',
+  course: 'Diamant',
   season: 'Saison',
 };
 

@@ -263,12 +263,15 @@ export function cosmeticSourceLabel(source: CosmeticSource): string {
 }
 
 /**
- * «Francés A2», «Inglés B2»… para las pistas de las skins de idioma, con el nombre del idioma en el
- * de la interfaz (`names`; por defecto, español): «French A2», «Inglês B2»…
+ * «Francés», «Inglés»… para las pistas de las skins de idioma, con el nombre del idioma en el de la
+ * interfaz (`names`; por defecto, español): «French», «Inglês»…
  */
-export function courseLabel(id: string, names: Record<string, string> = LANGUAGE_NAMES_ES): string {
+export function courseLanguage(
+  id: string,
+  names: Record<string, string> = LANGUAGE_NAMES_ES,
+): string {
   const c = COURSE_FOR(id);
-  return c ? `${names[c.language] ?? c.language} ${c.level}` : 'el nivel';
+  return c ? (names[c.language] ?? c.language) : '';
 }
 
 export const LANGUAGE_NAMES_ES: Record<string, string> = {
@@ -312,7 +315,7 @@ export function unlockHint(item: CosmeticItem): string {
     case 'streak':
       return `Alcanza una racha de ${STREAK_DAYS_FOR(item.id) ?? 30} días.`;
     case 'course':
-      return `Completa 12 unidades de ${courseLabel(item.id)}.`;
+      return `Llega a Diamante en el Ranked de ${courseLanguage(item.id).toLowerCase()}.`;
     case 'level':
       return `Llega al nivel ${levelForItem(item.id) ?? 10}.`;
     case 'coach': {

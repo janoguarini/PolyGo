@@ -1,5 +1,6 @@
-import { STREAK_DAYS_FOR, UNITS_PER_LEVEL } from '@shared/cosmeticRewards';
+import { COURSE_SKIN_TIER, STREAK_DAYS_FOR } from '@shared/cosmeticRewards';
 import type { CosmeticItem } from '@shared/cosmetics';
+import { TIERS } from '@shared/ranking';
 
 import { getStrings } from '@/i18n';
 
@@ -20,11 +21,12 @@ export type CosmeticStatus =
 export interface RewardProgress {
   /** Mejor racha de la vida (la que usan los hitos). */
   bestStreak: number;
-  /** Unidades completas por ítem de idioma, en el mejor curso del nivel. */
-  courseUnits: Record<string, number>;
-  /** Meta que manda el servidor (hoy siempre UNITS_PER_LEVEL). Se ignora: la meta es fija. */
-  courseTotals?: Record<string, number>;
+  /** Mejor ELO en el idioma de cada avatar. Ausente en bases sin 20270508120000. */
+  courseRatings?: Record<string, number>;
 }
+
+/** ELO desde el que se gana el avatar de un idioma (Diamante). */
+const COURSE_SKIN_RATING = TIERS.find((t) => t.id === COURSE_SKIN_TIER)!.minRating;
 
 /** Avance de una recompensa de racha o idioma (null si el servidor todavía no respondió). */
 export function rewardProgress(
@@ -37,9 +39,9 @@ export function rewardProgress(
     return goal ? { done: Math.min(progress.bestStreak, goal), goal } : undefined;
   }
   if (item.source === 'course') {
-    // Siempre 12 unidades del nivel, aunque tenga más (Francés A2 tiene 13): igual en todos.
-    const goal = UNITS_PER_LEVEL;
-    return { done: Math.min(progress.courseUnits[item.id] ?? 0, goal), goal };
+    if (!progress.courseRatings) return undefined;
+    const goal = COURSE_SKIN_RATING;
+    return { done: Math.min(progress.courseRatings[item.id] ?? 0, goal), goal };
   }
   return undefined;
 }

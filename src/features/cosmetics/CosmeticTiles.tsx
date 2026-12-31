@@ -3,7 +3,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router, type Href } from 'expo-router';
 import {
   Ban,
-  BookOpen,
   Check,
   Crown,
   Flame,
@@ -242,23 +241,24 @@ function StatusChip({ status }: { status: CosmeticStatus }) {
           ? Gem
           : status.reason === 'referral'
             ? Gift
-            : status.reason === 'rank'
+            : status.reason === 'rank' || status.reason === 'course'
               ? Swords
               : status.reason === 'missing_art'
                 ? Hourglass
                 : status.reason === 'streak'
                   ? Flame
-                  : status.reason === 'course'
-                    ? BookOpen
-                    : ['season', 'level', 'coach'].includes(status.reason)
-                      ? Trophy
-                      : Lock;
+                  : ['season', 'level', 'coach'].includes(status.reason)
+                    ? Trophy
+                    : Lock;
       return (
         <View style={styles.chipRow}>
           <Icon color={colors.textMuted} size={13} />
           <Text variant="caption" color="textMuted" numberOfLines={1}>
             {t.status(status)}
-            {status.progress ? ` ${status.progress.done}/${status.progress.goal}` : ''}
+            {/* El ELO de los avatares de idioma no entra en la ficha: va en el detalle. */}
+            {status.progress && status.reason !== 'course'
+              ? ` ${status.progress.done}/${status.progress.goal}`
+              : ''}
           </Text>
         </View>
       );
@@ -406,6 +406,9 @@ export function CosmeticAction({
       <Lock color={colors.textMuted} size={18} />
       <Text variant="bodyStrong" color="textMuted" style={styles.flex}>
         {status.hint}
+        {status.progress && status.reason === 'course'
+          ? ` ELO ${status.progress.done}/${status.progress.goal}`
+          : ''}
       </Text>
     </View>
   );

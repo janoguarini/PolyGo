@@ -5,7 +5,9 @@
  *
  * - Racha: según la MEJOR racha de la vida que calcula el servidor (achievement_metrics, la misma de los
  *   hitos de Polys, que no cambian). Se entregan una vez (user_cosmetics: PK usuario + ítem).
- * - Idioma: UNITS_PER_LEVEL (12) unidades publicadas del nivel en UN mismo curso, cada una con todas sus
+ * - Idioma: llegar a COURSE_SKIN_TIER (Diamante) en el Ranked de ese idioma; cuenta el mejor rating, así
+ *   que bajar después no la quita (20270508120000).
+ *   Apps 1.0.x: UNITS_PER_LEVEL (12) unidades publicadas del nivel en UN mismo curso, cada una con todas sus
  *   lecciones terminadas (como claim_share_reward). Un idioma puede tener varios cursos (inglés desde
  *   es/pt/it/fr): mezclar unidades de cursos distintos no suma. Si el nivel tiene más de 12 (Francés A2
  *   tiene 13), alcanzan 12 cualesquiera: la meta es igual para todos (20270212120000). Elegir o empezar
@@ -20,6 +22,10 @@ export const STREAK_FRAME_REWARDS = [
   { item: 'frame_streak_365', days: 365 },
 ] as const;
 
+/** Rango que da el avatar de cada idioma. */
+export const COURSE_SKIN_TIER = 'diamond' satisfies TierId;
+
+/** `level`: sólo para la regla de las apps 1.0.x (12 unidades de ese nivel). */
 export const COURSE_SKIN_REWARDS = [
   { item: 'skin-french', language: 'fr', level: 'A2' },
   { item: 'skin-british', language: 'en', level: 'B2' },
@@ -47,7 +53,7 @@ export const COACH_CHEST_REWARDS = [
   { chest: 24, item: 'bg_coach_moon' },
 ] as const;
 
-/** Mínimo de unidades de un nivel completo (PLANNED_UNITS_PER_LEVEL); la meta real la manda el servidor. */
+/** Unidades que pide la regla de las apps 1.0.x (espejo de la base). */
 export const UNITS_PER_LEVEL = 12;
 
 /** Insignias de temporada (además de las de invitaciones de shared/referrals.ts). */
@@ -76,5 +82,5 @@ export const STREAK_DAYS_FOR = (item: string): number | undefined =>
 export const COACH_WEEKS_FOR = (item: string): number | undefined =>
   COACH_CHEST_REWARDS.find((r) => r.item === item)?.chest;
 
-export const COURSE_FOR = (item: string): { language: string; level: string } | undefined =>
+export const COURSE_FOR = (item: string): { language: string } | undefined =>
   COURSE_SKIN_REWARDS.find((r) => r.item === item);

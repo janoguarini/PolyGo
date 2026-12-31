@@ -10,7 +10,8 @@ import type { RewardProgress } from './state';
 /**
  * Recompensas del catálogo por progresión (racha e idioma): las entrega el servidor
  * (sync_cosmetic_rewards, idempotente) con sus propios datos; la app sólo lo llama y muestra el avance.
- * Vive dentro de ['learning']: se vuelve a pedir al terminar una lección (invalidateLearningProgress).
+ * Vive dentro de ['learning']: se vuelve a pedir al terminar una lección (invalidateLearningProgress) y
+ * una ranked (useBattleSession: los avatares de idioma se ganan por rango).
  * Sin la migración (base vieja), no hay progreso ni premios: la tienda muestra lo de siempre.
  */
 export interface CosmeticRewardsSync {
@@ -22,8 +23,7 @@ interface ServerResponse {
   granted?: string[];
   progress?: {
     best_streak?: number;
-    course_units?: Record<string, number>;
-    course_totals?: Record<string, number>;
+    course_ratings?: Record<string, number>;
   };
 }
 
@@ -31,15 +31,26 @@ export const cosmeticRewardKeys = {
   sync: (userId: string) => ['learning', 'cosmetic-rewards', userId] as const,
 };
 
+/** Con los avatares de idioma por rango; una base sin 20270508120000 sólo tiene la función sin parámetro. */
+async function callSync(): Promise<ServerResponse> {
+  try {
+    return await callPendingRpc<ServerResponse>('sync_cosmetic_rewards', {
+      p_course_by_rank: true,
+    });
+  } catch (error) {
+    if (!isMissingRpc(error)) throw error;
+    return callPendingRpc<ServerResponse>('sync_cosmetic_rewards');
+  }
+}
+
 export async function syncCosmeticRewards(): Promise<CosmeticRewardsSync | null> {
   try {
-    const r = await callPendingRpc<ServerResponse>('sync_cosmetic_rewards');
+    const r = await callSync();
     return {
       granted: Array.isArray(r?.granted) ? r.granted : [],
       progress: {
         bestStreak: r?.progress?.best_streak ?? 0,
-        courseUnits: r?.progress?.course_units ?? {},
-        courseTotals: r?.progress?.course_totals ?? {},
+        courseRatings: r?.progress?.course_ratings,
       },
     };
   } catch (error) {
