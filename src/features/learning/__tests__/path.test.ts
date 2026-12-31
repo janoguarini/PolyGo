@@ -3,6 +3,7 @@ import {
   MAP_CURRENT_SIZE,
   MAP_ROW_HEIGHT,
   lessonKind,
+  lessonScrollY,
   lessonStars,
   mapLayout,
   mapNodeX,
@@ -66,6 +67,24 @@ describe('camino de lecciones', () => {
     expect(at(1641)).toBeNull();
     expect(at(800)).toBe('u1');
     expect(pinnedUnitId([], 500, 4, 60)).toBeNull();
+  });
+
+  it('al ir a tu lección, la tarjeta fija muestra su unidad aunque sea la primera lección', () => {
+    const tops = [
+      { unitId: 'u1', top: 100 },
+      { unitId: 'u2', top: 900 },
+    ];
+    const card = 47;
+    // Primera lección de la unidad 2: centrada quedaría en 700, todavía con la unidad 1 arriba.
+    const first = lessonScrollY(1000, 900, 300, card);
+    expect(pinnedUnitId(tops, 700, 4, card)).toBe('u1');
+    expect(pinnedUnitId(tops, first, 4, card)).toBe('u2');
+    // Y la lección sigue a la vista, por debajo de la tarjeta.
+    expect(1000 - first).toBeGreaterThan(card + MAP_CURRENT_SIZE / 2);
+    // Más adelante en la unidad (o en la primera del camino) queda centrada, como siempre.
+    expect(lessonScrollY(1600, 900, 300, card)).toBe(1300);
+    expect(lessonScrollY(500, null, 300, card)).toBe(200);
+    expect(lessonScrollY(200, null, 300, card)).toBe(0);
   });
 
   it('da estrellas según la mejor precisión', () => {

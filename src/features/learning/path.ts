@@ -78,6 +78,23 @@ export function pinnedUnitId(
   return reached.at(-1)?.unitId ?? null;
 }
 
+/**
+ * Hasta dónde bajar para mostrar la lección actual a la altura `focus`. Si es de las primeras de su
+ * unidad, baja un poco más: la tarjeta fija tiene que mostrar esa unidad y no la anterior.
+ * `unitTop` es null en la primera unidad (su tarjeta ya está en el camino).
+ */
+export function lessonScrollY(
+  lessonY: number,
+  unitTop: number | null,
+  focus: number,
+  cardBottom: number,
+): number {
+  const centered = lessonY - focus;
+  // 8 de margen: el alto de la tarjeta fija es aproximado hasta que se dibuja.
+  const reachesUnit = unitTop === null ? 0 : unitTop - cardBottom + 8;
+  return Math.max(0, centered, reachesUnit);
+}
+
 /** Curva SVG entre dos centros con tangentes verticales (tramo suave). */
 export function segmentPath(from: PathPoint, to: PathPoint): string {
   const midY = (from.y + to.y) / 2;

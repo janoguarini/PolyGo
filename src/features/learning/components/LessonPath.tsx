@@ -108,9 +108,10 @@ interface Props {
   onUnitTops?: (tops: UnitTop[]) => void;
   /**
    * Posición Y (dentro del contenido del scroll) del nodo actual. Se informa al medir el camino
-   * y otra vez cada vez que cambia la lección actual (p. ej. al volver de completar una).
+   * y otra vez cada vez que cambia la lección actual (p. ej. al volver de completar una). `unitTop`:
+   * dónde empieza su unidad (null si es la primera del camino).
    */
-  onCurrentLayout?: (y: number) => void;
+  onCurrentLayout?: (y: number, unitTop: number | null) => void;
   /**
    * Lección con el recuadro abierto; la controla la pantalla, que lo cierra con cualquier toque
    * (el recuadro frena la propagación de los suyos).
@@ -184,7 +185,10 @@ export function LessonPath({
     const p = pathY.current.get(currentUnitId);
     if (rootY.current === null || s === undefined || p === undefined) return;
     reportedKey.current = currentKey;
-    onCurrentLayout(rootY.current + s + p + currentNodeY);
+    onCurrentLayout(
+      rootY.current + s + p + currentNodeY,
+      currentUnitId === units[0]?.id ? null : rootY.current + s,
+    );
   };
 
   const reportTops = () => {

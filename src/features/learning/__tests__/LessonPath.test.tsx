@@ -223,6 +223,29 @@ describe('ventana de dibujo (Android)', () => {
     ]);
   });
 
+  it('informa dónde está la lección actual y dónde empieza su unidad', async () => {
+    const onCurrentLayout = jest.fn();
+    await render(
+      <LessonPath
+        units={units.slice(0, 3)}
+        selected={null}
+        onSelectedChange={() => {}}
+        onCurrentLayout={onCurrentLayout}
+      />,
+    );
+    const y = (value: number) => ({
+      nativeEvent: { layout: { x: 0, y: value, width: 335, height: 9 } },
+    });
+    for (const path of screen.getAllByTestId('lesson-map-path'))
+      await act(() => fireEvent(path, 'layout', y(40)));
+    for (const [i, section] of screen.getAllByTestId('lesson-map-section').entries())
+      await act(() => fireEvent(section, 'layout', y(i * 500)));
+    await act(() => fireEvent(screen.getByTestId('lesson-map'), 'layout', y(200)));
+    // La unidad 3 empieza en 200 + 1000; su primera lección, en el centro de su fila (136 / 2).
+    expect(onCurrentLayout).toHaveBeenCalledTimes(1);
+    expect(onCurrentLayout).toHaveBeenCalledWith(1200 + 40 + 68, 1200);
+  });
+
   it('al final del nivel ofrece la prueba para saltar, sólo si el siguiente ya existe', async () => {
     const map = (nextLevel: { id: string; ready: boolean }, pendingUnits = 0) => (
       <LessonPath

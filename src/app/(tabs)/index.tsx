@@ -48,7 +48,7 @@ import {
 } from '@/features/learning/components/StreakRiskBanner';
 import { useCurriculum, useLearningSummary } from '@/features/learning/hooks';
 import { pathLevel } from '@/features/learning/curriculum';
-import { pinnedUnitId, type UnitTop } from '@/features/learning/path';
+import { lessonScrollY, pinnedUnitId, type UnitTop } from '@/features/learning/path';
 import { WarmLesson } from '@/features/learning/lessonWarmup';
 import { daysLabel } from '@/features/learning/streak';
 import { flameTier } from '@/features/learning/streakLevels';
@@ -109,6 +109,8 @@ export default function HomeScreen() {
   const { height } = useWindowDimensions();
   // Posición del nodo actual en el contenido y alto visible del scroll (medidos).
   const currentY = useRef<number | null>(null);
+  // Dónde empieza la unidad de esa lección (null si es la primera).
+  const currentUnitTop = useRef<number | null>(null);
   const viewport = useRef(height * 0.7);
   // Hacia dónde quedó tu lección cuando no se ve; null si está en pantalla.
   const [away, setAway] = useState<'up' | 'down' | null>(null);
@@ -124,21 +126,20 @@ export default function HomeScreen() {
   const scrollY = useRef(0);
   const pinnedBottom = useRef(spacing.xs + PINNED_HEIGHT);
   const [pinnedId, setPinnedId] = useState<string | null>(null);
+  // La línea de una unidad ya se metió debajo de la tarjeta: recién ahí la tarjeta cambia.
+  const switchLine = () => pinnedBottom.current - spacing.xl;
   const updatePinned = () => {
-    setPinnedId(
-      // Cambia cuando la línea de la unidad siguiente ya se mete debajo de la tarjeta.
-      pinnedUnitId(
-        unitTops.current,
-        scrollY.current,
-        spacing.xs,
-        pinnedBottom.current - spacing.xl,
-      ),
-    );
+    setPinnedId(pinnedUnitId(unitTops.current, scrollY.current, spacing.xs, switchLine()));
   };
 
   const scrollToCurrent = (animated: boolean) => {
     if (currentY.current === null) return;
-    const y = Math.max(0, currentY.current - viewport.current * FOCUS_RATIO);
+    const y = lessonScrollY(
+      currentY.current,
+      currentUnitTop.current,
+      viewport.current * FOCUS_RATIO,
+      switchLine(),
+    );
     scrollRef.current?.scrollTo({ y, animated });
   };
 
@@ -360,7 +361,8 @@ export default function HomeScreen() {
                   pinnedBottom.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height;
                 }}
               >
-                <UnitHeader unit={pinnedUnit} />
+                {/* Una por unidad: la barra no se desliza desde el avance de la anterior. */}
+                <UnitHeader key={pinnedUnit.id} unit={pinnedUnit} />
               </View>
             </View>
           ) : null}
@@ -414,9 +416,10 @@ export default function HomeScreen() {
             updatePinned();
           }}
           onSelectedChange={setOpenLesson}
-          onCurrentLayout={(y) => {
+          onCurrentLayout={(y, unitTop) => {
             const first = currentY.current === null;
             currentY.current = y;
+            currentUnitTop.current = unitTop;
             // Al abrir salta directo; si cambió (terminaste una lección), se desliza hasta la nueva.
             scrollToCurrent(!first);
           }}
