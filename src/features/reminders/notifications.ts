@@ -20,7 +20,6 @@ import {
   DEFAULT_REMINDER,
   planNotifications,
   type NotificationKind,
-  type PlannedReminder,
   type ReminderPrefs,
   type StreakState,
   type TrialReminder,
