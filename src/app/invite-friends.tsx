@@ -100,6 +100,7 @@ export default function InviteScreen() {
       refreshing={status.isRefetching}
     >
       <Hero />
+      <SearchLink />
       <Progress qualified={data.qualified} pending={data.pending} />
       {data.milestones.map((m) => (
         <MilestoneCard
@@ -118,16 +119,18 @@ export default function InviteScreen() {
         accessibilityHint={s.inviteHint}
       />
       <CodePill code={data.code} onPress={shareCode} />
-      <SearchLink />
       <ClaimCodeCard />
-      <Text variant="overline" color="textStrong">
-        {s.yourInvites}
-      </Text>
-      {data.invites.length === 0 ? (
-        <Text variant="caption">{s.invitesEmpty}</Text>
-      ) : (
-        data.invites.map((invite, i) => <InviteRow key={i} invite={invite} />)
-      )}
+      {/* Sin invitados todavía no se muestra nada: la lista aparece con el primero. */}
+      {data.invites.length > 0 ? (
+        <>
+          <Text variant="overline" color="textStrong">
+            {s.yourInvites}
+          </Text>
+          {data.invites.map((invite, i) => (
+            <InviteRow key={i} invite={invite} />
+          ))}
+        </>
+      ) : null}
     </Screen>
   );
 }
@@ -406,7 +409,7 @@ function SearchLink() {
       style={({ pressed }) => [styles.searchLink, pressed && styles.pressed]}
     >
       <Search color={colors.primarySoft} size={18} />
-      <Text variant="bodyStrong" color="primarySoft">
+      <Text color="textMuted" numberOfLines={1} style={styles.flexShrink}>
         {s.searchByUsername}
       </Text>
     </Pressable>
@@ -590,10 +593,13 @@ const useStyles = themedStyles(() =>
     searchLink: {
       flexDirection: 'row',
       alignItems: 'center',
-      alignSelf: 'center',
-      gap: spacing.xs,
+      gap: spacing.sm,
       minHeight: 44,
-      paddingHorizontal: spacing.md,
+      paddingHorizontal: spacing.lg,
+      borderRadius: radii.pill,
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.brandBorder,
     },
     inviteRow: {
       flexDirection: 'row',

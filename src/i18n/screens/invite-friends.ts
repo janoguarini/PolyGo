@@ -9,8 +9,6 @@ export const inviteFriendsStrings = defineStrings({
     inviteFriends: 'Invitar amigos',
     inviteHint: 'Abre el menú para compartir tu enlace de invitación',
     yourInvites: 'TUS INVITACIONES',
-    invitesEmpty:
-      'Cuando alguien se sume con tu código, lo verás aquí. Cuenta como válido cuando verifica su cuenta, termina el registro y completa su primera lección o repaso.',
     back: 'Volver',
     heroTitle: 'Invita amigos',
     heroTitle2: 'y desbloquea recompensas',
@@ -55,8 +53,6 @@ export const inviteFriendsStrings = defineStrings({
     inviteFriends: 'Invite friends',
     inviteHint: 'Opens the menu to share your invite link',
     yourInvites: 'YOUR INVITES',
-    invitesEmpty:
-      'When someone joins with your code, you’ll see it here. It counts as valid once they verify their account, finish signing up and complete their first lesson or review.',
     back: 'Back',
     heroTitle: 'Invite friends',
     heroTitle2: 'and unlock rewards',
@@ -101,8 +97,6 @@ export const inviteFriendsStrings = defineStrings({
     inviteFriends: 'Convidar amigos',
     inviteHint: 'Abre o menu para compartilhar seu link de convite',
     yourInvites: 'SEUS CONVITES',
-    invitesEmpty:
-      'Quando alguém entrar com o seu código, você vai ver aqui. Conta como válido quando a pessoa verifica a conta, termina o cadastro e completa a primeira lição ou revisão.',
     back: 'Voltar',
     heroTitle: 'Convide amigos',
     heroTitle2: 'e desbloqueie recompensas',
@@ -147,8 +141,6 @@ export const inviteFriendsStrings = defineStrings({
     inviteFriends: 'Invita amici',
     inviteHint: 'Apre il menu per condividere il tuo link di invito',
     yourInvites: 'I TUOI INVITI',
-    invitesEmpty:
-      'Quando qualcuno si iscrive con il tuo codice, lo vedrai qui. Diventa valido quando verifica l’account, completa la registrazione e finisce la sua prima lezione o il primo ripasso.',
     back: 'Indietro',
     heroTitle: 'Invita gli amici',
     heroTitle2: 'e sblocca ricompense',
@@ -193,8 +185,6 @@ export const inviteFriendsStrings = defineStrings({
     inviteFriends: 'Inviter des amis',
     inviteHint: 'Ouvre le menu pour partager ton lien d’invitation',
     yourInvites: 'TES INVITATIONS',
-    invitesEmpty:
-      'Quand quelqu’un s’inscrit avec ton code, tu le verras ici. L’invitation est validée quand la personne vérifie son compte, termine l’inscription et fait sa première leçon ou révision.',
     back: 'Retour',
     heroTitle: 'Invite des amis',
     heroTitle2: 'et débloque des récompenses',
