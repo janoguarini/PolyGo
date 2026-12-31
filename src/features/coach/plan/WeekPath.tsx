@@ -12,6 +12,7 @@ import { useStrings } from '@/i18n';
 import { coachWeekStrings } from '@/i18n/screens/coachWeek';
 
 import type { CoachDay, CoachHomeOn } from './api';
+import { pathLine } from './ChestPrize';
 import { dayTitle, todayTitle, usePlanCopy } from './copy';
 import { trackCoach } from './events';
 
@@ -84,8 +85,7 @@ export function WeekPath({ home }: { home: CoachHomeOn }) {
         const chest = d.day === CHEST_DAY;
         const tappable = d.locked || Boolean(d.topic_key);
         const state = status(d);
-        const chestSub =
-          home.chest?.frame === false ? w.chestPolys(home.chest.polys) : w.chestFrame;
+        const chestSub = pathLine(w, home.chest);
         const title = chest ? w.chestDay : now ? todayTitle(t, home, d) : dayTitle(t, d);
         const label = chest
           ? `${title}. ${chestSub}${d.locked ? `. ${t.dayLocked(d.day)}` : ''}`

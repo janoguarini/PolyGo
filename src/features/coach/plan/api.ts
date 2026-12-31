@@ -10,8 +10,12 @@ import type {
   WeekReview,
 } from '@shared/coachPlanService';
 
+import type { CosmeticItem } from '@shared/cosmetics';
+
 import { useAuth } from '@/features/auth/AuthProvider';
+import { equipCosmetic } from '@/features/cosmetics/api';
 import { localDateString, userTimeZone } from '@/features/learning/api';
+import { updateProfile } from '@/features/profile/api';
 import { requireSupabase } from '@/lib/supabase';
 
 import { coachKeys } from '../api';
@@ -135,9 +139,12 @@ async function rpc<T>(name: string, args?: Record<string, unknown>): Promise<T> 
 }
 
 export interface OpenedChest {
+  /** La semana de ese curso. */
   week: number;
+  /** El número de cofre de la persona (ausente con una base anterior a 20270504120000). */
+  chest?: number;
   polys: number;
-  /** El marco, sólo la primera vez. */
+  /** El exclusivo, si trae. */
   item: string | null;
   /** Ya lo había abierto (otro teléfono): lo mismo, sin entregar nada más. */
   duplicate: boolean;
@@ -146,6 +153,15 @@ export interface OpenedChest {
 /** El servidor comprueba de quién es y que la semana esté terminada, y decide qué entrega. */
 export const openCoachChest = (plan: string) =>
   rpc<OpenedChest>('open_coach_chest', { p_plan: plan });
+
+/** Se pone lo que trajo el cofre, igual que en Personalizar: un personaje va en el lugar de la foto. */
+export async function wearPrize(
+  item: CosmeticItem,
+  me: { id: string; avatar_path: string | null },
+) {
+  await equipCosmetic(item.kind, item.id);
+  if (item.kind === 'skin' && me.avatar_path) await updateProfile(me.id, { avatar_path: null });
+}
 
 /** Sus errores presentados, la primera vez o con nuevos: vistos, no vuelven a salir (tampoco en otro teléfono). */
 export function useIntroSeen() {

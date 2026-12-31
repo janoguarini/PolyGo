@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from 'react';
 
 import { topicCopy, type FoundRow, type PatternTopic } from '@shared/coachPlan';
+import type { ChestReward, CoachChest } from '@shared/coachPlanService';
+import { COACH_CHEST_REWARDS } from '@shared/cosmeticRewards';
 
 import { forceAllowed } from '@/features/experiments/force';
 import { localDateString } from '@/features/learning/api';
@@ -22,8 +24,8 @@ export interface Simulation {
   /** Con sus errores sin presentar: la primera vez, o 10 nuevos. */
   intro?: boolean;
   news?: boolean;
-  /** Con un cofre de otra semana sin abrir. */
-  chest?: boolean;
+  /** Con este cofre sin abrir (el número de la persona). */
+  chest?: number;
   /** Los que tiene por entrenar. */
   errors?: number;
   /** Todavía la conoce poco: hoy empieza por las 6 preguntas. */
@@ -91,6 +93,27 @@ export function useSimulationLabel(): string | null {
     () => label,
     () => null,
   );
+}
+
+/** Un cofre de ejemplo, como lo arma coach_chest. `unknown`: con un premio que esta versión no conoce. */
+export function sampleChest(chest: number, unknown = false): CoachChest & { next: ChestReward } {
+  const reward = (n: number): ChestReward => ({
+    chest: n,
+    polys: n > 24 && n % 4 === 0 ? 150 : 50,
+    item:
+      unknown && n === chest
+        ? 'frame_de_una_version_nueva'
+        : (COACH_CHEST_REWARDS.find((r) => r.chest === n)?.item ?? null),
+  });
+  const next = reward(chest);
+  const first = chest - ((chest - 1) % 4);
+  return {
+    polys: next.polys,
+    frame: next.item?.startsWith('frame_') ?? false,
+    pending: null,
+    next,
+    month: [0, 1, 2, 3].map((i) => reward(first + i)),
+  };
 }
 
 /** Un Antes y ahora de ejemplo, con y sin mejora. */
@@ -293,7 +316,10 @@ export function simulatedHome({
   });
   return {
     enabled: true,
-    chest: { polys: 50, frame: true, pending: chest ? { plan: 'simulado', week: 1 } : null },
+    chest: {
+      ...sampleChest(chest ?? 1),
+      pending: chest ? { plan: 'simulado', week: 1 } : null,
+    },
     supported: true,
     plus,
     trial_limit: 2,

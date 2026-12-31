@@ -412,6 +412,7 @@ function CoachDayScreen() {
         language={phase.session.course.target}
         saved={saved}
         fallback={withToday(review, phase.session, phase.result)}
+        chest={home?.enabled ? home.chest : null}
         xp={xpCard}
         footer={
           <>

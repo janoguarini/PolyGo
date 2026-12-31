@@ -9,6 +9,7 @@ import { PlanIntro } from '@/features/coach/plan/PlanIntro';
 import type { DayPhrase, DayResult } from '@/features/coach/plan/result';
 import { Round } from '@/features/coach/plan/Round';
 import {
+  sampleChest,
   sampleReview,
   sampleRows,
   setSimulation,
@@ -138,19 +139,16 @@ function Preview() {
   }
   if (state === 'round') return <Round material={ROUND} owner="simulado" onDone={close} />;
   if (state.startsWith('chest')) {
-    const two = state === 'chest_two';
+    // «chest_8»: el cofre 8. «chest_unknown»: con un premio de una versión más nueva.
+    const chest = sampleChest(Number(state.slice(6)) || 32, state === 'chest_unknown');
     return (
       <WeekEnd
         plan="simulado"
         language="en"
         saved="saved"
         fallback={sampleReview(true)}
-        open={async () => ({
-          week: two ? 2 : 1,
-          polys: 50,
-          item: two ? null : 'frame_coach_week_1',
-          duplicate: true,
-        })}
+        chest={chest}
+        open={async () => ({ ...chest.next, week: 1, duplicate: true })}
         footer={<Button label={t.nextWeek} size="lg" onPress={close} />}
       />
     );

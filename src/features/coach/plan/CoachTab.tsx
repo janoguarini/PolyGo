@@ -22,6 +22,8 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import type { CoachChest } from '@shared/coachPlanService';
+
 import { plusHref } from '@/features/plus/plusLink';
 import { useNextLessonId } from '@/features/onboarding/tour';
 import { LegendaryChest } from '@/features/welcomeRewards/LegendaryChest';
@@ -31,6 +33,7 @@ import { coachWeekStrings } from '@/i18n/screens/coachWeek';
 import { useTabPressScroll } from '@/lib/useTabPressScroll';
 
 import { useIntroSeen, type CoachHomeOn } from './api';
+import { ChestReady } from './ChestPrize';
 import { usePlanCopy } from './copy';
 import { trackCoach, useSeen } from './events';
 import { launch, useFlight } from './flight';
@@ -137,7 +140,7 @@ export function CoachTab({
         )}
       </View>
 
-      {pending ? <PendingChest {...pending} /> : null}
+      {pending ? <PendingChest {...pending} chest={home.chest!} /> : null}
 
       {!started ? (
         <NoLessons />
@@ -193,9 +196,18 @@ export function CoachTab({
 }
 
 /** Terminó una semana y no abrió su cofre: sigue acá hasta que lo abra. */
-function PendingChest({ plan, week }: { plan: string; week: number }) {
+function PendingChest({ plan, week, chest }: { plan: string; week: number; chest: CoachChest }) {
   const styles = useStyles();
   const w = useStrings(coachWeekStrings);
+  const button = (
+    <Button
+      label={chest.next ? w.open : w.pendingCta}
+      variant="gold"
+      size={chest.next ? 'lg' : 'md'}
+      onPress={() => router.push({ pathname: '/coach-week', params: { plan } })}
+    />
+  );
+  if (chest.next) return <ChestReady next={chest.next} month={chest.month} action={button} />;
   return (
     <BrandCard contentStyle={styles.card}>
       <View style={styles.pending}>
@@ -207,11 +219,7 @@ function PendingChest({ plan, week }: { plan: string; week: number }) {
           <Text color="text">{w.pendingBody(week)}</Text>
         </View>
       </View>
-      <Button
-        label={w.pendingCta}
-        variant="gold"
-        onPress={() => router.push({ pathname: '/coach-week', params: { plan } })}
-      />
+      {button}
     </BrandCard>
   );
 }

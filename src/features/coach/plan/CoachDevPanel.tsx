@@ -53,7 +53,7 @@ const SIMULATIONS: { label: string; sim: Simulation }[] = [
   ...CASES.map(({ label, sim }, i) => ({ label: `${i + 1}. ${label}`, sim })),
   ...[4, 5, 6].map((day) => ({ label: `Día ${day} · Plus`, sim: { ...DAY, day } })),
   { label: 'Día 2, hecho hoy el 1', sim: { day: 2, doneToday: true, free: 1, plus: false } },
-  { label: 'Cofre sin abrir', sim: { ...DAY, day: 1, chest: true } },
+  { label: 'Cofre sin abrir (el 8)', sim: { ...DAY, day: 1, chest: 8 } },
   { label: 'Día 1 · 0 gratis', sim: { ...DAY, day: 1, plus: false } },
 ];
 export const PREVIEWS = [
@@ -68,8 +68,16 @@ export const PREVIEWS = [
   ['escaped', 'Final: se le escapó'],
   ['offer', 'Final: segundo día gratis, con oferta'],
   ['clean', 'Final: preguntas sin fallos'],
-  ['chest', 'Cofre: Polys y marco'],
-  ['chest_two', 'Cofre: segunda semana'],
+  ['chest_1', 'Cofre 1: marco Semana 1'],
+  ['chest_4', 'Cofre 4: fondo Amanecer'],
+  ['chest_8', 'Cofre 8: personaje Entrenador'],
+  ['chest_12', 'Cofre 12: fondo Puerto'],
+  ['chest_16', 'Cofre 16: marco Ola'],
+  ['chest_20', 'Cofre 20: personaje Astronauta'],
+  ['chest_24', 'Cofre 24: fondo Luna'],
+  ['chest_2', 'Cofre 2: solo 50 Polys'],
+  ['chest_28', 'Cofre 28: 150 Polys'],
+  ['chest_unknown', 'Cofre con un premio que esta versión no conoce'],
   ['week', 'Informe de la semana'],
   ['week_empty', 'Informe, sin mejora'],
 ] as const;

@@ -122,8 +122,10 @@ export type AnalyticsEvent =
   // Lo que más se le escapa: qué presentación («first», «quiz» o «news»), cuántos errores y cuántas gratis quedan.
   | 'coach_intro_shown'
   | 'coach_day_shared'
-  // El cofre de la semana (qué semana y si trajo el marco) y el informe.
+  // El cofre de la semana (qué semana, si trajo un marco, el número de cofre y el exclusivo) y el informe.
   | 'coach_chest_opened'
+  // «Usarlo ahora»: qué exclusivo se pone al abrir el cofre.
+  | 'coach_prize_equipped'
   | 'coach_report_seen'
   | 'coach_card_shown'
   | 'coach_card_tapped'
