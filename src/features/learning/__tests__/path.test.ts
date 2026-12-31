@@ -6,6 +6,7 @@ import {
   lessonStars,
   mapLayout,
   mapNodeX,
+  pinnedUnitId,
 } from '../path';
 
 describe('camino de lecciones', () => {
@@ -46,6 +47,25 @@ describe('camino de lecciones', () => {
       MAP_ROW_HEIGHT / 2 + MAP_CURRENT_ROW_HEIGHT / 2,
     );
     expect(a.height).toBe(2 * MAP_ROW_HEIGHT + MAP_CURRENT_ROW_HEIGHT);
+  });
+
+  it('deja fija una sola unidad y la cambia recién al llegar a la siguiente', () => {
+    const tops = [
+      { unitId: 'u1', top: 100 },
+      { unitId: 'u2', top: 900 },
+      { unitId: null, top: 1700 },
+    ];
+    const at = (y: number) => pinnedUnitId(tops, y, 4, 60);
+    expect(at(0)).toBeNull();
+    expect(at(96)).toBeNull();
+    expect(at(97)).toBe('u1');
+    expect(at(840)).toBe('u1');
+    expect(at(841)).toBe('u2');
+    expect(at(1640)).toBe('u2');
+    // Después de la última unidad no queda ninguna fija; al volver, sí.
+    expect(at(1641)).toBeNull();
+    expect(at(800)).toBe('u1');
+    expect(pinnedUnitId([], 500, 4, 60)).toBeNull();
   });
 
   it('da estrellas según la mejor precisión', () => {

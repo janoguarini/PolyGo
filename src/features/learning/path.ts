@@ -58,6 +58,26 @@ export function mapLayout(
   return { points, height: y };
 }
 
+/** Dónde empieza una unidad, en coordenadas del contenido; `unitId` null: lo que sigue a la última. */
+export interface UnitTop {
+  unitId: string | null;
+  top: number;
+}
+
+/**
+ * Unidad de la tarjeta fija (una sola a la vez): la primera se fija cuando su propia tarjeta llega
+ * arriba; las siguientes la reemplazan recién cuando su comienzo llega a la tarjeta (`cardBottom`).
+ */
+export function pinnedUnitId(
+  tops: readonly UnitTop[],
+  scrollY: number,
+  cardTop: number,
+  cardBottom: number,
+): string | null {
+  const reached = tops.filter((u, i) => u.top < scrollY + (i === 0 ? cardTop : cardBottom));
+  return reached.at(-1)?.unitId ?? null;
+}
+
 /** Curva SVG entre dos centros con tangentes verticales (tramo suave). */
 export function segmentPath(from: PathPoint, to: PathPoint): string {
   const midY = (from.y + to.y) / 2;

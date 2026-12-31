@@ -55,6 +55,7 @@ import {
   segmentPath,
   type LessonKind,
   type PathPoint,
+  type UnitTop,
 } from '../path';
 import { pathStrings } from '../strings';
 
@@ -99,12 +100,6 @@ interface PathNode {
 export interface PathViewport {
   top: number;
   bottom: number;
-}
-
-/** Dónde empieza una unidad, en coordenadas del contenido; `unitId` null: lo que sigue a la última. */
-export interface UnitTop {
-  unitId: string | null;
-  top: number;
 }
 
 interface Props {
@@ -152,7 +147,8 @@ interface PathMeasures {
 }
 
 /**
- * Mapa de aprendizaje: por cada unidad, su tarjeta y el recorrido de sus lecciones (en el orden real
+ * Mapa de aprendizaje: la tarjeta de la primera unidad, una línea al empezar cada una de las otras (su
+ * título lo muestra la tarjeta fija de la pantalla al llegar, nunca dos a la vez) y el recorrido de sus lecciones (en el orden real
  * del currículo). Los nodos van sin texto: el título y las estrellas aparecen al tocar cada uno.
  */
 export function LessonPath({
@@ -313,7 +309,7 @@ export function LessonPath({
               scheduleMeasures();
             }}
           >
-            <UnitHeader unit={unit} />
+            {index === 0 ? <UnitHeader unit={unit} /> : <UnitDivider unit={unit} />}
             <PathSection
               unitId={unit.id}
               firstIndex={first}
@@ -422,6 +418,29 @@ function buildSections(units: UnitWithStatus[], t: Strings) {
     return { unit, first, nodes, height };
   });
   return { sections, nextIndex, currentUnitId: currentUnitId as string | null, currentNodeY };
+}
+
+/** Comienzo de una unidad en el camino: una línea con su número. */
+function UnitDivider({ unit }: { unit: UnitWithStatus }) {
+  const styles = useStyles();
+  const t = useStrings(pathStrings);
+  return (
+    <View
+      style={styles.divider}
+      accessible
+      accessibilityRole="header"
+      // La tarjeta fija no la lee el lector de pantalla: el título y el avance van acá.
+      accessibilityLabel={`${t.unitN(unit.position)}: ${unit.title}. ${t.unitProgress(
+        `${unit.completedCount}/${unit.lessons.length}`,
+      )}`}
+    >
+      <View style={styles.dividerLine} />
+      <Text variant="overline" color="textStrong" style={styles.dividerText}>
+        {t.unitN(unit.position)}
+      </Text>
+      <View style={styles.dividerLine} />
+    </View>
+  );
 }
 
 /** Título de una unidad: el mismo en el camino y fijo arriba mientras se recorre (Aprender). */
@@ -855,6 +874,19 @@ const useStyles = themedStyles(() =>
     bannerTitle: { fontSize: 16, lineHeight: 20 },
     bannerDescription: { fontSize: 12, lineHeight: 16 },
     bannerCount: { fontSize: 12, lineHeight: 14, fontWeight: '700' },
+
+    divider: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    dividerLine: {
+      flex: 1,
+      height: 2,
+      borderRadius: 1,
+      backgroundColor: 'rgba(196, 181, 253, 0.4)',
+    },
+    dividerText: {
+      textShadowColor: colors.backgroundDeep,
+      textShadowRadius: 6,
+      textShadowOffset: { width: 0, height: 1 },
+    },
 
     path: { width: '100%' },
     nodeSlot: { position: 'absolute', width: MAP_NODE_SIZE, alignItems: 'center' },

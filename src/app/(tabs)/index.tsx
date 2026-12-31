@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { router, useIsFocused } from 'expo-router';
 import { ArrowDown, ArrowUp, ChevronRight, Flame, Snowflake } from 'lucide-react-native';
 import { useRef, useState } from 'react';
@@ -36,7 +37,6 @@ import {
   LessonPath,
   UnitHeader,
   type PathViewport,
-  type UnitTop,
 } from '@/features/learning/components/LessonPath';
 import { PathScenery } from '@/features/learning/components/PathScenery';
 import { StreakCalendar } from '@/features/learning/components/StreakCalendar';
@@ -48,6 +48,7 @@ import {
 } from '@/features/learning/components/StreakRiskBanner';
 import { useCurriculum, useLearningSummary } from '@/features/learning/hooks';
 import { pathLevel } from '@/features/learning/curriculum';
+import { pinnedUnitId, type UnitTop } from '@/features/learning/path';
 import { WarmLesson } from '@/features/learning/lessonWarmup';
 import { daysLabel } from '@/features/learning/streak';
 import { flameTier } from '@/features/learning/streakLevels';
@@ -72,8 +73,8 @@ import { learnStrings } from '@/i18n/screens/learn';
 
 /** Fracción del alto visible donde queda la lección actual al centrarla. */
 const FOCUS_RATIO = 0.4;
-/** Alto aproximado del título de unidad fijo: lo que queda debajo no se ve. */
-const PINNED_HEIGHT = 72;
+/** Alto de la tarjeta de unidad fija hasta que se mide. */
+const PINNED_HEIGHT = 64;
 /**
  * Android: el camino de un nivel son ~170 lecciones y cada una dibuja varios SVG (ícono, candado,
  * estrellas, tramos). En Android cada SVG es una vista que se pinta en su propio bitmap: montarlas todas
@@ -118,13 +119,21 @@ export default function HomeScreen() {
   // cercanas (LessonPath → viewport). En iOS se dibuja todo, como siempre.
   const [pathViewport, setPathViewport] = useState<PathViewport | null>(null);
 
-  // Unidad cuyo título ya pasó por arriba: queda fijo hasta que llega el de la siguiente.
+  // Unidad que estás recorriendo: su tarjeta queda fija arriba y cambia al llegar a la siguiente.
   const unitTops = useRef<UnitTop[]>([]);
   const scrollY = useRef(0);
+  const pinnedBottom = useRef(spacing.xs + PINNED_HEIGHT);
   const [pinnedId, setPinnedId] = useState<string | null>(null);
   const updatePinned = () => {
-    const passed = unitTops.current.filter((u) => u.top < scrollY.current + spacing.xs);
-    setPinnedId(passed.at(-1)?.unitId ?? null);
+    setPinnedId(
+      // Cambia cuando la línea de la unidad siguiente ya se mete debajo de la tarjeta.
+      pinnedUnitId(
+        unitTops.current,
+        scrollY.current,
+        spacing.xs,
+        pinnedBottom.current - spacing.sm,
+      ),
+    );
   };
 
   const scrollToCurrent = (animated: boolean) => {
@@ -145,7 +154,7 @@ export default function HomeScreen() {
     const next =
       y === null
         ? null
-        : y < contentOffset.y + (pinnedId ? PINNED_HEIGHT : 0)
+        : y < contentOffset.y + (pinnedId ? pinnedBottom.current : 0)
           ? 'up'
           : y > contentOffset.y + layoutMeasurement.height
             ? 'down'
@@ -330,7 +339,7 @@ export default function HomeScreen() {
       overlay={
         <>
           {pinnedUnit ? (
-            // Copia fija del título que ya pasó: el lector de pantalla lee el del camino.
+            // El lector de pantalla lee el título en el camino.
             <View
               testID="pinned-unit"
               style={styles.pinned}
@@ -338,7 +347,19 @@ export default function HomeScreen() {
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
             >
-              <View style={styles.pinnedColumn}>
+              {/* Lo que pasa por detrás se funde con el encabezado: no asoma por encima de la tarjeta. */}
+              <LinearGradient
+                colors={[colors.background, colors.background, `${colors.background}00`]}
+                locations={[0, 0.3, 1]}
+                style={StyleSheet.absoluteFill}
+                pointerEvents="none"
+              />
+              <View
+                style={styles.pinnedColumn}
+                onLayout={(e) => {
+                  pinnedBottom.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height;
+                }}
+              >
                 <UnitHeader unit={pinnedUnit} />
               </View>
             </View>
@@ -447,7 +468,14 @@ const useStyles = themedStyles(() =>
     freezeBadge: { flexDirection: 'row', alignItems: 'center', gap: 2, marginLeft: 2 },
     riskPressed: { opacity: 0.85 },
     content: { paddingTop: spacing.sm, paddingBottom: spacing.huge * 2 },
-    pinned: { position: 'absolute', top: spacing.xs, left: 0, right: 0, alignItems: 'center' },
+    pinned: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      paddingTop: spacing.xs,
+      alignItems: 'center',
+    },
     // Mismo ancho que el contenido del scroll (en la web, la columna centrada de Screen).
     pinnedColumn: {
       width: '100%',

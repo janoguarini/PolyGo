@@ -186,8 +186,12 @@ describe('ventana de dibujo (Android)', () => {
       expect(screen.getByRole('button', { name: firstOf(n) })).toBeTruthy();
     for (const n of [1, 5, 6])
       expect(screen.queryByRole('button', { name: firstOf(n) })).toBeNull();
-    // Las tarjetas de todas las unidades siguen, y cada recorrido conserva su lugar.
-    for (const n of [1, 5, 6]) expect(screen.getByText(`👋 Unidad ${n}`)).toBeTruthy();
+    // Una sola tarjeta (la primera); de las otras, su línea con el número y sin el nombre.
+    expect(screen.getByText('👋 Unidad 1')).toBeTruthy();
+    for (const n of [2, 3, 4, 5, 6]) {
+      expect(screen.getByText(`UNIDAD ${n}`)).toBeTruthy();
+      expect(screen.queryByText(new RegExp(`👋 Unidad ${n}`))).toBeNull();
+    }
     expect(screen.getAllByTestId('lesson-map-path')).toHaveLength(units.length);
   });
 
