@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 
 import { createDb } from './harness.mjs';
 import {
-  RANKED_BANK_LANGUAGES,
+  FIRST_BANK_LANGUAGES,
   advancedWords,
   rankedBankWords,
 } from '../../content/ranked-bank/index.ts';
@@ -39,7 +39,7 @@ test('carga: cada idioma con su banco completo y sus objetos con emoji; recargar
   await db.exec(DDL); // idempotente
   await db.exec(DATA); // trae su propio postcheck por idioma
   await db.exec(DATA);
-  for (const language of RANKED_BANK_LANGUAGES) {
+  for (const language of FIRST_BANK_LANGUAGES) {
     const all = rankedBankWords(language);
     assert.equal(await count('language_code = $1 and is_published', [language]), all.length);
     assert.equal(
@@ -86,7 +86,7 @@ test('las restricciones rechazan niveles y emojis inválidos', async () => {
 
 test('reversión: datos y después estructura; el banco vuelve a como estaba', async () => {
   await db.exec(DATA_DOWN);
-  for (const language of RANKED_BANK_LANGUAGES) {
+  for (const language of FIRST_BANK_LANGUAGES) {
     assert.equal(
       await count('language_code = $1 and is_published', [language]),
       advancedWords(language).length,

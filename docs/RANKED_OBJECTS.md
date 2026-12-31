@@ -8,7 +8,7 @@ Quinto microjuego del Arcade de Ranked: se ve un emoji grande y se elige, entre 
 dice ese objeto en el idioma que se aprende. Las cuatro opciones son siempre objetos con imagen, así
 que ninguna se descarta sola.
 
-- **Lista:** `content/ranked-bank/pictures.ts`, con 238 objetos en los 6 idiomas (en, es, pt, it, fr,
+- **Lista:** `content/ranked-bank/pictures.ts`, con 238 objetos en los 8 idiomas (alemán y japonés: docs/RANKED_DE_JA.md; en, es, pt, it, fr,
   zh) y estos niveles: A1 48 · A2 56 · B1 77 · B2 57.
 - **Dificultad por rango** (la mezcla de siempre, `RANKED_LEVEL_MIX`):
   - Bronce ve sólo A1: manzana, perro, auto.

@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 
 import { createDb, as } from './harness.mjs';
 import {
-  RANKED_BANK_LANGUAGES,
+  FIRST_BANK_LANGUAGES,
   rankedBankSentences,
   advancedWords as rankedBankWords,
 } from '../../content/ranked-bank/index.ts';
@@ -66,7 +66,7 @@ test('tablas: se crean, cargan todas las filas del contenido y recargar no dupli
 });
 
 test('los seis idiomas: cada uno con todas sus filas; el chino se guarda bien', async () => {
-  for (const language of RANKED_BANK_LANGUAGES) {
+  for (const language of FIRST_BANK_LANGUAGES) {
     const n = async (table) =>
       Number(
         (
@@ -84,7 +84,12 @@ test('los seis idiomas: cada uno con todas sus filas; el chino se guarda bien', 
     'select tokens, answer, translations from public.ranked_bank_sentences where id = $1',
     [zh.id],
   );
-  assert.deepEqual(row, { tokens: zh.tokens, answer: zh.answer, translations: zh.translations });
+  // La carga original sólo trae español; los otros idiomas llegaron con migraciones posteriores.
+  assert.deepEqual(row, {
+    tokens: zh.tokens,
+    answer: zh.answer,
+    translations: { es: zh.translations.es },
+  });
   assert.doesNotMatch(row.answer, / /);
 });
 
