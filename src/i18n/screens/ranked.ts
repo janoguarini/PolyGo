@@ -7,6 +7,7 @@ export const rankedScreenStrings = defineStrings({
     leaderboardA11y: (position: number | null | undefined) =>
       position ? `Clasificación: estás en el puesto ${position} del mundo` : 'Clasificación',
     top: 'Top',
+    season: (n: number) => `Temporada ${n}`,
     seasonEnds: (season: string, date: string) => `${season} · Termina el ${date}`,
     modeWordRush: 'MODO · WORD RUSH',
     comingSoon: (code: string | null | undefined) =>
@@ -39,6 +40,7 @@ export const rankedScreenStrings = defineStrings({
     leaderboardA11y: (position: number | null | undefined) =>
       position ? `Leaderboard: you’re number ${position} in the world` : 'Leaderboard',
     top: 'Top',
+    season: (n: number) => `Season ${n}`,
     seasonEnds: (season: string, date: string) => `${season} · Ends ${date}`,
     modeWordRush: 'MODE · WORD RUSH',
     comingSoon: (code: string | null | undefined) =>
@@ -71,6 +73,7 @@ export const rankedScreenStrings = defineStrings({
     leaderboardA11y: (position: number | null | undefined) =>
       position ? `Classificação: você está na posição ${position} do mundo` : 'Classificação',
     top: 'Top',
+    season: (n: number) => `Temporada ${n}`,
     seasonEnds: (season: string, date: string) => `${season} · Termina em ${date}`,
     modeWordRush: 'MODO · WORD RUSH',
     comingSoon: (code: string | null | undefined) =>
@@ -103,6 +106,7 @@ export const rankedScreenStrings = defineStrings({
     leaderboardA11y: (position: number | null | undefined) =>
       position ? `Classifica: sei in posizione ${position} nel mondo` : 'Classifica',
     top: 'Top',
+    season: (n: number) => `Stagione ${n}`,
     seasonEnds: (season: string, date: string) => `${season} · Fine: ${date}`,
     modeWordRush: 'MODALITÀ · WORD RUSH',
     comingSoon: (code: string | null | undefined) =>
@@ -135,6 +139,7 @@ export const rankedScreenStrings = defineStrings({
     leaderboardA11y: (position: number | null | undefined) =>
       position ? `Classement : tu es ${position}e au monde` : 'Classement',
     top: 'Top',
+    season: (n: number) => `Saison ${n}`,
     seasonEnds: (season: string, date: string) => `${season} · Se termine le ${date}`,
     modeWordRush: 'MODE · WORD RUSH',
     comingSoon: (code: string | null | undefined) =>

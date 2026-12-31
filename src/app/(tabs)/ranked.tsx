@@ -41,6 +41,7 @@ import { rankedDisabled } from '@/features/battle/availability';
 import { warmBattleServer } from '@/features/battle/client';
 import { battleStrings } from '@/features/battle/strings';
 import { useActiveSeason, useMyProfile } from '@/features/profile/hooks';
+import { seasonEndDate, seasonNumber } from '@/features/profile/season';
 import { PolysChip } from '@/features/polys/PolysChip';
 import { useMyLeaderboardPosition } from '@/features/ranked/api';
 import { GoldButton } from '@/features/ranked/GoldButton';
@@ -60,6 +61,7 @@ export default function RankedScreen() {
   const locale = useLocale();
   const me = useMyProfile();
   const season = useActiveSeason();
+  const seasonNo = season.data ? seasonNumber(season.data.name) : null;
   const position = useMyLeaderboardPosition(null);
   const scrollRef = useRef<ScrollViewInstance>(null);
   // Con la pestaña a la vista, la conexión al servidor de partidas se precalienta.
@@ -120,10 +122,8 @@ export default function RankedScreen() {
             <CalendarDays color={colors.primarySoft} size={16} />
             <Text variant="caption" color="text" style={styles.seasonText}>
               {t.seasonEnds(
-                season.data.name,
-                new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(
-                  new Date(season.data.ends_at),
-                ),
+                seasonNo === null ? season.data.name : t.season(seasonNo),
+                seasonEndDate(season.data.ends_at, locale),
               )}
             </Text>
           </View>
