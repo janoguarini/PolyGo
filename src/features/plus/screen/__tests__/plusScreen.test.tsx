@@ -131,7 +131,11 @@ const wait = (ms: number) => act(async () => void (await jest.advanceTimersByTim
 /** Todo lo escrito en la pantalla, junto. */
 const written = () => JSON.stringify(screen.toJSON());
 
-async function show(params: Record<string, string> = { source: 'profile' }, ms = 50) {
+async function show(
+  params: Record<string, string> = { source: 'profile' },
+  ms = 50,
+  { contentFirst = false, content = 700 } = {},
+) {
   mockParams = params;
   const client = new QueryClient({ defaultOptions: { queries: { gcTime: Infinity } } });
   await render(
@@ -140,8 +144,9 @@ async function show(params: Record<string, string> = { source: 'profile' }, ms =
     </QueryClientProvider>,
   );
   const scroll = screen.getByTestId('plus-scroll');
+  if (contentFirst) await fireEvent(scroll, 'contentSizeChange', 393, content);
   await fireEvent(scroll, 'layout', { nativeEvent: { layout: { height: 700 } } });
-  await fireEvent(scroll, 'contentSizeChange', 393, 700);
+  if (!contentFirst) await fireEvent(scroll, 'contentSizeChange', 393, content);
   await wait(ms);
 }
 const option = (name: RegExp) => screen.getByRole('radio', { name });
@@ -445,6 +450,15 @@ describe('qué se mide', () => {
     expect(events('plus_closed')).toEqual([
       { source: 'coach_day_two', hero: 'errors', plan: 'monthly', seconds: 3 },
     ]);
+  });
+
+  it.each([
+    [700, true],
+    [900, false],
+  ])('las medidas pueden llegar al revés (alto %d): se mide igual', async (content, fits) => {
+    mockOffer = store(7, 7);
+    await show({ source: 'profile' }, 3000, { contentFirst: true, content });
+    expect(events('plus_ready')).toMatchObject([{ fits }]);
   });
 
   it('empezar los días gratis no es una venta, y después no cuenta como cierre', async () => {

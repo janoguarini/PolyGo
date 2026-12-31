@@ -210,7 +210,12 @@ export default function PlusScreen() {
   const insets = useSafeAreaInsets();
   const [measured, setMeasured] = useState<number | null>(null);
   const [contentFits, setContentFits] = useState<boolean | null>(null);
-  const viewport = useRef(0);
+  const heights = useRef({ viewport: 0, content: 0 });
+  /** Cualquiera de los dos altos puede llegar primero, o cambiar después. */
+  const checkFit = (changed: Partial<typeof heights.current>) => {
+    const { viewport, content } = Object.assign(heights.current, changed);
+    if (viewport > 0 && content > 0) setContentFits(content <= viewport + 1);
+  };
   const width = Math.min(window.width, MAX_WIDTH) - SIDE * 2;
   const usable = (measured ?? window.height) - insets.top - insets.bottom;
   const grow = Math.min(MAX_FONT, Math.max(1, window.fontScale));
@@ -679,12 +684,8 @@ export default function PlusScreen() {
         contentInsetAdjustmentBehavior="never"
         alwaysBounceVertical={false}
         showsVerticalScrollIndicator={scrolls}
-        onLayout={(e) => {
-          viewport.current = e.nativeEvent.layout.height;
-        }}
-        onContentSizeChange={(_, height) => {
-          if (viewport.current > 0) setContentFits(height <= viewport.current + 1);
-        }}
+        onLayout={(e) => checkFit({ viewport: e.nativeEvent.layout.height })}
+        onContentSizeChange={(_, content) => checkFit({ content })}
         contentContainerStyle={[
           styles.page,
           {
