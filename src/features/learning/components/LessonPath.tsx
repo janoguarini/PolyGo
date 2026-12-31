@@ -894,8 +894,8 @@ const useStyles = themedStyles(() =>
       backgroundColor: 'rgba(196, 181, 253, 0.4)',
     },
     dividerText: {
-      fontSize: 20,
-      lineHeight: 26,
+      fontSize: 18,
+      lineHeight: 24,
       fontWeight: '800',
       letterSpacing: 1.5,
       textShadowColor: colors.backgroundDeep,
