@@ -30,6 +30,8 @@ export interface Unconfirmed {
   /** Hora del teléfono a la que empezó (ms). El servidor no guarda lecciones de hace más de 3 horas. */
   startedAt: number | null;
   state: SaveState;
+  /** El servidor la rechazó alguna vez por falta de energía: se avisa hasta que se guarda, y al guardarse. */
+  owed?: boolean;
   /** Momento del último cambio, en el orden de energyTick(). */
   at: number;
 }
@@ -41,15 +43,31 @@ export const energyTick = (): number => ++ticks;
 type Entries = readonly Unconfirmed[];
 export const unconfirmedStore = createStore<{ entries: Entries }>(() => ({ entries: [] }));
 
+const withState = (e: Omit<Unconfirmed, 'at'>, state: SaveState): Unconfirmed => ({
+  ...e,
+  state,
+  owed: e.owed || state === 'no_energy',
+  at: energyTick(),
+});
+
 export function putUnconfirmed(entry: Omit<Unconfirmed, 'at'>): void {
-  unconfirmedStore.setState(({ entries }) => ({
-    entries: [...entries.filter((e) => e.id !== entry.id), { ...entry, at: energyTick() }],
-  }));
+  unconfirmedStore.setState(({ entries }) => {
+    const before = entries.find((e) => e.id === entry.id);
+    // Reenviar una que espera energía no la saca de la espera: sale cuando el servidor contesta.
+    const state =
+      before?.state === 'no_energy' && entry.state === 'sending' ? before.state : entry.state;
+    return {
+      entries: [
+        ...entries.filter((e) => e.id !== entry.id),
+        withState({ ...entry, owed: before?.owed }, state),
+      ],
+    };
+  });
 }
 
 export function setUnconfirmed(id: string, state: SaveState): void {
   unconfirmedStore.setState(({ entries }) => ({
-    entries: entries.map((e) => (e.id === id ? { ...e, state, at: energyTick() } : e)),
+    entries: entries.map((e) => (e.id === id ? withState(e, state) : e)),
   }));
 }
 

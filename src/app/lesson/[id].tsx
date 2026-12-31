@@ -47,6 +47,7 @@ import {
 } from '@/features/learning/lessonSaves';
 import { useEnergy } from '@/features/plus/api';
 import { saveDeadline } from '@/features/plus/saveDeadline';
+import { energyStrings } from '@/features/plus/strings';
 import { grantLessonPolysInstantly } from '@/features/polys/instantLessonPolys';
 import { useXp, type XpState } from '@/features/xp/api';
 import { useLevelUpGate } from '@/features/xp/useLevelUpGate';
@@ -69,6 +70,7 @@ export default function LessonScreenWithLanguage() {
 
 function LessonScreen() {
   const t = useStrings(lessonStrings);
+  const te = useStrings(energyStrings);
   const locale = useLocale();
   const { id, from } = useLocalSearchParams<{ id: string; from?: string }>();
   const content = useLessonContent(id);
@@ -357,7 +359,7 @@ function LessonScreen() {
   const problem = saved
     ? null
     : needsEnergy
-      ? { title: t.energyTitle, message: t.energyBody(deadline) }
+      ? { title: t.energyTitle, message: te.outUnsaved(deadline) }
       : lost
         ? { title: t.rejectedTitle, message: t.rejectedBody }
         : saveState === 'server'

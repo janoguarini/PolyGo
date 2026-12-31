@@ -25,6 +25,12 @@ const WAIT_FOR_AD_MS = 10_000;
 /** Y a la base, para saber si hay regalo: con mala señal no se suma otra espera larga. */
 const GIFT_WAIT_MS = 3_000;
 
+/** ¿Se le puede ofrecer un video? Con una lección sin guardar cuenta lo que tiene el servidor. */
+export function useVideoOffer(view: EnergyNow): boolean {
+  const canServe = useAdsState(adsCanServe);
+  return adsEnabled && canServe && !view.plus && view.energy + (view.reserved ?? 0) < view.max;
+}
+
 /**
  * «Ver video · +1 de energía» (AdMob recompensado). Sólo aparece si hay anuncios, no es Plus, la
  * energía no está llena. Sin límite de videos por día (migración 20270202120000).
@@ -37,25 +43,41 @@ const GIFT_WAIT_MS = 3_000;
  * Sin video dos veces seguidas (la carga que se hace sola al abrir el panel también cuenta), la base
  * puede regalar 1 de energía, una vez por día.
  */
-export function AdEnergyButton({ view }: { view: EnergyNow }) {
+export function AdEnergyButton({
+  view,
+  lessonWaiting = false,
+  savedAt = 0,
+  onWatch,
+}: {
+  view: EnergyNow;
+  /** La energía que llegue es para una lección sin guardar: «+1» recién si sobra. */
+  lessonWaiting?: boolean;
+  /** Momento (energyTick) en que se guardó esa lección, mientras se muestra la confirmación. */
+  savedAt?: number;
+  onWatch?: () => void;
+}) {
   const styles = useStyles();
   const t = useStrings(energyStrings);
   const qc = useQueryClient();
-  const canServe = useAdsState(adsCanServe);
+  const offer = useVideoOffer(view);
   // Lo que tiene el servidor: con una lección sin guardar, la energía del video se ve acá aunque ya
   // esté destinada a esa lección.
   const serverEnergy = view.energy + (view.reserved ?? 0);
-  const offer = adsEnabled && canServe && !view.plus && serverEnergy < view.max;
   const [phase, setPhase] = useState<Phase>('idle');
   const [energyAtStart, setEnergyAtStart] = useState(serverEnergy);
   // La energía del video ya se usó (guardó una lección pendiente): se puede ver otro.
   const [seenEnergy, setSeenEnergy] = useState(serverEnergy);
   if (seenEnergy !== serverEnergy) {
     setSeenEnergy(serverEnergy);
-    if (serverEnergy < seenEnergy && phase !== 'loading') {
-      setPhase('idle');
+    if (serverEnergy < seenEnergy) {
       setEnergyAtStart(serverEnergy);
+      if (phase !== 'loading') setPhase('idle');
     }
+  }
+  const [seenSaved, setSeenSaved] = useState(savedAt);
+  if (savedAt > seenSaved) {
+    setSeenSaved(savedAt);
+    if (phase !== 'loading') setPhase('idle');
   }
 
   // Deja el video cargado mientras el panel está abierto: al tocar, sale enseguida.
@@ -79,7 +101,9 @@ export function AdEnergyButton({ view }: { view: EnergyNow }) {
     return () => clearInterval(timer);
   }, [phase, credited, qc]);
 
-  if (credited || phase === 'done' || phase === 'gift' || phase === 'late') {
+  // Ya está sumada, pero se está usando en la lección que faltaba guardar.
+  const using = lessonWaiting && (credited || phase === 'done');
+  if (!using && (credited || phase === 'done' || phase === 'gift' || phase === 'late')) {
     const ok = credited || phase !== 'late';
     return (
       <Text variant="caption" color={ok ? 'info' : 'textMuted'} align="center">
@@ -87,9 +111,9 @@ export function AdEnergyButton({ view }: { view: EnergyNow }) {
       </Text>
     );
   }
-  if (!offer) return null;
+  if (!offer && !using) return null;
 
-  const busy = phase === 'loading' || phase === 'crediting';
+  const busy = phase === 'loading' || phase === 'crediting' || using;
   /** Canjea el ticket; true si la energía ya se sumó. Un video muy corto se reintenta una vez. */
   const claimNow = async (ticket: string | null): Promise<boolean> => {
     if (!ticket) return false;
@@ -136,6 +160,7 @@ export function AdEnergyButton({ view }: { view: EnergyNow }) {
   };
   const watch = async () => {
     if (busy) return;
+    onWatch?.();
     setPhase('loading');
     setEnergyAtStart(serverEnergy);
     const startedAt = Date.now();
@@ -152,7 +177,7 @@ export function AdEnergyButton({ view }: { view: EnergyNow }) {
       setPhase('crediting');
       if (await claimNow(await ticket)) {
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-        setPhase('done');
+        setPhase((now) => (now === 'crediting' ? 'done' : now));
       }
       void qc.invalidateQueries({ queryKey: ['learning', 'energy'] });
     } else if (result.outcome === 'not_ready') {
@@ -182,7 +207,7 @@ export function AdEnergyButton({ view }: { view: EnergyNow }) {
         )}
         <View style={styles.flex}>
           <Text variant="bodyStrong" color="textStrong">
-            {phase === 'loading' ? t.adLoading : phase === 'crediting' ? t.adCrediting : t.adWatch}
+            {phase === 'loading' ? t.adLoading : busy ? t.adCrediting : t.adWatch}
           </Text>
         </View>
       </Pressable>

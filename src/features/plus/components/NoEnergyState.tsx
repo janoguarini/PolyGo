@@ -9,7 +9,7 @@ import { ENERGY } from '@shared/energy';
 import { Button, LoadingState, Screen, Text, colors, spacing, useTheme } from '@/design-system';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { EXPERIMENTS, useExperiment, useForced } from '@/features/experiments';
-import { useLocale, useStrings } from '@/i18n';
+import { useStrings } from '@/i18n';
 import { plusStrings } from '@/i18n/screens/plus';
 import { plusTrialStrings } from '@/i18n/screens/plusTrial';
 import { track } from '@/lib/analytics';
@@ -17,10 +17,9 @@ import { track } from '@/lib/analytics';
 import { plusHref } from '../plusLink';
 import { plusOfferQuery, storeSupported } from '../purchases';
 import { energyStrings, energyWait } from '../strings';
-import { useUnconfirmed, type EnergyNow } from '../unconfirmed';
-import { AdEnergyButton } from './AdEnergyButton';
+import type { EnergyNow } from '../unconfirmed';
 import { EnergyPanel } from './Energy';
-import { saveDeadline } from '../saveDeadline';
+import { EnergyVideo, useLessonOwed } from './EnergyVideo';
 import { GoldButton } from './GoldButton';
 
 /** Lo que se espera el precio de la tienda; después, la pantalla de siempre. */
@@ -46,11 +45,8 @@ export function NoEnergyState({
   const tp = useStrings(plusStrings);
   const tt = useStrings(plusTrialStrings);
   const userId = useAuth().session?.user.id ?? 'anonymous';
-  const locale = useLocale();
-  // Una lección terminada que quedó sin guardar por esto: la próxima energía es para ella.
-  const unsaved = useUnconfirmed((all) =>
-    all.find((e) => e.userId === userId && e.state === 'no_energy'),
-  );
+  // La próxima energía es para la lección que quedó sin guardar (lo explica EnergyVideo), no para ésta.
+  const owed = useLessonOwed();
   const offer = useQuery(plusOfferQuery(userId));
   const price =
     offer.data?.status === 'available' ? (offer.data.offer.monthly?.priceString ?? null) : null;
@@ -89,9 +85,7 @@ export function NoEnergyState({
         {t.outTitle}
       </Text>
       <Text color="textMuted" align="center">
-        {unsaved?.startedAt
-          ? t.outUnsaved(saveDeadline(unsaved.startedAt, locale))
-          : `${recharge} ${t.outMeanwhile}`}
+        {owed ? t.outMeanwhile : `${recharge} ${t.outMeanwhile}`}
       </Text>
     </View>
   );
@@ -117,7 +111,7 @@ export function NoEnergyState({
               sublabel={offered}
               onPress={() => router.push(plusHref('no_energy', 'energy'))}
             />
-            <AdEnergyButton view={view} />
+            <EnergyVideo view={view} />
             {ranked}
           </View>
         }

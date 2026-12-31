@@ -11,6 +11,7 @@ import type { EnergySnapshot } from '@shared/energy';
 
 import { __resetUnconfirmed } from '@/features/plus/unconfirmed';
 import { __resetWarmLessons, WarmLesson } from '@/features/learning/lessonWarmup';
+import { lessonOutbox } from '@/features/learning/lessonOutbox';
 import { LessonOutboxReplay } from '@/features/learning/LessonOutboxReplay';
 import { __setInterfaceLanguageForTests } from '@/i18n';
 
@@ -427,7 +428,6 @@ it('el servidor guardó pero la respuesta se perdió: el reenvío no la guarda n
   await settle(100);
   expect(mockServer.charges).toBe(1);
   const { resendLessons } = jest.requireActual('@/features/learning/lessonSaves');
-  const { lessonOutbox } = jest.requireActual('@/features/learning/lessonOutbox');
   await act(async () => {
     const sessionId = [...mockServer.saved][0]!;
     await lessonOutbox.put('u1', {
@@ -477,6 +477,39 @@ describe('energía gastada en otro teléfono', () => {
     await press('Siguiente lección');
     await follow();
     expect(screen.getByText('SIN ENERGÍA')).toBeTruthy();
+  });
+
+  it('con otra más vieja pendiente: el video guarda ésa y sigue ofreciendo otro para ésta', async () => {
+    await lessonOutbox.put('u1', {
+      sessionId: 'vieja',
+      kind: 'lesson',
+      lessonId: 'l1',
+      startedAt: new Date(Date.now() - 20 * 60_000),
+      attempts: [],
+    });
+    lessonOutbox.release('vieja');
+    mockServer.energy = 2;
+    mockServer.fail = network();
+    await open('l1');
+    mockServer.fail = null;
+    mockServer.energy = 0;
+    await press('JUGANDO');
+    await act(async () => foreground('active'));
+    await settle(100);
+    await press('Conseguir energía');
+    // Ni un momento se va de esta pantalla mientras se reenvían las dos.
+    mockServer.energy = 1;
+    await act(() => qc.invalidateQueries({ queryKey: ['learning', 'energy'] }));
+    for (let i = 0; i < 20; i++) {
+      expect(screen.getByText('SIN ENERGÍA')).toBeTruthy();
+      await settle(1);
+    }
+    expect([...mockServer.saved]).toEqual(['vieja']);
+    mockServer.energy = 1;
+    await act(() => qc.invalidateQueries({ queryKey: ['learning', 'energy'] }));
+    await settle(100);
+    expect(screen.getByText('GUARDADA')).toBeTruthy();
+    expect(mockServer.charges).toBe(2);
   });
 
   it('con Plus se guarda sola y no gasta', async () => {

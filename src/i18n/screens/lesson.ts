@@ -14,11 +14,9 @@ export const lessonStrings = defineStrings({
     getEnergy: 'Conseguir energía',
     retrySave: 'Reintentar guardado',
     energyTitle: 'Faltó energía para guardarla',
-    energyBody: (time: string) =>
-      `Tu lección quedó en este teléfono. Si consigues energía antes de las ${time}, se guarda sola con esa energía. Después ya no se puede guardar.`,
     networkTitle: 'No se pudo guardar por la conexión',
     networkBody: (time: string) =>
-      `Tu lección quedó en este teléfono. Se guarda sola si vuelve la conexión antes de las ${time}.`,
+      `Tu lección quedó en este teléfono. Se guarda al volver la conexión, con PolyGo abierta, antes de las ${time}.`,
     serverTitle: 'No se pudo guardar ahora',
     serverBody: (time: string) =>
       `Tu lección quedó en este teléfono. Inténtalo de nuevo antes de las ${time}.`,
@@ -42,11 +40,9 @@ export const lessonStrings = defineStrings({
     getEnergy: 'Get energy',
     retrySave: 'Try saving again',
     energyTitle: 'Not enough energy to save it',
-    energyBody: (time: string) =>
-      `Your lesson is still on this phone. If you get energy before ${time}, it saves itself using that energy. After that, it can’t be saved.`,
     networkTitle: 'Couldn’t save because of your connection',
     networkBody: (time: string) =>
-      `Your lesson is still on this phone. It saves itself if you’re back online before ${time}.`,
+      `Your lesson is still on this phone. It saves when you’re back online, with PolyGo open, before ${time}.`,
     serverTitle: 'Couldn’t save right now',
     serverBody: (time: string) => `Your lesson is still on this phone. Try again before ${time}.`,
     rejectedTitle: 'This lesson wasn’t saved',
@@ -70,11 +66,9 @@ export const lessonStrings = defineStrings({
     getEnergy: 'Conseguir energia',
     retrySave: 'Tentar salvar de novo',
     energyTitle: 'Faltou energia para salvar',
-    energyBody: (time: string) =>
-      `Sua lição ficou neste celular. Se você conseguir energia antes das ${time}, ela é salva sozinha com essa energia. Depois disso, não dá mais para salvar.`,
     networkTitle: 'Não foi possível salvar por causa da conexão',
     networkBody: (time: string) =>
-      `Sua lição ficou neste celular. Ela é salva sozinha se a conexão voltar antes das ${time}.`,
+      `Sua lição ficou neste celular. Ela é salva quando a conexão voltar, com o PolyGo aberto, antes das ${time}.`,
     serverTitle: 'Não foi possível salvar agora',
     serverBody: (time: string) => `Sua lição ficou neste celular. Tente de novo antes das ${time}.`,
     rejectedTitle: 'Esta lição não foi salva',
@@ -97,11 +91,9 @@ export const lessonStrings = defineStrings({
     getEnergy: 'Ottieni energia',
     retrySave: 'Riprova a salvare',
     energyTitle: 'Non c’era energia per salvarla',
-    energyBody: (time: string) =>
-      `La lezione è rimasta su questo telefono. Se ottieni energia prima delle ${time}, si salva da sola con quella energia. Dopo non si potrà più salvare.`,
     networkTitle: 'Impossibile salvare per la connessione',
     networkBody: (time: string) =>
-      `La lezione è rimasta su questo telefono. Si salva da sola se la connessione torna prima delle ${time}.`,
+      `La lezione è rimasta su questo telefono. Si salva quando torna la connessione, con PolyGo aperta, prima delle ${time}.`,
     serverTitle: 'Impossibile salvare adesso',
     serverBody: (time: string) =>
       `La lezione è rimasta su questo telefono. Riprova prima delle ${time}.`,
@@ -125,11 +117,9 @@ export const lessonStrings = defineStrings({
     getEnergy: 'Obtenir de l’énergie',
     retrySave: 'Réessayer d’enregistrer',
     energyTitle: 'Pas assez d’énergie pour l’enregistrer',
-    energyBody: (time: string) =>
-      `Ta leçon est restée sur ce téléphone. Si tu obtiens de l’énergie avant ${time}, elle s’enregistre toute seule avec cette énergie. Après, ce ne sera plus possible.`,
     networkTitle: 'Impossible d’enregistrer à cause de la connexion',
     networkBody: (time: string) =>
-      `Ta leçon est restée sur ce téléphone. Elle s’enregistre toute seule si la connexion revient avant ${time}.`,
+      `Ta leçon est restée sur ce téléphone. Elle s’enregistre au retour de la connexion, avec PolyGo ouverte, avant ${time}.`,
     serverTitle: 'Impossible d’enregistrer pour le moment',
     serverBody: (time: string) => `Ta leçon est restée sur ce téléphone. Réessaie avant ${time}.`,
     rejectedTitle: 'Cette leçon n’a pas été enregistrée',

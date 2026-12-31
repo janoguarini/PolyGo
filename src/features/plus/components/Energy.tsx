@@ -13,7 +13,7 @@ import { getStrings, useStrings } from '@/i18n';
 import { useEnergy } from '../api';
 import { plusHref, type PlusSource } from '../plusLink';
 import { energyStrings, energyWait } from '../strings';
-import { AdEnergyButton } from './AdEnergyButton';
+import { EnergyVideo } from './EnergyVideo';
 import { PlusBadge } from './PlusBadge';
 
 /** Texto de estado: «Llena», «Próxima en 2 h 10 min». */
@@ -184,7 +184,7 @@ export function EnergyPanel({
         </View>
       ) : null}
       {/* Sin Plus y con la energía sin llenar: un video da +1 (lo acredita el servidor). */}
-      {view.plus ? null : <AdEnergyButton view={view} />}
+      {view.plus ? null : <EnergyVideo view={view} />}
       {/* Las barras ya explican la energía: sólo un llamado a Plus (sin reglas en texto). */}
       {view.plus ? null : (
         <Pressable

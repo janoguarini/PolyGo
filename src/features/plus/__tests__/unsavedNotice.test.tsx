@@ -23,11 +23,17 @@ jest.mock('@/features/experiments', () => ({
   useForced: () => ({}),
   useExperiment: () => ({ variant: 'control', forced: false, settled: true }),
 }));
-jest.mock('../components/Energy', () => ({ EnergyPanel: () => null }));
-jest.mock('../components/AdEnergyButton', () => ({ AdEnergyButton: () => null }));
-jest.mock('expo-router', () => ({ router: {} }));
+jest.mock('../components/Energy', () => {
+  const { EnergyVideo } = jest.requireActual('../components/EnergyVideo');
+  return { EnergyPanel: () => <EnergyVideo view={mockView} /> };
+});
+jest.mock('../components/AdEnergyButton', () => ({
+  AdEnergyButton: () => null,
+  useVideoOffer: () => false,
+}));
+jest.mock('expo-router', () => ({ router: {}, useIsFocused: () => true }));
 
-const view = {
+const mockView = {
   plus: false,
   energy: 0,
   max: 5,
@@ -47,7 +53,7 @@ it.each(INTERFACE_LANGUAGES)(
     __setInterfaceLanguageForTests(l);
     const startedAt = new Date(2026, 11, 31, 14, 20).getTime();
     putUnconfirmed({ id: 's1', userId: 'u1', lessonId: 'l1', startedAt, state: 'no_energy' });
-    await render(<NoEnergyState view={view} source="lesson" />);
+    await render(<NoEnergyState view={mockView} source="lesson" />);
     // 14:20 + 3 horas.
     expect(screen.getByText(/17:20|0?5:20/)).toBeTruthy();
   },
@@ -55,8 +61,8 @@ it.each(INTERFACE_LANGUAGES)(
 
 it('sin nada pendiente, o con lo pendiente de otra cuenta, el texto es el de siempre', async () => {
   putUnconfirmed({ id: 's1', userId: 'u2', lessonId: 'l1', startedAt: 1, state: 'no_energy' });
-  await render(<NoEnergyState view={view} source="lesson" />);
-  expect(screen.queryByText(/sin guardar/)).toBeNull();
+  await render(<NoEnergyState view={mockView} source="lesson" />);
+  expect(screen.queryByText(/quedó en este teléfono/)).toBeNull();
   expect(screen.getByText(/Ranked y Amigos son gratis/)).toBeTruthy();
 });
 

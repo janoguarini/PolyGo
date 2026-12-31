@@ -104,9 +104,9 @@ jest.mock('@/features/plus/components/Energy', () => {
   const { Text } = jest.requireActual('react-native');
   return { EnergyPanel: () => <Text>PANEL DE HOY</Text> };
 });
-jest.mock('@/features/plus/components/AdEnergyButton', () => {
+jest.mock('@/features/plus/components/EnergyVideo', () => {
   const { Text } = jest.requireActual('react-native');
-  return { AdEnergyButton: () => <Text>VIDEO</Text> };
+  return { EnergyVideo: () => <Text>VIDEO</Text>, useLessonOwed: () => undefined };
 });
 
 // Recompensa
