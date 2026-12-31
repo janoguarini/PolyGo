@@ -36,6 +36,11 @@ export interface PlannedReminder {
   body: string;
 }
 
+/** El de «tu prueba termina…». `endsAt`: de qué prueba habla. */
+export interface TrialReminder extends PlannedReminder {
+  endsAt: string;
+}
+
 /** Cuántos días por delante se programan; se reprograma cada vez que abrís la app o practicás. */
 export const REMINDER_DAYS = 7;
 
@@ -136,6 +141,29 @@ export const SMART_DAYS = 4;
 /** Desde esta hora un aviso ya cubre la noche: con él no hace falta el aviso de racha. */
 const EVENING_HOUR = 17;
 
+/** El aviso de que termina la prueba de Plus es el único de su día. `quiet`: otros días sin avisos. */
+export function withTrial(
+  plan: PlannedNotification[],
+  trial: PlannedReminder | null | undefined,
+  quiet: readonly Date[] = [],
+): PlannedNotification[] {
+  const days = new Set([...quiet, ...(trial ? [trial.date] : [])].map((d) => d.toDateString()));
+  const all = plan.filter((p) => !days.has(p.date.toDateString()));
+  if (trial) {
+    const { date, title, body } = trial;
+    all.push({
+      date,
+      title,
+      body,
+      kind: 'trial',
+      type: 'trial_ending',
+      variant: 'a',
+      route: '/trial-reminder',
+    });
+  }
+  return all.sort((a, b) => a.date.getTime() - b.date.getTime());
+}
+
 const dayIndex = (now: Date, date: Date) =>
   Math.round(
     (new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime() -
@@ -182,6 +210,7 @@ export function planNotifications(
       priority?: readonly SmartType[];
     } | null;
     trial?: PlannedReminder | null;
+    quiet?: readonly Date[];
   } & StreakState,
 ): PlannedNotification[] {
   const { now, prefs, smart } = input;
@@ -236,18 +265,5 @@ export function planNotifications(
       plan.push({ ...alert, kind: 'streak', type: 'streak_alert', variant: 'a', route: '/' });
     }
   }
-  const { trial } = input;
-  const all = trial
-    ? [
-        ...plan.filter((p) => p.date.toDateString() !== trial.date.toDateString()),
-        {
-          ...trial,
-          kind: 'trial' as const,
-          type: 'trial_ending',
-          variant: 'a',
-          route: '/trial-reminder',
-        },
-      ]
-    : plan;
-  return all.sort((a, b) => a.date.getTime() - b.date.getTime());
+  return withTrial(plan, input.trial, input.quiet);
 }

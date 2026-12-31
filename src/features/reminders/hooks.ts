@@ -8,7 +8,7 @@ import { track } from '@/lib/analytics';
 import { EXPERIMENTS, useExperiment } from '@/features/experiments';
 import { useLearningSummary } from '@/features/learning/hooks';
 import { trialNoticeAt, type ActiveTrial } from '@/features/plus/trial';
-import { useActiveTrial } from '@/features/plus/useTrial';
+import { useTrialState } from '@/features/plus/useTrial';
 import type { PushAskSource } from '@/features/push/ask';
 import { usePhonePermission, type PermissionResult } from '@/features/push/permission';
 import { getStrings, useInterfaceLanguage, useLocale } from '@/i18n';
@@ -26,7 +26,7 @@ import { lastMomentEligible } from './plan';
 import { useDayKey, usePlanContext } from './planContext';
 import { EMPTY_TRACK, markPushOpened } from './pushTrack';
 import { useSmartInput } from './smartContext';
-import type { PlannedReminder, ReminderPrefs } from './schedule';
+import type { ReminderPrefs, TrialReminder } from './schedule';
 
 const prefsKey = ['reminders', 'prefs'] as const;
 
@@ -68,12 +68,12 @@ export function useSetReminderPrefs(source: PushAskSource | 'settings' = 'settin
 }
 
 /** «Tu prueba termina el…», 2 días antes del cobro. null si canceló o ya pasó la hora. */
-export function trialReminder(trial: ActiveTrial | null, locale: string): PlannedReminder | null {
+export function trialReminder(trial: ActiveTrial | null, locale: string): TrialReminder | null {
   const date = trialNoticeAt(trial, new Date());
   if (!trial || !date) return null;
   const t = getStrings(plusTrialStrings);
   const ends = new Date(trial.endsAt).toLocaleDateString(locale, { day: 'numeric', month: 'long' });
-  return { date, title: t.pushTitle(ends), body: t.pushBody };
+  return { date, title: t.pushTitle(ends), body: t.pushBody, endsAt: trial.endsAt };
 }
 
 /**
@@ -96,7 +96,7 @@ export function useReminderSync() {
   const language = useInterfaceLanguage();
   // Push inteligente: horario de oro + el mensaje más fuerte del día (smart.ts).
   const smart = useSmartInput(streakDays, activeToday);
-  const trial = useActiveTrial().data ?? null;
+  const trial = useTrialState();
   const locale = useLocale();
   const day = useDayKey();
   // Calendario nuevo: sólo quien puede recibir avisos entra en la prueba.
@@ -126,7 +126,8 @@ export function useReminderSync() {
       p,
       { streakDays, activeToday, streakFreezes, freezePending },
       smart ?? null,
-      trialReminder(trial, locale),
+      // undefined: no se sabe. Entonces el aviso del cobro ya programado no se toca.
+      trial && trialReminder(trial, locale),
       // Mientras faltan sus datos, el de siempre: nunca queda sin avisos.
       ctx ? { ctx, lastMoment } : null,
     ).catch(() => {

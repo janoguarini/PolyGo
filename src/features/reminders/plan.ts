@@ -6,7 +6,13 @@ import { coachMomentsStrings } from '@/i18n/screens/coachMoments';
 
 import { planStrings } from './planStrings';
 import { NIGHTS_MAX, type PushTrack } from './pushTrack';
-import type { PlannedNotification, PlannedReminder, ReminderPrefs, StreakState } from './schedule';
+import {
+  withTrial,
+  type PlannedNotification,
+  type PlannedReminder,
+  type ReminderPrefs,
+  type StreakState,
+} from './schedule';
 import { goldenHour, RANK_GAP_MAX, type SmartContext } from './smart';
 import { smartStrings } from './smartStrings';
 import { reminderStrings } from './strings';
@@ -74,6 +80,8 @@ export interface PlanInput extends StreakState {
   /** Le toca «Tu racha muere en 40 minutos» en lugar de la última llamada. */
   lastMoment?: boolean;
   trial?: PlannedReminder | null;
+  /** Días que ya son del aviso de la prueba: no sale ningún otro. */
+  quiet?: readonly Date[];
   os?: string;
 }
 
@@ -143,7 +151,7 @@ export const fill = (text: string, values: Record<string, string | number>) =>
   );
 
 export function planAvisos(input: PlanInput): PlannedNotification[] {
-  const { now, prefs, ctx, track, streakDays, activeToday, trial, os = Platform.OS } = input;
+  const { now, prefs, ctx, track, streakDays, activeToday, os = Platform.OS } = input;
   const t = getStrings(planStrings);
   const variants = { ...track.variants };
   /** La versión que no salió la última vez: así no hay dos iguales seguidos. */
@@ -315,18 +323,5 @@ export function planAvisos(input: PlanInput): PlannedNotification[] {
     }
   }
 
-  // El aviso de que termina la prueba de Plus es el único de su día.
-  const all: PlannedNotification[] = trial
-    ? [
-        ...plan.filter((p) => p.date.toDateString() !== trial.date.toDateString()),
-        {
-          ...trial,
-          kind: 'trial',
-          type: 'trial_ending',
-          variant: 'a',
-          route: '/trial-reminder',
-        },
-      ]
-    : plan;
-  return all.sort((a, b) => a.date.getTime() - b.date.getTime());
+  return withTrial(plan, input.trial, input.quiet);
 }

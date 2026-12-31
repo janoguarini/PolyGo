@@ -8,7 +8,7 @@ import { deviceStorage } from '@/lib/secureStorage';
 import { usePlus } from './api';
 import { getActiveTrial, plusOfferQuery } from './purchases';
 import { simulatedOffer, useTrialSimulation } from './simulateTrial';
-import { offerTrialDays, trialEnding } from './trial';
+import { offerTrialDays, trialEnding, type ActiveTrial } from './trial';
 
 /** Días gratis que la tienda le da a esta persona; null: ninguno o no se sabe; undefined: preguntando. */
 export function useTrialOfferDays(): number | null | undefined {
@@ -32,6 +32,16 @@ export function useActiveTrial() {
     enabled: Boolean(userId && plus === true),
     staleTime: 10 * 60_000,
   });
+}
+
+/**
+ * Lo mismo, separando «no hay» de «no se sabe»: null = lo dijo la tienda, o el servidor dijo que no tiene
+ * Plus; undefined = ninguno de los dos contestó todavía, o fallaron.
+ */
+export function useTrialState(): ActiveTrial | null | undefined {
+  const plus = usePlus();
+  const { data } = useActiveTrial();
+  return data === undefined && plus === false ? null : data;
 }
 
 const seenKey = (endsAt: string) => `polygo.trial-notice.${Date.parse(endsAt)}`;

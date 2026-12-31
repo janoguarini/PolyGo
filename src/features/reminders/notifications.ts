@@ -23,6 +23,7 @@ import {
   type PlannedReminder,
   type ReminderPrefs,
   type StreakState,
+  type TrialReminder,
 } from './schedule';
 import { smartStrings } from './smartStrings';
 import { reminderStrings } from './strings';
@@ -38,6 +39,8 @@ const STREAK_ALERT_ID = 'streak-alert';
 const SMART_CHANNEL_ID = 'smart-push';
 const SMART_PREFIX = 'smart-push-';
 const TRIAL_ID = 'trial-ending';
+/** Para cuándo quedó programado el de la prueba y de cuál: es lo que se sabe si la tienda no contesta. */
+const TRIAL_KEY = 'polygo.trial-push';
 /** El último plan programado: al reprogramar, lo que ya pasó se informa a PostHog. */
 const PLAN_KEY = 'polygo.push-plan';
 
@@ -121,7 +124,7 @@ export async function requestReminderPermission(source: string): Promise<Permiss
   return requestPhonePermission(source);
 }
 
-export async function cancelReminders() {
+async function cancelReminders({ keepTrial = false } = {}) {
   if (!remindersSupported) return;
   const scheduled = await Notifications.getAllScheduledNotificationsAsync();
   await Promise.all(
@@ -131,11 +134,39 @@ export async function cancelReminders() {
           n.identifier.startsWith(ID_PREFIX) ||
           n.identifier.startsWith(SMART_PREFIX) ||
           n.identifier.startsWith(STREAK_ALERT_ID) ||
-          n.identifier === TRIAL_ID,
+          (n.identifier === TRIAL_ID && !keepTrial),
       )
       .map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)),
   );
 }
+
+interface TrialPush {
+  at: number;
+  endsAt: string;
+}
+
+async function loadTrialPush(): Promise<TrialPush | null> {
+  try {
+    const raw = await deviceStorage.getItem(TRIAL_KEY);
+    const saved = raw ? (JSON.parse(raw) as Partial<TrialPush>) : null;
+    return typeof saved?.at === 'number' ? { at: saved.at, endsAt: saved.endsAt ?? '' } : null;
+  } catch {
+    return null;
+  }
+}
+const saveTrialPush = ({ date, endsAt }: TrialReminder) =>
+  deviceStorage
+    .setItem(TRIAL_KEY, JSON.stringify({ at: date.getTime(), endsAt } satisfies TrialPush))
+    .catch(() => {});
+const forgetTrialPush = () => deviceStorage.removeItem(TRIAL_KEY).catch(() => {});
+
+const trialData = (at: number): PushData => ({
+  kind: 'trial',
+  type: 'trial_ending',
+  variant: 'a',
+  route: '/trial-reminder',
+  at,
+});
 
 /** Panel de pruebas: uno solo, dentro de `seconds`. Al tocarlo hace lo mismo que el de verdad. */
 export async function sendTestNotice(
@@ -168,7 +199,10 @@ function enqueue<T>(work: () => Promise<T>): Promise<T> {
 // Los avisos hablan de la racha y el ELO de una cuenta: con otra (o sin sesión), no van.
 onAccountChange(() => {
   account++;
-  void enqueue(cancelReminders).catch(() => {});
+  void enqueue(async () => {
+    await forgetTrialPush();
+    await cancelReminders();
+  }).catch(() => {});
 });
 /** Cambia con la cuenta: lo que quedó en la cola de la anterior no se programa. */
 let account = 0;
@@ -219,13 +253,16 @@ export interface SmartInput {
  * Reprograma los avisos de los próximos días (el recordatorio elegido, el push inteligente y el
  * aviso de racha; máximo 2 por día). No pide permiso: sin permiso concedido sólo borra los que
  * hubiera.
+ *
+ * `trial`: el de la prueba de Plus; null = no hay prueba (o la canceló); undefined = todavía no se sabe, y
+ * entonces el que ya estaba programado queda como está y su día sigue siendo sólo suyo.
  */
 export function syncReminders(
   prefs: ReminderPrefs,
   state: StreakState,
-  smart: SmartInput | null = null,
-  trial: PlannedReminder | null = null,
-  calendar: CalendarInput | null = null,
+  smart: SmartInput | null,
+  trial: TrialReminder | null | undefined,
+  calendar: CalendarInput | null,
 ): Promise<void> {
   const mine = account;
   return enqueue(async () => {
@@ -234,19 +271,12 @@ export function syncReminders(
 }
 
 /** El de la prueba, apenas da el permiso: no espera a que se rearme el calendario. */
-export function scheduleTrialNotice(trial: PlannedReminder): Promise<void> {
+export function scheduleTrialNotice(trial: TrialReminder): Promise<void> {
   const mine = account;
   return enqueue(async () => {
     if (mine !== account || !remindersSupported) return;
     await ensureChannel();
-    const at = trial.date.getTime();
-    const data: PushData = {
-      kind: 'trial',
-      type: 'trial_ending',
-      variant: 'a',
-      route: '/trial-reminder',
-      at,
-    };
+    const data = trialData(trial.date.getTime());
     await Notifications.scheduleNotificationAsync({
       identifier: TRIAL_ID,
       content: { title: trial.title, body: trial.body, data: { ...data } },
@@ -256,6 +286,7 @@ export function scheduleTrialNotice(trial: PlannedReminder): Promise<void> {
         channelId: CHANNEL_BY_KIND.trial,
       },
     });
+    await saveTrialPush(trial);
   });
 }
 
@@ -263,17 +294,21 @@ async function schedule(
   prefs: ReminderPrefs,
   state: StreakState,
   smart: SmartInput | null,
-  trial: PlannedReminder | null,
+  trial: TrialReminder | null | undefined,
   calendar: CalendarInput | null,
 ) {
   if (!remindersSupported) return;
   const now = new Date();
   await reportDueOnReopen(now.getTime(), smart?.practiceTimes ?? []);
-  await cancelReminders();
+  // Si no se sabe si hay prueba, manda lo que quedó anotado.
+  const kept = trial === undefined ? await loadTrialPush() : null;
+  if (trial !== undefined) await forgetTrialPush();
+  await cancelReminders({ keepTrial: trial === undefined });
   await deviceStorage.removeItem(PLAN_KEY).catch(() => {});
   const permission = await Notifications.getPermissionsAsync();
   if (!permission.granted) return;
   await ensureChannel();
+  const quiet = kept ? [new Date(kept.at)] : [];
   const plan = calendar
     ? planAvisos({
         now,
@@ -283,6 +318,7 @@ async function schedule(
         practiceTimes: smart?.practiceTimes ?? [],
         track: await loadPushTrack(),
         trial,
+        quiet,
       })
     : planNotifications({
         now,
@@ -291,11 +327,12 @@ async function schedule(
         // Siempre activos: quien acepta las notificaciones de la app recibe también los inteligentes.
         smart: smart ? { enabled: true, ...smart } : null,
         trial,
+        quiet,
       });
   let daily = 0;
   let smartN = 0;
   let streakN = 0;
-  const saved: SavedPush[] = [];
+  const saved: SavedPush[] = kept && kept.at > now.getTime() ? [trialData(kept.at)] : [];
   await Promise.all(
     plan.map((r) => {
       const identifier =
@@ -325,5 +362,6 @@ async function schedule(
       });
     }),
   );
+  if (trial) await saveTrialPush(trial);
   await deviceStorage.setItem(PLAN_KEY, JSON.stringify(saved)).catch(() => {});
 }
