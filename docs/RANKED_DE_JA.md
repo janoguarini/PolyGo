@@ -29,7 +29,7 @@ Controles: `npx tsx scripts/ranked-bank-check.ts de` (o `ja`). Pendiente: revisi
 1. **Audios** de las palabras nuevas: `scripts/build-tts.ts` con `--lang=de,ja`. Sin ellos suena la voz del
    teléfono.
 2. **Banco**: `supabase/pending/20270503120000_ranked_bank_de_ja.sql`. Solo, no cambia nada a la vista.
-3. **Servidor de partidas**: `shared/languages.ts`, `shared/arcade.ts` y `shared/wordRush.ts`.
+3. **Servidor de partidas**: cambian `languages.ts`, `arcade.ts`, `wordRush.ts` y `homophones.ts` de `shared/`.
 4. **Abrir**: `supabase/pending/20270503120100_ranked_de_ja.sql` (`ranked_available` y rating inicial de
    quien ya estudia). Se niega a correr si falta el banco.
 5. **Build** 1.1.0.
