@@ -1,15 +1,7 @@
 import { Check, Gift } from 'lucide-react-native';
-import { useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-  withRepeat,
-  withTiming,
-} from 'react-native-reanimated';
-import Svg, { Defs, Path, RadialGradient, Stop } from 'react-native-svg';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import type { ChestReward, CoachChest } from '@shared/coachPlanService';
 import { cosmeticById, type CosmeticItem } from '@shared/cosmetics';
@@ -26,6 +18,7 @@ import {
   themedStyles,
 } from '@/design-system';
 import { AppImage } from '@/design-system/components/AppImage';
+import { Rays } from '@/design-system/components/Rays';
 import { BACKGROUND_IMAGES } from '@/features/cosmetics/assets';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { cosmeticStrings } from '@/features/cosmetics/strings';
@@ -270,49 +263,6 @@ const RAYS: Record<string, string> = {
   'skin-astronaut': '#38BDF845',
   bg_coach_moon: '#7DA2FF45',
 };
-const RAYS_R = 170;
-const WEDGES = Array.from({ length: 18 }, (_, i) => {
-  const point = (deg: number) => {
-    const a = (deg * Math.PI) / 180;
-    return `${(RAYS_R * (1 + Math.cos(a))).toFixed(2)} ${(RAYS_R * (1 + Math.sin(a))).toFixed(2)}`;
-  };
-  return `M${RAYS_R} ${RAYS_R}L${point(i * 20)}L${point(i * 20 + 9)}Z`;
-}).join('');
-
-/** Rayos que giran muy despacio y se apagan hacia afuera. Quietos con «reducir movimiento». */
-function Rays({ color }: { color: string }) {
-  const styles = useStyles();
-  const calm = useReducedMotion();
-  const turn = useSharedValue(0);
-  useEffect(() => {
-    if (calm) return;
-    turn.value = withRepeat(withTiming(360, { duration: 26_000, easing: Easing.linear }), -1);
-  }, [calm, turn]);
-  const spin = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.value}deg` }] }));
-  // #RRGGBBAA: el SVG lleva la transparencia aparte.
-  const solid = color.slice(0, 7);
-  const alpha = parseInt(color.slice(7), 16) / 255;
-  return (
-    <Animated.View style={[styles.rays, spin]} pointerEvents="none">
-      <Svg width={RAYS_R * 2} height={RAYS_R * 2}>
-        <Defs>
-          <RadialGradient
-            id="prize-rays"
-            cx={RAYS_R}
-            cy={RAYS_R}
-            r={RAYS_R}
-            gradientUnits="userSpaceOnUse"
-          >
-            <Stop offset="0.25" stopColor={solid} stopOpacity={alpha} />
-            <Stop offset="1" stopColor={solid} stopOpacity={0} />
-          </RadialGradient>
-        </Defs>
-        <Path d={WEDGES} fill="url(#prize-rays)" />
-      </Svg>
-    </Animated.View>
-  );
-}
-
 /** Quedó puesto. */
 export function PrizeUsed() {
   const styles = useStyles();
@@ -368,7 +318,6 @@ const useStyles = themedStyles(() =>
     scene: { width: 58, height: 44, borderRadius: 10 },
     art: { minHeight: 220, alignItems: 'center', justifyContent: 'center' },
     wide: { alignSelf: 'stretch' },
-    rays: { position: 'absolute' },
     used: {
       flexDirection: 'row',
       alignItems: 'center',

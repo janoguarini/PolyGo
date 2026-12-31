@@ -49,11 +49,17 @@ import { useEnergy } from '@/features/plus/api';
 import { saveDeadline } from '@/features/plus/saveDeadline';
 import { energyStrings } from '@/features/plus/strings';
 import { grantLessonPolysInstantly } from '@/features/polys/instantLessonPolys';
+import { useStarChests } from '@/features/starChests/api';
+import { LessonStarsRow } from '@/features/starChests/LessonStarsRow';
+import { lessonStarGain, type LessonStarGain } from '@/features/starChests/lessonStars';
+import { StarChestOpener } from '@/features/starChests/StarChestOpener';
+import { starChestStrings } from '@/features/starChests/strings';
 import { useXp, type XpState } from '@/features/xp/api';
 import { useLevelUpGate } from '@/features/xp/useLevelUpGate';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { NoEnergyState } from '@/features/plus/components/NoEnergyState';
 import { useLocale, useStrings } from '@/i18n';
+import type { StarChest } from '@shared/starChests';
 import { XP } from '@shared/xp';
 import { lessonStrings } from '@/i18n/screens/lesson';
 
@@ -71,6 +77,7 @@ export default function LessonScreenWithLanguage() {
 function LessonScreen() {
   const t = useStrings(lessonStrings);
   const te = useStrings(energyStrings);
+  const ts = useStrings(starChestStrings);
   const locale = useLocale();
   const { id, from } = useLocalSearchParams<{ id: string; from?: string }>();
   const content = useLessonContent(id);
@@ -129,6 +136,8 @@ function LessonScreen() {
     endedAt: Date;
     /** Polys acreditados al instante (0: ninguno o todavía no se sabe). */
     polys: number;
+    /** Estrellas que sumó; null con los cofres apagados o sin saber cuántas tenía. */
+    stars: LessonStarGain | null;
   } | null>(null);
   const saveState = useLessonSave(sessionId);
   const saved = submit.isSuccess || saveState === 'saved';
@@ -161,17 +170,35 @@ function LessonScreen() {
     actions: { exit: exitResults },
   });
 
-  // «¡Ya te alcanza!»: con la lección guardada y nunca junto con subir de nivel o un logro nuevo.
+  // Cofres de estrellas: si esta lección completó uno, se abre desde acá con la lección ya guardada. Es
+  // el del servidor (`ready`); con un nivel nuevo o un problema al guardar, queda esperando en el perfil.
+  const chests = useStarChests().data;
+  const [chestsOpening, setChestsOpening] = useState<StarChest[] | null>(null);
+  const [chestOpened, setChestOpened] = useState(false);
+  const completedChest = finished?.stars?.completed ?? null;
+  const readyChests = chests?.ready ?? [];
+  const chestOffered =
+    submit.isSuccess &&
+    !levelUp.expected &&
+    !chestOpened &&
+    readyChests.some((c) => c.stars === completedChest?.stars);
+
+  // «¡Ya te alcanza!»: con la lección guardada y nunca junto con subir de nivel, un logro nuevo o un cofre.
   const affordable = useAffordableNotice(
     Boolean(finished) &&
       submit.isSuccess &&
+      !completedChest &&
       !submit.data.achievements_unlocked?.length &&
       !levelUp.expected,
   );
 
   // Con la lección guardada y los resultados a la vista: cuántos errores tiene para entrenar.
   const coachNotice = useLessonCoachNotice(
-    Boolean(finished) && submit.isSuccess && !celebration.screen && !levelUp.screen,
+    Boolean(finished) &&
+      submit.isSuccess &&
+      !completedChest &&
+      !celebration.screen &&
+      !levelUp.screen,
   );
 
   // Sólo se usa si cubre exactamente los ejercicios cargados y con la misma versión: si el contenido
@@ -257,10 +284,15 @@ function LessonScreen() {
         : undefined;
       if (userId && before && before.lessons_completed === 0) void metaFirstLesson(userId, id);
       const polys = userId && firstTime ? grantLessonPolysInstantly(qc, userId, id) : 0;
-      setFinished({ state, attempts, graded, endedAt: new Date(), polys });
+      // Lo que tenía antes: el total y la mejor de esta lección, tomados antes de mandarla.
+      const stars =
+        chests && place
+          ? lessonStarGain(chests.total, place.lesson.bestAccuracy, stats.accuracy)
+          : null;
+      setFinished({ state, attempts, graded, endedAt: new Date(), polys, stars });
       save(attempts, graded);
     },
-    [save, presented, id, startedAt, userId, qc, firstTime],
+    [save, presented, id, startedAt, userId, qc, firstTime, chests, place],
   );
 
   const confirmExit = () =>
@@ -414,6 +446,16 @@ function LessonScreen() {
               predictedGain={predictedGain}
             />
           }
+          stars={
+            finished.stars && !problem ? (
+              <LessonStarsRow
+                gain={finished.stars}
+                offered={chestOffered}
+                opened={chestOpened}
+                waits={levelUp.expected}
+              />
+            ) : null
+          }
           notice={
             coachNotice ? (
               <LessonCoachNotice errors={coachNotice.errors} onPress={coachNotice.open} />
@@ -424,21 +466,41 @@ function LessonScreen() {
           // Son los mismos errores que dice la fila del Coach.
           hideMistakeWords={coachNotice !== null}
           polys={needsEnergy || lost ? 0 : finished.polys}
-          primaryXp={xpBefore && !needsEnergy ? nextGain : undefined}
-          primaryLabel={needsEnergy ? t.getEnergy : hasNext ? t.nextLesson : t.backToPath}
+          primaryXp={xpBefore && !needsEnergy && !chestOffered ? nextGain : undefined}
+          primaryGold={chestOffered}
+          primaryLabel={
+            needsEnergy
+              ? t.getEnergy
+              : chestOffered
+                ? ts.open(1)
+                : hasNext
+                  ? t.nextLesson
+                  : t.backToPath
+          }
           onPrimary={
             needsEnergy
               ? () => setWantsEnergy(true)
-              : withPacedAd(
-                  celebration.guard(() =>
-                    hasNext && next
-                      ? router.replace({
-                          pathname: '/lesson/[id]',
-                          params: { id: next.id, from: 'next' },
-                        })
-                      : router.dismissTo('/'),
-                  ),
-                )
+              : chestOffered
+                ? // Primero el de esta lección; si había otros sin abrir, siguen después. Es una capa
+                  // sobre los resultados: no es salir, así que no pasa por el anuncio.
+                  () =>
+                    setChestsOpening(
+                      [...readyChests].sort(
+                        (a, b) =>
+                          Number(b.stars === completedChest?.stars) -
+                          Number(a.stars === completedChest?.stars),
+                      ),
+                    )
+                : withPacedAd(
+                    celebration.guard(() =>
+                      hasNext && next
+                        ? router.replace({
+                            pathname: '/lesson/[id]',
+                            params: { id: next.id, from: 'next' },
+                          })
+                        : router.dismissTo('/'),
+                    ),
+                  )
           }
           onExit={exitResults}
           levelUp={
@@ -448,6 +510,14 @@ function LessonScreen() {
           }
         />
       </SimulationFrame>
+      {chestsOpening ? (
+        <StarChestOpener
+          chests={chestsOpening}
+          place="lesson"
+          onOpened={() => setChestOpened(true)}
+          onClose={() => setChestsOpening(null)}
+        />
+      ) : null}
     </>
   );
 }

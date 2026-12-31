@@ -40,6 +40,8 @@ const mockServer = {
   /** Lo próximo que hace el guardado: esperar, cortar la red o fallar. */
   gate: null as Promise<void> | null,
   fail: null as Error | null,
+  /** Cofres de estrellas: null, sin la migración; si no, las estrellas que ya tenía y los abiertos. */
+  stars: null as null | { base: number; opened: number[] },
   now: 0,
 };
 const mockUnlocked = (id: string) =>
@@ -74,7 +76,24 @@ jest.mock('@/lib/analytics', () => ({ track: (...a: unknown[]) => mockTrack(...a
 jest.mock('@/lib/metaEvents', () => ({ metaFirstLesson: jest.fn() }));
 jest.mock('@/lib/supabase', () => ({
   requireSupabase: () => ({
-    rpc: async () => {
+    rpc: async (fn: string, args?: { p_stars: number }) => {
+      if (fn.endsWith('_star_chest') || fn === 'get_star_chests') {
+        if (!mockServer.stars) return { data: null, error: { code: 'PGRST202', message: '' } };
+        const { base, opened } = mockServer.stars;
+        const total = base + 3 * mockServer.done.size;
+        if (args) {
+          opened.push(args.p_stars);
+          return {
+            data: { stars: args.p_stars, polys: 50, balance: 150, duplicate: false },
+            error: null,
+          };
+        }
+        const ready = [10, 25, 50, 100]
+          .filter((n) => n <= total && !opened.includes(n))
+          .map((stars) => ({ stars, polys: 50 }));
+        const next = { stars: 100, polys: 50 };
+        return { data: { enabled: true, total, opened: [...opened], ready, next }, error: null };
+      }
       const { plus, energy, now } = mockServer;
       const at = (ms: number) => new Date(now + ms).toISOString();
       const data: EnergySnapshot = {
@@ -178,10 +197,14 @@ jest.mock('@/features/learning/components/SessionResults', () => {
       primaryLabel: string;
       onPrimary: () => void;
       onRetrySave: () => void;
+      stars?: React.ReactNode;
+      notice?: React.ReactNode;
     }) => (
       <RN.View>
         <RN.Text>{p.saved ? 'GUARDADA' : 'SIN GUARDAR'}</RN.Text>
         <RN.Text>{p.saveProblem?.title ?? 'sin problema'}</RN.Text>
+        {p.stars}
+        {p.notice}
         {p.saveProblem?.retryLabel ? (
           <RN.Pressable onPress={p.onRetrySave}>
             <RN.Text>{p.saveProblem.retryLabel}</RN.Text>
@@ -202,13 +225,27 @@ jest.mock('@/features/coach/coachFinish', () => ({
   coachOutbox: { replay: async () => 0 },
   sendCoachFinish: jest.fn(),
 }));
-jest.mock('@/features/coach/plan/LessonCoachNotice', () => ({ useLessonCoachNotice: () => null }));
+const mockCoachNotice = jest.fn();
+jest.mock('@/features/coach/plan/LessonCoachNotice', () => ({
+  useLessonCoachNotice: (on: boolean) => (mockCoachNotice(on), null),
+}));
+jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
 jest.mock('@/features/coach/plan/SimulationFrame', () => ({
   SimulationFrame: ({ children }: { children: React.ReactNode }) => children,
 }));
-jest.mock('@/features/ads', () => ({ withPacedAd: (fn: () => void) => fn }));
+const mockAd = jest.fn();
+jest.mock('@/features/ads', () => ({
+  withPacedAd: (fn: () => void) => () => {
+    mockAd();
+    fn();
+  },
+}));
 jest.mock('@/features/ads/AdActivity', () => ({ AdActivityRecorder: () => null }));
-jest.mock('@/features/cosmetics/affordable', () => ({ useAffordableNotice: () => null }));
+const mockAffordable = jest.fn();
+jest.mock('@/features/cosmetics/affordable', () => ({
+  useAffordableNotice: (on: boolean) => (mockAffordable(on), null),
+  useTopAffordable: () => null,
+}));
 jest.mock('@/features/cosmetics/AffordableNotice', () => ({ AffordableNotice: () => null }));
 jest.mock('@/features/learning/components/WritingPracticeCard', () => ({
   WritingPracticeCard: () => null,
@@ -225,8 +262,14 @@ jest.mock('@/features/reminders/practiceLog', () => ({ recordPractice: jest.fn()
 jest.mock('@/features/polys/instantLessonPolys', () => ({ grantLessonPolysInstantly: () => 0 }));
 jest.mock('@/features/xp/api', () => ({ useXp: () => ({ data: undefined }) }));
 jest.mock('@/features/xp/XpRewardCard', () => ({ XpRewardCard: () => null }));
+let mockLevelUp = false;
 jest.mock('@/features/xp/useLevelUpGate', () => ({
-  useLevelUpGate: () => ({ expected: false, waiting: false, screen: null, guard: () => () => {} }),
+  useLevelUpGate: () => ({
+    expected: mockLevelUp,
+    waiting: false,
+    screen: null,
+    guard: () => () => {},
+  }),
 }));
 
 let qc: QueryClient;
@@ -290,7 +333,10 @@ beforeEach(() => {
     submits: 0,
     gate: null,
     fail: null,
+    stars: null,
   });
+  mockLevelUp = false;
+  [mockAd, mockAffordable, mockCoachNotice].forEach((f) => f.mockClear());
   Object.defineProperty(mockServer, 'now', { get: () => Date.now(), configurable: true });
   jest.spyOn(AppState, 'addEventListener').mockImplementation((_e, fn) => {
     foreground = fn as (s: string) => void;
@@ -629,6 +675,83 @@ it('rechazo definitivo con la próxima ya abierta: lo dice y no pide una bloquea
   expect(screen.getByText('Tu lección anterior no se guardó')).toBeTruthy();
   expect(mockServer.starts).toEqual(['l1']);
   expect(events('lesson_save_rejected')).toEqual([{ code: 'incomplete_lesson', resend: false }]);
+});
+
+describe('cofres de estrellas', () => {
+  const offered = () => screen.queryByText('Abrir tu cofre');
+
+  it('sin la migración no aparece nada', async () => {
+    await open('l1');
+    await press('JUGANDO');
+    await settle(3_000);
+    expect(screen.queryByText(/estrella|cofre/i)).toBeNull();
+    expect(screen.getByText('Siguiente lección')).toBeTruthy();
+  });
+
+  it('se ofrece recién con la lección guardada, se abre sin anuncio y vuelve el botón de siempre', async () => {
+    mockServer.stars = { base: 48, opened: [10, 25] };
+    const save = deferred();
+    mockServer.gate = save.promise;
+    await open('l1');
+    await press('JUGANDO');
+    await settle(3_000);
+    expect(screen.getByLabelText('51 estrellas. ¡50 estrellas!')).toBeTruthy();
+    expect(offered()).toBeNull();
+    save.done();
+    await settle(100);
+    expect(screen.getByLabelText('51 estrellas. ¡Tu cofre está listo!')).toBeTruthy();
+    // Ni «¡Ya te alcanza!» ni el aviso del Coach.
+    expect(mockAffordable).not.toHaveBeenCalledWith(true);
+    expect(mockCoachNotice).not.toHaveBeenCalledWith(true);
+
+    await press('Abrir tu cofre');
+    await press('Abrir');
+    await settle(100);
+    expect(screen.getByText('Tienes 150 Polys')).toBeTruthy();
+    expect(events('star_chest_opened')).toEqual([{ chest: 50, polys: 50, place: 'lesson' }]);
+    await press('Listo');
+    expect(mockAd).not.toHaveBeenCalled();
+    expect(mockServer.stars.opened).toEqual([10, 25, 50]);
+    expect(offered()).toBeNull();
+    expect(
+      screen.getByLabelText('51 estrellas. Te faltan 49 para abrir el próximo cofre'),
+    ).toBeTruthy();
+    await press('Siguiente lección');
+    expect(mockAd).toHaveBeenCalledTimes(1);
+    expect(mockRouter.replace).toHaveBeenCalled();
+  });
+
+  it('repetir sin mejorar no suma ni ofrece', async () => {
+    // 47 + 3 de l1 (ya con 3 estrellas) = 50, con su cofre abierto.
+    mockServer.done = new Set(['l1']);
+    mockServer.stars = { base: 47, opened: [10, 25, 50] };
+    await open('l1');
+    await press('JUGANDO');
+    await settle(3_000);
+    expect(screen.getByLabelText('50 estrellas. Te faltan 50 para abrir tu cofre')).toBeTruthy();
+    expect(offered()).toBeNull();
+    expect(mockCoachNotice).toHaveBeenCalledWith(true);
+  });
+
+  it('si sube de nivel, el cofre queda en el perfil', async () => {
+    mockLevelUp = true;
+    mockServer.stars = { base: 48, opened: [10, 25] };
+    await open('l1');
+    await press('JUGANDO');
+    await settle(3_000);
+    expect(screen.getByLabelText('51 estrellas. Tu cofre te espera en el perfil')).toBeTruthy();
+    expect(offered()).toBeNull();
+  });
+
+  it('con un problema al guardar no hay fila ni cofre', async () => {
+    mockServer.stars = { base: 48, opened: [10, 25] };
+    mockServer.fail = network();
+    await open('l1');
+    await press('JUGANDO');
+    await settle(60_000);
+    expect(screen.getByText('No se pudo guardar por la conexión')).toBeTruthy();
+    expect(screen.queryByText(/cofre/)).toBeNull();
+  });
 });
 
 it('los eventos no llevan contenido ni datos personales', async () => {

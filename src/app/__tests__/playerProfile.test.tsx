@@ -31,6 +31,7 @@ jest.mock('@/features/friends/api', () => ({
   useRespondFriendRequest: () => mockIdle,
   useRemoveFriend: () => mockIdle,
 }));
+jest.mock('@/features/starChests/api', () => ({ useStarChests: () => ({ data: null }) }));
 jest.mock('@/features/cosmetics/api', () => ({ useProfileFlair: () => ({ data: undefined }) }));
 jest.mock('@/features/profile/components/PublicLanguages', () => ({
   PublicLanguagesCard: () => null,
@@ -121,5 +122,22 @@ describe('perfil de otro jugador', () => {
     expect(screen.queryByText(/logros/i)).toBeNull();
     expect(screen.queryByRole('button', { name: 'Desafiar a sol' })).toBeNull();
     expect(screen.getByRole('button', { name: /agregar/i })).toBeTruthy();
+  });
+
+  it('lo bloqueaste: solo desbloquear', async () => {
+    mockProfile = { ...sol, blocked_by_me: true, friendship: 'none' };
+    await render(<PlayerScreen />);
+    expect(screen.getByText('Bloqueaste a @sol')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Desbloquear' })).toBeTruthy();
+    expect(screen.queryByText('Sus números')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Desafiar a sol' })).toBeNull();
+  });
+
+  it('te bloqueó: no se ve nada suyo', async () => {
+    mockProfile = { id: 'u2', blocked: true };
+    await render(<PlayerScreen />);
+    expect(screen.getByText('Perfil no disponible')).toBeTruthy();
+    expect(screen.queryByText('Sus números')).toBeNull();
+    expect(screen.queryByRole('button', { name: /desafiar|agregar/i })).toBeNull();
   });
 });

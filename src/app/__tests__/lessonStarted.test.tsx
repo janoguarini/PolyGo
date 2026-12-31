@@ -58,6 +58,9 @@ jest.mock('@/features/learning/useCelebrationGate', () => ({
 jest.mock('@/features/plus/api', () => ({ useEnergy: () => mockEnergy }));
 jest.mock('@/features/plus/components/NoEnergyState', () => ({ NoEnergyState: () => null }));
 jest.mock('@/features/polys/instantLessonPolys', () => ({ grantLessonPolysInstantly: jest.fn() }));
+jest.mock('@/features/starChests/api', () => ({ useStarChests: () => ({ data: null }) }));
+jest.mock('@/features/starChests/StarChestOpener', () => ({ StarChestOpener: () => null }));
+jest.mock('@/features/starChests/LessonStarsRow', () => ({ LessonStarsRow: () => null }));
 jest.mock('@/features/xp/api', () => ({ useXp: () => ({ data: undefined }) }));
 jest.mock('@/features/xp/XpRewardCard', () => ({ XpRewardCard: () => null }));
 jest.mock('@/features/xp/useLevelUpGate', () => ({ useLevelUpGate: () => ({}) }));

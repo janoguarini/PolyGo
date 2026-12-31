@@ -15,8 +15,9 @@ import {
   themedStyles,
 } from '@/design-system';
 import { AppImage } from '@/design-system/components/AppImage';
-import { openLesson, useNextLessonId } from '@/features/learning/nextLesson';
+import { openLesson, useNextLessonId, useStarLessonId } from '@/features/learning/nextLesson';
 import { PolyAmount } from '@/features/polys/PolyAmount';
+import { starChestStrings } from '@/features/starChests/strings';
 import { useLocale, useStrings } from '@/i18n';
 import { track } from '@/lib/analytics';
 
@@ -181,6 +182,7 @@ function Next({ medal }: { medal: Medal }) {
   const styles = useStyles();
   const t = useStrings(medalStrings);
   const text = useMedalText();
+  const c = useStrings(starChestStrings);
   const goal = medal.next!.threshold;
   const value = medal.value ?? 0;
   const polys = text.reward(medal);
@@ -197,6 +199,7 @@ function Next({ medal }: { medal: Medal }) {
       </View>
       <Text style={styles.progress}>{progress}</Text>
       <ProgressBar value={nearness(medal)} colors={gradients.gold} accessibilityLabel={progress} />
+      {text.inChests(medal) ? <Text variant="caption">{c.medalNote}</Text> : null}
     </View>
   );
 }
@@ -221,7 +224,9 @@ function Mine({ medal }: { medal: Medal }) {
 /** El botón que lleva a hacerlo: Ranked, la lección que sigue o el repaso. */
 function DoIt({ medal, onClose }: { medal: Medal; onClose: () => void }) {
   const t = useStrings(medalStrings);
+  const c = useStrings(starChestStrings);
   const lesson = useNextLessonId();
+  const forStars = useStarLessonId();
   const { family } = medal;
   const review = family.metric === 'reviews_completed' || family.metric === 'words_mastered';
   const [label, go] =
@@ -229,7 +234,9 @@ function DoIt({ medal, onClose }: { medal: Medal; onClose: () => void }) {
       ? [t.playRanked, () => router.navigate('/ranked')]
       : review
         ? [t.doReview, () => router.push('/review')]
-        : [t.doLesson, () => openLesson(lesson)];
+        : family.metric === 'stars_earned'
+          ? [c.more, () => openLesson(forStars)]
+          : [t.doLesson, () => openLesson(lesson)];
   return (
     <Button
       label={label}

@@ -80,7 +80,9 @@ export type PolyReason =
   /** Subir de nivel de XP (shared/levelRewards.ts). */
   | 'level_up'
   /** El cofre de una semana terminada con el Coach (open_coach_chest). */
-  | 'coach_week';
+  | 'coach_week'
+  /** Los cofres de estrellas (shared/starChests.ts). */
+  | 'star_chest';
 
 /** Texto corto de cada movimiento, para el aviso de "+5 Polys". */
 export function polyReasonLabel(reason: PolyReason): string {
@@ -129,5 +131,7 @@ export function polyReasonLabel(reason: PolyReason): string {
       return 'Subida de nivel';
     case 'coach_week':
       return 'Semana con el Coach';
+    case 'star_chest':
+      return 'Cofre de estrellas';
   }
 }

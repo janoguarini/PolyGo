@@ -1,12 +1,6 @@
-import {
-  ACHIEVEMENT_FAMILIES,
-  type AchievementFamilyDef,
-  type AchievementTier,
-} from '@shared/achievements';
-import type { TierId } from '@shared/ranking';
+import { ACHIEVEMENT_FAMILIES, type AchievementFamilyDef } from '@shared/achievements';
 import type { BadgeId } from '@shared/referrals';
 
-import { tierName } from '@/features/ranked/rankNames';
 import { defineStrings, useInterfaceLanguage, type InterfaceLanguage } from '@/i18n';
 
 import type { ReportReason } from './api';

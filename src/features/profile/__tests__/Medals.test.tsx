@@ -16,12 +16,15 @@ jest.mock('expo-router', () => ({
 const mockOpenLesson = jest.fn();
 jest.mock('@/features/learning/nextLesson', () => ({
   useNextLessonId: () => 'l9',
+  useStarLessonId: () => 'l5',
   openLesson: (id: unknown) => mockOpenLesson(id),
 }));
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
 jest.mock('@/lib/analytics', () => ({ track: jest.fn() }));
+let mockChests: unknown = null;
+jest.mock('@/features/starChests/api', () => ({ useStarChests: () => ({ data: mockChests }) }));
 jest.mock('../components/ProfileSections', () => {
   const { Text } = jest.requireActual('react-native');
   return {
@@ -116,4 +119,17 @@ it('logros de otro: la meta de su nivel, porque el servidor no manda cuánto lle
   expect(screen.getByText('Logros 1 de 13')).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Campeón: 50 victorias' }));
   expect(screen.getByText('Gana partidas Ranked. Tú todavía no la tienes.')).toBeTruthy();
+});
+
+it('con los cofres prendidos, Coleccionista dice dónde están sus Polys y no los promete', async () => {
+  mockMine = rows({ stars_earned: 64 });
+  mockChests = { total: 64, opened: [], ready: [], next: { stars: 100, polys: 50 } };
+  await render(<MyAchievementsCard />);
+  await layout();
+  await fireEvent.press(screen.getByRole('button', { name: 'Coleccionista: 64 estrellas' }));
+  expect(screen.getByText('Los Polys de tus estrellas están en los cofres')).toBeTruthy();
+  expect(screen.queryByText('+30')).toBeNull();
+  await fireEvent.press(screen.getByRole('button', { name: 'Sumar estrellas' }));
+  expect(mockOpenLesson).toHaveBeenCalledWith('l5');
+  mockChests = null;
 });

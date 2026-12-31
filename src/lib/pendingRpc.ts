@@ -28,6 +28,9 @@ export type PendingRpc =
   | 'claim_share_reward'
   /** Si ese logro todavía paga (20270501120000_share_stories). */
   | 'share_reward_open'
+  /** Cofres de estrellas (20270505120000_star_chests). */
+  | 'get_star_chests'
+  | 'open_star_chest'
   // Colección 3 (20270121120000_catalog_rewards).
   | 'sync_cosmetic_rewards'
   | 'claim_event_item'

@@ -1,5 +1,6 @@
 import type { AchievementFamilyDef } from '@shared/achievements';
 
+import { useStarChests } from '@/features/starChests/api';
 import { useLocale, useStrings } from '@/i18n';
 
 import { isRankFamily, levelPolys, ringOf, type Medal } from './families';
@@ -11,6 +12,9 @@ export function useMedalText() {
   const t = useStrings(medalStrings);
   const a = useStrings(achievementStrings);
   const format = new Intl.NumberFormat(useLocale());
+  // Con los cofres prendidos, Coleccionista no paga Polys: los pagan ellos.
+  const chests = Boolean(useStarChests().data);
+  const inChests = (m: Medal) => chests && m.family.metric === 'stars_earned';
   const number = (n: number) => format.format(n);
   const amount = (family: AchievementFamilyDef, n: number) =>
     t.amount[family.metric]?.(n, number(n)) ?? number(n);
@@ -35,7 +39,8 @@ export function useMedalText() {
           : t.notYet;
       return isRankFamily(m.family) ? t.rank(ringId(m.family, m.level)) : what(m);
     },
+    inChests,
     /** Polys del próximo nivel. */
-    reward: (m: Medal) => (m.next ? levelPolys(m.level + 1) : 0),
+    reward: (m: Medal) => (m.next && !inChests(m) ? levelPolys(m.level + 1) : 0),
   };
 }

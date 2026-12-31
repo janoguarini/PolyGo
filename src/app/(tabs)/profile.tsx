@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import { StyleSheet, type ScrollViewInstance } from 'react-native';
 
 import { ErrorState, LoadingState, Screen, spacing, useTheme } from '@/design-system';
-import { LearningStats } from '@/features/learning/components/LearningStats';
 import { useLearningSummary } from '@/features/learning/hooks';
 import { usePrefetchLanguagePaths } from '@/features/profile/components/LanguagesRow';
 import { CompetitiveHistory } from '@/features/profile/components/CompetitiveHistory';
@@ -16,6 +15,7 @@ import {
   StatsRow,
 } from '@/features/profile/components/ProfileSections';
 import { useMyProfile } from '@/features/profile/hooks';
+import { StarCard } from '@/features/starChests/StarCard';
 import { useXp } from '@/features/xp/api';
 import { xpPreview } from '@/features/xp/previewGate';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
@@ -64,7 +64,7 @@ export default function ProfileScreen() {
       ) : null}
       <StatsRow rating={rating} streak={streak ?? 0} />
       <LanguagesCard current={profile.target_language} startLevel={startLevel} />
-      <LearningStats />
+      <StarCard />
       <MyAchievementsCard />
       <PlusCard />
       {rating ? <CompetitiveHistory /> : null}

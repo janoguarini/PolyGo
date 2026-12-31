@@ -19,6 +19,8 @@ import { Tutorial } from '@/features/onboarding/Tutorial';
 import { useTourPending } from '@/features/onboarding/tour';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useDetectedCountry } from '@/features/profile/useDetectedCountry';
+import { useStarChests } from '@/features/starChests/api';
+import { starChestStrings } from '@/features/starChests/strings';
 import { usePushOpen, useReminderSync } from '@/features/reminders/hooks';
 import { PushOfferPrompt } from '@/features/reminders/PushOfferPrompt';
 import { useStoreReviewPrompt } from '@/features/storeReview/useStoreReviewPrompt';
@@ -50,6 +52,9 @@ export default function TabsLayout() {
   const coachOn = useCoachEnabled();
   // Cerró la tarjeta de Aprender y le falta el día: queda un punto en la pestaña.
   const coachDot = useCoachDot();
+  // Cofres de estrellas para abrir: un punto en Perfil.
+  const starsT = useStrings(starChestStrings);
+  const chestDot = Boolean(useStarChests().data?.ready.length);
   // La voz sintetizada habla en el idioma que estudiás.
   const me = useMyProfile();
   useSpeechLanguage(me.data?.profile.target_language);
@@ -158,7 +163,13 @@ export default function TabsLayout() {
           name="profile"
           options={{
             title: t.profile,
-            tabBarIcon: ({ color, size }) => <User color={color} size={size} />,
+            tabBarAccessibilityLabel: chestDot ? starsT.tab : undefined,
+            tabBarIcon: ({ color, size }) => (
+              <View>
+                <User color={color} size={size} />
+                {chestDot ? <View testID="chest-dot" style={styles.dot} /> : null}
+              </View>
+            ),
           }}
         />
       </Tabs>

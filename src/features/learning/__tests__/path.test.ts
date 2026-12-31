@@ -8,7 +8,6 @@ import {
   mapLabelBox,
   mapLayout,
   mapNodeX,
-  starTotals,
 } from '../path';
 
 describe('camino de lecciones', () => {
@@ -76,13 +75,6 @@ describe('camino de lecciones', () => {
     expect(lessonStars(9 / 10)).toBe(3);
     expect(lessonStars(0.96)).toBe(3);
     expect(lessonStars(1)).toBe(3);
-  });
-
-  it('suma estrellas y lecciones doradas', () => {
-    const units = [
-      { lessons: [{ bestAccuracy: 1 }, { bestAccuracy: 0.92 }, { bestAccuracy: 0.5 }, { bestAccuracy: null }] },
-    ];
-    expect(starTotals(units)).toEqual({ earned: 7, max: 12, golden: 2 });
   });
 
   it('reconoce el tipo de lección por su id', () => {

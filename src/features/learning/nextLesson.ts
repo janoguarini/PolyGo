@@ -4,6 +4,7 @@ import { useLanguageStartLevel } from '@/features/courses/hooks';
 
 import { pathLevel } from './curriculum';
 import { useCurriculum } from './hooks';
+import { lessonStars } from './path';
 
 /** La lección que sigue en el camino (la misma que ofrece Aprender); undefined si no se sabe o no queda. */
 export function useNextLessonId(): string | undefined {
@@ -11,6 +12,23 @@ export function useNextLessonId(): string | undefined {
   const startLevel = useLanguageStartLevel();
   if (!curriculum) return undefined;
   return curriculum.currentByLevel[pathLevel(curriculum.units, startLevel ?? 'A1').level]?.id;
+}
+
+/**
+ * Dónde sumar estrellas: la lección completada a la que más le faltan (si empatan, la más avanzada). Si
+ * todas tienen 3, la que sigue.
+ */
+export function useStarLessonId(): string | undefined {
+  const units = useCurriculum().data?.units;
+  const next = useNextLessonId();
+  const best = units
+    ?.flatMap((u) => u.lessons)
+    .filter((l) => l.status === 'completed' && lessonStars(l.bestAccuracy) < 3)
+    .reduce<{ id: string; stars: number } | null>((top, l) => {
+      const stars = lessonStars(l.bestAccuracy);
+      return !top || stars <= top.stars ? { id: l.id, stars } : top;
+    }, null);
+  return best?.id ?? next;
 }
 
 /** Abre esa lección; sin ella, Aprender. */

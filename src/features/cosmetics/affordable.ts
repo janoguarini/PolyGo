@@ -75,18 +75,33 @@ function parseSeen(raw: string | null): AffordableSeen {
   }
 }
 
+/** Saldo, lo que ya tiene y su avatar: lo que hace falta para saber qué puede comprar. */
+function useShopper() {
+  const balance = usePolys().data?.balance;
+  const owned = useOwnedCosmetics().data;
+  const avatarId = useMyProfile().data?.profile.avatar_id;
+  return balance !== undefined && owned && avatarId !== undefined
+    ? { balance, owned, avatarId }
+    : null;
+}
+
+/** Lo mejor que ya puede comprar, sin el límite de un aviso por día: al terminar de abrir cofres. */
+export function useTopAffordable(enabled: boolean): CosmeticItem | null {
+  const shopper = useShopper();
+  if (!enabled || !shopper) return null;
+  return affordableItems(shopper.balance, new Set(shopper.owned), shopper.avatarId)[0] ?? null;
+}
+
 /**
  * El ítem del aviso «¡Ya te alcanza!», o null. Se decide una sola vez, cuando `enabled` pasa a true y
  * los datos están; después no cambia aunque cambie el saldo.
  */
 export function useAffordableNotice(enabled: boolean): CosmeticItem | null {
   const userId = useAuth().session?.user.id;
-  const balance = usePolys().data?.balance;
-  const owned = useOwnedCosmetics().data;
-  const me = useMyProfile().data;
-  const avatarId = me?.profile.avatar_id;
+  const shopper = useShopper();
   const [item, setItem] = useState<CosmeticItem | null>(null);
   const [decided, setDecided] = useState(false);
+  const { balance, owned, avatarId } = shopper ?? {};
   const ready =
     enabled && !decided && userId && balance !== undefined && owned && avatarId !== undefined;
 

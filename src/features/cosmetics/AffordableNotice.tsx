@@ -14,7 +14,14 @@ import { ItemPreview } from './CosmeticTiles';
 import { cosmeticStrings } from './strings';
 
 /** «¡Ya te alcanza! Zorro Ninja por 250 Polys»: abre la Tienda con ese ítem ya probado. */
-export function AffordableNotice({ item }: { item: CosmeticItem }) {
+export function AffordableNotice({
+  item,
+  beforeOpen,
+}: {
+  item: CosmeticItem;
+  /** Para cerrar antes una capa que quedaría encima de la Tienda. */
+  beforeOpen?: () => void;
+}) {
   const styles = useStyles();
   const t = useStrings(cosmeticStrings);
   const reduceMotion = useReducedMotion();
@@ -25,9 +32,10 @@ export function AffordableNotice({ item }: { item: CosmeticItem }) {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${t.affordable} ${detail}`}
-        onPress={() =>
-          router.push({ pathname: '/shop', params: { item: item.id } } as unknown as Href)
-        }
+        onPress={() => {
+          beforeOpen?.();
+          router.push({ pathname: '/shop', params: { item: item.id } } as unknown as Href);
+        }}
         style={({ pressed }) => [styles.card, pressed && styles.pressed]}
       >
         <View style={item.kind === 'background' ? styles.wide : undefined}>

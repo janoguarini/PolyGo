@@ -61,6 +61,10 @@ export type AnalyticsEvent =
   | 'party_finished'
   // Perfil: qué medalla abrió, en qué nivel la tiene y si es suya o de otro.
   | 'achievement_opened'
+  // La tarjeta de estrellas del perfil, y cada cofre abierto: cuál, sus Polys y si fue en el perfil o al
+  // terminar una lección (src/features/starChests).
+  | 'star_card_opened'
+  | 'star_chest_opened'
   // Economía de Polys v2 (src/features/polys/analytics.ts).
   | 'polys_earned'
   | 'daily_cap_reached'

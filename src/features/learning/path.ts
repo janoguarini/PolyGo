@@ -98,17 +98,6 @@ export function lessonStars(bestAccuracy: number | null): 0 | 1 | 2 | 3 {
   return 1;
 }
 
-/** Estrellas acumuladas en el currículo (para el perfil). */
-export function starTotals(units: { lessons: { bestAccuracy: number | null }[] }[]) {
-  const lessons = units.flatMap((u) => u.lessons);
-  const stars = lessons.map((l) => lessonStars(l.bestAccuracy));
-  return {
-    earned: stars.reduce<number>((n, x) => n + x, 0),
-    max: lessons.length * 3,
-    golden: stars.filter((x) => x === 3).length,
-  };
-}
-
 /** Tipo de lección según su id (las de consolidación se generan en content/path.ts). */
 export type LessonKind = 'lesson' | 'review' | 'listening' | 'words' | 'final';
 

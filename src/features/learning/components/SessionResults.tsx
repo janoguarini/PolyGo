@@ -63,6 +63,10 @@ interface Props {
   hideMistakeWords?: boolean;
   /** Recompensa bajo las estadísticas (p. ej. la XP ganada: XpRewardCard). */
   reward?: ReactNode;
+  /** Fila de las estrellas y su cofre, debajo de la XP. */
+  stars?: ReactNode;
+  /** El botón principal, en dorado (abrir el cofre). */
+  primaryGold?: boolean;
   primaryLabel: string;
   onPrimary: () => void;
   onExit: () => void;
@@ -124,12 +128,17 @@ export function SessionResults(props: Props) {
   // Lo justo para que un título de dos líneas con el aviso del Coach entre sin desplazarse.
   const foxShare = tiny ? 0.125 : short ? 0.16 : height < TALL_SCREEN ? 0.175 : 0.21;
   const foxHeight = Math.round(Math.min(200, height * foxShare));
+  // iPhone SE con la fila de las estrellas y algo más debajo: sin el zorro entra todo sin desplazarse.
+  const crowded =
+    tiny &&
+    Boolean(props.stars) &&
+    (props.achievements.length > 0 || Boolean(props.notice) || mistakeWords.length > 0);
   const starSize = tiny ? 28 : short ? 34 : 42;
   const lesson = splitLessonPart(props.title);
   const [showWords, setShowWords] = useState(false);
   // Una sola línea de cierre para que todo entre: aviso, logro, palabras a repasar o lo aprendido.
   const takeaway =
-    !short && !props.notice && !props.achievements.length && !mistakeWords.length
+    !short && !props.stars && !props.notice && !props.achievements.length && !mistakeWords.length
       ? props.takeaways?.[0]
       : undefined;
 
@@ -177,6 +186,7 @@ export function SessionResults(props: Props) {
             {/* No espera al guardado: se guarda en segundo plano (con reintentos, sin duplicar). */}
             <Button
               label={props.primaryLabel}
+              variant={props.primaryGold ? 'gold' : 'primary'}
               size="lg"
               onPress={props.onPrimary}
               trailing={
@@ -193,31 +203,33 @@ export function SessionResults(props: Props) {
       }
     >
       <View style={styles.hero}>
-        <Animated.View entering={reduceMotion ? undefined : calmEnter()} style={styles.fox}>
-          {/* Resplandor detrás del zorro. */}
-          <Svg
-            width={foxHeight * 1.6}
-            height={foxHeight * 1.1}
-            viewBox="0 0 160 110"
-            style={styles.glow}
-          >
-            <Defs>
-              <RadialGradient id="results-glow" cx="50%" cy="50%" r="50%">
-                <Stop offset="0" stopColor={colors.gold} stopOpacity={0.4} />
-                <Stop offset="0.55" stopColor={colors.primary} stopOpacity={0.24} />
-                <Stop offset="1" stopColor={colors.primary} stopOpacity={0} />
-              </RadialGradient>
-            </Defs>
-            <Ellipse cx="80" cy="55" rx="80" ry="55" fill="url(#results-glow)" />
-          </Svg>
-          <AppImage
-            source={mascotCelebrate}
-            style={{ width: Math.round(foxHeight * FOX_ASPECT), height: foxHeight }}
-            resizeMode="contain"
-            fadeDuration={0}
-            accessible={false}
-          />
-        </Animated.View>
+        {crowded ? null : (
+          <Animated.View entering={reduceMotion ? undefined : calmEnter()} style={styles.fox}>
+            {/* Resplandor detrás del zorro. */}
+            <Svg
+              width={foxHeight * 1.6}
+              height={foxHeight * 1.1}
+              viewBox="0 0 160 110"
+              style={styles.glow}
+            >
+              <Defs>
+                <RadialGradient id="results-glow" cx="50%" cy="50%" r="50%">
+                  <Stop offset="0" stopColor={colors.gold} stopOpacity={0.4} />
+                  <Stop offset="0.55" stopColor={colors.primary} stopOpacity={0.24} />
+                  <Stop offset="1" stopColor={colors.primary} stopOpacity={0} />
+                </RadialGradient>
+              </Defs>
+              <Ellipse cx="80" cy="55" rx="80" ry="55" fill="url(#results-glow)" />
+            </Svg>
+            <AppImage
+              source={mascotCelebrate}
+              style={{ width: Math.round(foxHeight * FOX_ASPECT), height: foxHeight }}
+              resizeMode="contain"
+              fadeDuration={0}
+              accessible={false}
+            />
+          </Animated.View>
+        )}
         <View style={styles.stars} accessible accessibilityLabel={t.starsA11y(stars)}>
           {[0, 1, 2].map((i) => {
             const earned = i < stars;
@@ -279,6 +291,7 @@ export function SessionResults(props: Props) {
       </View>
 
       {props.reward}
+      {props.stars}
       {props.notice}
 
       {takeaway ? (

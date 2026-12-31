@@ -18,8 +18,10 @@ jest.mock('react-native-safe-area-context', () => {
 
 jest.mock('@/features/learning/nextLesson', () => ({
   useNextLessonId: () => undefined,
+  useStarLessonId: () => undefined,
   openLesson: jest.fn(),
 }));
+jest.mock('@/features/starChests/api', () => ({ useStarChests: () => ({ data: null }) }));
 const mockTrack = jest.fn();
 jest.mock('@/lib/analytics', () => ({ track: (...a: unknown[]) => mockTrack(...a) }));
 
