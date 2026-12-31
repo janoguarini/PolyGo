@@ -4,7 +4,10 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 
 import type { ArcadeAnswer } from '@shared/arcade';
 
-import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
+import {
+  SessionLanguageProvider,
+  type SessionReadings,
+} from '@/features/learning/SessionLanguageProvider';
 import { useStrings } from '@/i18n';
 
 import { ArcadeHud, type PartyStanding } from './ArcadeHud';
@@ -37,10 +40,13 @@ export function ArcadeStage({
   state,
   now,
   onAnswer,
+  fallbackReadings,
 }: {
   state: BattleState;
   now: number;
   onAnswer: (answer: ArcadeAnswer) => void;
+  /** Pinyin o romaji de lo que se va a ver, por si las palabras del curso no bajaron (partida de prueba). */
+  fallbackReadings?: SessionReadings;
 }) {
   const t = useStrings(arcadeStrings);
   const a = state.arcade!;
@@ -52,7 +58,7 @@ export function ArcadeStage({
   const standing = state.mode === 'party' ? partyStanding(state) : undefined;
 
   return (
-    <SessionLanguageProvider>
+    <SessionLanguageProvider fallbackReadings={fallbackReadings}>
       <AudioPrefetch challenges={a.challenges} />
       <View style={styles.stage}>
         <FrenzyBorder active={frenzy} />

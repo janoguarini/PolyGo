@@ -2,7 +2,12 @@ import type { Exercise, ExercisePayload } from '@shared/exercises';
 
 import { pickNewWordHints } from '../newWordHints';
 
-const ex = (id: string, position: number, payload: ExercisePayload, wordIds: string[]): Exercise => ({
+const ex = (
+  id: string,
+  position: number,
+  payload: ExercisePayload,
+  wordIds: string[],
+): Exercise => ({
   id,
   lessonId: 'l1',
   position,

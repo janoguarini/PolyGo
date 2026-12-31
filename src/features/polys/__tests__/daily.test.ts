@@ -55,9 +55,9 @@ describe('misiones v2', () => {
   it('el presupuesto de misiones se cubre exacto: 10 + 10 + 30 = 50', () => {
     const r = POLYS_DAILY.missions.rewards;
     expect(r.learn + r.compete + r.combo).toBe(POLYS_DAILY.caps.missions);
-    expect(
-      POLYS_DAILY.caps.lessons + POLYS_DAILY.caps.ranked + POLYS_DAILY.caps.missions,
-    ).toBe(POLYS_DAILY.caps.total);
+    expect(POLYS_DAILY.caps.lessons + POLYS_DAILY.caps.ranked + POLYS_DAILY.caps.missions).toBe(
+      POLYS_DAILY.caps.total,
+    );
   });
 
   it('cada meta y cada ranura tienen texto en los 5 idiomas', () => {

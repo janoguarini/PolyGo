@@ -66,7 +66,10 @@ export function PublicLanguagesCard({ userId }: { userId: string }) {
   const rows = hasRank ? sortByStanding(data, standing) : data;
   return (
     <BrandCard>
-      <SectionTitle icon={<Globe2 color={colors.primarySoft} size={20} />} title={t.theirLanguages} />
+      <SectionTitle
+        icon={<Globe2 color={colors.primarySoft} size={20} />}
+        title={t.theirLanguages}
+      />
       <View style={styles.list}>
         {rows.map((l) => {
           const language = languageConfig(l.language_code);

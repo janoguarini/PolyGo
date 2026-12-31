@@ -1,4 +1,10 @@
-import { COUNTRY_CODES, COUNTRY_ORDER, countryNameIn, detectCountry, toCountryCode } from '@shared/countries';
+import {
+  COUNTRY_CODES,
+  COUNTRY_ORDER,
+  countryNameIn,
+  detectCountry,
+  toCountryCode,
+} from '@shared/countries';
 import { COUNTRIES, flagEmoji } from '@shared/profile';
 
 describe('países', () => {

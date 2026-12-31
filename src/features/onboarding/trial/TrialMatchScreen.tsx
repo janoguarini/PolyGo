@@ -3,7 +3,7 @@ import { useEffect, useEffectEvent, useMemo, useReducer, useRef, useState } from
 import { BackHandler, Pressable, StyleSheet, Text as RNText, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import type { ArcadeAnswer } from '@shared/arcade';
+import { ARCADE, type ArcadeAnswer } from '@shared/arcade';
 
 import { Button, PolyCoin, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { ArcadeLobby, PlayerBanner, VersusDivider } from '@/features/battle/arcade/ArcadeLobby';
@@ -16,13 +16,13 @@ import { battleReducer, initialBattleState, type BattleAction } from '@/features
 import { useNow } from '@/features/battle/useBattleSession';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
 import { useStudyCourse } from '@/features/learning/hooks';
-import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
-import { TargetText } from '@/features/learning/readings';
+import { prefetchSpeech } from '@/features/learning/speech';
 import { useMyProfile } from '@/features/profile/hooks';
 import { useStrings } from '@/i18n';
 import { track } from '@/lib/analytics';
 import { playSound, RANKED_VOLUME } from '@/lib/sounds';
 
+import { trialContent } from './content';
 import { trialStrings } from './strings';
 import {
   BOT_LOOK,
@@ -31,7 +31,6 @@ import {
   type TrialMatch,
   type TrialResult,
 } from './trialMatch';
-import { trialWords } from './words';
 
 /**
  * Lo primero que se ve al terminar el registro: una partida de prueba de 60 s, igual que una Ranked, para
@@ -51,10 +50,10 @@ export function TrialMatchScreen({
   const course = useStudyCourse();
   const level = useLanguageStartLevel() ?? profile?.start_level ?? 'A1';
   const [state, dispatch] = useReducer(battleReducer, initialBattleState);
-  const beginner = level === 'A1';
-  const words = useMemo(() => (course ? trialWords(course, beginner) : []), [course, beginner]);
-  // Quien empieza de cero ve las palabras antes de jugar: si no, sería adivinar.
-  const [learning, setLearning] = useState(false);
+  const content = useMemo(() => (course ? trialContent(course) : null), [course]);
+  // Para comparar en la analítica: la partida con contenido de Bronce III, qué curso y qué nivel.
+  const about = { content: 'bronze3', course: course?.code, level };
+  const [openedAt] = useState(() => Date.now());
   const [result, setResult] = useState<TrialResult | null>(null);
   const match = useRef<TrialMatch | null>(null);
   const now = useNow();
@@ -78,18 +77,23 @@ export function TrialMatchScreen({
   };
 
   const start = () => {
-    if (!course || match.current) return;
+    if (!course || !content || match.current) return;
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    track('trial_match_started', { course: course.code, level });
+    track('trial_match_started', about);
     match.current = createTrialMatch({
-      words,
-      beginner,
+      content,
       languageCode: course.target,
       me,
       pictures: picturesSupported,
       emit: dispatch,
+      prefetch: prefetchSpeech,
       onFinish: (r) => {
-        track('trial_match_finished', { ...r });
+        const { byKind, ...totals } = r;
+        const kinds = Object.entries(byKind).flatMap(([kind, n]) => [
+          [`${kind}_correct`, n.correct],
+          [`${kind}_answered`, n.answered],
+        ]);
+        track('trial_match_finished', { ...about, ...totals, ...Object.fromEntries(kinds) });
         if (r.outcome === 'win') {
           playSound('star3');
           void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
@@ -130,6 +134,16 @@ export function TrialMatchScreen({
 
   const leave = () => {
     match.current?.stop();
+    if (!result) {
+      // Jugando, desde que empezaron los 60 s; antes (incluida la cuenta regresiva), desde que se abrió.
+      const playing = state.phase === 'playing' && state.endsAt !== null;
+      const since = playing ? state.endsAt! - ARCADE.durationMs : openedAt;
+      track('trial_match_skipped', {
+        ...about,
+        when: playing ? 'playing' : 'before',
+        seconds: Math.max(0, Math.round((Date.now() - since) / 1000)),
+      });
+    }
     onDone(result !== null);
   };
   // «Atrás» de Android: en el resultado sigue; antes, no hace nada (para salir está «Saltar»).
@@ -168,31 +182,7 @@ export function TrialMatchScreen({
             <RNText style={styles.skipText}>{t.skip}</RNText>
           </Pressable>
         </View>
-        {state.phase === 'idle' && learning ? (
-          <View style={styles.intro}>
-            <View style={styles.introTexts}>
-              <RNText style={arcadeText.title} accessibilityRole="header">
-                {t.wordsTitle}
-              </RNText>
-              <RNText style={styles.body}>{t.wordsBody}</RNText>
-            </View>
-            {/* Con pinyin / romaji, como en la partida. */}
-            <SessionLanguageProvider>
-              <View style={styles.words}>
-                {words.map((w) => (
-                  <View key={w.id} style={styles.word} accessible>
-                    <RNText style={styles.wordEmoji}>{w.picture}</RNText>
-                    <TargetText style={arcadeText.option} align="center">
-                      {w.text}
-                    </TargetText>
-                    <RNText style={styles.wordTranslation}>{w.translationEs}</RNText>
-                  </View>
-                ))}
-              </View>
-            </SessionLanguageProvider>
-            <Button label={t.ready} size="lg" onPress={start} />
-          </View>
-        ) : state.phase === 'idle' ? (
+        {state.phase === 'idle' ? (
           <View style={styles.intro}>
             <View style={styles.introTexts}>
               <RNText style={arcadeText.title} accessibilityRole="header">
@@ -212,16 +202,16 @@ export function TrialMatchScreen({
             </View>
             <View style={styles.introFooter}>
               <RNText style={styles.note}>{t.botNote}</RNText>
-              <Button
-                label={t.play}
-                size="lg"
-                disabled={!course}
-                onPress={beginner ? () => setLearning(true) : start}
-              />
+              <Button label={t.play} size="lg" disabled={!course} onPress={start} />
             </View>
           </View>
         ) : state.phase === 'playing' ? (
-          <ArcadeStage state={state} now={now} onAnswer={answer} />
+          <ArcadeStage
+            state={state}
+            now={now}
+            onAnswer={answer}
+            fallbackReadings={content?.readings}
+          />
         ) : (
           <ArcadeLobby
             state={state}
@@ -327,20 +317,6 @@ const useStyles = themedStyles(() =>
       textAlign: 'center',
     },
     versus: { gap: spacing.sm },
-    words: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-    word: {
-      flexGrow: 1,
-      flexBasis: '45%',
-      alignItems: 'center',
-      gap: spacing.xs,
-      paddingVertical: spacing.lg,
-      borderRadius: radii.xl,
-      borderWidth: 1.5,
-      borderColor: colors.border,
-      backgroundColor: colors.surface,
-    },
-    wordEmoji: { fontSize: 48, lineHeight: 60 },
-    wordTranslation: { color: arcade.muted, fontSize: 15, lineHeight: 20, fontWeight: '600' },
     introFooter: { gap: spacing.md },
     note: { color: arcade.muted, fontSize: 13, lineHeight: 18, textAlign: 'center' },
     result: { flex: 1, justifyContent: 'center', gap: spacing.lg },

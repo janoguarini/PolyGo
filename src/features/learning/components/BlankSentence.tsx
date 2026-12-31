@@ -76,7 +76,10 @@ function Blank({ fill }: { fill: BlankFill | null }) {
   // Saltito chico cada vez que entra una palabra (o cambia).
   useEffect(() => {
     if (value === null) return;
-    scale.value = withSequence(withTiming(1.12, { duration: 110 }), withTiming(1, { duration: 140 }));
+    scale.value = withSequence(
+      withTiming(1.12, { duration: 110 }),
+      withTiming(1, { duration: 140 }),
+    );
   }, [value, scale]);
   const animated = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
   return (
@@ -89,7 +92,11 @@ function Blank({ fill }: { fill: BlankFill | null }) {
         animated,
       ]}
     >
-      <TargetText variant="bodyStrong" color={fill ? 'textStrong' : 'textMuted'} style={styles.word}>
+      <TargetText
+        variant="bodyStrong"
+        color={fill ? 'textStrong' : 'textMuted'}
+        style={styles.word}
+      >
         {fill ? fill.value : ' '}
       </TargetText>
     </Animated.View>

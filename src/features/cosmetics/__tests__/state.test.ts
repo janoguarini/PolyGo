@@ -48,8 +48,13 @@ describe('estado de un cosmético', () => {
     const legend = item('frame_referral_legend');
     expect(legend.price).toBeNull();
     // Con arte (colección 3): si lo ganó, se usa; si no, pide las invitaciones.
-    expect(cosmeticStatus(legend, ctx({ owned: new Set([legend.id]) }), null)).toEqual({ kind: 'unlocked' });
-    expect(cosmeticStatus(legend, ctx(), null)).toMatchObject({ kind: 'locked', reason: 'referral' });
+    expect(cosmeticStatus(legend, ctx({ owned: new Set([legend.id]) }), null)).toEqual({
+      kind: 'unlocked',
+    });
+    expect(cosmeticStatus(legend, ctx(), null)).toMatchObject({
+      kind: 'locked',
+      reason: 'referral',
+    });
     expect(isUnlocked(legend, ctx({ plus: true }))).toBe(false);
   });
 
@@ -86,13 +91,17 @@ describe('recompensas de racha e idioma', () => {
   const progress = { bestStreak: 18, courseUnits: { 'skin-italian': 7 } };
   it('muestran el requisito con el avance del servidor', () => {
     const streak = COSMETICS.find((c) => c.id === 'frame_streak_30')!;
-    expect(cosmeticStatus(streak, { owned: new Set(), plus: false, placed: false, progress }, null)).toMatchObject({
+    expect(
+      cosmeticStatus(streak, { owned: new Set(), plus: false, placed: false, progress }, null),
+    ).toMatchObject({
       kind: 'locked',
       reason: 'streak',
       progress: { done: 18, goal: 30 },
     });
     const skin = COSMETICS.find((c) => c.id === 'skin-italian')!;
-    expect(cosmeticStatus(skin, { owned: new Set(), plus: false, placed: false, progress }, null)).toMatchObject({
+    expect(
+      cosmeticStatus(skin, { owned: new Set(), plus: false, placed: false, progress }, null),
+    ).toMatchObject({
       kind: 'locked',
       reason: 'course',
       progress: { done: 7, goal: 12 },
@@ -100,8 +109,14 @@ describe('recompensas de racha e idioma', () => {
   });
   it('idioma: la meta es siempre 12, aunque el nivel tenga más (Francés A2 tiene 13)', () => {
     const skin = COSMETICS.find((c) => c.id === 'skin-french')!;
-    const p = { bestStreak: 0, courseUnits: { 'skin-french': 11 }, courseTotals: { 'skin-french': 13 } };
-    expect(cosmeticStatus(skin, { owned: new Set(), plus: false, placed: false, progress: p }, null)).toMatchObject({
+    const p = {
+      bestStreak: 0,
+      courseUnits: { 'skin-french': 11 },
+      courseTotals: { 'skin-french': 13 },
+    };
+    expect(
+      cosmeticStatus(skin, { owned: new Set(), plus: false, placed: false, progress: p }, null),
+    ).toMatchObject({
       kind: 'locked',
       reason: 'course',
       progress: { done: 11, goal: 12 },
@@ -111,7 +126,11 @@ describe('recompensas de racha e idioma', () => {
     const streak = COSMETICS.find((c) => c.id === 'frame_streak_30')!;
     expect(streak.price).toBeNull();
     expect(
-      cosmeticStatus(streak, { owned: new Set([streak.id]), plus: false, placed: false, progress }, null),
+      cosmeticStatus(
+        streak,
+        { owned: new Set([streak.id]), plus: false, placed: false, progress },
+        null,
+      ),
     ).toEqual({ kind: 'unlocked' });
   });
 });

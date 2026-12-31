@@ -21,6 +21,7 @@ const mockFinish = jest.fn();
 const mockNavigate = jest.fn();
 const mockPush = jest.fn();
 let mockDone: string | null = null;
+let mockCourse = 'en-from-es';
 
 jest.mock('expo-router', () => ({
   router: {
@@ -50,7 +51,7 @@ jest.mock('@/features/profile/hooks', () => ({
 }));
 jest.mock('@/features/courses/hooks', () => ({ useLanguageStartLevel: () => 'A1' }));
 jest.mock('@/features/learning/hooks', () => ({
-  useStudyCourse: () => mockCourseByCode('en-from-es'),
+  useStudyCourse: () => mockCourseByCode(mockCourse),
   useStudyLanguage: () => undefined,
   useWordPool: () => ({ data: undefined }),
 }));
@@ -95,6 +96,7 @@ beforeEach(() => {
   jest.useFakeTimers();
   jest.clearAllMocks();
   mockDone = null;
+  mockCourse = 'en-from-es';
   mockStore.clear();
   __forgetPushHistory();
   mockGranted = false;
@@ -103,14 +105,8 @@ beforeEach(() => {
 });
 afterEach(() => jest.useRealTimers());
 
-/** De cero (A1): antes de jugar se ven las cuatro palabras de la partida. */
-const play = async () => {
-  await fireEvent.press(screen.getByText('¡Jugar!'));
-  for (const text of ['dog', 'perro', 'cat', 'gato', 'house', 'casa', 'sun', 'sol']) {
-    expect(screen.getByText(text)).toBeTruthy();
-  }
-  await fireEvent.press(screen.getByText('¡Listo!'));
-};
+const play = () => fireEvent.press(screen.getByText('¡Jugar!'));
+const about = { content: 'bronze3', course: 'en-from-es', level: 'A1' };
 
 const wait = (ms: number) => act(async () => void (await jest.advanceTimersByTimeAsync(ms)));
 
@@ -120,6 +116,11 @@ it('partida de 60 s contra un bot, Polys aunque pierda, y el cartel lleva a la l
   await play();
   await wait(64_000);
   expect(screen.getByText('Derrota')).toBeTruthy();
+  expect(track).toHaveBeenCalledWith('trial_match_started', about);
+  expect(track).toHaveBeenCalledWith(
+    'trial_match_finished',
+    expect.objectContaining({ ...about, outcome: 'loss', answered: 0 }),
+  );
   expect(screen.getByText('+100 Polys de bienvenida')).toBeTruthy();
   expect(mockFinish).not.toHaveBeenCalled();
   await fireEvent.press(screen.getByText('Continuar'));
@@ -135,12 +136,41 @@ it('partida de 60 s contra un bot, Polys aunque pierda, y el cartel lleva a la l
 it('«Saltar» en plena partida pasa al cartel; Ranked abre su pestaña', async () => {
   await render(<Tutorial userId="u1" />, { wrapper });
   await play();
-  await wait(5_000);
+  await wait(3_000 + 5_000);
   await fireEvent.press(screen.getByText('Saltar'));
+  expect(track).toHaveBeenCalledWith('trial_match_skipped', {
+    ...about,
+    when: 'playing',
+    seconds: 5,
+  });
   await wait(12_000);
   await fireEvent.press(screen.getByText('Jugar una Ranked'));
   expect(mockFinish).toHaveBeenCalledWith(false);
   expect(mockNavigate).toHaveBeenCalledWith('/ranked');
+});
+
+it('saltarla antes de empezar, también en la cuenta regresiva, se cuenta desde que se abrió', async () => {
+  await render(<Tutorial userId="u1" />, { wrapper });
+  await wait(4_000);
+  await play();
+  await wait(2_000);
+  await fireEvent.press(screen.getByText('Saltar'));
+  expect(track).toHaveBeenCalledWith('trial_match_skipped', {
+    ...about,
+    when: 'before',
+    seconds: 6,
+  });
+  await wait(70_000);
+  expect(track).not.toHaveBeenCalledWith('trial_match_finished', expect.anything());
+});
+
+it.each(['de-from-es', 'ja-from-es'])('%s: sin Ranked, el cartel no la ofrece', async (code) => {
+  mockCourse = code;
+  await render(<Tutorial userId="u1" />, { wrapper });
+  await fireEvent.press(screen.getByText('Saltar'));
+  await wait(12_000);
+  expect(screen.getByText('Empezar lección')).toBeTruthy();
+  expect(screen.queryByText('Jugar una Ranked')).toBeNull();
 });
 
 it('«Ahora no» del cartel cierra el tutorial (con sus Polys) y se queda en el inicio', async () => {

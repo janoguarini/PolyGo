@@ -48,8 +48,7 @@ type TargetTextProps = Omit<React.ComponentProps<typeof Text>, 'children'> & { c
  */
 export function TargetText({ children, ...props }: TargetTextProps) {
   const { language, readings, jaWords, showReadings } = useSessionLanguage();
-  const japanese =
-    language.script === 'ja' && jaWords && showReadings && isJapaneseText(children);
+  const japanese = language.script === 'ja' && jaWords && showReadings && isJapaneseText(children);
   if (!japanese && (!readings || !showReadings || !hasHan(children)))
     return <Text {...props}>{children}</Text>;
   const justify =

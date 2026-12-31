@@ -21,7 +21,9 @@ it('un solo cartel: el camino, con la primera lección y Ranked', async () => {
   const onLesson = jest.fn();
   const onRanked = jest.fn();
   const onExit = jest.fn();
-  await render(<AppTour onLesson={onLesson} onRanked={onRanked} onExit={onExit} />, { wrapper });
+  await render(<AppTour ranked onLesson={onLesson} onRanked={onRanked} onExit={onExit} />, {
+    wrapper,
+  });
   // Sin la lección en pantalla (en la prueba no hay camino), el cartel sale centrado.
   await act(async () => {
     for (let i = 0; i < 80; i++) await jest.advanceTimersByTimeAsync(150);

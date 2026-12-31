@@ -1,7 +1,10 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 
+import { languageConfig } from '@shared/languages';
+
 import { EXPERIMENTS, useExperiment } from '@/features/experiments';
+import { useStudyCourse } from '@/features/learning/hooks';
 import { useMyProfile } from '@/features/profile/hooks';
 import { mayAskForPush } from '@/features/push/ask';
 import { SignupPushScreen } from '@/features/push/components/SignupPushScreen';
@@ -20,6 +23,7 @@ import { TrialMatchScreen } from './trial/TrialMatchScreen';
 export function Tutorial({ userId }: { userId: string | undefined }) {
   const finish = useFinishTour(userId);
   const lessonId = useNextLessonId();
+  const target = useStudyCourse()?.target;
   // «Rehacer» desde Configuración: las Polys ya se cobraron, no se prometen otra vez.
   const firstTime = !useMyProfile().data?.profile.tutorial_completed_at;
   const [played, setPlayed] = useState<boolean | null>(null);
@@ -49,6 +53,7 @@ export function Tutorial({ userId }: { userId: string | undefined }) {
       onLesson={() => choose('lesson')}
       onRanked={() => choose('ranked')}
       onExit={() => choose('exit')}
+      ranked={target !== undefined && languageConfig(target).ranked}
     />
   );
 }

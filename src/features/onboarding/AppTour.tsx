@@ -166,11 +166,14 @@ export function AppTour({
   onLesson,
   onRanked,
   onExit,
+  ranked,
 }: {
   onLesson: () => void;
   onRanked: () => void;
   /** Salir sin hacer nada: queda en el inicio. También «atrás» de Android. */
   onExit: () => void;
+  /** Si el idioma tiene Ranked (alemán y japonés, todavía no): sin él no se ofrece. */
+  ranked: boolean;
 }) {
   const styles = useStyles();
   const t = useStrings(tourStrings);
@@ -309,7 +312,7 @@ export function AppTour({
       <Text color="text">{t.body}</Text>
       <View style={styles.actions}>
         <Button label={t.lesson} onPress={openLesson} />
-        <Button label={t.ranked} variant="ghost" onPress={onRanked} />
+        {ranked ? <Button label={t.ranked} variant="ghost" onPress={onRanked} /> : null}
         <Pressable accessibilityRole="button" onPress={onExit} hitSlop={6} style={styles.exit}>
           <Text variant="caption" color="textMuted">
             {t.exit}

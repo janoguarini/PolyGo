@@ -28,8 +28,20 @@ function useShowPinyinPref() {
   });
 }
 
-/** Se monta en las pantallas de lección y repaso, con el idioma del perfil. */
-export function SessionLanguageProvider({ children }: { children: ReactNode }) {
+export type SessionReadings = readonly { text: string; romanization?: string | null }[];
+const NONE: SessionReadings = [];
+
+/**
+ * Se monta en las pantallas de lección y repaso, con el idioma del perfil. `fallbackReadings`: lecturas que
+ * ya están en el teléfono, para lo que el banco de palabras no trae o todavía no bajó.
+ */
+export function SessionLanguageProvider({
+  children,
+  fallbackReadings = NONE,
+}: {
+  children: ReactNode;
+  fallbackReadings?: SessionReadings;
+}) {
   const language = useStudyLanguage();
   const supportCode = useStudyCourse()?.source;
   useSpeechLanguage(language.code);
@@ -44,8 +56,11 @@ export function SessionLanguageProvider({ children }: { children: ReactNode }) {
   });
   const readings = useMemo(
     // Chino: aunque el banco de palabras todavía no llegó, el pinyin de respaldo ya se ve.
-    () => (language.script === 'han' ? readingDictionary(pool.data ?? []) : null),
-    [language.script, pool.data],
+    () =>
+      language.script === 'han'
+        ? readingDictionary([...fallbackReadings, ...(pool.data ?? [])])
+        : null,
+    [language.script, pool.data, fallbackReadings],
   );
   // Japonés: el banco de palabras (texto → romaji) para el teclado japonés.
   const jaWords = useMemo(
@@ -53,12 +68,12 @@ export function SessionLanguageProvider({ children }: { children: ReactNode }) {
       language.script === 'ja'
         ? new Map([
             ...JA_EXTRA_READINGS,
-            ...(pool.data ?? []).flatMap((w) =>
+            ...[...fallbackReadings, ...(pool.data ?? [])].flatMap((w) =>
               w.romanization ? [[w.text, w.romanization] as const] : [],
             ),
           ])
         : null,
-    [language.script, pool.data],
+    [language.script, pool.data, fallbackReadings],
   );
   const value = useMemo(
     () => ({

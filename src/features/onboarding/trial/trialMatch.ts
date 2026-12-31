@@ -5,23 +5,30 @@ import {
   createChallengeStream,
   gradeArcade,
   isFrenzy,
+  localizeChallenge,
+  openingAudio,
+  sentencePool,
   toChallengeView,
   type ArcadeAnswer,
   type ArcadeAnswerResult,
   type ArcadeChallenge,
   type ArcadeRules,
+  type ChallengeKind,
   type ChallengeView,
   type KindRotationConfig,
 } from '@shared/arcade';
 import { botArcadeAnswer } from '@shared/arcadeBot';
 import type { BattleSnapshot, PublicPlayer, ScoreLine } from '@shared/protocol';
-import type { RushWord } from '@shared/wordRush';
+import { RATING_CONFIG } from '@shared/ranking';
+import { RUSH_MIN_LEVEL_ITEMS, closeDistractors, levelMixFor, rushPool } from '@shared/wordRush';
 
 import type { BattleAction } from '@/features/battle/state';
 
+import type { TrialContent } from './content';
+
 /**
- * Partida de prueba del tutorial: una partida de 60 s como las de Ranked (mismas reglas, puntos, combo y
- * Frenesí de shared/arcade.ts) contra un bot de práctica, pero corre entera en el teléfono. No toca el
+ * Partida de prueba del tutorial: una partida de 60 s como una Ranked de Bronce III (mismo contenido,
+ * reglas, puntos, combo y Frenesí: shared/arcade.ts y shared/wordRush.ts) contra un bot de práctica, pero corre entera en el teléfono. No toca el
  * servidor, el ELO, la energía ni el historial. Emite las mismas acciones que el servidor de partidas,
  * así se dibuja con las pantallas de Ranked.
  */
@@ -50,16 +57,8 @@ export function botCap(playerScore: number, elapsedMs: number): number {
  */
 export const NO_RATING = undefined as unknown as number;
 
-/** Sin frases (la partida no trae banco de frases). De cero: tampoco audio, y la imagen manda. */
-const rotation = (beginner: boolean): KindRotationConfig => ({
-  ...KIND_ROTATION,
-  weights: beginner
-    ? { swipe: 0.25, audio: 0, connect: 0.25, sentence: 0, picture: 0.5 }
-    : { swipe: 0.25, audio: 0.2, connect: 0.25, sentence: 0, picture: 0.3 },
-  maxRun: { ...KIND_ROTATION.maxRun, picture: 2 },
-  maxGap: Number.MAX_SAFE_INTEGER,
-  openers: ['picture'],
-});
+/** Arranca con una imagen, así el primer toque se entiende solo; después, la rotación de Ranked. */
+const PICTURE_FIRST: KindRotationConfig = { ...KIND_ROTATION, openers: ['picture'] };
 
 export interface TrialResult {
   /** El empate es tuyo. */
@@ -69,16 +68,19 @@ export interface TrialResult {
   correct: number;
   answered: number;
   bestCombo: number;
+  /** Respuestas y aciertos por tipo de ejercicio (en Conectar, cada pareja es una respuesta). */
+  byKind: Partial<Record<ChallengeKind, { answered: number; correct: number }>>;
 }
 
 export interface TrialMatchOptions {
-  words: readonly RushWord[];
-  beginner: boolean;
+  content: TrialContent;
   languageCode: string;
   me: Omit<PublicPlayer, 'slot'>;
   /** Si el teléfono muestra los emojis de «Imagen». */
   pictures: boolean;
   emit: (action: BattleAction) => void;
+  /** Pide un audio por adelantado (los de los primeros desafíos, en la cuenta regresiva). */
+  prefetch?: (text: string) => void;
   onFinish: (result: TrialResult) => void;
   rules?: ArcadeRules;
   random?: () => number;
@@ -93,6 +95,7 @@ interface Seat {
   current: number;
   activeSince: number;
   solved: Map<number, number>;
+  byKind: TrialResult['byKind'];
 }
 
 const newSeat = (): Seat => ({
@@ -104,6 +107,7 @@ const newSeat = (): Seat => ({
   current: 0,
   activeSince: 0,
   solved: new Map(),
+  byKind: {},
 });
 
 export interface TrialMatch {
@@ -116,17 +120,27 @@ export interface TrialMatch {
 }
 
 export function createTrialMatch(options: TrialMatchOptions): TrialMatch {
-  const { emit, onFinish, beginner, random = Math.random } = options;
-  const base = options.rules ?? ARCADE;
-  // De cero: cuatro palabras (alcanzan para todo), dos opciones por imagen y tableros de tres parejas.
-  const rules: ArcadeRules = beginner
-    ? { ...base, minPictures: 4, minWords: 4, audioOptions: 2, connectPairs: 3 }
-    : { ...base, minPictures: 4 };
-  const stream = createChallengeStream(options.words, [], random, rules, {
-    rotation: rotation(beginner),
-    pictures: options.pictures,
-    language: options.languageCode,
-  });
+  const { emit, onFinish, content, random = Math.random } = options;
+  const rules = options.rules ?? ARCADE;
+  // Como el servidor de partidas (createBattle), con el rating de quien nunca jugó: Bronce III.
+  const rating = RATING_CONFIG.initialRating;
+  const words = rushPool(content.words, rating);
+  const stream = createChallengeStream(
+    words,
+    sentencePool(content.sentences, options.languageCode, rating, rules),
+    random,
+    // De a un desafío: armar los 60 de entrada (lo que hace el servidor) trabaría el toque de «Jugar».
+    { ...rules, challengeCount: rules.lookahead, challengeBlock: 1 },
+    {
+      ...(options.pictures ? { rotation: PICTURE_FIRST } : {}),
+      levelMix: levelMixFor(words, (w) => w.level, RUSH_MIN_LEVEL_ITEMS.words, rating),
+      closeDistractors: closeDistractors(rating),
+      pictures: options.pictures,
+      language: options.languageCode,
+      noRepeat: true,
+    },
+  );
+  const challengeAt = (index: number) => localizeChallenge(stream.at(index), content.supportCourse);
   const me = newSeat();
   const bot = newSeat();
   const timers = new Set<ReturnType<typeof setTimeout>>();
@@ -153,7 +167,7 @@ export function createTrialMatch(options: TrialMatchOptions): TrialMatch {
 
   const views = (): ChallengeView[] =>
     Array.from({ length: rules.lookahead }, (_, i) =>
-      toChallengeView(stream.at(me.current + i), i === 0 ? [...me.solved] : []),
+      toChallengeView(challengeAt(me.current + i), i === 0 ? [...me.solved] : []),
     );
 
   const snapshot = (): void => {
@@ -208,7 +222,7 @@ export function createTrialMatch(options: TrialMatchOptions): TrialMatch {
 
   /** Mismo puntaje y avance que el servidor (server/src/arcadeBattle.ts, resolve). */
   const play = (seat: Seat, answer: ArcadeAnswer): ArcadeAnswerResult | null => {
-    const challenge = stream.at(seat.current);
+    const challenge = challengeAt(seat.current);
     const outcome = gradeArcade(challenge, answer, new Set(seat.solved.keys()));
     if (!outcome.valid) return null;
     const score = scoreOf(seat, challenge, outcome.correct);
@@ -216,6 +230,9 @@ export function createTrialMatch(options: TrialMatchOptions): TrialMatch {
     seat.score += score.points;
     seat.answered += 1;
     if (score.correct) seat.correct += 1;
+    const kind = (seat.byKind[challenge.kind] ??= { answered: 0, correct: 0 });
+    kind.answered += 1;
+    if (score.correct) kind.correct += 1;
     seat.combo = score.combo;
     seat.bestCombo = Math.max(seat.bestCombo, score.combo);
     if (challenge.kind === 'connect' && score.correct && outcome.pair) {
@@ -247,7 +264,7 @@ export function createTrialMatch(options: TrialMatchOptions): TrialMatch {
   /** Juega si con eso no pasa de su tope; si no, espera su turno sin sumar. */
   const botTurn = () => {
     if (status !== 'in_progress') return;
-    const challenge = stream.at(bot.current);
+    const challenge = challengeAt(bot.current);
     const cap = botCap(me.score, Date.now() - startsAt);
     if (bot.score + scoreOf(bot, challenge, true).points <= cap) {
       const move = botArcadeAnswer(challenge, bot.solved, true, random);
@@ -274,6 +291,7 @@ export function createTrialMatch(options: TrialMatchOptions): TrialMatch {
       correct: me.correct,
       answered: me.answered,
       bestCombo: me.bestCombo,
+      byKind: me.byKind,
     });
   };
 
@@ -284,6 +302,7 @@ export function createTrialMatch(options: TrialMatchOptions): TrialMatch {
       startsAt = Date.now() + rules.countdownMs;
       endsAt = startsAt + rules.durationMs;
       snapshot();
+      if (options.prefetch) openingAudio(stream, rules).forEach(options.prefetch);
       schedule(() => {
         status = 'in_progress';
         me.activeSince = bot.activeSince = Date.now();
@@ -297,7 +316,7 @@ export function createTrialMatch(options: TrialMatchOptions): TrialMatch {
       const result = play(me, answer);
       if (!result) return null;
       if (result.done) {
-        const entering = toChallengeView(stream.at(me.current + rules.lookahead - 1));
+        const entering = toChallengeView(challengeAt(me.current + rules.lookahead - 1));
         emit({ type: 'arcade_challenge', challenge: entering });
       }
       return result;

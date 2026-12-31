@@ -34,7 +34,12 @@ const art = (source: ImageSourcePropType, cx: number, cy: number, r: number): Fr
 });
 
 export const FRAME_ART: Record<string, FrameArt> = {
-  frame_leaf: art(require('../../../assets/profile/frames/cosmetic/leaf.webp'), 0.4984, 0.4506, 0.3306),
+  frame_leaf: art(
+    require('../../../assets/profile/frames/cosmetic/leaf.webp'),
+    0.4984,
+    0.4506,
+    0.3306,
+  ),
   frame_stellar: art(
     require('../../../assets/profile/frames/cosmetic/stellar.webp'),
     0.4941,
@@ -47,7 +52,12 @@ export const FRAME_ART: Record<string, FrameArt> = {
     0.4679,
     0.3296,
   ),
-  frame_elite: art(require('../../../assets/profile/frames/cosmetic/elite.webp'), 0.4996, 0.4565, 0.3273),
+  frame_elite: art(
+    require('../../../assets/profile/frames/cosmetic/elite.webp'),
+    0.4996,
+    0.4565,
+    0.3273,
+  ),
   frame_master: art(
     require('../../../assets/profile/frames/cosmetic/master.webp'),
     0.4995,
@@ -56,20 +66,60 @@ export const FRAME_ART: Record<string, FrameArt> = {
   ),
   frame_plus: art(require('../../../assets/profile/frames/exclusive/plus.webp'), 0.497, 0.5, 0.327),
   // Colección 3: hueco medido con scripts/measure-frame-hole.cjs sobre los PNG limpios.
-  frame_diamond: art(require('../../../assets/profile/frames/cosmetic/diamond-shop.webp'), 0.4984, 0.5034, 0.2943),
-  frame_referral_legend: art(require('../../../assets/profile/frames/exclusive/referral-legend.webp'), 0.4993, 0.4997, 0.3032),
-  frame_event: art(require('../../../assets/profile/frames/exclusive/event.webp'), 0.4996, 0.5172, 0.3115),
-  frame_streak_30: art(require('../../../assets/profile/frames/exclusive/streak-30.webp'), 0.4998, 0.5083, 0.2971),
-  frame_streak_100: art(require('../../../assets/profile/frames/exclusive/streak-100.webp'), 0.4996, 0.5234, 0.2973),
-  frame_streak_365: art(require('../../../assets/profile/frames/exclusive/streak-365.webp'), 0.4991, 0.5114, 0.282),
-  frame_season_1: art(require('../../../assets/profile/frames/exclusive/season-1.webp'), 0.4992, 0.5023, 0.2833),
+  frame_diamond: art(
+    require('../../../assets/profile/frames/cosmetic/diamond-shop.webp'),
+    0.4984,
+    0.5034,
+    0.2943,
+  ),
+  frame_referral_legend: art(
+    require('../../../assets/profile/frames/exclusive/referral-legend.webp'),
+    0.4993,
+    0.4997,
+    0.3032,
+  ),
+  frame_event: art(
+    require('../../../assets/profile/frames/exclusive/event.webp'),
+    0.4996,
+    0.5172,
+    0.3115,
+  ),
+  frame_streak_30: art(
+    require('../../../assets/profile/frames/exclusive/streak-30.webp'),
+    0.4998,
+    0.5083,
+    0.2971,
+  ),
+  frame_streak_100: art(
+    require('../../../assets/profile/frames/exclusive/streak-100.webp'),
+    0.4996,
+    0.5234,
+    0.2973,
+  ),
+  frame_streak_365: art(
+    require('../../../assets/profile/frames/exclusive/streak-365.webp'),
+    0.4991,
+    0.5114,
+    0.282,
+  ),
+  frame_season_1: art(
+    require('../../../assets/profile/frames/exclusive/season-1.webp'),
+    0.4992,
+    0.5023,
+    0.2833,
+  ),
 };
 
 export const RANK_FRAME_ART: Record<TierId, FrameArt> = {
   bronze: art(require('../../../assets/profile/frames/elo/bronze.webp'), 0.4898, 0.4433, 0.3098),
   silver: art(require('../../../assets/profile/frames/elo/silver.webp'), 0.491, 0.4393, 0.307),
   gold: art(require('../../../assets/profile/frames/elo/gold.webp'), 0.4902, 0.4371, 0.3058),
-  platinum: art(require('../../../assets/profile/frames/elo/platinum.webp'), 0.4973, 0.4508, 0.3082),
+  platinum: art(
+    require('../../../assets/profile/frames/elo/platinum.webp'),
+    0.4973,
+    0.4508,
+    0.3082,
+  ),
   emerald: art(require('../../../assets/profile/frames/elo/emerald.webp'), 0.4993, 0.4454, 0.2998),
   diamond: art(require('../../../assets/profile/frames/elo/diamond.webp'), 0.5021, 0.4457, 0.2941),
   master: art(require('../../../assets/profile/frames/elo/master.webp'), 0.4997, 0.454, 0.3045),

@@ -28,6 +28,7 @@ export type AnalyticsEvent =
   // Partida de prueba del tutorial (src/features/onboarding/trial) y qué eligió después.
   | 'trial_match_started'
   | 'trial_match_finished'
+  | 'trial_match_skipped'
   | 'tutorial_next_chosen'
   // Avisos cuya hora ya pasó, contados al volver a abrir la app (no son entregas: ver docs/PUSH.md).
   | 'push_due_on_reopen'
