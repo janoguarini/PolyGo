@@ -37,6 +37,8 @@ content/index.ts                          COURSES: idioma → niveles → unidad
 
 ## Lección (`LessonDef`, 7–10 ejercicios)
 
+**Mínimo 5 ejercicios en toda lección publicada, en todos los cursos** (pedido del dueño, 2026-12-31). Si una lección de B1/B2 se parte, cada parte lleva 5 o más; si no se puede sin separar una historia de sus preguntas, no se parte. Lo controla `20270506120000_lessons_min_five`: volver a correrla después de cargar un curso rearma las que queden cortas.
+
 1. **Introducción** (`intro`, no puntúa): explicación de 1–3 frases y ≥2 ejemplos naturales con audio.
 2. **Reconocimiento**: elegir, escuchar, unir.
 3. **Práctica guiada**: completar, ordenar.
