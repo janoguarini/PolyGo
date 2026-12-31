@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Ninguna lección publicada con menos de 5 ejercicios, en ningún curso.
 --
--- ESTADO: PREPARADA, NO APLICADA. Va después de 20270222120000_short_lessons_b1_b2 y de las cargas de
+-- ESTADO: APLICADA en producción el 2026-12-31 (historial 350). Va después de 20270222120000_short_lessons_b1_b2 y de las cargas de
 -- cursos con lecciones partidas. Rollback: supabase/rollback/20270506120000_lessons_min_five.down.sql.
 --
 --   * El corte de B1/B2 dejó partes de 3 y 4. Se rearma cada lección escrita que tenga alguna parte
