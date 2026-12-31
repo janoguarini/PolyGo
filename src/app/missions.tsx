@@ -37,6 +37,7 @@ import { DailyRewardCard } from '@/features/missions/DailyRewardCard';
 import { isMissionV2, useDailyMissions, type DailyMission } from '@/features/missions/api';
 import { missionStrings } from '@/features/missions/strings';
 import { DailyEarningsCard } from '@/features/polys/DailyEarningsCard';
+import { openPractice } from '@/features/learning/nextLesson';
 import { FreezeCard } from '@/features/polys/StreakCards';
 import type { MissionV2 } from '@/features/polys/daily';
 import { useStrings } from '@/i18n';
@@ -53,10 +54,10 @@ const ICONS: Record<MissionId | MissionMetric, typeof Target> = {
 };
 
 /** A dónde ir para avanzar en una meta. */
-const goTo = (metric: MissionId | MissionMetric) =>
-  metric !== 'review' && missionDestination(metric) === 'ranked'
-    ? router.navigate('/ranked')
-    : router.navigate('/');
+const goTo = (metric: MissionId | MissionMetric) => {
+  if (metric === 'review') openPractice();
+  else router.navigate(missionDestination(metric) === 'ranked' ? '/ranked' : '/');
+};
 
 /**
  * Misiones del día: 3 metas que se renuevan a medianoche. Cada una da Polys y las 3 juntas abren

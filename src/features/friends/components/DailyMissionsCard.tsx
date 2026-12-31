@@ -1,4 +1,4 @@
-import { BookOpen, CheckCircle2, Clock, Swords, Users } from 'lucide-react-native';
+import { BookOpen, CheckCircle2, ChevronRight, Clock, Swords, Users } from 'lucide-react-native';
 import { Fragment, useEffect, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
@@ -19,6 +19,7 @@ import {
   themedStyles,
 } from '@/design-system';
 import { FormMessage } from '@/features/auth/FormMessage';
+import { openPractice } from '@/features/learning/nextLesson';
 import { announcePolys } from '@/features/polys/PolysToast';
 import { useStrings } from '@/i18n';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
@@ -116,8 +117,20 @@ function MissionRow({
   const done = mission.progress >= mission.target;
   const title = meta?.title ?? mission.id;
   const claimable = done && !mission.claimed;
+  // Repasar no tiene otro botón en esta pantalla: tocarla lleva a la práctica libre, que es para todos.
+  const practice = mission.id === 'review_20' && !done;
   return (
-    <View style={styles.row}>
+    <Pressable
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      onPress={openPractice}
+      disabled={!practice}
+      accessible={practice}
+      accessibilityRole={practice ? 'button' : undefined}
+      accessibilityLabel={
+        practice ? t.missionProgressA11y(title, mission.progress, mission.target) : undefined
+      }
+      accessibilityHint={practice ? meta?.description : undefined}
+    >
       <IconTile size={36}>
         {mission.claimed ? (
           <CheckCircle2 color={colors.success} size={ICON_SIZE} />
@@ -151,7 +164,8 @@ function MissionRow({
         {mission.friends_done > 0 ? <FriendsDone mission={mission} /> : null}
       </View>
       <Reward mission={mission} claimable={claimable} claiming={claiming} onClaim={onClaim} />
-    </View>
+      {practice ? <ChevronRight color={colors.textMuted} size={18} /> : null}
+    </Pressable>
   );
 }
 

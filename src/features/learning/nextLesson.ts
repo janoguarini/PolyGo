@@ -36,3 +36,8 @@ export function openLesson(id: string | undefined) {
   if (id) router.push({ pathname: '/lesson/[id]', params: { id } });
   else router.navigate('/');
 }
+
+/** La práctica libre: palabras ya vistas, para todos, y cuenta para las misiones de repasar. */
+export function openPractice() {
+  router.push({ pathname: '/review', params: { mode: 'practice' } });
+}

@@ -27,7 +27,7 @@ export const FRIEND_DAILY_MISSIONS: readonly FriendDailyMission[] = [
   {
     id: 'review_20',
     title: 'Repasa 20 palabras',
-    description: 'Respuestas en sesiones de repaso',
+    description: 'En la práctica libre o en cualquier repaso',
     target: 20,
     reward: 10,
   },

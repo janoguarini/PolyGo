@@ -73,6 +73,9 @@ export async function chargePracticeEnergy(
   try {
     await consumePracticeEnergy(sessionId);
     setUnconfirmed(sessionId, 'saved');
+    // La práctica cuenta para las misiones de repasar.
+    void qc.invalidateQueries({ queryKey: ['learning', 'missions'] });
+    void qc.invalidateQueries({ queryKey: ['friends', 'daily'] });
   } catch (error) {
     setUnconfirmed(sessionId, 'rejected');
     throw error;

@@ -623,7 +623,10 @@ export const friendsStrings = defineStrings({
 export const friendMissionStrings = defineStrings({
   es: {
     play_3: { title: 'Juega 3 partidas', description: 'Ranked o amistosos' },
-    review_20: { title: 'Repasa 20 palabras', description: 'Respuestas en sesiones de repaso' },
+    review_20: {
+      title: 'Repasa 20 palabras',
+      description: 'En la práctica libre o en cualquier repaso',
+    },
     friendly_1: {
       title: 'Juega un amistoso',
       description: 'Un desafío terminado contra alguien de tu lista',
@@ -631,7 +634,7 @@ export const friendMissionStrings = defineStrings({
   } satisfies Record<FriendMissionId, { title: string; description: string }>,
   en: {
     play_3: { title: 'Play 3 matches', description: 'Ranked or friendly' },
-    review_20: { title: 'Review 20 words', description: 'Answers in review sessions' },
+    review_20: { title: 'Review 20 words', description: 'In free practice or any review' },
     friendly_1: {
       title: 'Play a friendly match',
       description: 'A finished challenge against someone on your list',
@@ -639,7 +642,10 @@ export const friendMissionStrings = defineStrings({
   },
   'pt-BR': {
     play_3: { title: 'Jogue 3 partidas', description: 'Ranked ou amistosos' },
-    review_20: { title: 'Revise 20 palavras', description: 'Respostas em sessões de revisão' },
+    review_20: {
+      title: 'Revise 20 palavras',
+      description: 'Na prática livre ou em qualquer revisão',
+    },
     friendly_1: {
       title: 'Jogue um amistoso',
       description: 'Um desafio concluído contra alguém da sua lista',
@@ -647,7 +653,10 @@ export const friendMissionStrings = defineStrings({
   },
   it: {
     play_3: { title: 'Gioca 3 partite', description: 'Ranked o amichevoli' },
-    review_20: { title: 'Ripassa 20 parole', description: 'Risposte nelle sessioni di ripasso' },
+    review_20: {
+      title: 'Ripassa 20 parole',
+      description: 'Nella pratica libera o in qualsiasi ripasso',
+    },
     friendly_1: {
       title: 'Gioca un’amichevole',
       description: 'Una sfida completata contro qualcuno della tua lista',
@@ -655,7 +664,10 @@ export const friendMissionStrings = defineStrings({
   },
   fr: {
     play_3: { title: 'Joue 3 matchs', description: 'Ranked ou matchs amicaux' },
-    review_20: { title: 'Révise 20 mots', description: 'Réponses en séances de révision' },
+    review_20: {
+      title: 'Révise 20 mots',
+      description: 'En pratique libre ou dans n’importe quelle révision',
+    },
     friendly_1: {
       title: 'Joue un match amical',
       description: 'Un défi terminé contre quelqu’un de ta liste',
