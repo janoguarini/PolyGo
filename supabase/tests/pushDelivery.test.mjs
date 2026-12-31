@@ -380,6 +380,31 @@ test('la base llama a la función sólo si hay algo pendiente, con su clave', as
   assert.equal((await request(a, c)).r, 'outgoing');
 });
 
+test('si no se puede despertar a la función, la solicitud queda anotada y sale con la tarea', async () => {
+  await mode('on');
+  const def = (await one(`select pg_get_functiondef('public.push_tick()'::regprocedure) as d`)).d;
+  await db.exec(`create or replace function public.push_tick() returns text language plpgsql
+    security definer set search_path = '' as $$ begin raise exception 'pg_net caído'; end; $$`);
+  const [a, b] = [await player(), await player()];
+  await request(a, b);
+  const waiting = await one(
+    'select due_at <= now() as ready, notified_at from public.friend_request_pushes where addressee_id = $1',
+    [b.id],
+  );
+  assert.deepEqual(waiting, { ready: true, notified_at: null });
+  assert.equal(
+    (await one('select status from public.friendships where addressee_id = $1', [b.id])).status,
+    'pending',
+  );
+  await db.exec(def);
+  const phone = expo();
+  await runPushWorker(phone.deps);
+  assert.deepEqual(
+    phone.sent.map((m) => m.to),
+    [b.token],
+  );
+});
+
 test('nadie más puede usar las funciones ni leer las tablas', async () => {
   const a = await player();
   for (const sql of [

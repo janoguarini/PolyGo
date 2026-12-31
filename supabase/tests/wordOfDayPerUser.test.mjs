@@ -21,7 +21,9 @@ before(async () => {
 
 const wordAs = async (u, date) =>
   as(db, 'authenticated', u, async () => {
-    const { rows } = await db.query(`select id from public.word_of_the_day($1::date, 'en')`, [date]);
+    const { rows } = await db.query(`select id from public.word_of_the_day($1::date, 'en')`, [
+      date,
+    ]);
     return rows[0]?.id ?? null;
   });
 

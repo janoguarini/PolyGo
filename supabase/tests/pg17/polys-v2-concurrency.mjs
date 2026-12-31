@@ -41,7 +41,22 @@ function run(cmd, args, { detach = false } = {}) {
 }
 
 const psqlFile = (file) =>
-  run('psql.exe', ['-h', '127.0.0.1', '-p', PORT, '-U', 'postgres', '-d', 'polygo', '-v', 'ON_ERROR_STOP=1', '-q', '-1', '-f', file]);
+  run('psql.exe', [
+    '-h',
+    '127.0.0.1',
+    '-p',
+    PORT,
+    '-U',
+    'postgres',
+    '-d',
+    'polygo',
+    '-v',
+    'ON_ERROR_STOP=1',
+    '-q',
+    '-1',
+    '-f',
+    file,
+  ]);
 
 /** Un psql nuevo (una conexión) que corre `sql`; rechaza si falla. */
 function session(sql, { delayMs = 0 } = {}) {
@@ -49,7 +64,22 @@ function session(sql, { delayMs = 0 } = {}) {
     setTimeout(() => {
       const p = spawn(
         join(BIN, 'psql.exe'),
-        ['-h', '127.0.0.1', '-p', PORT, '-U', 'postgres', '-d', 'polygo', '-v', 'ON_ERROR_STOP=1', '-tA', '-q', '-f', '-'],
+        [
+          '-h',
+          '127.0.0.1',
+          '-p',
+          PORT,
+          '-U',
+          'postgres',
+          '-d',
+          'polygo',
+          '-v',
+          'ON_ERROR_STOP=1',
+          '-tA',
+          '-q',
+          '-f',
+          '-',
+        ],
         { env },
       );
       let out = '';
@@ -57,7 +87,9 @@ function session(sql, { delayMs = 0 } = {}) {
       p.stdout.on('data', (d) => (out += d));
       p.stderr.on('data', (d) => (err += d));
       p.on('close', (code) =>
-        code === 0 ? resolve(out.split(String.fromCharCode(13)).join('').trim()) : reject(new Error(err)),
+        code === 0
+          ? resolve(out.split(String.fromCharCode(13)).join('').trim())
+          : reject(new Error(err)),
       );
       p.stdin.end(sql);
     }, delayMs);
@@ -79,25 +111,49 @@ async function main() {
   run('initdb.exe', ['-D', DATA, '-U', 'postgres', '-A', 'trust', '-E', 'UTF8', '--locale=C']);
   run(
     'pg_ctl.exe',
-    ['-D', DATA, '-o', `-p ${PORT} -c max_connections=100`, '-l', join(DIR, 'log.txt'), '-w', 'start'],
+    [
+      '-D',
+      DATA,
+      '-o',
+      `-p ${PORT} -c max_connections=100`,
+      '-l',
+      join(DIR, 'log.txt'),
+      '-w',
+      'start',
+    ],
     { detach: true },
   );
   try {
-    run('psql.exe', ['-h', '127.0.0.1', '-p', PORT, '-U', 'postgres', '-c', 'create database polygo']);
+    run('psql.exe', [
+      '-h',
+      '127.0.0.1',
+      '-p',
+      PORT,
+      '-U',
+      'postgres',
+      '-c',
+      'create database polygo',
+    ]);
     const stub = join(DIR, 'stub.sql');
     writeFileSync(stub, SUPABASE_STUB);
     psqlFile(stub);
-    for (const f of readdirSync(MIGRATIONS).filter((x) => x.endsWith('.sql')).sort()) {
+    for (const f of readdirSync(MIGRATIONS)
+      .filter((x) => x.endsWith('.sql'))
+      .sort()) {
       psqlFile(join(MIGRATIONS, f));
     }
     await session(`update public.poly_economy_settings set v2_from = now() - interval '1 minute';`);
     console.log('base lista en', Math.round((Date.now() - t0) / 1000), 's');
 
-    const lessonIds = (await session(`select id from public.lessons order by id limit 12;`)).split('\n');
+    const lessonIds = (await session(`select id from public.lessons order by id limit 12;`)).split(
+      '\n',
+    );
     const newUser = async () =>
-      (await session(`insert into auth.users (email) values ('${randomUUID()}@polys.dev') returning id;`)).split(
-        '\n',
-      )[0];
+      (
+        await session(
+          `insert into auth.users (email) values ('${randomUUID()}@polys.dev') returning id;`,
+        )
+      ).split('\n')[0];
     const lessons = (user, n, offset = 0) => `
       insert into public.learning_sessions (id, user_id, kind, lesson_id, started_at, completed_at,
         duration_seconds, total_answers, first_try_total, first_try_correct, local_date)
@@ -135,7 +191,9 @@ async function main() {
             or e.ranked <> (select coalesce(sum(amount), 0) from public.poly_transactions t where t.user_id = e.user_id and t.day = e.day and t.bucket = 'ranked')
             or e.missions <> (select coalesce(sum(amount), 0) from public.poly_transactions t where t.user_id = e.user_id and t.day = e.day and t.bucket = 'missions')));`);
     const duplicates = async (user) =>
-      session(`select count(*) - count(distinct (reason, ref)) from public.poly_transactions where user_id = '${user}';`);
+      session(
+        `select count(*) - count(distinct (reason, ref)) from public.poly_transactions where user_id = '${user}';`,
+      );
 
     // P1: primera sincronización desde dos dispositivos a la vez.
     {
@@ -144,7 +202,10 @@ async function main() {
       await Promise.all([session(sync(u)), session(sync(u), { delayMs: 50 })]);
       assert.equal(await duplicates(u), '0');
       assert.equal(await consistent(u), 't');
-      assert.equal(await session(`select balance from public.poly_wallets where user_id = '${u}';`), '0');
+      assert.equal(
+        await session(`select balance from public.poly_wallets where user_id = '${u}';`),
+        '0',
+      );
       console.log('P1 ok: primera sincronización simultánea, nada previo pagado ni duplicado');
     }
 
@@ -215,14 +276,18 @@ async function main() {
         assert.equal(ok, 1);
         assert.equal(already, 1);
         assert.equal(
-          await session(`select count(*) from public.poly_transactions where user_id = '${u}' and reason = 'chest';`),
+          await session(
+            `select count(*) from public.poly_transactions where user_id = '${u}' and reason = 'chest';`,
+          ),
           '1',
         );
         assert.equal(await consistent(u), 't');
         console.log('P5 ok: cofre abierto una sola vez con dos toques simultáneos');
       } else {
         // La misión de aprender del día puede pedir algo distinto (p. ej. minutos): el escenario no aplica.
-        console.log('P5 omitido: las misiones de este usuario no se completan sólo con lecciones y partidas');
+        console.log(
+          'P5 omitido: las misiones de este usuario no se completan sólo con lecciones y partidas',
+        );
       }
     }
     console.log('polys-v2-concurrency: OK en', Math.round((Date.now() - t0) / 1000), 's');

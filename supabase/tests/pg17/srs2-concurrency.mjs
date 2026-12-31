@@ -29,7 +29,11 @@ const TZ = 'America/Argentina/Buenos_Aires';
 
 function run(cmd, args, { detach = false } = {}) {
   // pg_ctl start: el postmaster hereda los pipes; sin stdio ignorado spawnSync no vuelve nunca (Windows).
-  const r = spawnSync(join(BIN, cmd), args, detach ? { env, stdio: 'ignore' } : { env, encoding: 'utf8', maxBuffer: 1 << 28 });
+  const r = spawnSync(
+    join(BIN, cmd),
+    args,
+    detach ? { env, stdio: 'ignore' } : { env, encoding: 'utf8', maxBuffer: 1 << 28 },
+  );
   if (r.status !== 0) throw new Error(`${cmd} ${args.join(' ')}\n${r.stderr}`);
   return r.stdout;
 }
@@ -38,12 +42,33 @@ function run(cmd, args, { detach = false } = {}) {
 function session(sql, { delayMs = 0, allowError = false } = {}) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
-      const p = spawn(join(BIN, 'psql.exe'), ['-p', PORT, '-U', 'postgres', '-d', 'polygo', '-v', 'ON_ERROR_STOP=1', '-tA', '-q', '-f', '-'], { env });
+      const p = spawn(
+        join(BIN, 'psql.exe'),
+        [
+          '-p',
+          PORT,
+          '-U',
+          'postgres',
+          '-d',
+          'polygo',
+          '-v',
+          'ON_ERROR_STOP=1',
+          '-tA',
+          '-q',
+          '-f',
+          '-',
+        ],
+        { env },
+      );
       let out = '';
       let err = '';
       p.stdout.on('data', (d) => (out += d));
       p.stderr.on('data', (d) => (err += d));
-      p.on('close', (code) => (code === 0 || allowError ? resolve({ out: out.split(String.fromCharCode(13)).join('').trim(), err, code }) : reject(new Error(err))));
+      p.on('close', (code) =>
+        code === 0 || allowError
+          ? resolve({ out: out.split(String.fromCharCode(13)).join('').trim(), err, code })
+          : reject(new Error(err)),
+      );
       p.stdin.end(sql);
     }, delayMs);
   });
@@ -65,23 +90,74 @@ async function main() {
   console.log('clúster en', DATA);
   const t0 = Date.now();
   run('initdb.exe', ['-D', DATA, '-U', 'postgres', '-A', 'trust', '-E', 'UTF8', '--locale=C']);
-  run('pg_ctl.exe', ['-D', DATA, '-o', `-p ${PORT} -c max_connections=300`, '-l', join(DIR, 'log.txt'), '-w', 'start'], { detach: true });
+  run(
+    'pg_ctl.exe',
+    [
+      '-D',
+      DATA,
+      '-o',
+      `-p ${PORT} -c max_connections=300`,
+      '-l',
+      join(DIR, 'log.txt'),
+      '-w',
+      'start',
+    ],
+    { detach: true },
+  );
   try {
     run('psql.exe', ['-p', PORT, '-U', 'postgres', '-c', 'create database polygo']);
     const stub = join(DIR, 'stub.sql');
     writeFileSync(stub, SUPABASE_STUB);
-    run('psql.exe', ['-p', PORT, '-U', 'postgres', '-d', 'polygo', '-v', 'ON_ERROR_STOP=1', '-q', '-f', stub]);
-    for (const f of readdirSync(MIGRATIONS).filter((x) => x.endsWith('.sql') && !EXCLUDE.includes(x)).sort()) {
-      run('psql.exe', ['-p', PORT, '-U', 'postgres', '-d', 'polygo', '-v', 'ON_ERROR_STOP=1', '-q', '-1', '-f', join(MIGRATIONS, f)]);
+    run('psql.exe', [
+      '-p',
+      PORT,
+      '-U',
+      'postgres',
+      '-d',
+      'polygo',
+      '-v',
+      'ON_ERROR_STOP=1',
+      '-q',
+      '-f',
+      stub,
+    ]);
+    for (const f of readdirSync(MIGRATIONS)
+      .filter((x) => x.endsWith('.sql') && !EXCLUDE.includes(x))
+      .sort()) {
+      run('psql.exe', [
+        '-p',
+        PORT,
+        '-U',
+        'postgres',
+        '-d',
+        'polygo',
+        '-v',
+        'ON_ERROR_STOP=1',
+        '-q',
+        '-1',
+        '-f',
+        join(MIGRATIONS, f),
+      ]);
     }
     console.log('migraciones cargadas en', Math.round((Date.now() - t0) / 1000), 's');
     await q(`update public.srs_v2_settings set enabled = true;`);
-    const words = (await q(`select w.id from public.words w join public.concepts c on c.id = w.id
-                            where w.language_code = 'en' and w.is_published order by w.id limit 200;`)).split('\n');
-    const newUser = async () => (await q(`insert into auth.users (email) values ('${randomUUID()}@k.dev') returning id;`)).split('\n')[0];
-    const applied = async (user) => (await q(`select session_id || ':' || seq || ':' || origin || ':' || to_char(t_srs, 'HH24:MI:SS.US')
-                                               from public.srs_applied_sessions where user_id = '${user}' order by seq;`)).split('\n').filter(Boolean);
-    const recompute = async (user) => (await q(`select count(*) from public.srs_v2_recompute_check('${user}');`));
+    const words = (
+      await q(`select w.id from public.words w join public.concepts c on c.id = w.id
+                            where w.language_code = 'en' and w.is_published order by w.id limit 200;`)
+    ).split('\n');
+    const newUser = async () =>
+      (
+        await q(`insert into auth.users (email) values ('${randomUUID()}@k.dev') returning id;`)
+      ).split('\n')[0];
+    const applied = async (user) =>
+      (
+        await q(`select session_id || ':' || seq || ':' || origin || ':' || to_char(t_srs, 'HH24:MI:SS.US')
+                                               from public.srs_applied_sessions where user_id = '${user}' order by seq;`)
+      )
+        .split('\n')
+        .filter(Boolean);
+    const recompute = async (user) =>
+      await q(`select count(*) from public.srs_v2_recompute_check('${user}');`);
     // Invariantes de 13.3 por usuario: cada sesión aplicada exactamente una vez, seq sin huecos, t_srs no
     // decreciente, replay con t_srs = máx(completed_at, t_srs anterior), online con t_srs ≥ v2_since.
     const checkUser = async (user) => {
@@ -95,7 +171,11 @@ async function main() {
           || ':' || (select count(*) from a join public.srs_user_head h on h.user_id = a.user_id
                      where a.origin = 'online' and a.t_srs < h.v2_since);`);
       const [n] = r.split(':');
-      assert.equal(r, `${n}:${n}:0:0:0:0`, `invariantes de ${user}: sesiones:aplicadas:huecos:retrocesos:replay:online`);
+      assert.equal(
+        r,
+        `${n}:${n}:0:0:0:0`,
+        `invariantes de ${user}: sesiones:aplicadas:huecos:retrocesos:replay:online`,
+      );
       assert.equal(await recompute(user), '0');
     };
     // Estado del motor con retención suficiente para todas las unidades del usuario (sólo para que el
@@ -124,11 +204,16 @@ async function main() {
       const [a, b] = [randomUUID(), randomUUID()];
       await Promise.all([
         session(review(u, a, words.slice(0, 2), { after: 'select pg_sleep(0.8);' })),
-        session(review(u, b, words.slice(2, 4), { after: 'select pg_sleep(0.8);' }), { delayMs: 100 }),
+        session(review(u, b, words.slice(2, 4), { after: 'select pg_sleep(0.8);' }), {
+          delayMs: 100,
+        }),
       ]);
       const rows = await applied(u);
       assert.equal(rows.length, 2);
-      assert.deepEqual(rows.map((r) => r.split(':')[1]), ['1', '2']);
+      assert.deepEqual(
+        rows.map((r) => r.split(':')[1]),
+        ['1', '2'],
+      );
       assert.equal(await recompute(u), '0');
       console.log('K1 ok', rows);
     }
@@ -139,15 +224,21 @@ async function main() {
       await session(review(u, randomUUID(), [words[10]])); // migra al usuario
       const [a, b] = [randomUUID(), randomUUID()];
       await Promise.all([
-        session(review(u, a, [words[11], words[12]], { before: 'select now(); select pg_sleep(1.0);' })),
+        session(
+          review(u, a, [words[11], words[12]], { before: 'select now(); select pg_sleep(1.0);' }),
+        ),
         session(review(u, b, [words[12], words[13]]), { delayMs: 300 }),
       ]);
       const rows = await applied(u);
       const seqOf = (s) => Number(rows.find((r) => r.startsWith(s)).split(':')[1]);
       assert.ok(seqOf(b) < seqOf(a), 'B se aplica antes que A');
-      const ca = await q(`select completed_at < (select completed_at from public.learning_sessions where id = '${b}') from public.learning_sessions where id = '${a}';`);
+      const ca = await q(
+        `select completed_at < (select completed_at from public.learning_sessions where id = '${b}') from public.learning_sessions where id = '${a}';`,
+      );
       assert.equal(ca, 't', 'completed_at(A) < completed_at(B)');
-      const ts = await q(`select (select t_srs from public.srs_applied_sessions where session_id = '${a}') >= (select t_srs from public.srs_applied_sessions where session_id = '${b}');`);
+      const ts = await q(
+        `select (select t_srs from public.srs_applied_sessions where session_id = '${a}') >= (select t_srs from public.srs_applied_sessions where session_id = '${b}');`,
+      );
       assert.equal(ts, 't');
       assert.equal(await recompute(u), '0', 'el estado es la composición por seq');
       console.log('K2 ok', rows);
@@ -156,16 +247,24 @@ async function main() {
     // K3 (con el K2 de arriba): el orden canónico es seq. Recalcular por seq con el t_srs guardado
     // reproduce el estado (recompute_check = 0); el orden por completed_at es otro (A, B).
     {
-      const u = await q(`select user_id from public.srs_applied_sessions order by applied_at desc limit 1;`);
-      const bySeq = await q(`select string_agg(session_id::text, ',' order by seq) from public.srs_applied_sessions where user_id = '${u}';`);
-      const byCompleted = await q(`select string_agg(a.session_id::text, ',' order by ls.completed_at, ls.id)
+      const u = await q(
+        `select user_id from public.srs_applied_sessions order by applied_at desc limit 1;`,
+      );
+      const bySeq = await q(
+        `select string_agg(session_id::text, ',' order by seq) from public.srs_applied_sessions where user_id = '${u}';`,
+      );
+      const byCompleted =
+        await q(`select string_agg(a.session_id::text, ',' order by ls.completed_at, ls.id)
                                    from public.srs_applied_sessions a join public.learning_sessions ls on ls.id = a.session_id
                                    where a.user_id = '${u}';`);
-      assert.notEqual(bySeq, byCompleted, 'K2 produjo órdenes distintos por seq y por completed_at');
+      assert.notEqual(
+        bySeq,
+        byCompleted,
+        'K2 produjo órdenes distintos por seq y por completed_at',
+      );
       assert.equal(await recompute(u), '0');
       console.log('K3 ok');
     }
-
 
     // K4: el mismo session_id dos veces a la vez (reintento): se aplica una sola vez.
     {
@@ -176,8 +275,14 @@ async function main() {
         session(review(u, s, [words[20]]), { delayMs: 100 }),
       ]);
       assert.equal((await applied(u)).length, 1);
-      assert.equal(await q(`select exposures || ':' || n from public.user_srs_state where user_id = '${u}';`), '1:1');
-      assert.equal(await q(`select last_seq from public.srs_user_head where user_id = '${u}';`), '1');
+      assert.equal(
+        await q(`select exposures || ':' || n from public.user_srs_state where user_id = '${u}';`),
+        '1:1',
+      );
+      assert.equal(
+        await q(`select last_seq from public.srs_user_head where user_id = '${u}';`),
+        '1',
+      );
       console.log('K4 ok');
     }
 
@@ -187,14 +292,22 @@ async function main() {
       await session(review(u, randomUUID(), [words[25]]));
       const [a, b] = [randomUUID(), randomUUID()];
       const [rb] = await Promise.all([
-        session(review(u, b, [words[26]], { after: `set constraints all immediate; select pg_sleep(0.8); select 1 / 0;` }), { allowError: true }),
+        session(
+          review(u, b, [words[26]], {
+            after: `set constraints all immediate; select pg_sleep(0.8); select 1 / 0;`,
+          }),
+          { allowError: true },
+        ),
         session(review(u, a, [words[27]]), { delayMs: 200 }),
       ]);
       assert.notEqual(rb.code, 0);
       let rows = await applied(u);
       assert.equal(rows.length, 2);
       assert.ok(rows[1].startsWith(a) && rows[1].split(':')[1] === '2');
-      assert.equal(await q(`select count(*) from public.learning_sessions where id = '${b}';`), '0');
+      assert.equal(
+        await q(`select count(*) from public.learning_sessions where id = '${b}';`),
+        '0',
+      );
       await session(review(u, b, [words[26]]));
       rows = await applied(u);
       assert.ok(rows[2].startsWith(b) && rows[2].split(':')[1] === '3');
@@ -211,21 +324,33 @@ async function main() {
       await q(`update public.srs_v2_settings set enabled = true;`);
       const online = randomUUID();
       await Promise.all([
-        session(`begin; select public.srs_v2_migrate_user('${u}', '${TZ}'); select pg_sleep(0.8); commit;`),
+        session(
+          `begin; select public.srs_v2_migrate_user('${u}', '${TZ}'); select pg_sleep(0.8); commit;`,
+        ),
         session(review(u, online, [words[43]]), { delayMs: 200 }),
       ]);
       const rows = await applied(u);
-      assert.deepEqual(rows.map((r) => r.split(':')[2]), ['replay', 'replay', 'online']);
+      assert.deepEqual(
+        rows.map((r) => r.split(':')[2]),
+        ['replay', 'replay', 'online'],
+      );
       assert.ok(rows[2].startsWith(online));
       assert.equal(await q(`select public.srs_v2_repair_sweep();`), '0');
-      assert.equal(await q(`select sessions || ':' || verified_units || ':' || converted_units from public.srs_migration_cutoff where user_id = '${u}';`), '2:3:0');
+      assert.equal(
+        await q(
+          `select sessions || ':' || verified_units || ':' || converted_units from public.srs_migration_cutoff where user_id = '${u}';`,
+        ),
+        '2:3:0',
+      );
       console.log('K11 ok', rows);
     }
     // K6: K2 con el trabajo de sugerencias escribiendo u entre las dos aplicaciones (motor habilitado SOLO
     // en esta base desechable). a) la sugerencia se escribe sobre el estado de B y A la anula (I6);
     // b) el trabajo corre mientras otra sesión tiene la fila bloqueada: su escritura se descarta.
     {
-      await q(`update public.mastery_model_versions set enabled_for_adaptive = true where version = 'me-1.0.0';`);
+      await q(
+        `update public.mastery_model_versions set enabled_for_adaptive = true where version = 'me-1.0.0';`,
+      );
       const u = await newUser();
       const w = words[60];
       await session(review(u, randomUUID(), [w]));
@@ -233,25 +358,49 @@ async function main() {
       const unit = `user_id = '${u}' and concept_id = '${w}'`;
       const [a, b] = [randomUUID(), randomUUID()];
       const [, , hint] = await Promise.all([
-        session(review(u, a, [w], { before: `select now(); ${waitFor(`exists (select 1 from public.user_srs_state where ${unit} and me_hint_at is not null)`)}` })),
+        session(
+          review(u, a, [w], {
+            before: `select now(); ${waitFor(`exists (select 1 from public.user_srs_state where ${unit} and me_hint_at is not null)`)}`,
+          }),
+        ),
         session(review(u, b, [w]), { delayMs: 200 }),
-        session(`${waitFor(`exists (select 1 from public.srs_applied_sessions where session_id = '${b}')`)} ${requeueHints(u)} select public.srs_apply_me_hint(500);`, { delayMs: 200 }),
+        session(
+          `${waitFor(`exists (select 1 from public.srs_applied_sessions where session_id = '${b}')`)} ${requeueHints(u)} select public.srs_apply_me_hint(500);`,
+          { delayMs: 200 },
+        ),
       ]);
       assert.equal(hint.out, '1', 'la sugerencia se escribe entre B y A');
       const rows = await applied(u);
       const seqOf = (s) => Number(rows.find((r) => r.startsWith(s)).split(':')[1]);
       assert.ok(seqOf(b) < seqOf(a));
-      assert.equal(await q(`select (me_hint_at is null and due_effective_at = due_at)::text from public.user_srs_state where ${unit};`), 'true',
-        'tras el commit de A la sugerencia queda anulada (I6)');
+      assert.equal(
+        await q(
+          `select (me_hint_at is null and due_effective_at = due_at)::text from public.user_srs_state where ${unit};`,
+        ),
+        'true',
+        'tras el commit de A la sugerencia queda anulada (I6)',
+      );
       const c = randomUUID();
       const [, hint2] = await Promise.all([
-        session(review(u, c, [w], { after: 'set constraints all immediate; select pg_sleep(1.234);' })),
-        session(`${waitFor(`exists (select 1 from pg_stat_activity where wait_event = 'PgSleep' and query like '%pg_sleep(1.234)%' and pid <> pg_backend_pid())`)} ${requeueHints(u)} select public.srs_apply_me_hint(500);`, { delayMs: 100 }),
+        session(
+          review(u, c, [w], { after: 'set constraints all immediate; select pg_sleep(1.234);' }),
+        ),
+        session(
+          `${waitFor(`exists (select 1 from pg_stat_activity where wait_event = 'PgSleep' and query like '%pg_sleep(1.234)%' and pid <> pg_backend_pid())`)} ${requeueHints(u)} select public.srs_apply_me_hint(500);`,
+          { delayMs: 100 },
+        ),
       ]);
       assert.equal(hint2.out, '0', 'la escritura del trabajo se descarta');
-      assert.equal(await q(`select (me_hint_at is null and due_effective_at = due_at)::text from public.user_srs_state where ${unit};`), 'true');
+      assert.equal(
+        await q(
+          `select (me_hint_at is null and due_effective_at = due_at)::text from public.user_srs_state where ${unit};`,
+        ),
+        'true',
+      );
       await checkUser(u);
-      await q(`update public.mastery_model_versions set enabled_for_adaptive = false where version = 'me-1.0.0';`);
+      await q(
+        `update public.mastery_model_versions set enabled_for_adaptive = false where version = 'me-1.0.0';`,
+      );
       console.log('K6 ok');
     }
 
@@ -260,7 +409,9 @@ async function main() {
     // concept_id) y espera X. Las dos llamadas dentro de una transacción reproducen ese orden de bloqueos
     // de un lote. Sin arreglo es un ciclo: PostgreSQL aborta el envío o el trabajo.
     {
-      await q(`update public.mastery_model_versions set enabled_for_adaptive = true where version = 'me-1.0.0';`);
+      await q(
+        `update public.mastery_model_versions set enabled_for_adaptive = true where version = 'me-1.0.0';`,
+      );
       const u = await newUser();
       const [y, x] = [words[66], words[67]];
       assert.ok(y < x);
@@ -268,19 +419,38 @@ async function main() {
       await session(review(u, randomUUID(), [x, y]));
       await q(seedConceptState(u));
       // Sólo esa unidad pendiente en toda la cola (K6 b dejó una de otro usuario esperando, a propósito).
-      const only = (c) => `update public.srs_hint_queue set processed_at = case when user_id = '${u}' and concept_id = '${c}' then null else coalesce(processed_at, clock_timestamp()) end;`;
+      const only = (c) =>
+        `update public.srs_hint_queue set processed_at = case when user_id = '${u}' and concept_id = '${c}' then null else coalesce(processed_at, clock_timestamp()) end;`;
       const [hint, sub] = await Promise.all([
-        session(`begin; ${only(x)} select public.srs_apply_me_hint(500); ${waitFor("exists (select 1 from pg_stat_activity where wait_event_type = 'Lock' and pid <> pg_backend_pid())")} select pg_sleep(0.2); ${only(y)} select public.srs_apply_me_hint(500); commit;`, { allowError: true }),
+        session(
+          `begin; ${only(x)} select public.srs_apply_me_hint(500); ${waitFor("exists (select 1 from pg_stat_activity where wait_event_type = 'Lock' and pid <> pg_backend_pid())")} select pg_sleep(0.2); ${only(y)} select public.srs_apply_me_hint(500); commit;`,
+          { allowError: true },
+        ),
         session(review(u, randomUUID(), [x, y]), { delayMs: 300, allowError: true }),
       ]);
-      const errs = [hint, sub].filter((r) => r.code !== 0).map((r) => r.err.split('\n').find((l) => l.includes('ERROR')));
+      const errs = [hint, sub]
+        .filter((r) => r.code !== 0)
+        .map((r) => r.err.split('\n').find((l) => l.includes('ERROR')));
       assert.deepEqual(errs, [], 'sin interbloqueo entre el trabajo de sugerencias y el envío');
       assert.equal(hint.out.split('\n')[0], '1', 'el lote escribió X');
-      assert.equal(await q(`select count(*) from public.srs_hint_queue where user_id = '${u}' and concept_id = '${y}' and processed_at is null;`), '1',
-        'Y estaba bloqueada por el envío: queda en la cola para la ejecución siguiente');
-      assert.equal(await q(`select count(*) from public.user_srs_state where user_id = '${u}' and me_hint_at is not null;`), '0', 'la sesión anuló la sugerencia de X (I6)');
+      assert.equal(
+        await q(
+          `select count(*) from public.srs_hint_queue where user_id = '${u}' and concept_id = '${y}' and processed_at is null;`,
+        ),
+        '1',
+        'Y estaba bloqueada por el envío: queda en la cola para la ejecución siguiente',
+      );
+      assert.equal(
+        await q(
+          `select count(*) from public.user_srs_state where user_id = '${u}' and me_hint_at is not null;`,
+        ),
+        '0',
+        'la sesión anuló la sugerencia de X (I6)',
+      );
       await checkUser(u);
-      await q(`update public.mastery_model_versions set enabled_for_adaptive = false where version = 'me-1.0.0';`);
+      await q(
+        `update public.mastery_model_versions set enabled_for_adaptive = false where version = 'me-1.0.0';`,
+      );
       console.log('K6c ok');
     }
 
@@ -289,16 +459,32 @@ async function main() {
     {
       const u = await newUser();
       await session(review(u, randomUUID(), [words[62]]));
-      const ahead = await q(`update public.srs_user_head set last_t_srs = clock_timestamp() + interval '1 hour'
+      const ahead =
+        await q(`update public.srs_user_head set last_t_srs = clock_timestamp() + interval '1 hour'
                              where user_id = '${u}' returning to_char(last_t_srs at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"');`);
       const s1 = randomUUID();
       const s2 = randomUUID();
       await session(review(u, s1, [words[62], words[63]]));
       await session(review(u, s2, [words[63]]));
-      assert.equal(await q(`select (t_srs = '${ahead}'::timestamptz)::text from public.srs_applied_sessions where session_id = '${s1}';`), 'true',
-        't_srs = last_t_srs, no el reloj atrasado');
-      assert.equal(await q(`select ((select t_srs from public.srs_applied_sessions where session_id = '${s2}') >= '${ahead}'::timestamptz)::text;`), 'true');
-      assert.equal(await q(`select (t_last >= '${ahead}'::timestamptz)::text from public.user_srs_state where user_id = '${u}' and concept_id = '${words[62]}';`), 'true');
+      assert.equal(
+        await q(
+          `select (t_srs = '${ahead}'::timestamptz)::text from public.srs_applied_sessions where session_id = '${s1}';`,
+        ),
+        'true',
+        't_srs = last_t_srs, no el reloj atrasado',
+      );
+      assert.equal(
+        await q(
+          `select ((select t_srs from public.srs_applied_sessions where session_id = '${s2}') >= '${ahead}'::timestamptz)::text;`,
+        ),
+        'true',
+      );
+      assert.equal(
+        await q(
+          `select (t_last >= '${ahead}'::timestamptz)::text from public.user_srs_state where user_id = '${u}' and concept_id = '${words[62]}';`,
+        ),
+        'true',
+      );
       await checkUser(u);
       console.log('K8 ok');
     }
@@ -306,23 +492,44 @@ async function main() {
     // K9: 100 envíos simultáneos del mismo usuario con unidades solapadas, más el trabajo de sugerencias
     // (motor habilitado sólo aquí; la cola se reordena al revés del orden de las unidades).
     {
-      await q(`update public.mastery_model_versions set enabled_for_adaptive = true where version = 'me-1.0.0';`);
+      await q(
+        `update public.mastery_model_versions set enabled_for_adaptive = true where version = 'me-1.0.0';`,
+      );
       const u = await newUser();
       const ws = words.slice(100, 116);
       await session(review(u, randomUUID(), ws));
       await q(seedConceptState(u));
       const subs = Array.from({ length: 100 }, (_, i) =>
-        session(review(u, randomUUID(), [ws[i % 16], ws[(i + 5) % 16], ws[(i + 11) % 16]]), { delayMs: i * 12, allowError: true }));
+        session(review(u, randomUUID(), [ws[i % 16], ws[(i + 5) % 16], ws[(i + 11) % 16]]), {
+          delayMs: i * 12,
+          allowError: true,
+        }),
+      );
       const hints = Array.from({ length: 12 }, (_, j) =>
-        session(`begin; ${requeueHints(u, true)} select public.srs_apply_me_hint(500); select pg_sleep(0.15); commit;`, { delayMs: j * 100, allowError: true }));
+        session(
+          `begin; ${requeueHints(u, true)} select public.srs_apply_me_hint(500); select pg_sleep(0.15); commit;`,
+          { delayMs: j * 100, allowError: true },
+        ),
+      );
       const res = await Promise.all([...subs, ...hints]);
       const failed = res.filter((r) => r.code !== 0);
-      assert.equal(failed.length, 0, `fallas: ${failed.map((r) => r.err.split('\n').find((l) => l.includes('ERROR'))).join(' | ')}`);
+      assert.equal(
+        failed.length,
+        0,
+        `fallas: ${failed.map((r) => r.err.split('\n').find((l) => l.includes('ERROR'))).join(' | ')}`,
+      );
       const rows = await applied(u);
-      assert.deepEqual(rows.map((r) => Number(r.split(':')[1])), Array.from({ length: 101 }, (_, i) => i + 1));
+      assert.deepEqual(
+        rows.map((r) => Number(r.split(':')[1])),
+        Array.from({ length: 101 }, (_, i) => i + 1),
+      );
       await checkUser(u);
-      await q(`update public.mastery_model_versions set enabled_for_adaptive = false where version = 'me-1.0.0';`);
-      console.log('K9 ok: 100 envíos + 12 ejecuciones del trabajo de sugerencias, sin interbloqueos');
+      await q(
+        `update public.mastery_model_versions set enabled_for_adaptive = false where version = 'me-1.0.0';`,
+      );
+      console.log(
+        'K9 ok: 100 envíos + 12 ejecuciones del trabajo de sugerencias, sin interbloqueos',
+      );
     }
 
     // K10: migración del usuario concurrente con una sesión en línea, en los intercalados de 13.3 y en el
@@ -341,7 +548,10 @@ async function main() {
         const w = words.slice(70, 73);
         await withHistory(u, w);
         await session(review(u, randomUUID(), [w[2]]));
-        assert.equal(await q(`select (public.srs_v2_migrate_user('${u}', '${TZ}') ->> 'already_migrated');`), 'true');
+        assert.equal(
+          await q(`select (public.srs_v2_migrate_user('${u}', '${TZ}') ->> 'already_migrated');`),
+          'true',
+        );
         assert.equal(await origins(u), 'replay,replay,online');
         await checkUser(u);
       }
@@ -367,7 +577,10 @@ async function main() {
         await Promise.all([
           session(review(u, s, [w[0]], { after: 'select pg_sleep(1.2);' })),
           session(`update public.srs_v2_settings set enabled = true;`, { delayMs: 300 }),
-          session(`begin; select public.srs_v2_migrate_user('${u}', '${TZ}'); select pg_sleep(1.0); commit;`, { delayMs: 450 }),
+          session(
+            `begin; select public.srs_v2_migrate_user('${u}', '${TZ}'); select pg_sleep(1.0); commit;`,
+            { delayMs: 450 },
+          ),
         ]);
         assert.equal(await origins(u), 'replay,replay,online');
         assert.ok((await applied(u))[2].startsWith(s));
@@ -387,7 +600,10 @@ async function main() {
         ]);
         const o = await origins(u);
         assert.equal(o.split(',').length, 3, o);
-        assert.equal(await q(`select count(*) from public.srs_applied_sessions where session_id = '${s}';`), '1');
+        assert.equal(
+          await q(`select count(*) from public.srs_applied_sessions where session_id = '${s}';`),
+          '1',
+        );
         await checkUser(u);
         console.log('K10 e: orígenes', o);
       }
@@ -398,14 +614,31 @@ async function main() {
     // K7 (opcional, --k7): cambio de día local con el reloj real. Elige la zona horaria con la medianoche
     // local más próxima (más de 25 s) y espera hasta ella (a lo sumo una hora).
     if (process.argv.includes('--k7')) {
-      const zones = ['UTC', 'Asia/Kolkata', 'Asia/Kathmandu', 'Australia/Eucla', 'Pacific/Chatham', 'Asia/Tehran', 'Asia/Kabul',
-        'America/St_Johns', 'Australia/Adelaide', 'Pacific/Marquesas', 'Asia/Yangon', 'Australia/Darwin', 'Asia/Colombo',
-        ...Array.from({ length: 26 }, (_, i) => (i < 12 ? `Etc/GMT+${i + 1}` : `Etc/GMT-${i - 11}`))];
-      const [tz, secs, midnightMs] = (await q(`select tz || '|' || s || '|' || m from (
+      const zones = [
+        'UTC',
+        'Asia/Kolkata',
+        'Asia/Kathmandu',
+        'Australia/Eucla',
+        'Pacific/Chatham',
+        'Asia/Tehran',
+        'Asia/Kabul',
+        'America/St_Johns',
+        'Australia/Adelaide',
+        'Pacific/Marquesas',
+        'Asia/Yangon',
+        'Australia/Darwin',
+        'Asia/Colombo',
+        ...Array.from({ length: 26 }, (_, i) =>
+          i < 12 ? `Etc/GMT+${i + 1}` : `Etc/GMT-${i - 11}`,
+        ),
+      ];
+      const [tz, secs, midnightMs] = (
+        await q(`select tz || '|' || s || '|' || m from (
                                      select tz, extract(epoch from ((((now() at time zone tz)::date + 1)::timestamp at time zone tz) - now())) s,
                                             extract(epoch from (((now() at time zone tz)::date + 1)::timestamp at time zone tz)) * 1000 m
                                      from unnest(array['${zones.join("','")}']) tz) z
-                                   where s > 25 order by s limit 1;`)).split('|');
+                                   where s > 25 order by s limit 1;`)
+      ).split('|');
       console.log('K7: zona', tz, 'medianoche en', Math.round(Number(secs)), 's');
       const u = await newUser();
       await session(review(u, randomUUID(), [words[64]], { tz }));
@@ -414,22 +647,40 @@ async function main() {
       await new Promise((r) => setTimeout(r, midnight - Date.now() - 1000));
       const [a, b] = [randomUUID(), randomUUID()];
       await Promise.all([
-        session(review(u, a, [words[64], words[65]], { tz, before: 'select now(); select pg_sleep(2.2);' })),
+        session(
+          review(u, a, [words[64], words[65]], {
+            tz,
+            before: 'select now(); select pg_sleep(2.2);',
+          }),
+        ),
         session(review(u, b, [words[65]], { tz }), { delayMs: 1150 }),
       ]);
       const day = (expr) => `(${expr} at time zone '${tz}')::date`;
-      const [dA, tA] = (await q(`select ${day('ls.completed_at')} || '|' || ${day('a.t_srs')} from public.srs_applied_sessions a
-                                 join public.learning_sessions ls on ls.id = a.session_id where a.session_id = '${a}';`)).split('|');
-      const tB = await q(`select ${day('t_srs')} from public.srs_applied_sessions where session_id = '${b}';`);
+      const [dA, tA] = (
+        await q(`select ${day('ls.completed_at')} || '|' || ${day('a.t_srs')} from public.srs_applied_sessions a
+                                 join public.learning_sessions ls on ls.id = a.session_id where a.session_id = '${a}';`)
+      ).split('|');
+      const tB = await q(
+        `select ${day('t_srs')} from public.srs_applied_sessions where session_id = '${b}';`,
+      );
       assert.notEqual(dA, tA, 'A se completó el día anterior y su día de estudio es el siguiente');
       assert.equal(tA, tB);
       const rows = await applied(u);
       const seqOf = (s) => Number(rows.find((x) => x.startsWith(s)).split(':')[1]);
       assert.ok(seqOf(b) < seqOf(a));
-      assert.equal(await q(`select count(*) || '|' || min(study_date) from public.srs_user_debt_days where user_id = '${u}';`), `1|${tB}`,
-        'AL19 se evalúa una sola vez, para el día nuevo');
-      assert.equal(await q(`select (evaluated_at = (select t_srs from public.srs_applied_sessions where session_id = '${b}'))::text
-                            from public.srs_user_debt_state where user_id = '${u}';`), 'true', 'la evaluación la hizo B');
+      assert.equal(
+        await q(
+          `select count(*) || '|' || min(study_date) from public.srs_user_debt_days where user_id = '${u}';`,
+        ),
+        `1|${tB}`,
+        'AL19 se evalúa una sola vez, para el día nuevo',
+      );
+      assert.equal(
+        await q(`select (evaluated_at = (select t_srs from public.srs_applied_sessions where session_id = '${b}'))::text
+                            from public.srs_user_debt_state where user_id = '${u}';`),
+        'true',
+        'la evaluación la hizo B',
+      );
       await checkUser(u);
       console.log('K7 ok', dA, '→', tA);
     }
@@ -437,8 +688,12 @@ async function main() {
     // la segunda se registra como skipped/already_running y no procesa nada.
     {
       const [a, b] = await Promise.all([
-        session(`begin; select public.learning_run_job('mastery_queue', 500); select pg_sleep(0.8); commit;`),
-        session(`select (public.learning_run_job('mastery_queue', 500)) ->> 'reason';`, { delayMs: 200 }),
+        session(
+          `begin; select public.learning_run_job('mastery_queue', 500); select pg_sleep(0.8); commit;`,
+        ),
+        session(`select (public.learning_run_job('mastery_queue', 500)) ->> 'reason';`, {
+          delayMs: 200,
+        }),
       ]);
       assert.ok(a.out.length > 0);
       assert.equal(b.out, 'already_running');
@@ -456,9 +711,12 @@ async function main() {
         session(`call public.srs_v2_process_migrations(50);`),
         session(`call public.srs_v2_process_migrations(50);`, { delayMs: 20 }),
       ]);
-      const runs = await q(`select string_agg(status || ':' || coalesce(reason, '') || ':' || processed, ',' order by id)
+      const runs =
+        await q(`select string_agg(status || ':' || coalesce(reason, '') || ':' || processed, ',' order by id)
                             from (select * from public.learning_job_runs where job = 'srs_migrations' order by id desc limit 2) r;`);
-      const done = await q(`select count(*) from public.srs_migration_queue where user_id in ('${users[0]}', '${users[1]}') and status = 'done' and attempts = 1;`);
+      const done = await q(
+        `select count(*) from public.srs_migration_queue where user_id in ('${users[0]}', '${users[1]}') and status = 'done' and attempts = 1;`,
+      );
       assert.equal(done, '2', runs);
       for (const u of users) assert.equal((await applied(u)).length, 1);
       console.log('J2 ok', runs);

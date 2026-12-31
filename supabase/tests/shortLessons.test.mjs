@@ -12,7 +12,10 @@ import { shortLessonsPlan, shortLessonsSql } from '../../scripts/build-short-les
 const MIGRATION = '20270222120000_short_lessons_b1_b2.sql';
 const pendingDir = new URL('../pending/', import.meta.url);
 const pending = (name) => readFileSync(new URL(name, pendingDir), 'utf8');
-const rollbackSql = readFileSync(new URL('../../ops/short-lessons/rollback.sql', import.meta.url), 'utf8');
+const rollbackSql = readFileSync(
+  new URL('../../ops/short-lessons/rollback.sql', import.meta.url),
+  'utf8',
+);
 
 const plan = shortLessonsPlan();
 const BASES = plan.bases.map((b) => b.id);
@@ -78,7 +81,11 @@ test('parte, mueve, renumera, copia el progreso; no se aplica dos veces; el desh
   for (const l of lessons) byUnit.set(l.unit_id, [...(byUnit.get(l.unit_id) ?? []), l.position]);
   for (const [unit, positions] of byUnit) {
     const sorted = [...positions].sort((a, b) => a - b);
-    assert.deepEqual(sorted, sorted.map((_, i) => i + 1), unit);
+    assert.deepEqual(
+      sorted,
+      sorted.map((_, i) => i + 1),
+      unit,
+    );
   }
   // Ninguna lección queda con menos de 3 ejercicios ni más de 6.
   const count = new Map();
@@ -103,12 +110,28 @@ test('parte, mueve, renumera, copia el progreso; no se aplica dos veces; el desh
   for (const p of plan.positions) assert.equal(byId.get(p.id)?.position, p.position, p.id);
   // Orden en el mapa: B1 U1 = L1 · L1.2 · L2 · L2.2 · Repaso 1 …
   assert.deepEqual(
-    lessons.filter((l) => l.unit_id === 'b1-u01').sort((a, b) => a.position - b.position).map((l) => l.id).slice(0, 5),
+    lessons
+      .filter((l) => l.unit_id === 'b1-u01')
+      .sort((a, b) => a.position - b.position)
+      .map((l) => l.id)
+      .slice(0, 5),
     ['b1-u01-l01', 'b1-u01-l01-p2', 'b1-u01-l02', 'b1-u01-l02-p2', 'b1-u01-rev1'],
   );
   assert.deepEqual(
-    lessons.filter((l) => l.unit_id === 'b2-u01').sort((a, b) => a.position - b.position).map((l) => l.id).slice(0, 7),
-    ['b2-u01-l01', 'b2-u01-l01-p2', 'b2-u01-l01-p3', 'b2-u01-l02', 'b2-u01-l02-p2', 'b2-u01-l02-p3', 'b2-u01-rev1'],
+    lessons
+      .filter((l) => l.unit_id === 'b2-u01')
+      .sort((a, b) => a.position - b.position)
+      .map((l) => l.id)
+      .slice(0, 7),
+    [
+      'b2-u01-l01',
+      'b2-u01-l01-p2',
+      'b2-u01-l01-p3',
+      'b2-u01-l02',
+      'b2-u01-l02-p2',
+      'b2-u01-l02-p3',
+      'b2-u01-rev1',
+    ],
   );
   // Progreso copiado a las partes nuevas.
   const progress = (
@@ -136,7 +159,10 @@ test('parte, mueve, renumera, copia el progreso; no se aplica dos veces; el desh
   assert.deepEqual(await lessonsState(), lessonsBefore);
   assert.deepEqual(await exercisesState(), exercisesBefore);
   const after = (
-    await db.query(`select lesson_id from public.user_lesson_progress where user_id = $1 order by 1`, [user])
+    await db.query(
+      `select lesson_id from public.user_lesson_progress where user_id = $1 order by 1`,
+      [user],
+    )
   ).rows.map((r) => r.lesson_id);
   assert.deepEqual(after, ['b1-u01-l01', 'b2-u01-l02']);
 });

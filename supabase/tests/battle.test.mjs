@@ -289,14 +289,7 @@ test('anti-farming: el mismo rival en 24 h baja el K y luego deja de mover el ra
   assert.deepEqual(
     placement.map((x) => x.id),
     // Posicionado (ya ganó): el rango máximo cuenta (Oro desde 750; Platino recién en 1150).
-    [
-      'placement_done',
-      'first_win',
-      'win_streak_3',
-      'win_streak_5',
-      'peak_silver',
-      'peak_gold',
-    ],
+    ['placement_done', 'first_win', 'win_streak_3', 'win_streak_5', 'peak_silver', 'peak_gold'],
   );
 });
 

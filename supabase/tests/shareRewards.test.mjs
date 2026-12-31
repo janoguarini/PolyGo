@@ -118,16 +118,45 @@ test('refs mal formados, tipo desconocido y sin sesión', async () => {
   );
 });
 
-test('el check de motivos conserva los anteriores y suma share', async () => {
+const reasons = async () => {
   const { d } = await one(
     `select pg_get_constraintdef(oid) as d from pg_constraint where conname = 'poly_transactions_reason_check'`,
   );
-  const allowed = d.match(/\{([a-z_,]+)\}/)[1].split(',');
-  for (const r of ['welcome', 'welcome_week', 'referral', 'iap', 'season', 'share']) {
-    assert.ok(allowed.includes(r), r);
-  }
-  // 19 + lesson, review y ranked_match (20270119120000_polys_economy_v2).
-  assert.equal(allowed.length, 22);
+  return d
+    .match(/\{([a-z_,]+)\}/)[1]
+    .split(',')
+    .sort();
+};
+/** Todos los motivos por los que se dan o se gastan Polys, por nombre. */
+const REASONS = [
+  'achievement',
+  'chest',
+  'coach_week',
+  'friend_challenge',
+  'iap',
+  'lesson',
+  'lesson_perfect',
+  'level_up',
+  'mission',
+  'rank',
+  'ranked_match',
+  'ranked_win',
+  'referral',
+  'review',
+  'season',
+  'share',
+  'shop_freeze',
+  'shop_item',
+  'streak',
+  'streak_repair',
+  'unit',
+  'weekly',
+  'welcome',
+  'welcome_week',
+];
+
+test('el check de motivos: los de siempre, share, level_up y coach_week', async () => {
+  assert.deepEqual(await reasons(), REASONS);
 });
 
 test('correr la migración otra vez no rompe nada', async () => {
@@ -137,8 +166,5 @@ test('correr la migración otra vez no rompe nada', async () => {
     'utf8',
   );
   await db.exec(sql);
-  const { d } = await one(
-    `select pg_get_constraintdef(oid) as d from pg_constraint where conname = 'poly_transactions_reason_check'`,
-  );
-  assert.equal(d.match(/\{([a-z_,]+)\}/)[1].split(',').length, 22);
+  assert.deepEqual(await reasons(), REASONS);
 });

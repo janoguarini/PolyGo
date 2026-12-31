@@ -547,7 +547,9 @@ describe('rollback', () => {
   test('vuelve al modelo anterior sin tocar el progreso, y se puede volver a aplicar', async () => {
     // Hasta 20270108120000_courses_per_language: con contenido de otros cursos (en-from-pt…) su
     // rollback se niega a propósito.
-    const db = await createDb({ files: allMigrations.filter((f) => f <= '20270108120000_courses_per_language.sql') });
+    const db = await createDb({
+      files: allMigrations.filter((f) => f <= '20270108120000_courses_per_language.sql'),
+    });
     const u = await onboard(db, { language: 'en', level: 'A2' });
     await complete(db, u, await firstLesson(db, 'en', 'A2'));
     await rpc(db, u, `select public.set_active_course('it-from-es')`);

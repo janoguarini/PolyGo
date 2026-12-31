@@ -22,7 +22,9 @@ let lessons;
 before(async () => {
   db = await createDb();
   await applySharedMirrorPending(db);
-  lessons = (await db.query(`select id from public.lessons order by id limit 12`)).rows.map((r) => r.id);
+  lessons = (await db.query(`select id from public.lessons order by id limit 12`)).rows.map(
+    (r) => r.id,
+  );
 });
 
 const TZ = 'UTC';
@@ -48,7 +50,11 @@ const sync = (u, tz = TZ) => rpc(u, 'select public.sync_polys($1) as r', [tz]);
 const daily = (u, tz = TZ) => rpc(u, 'select public.get_poly_daily($1) as r', [tz]);
 const missions = (u) => rpc(u, 'select public.get_daily_missions($1) as r', [TZ]);
 const balance = async (u) =>
-  (await one(`select coalesce(max(balance), 0) as b from public.poly_wallets where user_id = $1`, [u])).b;
+  (
+    await one(`select coalesce(max(balance), 0) as b from public.poly_wallets where user_id = $1`, [
+      u,
+    ])
+  ).b;
 
 const activate = () =>
   db.query(`update public.poly_economy_settings set v2_from = now() - interval '1 second'`);
@@ -258,7 +264,8 @@ test('Ranked: máx. 3 partidas pagas por día contra el mismo rival humano', asy
 async function completeMissions(u) {
   const { missions: list } = await missions(u);
   const need = {};
-  for (const m of list) for (const g of m.goals) need[g.metric] = Math.max(need[g.metric] ?? 0, g.target);
+  for (const m of list)
+    for (const g of m.goals) need[g.metric] = Math.max(need[g.metric] ?? 0, g.target);
   const lessonsNeeded = Math.max(need.lessons ?? 0, need.perfect ?? 0);
   for (let i = 0; i < lessonsNeeded; i++) await lessonSession(u, lessons[i]);
   for (let i = 0; i < (need.review ?? 0); i++) await reviewSession(u);
@@ -317,8 +324,12 @@ test('misiones: rotación determinista y la combinada domina a las otras dos', a
     assert.ok(ids.includes(combo.id), `${combo.id} domina a ${learn.id} y ${compete.id}`);
   }
   assert.equal(seen.size, cfg.combo.length, 'todas las combinadas aparecen');
-  const again = await one(`select public.poly_daily_missions_for(md5('7')::uuid, current_date) as m`);
-  const first = await one(`select public.poly_daily_missions_for(md5('7')::uuid, current_date) as m`);
+  const again = await one(
+    `select public.poly_daily_missions_for(md5('7')::uuid, current_date) as m`,
+  );
+  const first = await one(
+    `select public.poly_daily_missions_for(md5('7')::uuid, current_date) as m`,
+  );
   assert.deepEqual(again.m, first.m);
 });
 
@@ -347,11 +358,17 @@ test('máximo del día: 150 en lo que ve el usuario; idempotente', async () => {
 test('el contador del día no se puede pasar ni aunque se escriba directo', async () => {
   const u = await player('chk');
   await sync(u);
-  await db.query(`insert into public.poly_daily_earnings (user_id, day, lessons) values ($1, current_date, 50)`, [u]);
+  await db.query(
+    `insert into public.poly_daily_earnings (user_id, day, lessons) values ($1, current_date, 50)`,
+    [u],
+  );
   await assert.rejects(
     db.query(`update public.poly_daily_earnings set lessons = 51 where user_id = $1`, [u]),
   );
-  await db.query(`update public.poly_daily_earnings set ranked = 50, missions = 50 where user_id = $1`, [u]);
+  await db.query(
+    `update public.poly_daily_earnings set ranked = 50, missions = 50 where user_id = $1`,
+    [u],
+  );
   const got = await one(
     `select public.poly_award($1, 'ranked', 6, 'ranked_match', 'x', current_date) as g`,
     [u],
@@ -383,7 +400,11 @@ test('seguridad: la app no puede acreditar ni escribir presupuestos; poly_credit
     rpc(u, `select public.poly_award($1, 'lessons', 10, 'lesson', 'x', current_date) as r`, [u]),
   );
   await assert.rejects(
-    rpc(u, `insert into public.poly_daily_earnings (user_id, day) values ($1, current_date) returning 1 as r`, [u]),
+    rpc(
+      u,
+      `insert into public.poly_daily_earnings (user_id, day) values ($1, current_date) returning 1 as r`,
+      [u],
+    ),
   );
   await assert.rejects(
     db.query(`select public.poly_credit($1, 10, 'lesson', 'x')`, [u]),
@@ -401,7 +422,11 @@ test('misiones de Amigos: pagan su premio al reclamarlas (fuera del tope diario)
   const state = await rpc(u, 'select public.get_friend_daily_missions($1) as r', [TZ]);
   assert.deepEqual(
     state.challenges.map((c) => [c.id, c.reward]),
-    [['play_3', 10], ['review_20', 10], ['friendly_1', 15]],
+    [
+      ['play_3', 10],
+      ['review_20', 10],
+      ['friendly_1', 15],
+    ],
   );
   for (let i = 0; i < 3; i++) await battle(u);
   await sync(u);
@@ -460,13 +485,20 @@ test('rollback: deja las funciones como antes y la economía v1 funcionando', as
      where s.nspname = 'public' and (proname like 'poly\_v2%' or proname in ('poly_award', 'poly_daily_config', 'get_poly_daily', 'poly_earnings_v2'))`,
   );
   assert.deepEqual(rows, []);
-  const u = (await rb.query(`insert into auth.users (email) values ('rb@test.dev') returning id`)).rows[0].id;
-  const r = await as(rb, 'authenticated', u, async () =>
-    (await rb.query(`select public.sync_polys('UTC') as r`)).rows[0].r,
+  const u = (await rb.query(`insert into auth.users (email) values ('rb@test.dev') returning id`))
+    .rows[0].id;
+  const r = await as(
+    rb,
+    'authenticated',
+    u,
+    async () => (await rb.query(`select public.sync_polys('UTC') as r`)).rows[0].r,
   );
   assert.deepEqual(r, { balance: 0, granted: [] });
-  const m = await as(rb, 'authenticated', u, async () =>
-    (await rb.query(`select public.get_daily_missions('UTC') as r`)).rows[0].r,
+  const m = await as(
+    rb,
+    'authenticated',
+    u,
+    async () => (await rb.query(`select public.get_daily_missions('UTC') as r`)).rows[0].r,
   );
   assert.equal(m.version, undefined);
   assert.equal(m.missions.length, 3);

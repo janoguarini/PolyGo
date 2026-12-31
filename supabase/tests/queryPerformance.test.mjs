@@ -117,7 +117,11 @@ async function callsOf(u, fn, sql) {
   await db.exec('begin');
   // En PGlite los contadores pendientes no se vacían al terminar la transacción: se mide la diferencia.
   const calls = async () =>
-    (await one(`select coalesce(pg_stat_get_xact_function_calls($1::regprocedure), 0)::int n`, [fn])).n;
+    (
+      await one(`select coalesce(pg_stat_get_xact_function_calls($1::regprocedure), 0)::int n`, [
+        fn,
+      ])
+    ).n;
   try {
     const start = await calls();
     await asClient(u, null, () => all(sql));
@@ -128,7 +132,10 @@ async function callsOf(u, fn, sql) {
 }
 
 const COUNTED = {
-  metricsPerAchievements: ['public.achievement_metrics(uuid)', `select * from public.get_my_achievements()`],
+  metricsPerAchievements: [
+    'public.achievement_metrics(uuid)',
+    `select * from public.get_my_achievements()`,
+  ],
   routesPerVisibleUnits: [
     'public.curriculum_route_for(uuid, text, text, smallint)',
     `select * from public.curriculum_visible_unit_ids()`,
@@ -198,9 +205,13 @@ before(async () => {
        on conflict do nothing`,
       [users.enPt],
     );
-    await db.query(`update public.profiles set active_course_code = 'en-from-pt' where id = $1`, [users.enPt]);
+    await db.query(`update public.profiles set active_course_code = 'en-from-pt' where id = $1`, [
+      users.enPt,
+    ]);
   }
-  coursePt = (await one(`select active_course_code c from public.profiles where id = $1`, [users.enPt])).c;
+  coursePt = (
+    await one(`select active_course_code c from public.profiles where id = $1`, [users.enPt])
+  ).c;
 
   // Progreso y logros para enA1: lecciones (una perfecta), actividad de varios días, logros evaluados.
   const lessons = await all(
@@ -238,8 +249,14 @@ test('la foto tiene contenido (la comparación no es trivial)', () => {
   assert.ok(s.exercises.n > 100, `ejercicios: ${s.exercises.n}`);
   assert.ok(s.exerciseWords.n > 50, `exercise_words: ${s.exerciseWords.n}`);
   assert.ok(s.routeEn.length > 5, 'camino de inglés');
-  assert.ok(s.routeEn.some((r) => r.route_id), 'inglés A1 tiene ruta (se ejercita curriculum_route_for)');
-  assert.ok(s.achievements.some((a) => a.progress > 0), 'algún logro con progreso');
+  assert.ok(
+    s.routeEn.some((r) => r.route_id),
+    'inglés A1 tiene ruta (se ejercita curriculum_route_for)',
+  );
+  assert.ok(
+    s.achievements.some((a) => a.progress > 0),
+    'algún logro con progreso',
+  );
   assert.ok(before0['enA1/earnings'].n > 0, 'poly_earnings con filas');
   assert.ok(before0['it/api=null'].routeIt.length > 0, 'camino de italiano');
   assert.equal(coursePt, 'en-from-pt', 'hay una cuenta en un curso que no es el por defecto');
@@ -255,9 +272,16 @@ test('las funciones caras se llaman menos', async () => {
   assert.ok(beforeCounts.metricsPerAchievements > 10, JSON.stringify(beforeCounts));
   assert.equal(after.metricsPerAchievements, 1);
   // Antes: curriculum_route_for por unidad del curso por defecto; ahora por (idioma, nivel) / nivel.
-  assert.ok(after.routesPerVisibleUnits < beforeCounts.routesPerVisibleUnits, JSON.stringify({ beforeCounts, after }));
-  assert.ok(after.routesPerMyRoute < beforeCounts.routesPerMyRoute, JSON.stringify({ beforeCounts, after }));
-  const levels = await one(`select count(distinct level)::int n from public.curriculum_units where language_code = 'en' and is_published
+  assert.ok(
+    after.routesPerVisibleUnits < beforeCounts.routesPerVisibleUnits,
+    JSON.stringify({ beforeCounts, after }),
+  );
+  assert.ok(
+    after.routesPerMyRoute < beforeCounts.routesPerMyRoute,
+    JSON.stringify({ beforeCounts, after }),
+  );
+  const levels =
+    await one(`select count(distinct level)::int n from public.curriculum_units where language_code = 'en' and is_published
                               and course_code = (select code from public.courses where target_language = 'en' and is_default)`);
   assert.ok(after.routesPerMyRoute <= levels.n, JSON.stringify({ after, levels }));
   // exercise_words ya no evalúa curriculum_unit_visible por fila.
@@ -293,12 +317,18 @@ test('rollback: misma foto, políticas y funciones como antes; reaplicar es idem
   await db.exec(rollbackSql);
   assert.deepEqual(await policyQuals(), beforePolicies);
   assert.equal(
-    (await one(`select count(*)::int n from pg_proc where proname in
-                ('curriculum_visible_lesson_ids', 'curriculum_exercise_unit_id', 'curriculum_word_unit_id')`)).n,
+    (
+      await one(`select count(*)::int n from pg_proc where proname in
+                ('curriculum_visible_lesson_ids', 'curriculum_exercise_unit_id', 'curriculum_word_unit_id')`)
+    ).n,
     0,
   );
   assert.match(
-    (await one(`select prosrc from pg_proc where oid = 'public.poly_earnings(uuid, text)'::regprocedure`)).prosrc,
+    (
+      await one(
+        `select prosrc from pg_proc where oid = 'public.poly_earnings(uuid, text)'::regprocedure`,
+      )
+    ).prosrc,
     /group by l\.unit_id, cfg\.c/,
   );
   assert.deepEqual(await snapshot(), before0);

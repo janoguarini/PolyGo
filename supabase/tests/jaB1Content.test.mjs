@@ -27,7 +27,10 @@ const migration = (name) => readFileSync(new URL(name, migrationsDir), 'utf8');
 // La publicación vive en pending/ hasta aplicarse; después se mueve a migrations/ (y la base de
 // prueba ya la trae aplicada: el test comprueba que reaplicarla no cambia nada).
 const pending = (name) =>
-  readFileSync(new URL(name, existsSync(new URL(name, pendingDir)) ? pendingDir : migrationsDir), 'utf8');
+  readFileSync(
+    new URL(name, existsSync(new URL(name, pendingDir)) ? pendingDir : migrationsDir),
+    'utf8',
+  );
 
 const unitKey = (p) => `ja-${p.level.toLowerCase()}-u${String(p.unit.position).padStart(2, '0')}`;
 const UNITS = DE_PATH_B1.map(unitKey);
@@ -186,9 +189,7 @@ test('reaplicar no cambia nada; si una fila cargada difiere, aborta', async () =
   await db.query(`update public.words set translation_es = 'otra' where id = 'ja-omoide'`);
   const err = await errorOf(db.exec(migration(DE_MIGRATION_B1)));
   assert.match(String(err?.message), /ja_b1_load: palabras ya cargadas con otros datos/);
-  await db.query(`update public.words set translation_es = $1 where id = 'ja-omoide'`, [
-    original,
-  ]);
+  await db.query(`update public.words set translation_es = $1 where id = 'ja-omoide'`, [original]);
   assert.deepEqual(await snapshot(), afterRows);
 });
 

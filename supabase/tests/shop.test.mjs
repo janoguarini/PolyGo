@@ -130,13 +130,17 @@ test('equipar: sólo lo propio y del tipo correcto; null lo saca', async () => {
   const diamondWas = (
     await db.query(`select is_available as a from public.cosmetic_items where id = 'frame_diamond'`)
   ).rows[0].a;
-  await db.query(`update public.cosmetic_items set is_available = false where id = 'frame_diamond'`);
+  await db.query(
+    `update public.cosmetic_items set is_available = false where id = 'frame_diamond'`,
+  );
   await db.query(
     `insert into public.user_cosmetics (user_id, item_id, source) values ($1, 'frame_diamond', 'gift')`,
     [u],
   );
   await assert.rejects(equip(u, 'frame', 'frame_diamond'), /item_unavailable/);
-  await db.query(`update public.cosmetic_items set is_available = $1 where id = 'frame_diamond'`, [diamondWas]);
+  await db.query(`update public.cosmetic_items set is_available = $1 where id = 'frame_diamond'`, [
+    diamondWas,
+  ]);
   await equip(u, 'frame', 'frame_stellar');
 
   // La app no puede ponerse un marco directo en el perfil.
@@ -181,7 +185,9 @@ test('skins: comprar, equipar y no poder ponerse una ajena', async () => {
   ).rows[0].a;
   await db.query(`update public.cosmetic_items set is_available = false where id = 'skin-omega'`);
   await assert.rejects(setAvatar(u, 'skin-omega'), /item_unavailable/);
-  await db.query(`update public.cosmetic_items set is_available = $1 where id = 'skin-omega'`, [omegaWas]);
+  await db.query(`update public.cosmetic_items set is_available = $1 where id = 'skin-omega'`, [
+    omegaWas,
+  ]);
   assert.equal(await avatarOf(u), 'skin-classic');
 
   assert.deepEqual(await buy(u, 'skin-ninja'), {

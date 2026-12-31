@@ -52,9 +52,10 @@ test('sin energía: no_energy y no queda registrada (puede cobrarse después de 
   const id = randomUUID();
   await assert.rejects(practice(u, id), /no_energy/);
   const { n } = (
-    await db.query('select count(*)::int n from public.practice_energy_charges where session_id = $1', [
-      id,
-    ])
+    await db.query(
+      'select count(*)::int n from public.practice_energy_charges where session_id = $1',
+      [id],
+    )
   ).rows[0];
   assert.equal(n, 0);
 });
@@ -74,7 +75,9 @@ test('con Plus no gasta', async () => {
 
 test('anónimo no puede llamarla; la tabla no se lee desde la app', async () => {
   await assert.rejects(
-    as(db, 'anon', null, () => db.query('select public.consume_practice_energy($1)', [randomUUID()])),
+    as(db, 'anon', null, () =>
+      db.query('select public.consume_practice_energy($1)', [randomUUID()]),
+    ),
     /permission denied/,
   );
   const u = await createUser(db, 'practice_rls@test.dev');

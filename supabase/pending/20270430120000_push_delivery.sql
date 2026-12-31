@@ -362,7 +362,13 @@ begin
   on conflict (requester_id, addressee_id) do update set due_at = excluded.due_at, notified_at = null, tries = 0
     where q.notified_at is null or q.notified_at < now() - interval '7 days';
   if due <= now() then
-    perform public.push_tick();
+    -- Aparte: si no se pudo despertar a la función, la solicitud queda anotada y sale con la tarea de los 15
+    -- minutos.
+    begin
+      perform public.push_tick();
+    exception when others then
+      raise warning 'queue_friend_request_push (push_tick): %', sqlerrm;
+    end;
   end if;
   return null;
 exception when others then

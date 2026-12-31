@@ -199,9 +199,30 @@ describe('cursos por idioma', () => {
          from public.courses where not is_default order by position`,
       ),
       [
-        { code: 'en-from-pt', target_language: 'en', source_language: 'pt', is_default: false, status: 'hidden', content_prefix: 'ept' },
-        { code: 'en-from-it', target_language: 'en', source_language: 'it', is_default: false, status: 'hidden', content_prefix: 'eit' },
-        { code: 'en-from-fr', target_language: 'en', source_language: 'fr', is_default: false, status: 'hidden', content_prefix: 'efr' },
+        {
+          code: 'en-from-pt',
+          target_language: 'en',
+          source_language: 'pt',
+          is_default: false,
+          status: 'hidden',
+          content_prefix: 'ept',
+        },
+        {
+          code: 'en-from-it',
+          target_language: 'en',
+          source_language: 'it',
+          is_default: false,
+          status: 'hidden',
+          content_prefix: 'eit',
+        },
+        {
+          code: 'en-from-fr',
+          target_language: 'en',
+          source_language: 'fr',
+          is_default: false,
+          status: 'hidden',
+          content_prefix: 'efr',
+        },
       ],
     );
   });
@@ -210,11 +231,15 @@ describe('cursos por idioma', () => {
     const u = await onboard(db, 'en', 'A1');
     await asUser(db, u, `select public.set_interface_language('fr')`);
     assert.equal(
-      (await rows(db, `select interface_language from public.profiles where id = $1`, [u]))[0].interface_language,
+      (await rows(db, `select interface_language from public.profiles where id = $1`, [u]))[0]
+        .interface_language,
       'fr',
     );
     for (const bad of ['de', 'FR', 'fr-FR']) {
-      await rejects(asUser(db, u, `select public.set_interface_language($1)`, [bad]), 'interface_language_invalid');
+      await rejects(
+        asUser(db, u, `select public.set_interface_language($1)`, [bad]),
+        'interface_language_invalid',
+      );
     }
     await rejects(
       db.query(`update public.profiles set interface_language = 'de' where id = $1`, [u]),
@@ -312,7 +337,11 @@ describe('cursos por idioma', () => {
         ['exercises', 'id'],
         ['exercise_words', 'word_id'],
       ]) {
-        assert.deepEqual(await asUser(db, esUser, `select 1 from public.${table} where ${col} like 'ept-%'`), [], table);
+        assert.deepEqual(
+          await asUser(db, esUser, `select 1 from public.${table} where ${col} like 'ept-%'`),
+          [],
+          table,
+        );
       }
     });
 
@@ -335,7 +364,11 @@ describe('cursos por idioma', () => {
       const started = await asUser(db, ptUser, `select public.start_course('en-from-pt', 'A1') r`);
       assert.equal(started[0].r.course_code, 'en-from-pt');
       assert.deepEqual(
-        await rows(db, `select target_language, active_course_code from public.profiles where id = $1`, [ptUser]),
+        await rows(
+          db,
+          `select target_language, active_course_code from public.profiles where id = $1`,
+          [ptUser],
+        ),
         [{ target_language: 'en', active_course_code: 'en-from-pt' }],
       );
       await rejects(
@@ -354,21 +387,34 @@ describe('cursos por idioma', () => {
 
     test('quien estudia en-from-pt ve sólo su curso en inglés (y los demás idiomas como siempre)', async () => {
       const s = await snapshot(db, ptUser);
-      const en = await asUser(db, ptUser, `select id from public.curriculum_units where language_code = 'en' order by 1`);
-      assert.deepEqual(en.map((r) => r.id), ['ept-a1-u01']);
+      const en = await asUser(
+        db,
+        ptUser,
+        `select id from public.curriculum_units where language_code = 'en' order by 1`,
+      );
+      assert.deepEqual(
+        en.map((r) => r.id),
+        ['ept-a1-u01'],
+      );
       // Todo el contenido de inglés (sin RLS) y lo que de eso ve el usuario.
       const enLessons = await ids(
         db,
         `select l.id from public.lessons l join public.curriculum_units u on u.id = l.unit_id
          where u.language_code = 'en'`,
       );
-      const enExercises = await ids(db, `select e.id from public.exercises e where e.lesson_id = any($1)`, [enLessons]);
+      const enExercises = await ids(
+        db,
+        `select e.id from public.exercises e where e.lesson_id = any($1)`,
+        [enLessons],
+      );
       assert.deepEqual(
         s.lessons.filter((id) => enLessons.includes(id)),
         ['ept-a1-u01-l01', 'ept-a1-u01-l02'],
       );
       assert.deepEqual(
-        (await asUser(db, ptUser, `select id from public.words where language_code = 'en'`)).map((r) => r.id),
+        (await asUser(db, ptUser, `select id from public.words where language_code = 'en'`)).map(
+          (r) => r.id,
+        ),
         ['ept-hello'],
       );
       assert.deepEqual(
@@ -379,12 +425,22 @@ describe('cursos por idioma', () => {
         s.exerciseWords.filter((id) => enExercises.includes(id.split('/')[0])),
         ['ept-a1-u01-l01-e01/ept-hello'],
       );
-      assert.deepEqual(s.route, [{ level: 'A1', unit_id: 'ept-a1-u01', unit_order: 1, route_id: null }]);
+      assert.deepEqual(s.route, [
+        { level: 'A1', unit_id: 'ept-a1-u01', unit_order: 1, route_id: null },
+      ]);
       assert.deepEqual(s.routeIt, beforeIt.routeIt);
       assert.deepEqual(s.wordOfDay, [{ id: 'ept-hello' }]);
       // Otro idioma: igual que para cualquiera.
-      const it = await asUser(db, ptUser, `select id from public.curriculum_units where language_code = 'it' order by 1`);
-      const itBefore = await asUser(db, itUser, `select id from public.curriculum_units where language_code = 'it' order by 1`);
+      const it = await asUser(
+        db,
+        ptUser,
+        `select id from public.curriculum_units where language_code = 'it' order by 1`,
+      );
+      const itBefore = await asUser(
+        db,
+        itUser,
+        `select id from public.curriculum_units where language_code = 'it' order by 1`,
+      );
       assert.deepEqual(it, itBefore);
     });
 
@@ -394,13 +450,19 @@ describe('cursos por idioma', () => {
       // La primera de en-from-es sigue abierta para todos (otra cadena), y la de ept no la tapa.
       assert.ok(before1.unlockedLessons.every((id) => !id.startsWith('ept-')));
       assert.deepEqual(
-        await ids(db, `select x as id from public.curriculum_unlocked_unit_ids($1, 'en') x`, [ptUser]),
+        await ids(db, `select x as id from public.curriculum_unlocked_unit_ids($1, 'en') x`, [
+          ptUser,
+        ]),
         ['ept-a1-u01'],
       );
       await complete(db, ptUser, 'ept-a1-u01-l01');
       assert.equal(await unlocked(db, ptUser, 'ept-a1-u01-l02'), true);
       assert.deepEqual(
-        await ids(db, `select x as id from public.curriculum_unlocked_unit_ids($1, 'en') x order by 1`, [esUser]),
+        await ids(
+          db,
+          `select x as id from public.curriculum_unlocked_unit_ids($1, 'en') x order by 1`,
+          [esUser],
+        ),
         before1.unlockedUnits,
       );
     });
@@ -413,9 +475,9 @@ describe('cursos por idioma', () => {
         [ptUser, esUser, enWord],
       );
       const focusWords = async (u) =>
-        (await service(db, `select public.learning_focus_candidates($1, 'en', $2) r`, [u, NOW]))[0].r.words.map(
-          (w) => w.word.id,
-        );
+        (
+          await service(db, `select public.learning_focus_candidates($1, 'en', $2) r`, [u, NOW])
+        )[0].r.words.map((w) => w.word.id);
       assert.deepEqual(await focusWords(ptUser), ['ept-hello']);
       const es = await focusWords(esUser);
       assert.ok(es.includes(enWord) && !es.includes('ept-hello'));
@@ -436,37 +498,49 @@ describe('cursos por idioma', () => {
       assert.equal(await inRoute(ptUser, enItem), false);
       assert.equal(await inRoute(esUser, enItem), true);
       // Mastery: sólo unidades de su curso.
-      const m = (await asUser(db, ptUser, `select public.get_learning_mastery('en', $1) r`, [TZ]))[0].r;
+      const m = (
+        await asUser(db, ptUser, `select public.get_learning_mastery('en', $1) r`, [TZ])
+      )[0].r;
       assert.ok((m.units ?? []).every((u) => u.unit_id.startsWith('ept-')));
     });
 
     test('set_target_language (RPC vieja) elige el curso por defecto al cambiar de idioma', async () => {
       await asUser(db, ptUser, `select public.set_target_language('it')`);
       // Fuera de su curso activo, el inglés se ve con el último curso de inglés que eligió.
-      assert.equal((await rows(db, `select public.user_course_for($1, 'en') c`, [ptUser]))[0].c, 'en-from-pt');
+      assert.equal(
+        (await rows(db, `select public.user_course_for($1, 'en') c`, [ptUser]))[0].c,
+        'en-from-pt',
+      );
       await asUser(db, ptUser, `select public.set_target_language('en')`);
       assert.deepEqual(
-        await rows(db, `select target_language, active_course_code from public.profiles where id = $1`, [ptUser]),
+        await rows(
+          db,
+          `select target_language, active_course_code from public.profiles where id = $1`,
+          [ptUser],
+        ),
         [{ target_language: 'en', active_course_code: 'en-from-es' }],
       );
       assert.ok(
-        (await asUser(db, ptUser, `select id from public.curriculum_units where language_code = 'en'`)).every(
-          (r) => !r.id.startsWith('ept-'),
-        ),
+        (
+          await asUser(
+            db,
+            ptUser,
+            `select id from public.curriculum_units where language_code = 'en'`,
+          )
+        ).every((r) => !r.id.startsWith('ept-')),
       );
       await asUser(db, esUser, `select public.set_target_language('en')`);
       assert.equal(
-        (await rows(db, `select active_course_code from public.profiles where id = $1`, [esUser]))[0].active_course_code,
+        (
+          await rows(db, `select active_course_code from public.profiles where id = $1`, [esUser])
+        )[0].active_course_code,
         'en-from-es',
       );
     });
 
     test('el rollback se niega mientras haya contenido de un curso nuevo', async () => {
       await rejects(db.exec(rollbackSql), 'rollback courses_per_language');
-      assert.equal(
-        (await rows(db, `select count(*)::int n from public.courses`))[0].n,
-        9,
-      );
+      assert.equal((await rows(db, `select count(*)::int n from public.courses`))[0].n, 9);
     });
   });
 });
@@ -482,10 +556,14 @@ describe('rollback', () => {
     await db.exec(rollbackSql); // idempotente
     // Interfaz: quien tenía fr queda en null, y fr vuelve a rechazarse.
     assert.equal(
-      (await rows(db, `select interface_language from public.profiles where id = $1`, [fr]))[0].interface_language,
+      (await rows(db, `select interface_language from public.profiles where id = $1`, [fr]))[0]
+        .interface_language,
       null,
     );
-    await rejects(asUser(db, fr, `select public.set_interface_language('fr')`), 'interface_language_invalid');
+    await rejects(
+      asUser(db, fr, `select public.set_interface_language('fr')`),
+      'interface_language_invalid',
+    );
     await asUser(db, fr, `select public.set_interface_language('it')`);
     assert.deepEqual(
       await rows(

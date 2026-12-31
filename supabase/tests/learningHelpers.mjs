@@ -3,7 +3,11 @@
 import assert from 'node:assert/strict';
 
 import { createUser, as } from './harness.mjs';
-import { gradeLessonAttempts, LEARNING_GRADER, presentationOrders } from '../../shared/learningSession.ts';
+import {
+  gradeLessonAttempts,
+  LEARNING_GRADER,
+  presentationOrders,
+} from '../../shared/learningSession.ts';
 
 export const TZ = 'America/Argentina/Buenos_Aires';
 export const j = (v) => JSON.stringify(v);
@@ -37,7 +41,8 @@ export function helpers(db) {
       const orders = presentationOrders(sessionId, plan);
       return call('learning_start_lesson', [user, sessionId, lessonId, j(orders)]);
     });
-  const snapshotsOf = (user, sessionId) => service(() => call('learning_session_presentations', [user, sessionId]));
+  const snapshotsOf = (user, sessionId) =>
+    service(() => call('learning_session_presentations', [user, sessionId]));
   /**
    * Como si el alumno se hubiera tomado su tiempo: una lección no se termina en menos de 1,5 s por
    * ejercicio desde que se presentó (20270206120000_security_hardening.sql, lesson_too_fast). Las
@@ -56,13 +61,27 @@ export function helpers(db) {
     }
   };
   /** La Edge Function, submit de lección (ruta corregida). */
-  const submitLesson = async (user, sessionId, lessonId, attempts, startedAt = new Date(Date.now() - 60000)) => {
+  const submitLesson = async (
+    user,
+    sessionId,
+    lessonId,
+    attempts,
+    startedAt = new Date(Date.now() - 60000),
+  ) => {
     await ageSession(sessionId);
     return service(async () => {
       const snapshots = await call('learning_session_presentations', [user, sessionId]);
       const graded = gradeLessonAttempts(snapshots, attempts);
-      return call('learning_submit_graded', [user, sessionId, lessonId, startedAt.toISOString(), TZ,
-        j(graded.attempts), j(graded.gradings), j(LEARNING_GRADER)]);
+      return call('learning_submit_graded', [
+        user,
+        sessionId,
+        lessonId,
+        startedAt.toISOString(),
+        TZ,
+        j(graded.attempts),
+        j(graded.gradings),
+        j(LEARNING_GRADER),
+      ]);
     });
   };
   /**
@@ -71,9 +90,24 @@ export function helpers(db) {
    * vigente para los flujos internos, así que las pruebas que lo necesitan lo llaman como service_role
    * (el rechazo a authenticated lo prueban legacyReviewRetirement.test.mjs y attempts.test.mjs).
    */
-  const submitOld = (user, sessionId, kind, lessonId, attempts, startedAt = new Date(Date.now() - 60000)) =>
+  const submitOld = (
+    user,
+    sessionId,
+    kind,
+    lessonId,
+    attempts,
+    startedAt = new Date(Date.now() - 60000),
+  ) =>
     as(db, 'service_role', user, () =>
-      call('submit_learning_session', [sessionId, kind, lessonId, startedAt.toISOString(), j(attempts), TZ]));
+      call('submit_learning_session', [
+        sessionId,
+        kind,
+        lessonId,
+        startedAt.toISOString(),
+        j(attempts),
+        TZ,
+      ]),
+    );
   const lessonWith = async (...types) => {
     const r = await one(
       `select e.lesson_id from public.exercises e
@@ -86,7 +120,20 @@ export function helpers(db) {
     assert.ok(r);
     return r.lesson_id;
   };
-  return { one, all, service, call, setEnabled, learner, startLesson, ageSession, snapshotsOf, submitLesson, submitOld, lessonWith };
+  return {
+    one,
+    all,
+    service,
+    call,
+    setEnabled,
+    learner,
+    startLesson,
+    ageSession,
+    snapshotsOf,
+    submitLesson,
+    submitOld,
+    lessonWith,
+  };
 }
 
 /** Respuesta correcta de una presentación, según su versión. */
@@ -120,7 +167,10 @@ export function wrongAnswer(s) {
       return { kind: 'option', value: s.option_texts.find((t) => t !== s.answer) };
     case 'pair_set.v1': {
       const rights = p.pairs.map((x) => x.right);
-      return { kind: 'pairs', value: p.pairs.map((x, i) => ({ left: x.left, right: rights[(i + 1) % rights.length] })) };
+      return {
+        kind: 'pairs',
+        value: p.pairs.map((x, i) => ({ left: x.left, right: rights[(i + 1) % rights.length] })),
+      };
     }
     default:
       if (p.type === 'order_words') return { kind: 'tokens', value: [...tokensOf(s)].reverse() };

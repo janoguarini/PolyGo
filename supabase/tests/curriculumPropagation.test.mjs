@@ -31,11 +31,7 @@ import {
   WORD_RUSH_PROTOCOL_VERSION as PROTOCOL_VERSION,
   WORD_RUSH,
 } from '../../shared/protocol.ts';
-import {
-  generateQuestions,
-  localRushWords,
-  rushUnitsFromRpc,
-} from '../../shared/wordRush.ts';
+import { generateQuestions, localRushWords, rushUnitsFromRpc } from '../../shared/wordRush.ts';
 import { createBattleServer } from '../../server/src/server.ts';
 import { createServiceClient, createSupabaseStore } from '../../server/src/supabaseStore.ts';
 import { silentLogger } from '../../server/src/types.ts';
@@ -646,13 +642,15 @@ test('ranked · regresión: it, pt y zh sin rutas usan todas sus unidades con cu
         [0, 1],
       ])
     ).r;
-    const units = (
+    const units =
       // Desde los cursos por idioma de apoyo (ite-, zhe-…) la base devuelve las unidades del curso
       // canónico del idioma (para hispanohablantes), igual que Ranked compartido.
-      await all(`select id from public.curriculum_units where course_code = $1 || '-from-es' order by id`, [
-        lang,
-      ])
-    ).map((r) => r.id);
+      (
+        await all(
+          `select id from public.curriculum_units where course_code = $1 || '-from-es' order by id`,
+          [lang],
+        )
+      ).map((r) => r.id);
     assert.deepEqual(all0, units, lang);
   }
 });

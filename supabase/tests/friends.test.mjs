@@ -118,7 +118,9 @@ test('perfiles siempre públicos: amigos y desconocidos los ven; «Sólo amigos�
   const friend = await player('vis_friend@test.dev');
   const stranger = await player('vis_stranger@test.dev');
   await assert.rejects(
-    db.query(`update public.user_settings set profile_visibility = 'friends' where user_id = $1`, [owner]),
+    db.query(`update public.user_settings set profile_visibility = 'friends' where user_id = $1`, [
+      owner,
+    ]),
     /user_settings_profile_visibility_check/,
   );
   await send(friend, owner);

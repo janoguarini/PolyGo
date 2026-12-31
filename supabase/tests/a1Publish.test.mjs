@@ -27,10 +27,17 @@ const users = {};
 let before_;
 let ids;
 
-const errorOf = (p) => p.then(() => null, (e) => e);
+const errorOf = (p) =>
+  p.then(
+    () => null,
+    (e) => e,
+  );
 const routes = () =>
-  h.all(`select user_id, route_id, source, assigned_at::text a from public.user_curriculum_routes order by 1`);
-const progress = () => h.all(`select * from public.user_lesson_progress order by user_id, lesson_id`);
+  h.all(
+    `select user_id, route_id, source, assigned_at::text a from public.user_curriculum_routes order by 1`,
+  );
+const progress = () =>
+  h.all(`select * from public.user_lesson_progress order by user_id, lesson_id`);
 const unlockMap = async (user) =>
   Object.fromEntries(
     (
@@ -75,7 +82,8 @@ before(async () => {
   ids = a1PublishSql().ids;
   // Sin las cargas de cursos posteriores al español neutro ni las correcciones de texto que las tocan:
   // no intervienen acá y multiplican el tiempo.
-  const heavy = /(_from_|neutral_spanish_leftovers|de_content_fixes|chau_rioplatense|_(it|pt|zh|fr|es|de|ja)_b1\.)/;
+  const heavy =
+    /(_from_|neutral_spanish_leftovers|de_content_fixes|chau_rioplatense|_(it|pt|zh|fr|es|de|ja)_b1\.)/;
   const files = readdirSync(new URL('../migrations/', import.meta.url))
     .filter((f) => f.endsWith('.sql') && (f < '20270105' || !heavy.test(f)))
     .sort();
@@ -109,8 +117,16 @@ test('sin las correcciones de U14 aborta y no cambia nada', async () => {
 test('las respuestas que se rechazaban ahora se aceptan; una incorrecta no', async () => {
   for (const [prompt, good, bad] of [
     ['La leche cuesta dos dólares.', 'The milk costs two dollars.', 'The milk costs ten dollars.'],
-    ['¿Cuánto cuesta la computadora?', 'How much does the computer cost?', 'How much does the book cost?'],
-    ['No, eso es todo. Aquí tiene.', "No, that's all. Here you go.", "Yes, that's all. Here you go."],
+    [
+      '¿Cuánto cuesta la computadora?',
+      'How much does the computer cost?',
+      'How much does the book cost?',
+    ],
+    [
+      'No, eso es todo. Aquí tiene.',
+      "No, that's all. Here you go.",
+      "Yes, that's all. Here you go.",
+    ],
   ]) {
     const rows = await h.all(
       `select e.id, v.answer, v.accepted_answers, v.payload, v.grading_spec
@@ -129,7 +145,10 @@ test('las respuestas que se rechazaban ahora se aceptan; una incorrecta no', asy
 
 test('publica U13 y U14 y pasa las cuentas a la v3 sin tocar el progreso', async () => {
   const others = () =>
-    h.all(`select id from public.lessons where not is_published and unit_id <> all($1) order by 1`, [ids.units]);
+    h.all(
+      `select id from public.lessons where not is_published and unit_id <> all($1) order by 1`,
+      [ids.units],
+    );
   const unpublished = await others();
   await db.exec(read(`pending/${A1_PUBLISH}`));
   assert.deepEqual(
@@ -139,7 +158,8 @@ test('publica U13 y U14 y pasa las cuentas a la v3 sin tocar el progreso', async
   assert.deepEqual(await progress(), before_.progress);
   assert.deepEqual(await others(), unpublished, 'lo demás sin publicar sigue igual');
   assert.equal(
-    (await h.one(`select enabled from public.curriculum_routes where id = 'en.a1.route.v2'`)).enabled,
+    (await h.one(`select enabled from public.curriculum_routes where id = 'en.a1.route.v2'`))
+      .enabled,
     false,
   );
 });
@@ -153,7 +173,8 @@ test('reaplicar no cambia nada', async () => {
 test('nadie pierde ni gana lecciones de antes; U13 se abre sólo al terminar U12', async () => {
   for (const [k, u] of Object.entries(users)) {
     const now = await unlockMap(u);
-    for (const [lesson, ok] of Object.entries(before_.unlock[k])) assert.equal(now[lesson], ok, `${k} ${lesson}`);
+    for (const [lesson, ok] of Object.entries(before_.unlock[k]))
+      assert.equal(now[lesson], ok, `${k} ${lesson}`);
     assert.equal(now['a1-u13-l01'], k === 'done', k);
     assert.equal(now['a1-u14-l01'], false, k);
   }
@@ -169,29 +190,38 @@ test('la app ve 14 unidades en orden, con cualquier versión, y las altas nuevas
     }
 });
 
-test('las 22 lecciones se juegan enteras, encadenadas, con el corrector del servidor', { timeout: 600_000 }, async () => {
-  const lessons = await h.all(
-    `select l.id, (select count(*)::int from public.exercises e where e.lesson_id = l.id and e.is_published) n
+test(
+  'las 22 lecciones se juegan enteras, encadenadas, con el corrector del servidor',
+  { timeout: 600_000 },
+  async () => {
+    const lessons = await h.all(
+      `select l.id, (select count(*)::int from public.exercises e where e.lesson_id = l.id and e.is_published) n
      from public.lessons l where l.unit_id = any($1) and l.is_published order by l.unit_id, l.position`,
-    [ids.units],
-  );
-  assert.equal(lessons.length, 22);
-  const user = users.done;
-  for (const l of lessons) {
-    assert.equal(
-      (await h.one(`select public.is_lesson_unlocked($1, $2) ok`, [user, l.id])).ok,
-      true,
-      `${l.id} desbloqueada`,
+      [ids.units],
     );
-    // Energía llena para cada lección (jugar 22 seguidas la agota).
-    await db.query(`delete from public.user_energy where user_id = $1`, [user]);
-    const session = randomUUID();
-    const started = await h.startLesson(user, session, l.id);
-    assert.equal(started.presentations.length, l.n, l.id);
-    const r = await h.submitLesson(user, session, l.id, answerAll(await h.snapshotsOf(user, session)));
-    assert.deepEqual([l.id, r.first_try_correct], [l.id, l.n]);
-  }
-});
+    assert.equal(lessons.length, 22);
+    const user = users.done;
+    for (const l of lessons) {
+      assert.equal(
+        (await h.one(`select public.is_lesson_unlocked($1, $2) ok`, [user, l.id])).ok,
+        true,
+        `${l.id} desbloqueada`,
+      );
+      // Energía llena para cada lección (jugar 22 seguidas la agota).
+      await db.query(`delete from public.user_energy where user_id = $1`, [user]);
+      const session = randomUUID();
+      const started = await h.startLesson(user, session, l.id);
+      assert.equal(started.presentations.length, l.n, l.id);
+      const r = await h.submitLesson(
+        user,
+        session,
+        l.id,
+        answerAll(await h.snapshotsOf(user, session)),
+      );
+      assert.deepEqual([l.id, r.first_try_correct], [l.id, l.n]);
+    }
+  },
+);
 
 test('la marcha atrás devuelve las cuentas a la v1, esconde U13/U14 y conserva el progreso', async () => {
   const saved = await progress();

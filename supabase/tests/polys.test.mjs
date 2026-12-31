@@ -206,7 +206,10 @@ test('protector: se compra con Polys, máximo 2 y sin saldo negativo', async () 
   const first = await buyFreeze(u);
   assert.deepEqual(first, { balance: 0, freezes: 1 });
 
-  await db.query(`update public.poly_wallets set balance = $2 where user_id = $1`, [u, price * 2 + 100]);
+  await db.query(`update public.poly_wallets set balance = $2 where user_id = $1`, [
+    u,
+    price * 2 + 100,
+  ]);
   await buyFreeze(u);
   await assert.rejects(buyFreeze(u), /freezes_full/);
   assert.equal(await balance(u), price + 100);

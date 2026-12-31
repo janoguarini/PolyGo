@@ -2064,7 +2064,11 @@ async function scenarioEnvVariants() {
         const raw = await fetch(`${EMU}/functions/v1/learning-session`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${userToken(u)}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'start', session_id: randomUUID(), lesson_id: firstLesson }),
+          body: JSON.stringify({
+            action: 'start',
+            session_id: randomUUID(),
+            lesson_id: firstLesson,
+          }),
         });
         assert.equal(raw.status, 500);
         assert.equal(raw.headers.get('access-control-allow-origin'), '*');

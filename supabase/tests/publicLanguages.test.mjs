@@ -14,11 +14,19 @@ let n = 0;
 async function player(prefix) {
   n += 1;
   const id = await createUser(db, `${prefix}${n}@test.dev`);
-  await db.query(`update public.profiles set username = $2, onboarding_completed_at = now() where id = $1`, [id, `${prefix}${n}`]);
+  await db.query(
+    `update public.profiles set username = $2, onboarding_completed_at = now() where id = $1`,
+    [id, `${prefix}${n}`],
+  );
   return id;
 }
 const langs = (viewer, target) =>
-  as(db, 'authenticated', viewer, async () => (await db.query('select public.get_public_languages($1) as r', [target])).rows[0].r);
+  as(
+    db,
+    'authenticated',
+    viewer,
+    async () => (await db.query('select public.get_public_languages($1) as r', [target])).rows[0].r,
+  );
 const enroll = (u, course, level = 'A1') =>
   db.query(
     `insert into public.user_courses (user_id, course_code, start_level, enrolled_at, last_selected_at)
@@ -39,14 +47,21 @@ test('público: muestra sus cursos con el activo primero', async () => {
   await visibility(target, 'public');
   await enroll(target, 'fr-from-es');
   await enroll(target, 'en-from-es', 'A2');
-  await db.query(`update public.profiles set active_course_code = 'en-from-es', target_language = 'en' where id = $1`, [target]);
+  await db.query(
+    `update public.profiles set active_course_code = 'en-from-es', target_language = 'en' where id = $1`,
+    [target],
+  );
   const r = await langs(viewer, target);
   assert.ok(r.length >= 2);
   assert.equal(r[0].course_code, 'en-from-es');
   assert.equal(r[0].current, true);
   assert.equal(r[0].language_code, 'en');
   assert.equal(r[0].start_level, 'A2');
-  assert.ok(r.some((x) => x.course_code === 'fr-from-es' && x.current === false && x.language_code === 'fr'));
+  assert.ok(
+    r.some(
+      (x) => x.course_code === 'fr-from-es' && x.current === false && x.language_code === 'fr',
+    ),
+  );
 });
 
 // Desde 20261130190318_profiles_always_public.sql todos los perfiles son públicos (la visibilidad
@@ -98,7 +113,10 @@ test('rango: trae rating y posicionado, ordenado de mayor a menor ELO (sin posic
   await enroll(target, 'en-from-es', 'B2');
   await enroll(target, 'it-from-es');
   await enroll(target, 'fr-from-es');
-  await db.query(`update public.profiles set active_course_code = 'en-from-es', target_language = 'en' where id = $1`, [target]);
+  await db.query(
+    `update public.profiles set active_course_code = 'en-from-es', target_language = 'en' where id = $1`,
+    [target],
+  );
   await rate(target, 'en', 416, 13);
   await rate(target, 'it', 820, 4);
   await rate(target, 'fr', 300, 0); // jugó pero nunca ganó: sin posicionar aunque tenga ELO
@@ -106,7 +124,11 @@ test('rango: trae rating y posicionado, ordenado de mayor a menor ELO (sin posic
   const mine = r.filter((x) => ['en', 'it', 'fr'].includes(x.language_code));
   assert.deepEqual(
     mine.map((x) => [x.language_code, x.rating, x.placed]),
-    [['it', 820, true], ['en', 416, true], ['fr', 300, false]],
+    [
+      ['it', 820, true],
+      ['en', 416, true],
+      ['fr', 300, false],
+    ],
   );
   assert.equal(mine.find((x) => x.language_code === 'en').current, true);
 });

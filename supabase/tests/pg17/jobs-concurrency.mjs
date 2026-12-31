@@ -359,33 +359,56 @@ async function main() {
     // Aquí se ejecutan exactamente esas dos sentencias con el orden cruzado (c2 y después c1) mientras el
     // trabajo, que bloquea su lote de la cola, recalcula c1 y después c2. Sin cuidado, es un ciclo de
     // esperas: PostgreSQL aborta a uno (el envío del alumno o la unidad del trabajo).
-    await scenario('J6 · trabajo del motor y envío con orden cruzado: sin interbloqueo', async () => {
-      const u = (await q(`insert into auth.users (email) values ('${randomUUID()}@j6.dev') returning id;`)).split('\n')[0];
-      const [c1, c2] = (await q(`select id from public.concepts where kind = 'lexical' and language_code = 'en' order by id limit 2;`)).split('\n');
-      await q(`insert into public.user_concept_state (user_id, concept_id, dimension, language_code)
+    await scenario(
+      'J6 · trabajo del motor y envío con orden cruzado: sin interbloqueo',
+      async () => {
+        const u = (
+          await q(`insert into auth.users (email) values ('${randomUUID()}@j6.dev') returning id;`)
+        ).split('\n')[0];
+        const [c1, c2] = (
+          await q(
+            `select id from public.concepts where kind = 'lexical' and language_code = 'en' order by id limit 2;`,
+          )
+        ).split('\n');
+        await q(`insert into public.user_concept_state (user_id, concept_id, dimension, language_code)
                values ('${u}', '${c1}', 'vocabulary', 'en'), ('${u}', '${c2}', 'vocabulary', 'en');
                update public.knowledge_recompute_queue set processed_at = clock_timestamp() where processed_at is null;
                insert into public.knowledge_recompute_queue (user_id, concept_id, dimension, enqueued_at)
                values ('${u}', '${c1}', 'vocabulary', now() - interval '2 s'), ('${u}', '${c2}', 'vocabulary', now() - interval '1 s');`);
-      const t0 = Date.now();
-      const [submit, job] = await Promise.all([
-        session(`begin;
+        const t0 = Date.now();
+        const [submit, job] = await Promise.all([
+          session(`begin;
                  update public.user_concept_state set dirty_since = coalesce(dirty_since, now())
                  where user_id = '${u}' and concept_id = '${c2}' and dimension = 'vocabulary';
                  select pg_sleep(0.6);
                  insert into public.knowledge_recompute_queue (user_id, concept_id, dimension) values ('${u}', '${c1}', 'vocabulary')
                  on conflict (user_id, concept_id, dimension) do update set enqueued_at = now(), processed_at = null;
                  commit; select 'submitted';`),
-        session(`begin; select public.learning_run_job('mastery_queue', 500); select pg_sleep(0.3); commit;`, { delayMs: 200 }),
-      ]);
-      assert.equal(submit, 'submitted');
-      const errors = await q(`select count(*) from public.knowledge_recompute_queue where user_id = '${u}' and last_error is not null;`);
-      assert.equal(errors, '0', `unidades con error: ${await q(`select string_agg(last_error, ' | ') from public.knowledge_recompute_queue where user_id = '${u}';`)} · trabajo ${job}`);
-      // Lo que quedó pendiente lo procesa la ejecución siguiente.
-      await q(asService(`select public.learning_run_job('mastery_queue', 500);`));
-      assert.equal(await q(`select count(*) from public.knowledge_recompute_queue where user_id = '${u}' and processed_at is null;`), '0');
-      console.log(`     trabajo ${job} · ${Date.now() - t0} ms`);
-    });
+          session(
+            `begin; select public.learning_run_job('mastery_queue', 500); select pg_sleep(0.3); commit;`,
+            { delayMs: 200 },
+          ),
+        ]);
+        assert.equal(submit, 'submitted');
+        const errors = await q(
+          `select count(*) from public.knowledge_recompute_queue where user_id = '${u}' and last_error is not null;`,
+        );
+        assert.equal(
+          errors,
+          '0',
+          `unidades con error: ${await q(`select string_agg(last_error, ' | ') from public.knowledge_recompute_queue where user_id = '${u}';`)} · trabajo ${job}`,
+        );
+        // Lo que quedó pendiente lo procesa la ejecución siguiente.
+        await q(asService(`select public.learning_run_job('mastery_queue', 500);`));
+        assert.equal(
+          await q(
+            `select count(*) from public.knowledge_recompute_queue where user_id = '${u}' and processed_at is null;`,
+          ),
+          '0',
+        );
+        console.log(`     trabajo ${job} · ${Date.now() - t0} ms`);
+      },
+    );
 
     const flags = await q(
       `select (select enabled from public.srs_v2_settings) || ',' || (select bool_or(enabled_for_adaptive) from public.mastery_model_versions) || ',' || (select bool_or(enabled_for_display) from public.mastery_model_versions) || ',' || (select count(*) from pg_extension where extname = 'pg_cron');`,

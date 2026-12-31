@@ -37,7 +37,12 @@ async function asUser(role, uid, sql, params = []) {
 const economy = (uid) =>
   asUser('authenticated', uid, `select public.admin_economy($1, $2, '{}') as r`, [from, to]);
 const sync = (u) =>
-  as(db, 'authenticated', u, async () => (await db.query(`select public.sync_polys('UTC') as r`)).rows[0].r);
+  as(
+    db,
+    'authenticated',
+    u,
+    async () => (await db.query(`select public.sync_polys('UTC') as r`)).rows[0].r,
+  );
 
 const lessonSession = (u, lessonId) =>
   db.query(
@@ -82,7 +87,9 @@ before(async () => {
     },
   });
   await applySharedMirrorPending(db);
-  lessons = (await db.query(`select id from public.lessons order by id limit 8`)).rows.map((r) => r.id);
+  lessons = (await db.query(`select id from public.lessons order by id limit 8`)).rows.map(
+    (r) => r.id,
+  );
   const d = await one(
     `select ((now() at time zone 'UTC')::date - 1)::text as f, ((now() at time zone 'UTC')::date + 1)::text as t`,
   );
@@ -104,7 +111,10 @@ before(async () => {
        values ($1, public.generate_public_code(), $2, now()) on conflict do nothing`,
       [id, username],
     );
-    await db.query('insert into public.user_settings (user_id) values ($1) on conflict do nothing', [id]);
+    await db.query(
+      'insert into public.user_settings (user_id) values ($1) on conflict do nothing',
+      [id],
+    );
   }
   await sync(HOLA);
   await db.query(`update public.poly_economy_settings set v2_from = now() - interval '1 second'`);
