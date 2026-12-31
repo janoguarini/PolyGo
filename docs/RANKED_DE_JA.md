@@ -1,6 +1,6 @@
 # Ranked en alemán y japonés
 
-Estado (2026-12-31): **todo en local, nada en producción.** Con esto los ocho idiomas tienen Ranked.
+Estado (2026-12-31): **hecho en la rama; en producción, los audios y el banco (pasos 1 y 2, historial 346). Ranked sigue cerrado.** Con esto los ocho idiomas tienen Ranked.
 
 ## Qué se juega
 
@@ -26,9 +26,9 @@ Controles: `npx tsx scripts/ranked-bank-check.ts de` (o `ja`). Pendiente: revisi
 
 ## Para ponerlo en producción (cada paso con OK aparte)
 
-1. **Audios** de las palabras nuevas: `scripts/build-tts.ts` con `--lang=de,ja`. Sin ellos suena la voz del
+1. **Audios** de las palabras nuevas (SUBIDOS 2026-12-31, 1.670): `scripts/build-tts.ts` con `--lang=de,ja`. Sin ellos suena la voz del
    teléfono.
-2. **Banco**: `supabase/pending/20270503120000_ranked_bank_de_ja.sql`. Solo, no cambia nada a la vista.
+2. **Banco** (APLICADO 2026-12-31): `supabase/pending/20270503120000_ranked_bank_de_ja.sql`. Solo, no cambia nada a la vista.
 3. **Servidor de partidas**: cambian `languages.ts`, `arcade.ts`, `wordRush.ts` y `homophones.ts` de `shared/`.
 4. **Abrir**: `supabase/pending/20270503120100_ranked_de_ja.sql` (`ranked_available` y rating inicial de
    quien ya estudia). Se niega a correr si falta el banco.
