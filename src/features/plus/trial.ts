@@ -99,12 +99,15 @@ export function trialEnding(trial: ActiveTrial | null | undefined, now: number):
   return left > 0 && left <= TRIAL_NOTICE_DAYS * DAY_MS;
 }
 
-/** Cuándo mandar el aviso: 2 días antes, a una hora razonable (10 a 20 h) y todavía a tiempo. */
-export function trialNoticeAt(trial: ActiveTrial | null | undefined, now: Date): Date | null {
+/**
+ * Cuándo va el aviso: 2 días antes, a una hora razonable (10 a 20 h). Puede haber pasado: ese día sigue siendo
+ * suyo. null si canceló.
+ */
+export function trialNoticeAt(trial: ActiveTrial | null | undefined): Date | null {
   if (!trial?.willRenew) return null;
   const end = new Date(trial.endsAt);
   const at = new Date(end.getTime() - TRIAL_NOTICE_DAYS * DAY_MS);
   if (at.getHours() < 10) at.setHours(10, 0, 0, 0);
   else if (at.getHours() >= 20) at.setHours(19, 0, 0, 0);
-  return at.getTime() > now.getTime() ? at : null;
+  return at;
 }

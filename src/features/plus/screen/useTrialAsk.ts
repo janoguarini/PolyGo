@@ -15,6 +15,11 @@ import { trialKey } from '../useTrial';
 const SETTLE_MS = 450;
 /** Si la tienda no contesta qué prueba empezó, no se deja a la persona esperando. */
 const STORE_MS = 2500;
+/** El aviso, si todavía hay tiempo de mandarlo. */
+const pendingNotice = (trial: ActiveTrial | null, locale: string) => {
+  const planned = trialReminder(trial, locale);
+  return planned && planned.date.getTime() > Date.now() ? planned : null;
+};
 const after = (ms: number) => new Promise<null>((done) => setTimeout(() => done(null), ms));
 
 /**
@@ -47,13 +52,13 @@ export function useTrialAsk(userId: string, onDone: () => void) {
       ]);
       // Con esto, los avisos de siempre ya cuentan con el de la prueba.
       if (started) qc.setQueryData(trialKey(userId), started);
-      if (!started || !trialReminder(started, locale)) return onDone();
+      if (!started || !pendingNotice(started, locale)) return onDone();
       if (!(await openPushAsk('trial', userId, () => false))) return onDone();
       setTrial(started);
     },
     accept: () => {
       if (sample) return close();
-      const planned = trialReminder(trial, locale);
+      const planned = pendingNotice(trial, locale);
       void acceptPushOffer('trial').then((result) => {
         if (result === 'granted' && planned) void scheduleTrialNotice(planned).catch(() => {});
         close();

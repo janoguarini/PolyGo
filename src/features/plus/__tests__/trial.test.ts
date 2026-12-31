@@ -81,10 +81,8 @@ describe('prueba en curso', () => {
   it('la notificación cae de día y nunca si canceló o ya pasó', () => {
     const early = { ...trial, endsAt: new Date(2027, 0, 4, 3).toISOString() };
     const late = { ...trial, endsAt: new Date(2027, 0, 4, 23).toISOString() };
-    const now = new Date(2026, 11, 28);
-    expect(trialNoticeAt(early, now)).toEqual(new Date(2027, 0, 2, 10));
-    expect(trialNoticeAt(late, now)).toEqual(new Date(2027, 0, 2, 19));
-    expect(trialNoticeAt({ ...late, willRenew: false }, now)).toBeNull();
-    expect(trialNoticeAt(late, new Date(2027, 0, 3))).toBeNull();
+    expect(trialNoticeAt(early)).toEqual(new Date(2027, 0, 2, 10));
+    expect(trialNoticeAt(late)).toEqual(new Date(2027, 0, 2, 19));
+    expect(trialNoticeAt({ ...late, willRenew: false })).toBeNull();
   });
 });

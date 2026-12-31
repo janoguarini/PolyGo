@@ -122,6 +122,39 @@ describe.each([
     expect(on(2).length).toBeGreaterThan(0);
   });
 
+  it('ya sonó: el resto del día no sale ningún otro, y no se vuelve a mandar', async () => {
+    await sync(trial, calendar);
+    mockPhone.delete('trial-ending'); // sonó a las 10
+    for (const known of [trial, undefined, null]) {
+      jest.setSystemTime(at(2, 11));
+      await sync(known, calendar);
+      expect(on(2)).toEqual([]);
+      expect(on(3).length).toBeGreaterThan(0);
+    }
+    // Al día siguiente todo vuelve a la normalidad.
+    jest.setSystemTime(at(3, 9));
+    await sync(trial, calendar);
+    expect(on(3).length).toBeGreaterThan(0);
+    expect(mockPhone.has('trial-ending')).toBe(false);
+  });
+
+  it('viajó y la hora se corrió para adelante: no suena dos veces', async () => {
+    await sync(trial, calendar);
+    mockPhone.delete('trial-ending');
+    jest.setSystemTime(at(2, 11));
+    await sync({ ...trial, date: at(2, 15) }, calendar);
+    expect(on(2)).toEqual([]);
+  });
+
+  it('dio el permiso ese mismo día, pasada la hora: el día también es suyo', async () => {
+    mockGranted = false;
+    await sync(trial, calendar);
+    mockGranted = true;
+    jest.setSystemTime(at(2, 11));
+    await sync(trial, calendar);
+    expect(on(2)).toEqual([]);
+  });
+
   it('cambió de cuenta: no queda nada de la anterior', async () => {
     await sync(trial, calendar);
     accountChanged();

@@ -60,7 +60,7 @@ jest.mock('@/features/reminders/notifications', () => ({
 }));
 jest.mock('@/features/reminders/hooks', () => ({
   trialReminder: (t: { willRenew: boolean } | null) =>
-    t?.willRenew ? { date: new Date(2027, 0, 5), title: 'T', body: 'B' } : null,
+    t?.willRenew ? { date: new Date(2099, 0, 5), title: 'T', body: 'B' } : null,
 }));
 
 let mockOffer: () => Promise<unknown>;

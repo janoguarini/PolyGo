@@ -67,9 +67,9 @@ export function useSetReminderPrefs(source: PushAskSource | 'settings' = 'settin
   });
 }
 
-/** «Tu prueba termina el…», 2 días antes del cobro. null si canceló o ya pasó la hora. */
+/** «Tu prueba termina el…», 2 días antes del cobro (puede haber pasado la hora). null si canceló. */
 export function trialReminder(trial: ActiveTrial | null, locale: string): TrialReminder | null {
-  const date = trialNoticeAt(trial, new Date());
+  const date = trialNoticeAt(trial);
   if (!trial || !date) return null;
   const t = getStrings(plusTrialStrings);
   const ends = new Date(trial.endsAt).toLocaleDateString(locale, { day: 'numeric', month: 'long' });

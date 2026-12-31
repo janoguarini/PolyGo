@@ -255,7 +255,8 @@ export interface SmartInput {
  * hubiera.
  *
  * `trial`: el de la prueba de Plus; null = no hay prueba (o la canceló); undefined = todavía no se sabe, y
- * entonces el que ya estaba programado queda como está y su día sigue siendo sólo suyo.
+ * entonces el que ya estaba programado queda como está. Ese día es sólo suyo, haya sonado o no: si su hora ya
+ * pasó no se vuelve a mandar, y tampoco sale ningún otro del calendario.
  */
 export function syncReminders(
   prefs: ReminderPrefs,
@@ -300,15 +301,20 @@ async function schedule(
   if (!remindersSupported) return;
   const now = new Date();
   await reportDueOnReopen(now.getTime(), smart?.practiceTimes ?? []);
-  // Si no se sabe si hay prueba, manda lo que quedó anotado.
-  const kept = trial === undefined ? await loadTrialPush() : null;
-  if (trial !== undefined) await forgetTrialPush();
+  const noted = await loadTrialPush();
+  const sounded = noted !== null && noted.at <= now.getTime();
+  // Si no se sabe si hay prueba, manda lo que quedó anotado; y si ya sonó, su día no cambia aunque cancele.
+  const kept = trial === undefined || sounded ? noted : null;
+  // La misma prueba no se avisa dos veces, aunque la hora se corra con la zona horaria.
+  const notice = trial && !(sounded && noted.endsAt === trial.endsAt) ? trial : null;
+  const next = notice && notice.date > now ? notice : null;
+  if (!kept) await forgetTrialPush();
   await cancelReminders({ keepTrial: trial === undefined });
   await deviceStorage.removeItem(PLAN_KEY).catch(() => {});
   const permission = await Notifications.getPermissionsAsync();
   if (!permission.granted) return;
   await ensureChannel();
-  const quiet = kept ? [new Date(kept.at)] : [];
+  const quiet = [...(kept ? [new Date(kept.at)] : []), ...(notice ? [notice.date] : [])];
   const plan = calendar
     ? planAvisos({
         now,
@@ -317,7 +323,7 @@ async function schedule(
         ...calendar,
         practiceTimes: smart?.practiceTimes ?? [],
         track: await loadPushTrack(),
-        trial,
+        trial: next,
         quiet,
       })
     : planNotifications({
@@ -326,7 +332,7 @@ async function schedule(
         ...state,
         // Siempre activos: quien acepta las notificaciones de la app recibe también los inteligentes.
         smart: smart ? { enabled: true, ...smart } : null,
-        trial,
+        trial: next,
         quiet,
       });
   let daily = 0;
@@ -362,6 +368,6 @@ async function schedule(
       });
     }),
   );
-  if (trial) await saveTrialPush(trial);
+  if (next) await saveTrialPush(next);
   await deviceStorage.setItem(PLAN_KEY, JSON.stringify(saved)).catch(() => {});
 }
