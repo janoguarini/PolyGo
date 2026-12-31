@@ -41,7 +41,7 @@ const mockServer = {
   gate: null as Promise<void> | null,
   fail: null as Error | null,
   /** Cofres de estrellas: null, sin la migración; si no, las estrellas que ya tenía y los abiertos. */
-  stars: null as null | { base: number; opened: number[] },
+  stars: null as null | { base: number; opened: number[]; fail?: boolean },
   now: 0,
 };
 const mockUnlocked = (id: string) =>
@@ -82,6 +82,8 @@ jest.mock('@/lib/supabase', () => ({
         const { base, opened } = mockServer.stars;
         const total = base + 3 * mockServer.done.size;
         if (args) {
+          if (mockServer.stars.fail)
+            return { data: null, error: { code: '500', message: 'sin conexión' } };
           opened.push(args.p_stars);
           return {
             data: { stars: args.p_stars, polys: 50, balance: 150, duplicate: false },
@@ -718,6 +720,29 @@ describe('cofres de estrellas', () => {
     ).toBeTruthy();
     await press('Siguiente lección');
     expect(mockAd).toHaveBeenCalledTimes(1);
+    expect(mockRouter.replace).toHaveBeenCalled();
+  });
+
+  it.each([
+    ['«Abrir más tarde»', false],
+    ['falló la conexión y cierra', true],
+  ])('%s: vuelve «Siguiente lección» y el cofre espera en el perfil', async (_, fail) => {
+    mockServer.stars = { base: 48, opened: [10, 25], fail };
+    await open('l1');
+    await press('JUGANDO');
+    await settle(3_000);
+    await press('Abrir tu cofre');
+    if (fail) {
+      await press('Abrir');
+      await settle(100);
+      expect(screen.getByText(/No pudimos abrir tu cofre/)).toBeTruthy();
+    }
+    await press('Abrir más tarde');
+    expect(offered()).toBeNull();
+    expect(screen.getByLabelText('51 estrellas. Tu cofre te espera en el perfil')).toBeTruthy();
+    expect(mockServer.stars.opened).toEqual([10, 25]);
+    expect(mockAd).not.toHaveBeenCalled();
+    await press('Siguiente lección');
     expect(mockRouter.replace).toHaveBeenCalled();
   });
 

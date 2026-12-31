@@ -1,8 +1,21 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { Platform } from 'react-native';
 
 import { StarCard } from '../StarCard';
 
+/** El aviso de iOS de que una hoja terminó de cerrarse: lo manda la prueba, cuando quiere. */
+let mockDismiss: (() => void) | undefined;
+jest.mock('react-native/Libraries/Modal/Modal', () => {
+  const { View } = jest.requireActual('react-native');
+  return {
+    __esModule: true,
+    default: (p: { visible?: boolean; onDismiss?: () => void; children: unknown }) => {
+      if (p.onDismiss) mockDismiss = p.onDismiss;
+      return p.visible === false ? null : <View>{p.children}</View>;
+    },
+  };
+});
 jest.mock('@/features/auth/AuthProvider', () => ({
   useAuth: () => ({ session: { user: { id: 'u1' } } }),
 }));
@@ -93,7 +106,47 @@ beforeEach(() => {
   mockItem = null;
   mockProgress = [];
 });
-afterEach(() => act(() => qc.clear()));
+afterEach(() => {
+  jest.restoreAllMocks();
+  return act(() => qc.clear());
+});
+
+/** Abre la lista y toca su botón (es el segundo: el primero es el de la tarjeta). */
+const openFromList = async () => {
+  await fireEvent.press(await screen.findByRole('button', { name: /^64 estrellas/ }));
+  const buttons = screen.getAllByRole('button', { name: 'Abrir tus 3 cofres' });
+  await fireEvent.press(buttons[buttons.length - 1]!);
+};
+
+it('iPhone, desde la lista: el cofre se abre recién cuando la hoja terminó de cerrarse', async () => {
+  jest.replaceProperty(Platform, 'OS', 'ios');
+  server({ total: 64, ready: [10, 25, 50] });
+  await show();
+  // Cerrar la lista sin elegir no abre nada.
+  await fireEvent.press(await screen.findByRole('button', { name: /^64 estrellas/ }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Cerrar' }));
+  await act(() => mockDismiss!());
+  expect(screen.queryByText('¡10 estrellas!')).toBeNull();
+  // Dos veces: después de cerrar el cofre, el botón vuelve a responder.
+  for (let i = 0; i < 2; i++) {
+    await openFromList();
+    expect(screen.queryByText('Tus cofres')).toBeNull();
+    expect(screen.queryByText('¡10 estrellas!')).toBeNull();
+    await act(() => mockDismiss!());
+    expect(screen.getByText('¡10 estrellas!')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Abrir más tarde' }));
+    expect(screen.queryByText('¡10 estrellas!')).toBeNull();
+  }
+});
+
+it('Android, desde la lista: no manda ese aviso y el cofre se abre igual', async () => {
+  jest.replaceProperty(Platform, 'OS', 'android');
+  server({ total: 64, ready: [10, 25, 50] });
+  await show();
+  await openFromList();
+  expect(screen.queryByText('Tus cofres')).toBeNull();
+  expect(await screen.findByText('¡10 estrellas!')).toBeTruthy();
+});
 
 it('sin la migración: el total y lo que falta, sin nombrar cofres ni Polys', async () => {
   mockRpc.mockResolvedValue({ data: null, error: { code: 'PGRST202', message: 'no existe' } });

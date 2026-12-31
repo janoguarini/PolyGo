@@ -28,7 +28,7 @@ export function LessonStarsRow({
   gain: LessonStarGain;
   offered: boolean;
   opened: boolean;
-  /** Subir de nivel va primero: el cofre queda en el perfil. */
+  /** El cofre queda en el perfil: subir de nivel va primero, o prefirió abrirlo más tarde. */
   waits: boolean;
 }) {
   const styles = useStyles();

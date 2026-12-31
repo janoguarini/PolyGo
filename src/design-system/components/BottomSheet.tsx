@@ -1,7 +1,15 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { X } from 'lucide-react-native';
-import type { ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useEffect, useRef, type ReactNode } from 'react';
+import {
+  Modal,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import Animated, { SlideInDown, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -15,11 +23,17 @@ import { MIN_TOUCH, colors, spacing } from '../tokens';
 export function BottomSheet({
   visible,
   onClose,
+  onClosed,
   closeLabel,
   children,
 }: {
   visible: boolean;
   onClose: () => void;
+  /**
+   * Cuando la hoja ya terminó de cerrarse. Para abrir otra capa después: iOS no presenta un Modal
+   * mientras otro se está cerrando.
+   */
+  onClosed?: () => void;
   closeLabel: string;
   children: ReactNode;
 }) {
@@ -27,12 +41,22 @@ export function BottomSheet({
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const reduceMotion = useReducedMotion();
+
+  // Android no manda onDismiss: ahí la ventana se saca en el mismo cambio que la oculta.
+  const shown = useRef(visible);
+  useEffect(() => {
+    const justClosed = shown.current && !visible;
+    shown.current = visible;
+    if (justClosed && Platform.OS === 'android') onClosed?.();
+  }, [visible, onClosed]);
+
   return (
     <Modal
       transparent
       visible={visible}
       animationType={reduceMotion ? 'none' : 'fade'}
       onRequestClose={onClose}
+      onDismiss={onClosed}
     >
       <View style={styles.backdrop} accessibilityViewIsModal>
         <Pressable

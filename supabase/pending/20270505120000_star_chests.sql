@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Cofres de estrellas: uno a las 10, 25 y 50 estrellas, y después cada 50.
 --
--- ESTADO: PREPARADA, NO APLICADA. Va después de 20270429120000_ad_gift (feature_switches) y de
+-- ESTADO: APLICADA en producción el 2026-12-31 (historial 349), con el interruptor en testers. Va después de 20270429120000_ad_gift (feature_switches) y de
 -- 20270504120000_coach_rewards, las dos en producción. Rollback:
 -- supabase/rollback/20270505120000_star_chests.down.sql.
 --

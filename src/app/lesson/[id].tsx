@@ -175,12 +175,15 @@ function LessonScreen() {
   const chests = useStarChests().data;
   const [chestsOpening, setChestsOpening] = useState<StarChest[] | null>(null);
   const [chestOpened, setChestOpened] = useState(false);
+  // Cerró sin abrirlo («Abrir más tarde» o falló la conexión): vuelve el botón que correspondía.
+  const [chestLater, setChestLater] = useState(false);
   const completedChest = finished?.stars?.completed ?? null;
   const readyChests = chests?.ready ?? [];
   const chestOffered =
     submit.isSuccess &&
     !levelUp.expected &&
     !chestOpened &&
+    !chestLater &&
     readyChests.some((c) => c.stars === completedChest?.stars);
 
   // «¡Ya te alcanza!»: con la lección guardada y nunca junto con subir de nivel, un logro nuevo o un cofre.
@@ -452,7 +455,7 @@ function LessonScreen() {
                 gain={finished.stars}
                 offered={chestOffered}
                 opened={chestOpened}
-                waits={levelUp.expected}
+                waits={levelUp.expected || chestLater}
               />
             ) : null
           }
@@ -515,7 +518,10 @@ function LessonScreen() {
           chests={chestsOpening}
           place="lesson"
           onOpened={() => setChestOpened(true)}
-          onClose={() => setChestsOpening(null)}
+          onClose={() => {
+            setChestsOpening(null);
+            setChestLater(true);
+          }}
         />
       ) : null}
     </>

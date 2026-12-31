@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import {
@@ -49,6 +49,8 @@ export function StarCard() {
   const [list, setList] = useState(false);
   // Los que se van a abrir quedan fijos al tocar el botón: la lista del servidor cambia con cada uno.
   const [opening, setOpening] = useState<StarChest[] | null>(null);
+  // Desde la lista se abren recién cuando la hoja terminó de cerrarse.
+  const afterList = useRef<StarChest[] | null>(null);
 
   if (stars.isError) return <ErrorState message={t.loadError} onRetry={stars.refetch} />;
   if (!stars.data) return <View style={styles.placeholder} />;
@@ -131,8 +133,13 @@ export function StarCard() {
         chests={chests}
         onClose={() => setList(false)}
         onOpen={() => {
+          afterList.current = waiting;
           setList(false);
-          setOpening(waiting);
+        }}
+        onClosed={() => {
+          const chosen = afterList.current;
+          afterList.current = null;
+          if (chosen) setOpening(chosen);
         }}
       />
       {opening ? (
@@ -168,19 +175,21 @@ function StarList({
   chests,
   onClose,
   onOpen,
+  onClosed,
 }: {
   visible: boolean;
   total: number;
   chests: StarChests | null;
   onClose: () => void;
   onOpen: () => void;
+  onClosed: () => void;
 }) {
   const styles = useStyles();
   const t = useStrings(starChestStrings);
   const nf = new Intl.NumberFormat(useLocale());
   const lesson = useStarLessonId();
   return (
-    <BottomSheet visible={visible} onClose={onClose} closeLabel={t.close}>
+    <BottomSheet visible={visible} onClose={onClose} onClosed={onClosed} closeLabel={t.close}>
       <Text variant="title" align="center" accessibilityRole="header" style={styles.title}>
         {chests ? t.yourChests : t.yourStars}
       </Text>
