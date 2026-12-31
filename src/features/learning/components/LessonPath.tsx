@@ -538,8 +538,10 @@ const PathTrail = memo(function PathTrail({
           <Path
             key={s.key}
             d={s.d}
-            stroke={colors.borderStrong}
-            strokeWidth={7}
+            // Violeta claro: el gris del borde se perdía sobre las escenas oscuras.
+            stroke={colors.primarySoft}
+            strokeOpacity={0.6}
+            strokeWidth={8}
             strokeLinecap="round"
             strokeDasharray="0.1 15"
             fill="none"
