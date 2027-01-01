@@ -18,6 +18,7 @@ import type { PartyLobby } from '@shared/protocol';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { useFriends } from '@/features/friends/api';
 import { sortFriends } from '@/features/friends/format';
+import { inviteHref } from '@/features/referrals/href';
 import { useStrings } from '@/i18n';
 import { partyStrings } from '@/i18n/screens/party';
 import { avatarPhotoUrl } from '@/lib/avatarPhoto';
@@ -77,7 +78,7 @@ export function PartyInviteSheet({
                 accessibilityRole="button"
                 onPress={() => {
                   onClose();
-                  router.push('/invite-friends');
+                  router.push(inviteHref('party'));
                 }}
                 style={({ pressed }) => [styles.action, pressed && styles.pressed]}
               >

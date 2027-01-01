@@ -45,9 +45,23 @@ No se agregó ninguna migración; el sistema existente ya cubre las reglas:
 - Abrir un enlace no da Polys. Los premios se entregan en `refresh_referrals`, cuando el invitado
   verificó el email, terminó el registro y completó su primera lección. Cada hito se paga una vez
   (PK `referral_rewards`) y con un bloqueo por referente.
+- El primer amigo paga 100 Polys (hito 1) si `feature_switches.referral_first` alcanza a quien invitó
+  (`supabase/pending/20270515120000_referral_first.sql`, **sin aplicar**). `get_referral_status` lo
+  devuelve en `first`, nunca dentro de `milestones`: las apps 1.0.x leen la insignia de cada hito, y
+  uno sin insignia las rompe.
 - Al canjear, quien invitó y quien llegó quedan amigos en la app, salvo bloqueo, rechazo previo o límite
   de amigos (`supabase/migrations/20270410120000_referral_friendship.sql`, en producción desde 2026-12-27).
 - `claim_referral` sólo la ejecuta `authenticated`; `anon` no tiene permiso.
+
+## La pantalla (`src/app/invite-friends.tsx`)
+
+- `InviteView` dibuja todo con datos del servidor; el panel de prueba usa el mismo componente con
+  amigos de ejemplo. Se entra con `inviteHref(origen, artículo?)`.
+- **Por abrir**: un premio con `granted_at` de 30 días o menos que este teléfono no abrió
+  (`polygo.invitePrizesOpened.<usuario>`). No depende de `just_granted`, porque casi siempre lo entrega
+  la app de quien llegó. Ya está acreditado: abrir el cofre es sólo el festejo.
+- **Después de ganar** (`afterWin.ts`): una tira en Ranked, como mucho una vez por día; con la X, no
+  vuelve por 7 días.
 
 ## iOS: sin recuperación automática después de instalar
 
@@ -78,6 +92,11 @@ Adjust).
 `smart_link_created` (kind, has_ref) · `smart_link_app_opened` · `referral_code_captured` (kind,
 source: link | install_referrer) · `referral_validated` (kind, source, también `manual`) ·
 `referral_rejected` (reason) · `referral_reward_credited` (milestone, cuando la app lo ve).
+
+De la pantalla, sin nombres ni códigos: `invite_viewed` (source, counted, missing) · `invite_shared`
+(sólo iPhone, cuando confirma que se mandó) · `invite_prize_viewed` y `invite_reward_opened` (prize) ·
+`invite_nudge` (missing) · `invite_after_win` (action: shown | tapped | closed). `smart_link_created`
+sale al tocar, antes de saber si se mandó.
 
 La página web no tiene analítica propia. Los clics y las instalaciones se miden en la consola de
 Play (utm del referrer) y en App Store Connect.

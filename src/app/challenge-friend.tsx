@@ -52,6 +52,7 @@ import { StatusAvatar } from '@/features/friends/components/PlayerRow';
 import { presenceLabel } from '@/features/friends/format';
 import { plusHref } from '@/features/plus/plusLink';
 import { useMyProfile } from '@/features/profile/hooks';
+import { inviteHref } from '@/features/referrals/href';
 import { useStrings } from '@/i18n';
 import { challengeFriendStrings } from '@/i18n/screens/challenge-friend';
 import { partyStrings } from '@/i18n/screens/party';
@@ -244,7 +245,7 @@ function ChallengeHub() {
               label={s.addFriends}
               variant="secondary"
               icon={<UserPlus color={colors.textStrong} size={18} />}
-              onPress={() => router.push('/invite-friends')}
+              onPress={() => router.push(inviteHref('challenge'))}
             />
           </Card>
         )

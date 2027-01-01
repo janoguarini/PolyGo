@@ -167,7 +167,10 @@ describe('Desafiar (centro de desafíos)', () => {
   it('sin amigos: invita a agregarlos', async () => {
     await render(<ChallengeFriendScreen />);
     await fireEvent.press(screen.getByRole('button', { name: 'Agregar amigos' }));
-    expect(mockPush).toHaveBeenCalledWith('/invite-friends');
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/invite-friends',
+      params: { from: 'challenge' },
+    });
   });
 
   it('con amigos: quien te desafió primero, y «Desafiar» abre la elección de idioma', async () => {

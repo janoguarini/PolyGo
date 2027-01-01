@@ -73,6 +73,21 @@ describe('panel de pruebas de avisos, energía e historias', () => {
     expect(mockTrack).not.toHaveBeenCalled();
   });
 
+  it('invitar amigos de prueba: el cofre se abre, no mide; la tira se puede cerrar', async () => {
+    await render(<ReleaseDevPanel />);
+    await fireEvent.press(screen.getByText('La tira de después de ganar'));
+    expect(screen.getByText('¡Ganaste! ¿Tus amigos te ganan?')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Cerrar' }));
+    expect(screen.queryByText('¡Ganaste! ¿Tus amigos te ganan?')).toBeNull();
+    await fireEvent.press(screen.getByText('Premio de 3 por abrir'));
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Abrir mi premio' })[0]!);
+    await fireEvent.press(screen.getByRole('button', { name: 'Toca el cofre' }));
+    await fireEvent.press(
+      await screen.findByRole('button', { name: '¡Genial!' }, { timeout: 3000 }),
+    );
+    expect(mockTrack).not.toHaveBeenCalled();
+  });
+
   it('manda el aviso a los 10 segundos, simula el anuncio y abre la historia sin pagarla', async () => {
     mockSend.mockResolvedValue('granted');
     await render(<ReleaseDevPanel />);

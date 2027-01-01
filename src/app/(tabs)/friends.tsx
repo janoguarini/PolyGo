@@ -1,13 +1,7 @@
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useIsFocused } from 'expo-router';
 import { ChevronRight, Plus, Target, UserPlus, Users } from 'lucide-react-native';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
-import {
-  AppState,
-  Pressable,
-  StyleSheet,
-  View,
-  type ScrollViewInstance,
-} from 'react-native';
+import { AppState, Pressable, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import {
   Card,
@@ -33,19 +27,27 @@ import { StatusAvatar, openPlayer } from '@/features/friends/components/PlayerRo
 import { PushPromptCard } from '@/features/friends/components/PushPromptCard';
 import { DailyMissionsCard } from '@/features/friends/components/DailyMissionsCard';
 import { presenceLabel, sortFriends } from '@/features/friends/format';
+import { inviteHref } from '@/features/referrals/href';
+import { useWaitingPrizes } from '@/features/referrals/openedPrizes';
 import { useStrings } from '@/i18n';
 import { friendsScreenStrings } from '@/i18n/screens/friends';
+import { inviteFriendsStrings } from '@/i18n/screens/invite-friends';
 import { useTabPressScroll } from '@/lib/useTabPressScroll';
 
 /** Cada cuánto se refrescan la lista (en línea, invitaciones) y los "hace X min". */
 const REFRESH_MS = 30_000;
+/** Cada cuánto se vuelve a mirar si hay un premio de invitaciones por abrir. */
+const PRIZE_STALE_MS = 5 * 60_000;
 /** Amigos visibles antes de tocar "Ver todos". */
 const FRIENDS_PREVIEW = 5;
 
 export default function FriendsScreen() {
   const styles = useStyles();
   const s = useStrings(friendsScreenStrings);
+  const rewardWaiting = useStrings(inviteFriendsStrings).rewardWaiting;
   const friends = useFriends();
+  const prizeWaiting =
+    (useWaitingPrizes({ enabled: useIsFocused(), staleTime: PRIZE_STALE_MS })?.length ?? 0) > 0;
   const scrollRef = useRef<ScrollViewInstance>(null);
   useTabPressScroll(scrollRef);
   const [now, setNow] = useState(() => Date.now());
@@ -89,20 +91,21 @@ export default function FriendsScreen() {
         </View>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={s.addFriends}
+          accessibilityLabel={prizeWaiting ? `${s.addFriends}. ${rewardWaiting}` : s.addFriends}
           // Abre Invitar amigos; la búsqueda por usuario sigue en /add-friends (enlace desde Invitar).
           // Las solicitudes, con el botón al lado de «Mis amigos».
-          onPress={() => router.push('/invite-friends')}
+          onPress={() => router.push(inviteHref('friends'))}
           style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}
         >
           <Plus color={colors.onPrimary} size={18} />
           <Text variant="bodyStrong" color="onPrimary">
             {s.add}
           </Text>
+          {prizeWaiting ? <View style={styles.prizeDot} testID="prize-dot" /> : null}
         </Pressable>
       </View>
 
-      <ChallengeFriendsCard friends={accepted} />
+      <ChallengeFriendsCard friends={accepted} prizeWaiting={prizeWaiting} />
 
       {accepted.length > 0 ? <PushPromptCard /> : null}
 
@@ -157,7 +160,7 @@ export default function FriendsScreen() {
           title={s.emptyTitle}
           message={s.emptyMessage}
           actionLabel={s.addFriends}
-          onAction={() => router.push('/invite-friends')}
+          onAction={() => router.push(inviteHref('friends_empty'))}
         />
       ) : (
         <View style={styles.list}>
@@ -265,6 +268,17 @@ const useStyles = themedStyles(() =>
       backgroundColor: colors.primary,
     },
     pressed: { opacity: 0.75 },
+    prizeDot: {
+      position: 'absolute',
+      top: -2,
+      right: 2,
+      width: 14,
+      height: 14,
+      borderRadius: 7,
+      borderWidth: 2,
+      borderColor: colors.background,
+      backgroundColor: colors.gold,
+    },
     requestsButton: {
       flexDirection: 'row',
       alignItems: 'center',

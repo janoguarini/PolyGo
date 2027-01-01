@@ -15,6 +15,7 @@ import { sendTestNotice } from '@/features/reminders/notifications';
 import { PushOfferView } from '@/features/reminders/PushOfferPrompt';
 import type { StoryAchievement } from '@/features/share/story/content';
 import { StoryShareView } from '@/features/share/story/StoryShareView';
+import { AfterWinStrip } from '@/features/referrals/AfterWinStrip';
 import { useInterfaceLanguage } from '@/i18n';
 
 import { INVITE_CASES, InvitePreview, type InviteCase } from './InvitePreview';
@@ -47,6 +48,7 @@ export function ReleaseDevPanel() {
   const [story, setStory] = useState<StoryAchievement | null>(null);
   const [polys, setPolys] = useState<PolysCase | null>(null);
   const [invite, setInvite] = useState<InviteCase | null>(null);
+  const [strip, setStrip] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   if (!forceAllowed()) return null;
 
@@ -122,6 +124,20 @@ export function ReleaseDevPanel() {
       {INVITE_CASES.map(([id, label]) => (
         <Button key={id} label={label} variant="secondary" onPress={() => setInvite(id)} />
       ))}
+      <Button
+        label="La tira de después de ganar"
+        variant="secondary"
+        onPress={() => setStrip(!strip)}
+      />
+      {strip ? (
+        <AfterWinStrip
+          onOpen={() => {
+            setStrip(false);
+            setInvite('nobody');
+          }}
+          onClose={() => setStrip(false)}
+        />
+      ) : null}
 
       <Modal
         visible={invite !== null}

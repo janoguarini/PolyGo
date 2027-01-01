@@ -14,7 +14,14 @@ import {
   Zap,
 } from 'lucide-react-native';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  View,
+  useWindowDimensions,
+  type ScrollViewInstance,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getRank, isPlaced } from '@shared/ranking';
 
@@ -46,12 +53,18 @@ import { useMyLeaderboardPosition } from '@/features/ranked/api';
 import { GoldButton } from '@/features/ranked/GoldButton';
 import { RankCard } from '@/features/ranked/RankCard';
 import { TierLadder } from '@/features/ranked/TierLadder';
+import { useAfterWin } from '@/features/referrals/afterWin';
+import { AFTER_WIN_HEIGHT, AfterWinStrip } from '@/features/referrals/AfterWinStrip';
+import { inviteHref } from '@/features/referrals/href';
 import { useLocale, useStrings } from '@/i18n';
 import { rankedScreenStrings } from '@/i18n/screens/ranked';
+import { track } from '@/lib/analytics';
 import { useTabPressScroll } from '@/lib/useTabPressScroll';
 
 /** Alto de los chips del encabezado (Polys y clasificación). */
 const CHIP_HEIGHT = 38;
+/** Alto de la barra de pestañas, sin la zona de la barra de inicio. */
+const TAB_BAR = 50;
 
 export default function RankedScreen() {
   const styles = useStyles();
@@ -157,7 +170,7 @@ export default function RankedScreen() {
               <Text color="textMuted">{t.disabledBody}</Text>
             </Card>
           ) : (
-            <MatchModeCard languageCode={me.data.profile.target_language} />
+            <MatchMode languageCode={me.data.profile.target_language} />
           )}
 
           <FriendChallengeCard />
@@ -167,11 +180,60 @@ export default function RankedScreen() {
   );
 }
 
+/** La tarjeta del modo y, al volver de una victoria, la tira para invitar. */
+function MatchMode({ languageCode }: { languageCode: string }) {
+  const styles = useStyles();
+  const afterWin = useAfterWin();
+  const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
+  const [top, setTop] = useState(0);
+  const [buttonBottom, setButtonBottom] = useState(0);
+  // Arriba de la tarjeta, salvo que empuje «Buscar partida» fuera de la vista: ahí va debajo del botón.
+  const view = height - insets.top - insets.bottom - TAB_BAR;
+  const above = top + AFTER_WIN_HEIGHT + spacing.lg + buttonBottom <= view;
+  const strip = afterWin.visible ? (
+    <AfterWinStrip
+      narrow={!above}
+      onOpen={() => {
+        track('invite_after_win', { action: 'tapped' });
+        afterWin.hide();
+        router.push(inviteHref('after_win'));
+      }}
+      onClose={() => {
+        track('invite_after_win', { action: 'closed' });
+        afterWin.close();
+      }}
+    />
+  ) : null;
+  return (
+    <View style={styles.mode} onLayout={(e) => setTop(e.nativeEvent.layout.y)} testID="match-mode">
+      {above ? strip : null}
+      <MatchModeCard
+        languageCode={languageCode}
+        underButton={above ? null : strip}
+        onButton={setButtonBottom}
+        onPlay={afterWin.hide}
+      />
+    </View>
+  );
+}
+
 /**
  * Word Rush, el único modo Ranked: el nombre del modo y los dos botones (buscar partida o practicar
  * sin ELO). Sin textos explicativos: los formatos se descubren jugando.
  */
-function MatchModeCard({ languageCode }: { languageCode: string }) {
+function MatchModeCard({
+  languageCode,
+  underButton,
+  onButton,
+  onPlay,
+}: {
+  languageCode: string;
+  underButton: ReactNode;
+  /** Dónde termina «Buscar partida», desde arriba de la tarjeta. */
+  onButton: (bottom: number) => void;
+  onPlay: () => void;
+}) {
   const styles = useStyles();
   const t = useStrings(rankedScreenStrings);
   // Errores por entrenar: con el Coach nuevo, su número y su día; si no, los de Ranked de siempre.
@@ -192,16 +254,28 @@ function MatchModeCard({ languageCode }: { languageCode: string }) {
           Word Rush
         </Text>
       </View>
-      <GoldButton
-        label={t.findMatch}
-        accessibilityHint={t.findMatchHint}
-        onPress={() => router.push({ pathname: '/battle', params: { mode: 'ranked' } })}
-      />
+      <View
+        testID="find-match"
+        onLayout={(e) => onButton(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}
+      >
+        <GoldButton
+          label={t.findMatch}
+          accessibilityHint={t.findMatchHint}
+          onPress={() => {
+            onPlay();
+            router.push({ pathname: '/battle', params: { mode: 'ranked' } });
+          }}
+        />
+      </View>
+      {underButton}
       <OutlinePill
         label={t.practiceNoElo}
         icon={<Target color={colors.text} size={18} />}
         accessibilityHint={t.practiceHint}
-        onPress={() => router.push({ pathname: '/battle', params: { mode: 'practice' } })}
+        onPress={() => {
+          onPlay();
+          router.push({ pathname: '/battle', params: { mode: 'practice' } });
+        }}
       />
       {training && pending > 0 ? (
         <Pressable
@@ -384,6 +458,7 @@ const useStyles = themedStyles(() =>
       borderColor: '#FFF1B8',
     },
     trophyText: { color: palette.ink900, fontWeight: '800', fontVariant: ['tabular-nums'] },
+    mode: { gap: spacing.lg },
     matchCard: { gap: spacing.md },
     glowCard: { borderColor: colors.brandBorder, ...elevation.glow },
     sectionTitle: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

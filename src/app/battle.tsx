@@ -47,6 +47,7 @@ import {
   VersusDivider,
   WaitingBanner,
 } from '@/features/battle/arcade/ArcadeLobby';
+import { useAuth } from '@/features/auth/AuthProvider';
 import { ArcadeSearching } from '@/features/battle/arcade/ArcadeSearching';
 import { ArcadeStage } from '@/features/battle/arcade/ArcadeStage';
 import { arcade, arcadeText } from '@/features/battle/arcade/theme';
@@ -84,6 +85,7 @@ import { ChallengeLanguagePicker } from '@/features/friends/components/Challenge
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { useSpeechLanguage } from '@/features/learning/speech';
 import { useMyProfile, usePublicProfile } from '@/features/profile/hooks';
+import { noteBattle } from '@/features/referrals/afterWin';
 import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { useXp, type XpState } from '@/features/xp/api';
 import { useLevelUpGate } from '@/features/xp/useLevelUpGate';
@@ -300,6 +302,7 @@ function BattleView({
     track('battle_started', { mode: s.mode, friendly: Boolean(s.friendly) });
   }, [playingId]);
   const finish = state.result;
+  const userId = useAuth().session?.user.id;
   // Las partidas guardadas también suman a la racha; si la extienden, festejo antes de salir o jugar otra.
   const streak = useRecordBattleStreak();
   const celebration = useCelebrationGate(streak);
@@ -309,6 +312,7 @@ function BattleView({
     const me = finish.players.find((p) => p.slot === finish.yourSlot);
     if (battleCountsForStreak(finish)) recordStreak(finish.battleId);
     void recordPractice();
+    void noteBattle(userId, finish);
     track('battle_finished', {
       mode: finish.mode,
       status: finish.status,
@@ -318,7 +322,7 @@ function BattleView({
       correct: me?.correct,
       answered: me?.answered,
     });
-  }, [finish, recordStreak]);
+  }, [finish, recordStreak, userId]);
 
   useEffect(() => {
     onStart(undefined, false);

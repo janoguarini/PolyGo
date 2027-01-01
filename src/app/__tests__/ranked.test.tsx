@@ -55,8 +55,18 @@ jest.mock('@/features/coach/rankedMistakes', () => ({
 jest.mock('@/features/polys/PolysChip', () => ({ PolysChip: () => null }));
 jest.mock('@/lib/useTabPressScroll', () => ({ useTabPressScroll: () => {} }));
 
+const mockAfterWin = { visible: false, hide: jest.fn(), close: jest.fn() };
+jest.mock('@/features/referrals/afterWin', () => ({ useAfterWin: () => mockAfterWin }));
+const mockTrack = jest.fn();
+jest.mock('@/lib/analytics', () => ({ track: (...a: unknown[]) => mockTrack(...a) }));
+
 beforeEach(() => {
   mockPush.mockClear();
+  mockTrack.mockClear();
+  mockAfterWin.visible = false;
+  mockAfterWin.hide.mockClear();
+  mockAfterWin.close.mockClear();
+  mockDisabled = false;
   mockPending = 0;
 });
 
@@ -136,6 +146,48 @@ describe('pestaña Ranked', () => {
       }),
     );
     expect(mockPush).toHaveBeenLastCalledWith('/coach');
+  });
+
+  describe('la tira de después de ganar', () => {
+    /** «Buscar partida» termina 160 más abajo de donde empieza la tarjeta; el teléfono de jest mide 1334. */
+    const place = async (top: number) => {
+      const layout = (y: number, height: number) => ({ nativeEvent: { layout: { y, height } } });
+      await fireEvent(screen.getByTestId('match-mode'), 'layout', layout(top, 300));
+      await fireEvent(screen.getByTestId('find-match'), 'layout', layout(104, 56));
+    };
+    /** En el orden de la pantalla. */
+    const order = () =>
+      screen.getAllByTestId(/^(after-win|find-match)$/).map((e) => e.props.testID as string);
+
+    it('arriba de la tarjeta si «Buscar partida» sigue a la vista; si no, debajo del botón', async () => {
+      mockAfterWin.visible = true;
+      const view = await render(<RankedScreen />);
+      await place(400);
+      expect(order()).toEqual(['after-win', 'find-match']);
+      await view.unmount();
+      await render(<RankedScreen />);
+      await place(1080);
+      expect(order()).toEqual(['find-match', 'after-win']);
+    });
+
+    it('abre Invitar amigos, se cierra con la X y se va al buscar partida', async () => {
+      mockAfterWin.visible = true;
+      await render(<RankedScreen />);
+      await fireEvent.press(
+        screen.getByRole('button', { name: '¡Ganaste! ¿Tus amigos te ganan?' }),
+      );
+      expect(mockPush).toHaveBeenLastCalledWith({
+        pathname: '/invite-friends',
+        params: { from: 'after_win' },
+      });
+      expect(mockTrack).toHaveBeenLastCalledWith('invite_after_win', { action: 'tapped' });
+      await fireEvent.press(screen.getByRole('button', { name: 'Cerrar' }));
+      expect(mockAfterWin.close).toHaveBeenCalledTimes(1);
+      expect(mockTrack).toHaveBeenLastCalledWith('invite_after_win', { action: 'closed' });
+      mockAfterWin.hide.mockClear();
+      await fireEvent.press(screen.getByRole('button', { name: 'Buscar partida' }));
+      expect(mockAfterWin.hide).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('sin errores pendientes no hay aviso', async () => {

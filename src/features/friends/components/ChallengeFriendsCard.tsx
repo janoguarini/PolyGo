@@ -15,7 +15,9 @@ import {
   gradients,
 } from '@/design-system';
 import { mascotChallenge } from '@/design-system/imageData.generated';
+import { inviteHref } from '@/features/referrals/href';
 import { useStrings } from '@/i18n';
+import { inviteFriendsStrings } from '@/i18n/screens/invite-friends';
 
 import type { FriendEntry } from '../api';
 import { friendsStrings } from '../strings';
@@ -112,9 +114,18 @@ function Pill({
 }
 
 /** Tarjeta principal: el zorro, cuántos amigos hay en línea y «Agregar amigos». */
-export function ChallengeFriendsCard({ friends }: { friends: FriendEntry[] }) {
+export function ChallengeFriendsCard({
+  friends,
+  prizeWaiting = false,
+}: {
+  friends: FriendEntry[];
+  /** Hay un premio de invitaciones por abrir. */
+  prizeWaiting?: boolean;
+}) {
   const styles = useStyles();
   const t = useStrings(friendsStrings);
+  const rewardWaiting = useStrings(inviteFriendsStrings).rewardWaiting;
+  const inviteDetail = prizeWaiting ? rewardWaiting : t.inviteRewards;
   const online = friends.filter((f) => f.online);
   return (
     <View style={styles.glow}>
@@ -162,8 +173,8 @@ export function ChallengeFriendsCard({ friends }: { friends: FriendEntry[] }) {
         {/* Invitar tiene premios (Plus, skins): caja dorada a la vista, no un botón escondido. */}
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${t.addFriends}. ${t.inviteRewards}`}
-          onPress={() => router.push('/invite-friends')}
+          accessibilityLabel={`${t.addFriends}. ${inviteDetail}`}
+          onPress={() => router.push(inviteHref('friends'))}
           style={({ pressed }) => [pressed && styles.invitePressed]}
         >
           <LinearGradient
@@ -180,7 +191,7 @@ export function ChallengeFriendsCard({ friends }: { friends: FriendEntry[] }) {
                 {t.addFriends}
               </Text>
               <Text variant="caption" color="gold" numberOfLines={1}>
-                {t.inviteRewards}
+                {inviteDetail}
               </Text>
             </View>
             <ChevronRight color={colors.gold} size={22} />

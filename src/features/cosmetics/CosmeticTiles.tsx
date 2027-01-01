@@ -41,6 +41,7 @@ import { usePlus } from '@/features/plus/api';
 import { useMyProfile } from '@/features/profile/hooks';
 import { qaReadOnly } from '@/features/xp/previewGate';
 import { useRankLabels } from '@/features/ranked/rankNames';
+import { inviteHref } from '@/features/referrals/href';
 import { useStrings } from '@/i18n';
 import { toUserMessage } from '@/lib/errors';
 import { playSound } from '@/lib/sounds';
@@ -439,7 +440,7 @@ function ExclusiveSpotlight({
     <Button
       label={plus ? t.learnPlus : t.inviteFriends}
       variant="secondary"
-      onPress={() => router.push(plus ? plusHref('cosmetics') : '/invite-friends')}
+      onPress={() => router.push(plus ? plusHref('cosmetics') : inviteHref('shop', item.id))}
     />
   );
   if (bar) {
