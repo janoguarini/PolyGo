@@ -318,11 +318,14 @@ export function CosmeticAction({
   item,
   status,
   balance,
+  bar = false,
   onBought,
 }: {
   item: CosmeticItem;
   status: CosmeticStatus;
   balance: number;
+  /** En la barra fija de abajo: lo justo para decidir, sin barra de progreso ni tarjeta destacada. */
+  bar?: boolean;
   onBought?: () => void;
 }) {
   const styles = useStyles();
@@ -349,12 +352,14 @@ export function CosmeticAction({
       // No alcanza: cuánto tenés, cuánto falta y cómo conseguirlo (antes era un botón apagado).
       return (
         <View style={styles.buy}>
-          <ProgressBar
-            value={balance / status.price}
-            height={10}
-            colors={gradients.gold}
-            accessibilityLabel={t.short(balance, status.price - balance)}
-          />
+          {bar ? null : (
+            <ProgressBar
+              value={balance / status.price}
+              height={10}
+              colors={gradients.gold}
+              accessibilityLabel={t.short(balance, status.price - balance)}
+            />
+          )}
           <Text variant="bodyStrong" color="text">
             {t.short(balance, status.price - balance)}
           </Text>
@@ -399,7 +404,7 @@ export function CosmeticAction({
   }
   if (status.kind !== 'locked') return null;
   if (status.reason === 'plus' || status.reason === 'referral') {
-    return <ExclusiveSpotlight item={item} reason={status.reason} hint={status.hint} />;
+    return <ExclusiveSpotlight item={item} reason={status.reason} hint={status.hint} bar={bar} />;
   }
   return (
     <View style={styles.locked}>
@@ -419,15 +424,34 @@ function ExclusiveSpotlight({
   item,
   reason,
   hint,
+  bar,
 }: {
   item: CosmeticItem;
   reason: 'plus' | 'referral';
   hint: string;
+  bar: boolean;
 }) {
   const styles = useStyles();
   const t = useStrings(cosmeticStrings);
   const name = t.name(item);
   const plus = reason === 'plus';
+  const action = (
+    <Button
+      label={plus ? t.learnPlus : t.inviteFriends}
+      variant="secondary"
+      onPress={() => router.push(plus ? plusHref('cosmetics') : '/invite-friends')}
+    />
+  );
+  if (bar) {
+    return (
+      <View style={styles.buy}>
+        <Text variant="bodyStrong" color={plus ? 'primarySoft' : 'gold'}>
+          {hint}
+        </Text>
+        {action}
+      </View>
+    );
+  }
   return (
     <LinearGradient
       colors={
@@ -449,11 +473,7 @@ function ExclusiveSpotlight({
       <Text variant="bodyStrong" color={plus ? 'primarySoft' : 'gold'}>
         {hint}
       </Text>
-      <Button
-        label={plus ? t.learnPlus : t.inviteFriends}
-        variant="secondary"
-        onPress={() => router.push(plus ? plusHref('cosmetics') : '/invite-friends')}
-      />
+      {action}
     </LinearGradient>
   );
 }

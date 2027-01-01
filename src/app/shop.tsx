@@ -2,13 +2,12 @@ import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { Check, Paintbrush, PlusCircle, ScanFace, Smile } from 'lucide-react-native';
 import { memo, useCallback, useDeferredValue, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { cosmeticById, type CosmeticItem, type CosmeticKind } from '@shared/cosmetics';
 
 import {
   Button,
-  Card,
   ErrorState,
   LoadingState,
   PolyCoin,
@@ -53,6 +52,9 @@ const TABS: { kind: CosmeticKind; label: TabLabel; Icon: typeof ScanFace }[] = [
   { kind: 'background', label: 'tabBackgrounds', Icon: Paintbrush },
 ];
 
+/** Alto de pantalla desde el que la tarjeta queda fija. */
+const STICKY_MIN_HEIGHT = 740;
+
 /**
  * Tienda de Polys: cuidar la racha (recuperarla o comprar protectores) y cosméticos. Tocar un ítem
  * lo prueba arriba, en tu misma tarjeta del Perfil; recién el botón lo compra o lo pone. Con `?item=`
@@ -67,6 +69,7 @@ export default function ShopScreen() {
   const polys = usePolys();
   const missions = useDailyMissions();
   const repair = useStreakRepair();
+  const { height } = useWindowDimensions();
   const { item: itemParam } = useLocalSearchParams<{ item?: string }>();
   const [linked] = useState(() => cosmeticById(itemParam));
   const [kind, setKind] = useState<CosmeticKind>(linked?.kind ?? 'skin');
@@ -143,7 +146,17 @@ export default function ShopScreen() {
         </View>
       }
       // Las pestañas y tu tarjeta quedan fijas: lo que pruebas se ve aunque bajes por la grilla.
-      stickyHeaderIndices={[linked ? 0 : 1]}
+      // En teléfonos bajos no: con la barra de abajo casi no quedaría lugar para la grilla.
+      stickyHeaderIndices={height >= STICKY_MIN_HEIGHT ? [linked ? 0 : 1] : undefined}
+      // El ítem elegido y su botón, siempre a mano.
+      footer={
+        <ItemBar
+          key={selected.id}
+          item={selected}
+          status={statusOf(selected)}
+          balance={polys.data?.balance ?? 0}
+        />
+      }
       contentStyle={styles.content}
     >
       {linked ? null : care}
@@ -191,12 +204,6 @@ export default function ShopScreen() {
           }
         />
       </View>
-      <ItemCard
-        key={selected.id}
-        item={selected}
-        status={statusOf(selected)}
-        balance={polys.data?.balance ?? 0}
-      />
 
       {/* La grilla entra un instante después: la pantalla se abre sin esperar a dibujar todas las fichas. */}
       {gridReady ? (
@@ -250,8 +257,8 @@ const ShopTile = memo(
     JSON.stringify(a.status) === JSON.stringify(b.status),
 );
 
-/** El ítem elegido: nombre, rareza y la acción que corresponda. */
-function ItemCard({
+/** Barra fija de abajo con el ítem elegido: nombre, rareza y la acción que corresponda. */
+function ItemBar({
   item,
   status,
   balance,
@@ -292,25 +299,23 @@ function ItemCard({
       />
     );
   } else {
-    action = <CosmeticAction item={item} status={status} balance={balance} />;
+    action = <CosmeticAction item={item} status={status} balance={balance} bar />;
   }
 
   return (
-    <Card style={[styles.room, { borderColor: rarity }]}>
-      <View style={styles.roomInfo}>
-        <View style={styles.flex}>
-          <Text variant="heading" color="textStrong">
-            {names.name(item)}
-          </Text>
-          <Text variant="caption" style={{ color: rarity }}>
-            {t.rarity[item.rarity]} · {t.source[item.source]}
-            {status.kind === 'equipped' ? t.equipped : status.kind === 'unlocked' ? t.unlocked : ''}
-          </Text>
-        </View>
+    <View style={styles.bar}>
+      <View style={styles.barInfo}>
+        <Text variant="heading" color="textStrong" numberOfLines={1} style={styles.shrink}>
+          {names.name(item)}
+        </Text>
+        <Text variant="caption" style={[styles.shrink, { color: rarity }]}>
+          {t.rarity[item.rarity]} · {t.source[item.source]}
+          {status.kind === 'equipped' ? t.equipped : status.kind === 'unlocked' ? t.unlocked : ''}
+        </Text>
       </View>
       {action}
       {equip.error ? <FormMessage tone="error" message={toUserMessage(equip.error)} /> : null}
-    </Card>
+    </View>
   );
 }
 
@@ -367,8 +372,14 @@ const useStyles = themedStyles(() =>
       borderRadius: radii.pill,
     },
     tabActive: { backgroundColor: colors.primary },
-    room: { gap: spacing.md, borderWidth: 2 },
-    roomInfo: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    shrink: { flexShrink: 1 },
+    bar: { gap: spacing.sm },
+    barInfo: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: spacing.md,
+    },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
     gridPlaceholder: { minHeight: 240 },
   }),
