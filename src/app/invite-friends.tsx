@@ -19,7 +19,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Pressable, Share, StyleSheet, View } from 'react-native';
 
 import { cosmeticById } from '@shared/cosmetics';
-import { REFERRAL_GOAL, inviteLink, nextMilestone, parseInviteCode } from '@shared/referrals';
+import { REFERRAL_GOAL, inviteLink, nextMilestone } from '@shared/referrals';
 
 import {
   BrandCard,
@@ -31,22 +31,18 @@ import {
   ProgressBar,
   Screen,
   Text,
-  TextField,
   colors,
   radii,
   spacing,
   themedStyles,
 } from '@/design-system';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
-import { FormMessage } from '@/features/auth/FormMessage';
 import {
-  referralErrorMessage,
-  useClaimReferral,
-  useMyReferral,
   useReferralStatus,
   type ReferralInvite,
   type ReferralMilestoneState,
 } from '@/features/referrals/api';
+import { ClaimCodeCard } from '@/features/referrals/ClaimCodeCard';
 import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { referralStrings } from '@/features/referrals/strings';
 import { useStrings } from '@/i18n';
@@ -448,48 +444,6 @@ function InviteRow({ invite }: { invite: ReferralInvite }) {
   );
 }
 
-/** Para cuentas nuevas sin invitación: cargar a mano el código de quien te invitó. */
-function ClaimCodeCard() {
-  const styles = useStyles();
-  const s = useStrings(inviteFriendsStrings);
-  const mine = useMyReferral();
-  const claim = useClaimReferral();
-  const [value, setValue] = useState('');
-  if (!mine.data?.can_claim) return null;
-  const code = parseInviteCode(value);
-  return (
-    <View style={styles.claim}>
-      <Text variant="bodyStrong" color="textStrong">
-        {s.invitedBySomeone}
-      </Text>
-      <TextField
-        label={s.inviteCodeLabel}
-        value={value}
-        onChangeText={setValue}
-        autoCapitalize="characters"
-        placeholder="PG-ABC123"
-        hint={s.inviteCodeHint}
-      />
-      {claim.isError ? (
-        <FormMessage tone="error" message={referralErrorMessage(claim.error)} />
-      ) : null}
-      {claim.isSuccess ? (
-        <FormMessage
-          tone="success"
-          message={s.claimed(claim.data.referrer_username, claim.data.friends)}
-        />
-      ) : null}
-      <Button
-        label={s.useCode}
-        variant="secondary"
-        disabled={!code}
-        loading={claim.isPending}
-        onPress={() => code && claim.mutate(code)}
-      />
-    </View>
-  );
-}
-
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     flex: { flex: 1 },
@@ -620,13 +574,5 @@ const useStyles = themedStyles(() =>
     },
     inviteDotOk: { backgroundColor: colors.success },
     inviteDotPending: { backgroundColor: colors.surfaceRaised },
-    claim: {
-      gap: spacing.sm,
-      padding: spacing.lg,
-      borderRadius: radii.xl,
-      backgroundColor: colors.surface,
-      borderWidth: 1,
-      borderColor: colors.border,
-    },
   }),
 );

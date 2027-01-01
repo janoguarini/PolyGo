@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 
@@ -7,6 +8,7 @@ import { EmptyState, LoadingState, Screen } from '@/design-system';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { searchPlayers } from '@/features/friends/api';
 import { useMyProfile } from '@/features/profile/hooks';
+import { refreshAfterClaim } from '@/features/referrals/api';
 import { processPendingReferral } from '@/features/referrals/smartLinks';
 import { useStrings } from '@/i18n';
 import { smartLinkStrings } from '@/i18n/screens/smartLink';
@@ -20,6 +22,7 @@ import { smartLinkStrings } from '@/i18n/screens/smartLink';
  */
 export default function SmartLinkScreen() {
   const t = useStrings(smartLinkStrings);
+  const qc = useQueryClient();
   const params = useLocalSearchParams<{ kind?: string; ref?: string }>();
   const kind = typeof params.kind === 'string' ? params.kind : 'invite';
   const ref = normalizeReferralCode(typeof params.ref === 'string' ? params.ref : null);
@@ -35,7 +38,9 @@ export default function SmartLinkScreen() {
       router.replace('/');
       return;
     }
-    void processPendingReferral();
+    void processPendingReferral().then((claimed) => {
+      if (claimed) void refreshAfterClaim(qc);
+    });
     const showsProfile = (kind === 'achievement' || kind === 'victory') && ref;
     if (!showsProfile) {
       router.replace('/');
@@ -57,7 +62,7 @@ export default function SmartLinkScreen() {
     return () => {
       cancelled = true;
     };
-  }, [ready, session, onboarded, kind, ref, profile.data?.profile.public_code]);
+  }, [qc, ready, session, onboarded, kind, ref, profile.data?.profile.public_code]);
 
   if (!notFound) return <LoadingState />;
   return (

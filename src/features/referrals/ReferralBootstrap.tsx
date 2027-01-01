@@ -4,7 +4,7 @@ import { AppState } from 'react-native';
 
 import { syncCosmetics } from '@/features/cosmetics/api';
 
-import { syncMyReferral } from './api';
+import { refreshAfterClaim, syncMyReferral } from './api';
 import { processPendingReferral } from './smartLinks';
 
 /**
@@ -22,10 +22,7 @@ export function ReferralBootstrap() {
       if (running) return;
       running = true;
       try {
-        // Quien invitó y quien llegó quedan amigos: la lista se vuelve a pedir.
-        if (await processPendingReferral()) {
-          void qc.invalidateQueries({ queryKey: ['friends'] });
-        }
+        if (await processPendingReferral()) void refreshAfterClaim(qc);
         await syncMyReferral().catch(() => null);
         const res = await syncCosmetics().catch(() => null);
         if (res && (res.suspended.length || res.restored.length)) {

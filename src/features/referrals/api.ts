@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 
@@ -111,6 +111,14 @@ export async function claimReferral(code: string) {
   }>('claim_referral', { p_code: code });
 }
 
+/** Con el código usado: quien invitó y quien llegó quedan amigos, y ya no se puede cargar otro. */
+export function refreshAfterClaim(qc: QueryClient) {
+  return Promise.all([
+    qc.invalidateQueries({ queryKey: ['referrals'] }),
+    qc.invalidateQueries({ queryKey: ['friends'] }),
+  ]);
+}
+
 export function useClaimReferral() {
   const qc = useQueryClient();
   return useMutation({
@@ -123,10 +131,7 @@ export function useClaimReferral() {
         status: res?.status ?? null,
       });
       await clearPendingInviteCode();
-      await Promise.all([
-        qc.invalidateQueries({ queryKey: ['referrals'] }),
-        qc.invalidateQueries({ queryKey: ['friends'] }),
-      ]);
+      await refreshAfterClaim(qc);
     },
   });
 }

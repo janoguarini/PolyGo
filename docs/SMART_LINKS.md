@@ -56,7 +56,7 @@ instalación. Las alternativas (leer el portapapeles en el primer arranque, o ha
 por IP y modelo de teléfono) muestran un aviso de pegado del sistema o no son confiables, y el
 fingerprinting choca con las reglas de privacidad de Apple. **No se implementó ninguna simulación.**
 En iPhone, quien instala desde un enlace carga el código a mano en **Amigos → Agregar →
-¿Te invitó alguien?**, o en el último paso del registro (opcional), durante los primeros 7 días. La página web le muestra el código y el botón
+¿Te invitó alguien?**, en **Configuración → ¿Te invitó alguien?** (desaparece con el código usado o a los 7 días), o en el último paso del registro (opcional), durante los primeros 7 días. La página web le muestra el código y el botón
 para copiarlo, y el mensaje compartido también lo incluye. Si en el futuro hace falta
 automatizarlo, la opción confiable es un proveedor de deferred deep linking (Branch, AppsFlyer,
 Adjust).

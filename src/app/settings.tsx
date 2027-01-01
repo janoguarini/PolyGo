@@ -34,6 +34,7 @@ import { useReplayTour } from '@/features/onboarding/tour';
 import { plusHref } from '@/features/plus/plusLink';
 import { useSetSoundEffects, useSoundEffectsPref } from '@/features/preferences/soundEffects';
 import { useMyProfile, useUpdateSettings } from '@/features/profile/hooks';
+import { ClaimCodeCard } from '@/features/referrals/ClaimCodeCard';
 import { ReminderSettings } from '@/features/reminders/ReminderSettings';
 import {
   INTERFACE_LANGUAGE_FLAGS,
@@ -43,6 +44,7 @@ import {
   useStrings,
   type InterfaceLanguage,
 } from '@/i18n';
+import { inviteFriendsStrings } from '@/i18n/screens/invite-friends';
 import { settingsStrings } from '@/i18n/screens/settings';
 import { analyticsAvailable, analyticsEnabled, setAnalyticsEnabled } from '@/lib/analytics';
 import { setMetaEnabled } from '@/lib/metaEvents';
@@ -57,6 +59,7 @@ import { toUserMessage } from '@/lib/errors';
 export default function SettingsScreen() {
   useTheme();
   const t = useStrings(settingsStrings);
+  const invite = useStrings(inviteFriendsStrings);
   const { data, isPending, isError, refetch } = useMyProfile();
   const updateSettings = useUpdateSettings();
   const logout = useMutation({ mutationFn: signOut });
@@ -94,6 +97,15 @@ export default function SettingsScreen() {
           </Group>
         </Section>
       ) : null}
+
+      {/* Cuentas de hasta 7 días sin invitación; después, o con el código ya usado, no aparece. */}
+      <ClaimCodeCard
+        collapsed={(open) => (
+          <Group>
+            <LinkRow emoji="🎁" label={invite.invitedBySomeone} onPress={open} />
+          </Group>
+        )}
+      />
 
       {/* Los recordatorios son notificaciones del teléfono: no existen en la web. */}
       {Platform.OS === 'web' ? null : (

@@ -40,7 +40,7 @@ export const inviteFriendsStrings = defineStrings({
     rejected: 'No cumple los requisitos',
     invitedBySomeone: '¿Te invitó alguien?',
     inviteCodeLabel: 'Código de invitación',
-    inviteCodeHint: 'Sólo se puede cargar una vez, en los primeros días de tu cuenta.',
+    inviteCodeHint: 'Sólo se puede cargar una vez, en los primeros 7 días de tu cuenta.',
     inviteCodeOptional: 'Código de invitación (opcional)',
     claimed: (username: string, friends?: boolean) =>
       `¡Listo! Te sumaste con la invitación de @${username}.${friends ? ' ¡Ya son amigos!' : ''}`,
@@ -84,7 +84,7 @@ export const inviteFriendsStrings = defineStrings({
     rejected: 'Doesn’t meet the requirements',
     invitedBySomeone: 'Did someone invite you?',
     inviteCodeLabel: 'Invite code',
-    inviteCodeHint: 'You can only enter one once, during your account’s first few days.',
+    inviteCodeHint: 'You can only enter one once, during your account’s first 7 days.',
     inviteCodeOptional: 'Invite code (optional)',
     claimed: (username: string, friends?: boolean) =>
       `Done! You joined with @${username}’s invite.${friends ? ' You’re now friends!' : ''}`,
@@ -128,7 +128,7 @@ export const inviteFriendsStrings = defineStrings({
     rejected: 'Não cumpre os requisitos',
     invitedBySomeone: 'Alguém te convidou?',
     inviteCodeLabel: 'Código de convite',
-    inviteCodeHint: 'Só dá para usar uma vez, nos primeiros dias da sua conta.',
+    inviteCodeHint: 'Só dá para usar uma vez, nos primeiros 7 dias da sua conta.',
     inviteCodeOptional: 'Código de convite (opcional)',
     claimed: (username: string, friends?: boolean) =>
       `Pronto! Você entrou com o convite de @${username}.${friends ? ' Agora vocês são amigos!' : ''}`,
@@ -172,7 +172,7 @@ export const inviteFriendsStrings = defineStrings({
     rejected: 'Non soddisfa i requisiti',
     invitedBySomeone: 'Ti ha invitato qualcuno?',
     inviteCodeLabel: 'Codice di invito',
-    inviteCodeHint: 'Puoi inserirlo solo una volta, nei primi giorni del tuo account.',
+    inviteCodeHint: 'Puoi inserirlo solo una volta, nei primi 7 giorni del tuo account.',
     inviteCodeOptional: 'Codice invito (facoltativo)',
     claimed: (username: string, friends?: boolean) =>
       `Fatto! Ti sei iscritto con l’invito di @${username}.${friends ? ' Ora siete amici!' : ''}`,
@@ -216,7 +216,7 @@ export const inviteFriendsStrings = defineStrings({
     rejected: 'Ne remplit pas les conditions',
     invitedBySomeone: 'Quelqu’un t’a invité ?',
     inviteCodeLabel: 'Code d’invitation',
-    inviteCodeHint: 'Tu ne peux le saisir qu’une fois, dans les premiers jours de ton compte.',
+    inviteCodeHint: 'Tu ne peux le saisir qu’une fois, dans les 7 premiers jours de ton compte.',
     inviteCodeOptional: 'Code d’invitation (facultatif)',
     claimed: (username: string, friends?: boolean) =>
       `C’est fait ! Tu as rejoint PolyGo avec l’invitation de @${username}.${friends ? ' Vous êtes maintenant amis !' : ''}`,
