@@ -13,6 +13,7 @@ import RankedScreen from '../../../../app/(tabs)/ranked';
 let mockHome: { data?: unknown; isLoading: boolean } = { isLoading: false };
 const mockPush = jest.fn();
 const mockNavigate = jest.fn();
+const mockDismissTo = jest.fn();
 jest.mock('../api', () => ({
   useCoachHome: () => mockHome,
   useCoachOn: () => {
@@ -34,6 +35,7 @@ jest.mock('expo-router', () => {
     router: {
       push: (href: unknown) => mockPush(href),
       navigate: (href: unknown) => mockNavigate(href),
+      dismissTo: (href: unknown) => mockDismissTo(href),
       back: jest.fn(),
       replace: jest.fn(),
     },
@@ -195,7 +197,7 @@ describe('a dónde lleva entrenar errores', () => {
   });
 });
 
-describe('Ranked, el análisis y el enlace directo dicen y hacen lo mismo', () => {
+describe('Ranked, el análisis y el enlace directo', () => {
   const day1 = { pathname: '/coach-day', params: { day: '1' } };
   it.each([
     ['sin Plus', on({}), 'Ir al día de hoy', 'Gratis, 1 de 2', day1],
@@ -219,12 +221,14 @@ describe('Ranked, el análisis y el enlace directo dicen y hacen lo mismo', () =
 
     mockPush.mockClear();
     const analysis = await render(<AnalysisRoute />);
-    const sub =
-      title === 'Seguir con Plus'
-        ? note
-        : ['Te quedan 33 por entrenar', note].filter(Boolean).join('. ');
+    const sub = title === 'Seguir con Plus' ? note : 'Te quedan 33 por entrenar';
     await fireEvent.press(screen.getByRole('button', { name: `${title}. ${sub}` }));
-    expect(mockPush).toHaveBeenLastCalledWith(href);
+    // El análisis no empieza el día: lleva a la pestaña Coach (sin días gratis, a Plus).
+    if (title === 'Seguir con Plus') expect(mockPush).toHaveBeenLastCalledWith(href);
+    else {
+      expect(mockDismissTo).toHaveBeenLastCalledWith('/practice');
+      expect(mockPush).not.toHaveBeenCalled();
+    }
     // Una sola puerta: sin la segunda, que prometía practicar los de esta partida.
     expect(screen.queryByTestId('ranked-analysis-hero-coach')).toBeNull();
     await analysis.unmount();
@@ -233,6 +237,14 @@ describe('Ranked, el análisis y el enlace directo dicen y hacen lo mismo', () =
     expect(screen.getByText('redirect:/practice')).toBeTruthy();
     // El número de siempre ni se pide.
     expect(mockClassic).not.toHaveBeenCalledWith('en');
+  });
+
+  it('desde el análisis, con el día hecho y Plus: a la pestaña Coach, sin empezar otra sesión', async () => {
+    mockHome = on({ day: 2, doneToday: true, plus: true });
+    await render(<AnalysisRoute />);
+    await fireEvent.press(screen.getByTestId('ranked-analysis-practice'));
+    expect(mockDismissTo).toHaveBeenLastCalledWith('/practice');
+    expect(mockPush).not.toHaveBeenCalled();
   });
 
   it('apagado: todo como hoy', async () => {

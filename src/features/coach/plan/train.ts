@@ -103,6 +103,8 @@ export function useTraining(
   useSeen('plus_offer_shown', door?.kind === 'locked' ? { place } : null);
   if (!door) return null;
 
+  // Desde el análisis de una partida no se empieza nada: lleva a la pestaña Coach, y ahí se decide.
+  const toCoach = place === 'analysis' && (door.kind === 'day' || door.kind === 'loose');
   const count = home ? home.counts.to_train : ranked;
   const copy = (): { title: string | null; note: string | null } => {
     switch (door.kind) {
@@ -111,7 +113,10 @@ export function useTraining(
       case 'lesson':
         return { title: t.noLessonsCta, note: t.noLessons };
       case 'day':
-        return { title: t.goToday, note: door.free ? t.free(door.free.nth, door.free.of) : null };
+        return {
+          title: t.goToday,
+          note: door.free && !toCoach ? t.free(door.free.nth, door.free.of) : null,
+        };
       case 'locked':
         return { title: t.lockedCta, note: t.lockedWhy };
       case 'loose':
@@ -132,6 +137,10 @@ export function useTraining(
       if (home) {
         if (door.kind === 'locked') trackCoach('plus_offer_tapped', { place });
         else trackCoach('coach_card_tapped', { place, status: door.kind });
+      }
+      if (toCoach) {
+        router.dismissTo('/practice');
+        return;
       }
       const href = trainHref(door, classic);
       // Las pestañas no se apilan encima de esta pantalla.

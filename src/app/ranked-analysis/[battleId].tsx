@@ -38,7 +38,7 @@ import { useStrings } from '@/i18n';
  * Análisis de una partida de Ranked (pantalla aparte desde el resultado). Qué se ve lo decide la base
  * (get_battle_analysis): Plus, todo; gratis, el primer análisis del día completo y los siguientes con
  * el primer error a la vista y el resto bloqueado. En chino, el pinyin encima (SessionLanguageProvider).
- * Abajo, entrenar los errores: el día de hoy del Coach, o el entrenamiento con todos los pendientes si no
+ * Abajo, entrenar los errores: la pestaña Coach (sin empezar el día), o el entrenamiento con todos los pendientes si no
  * hay plan (useTraining).
  */
 /** Texto oscuro sobre el dorado del Coach (como «Practicar mis errores»). */
