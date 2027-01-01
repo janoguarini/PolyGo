@@ -261,8 +261,8 @@ export interface PublicPlayer {
    */
   country?: string | null;
   /**
-   * Nivel global de XP (public.player_xp), para el rombo sobre su avatar. null: sin XP todavía o es un
-   * bot (no se inventa). Servidores viejos no lo mandan.
+   * Nivel global de XP (public.player_xp), para el rombo sobre su avatar. null: sin XP todavía (se
+   * muestra 1) o es un bot (el cliente lo deriva de su ELO, shared/botLevel.ts). Servidores viejos no lo mandan.
    */
   level?: number | null;
 }

@@ -125,7 +125,7 @@ describe('Word Rush antes de jugar (identidad oscura, un solo modo)', () => {
     expect(allText()).not.toMatch(/arcade/i);
   });
 
-  it('cada jugador lleva su nivel sobre el avatar; sin dato (servidor viejo o bot) no se muestra', async () => {
+  it('cada jugador lleva su nivel sobre el avatar, también los bots; sin dato (servidor viejo) no se muestra', async () => {
     const base = snapshot();
     const state = fromSnapshot(
       snapshot({ players: [base.players[0]!, { ...base.players[1]!, isBot: false, level: 23 }] }),
@@ -135,10 +135,33 @@ describe('Word Rush antes de jugar (identidad oscura, un solo modo)', () => {
     );
     expect(allText()).toContain('Nivel 9');
     expect(allText()).toContain('Nivel 23');
-    await view.rerender(
-      <ArcadeLobby state={fromSnapshot(snapshot())} now={100_000} onReady={jest.fn()} />,
-    );
-    expect(allText()).not.toMatch(/Nivel \d/);
+    const levels = async (me: object, rival: object, over: Partial<BattleSnapshot> = {}) => {
+      const players = [
+        { ...base.players[0]!, ...me },
+        { ...base.players[1]!, ...rival },
+      ] as BattleSnapshot['players'];
+      await view.rerender(
+        <ArcadeLobby
+          state={fromSnapshot(snapshot({ players, ...over }))}
+          now={100_000}
+          onReady={jest.fn()}
+        />,
+      );
+      return [...new Set(allText().match(/Nivel \d+/g) ?? [])];
+    };
+    // Sin XP todavía (null): nivel 1. Servidor viejo (sin el dato): nada.
+    expect(await levels({ level: null }, { isBot: false, level: undefined })).toEqual(['Nivel 1']);
+    expect(await levels({ level: undefined }, { isBot: false, level: undefined })).toEqual([]);
+    // Un bot: el mismo nivel al encontrarlo y en la cuenta regresiva.
+    const found = await levels({ level: undefined }, { isBot: true, level: null });
+    expect(found).toHaveLength(1);
+    expect(
+      await levels(
+        { level: undefined },
+        { isBot: true, level: null },
+        { status: 'ready', startsAt: 103_000, endsAt: 163_000, readyDeadline: null },
+      ),
+    ).toEqual(found);
   });
 
   it('después de confirmar espera al rival (el botón queda deshabilitado)', async () => {

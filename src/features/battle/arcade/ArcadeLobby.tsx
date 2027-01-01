@@ -13,6 +13,7 @@ import Animated, {
 
 import type { PublicPlayer } from '@shared/protocol';
 import { botCountryFor } from '@shared/botIdentities';
+import { botLevelFor } from '@shared/botLevel';
 import { COUNTRIES, flagEmoji } from '@shared/profile';
 import { getRank } from '@shared/ranking';
 
@@ -299,7 +300,7 @@ export function PlayerBanner({
   const placed = Boolean(player?.isBot) || (player?.gamesPlayed ?? 0) > 0;
   const rating = player?.rating;
   const rank = rating !== undefined ? getRank(rating) : null;
-  const level = override?.level ?? player?.level ?? null;
+  const level = override?.level ?? playerLevel(player, seed);
   const a11y = [
     t.playerA11y(name, placed ? String(rating ?? '') : null),
     countryLabel,
@@ -362,6 +363,18 @@ export function PlayerBanner({
       </View>
     </ProfileBackdrop>
   );
+}
+
+/**
+ * Nivel que se ve sobre el avatar: el que manda el servidor; el de un bot sale de su ELO y de la partida
+ * (acorde a su rango, distinto cada vez), y quien todavía no juntó XP está en el 1. Sin dato (servidor
+ * viejo), nada.
+ */
+function playerLevel(player: PublicPlayer | undefined, seed?: string | null): number | null {
+  if (!player) return null;
+  if (player.level) return player.level;
+  if (player.isBot) return seed ? botLevelFor(`${seed}:${player.username}`, player.rating) : null;
+  return player.level === null ? 1 : null;
 }
 
 /** Avatar, marco y fondo con que se dibuja: el del perfil propio (`override`) o el del jugador. */

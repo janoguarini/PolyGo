@@ -277,14 +277,18 @@ export function botCountryFor(seed: string): string {
   return countryFor(seed);
 }
 
-/** Hash estable (FNV-1a) → índice en BOT_COUNTRIES. */
-function countryFor(id: string): string {
+/** Hash estable (FNV-1a): la misma semilla da siempre el mismo número. */
+export function stableHash(seed: string): number {
   let h = 0x811c9dc5;
-  for (let i = 0; i < id.length; i++) {
-    h ^= id.charCodeAt(i);
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
     h = Math.imul(h, 0x01000193) >>> 0;
   }
-  return BOT_COUNTRIES[h % BOT_COUNTRIES.length]!;
+  return h;
+}
+
+function countryFor(id: string): string {
+  return BOT_COUNTRIES[stableHash(id) % BOT_COUNTRIES.length]!;
 }
 
 export const BOT_IDENTITIES: readonly BotIdentity[] = ROWS.map(
