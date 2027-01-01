@@ -193,7 +193,7 @@ Conclusión: **los precios propuestos son coherentes** con la economía actual y
 
 ## Colección 4 y arte de niveles (diciembre 2026)
 
-- 14 ítems con Polys (8 avatares, 3 marcos, 3 fondos): filas en `shared/cosmetics.ts` y `supabase/pending/20270511120000_shop_collection_4.sql` (**preparada, no aplicada**; vuelta atrás en `supabase/rollback/`). La app pregunta qué se vende (`useVisibleCosmetics`): sin la migración, los 14 no aparecen y lo demás sigue igual.
+- 14 ítems con Polys (8 avatares, 3 marcos, 3 fondos): filas en `shared/cosmetics.ts` y `supabase/pending/20270511120000_shop_collection_4.sql` (aplicada en producción el 2027-01-01; vuelta atrás en `supabase/rollback/`). La app pregunta qué se vende (`useVisibleCosmetics`): sin la migración, los 14 no aparecen y lo demás sigue igual.
 - Emblemas de nivel: `assets/profile/levels/emblem-N.webp` (640 px, desde 60 pt) y `gem-N.webp` (192 px, tamaños chicos). Los une `src/features/xp/levelStage.ts`.
 - Marcos de nivel 10–100 en imagen: `assets/profile/frames/level/`. Mismos ids que antes: quien ya los tenía ve el arte nuevo.
 - Medidas: avatares 384 px, marcos 560 px de ancho, fondos 2172 px de ancho. El hueco de cada marco está medido en `assets.ts`.

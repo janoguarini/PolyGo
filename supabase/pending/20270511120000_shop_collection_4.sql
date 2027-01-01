@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Tienda, colección 4: 8 avatares, 3 marcos y 3 fondos que se compran con Polys.
 --
--- ESTADO: PREPARADA, NO APLICADA. Va después de 20270504120000_coach_rewards (en producción). Rollback:
+-- ESTADO: APLICADA en producción el 2027-01-01 (historial 354). Rollback:
 -- supabase/rollback/20270511120000_shop_collection_4.down.sql.
 --
 --   * Sólo filas: no cambia ninguna función, precio ni ítem anterior. Espejo de shared/cosmetics.ts y
