@@ -137,7 +137,7 @@ export function Screen({
  * volver a la pestaña, al abrir la app, por intervalo): mostrarla ahí baja todo el
  * contenido y parece que la pantalla se recarga sola.
  */
-function usePullOnlyRefresh(onRefresh: (() => void) | undefined, refreshing: boolean) {
+export function usePullOnlyRefresh(onRefresh: (() => void) | undefined, refreshing: boolean) {
   const [pulled, setPulled] = useState(false);
   const sawRefreshing = useRef(false);
 

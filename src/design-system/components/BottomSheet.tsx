@@ -2,6 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { X } from 'lucide-react-native';
 import { useEffect, useRef, type ReactNode } from 'react';
 import {
+  KeyboardAvoidingView,
   Modal,
   Platform,
   Pressable,
@@ -25,6 +26,7 @@ export function BottomSheet({
   onClose,
   onClosed,
   closeLabel,
+  avoidKeyboard = false,
   children,
 }: {
   visible: boolean;
@@ -35,6 +37,8 @@ export function BottomSheet({
    */
   onClosed?: () => void;
   closeLabel: string;
+  /** Con un campo para escribir: la hoja sube con el teclado. */
+  avoidKeyboard?: boolean;
   children: ReactNode;
 }) {
   const styles = useStyles();
@@ -58,7 +62,12 @@ export function BottomSheet({
       onRequestClose={onClose}
       onDismiss={onClosed}
     >
-      <View style={styles.backdrop} accessibilityViewIsModal>
+      <KeyboardAvoidingView
+        enabled={avoidKeyboard}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={styles.backdrop}
+        accessibilityViewIsModal
+      >
         <Pressable
           style={StyleSheet.absoluteFill}
           onPress={onClose}
@@ -93,7 +102,7 @@ export function BottomSheet({
             <X color={colors.textMuted} size={22} />
           </Pressable>
         </Animated.View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

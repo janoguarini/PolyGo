@@ -1,37 +1,23 @@
 import type { UseMutationResult } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
-import { LinearGradient } from 'expo-linear-gradient';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   AccessibilityInfo,
   Modal,
   Platform,
-  Pressable,
-  ScrollView,
   StyleSheet,
   View,
   useWindowDimensions,
 } from 'react-native';
-import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-  withDelay,
-  withTiming,
-} from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { Button, PolyCoin, Text, softPop, spacing, themedStyles } from '@/design-system';
-import { AppImage } from '@/design-system/components/AppImage';
-import { Rays } from '@/design-system/components/Rays';
 import { AffordableNotice } from '@/features/cosmetics/AffordableNotice';
 import { useTopAffordable } from '@/features/cosmetics/affordable';
 import { useLocale, useStrings } from '@/i18n';
 import { playSound } from '@/lib/sounds';
 
-import { STAR_CHEST_ART } from './art';
-import { ShakingChest } from './ShakingChest';
+import { ChestArt, ChestScene } from './ChestScene';
 import { starChestStrings } from './strings';
 
 /** Lo que contesta el servidor al abrir un cofre. */
@@ -63,7 +49,6 @@ export function ChestOpener<R extends OpenedChest>({
   const styles = useStyles();
   const t = useStrings(starChestStrings);
   const nf = new Intl.NumberFormat(useLocale());
-  const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const calm = useReducedMotion();
   const [index, setIndex] = useState(0);
@@ -103,48 +88,18 @@ export function ChestOpener<R extends OpenedChest>({
 
   return (
     <Modal visible animationType={calm ? 'none' : 'fade'} onRequestClose={onClose}>
-      <LinearGradient
-        colors={['#07060F', '#1A1145', '#4A25AE', '#1A1145', '#07060F']}
-        locations={[0, 0.2, 0.42, 0.72, 1]}
-        style={StyleSheet.absoluteFill}
-      />
-      <ScrollView
-        bounces={false}
-        contentContainerStyle={[
-          styles.content,
-          { paddingTop: insets.top + spacing.xl, paddingBottom: insets.bottom + spacing.xl },
-        ]}
-      >
+      <ChestScene>
         <Text variant="display" align="center" accessibilityRole="header" style={styles.white}>
           {chest.title}
         </Text>
-        <View style={{ width: size, height: size }}>
-          <View style={styles.rays} pointerEvents="none">
-            <Rays color="#FFC94A3D" radius={190} />
-          </View>
-          {got ? (
-            <>
-              <Animated.View key={index} entering={calm ? undefined : softPop(0, 0.7)}>
-                <AppImage
-                  source={STAR_CHEST_ART.open}
-                  style={{ width: size, height: size }}
-                  resizeMode="contain"
-                  accessible={false}
-                />
-              </Animated.View>
-              {calm ? null : <FlyingCoins key={`coins-${index}`} size={size} />}
-            </>
-          ) : (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t.tap}
-              disabled={open.isPending}
-              onPress={tap}
-            >
-              <ShakingChest size={size} />
-            </Pressable>
-          )}
-        </View>
+        <ChestArt
+          size={size}
+          open={got !== null}
+          name={index}
+          label={t.tap}
+          disabled={open.isPending}
+          onPress={tap}
+        />
         {got ? (
           <>
             {/* Alto fijo: lo de abajo no se mueve mientras aparece. */}
@@ -201,72 +156,16 @@ export function ChestOpener<R extends OpenedChest>({
             </View>
           </>
         )}
-      </ScrollView>
+      </ChestScene>
     </Modal>
-  );
-}
-
-const COINS = 9;
-const COIN = 30;
-
-/** Monedas que salen del cofre en abanico y se apagan. */
-function FlyingCoins({ size }: { size: number }) {
-  return (
-    <View style={StyleSheet.absoluteFill} pointerEvents="none">
-      {Array.from({ length: COINS }, (_, i) => (
-        <FlyingCoin key={i} at={i} size={size} />
-      ))}
-    </View>
-  );
-}
-
-function FlyingCoin({ at, size }: { at: number; size: number }) {
-  const angle = (-Math.PI * (at + 0.5)) / COINS;
-  const reach = size * 0.6;
-  const k = useSharedValue(0);
-  useEffect(() => {
-    k.value = withDelay(
-      at * 35,
-      withTiming(1, { duration: 900, easing: Easing.out(Easing.cubic) }),
-    );
-  }, [at, k]);
-  const style = useAnimatedStyle(() => ({
-    opacity: k.value < 0.25 ? k.value * 4 : (1 - k.value) / 0.75,
-    transform: [
-      { translateX: Math.cos(angle) * reach * k.value },
-      { translateY: Math.sin(angle) * reach * k.value },
-      { scale: 0.4 + 0.6 * k.value },
-    ],
-  }));
-  return (
-    <Animated.View
-      style={[
-        { position: 'absolute', left: (size - COIN) / 2, top: size * 0.44 - COIN / 2 },
-        style,
-      ]}
-    >
-      <PolyCoin size={COIN} />
-    </Animated.View>
   );
 }
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
-    content: {
-      flexGrow: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 14,
-      paddingHorizontal: spacing.xl,
-    },
     // La escena es oscura en los dos temas.
     white: { color: '#FFFFFF' },
     soft: { color: '#DDD6FE' },
-    rays: {
-      ...StyleSheet.absoluteFill,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
     plusBox: { height: 52 },
     plus: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     plusText: {

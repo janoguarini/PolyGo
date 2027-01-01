@@ -77,6 +77,15 @@ export type AnalyticsEvent =
   | 'polys_purchase_started'
   | 'polys_purchase_result'
   | 'polys_goal_used'
+  // Invitar amigos (src/features/referrals): desde dónde se abrió, cuántos cuentan y cuántos faltan; si iOS
+  // confirmó que se mandó; qué premio miró o abrió; qué le faltaba al que se le recordó; y la tira de después
+  // de ganar (action = shown | tapped | closed). Sin nombres ni códigos.
+  | 'invite_viewed'
+  | 'invite_shared'
+  | 'invite_prize_viewed'
+  | 'invite_reward_opened'
+  | 'invite_nudge'
+  | 'invite_after_win'
   | 'plus_viewed'
   // Qué mostró, qué plan tocó y si cerró sin comprar (nunca con la prueba simulada).
   | 'plus_ready'

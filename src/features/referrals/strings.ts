@@ -3,7 +3,7 @@ import type { ReferralBadgeId, ReferralMissingStep } from '@shared/referrals';
 import { defineStrings } from '@/i18n';
 
 /**
- * Invitaciones. shared/referrals.ts guarda insignias, pasos y mensaje en español y lo replica la base
+ * Invitaciones. shared/referrals.ts guarda las insignias en español y lo replica la base
  * (supabase/tests/referrals.test.mjs): acá van, por id, los textos para la interfaz.
  */
 export const referralStrings = defineStrings({
@@ -19,8 +19,6 @@ export const referralStrings = defineStrings({
       first_activity: 'Falta su primera lección',
     } satisfies Record<ReferralMissingStep, string>,
     validating: 'Validando…',
-    shareMessage:
-      '¡Estoy aprendiendo idiomas en PolyGo! Súmate con mi invitación y desbloqueemos recompensas juntos. 🚀',
     // Errores del servidor (referralErrorMessage)
     errorSelf: 'No puedes usar tu propio código.',
     errorAlreadyAttributed: 'Tu cuenta ya tiene una invitación registrada.',
@@ -42,8 +40,6 @@ export const referralStrings = defineStrings({
       first_activity: 'Needs to do their first lesson',
     },
     validating: 'Validating…',
-    shareMessage:
-      'I’m learning languages on PolyGo! Join with my invite and let’s unlock rewards together. 🚀',
     errorSelf: 'You can’t use your own code.',
     errorAlreadyAttributed: 'Your account already has an invite registered.',
     errorWindowClosed: 'Invite codes can only be used during the first few days of a new account.',
@@ -63,8 +59,6 @@ export const referralStrings = defineStrings({
       first_activity: 'Falta fazer a primeira lição',
     },
     validating: 'Validando…',
-    shareMessage:
-      'Estou aprendendo idiomas no PolyGo! Entre com o meu convite e vamos desbloquear recompensas juntos. 🚀',
     errorSelf: 'Você não pode usar o seu próprio código.',
     errorAlreadyAttributed: 'Sua conta já tem um convite registrado.',
     errorWindowClosed:
@@ -85,8 +79,6 @@ export const referralStrings = defineStrings({
       first_activity: 'Deve ancora fare la prima lezione',
     },
     validating: 'Verifica in corso…',
-    shareMessage:
-      'Sto imparando le lingue su PolyGo! Unisciti con il mio invito e sblocchiamo ricompense insieme. 🚀',
     errorSelf: 'Non puoi usare il tuo codice.',
     errorAlreadyAttributed: 'Il tuo account ha già un invito registrato.',
     errorWindowClosed:
@@ -107,8 +99,6 @@ export const referralStrings = defineStrings({
       first_activity: 'Doit encore faire sa première leçon',
     },
     validating: 'Validation…',
-    shareMessage:
-      'J’apprends des langues sur PolyGo ! Rejoins-moi avec mon invitation et débloquons des récompenses ensemble. 🚀',
     errorSelf: 'Tu ne peux pas utiliser ton propre code.',
     errorAlreadyAttributed: 'Ton compte a déjà une invitation enregistrée.',
     errorWindowClosed:

@@ -64,7 +64,7 @@ export function GoldButton({
   label: string;
   /** Si la línea va a aparecer después, '' le guarda el lugar. */
   detail?: string;
-  sizes: StoreSizes;
+  sizes: Pick<StoreSizes, 'button' | 'cta' | 'ctaLine'>;
   loading?: boolean;
   disabled?: boolean;
   moving: boolean;

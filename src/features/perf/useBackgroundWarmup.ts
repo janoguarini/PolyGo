@@ -66,7 +66,6 @@ function metroImages(): ImageSourcePropType[] {
     ...Object.values(RANK_FRAME_ART).map((f) => f.source),
     ...Object.values(BACKGROUND_IMAGES),
     ...Object.values(BADGE_IMAGES),
-    require('../../../assets/profile/referrals/invite-hero.webp'),
   ].filter((s): s is ImageSourcePropType => s != null);
 }
 

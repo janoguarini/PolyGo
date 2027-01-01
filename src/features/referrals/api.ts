@@ -35,12 +35,24 @@ export interface ReferralMilestoneState {
   granted_at: string | null;
 }
 
+/** El premio del primer amigo: sólo Polys (20270515120000_referral_first). */
+export interface FirstFriendPrize {
+  at: number;
+  polys: number;
+  granted_at: string | null;
+}
+
 export interface ReferralStatus {
   code: string;
   qualified: number;
   pending: number;
-  /** Hitos entregados en esta consulta (para la animación de desbloqueo). */
+  /**
+   * Hitos entregados en esta consulta. Lo normal es que los entregue la app de quien llegó, así que sirve
+   * sólo para medir: el festejo mira `granted_at` (waitingPrizes).
+   */
   just_granted: { milestone: number }[];
+  /** null o ausente: apagado, o un servidor anterior. */
+  first?: FirstFriendPrize | null;
   milestones: ReferralMilestoneState[];
   invites: ReferralInvite[];
 }
@@ -72,13 +84,14 @@ export async function fetchReferralStatus(): Promise<ReferralStatus | null> {
   }
 }
 
-export function useReferralStatus() {
+export function useReferralStatus(options?: { enabled: boolean; staleTime: number }) {
   const { session } = useAuth();
   const userId = session?.user.id;
   return useQuery({
     queryKey: referralKeys.status(userId ?? 'anonymous'),
     queryFn: fetchReferralStatus,
-    enabled: Boolean(userId),
+    ...options,
+    enabled: Boolean(userId) && (options?.enabled ?? true),
   });
 }
 

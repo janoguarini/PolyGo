@@ -48,8 +48,6 @@ export const REFERRALS = {
   milestones: readonly ReferralMilestone[];
 };
 
-export const REFERRAL_GOAL = REFERRALS.milestones[REFERRALS.milestones.length - 1]!.at;
-
 export const BADGES: Record<BadgeId, { name: string; description: string }> = {
   recruiter: { name: 'Reclutador', description: '3 amigos aprendiendo contigo' },
   ambassador: { name: 'Embajador PolyGo', description: '5 amigos aprendiendo contigo' },
@@ -70,19 +68,6 @@ export const BADGES: Record<BadgeId, { name: string; description: string }> = {
 
 /** Paso que le falta a una invitación pendiente (lo calcula el servidor). */
 export type ReferralMissingStep = 'verify_email' | 'onboarding' | 'first_activity';
-
-export function missingStepLabel(step: ReferralMissingStep | null | undefined): string {
-  switch (step) {
-    case 'verify_email':
-      return 'Falta verificar su email';
-    case 'onboarding':
-      return 'Falta terminar el registro';
-    case 'first_activity':
-      return 'Falta su primera lección';
-    default:
-      return 'Validando…';
-  }
-}
 
 /**
  * Enlace de invitación (https://polygoidiomas.com/invitar/?ref=PG-XXXXXX). Lo arma el generador
@@ -117,11 +102,3 @@ export function parseInviteCode(input: string | null | undefined): string | null
   const match = /(?:^|[/\s])(?:PG-)?([A-Z0-9]{6})\s*$/i.exec(input.trim());
   return match ? `PG-${match[1]!.toUpperCase()}` : null;
 }
-
-/** Próximo hito sin alcanzar (o null si ya llegó al máximo). */
-export function nextMilestone(qualified: number): ReferralMilestone | null {
-  return REFERRALS.milestones.find((m) => qualified < m.at) ?? null;
-}
-
-export const INVITE_SHARE_MESSAGE =
-  '¡Estoy aprendiendo idiomas en PolyGo! Súmate con mi invitación y desbloqueemos recompensas juntos. 🚀';

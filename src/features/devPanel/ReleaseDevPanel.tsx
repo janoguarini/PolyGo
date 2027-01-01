@@ -17,6 +17,7 @@ import type { StoryAchievement } from '@/features/share/story/content';
 import { StoryShareView } from '@/features/share/story/StoryShareView';
 import { useInterfaceLanguage } from '@/i18n';
 
+import { INVITE_CASES, InvitePreview, type InviteCase } from './InvitePreview';
 import { POLYS_CASES, PolysStorePreview, type PolysCase } from './PolysStorePreview';
 import { testNotices, type TestNotice } from './notices';
 
@@ -45,6 +46,7 @@ export function ReleaseDevPanel() {
   const [ask, setAsk] = useState<Ask | null>(null);
   const [story, setStory] = useState<StoryAchievement | null>(null);
   const [polys, setPolys] = useState<PolysCase | null>(null);
+  const [invite, setInvite] = useState<InviteCase | null>(null);
   const [note, setNote] = useState<string | null>(null);
   if (!forceAllowed()) return null;
 
@@ -112,6 +114,24 @@ export function ReleaseDevPanel() {
         <Button key={id} label={label} variant="secondary" onPress={() => setPolys(id)} />
       ))}
 
+      <Text variant="heading">Invitar amigos</Text>
+      <Text variant="caption">
+        Con amigos de ejemplo: no llama al servidor, no entrega nada y no mide. El mensaje lleva un
+        código que no existe.
+      </Text>
+      {INVITE_CASES.map(([id, label]) => (
+        <Button key={id} label={label} variant="secondary" onPress={() => setInvite(id)} />
+      ))}
+
+      <Modal
+        visible={invite !== null}
+        animationType="slide"
+        statusBarTranslucent
+        navigationBarTranslucent
+        onRequestClose={() => setInvite(null)}
+      >
+        {invite ? <InvitePreview name={invite} onClose={() => setInvite(null)} /> : null}
+      </Modal>
       <Modal
         visible={polys !== null}
         animationType="slide"
