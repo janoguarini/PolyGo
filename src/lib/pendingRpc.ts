@@ -36,6 +36,11 @@ export type PendingRpc =
   | 'open_daily_loop_chest'
   /** Sugerencias por amigos en común (20270509120000_friend_suggestions). */
   | 'get_friend_suggestions'
+  /** Felicitar a un amigo (20270516120000_friend_cheers). */
+  | 'get_friend_feed'
+  | 'send_friend_cheer'
+  | 'get_received_cheers'
+  | 'thank_friend_cheers'
   // Colección 3 (20270121120000_catalog_rewards).
   | 'sync_cosmetic_rewards'
   | 'claim_event_item'

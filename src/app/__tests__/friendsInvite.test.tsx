@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import FriendsScreen from '../(tabs)/friends';
 
@@ -27,6 +27,8 @@ jest.mock('@/features/friends/components/PushPromptCard', () => ({ PushPromptCar
 jest.mock('@/features/friends/components/FriendActivityFeed', () => ({
   FriendActivityFeed: () => null,
 }));
+const mockRefreshFeed = jest.fn();
+jest.mock('@/features/friends/feed/api', () => ({ useRefreshFeed: () => mockRefreshFeed }));
 jest.mock('@/lib/useTabPressScroll', () => ({ useTabPressScroll: () => {} }));
 jest.mock('@/features/referrals/openedPrizes', () => ({
   useWaitingPrizes: (options: unknown) => mockWaiting(options),
@@ -47,4 +49,16 @@ it('sin premio, o con la pestaña sin mirar, todo como siempre', async () => {
   expect(screen.queryByTestId('prize-dot')).toBeNull();
   expect(screen.queryByText('Tienes un premio para abrir')).toBeNull();
   expect(mockWaiting).toHaveBeenCalledWith(expect.objectContaining({ enabled: false }));
+});
+
+it('sin amigos: una fila chica que lleva a Invitar amigos, en lugar de la caja grande', async () => {
+  mockWaiting.mockReturnValue(null);
+  await render(<FriendsScreen />);
+  expect(screen.getByText('Sin amigos todavía')).toBeTruthy();
+  expect(screen.getByText('Invita al primero')).toBeTruthy();
+  await fireEvent.press(screen.getByRole('button', { name: 'Invitar' }));
+  expect(mockPush).toHaveBeenCalledWith({
+    pathname: '/invite-friends',
+    params: { from: 'friends_empty' },
+  });
 });

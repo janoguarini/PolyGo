@@ -5,7 +5,6 @@ import { AppState, Pressable, StyleSheet, View, type ScrollViewInstance } from '
 
 import {
   Card,
-  EmptyState,
   ErrorState,
   LoadingState,
   MIN_TOUCH,
@@ -24,6 +23,9 @@ import {
 } from '@/features/friends/components/ChallengeFriendsCard';
 import { FriendActivityFeed } from '@/features/friends/components/FriendActivityFeed';
 import { StatusAvatar, openPlayer } from '@/features/friends/components/PlayerRow';
+import { useRefreshFeed } from '@/features/friends/feed/api';
+import { EmptyFriends } from '@/features/friends/feed/EmptyFriends';
+import { useTabVisit } from '@/features/friends/feed/useVisit';
 import { PushPromptCard } from '@/features/friends/components/PushPromptCard';
 import { DailyMissionsCard } from '@/features/friends/components/DailyMissionsCard';
 import { presenceLabel, sortFriends } from '@/features/friends/format';
@@ -46,8 +48,11 @@ export default function FriendsScreen() {
   const s = useStrings(friendsScreenStrings);
   const rewardWaiting = useStrings(inviteFriendsStrings).rewardWaiting;
   const friends = useFriends();
+  const focused = useIsFocused();
   const prizeWaiting =
-    (useWaitingPrizes({ enabled: useIsFocused(), staleTime: PRIZE_STALE_MS })?.length ?? 0) > 0;
+    (useWaitingPrizes({ enabled: focused, staleTime: PRIZE_STALE_MS })?.length ?? 0) > 0;
+  const { visit, seen, onScroll, onSection } = useTabVisit();
+  const refreshFeed = useRefreshFeed();
   const scrollRef = useRef<ScrollViewInstance>(null);
   useTabPressScroll(scrollRef);
   const [now, setNow] = useState(() => Date.now());
@@ -81,8 +86,10 @@ export default function FriendsScreen() {
       onRefresh={() => {
         setNow(Date.now());
         void friends.refetch();
+        refreshFeed();
       }}
       refreshing={friends.isRefetching}
+      onScroll={onScroll}
     >
       <View style={styles.header}>
         <View style={styles.flex}>
@@ -155,13 +162,7 @@ export default function FriendsScreen() {
         ) : null}
       </View>
       {accepted.length === 0 ? (
-        <EmptyState
-          icon={<Users color={colors.textMuted} size={36} />}
-          title={s.emptyTitle}
-          message={s.emptyMessage}
-          actionLabel={s.addFriends}
-          onAction={() => router.push(inviteHref('friends_empty'))}
-        />
+        <EmptyFriends onInvite={() => router.push(inviteHref('friends_empty'))} />
       ) : (
         <View style={styles.list}>
           {(showAll ? accepted : accepted.slice(0, FRIENDS_PREVIEW)).map((f) => (
@@ -189,10 +190,13 @@ export default function FriendsScreen() {
       )}
 
       {accepted.length > 0 ? (
-        <>
-          <Text variant="overline">{s.recentActivity}</Text>
-          <FriendActivityFeed now={now} />
-        </>
+        <FriendActivityFeed
+          now={now}
+          focused={focused}
+          visit={visit}
+          seen={seen}
+          onLayout={onSection}
+        />
       ) : null}
     </Screen>
   );

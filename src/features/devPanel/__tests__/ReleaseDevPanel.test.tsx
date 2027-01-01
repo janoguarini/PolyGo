@@ -16,6 +16,7 @@ jest.mock('expo-router', () => ({
   useFocusEffect: () => {},
 }));
 jest.mock('react-native-safe-area-context', () => ({
+  SafeAreaView: jest.requireActual('react-native').View,
   useSafeAreaInsets: () => ({ top: 20, bottom: 0, left: 0, right: 0 }),
 }));
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
@@ -85,6 +86,22 @@ describe('panel de pruebas de avisos, energía e historias', () => {
     await fireEvent.press(
       await screen.findByRole('button', { name: '¡Genial!' }, { timeout: 3000 }),
     );
+    expect(mockTrack).not.toHaveBeenCalled();
+  });
+
+  it('actividad de amigos de prueba: se felicita de mentira, no llama al servidor ni mide', async () => {
+    await render(<ReleaseDevPanel />);
+    await fireEvent.press(screen.getByText('Cinco amigos'));
+    expect(screen.getAllByText('Felicitar')).toHaveLength(3);
+    await fireEvent.press(screen.getByRole('button', { name: /^Felicitar a Mati/ }));
+    expect(screen.getByLabelText('Felicitación enviada a Mati')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Cerrar' }));
+    await fireEvent.press(screen.getByText('Sin Felicitar (base sin el cambio)'));
+    expect(screen.getByText('Sofi')).toBeTruthy();
+    expect(screen.queryByText('Felicitar')).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Cerrar' }));
+    await fireEvent.press(screen.getByText('Ya felicitados y uno que agradeció'));
+    expect(screen.getByLabelText('Mati te dio las gracias')).toBeTruthy();
     expect(mockTrack).not.toHaveBeenCalled();
   });
 

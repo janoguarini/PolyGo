@@ -86,6 +86,13 @@ export type AnalyticsEvent =
   | 'invite_reward_opened'
   | 'invite_nudge'
   | 'invite_after_win'
+  // Actividad de amigos (src/features/friends/feed): si llegó a verse (filas y cuántas con botón), qué tipo de
+  // logro tocó o felicitó, y de cuántas personas recibió o agradeció felicitaciones. Sin nombres.
+  | 'friend_feed_viewed'
+  | 'friend_feed_opened'
+  | 'friend_cheer_sent'
+  | 'friend_cheers_received'
+  | 'friend_cheers_thanked'
   | 'plus_viewed'
   // Qué mostró, qué plan tocó y si cerró sin comprar (nunca con la prueba simulada).
   | 'plus_ready'

@@ -18,6 +18,7 @@ import { StoryShareView } from '@/features/share/story/StoryShareView';
 import { AfterWinStrip } from '@/features/referrals/AfterWinStrip';
 import { useInterfaceLanguage } from '@/i18n';
 
+import { FRIENDS_CASES, FriendsPreview, type FriendsCase } from './FriendsPreview';
 import { INVITE_CASES, InvitePreview, type InviteCase } from './InvitePreview';
 import { POLYS_CASES, PolysStorePreview, type PolysCase } from './PolysStorePreview';
 import { testNotices, type TestNotice } from './notices';
@@ -48,6 +49,7 @@ export function ReleaseDevPanel() {
   const [story, setStory] = useState<StoryAchievement | null>(null);
   const [polys, setPolys] = useState<PolysCase | null>(null);
   const [invite, setInvite] = useState<InviteCase | null>(null);
+  const [friends, setFriends] = useState<FriendsCase | null>(null);
   const [strip, setStrip] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   if (!forceAllowed()) return null;
@@ -139,6 +141,23 @@ export function ReleaseDevPanel() {
         />
       ) : null}
 
+      <Text variant="heading">Actividad de amigos</Text>
+      <Text variant="caption">
+        Con gente de ejemplo: no llama al servidor, no manda nada y no mide.
+      </Text>
+      {FRIENDS_CASES.map(([id, label]) => (
+        <Button key={id} label={label} variant="secondary" onPress={() => setFriends(id)} />
+      ))}
+
+      <Modal
+        visible={friends !== null}
+        animationType="slide"
+        statusBarTranslucent
+        navigationBarTranslucent
+        onRequestClose={() => setFriends(null)}
+      >
+        {friends ? <FriendsPreview name={friends} onClose={() => setFriends(null)} /> : null}
+      </Modal>
       <Modal
         visible={invite !== null}
         animationType="slide"

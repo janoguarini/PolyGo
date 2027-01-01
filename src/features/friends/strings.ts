@@ -15,17 +15,6 @@ export const friendsFormatStrings = defineStrings({
     seenMinutes: (n: number) => `Hace ${n} min`,
     seenHours: (n: number) => `Hace ${n} h`,
     seenDays: (n: number) => (n === 1 ? 'Hace 1 día' : `Hace ${n} días`),
-    rankUp: (rank: string) => `subió a ${rank}`,
-    winsWeek: (n: number) => `ganó ${n} partidas esta semana`,
-    reviewsWeek: (n: number) => `repasó ${n} palabras esta semana`,
-    lessonsWeek: (n: number) => `completó ${n} lecciones esta semana`,
-    achievement: (label: string) => `desbloqueó «${label}»`,
-    streak: (n: number) => `llegó a ${n} días de racha`,
-    newFriend: 'ahora es tu amigo',
-    justNow: 'hace un momento',
-    agoMinutes: (n: number) => `hace ${n} min`,
-    agoHours: (n: number) => `hace ${n} h`,
-    agoDays: (n: number) => (n === 1 ? 'ayer' : `hace ${n} días`),
     endsInDays: (n: number) => `Terminan en ${n} días`,
     endsInHours: (n: number) => `Terminan en ${n} h`,
     endsSoon: 'Terminan en menos de una hora',
@@ -38,19 +27,6 @@ export const friendsFormatStrings = defineStrings({
     seenMinutes: (n: number) => `${n} min ago`,
     seenHours: (n: number) => `${n} h ago`,
     seenDays: (n: number) => (n === 1 ? '1 day ago' : `${n} days ago`),
-    rankUp: (rank: string) => `reached ${rank}`,
-    winsWeek: (n: number) => (n === 1 ? 'won 1 match this week' : `won ${n} matches this week`),
-    reviewsWeek: (n: number) =>
-      n === 1 ? 'reviewed 1 word this week' : `reviewed ${n} words this week`,
-    lessonsWeek: (n: number) =>
-      n === 1 ? 'completed 1 lesson this week' : `completed ${n} lessons this week`,
-    achievement: (label: string) => `unlocked “${label}”`,
-    streak: (n: number) => `hit a ${n}-day streak`,
-    newFriend: 'is now your friend',
-    justNow: 'just now',
-    agoMinutes: (n: number) => `${n} min ago`,
-    agoHours: (n: number) => `${n} h ago`,
-    agoDays: (n: number) => (n === 1 ? 'yesterday' : `${n} days ago`),
     endsInDays: (n: number) => `Ends in ${n} days`,
     endsInHours: (n: number) => `Ends in ${n} h`,
     endsSoon: 'Ends in less than an hour',
@@ -63,20 +39,6 @@ export const friendsFormatStrings = defineStrings({
     seenMinutes: (n: number) => `Há ${n} min`,
     seenHours: (n: number) => `Há ${n} h`,
     seenDays: (n: number) => (n === 1 ? 'Há 1 dia' : `Há ${n} dias`),
-    rankUp: (rank: string) => `subiu para ${rank}`,
-    winsWeek: (n: number) =>
-      n === 1 ? 'venceu 1 partida esta semana' : `venceu ${n} partidas esta semana`,
-    reviewsWeek: (n: number) =>
-      n === 1 ? 'revisou 1 palavra esta semana' : `revisou ${n} palavras esta semana`,
-    lessonsWeek: (n: number) =>
-      n === 1 ? 'concluiu 1 lição esta semana' : `concluiu ${n} lições esta semana`,
-    achievement: (label: string) => `desbloqueou “${label}”`,
-    streak: (n: number) => `chegou a ${n} dias de sequência`,
-    newFriend: 'agora é seu amigo',
-    justNow: 'agora mesmo',
-    agoMinutes: (n: number) => `há ${n} min`,
-    agoHours: (n: number) => `há ${n} h`,
-    agoDays: (n: number) => (n === 1 ? 'ontem' : `há ${n} dias`),
     endsInDays: (n: number) => `Terminam em ${n} dias`,
     endsInHours: (n: number) => `Terminam em ${n} h`,
     endsSoon: 'Terminam em menos de uma hora',
@@ -89,24 +51,6 @@ export const friendsFormatStrings = defineStrings({
     seenMinutes: (n: number) => `${n} min fa`,
     seenHours: (n: number) => `${n} h fa`,
     seenDays: (n: number) => (n === 1 ? '1 giorno fa' : `${n} giorni fa`),
-    rankUp: (rank: string) => `ha raggiunto ${rank}`,
-    winsWeek: (n: number) =>
-      n === 1 ? 'ha vinto 1 partita questa settimana' : `ha vinto ${n} partite questa settimana`,
-    reviewsWeek: (n: number) =>
-      n === 1
-        ? 'ha ripassato 1 parola questa settimana'
-        : `ha ripassato ${n} parole questa settimana`,
-    lessonsWeek: (n: number) =>
-      n === 1
-        ? 'ha completato 1 lezione questa settimana'
-        : `ha completato ${n} lezioni questa settimana`,
-    achievement: (label: string) => `ha sbloccato «${label}»`,
-    streak: (n: number) => `ha raggiunto una serie di ${n} giorni`,
-    newFriend: 'ora è tuo amico',
-    justNow: 'proprio ora',
-    agoMinutes: (n: number) => `${n} min fa`,
-    agoHours: (n: number) => `${n} h fa`,
-    agoDays: (n: number) => (n === 1 ? 'ieri' : `${n} giorni fa`),
     endsInDays: (n: number) => `Terminano tra ${n} giorni`,
     endsInHours: (n: number) => `Terminano tra ${n} h`,
     endsSoon: 'Terminano tra meno di un’ora',
@@ -119,20 +63,6 @@ export const friendsFormatStrings = defineStrings({
     seenMinutes: (n: number) => `Il y a ${n} min`,
     seenHours: (n: number) => `Il y a ${n} h`,
     seenDays: (n: number) => (n === 1 ? 'Il y a 1 jour' : `Il y a ${n} jours`),
-    rankUp: (rank: string) => `est passé ${rank}`,
-    winsWeek: (n: number) =>
-      n === 1 ? 'a gagné 1 match cette semaine' : `a gagné ${n} matchs cette semaine`,
-    reviewsWeek: (n: number) =>
-      n === 1 ? 'a révisé 1 mot cette semaine' : `a révisé ${n} mots cette semaine`,
-    lessonsWeek: (n: number) =>
-      n === 1 ? 'a terminé 1 leçon cette semaine' : `a terminé ${n} leçons cette semaine`,
-    achievement: (label: string) => `a débloqué « ${label} »`,
-    streak: (n: number) => `a atteint une série de ${n} jours`,
-    newFriend: 'est maintenant ton ami',
-    justNow: 'à l’instant',
-    agoMinutes: (n: number) => `il y a ${n} min`,
-    agoHours: (n: number) => `il y a ${n} h`,
-    agoDays: (n: number) => (n === 1 ? 'hier' : `il y a ${n} jours`),
     endsInDays: (n: number) => `Se terminent dans ${n} jours`,
     endsInHours: (n: number) => `Se terminent dans ${n} h`,
     endsSoon: 'Se terminent dans moins d’une heure',
@@ -190,14 +120,8 @@ export const friendsStrings = defineStrings({
     friendsDone: (first: string, others: number, done: number) =>
       `${first}${others > 0 ? ` y ${others} más` : ''} ${done === 1 ? 'ya la completó' : 'ya la completaron'}`,
     // FriendActivityFeed
-    loadingActivity: 'Cargando actividad',
-    activityError: 'No pudimos cargar la actividad.',
-    activityEmpty:
-      'Todavía no hay novedades. Cuando tus amigos suban de rango, ganen partidas o desbloqueen logros, lo verás aquí.',
     activityA11y: (username: string, text: string, ago: string) =>
       `${username} ${text}, ${ago}. Ver perfil`,
-    showLess: 'Ver menos',
-    showAllActivity: (n: number) => `Ver toda la actividad (${n})`,
     // MyCodeCard
     shareCodeMessage: (username: string | null | undefined, code: string) =>
       `¡Agrégame en PolyGo! Búscame como @${username} o con mi código ${code}.`,
@@ -290,14 +214,8 @@ export const friendsStrings = defineStrings({
     // En inglés el verbo no cambia con la cantidad.
     friendsDone: (first: string, others: number, _done: number) =>
       `${first}${others > 0 ? ` and ${others} more` : ''} already did it`,
-    loadingActivity: 'Loading activity',
-    activityError: 'We couldn’t load the activity.',
-    activityEmpty:
-      'Nothing new yet. When your friends rank up, win matches or unlock achievements, you’ll see it here.',
     activityA11y: (username: string, text: string, ago: string) =>
       `${username} ${text}, ${ago}. View profile`,
-    showLess: 'Show less',
-    showAllActivity: (n: number) => `Show all activity (${n})`,
     shareCodeMessage: (username: string | null | undefined, code: string) =>
       `Add me on PolyGo! Search for @${username} or use my code ${code}.`,
     yourFriendCode: 'YOUR FRIEND CODE',
@@ -383,14 +301,8 @@ export const friendsStrings = defineStrings({
     doneA11y: 'Desafio concluído',
     friendsDone: (first: string, others: number, done: number) =>
       `${first}${others > 0 ? ` e mais ${others}` : ''} ${done === 1 ? 'já concluiu' : 'já concluíram'}`,
-    loadingActivity: 'Carregando atividade',
-    activityError: 'Não conseguimos carregar a atividade.',
-    activityEmpty:
-      'Ainda não há novidades. Quando seus amigos subirem de rank, vencerem partidas ou desbloquearem conquistas, você vai ver aqui.',
     activityA11y: (username: string, text: string, ago: string) =>
       `${username} ${text}, ${ago}. Ver perfil`,
-    showLess: 'Ver menos',
-    showAllActivity: (n: number) => `Ver toda a atividade (${n})`,
     shareCodeMessage: (username: string | null | undefined, code: string) =>
       `Me adiciona no PolyGo! Me procura como @${username} ou usa meu código ${code}.`,
     yourFriendCode: 'SEU CÓDIGO DE AMIGO',
@@ -477,14 +389,8 @@ export const friendsStrings = defineStrings({
     doneA11y: 'Sfida completata',
     friendsDone: (first: string, others: number, done: number) =>
       `${first}${others > 0 ? ` e altri ${others}` : ''} ${done === 1 ? 'l’ha già completata' : 'l’hanno già completata'}`,
-    loadingActivity: 'Caricamento attività',
-    activityError: 'Non siamo riusciti a caricare l’attività.',
-    activityEmpty:
-      'Ancora nessuna novità. Quando i tuoi amici saliranno di rango, vinceranno partite o sbloccheranno traguardi, lo vedrai qui.',
     activityA11y: (username: string, text: string, ago: string) =>
       `${username} ${text}, ${ago}. Vedi profilo`,
-    showLess: 'Mostra meno',
-    showAllActivity: (n: number) => `Mostra tutta l’attività (${n})`,
     shareCodeMessage: (username: string | null | undefined, code: string) =>
       `Aggiungimi su PolyGo! Cercami come @${username} o usa il mio codice ${code}.`,
     yourFriendCode: 'IL TUO CODICE AMICO',
@@ -571,14 +477,8 @@ export const friendsStrings = defineStrings({
     doneA11y: 'Défi réussi',
     friendsDone: (first: string, others: number, done: number) =>
       `${first}${others > 0 ? ` et ${others} autres` : ''} ${done === 1 ? 'l’a déjà terminée' : 'l’ont déjà terminée'}`,
-    loadingActivity: 'Chargement de l’activité',
-    activityError: 'Impossible de charger l’activité.',
-    activityEmpty:
-      'Rien de neuf pour l’instant. Quand tes amis monteront de rang, gagneront des matchs ou débloqueront des succès, tu le verras ici.',
     activityA11y: (username: string, text: string, ago: string) =>
       `${username} ${text}, ${ago}. Voir le profil`,
-    showLess: 'Voir moins',
-    showAllActivity: (n: number) => `Voir toute l’activité (${n})`,
     shareCodeMessage: (username: string | null | undefined, code: string) =>
       `Ajoute-moi sur PolyGo ! Cherche @${username} ou utilise mon code ${code}.`,
     yourFriendCode: 'TON CODE AMI',

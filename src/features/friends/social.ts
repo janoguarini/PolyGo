@@ -148,31 +148,37 @@ export interface FriendActivity {
   happenedAt: string;
 }
 
+export interface RawFriendActivity {
+  user_id: string;
+  username: string;
+  avatar_id: string;
+  avatar_path: string | null;
+  frame_id: string | null;
+  kind: string;
+  value: number | null;
+  value2: number | null;
+  label: string | null;
+  happened_at: string;
+}
+
+export const toActivity = (r: RawFriendActivity): FriendActivity => ({
+  userId: r.user_id,
+  username: r.username,
+  avatarId: r.avatar_id,
+  avatarPath: r.avatar_path,
+  frameId: r.frame_id,
+  kind: r.kind as FriendActivityKind,
+  value: r.value,
+  value2: r.value2,
+  label: r.label,
+  happenedAt: r.happened_at,
+});
+
+/** La de las apps 1.0.x. La pestaña usa get_friend_feed (feed/api.ts) y cae acá si la base no la tiene. */
 export async function fetchFriendActivity(): Promise<FriendActivity[]> {
   const { data, error } = await requireSupabase().rpc('get_friend_activity');
   if (error) throw error;
-  return data.map((r) => ({
-    userId: r.user_id,
-    username: r.username,
-    avatarId: r.avatar_id,
-    avatarPath: r.avatar_path,
-    frameId: r.frame_id,
-    kind: r.kind as FriendActivityKind,
-    value: r.value,
-    value2: r.value2,
-    label: r.label,
-    happenedAt: r.happened_at,
-  }));
-}
-
-export function useFriendActivity() {
-  const { session } = useAuth();
-  const userId = session?.user.id;
-  return useQuery({
-    queryKey: ['friends', 'activity', userId ?? 'anonymous'],
-    queryFn: fetchFriendActivity,
-    enabled: Boolean(userId),
-  });
+  return data.map(toActivity);
 }
 
 // ---------- misiones diarias ----------
