@@ -1,17 +1,25 @@
 import { router } from 'expo-router';
 
 import { useLanguageStartLevel } from '@/features/courses/hooks';
+import { useMyProfile } from '@/features/profile/hooks';
 
 import { pathLevel } from './curriculum';
+import { useDailyLoop } from './dailyLoop';
 import { useCurriculum } from './hooks';
 import { lessonStars } from './path';
 
-/** La lección que sigue en el camino (la misma que ofrece Aprender); undefined si no se sabe o no queda. */
+/**
+ * La lección que sigue en el camino (la misma que ofrece Aprender); con el curso terminado, la que toca del
+ * repaso diario. undefined si no se sabe o no queda.
+ */
 export function useNextLessonId(): string | undefined {
   const curriculum = useCurriculum().data;
-  const startLevel = useLanguageStartLevel();
+  const profileLevel = useMyProfile().data?.profile.start_level;
+  const startLevel = useLanguageStartLevel() ?? profileLevel ?? 'A1';
+  const daily = useDailyLoop();
   if (!curriculum) return undefined;
-  return curriculum.currentByLevel[pathLevel(curriculum.units, startLevel ?? 'A1').level]?.id;
+  const { level } = pathLevel(curriculum.units, startLevel);
+  return (curriculum.currentByLevel[level] ?? daily?.current)?.id;
 }
 
 /**

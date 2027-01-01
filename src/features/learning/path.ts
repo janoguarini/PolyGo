@@ -95,6 +95,29 @@ export function lessonScrollY(
   return Math.max(0, centered, reachesUnit);
 }
 
+/** Círculo del repaso diario: el primer nodo arriba y los demás en el sentido del reloj. */
+export function circleLayout(
+  count: number,
+  width: number,
+): { points: PathPoint[]; center: PathPoint; radius: number; height: number } {
+  const radius = Math.max(0, Math.min(122, (width - MAP_CURRENT_SIZE) / 2));
+  const center = { x: width / 2, y: MAP_CURRENT_SIZE / 2 + radius };
+  const points = Array.from({ length: count }, (_, i): PathPoint => {
+    const angle = (2 * Math.PI * i) / count - Math.PI / 2;
+    return {
+      x: Math.round(center.x + radius * Math.cos(angle)),
+      y: Math.round(center.y + radius * Math.sin(angle)),
+    };
+  });
+  const bottom = Math.max(center.y, ...points.map((p) => p.y));
+  return { points, center, radius, height: Math.round(bottom + MAP_CURRENT_SIZE / 2) };
+}
+
+/** Arco del círculo entre dos nodos seguidos. */
+export function arcPath(from: PathPoint, to: PathPoint, radius: number): string {
+  return `M ${from.x} ${from.y} A ${radius} ${radius} 0 0 1 ${to.x} ${to.y}`;
+}
+
 /** Curva SVG entre dos centros con tangentes verticales (tramo suave). */
 export function segmentPath(from: PathPoint, to: PathPoint): string {
   const midY = (from.y + to.y) / 2;

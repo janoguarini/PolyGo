@@ -160,6 +160,18 @@ export async function fetchLessonProgress(userId: string): Promise<LessonProgres
   }));
 }
 
+/** Lecciones guardadas ese día local (también las repetidas): las del repaso diario que ya hiciste. */
+export async function fetchLessonsDoneOn(userId: string, day: string): Promise<string[]> {
+  const { data, error } = await requireSupabase()
+    .from('learning_sessions')
+    .select('lesson_id')
+    .eq('user_id', userId)
+    .eq('kind', 'lesson')
+    .eq('local_date', day);
+  if (error) throw error;
+  return data.flatMap((s) => (s.lesson_id ? [s.lesson_id] : []));
+}
+
 export async function fetchLessonContent(lessonId: string): Promise<LessonContent> {
   const db = requireSupabase();
   const [lesson, exercises] = await Promise.all([

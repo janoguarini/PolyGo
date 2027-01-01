@@ -25,6 +25,7 @@ import {
   useSeenWordIds,
   useSubmitSession,
 } from '@/features/learning/hooks';
+import { useDailyLoop } from '@/features/learning/dailyLoop';
 import { pickNewWordHints } from '@/features/learning/newWordHints';
 import { sessionStats, type PlayerState } from '@/features/learning/player';
 import { pickSpeakingExercises } from '@/features/learning/speaking';
@@ -82,6 +83,7 @@ function LessonScreen() {
   const { id, from } = useLocalSearchParams<{ id: string; from?: string }>();
   const content = useLessonContent(id);
   const curriculum = useCurriculum();
+  const daily = useDailyLoop();
   const submit = useSubmitSession();
   const celebration = useCelebrationGate(submit);
   const energy = useEnergy();
@@ -384,7 +386,10 @@ function LessonScreen() {
   // al guardado: si la que toca es otra (repetiste una vieja), esa; si era ésta, la que sigue en el
   // camino (al guardarse pasa a ser la que toca).
   const current = place ? curriculum.data?.currentByLevel[place.level] : undefined;
-  const next = current && current.id !== id ? current : place?.following;
+  // Con el curso terminado: la que toca del repaso diario; con las 5 hechas, ninguna.
+  const inDaily = daily?.lessons.some((l) => l.id === id) ?? false;
+  const following = inDaily ? daily?.current : (place?.following ?? daily?.current);
+  const next = current && current.id !== id ? current : following;
   // Sin guardar y sin arreglo, la que sigue queda bloqueada: no se ofrece.
   const lost = !saved && saveState === 'rejected';
   const hasNext = Boolean(next && next.id !== id && !lost);

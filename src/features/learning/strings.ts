@@ -1275,6 +1275,12 @@ export const pathStrings = defineStrings({
       `Mejor precisión: ${percent} %. Llega al 90 % para ganar las 3 estrellas y volverla dorada.`,
     start: 'Empezar lección',
     redo: 'Repasar de nuevo',
+    dailyOverline: 'CURSO COMPLETADO',
+    dailyTitle: '♾️ Repaso diario',
+    dailyDescription: '5 lecciones de todo el curso. Mañana, otras 5.',
+    dailyDone: '¡Listo por hoy! Mañana te esperan 5 lecciones nuevas.',
+    dailyProgress: (done: number, total: number) =>
+      `Repaso diario: ${done} de ${total} lecciones hechas`,
     energyCost: (energy: number, max: number) => `Completarla usa 1 de energía (${energy}/${max})`,
   },
   en: {
@@ -1318,6 +1324,12 @@ export const pathStrings = defineStrings({
       `Best accuracy: ${percent}%. Reach 90% to earn all 3 stars and turn it gold.`,
     start: 'Start lesson',
     redo: 'Practice again',
+    dailyOverline: 'COURSE COMPLETED',
+    dailyTitle: '♾️ Daily review',
+    dailyDescription: '5 lessons from the whole course. Tomorrow, 5 more.',
+    dailyDone: 'Done for today! 5 new lessons are waiting for you tomorrow.',
+    dailyProgress: (done: number, total: number) =>
+      `Daily review: ${done} of ${total} lessons done`,
     energyCost: (energy: number, max: number) => `Completing it uses 1 energy (${energy}/${max})`,
   },
   'pt-BR': {
@@ -1362,6 +1374,12 @@ export const pathStrings = defineStrings({
       `Melhor precisão: ${percent}%. Chegue a 90% para ganhar as 3 estrelas e deixá-la dourada.`,
     start: 'Começar lição',
     redo: 'Praticar de novo',
+    dailyOverline: 'CURSO CONCLUÍDO',
+    dailyTitle: '♾️ Revisão diária',
+    dailyDescription: '5 lições de todo o curso. Amanhã, outras 5.',
+    dailyDone: 'Tudo pronto por hoje! Amanhã há 5 lições novas esperando você.',
+    dailyProgress: (done: number, total: number) =>
+      `Revisão diária: ${done} de ${total} lições feitas`,
     energyCost: (energy: number, max: number) => `Concluí-la usa 1 de energia (${energy}/${max})`,
   },
   it: {
@@ -1406,6 +1424,12 @@ export const pathStrings = defineStrings({
       `Precisione migliore: ${percent}%. Arriva al 90% per ottenere tutte e 3 le stelle e renderla dorata.`,
     start: 'Inizia la lezione',
     redo: 'Ripassa di nuovo',
+    dailyOverline: 'CORSO COMPLETATO',
+    dailyTitle: '♾️ Ripasso quotidiano',
+    dailyDescription: '5 lezioni da tutto il corso. Domani, altre 5.',
+    dailyDone: 'Per oggi hai finito! Domani ti aspettano 5 nuove lezioni.',
+    dailyProgress: (done: number, total: number) =>
+      `Ripasso quotidiano: ${done} lezioni su ${total} completate`,
     energyCost: (energy: number, max: number) =>
       `Completarla consuma 1 di energia (${energy}/${max})`,
   },
@@ -1452,6 +1476,12 @@ export const pathStrings = defineStrings({
       `Meilleure précision : ${percent} %. Atteins 90 % pour gagner les 3 étoiles et la rendre dorée.`,
     start: 'Commencer la leçon',
     redo: 'Refaire la leçon',
+    dailyOverline: 'COURS TERMINÉ',
+    dailyTitle: '♾️ Révision du jour',
+    dailyDescription: '5 leçons de tout le cours. Demain, 5 autres.',
+    dailyDone: 'C’est fini pour aujourd’hui ! Demain, 5 nouvelles leçons t’attendent.',
+    dailyProgress: (done: number, total: number) =>
+      `Révision du jour : ${done} leçons sur ${total} terminées`,
     energyCost: (energy: number, max: number) => `La terminer coûte 1 énergie (${energy}/${max})`,
   },
 });

@@ -33,6 +33,8 @@ const mockServer = {
   plus: false,
   done: new Set<string>(),
   saved: new Set<string>(),
+  /** Lecciones guardadas hoy, también las repetidas. */
+  today: new Set<string>(),
   charges: 0,
   starts: [] as string[],
   locked: 0,
@@ -140,6 +142,7 @@ jest.mock('@/features/learning/api', () => {
     ],
     fetchLessonProgress: async () =>
       [...mockServer.done].map((lessonId) => ({ lessonId, timesCompleted: 1, bestAccuracy: 1 })),
+    fetchLessonsDoneOn: async () => [...mockServer.today],
     fetchLessonContent: async (id: string) => ({
       lesson: { id, title: `Lección ${id}`, takeaways: [] },
       exercises: [],
@@ -168,6 +171,7 @@ jest.mock('@/features/learning/api', () => {
       }
       mockServer.saved.add(i.sessionId);
       mockServer.done.add(i.lessonId);
+      mockServer.today.add(i.lessonId);
       return { session_id: i.sessionId, duplicate: false, achievements_unlocked: [] };
     },
   };
@@ -329,6 +333,7 @@ beforeEach(() => {
     plus: false,
     done: new Set(),
     saved: new Set(),
+    today: new Set(),
     charges: 0,
     starts: [],
     locked: 0,
@@ -788,4 +793,34 @@ it('los eventos no llevan contenido ni datos personales', async () => {
       Object.keys(p).every((k) => ['from', 'preloaded', 'ms', 'code', 'resend'].includes(k)),
     ).toBe(true);
   }
+});
+
+it('curso terminado: el repaso diario sigue de una lección a otra, cobra cada una y termina el círculo', async () => {
+  LESSONS.forEach((id) => mockServer.done.add(id));
+  await open('l1');
+  const played = ['l1'];
+  for (let i = 0; i < 2; i++) {
+    await press('JUGANDO');
+    await settle(100);
+    await press('Siguiente lección');
+    await follow();
+    played.push(mockParams.id);
+  }
+  expect([...played].sort()).toEqual(LESSONS);
+  await press('JUGANDO');
+  await settle(100);
+  // Hechas todas las de hoy, no ofrece otra.
+  expect(screen.getByText('GUARDADA')).toBeTruthy();
+  expect(screen.queryByText('Siguiente lección')).toBeNull();
+  expect(mockServer.charges).toBe(3);
+  expect(mockServer.locked).toBe(0);
+});
+
+it('curso terminado: lo que ya hiciste hoy en otro teléfono no se vuelve a ofrecer', async () => {
+  LESSONS.forEach((id) => mockServer.done.add(id));
+  mockServer.today = new Set(['l1', 'l2']);
+  await open('l3');
+  await press('JUGANDO');
+  await settle(100);
+  expect(screen.queryByText('Siguiente lección')).toBeNull();
 });

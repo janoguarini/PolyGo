@@ -6,6 +6,7 @@ import {
   Headphones,
   Lock,
   Play,
+  Repeat,
   RotateCcw,
   Star,
   Trophy,
@@ -45,9 +46,12 @@ import { SkipLevelCard } from '@/features/skip-level/components/SkipLevelCard';
 import { useStrings } from '@/i18n';
 
 import type { LessonStatus, UnitWithStatus } from '../curriculum';
+import type { DailyLoop } from '../dailyLoop';
 import {
   MAP_CURRENT_SIZE,
   MAP_NODE_SIZE,
+  arcPath,
+  circleLayout,
   lessonKind,
   lessonStars,
   mapLayout,
@@ -125,6 +129,8 @@ interface Props {
    * termina en «Más unidades en camino» en vez de dar el nivel por completo.
    */
   pendingUnits?: number;
+  /** Curso terminado: el camino sigue en el círculo del repaso diario, en vez de «próximamente». */
+  daily?: DailyLoop | null;
   /**
    * Con valor (Android), sólo se dibuja el recorrido de las unidades cerca de esta zona (más la de la
    * lección actual y sus vecinas); las demás dejan su hueco con el alto exacto, así el scroll y la
@@ -160,6 +166,7 @@ export function LessonPath({
   onSelectedChange,
   nextLevel,
   pendingUnits = 0,
+  daily = null,
   viewport,
 }: Props) {
   const styles = useStyles();
@@ -177,16 +184,25 @@ export function LessonPath({
     () => buildSections(units, t),
     [units, t],
   );
-  const currentKey = currentUnitId ? `${currentUnitId}:${currentNodeY}` : null;
+  const dailyNodes = useMemo(() => (daily ? buildDaily(daily, units, t) : null), [daily, units, t]);
+  const dailyIndex = dailyNodes?.findIndex((n) => n.status === 'current') ?? -1;
+  // Con el curso terminado, «tu lección» es la del círculo (con las 5 hechas, el círculo).
+  const currentKey = currentUnitId
+    ? `${currentUnitId}:${currentNodeY}`
+    : daily
+      ? `daily:${daily.day}:${dailyIndex}`
+      : null;
 
   const tryReport = () => {
-    if (!onCurrentLayout || !currentUnitId || reportedKey.current === currentKey) return;
-    const s = sectionY.current.get(currentUnitId);
-    const p = pathY.current.get(currentUnitId);
+    if (!onCurrentLayout || !currentKey || reportedKey.current === currentKey) return;
+    const section = currentUnitId ?? END_SECTION;
+    const s = sectionY.current.get(section);
+    const p = pathY.current.get(section);
     if (rootY.current === null || s === undefined || p === undefined) return;
     reportedKey.current = currentKey;
     onCurrentLayout(
-      rootY.current + s + p + currentNodeY,
+      // El círculo entero entra en pantalla: se centra su nodo de arriba.
+      rootY.current + s + p + (currentUnitId ? currentNodeY : MAP_CURRENT_SIZE / 2),
       currentUnitId === units[0]?.id ? null : rootY.current + s,
     );
   };
@@ -328,7 +344,37 @@ export function LessonPath({
         );
       })}
 
-      {pending || nextLevel ? (
+      {daily && dailyNodes ? (
+        <View
+          testID="daily-loop"
+          style={[styles.section, styles.daily, owns(dailyNodes) && styles.raised]}
+          onLayout={(e) => {
+            sectionY.current.set(END_SECTION, e.nativeEvent.layout.y);
+            tryReport();
+            reportTops();
+          }}
+        >
+          <UnitBanner
+            overline={t.dailyOverline}
+            title={t.dailyTitle}
+            description={t.dailyDescription}
+          />
+          <PathSection
+            unitId={END_SECTION}
+            firstIndex={nextIndex}
+            nodes={dailyNodes}
+            selected={owns(dailyNodes) ? selected : null}
+            onSelect={select}
+            onPathLayout={onPathLayout}
+            circle
+          />
+          {daily.done.size === daily.lessons.length ? (
+            <Text variant="bodyStrong" color="textStrong" align="center" style={styles.onScene}>
+              {t.dailyDone}
+            </Text>
+          ) : null}
+        </View>
+      ) : pending || nextLevel ? (
         <View
           testID="lesson-map-section"
           style={[styles.section, owns(upcoming) && styles.raised]}
@@ -373,6 +419,41 @@ export function LessonPath({
       ) : null}
     </View>
   );
+}
+
+/** Nodos del repaso diario: los hechos hoy, el que toca y los que siguen. */
+function buildDaily(daily: DailyLoop, units: UnitWithStatus[], t: Strings): PathNode[] {
+  return daily.lessons.map((lesson): PathNode => {
+    const status: LessonStatus = daily.done.has(lesson.id)
+      ? 'completed'
+      : lesson.id === daily.current?.id
+        ? 'current'
+        : 'locked';
+    const kind = lessonKind(lesson.id);
+    const unit = units.find((u) => u.id === lesson.unitId);
+    const stars = lessonStars(lesson.bestAccuracy);
+    const overline = unit ? `${unit.level} · ${t.unitN(unit.position)}` : t.dailyTitle;
+    return {
+      // No es la clave de la lección: la misma está más arriba, en su unidad.
+      key: `daily:${lesson.id}`,
+      status,
+      kind,
+      overline,
+      title: lesson.title,
+      bestAccuracy: lesson.bestAccuracy,
+      stars,
+      label: `${overline}: ${lesson.title}. ${
+        status === 'locked'
+          ? t.locked
+          : status === 'current'
+            ? t.nextLesson
+            : t.completedStars(stars)
+      }`,
+      lockedMessage: t.lockedPrevious,
+      onStart: () =>
+        router.push({ pathname: '/lesson/[id]', params: { id: lesson.id, from: 'path' } }),
+    };
+  });
 }
 
 /** Nodos de cada unidad, el índice global donde arranca su tramo del camino y el alto del tramo. */
@@ -467,7 +548,7 @@ const UnitBanner = memo(function UnitBanner(props: {
   locked?: boolean;
   overline: string;
   title: string;
-  /** Sólo en lo que todavía no existe: explica qué falta. */
+  /** En lo que todavía no existe (qué falta) y en el repaso diario. */
   description?: string;
   progress?: number;
   progressLabel?: string;
@@ -495,7 +576,12 @@ const UnitBanner = memo(function UnitBanner(props: {
         {props.title}
       </Text>
       {props.description ? (
-        <Text variant="caption" color="text" numberOfLines={2} style={styles.bannerDescription}>
+        <Text
+          variant="caption"
+          color={props.locked ? 'text' : strong}
+          numberOfLines={2}
+          style={styles.bannerDescription}
+        >
           {props.description}
         </Text>
       ) : null}
@@ -517,19 +603,37 @@ const PathTrail = memo(function PathTrail({
   nodes,
   width,
   height,
+  radius,
 }: {
   points: PathPoint[];
   nodes: PathNode[];
   width: number;
   height: number;
+  /** Con valor, el camino es un círculo de este radio que se cierra con las lecciones del día hechas. */
+  radius?: number;
 }) {
   const segments = points.slice(1).flatMap((to, i) => {
     const from = points[i];
     const node = nodes[i + 1];
     return from && node
-      ? [{ key: node.key, d: segmentPath(from, to), lit: node.status !== 'locked' }]
+      ? [
+          {
+            key: node.key,
+            d: radius === undefined ? segmentPath(from, to) : arcPath(from, to, radius),
+            lit: node.status !== 'locked',
+          },
+        ]
       : [];
   });
+  const [first] = points;
+  const last = points.at(-1);
+  if (radius !== undefined && first && last && points.length > 2) {
+    segments.push({
+      key: 'close',
+      d: arcPath(last, first, radius),
+      lit: nodes.every((n) => n.status === 'completed'),
+    });
+  }
   return (
     <Svg width={width} height={height} style={StyleSheet.absoluteFill} pointerEvents="none">
       {segments
@@ -589,6 +693,7 @@ const PathSection = memo(function PathSection({
   onSelect,
   onPathLayout,
   active = true,
+  circle = false,
 }: {
   unitId?: string;
   firstIndex: number;
@@ -598,18 +703,21 @@ const PathSection = memo(function PathSection({
   /** Posición del recorrido dentro de su sección (para ubicar la lección actual). */
   onPathLayout?: (unitId: string, y: number) => void;
   active?: boolean;
+  /** El repaso diario: en círculo, con cuántas llevas en el centro. */
+  circle?: boolean;
 }) {
   const styles = useStyles();
+  const t = useStrings(pathStrings);
   const [width, setWidth] = useState(0);
-  const { points, height } = useMemo(
-    () =>
-      mapLayout(
-        firstIndex,
-        nodes.map((n) => n.status),
-        width || 1,
-      ),
-    [firstIndex, nodes, width],
-  );
+  const { points, height, ring } = useMemo(() => {
+    if (circle) {
+      const layout = circleLayout(nodes.length, width || 1);
+      return { ...layout, ring: layout };
+    }
+    const statuses = nodes.map((n) => n.status);
+    return { ...mapLayout(firstIndex, statuses, width || 1), ring: null };
+  }, [circle, firstIndex, nodes, width]);
+  const done = nodes.filter((n) => n.status === 'completed').length;
   const openIndex = nodes.findIndex((n) => n.key === selected);
   const open = nodes[openIndex];
   const openPoint = points[openIndex];
@@ -625,7 +733,32 @@ const PathSection = memo(function PathSection({
     >
       {width && active ? (
         <>
-          <PathTrail points={points} nodes={nodes} width={width} height={height} />
+          <PathTrail
+            points={points}
+            nodes={nodes}
+            width={width}
+            height={height}
+            radius={ring?.radius}
+          />
+          {ring ? (
+            <View
+              style={[
+                styles.ringCenter,
+                { left: ring.center.x - RING_CENTER / 2, top: ring.center.y - RING_CENTER / 2 },
+              ]}
+              accessible
+              accessibilityLabel={t.dailyProgress(done, nodes.length)}
+            >
+              {done === nodes.length ? (
+                <Check color={colors.success} size={30} strokeWidth={3.5} />
+              ) : (
+                <Repeat color={colors.primarySoft} size={26} strokeWidth={2.75} />
+              )}
+              <Text variant="title" color="textStrong" style={styles.tabular}>
+                {`${done}/${nodes.length}`}
+              </Text>
+            </View>
+          ) : null}
 
           {nodes.map((node, i) => (
             <LessonNode
@@ -865,11 +998,28 @@ function PulseRing({ color }: { color: string }) {
 }
 
 const ARROW = 16;
+const RING_CENTER = 96;
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     root: { gap: spacing.xxl },
     section: { gap: spacing.sm },
     raised: { zIndex: 2 },
+    // Lugar para el recuadro de las lecciones de abajo del círculo: es lo último de la pantalla.
+    daily: { gap: spacing.lg, paddingBottom: 260 },
+    onScene: {
+      textShadowColor: colors.backgroundDeep,
+      textShadowRadius: 6,
+      textShadowOffset: { width: 0, height: 1 },
+    },
+    ringCenter: {
+      position: 'absolute',
+      width: RING_CENTER,
+      height: RING_CENTER,
+      borderRadius: RING_CENTER / 2,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.surfaceRaised,
+    },
     flex: { flex: 1 },
     tabular: { fontVariant: ['tabular-nums'] },
 

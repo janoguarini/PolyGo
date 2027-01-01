@@ -48,6 +48,7 @@ import {
 } from '@/features/learning/components/StreakRiskBanner';
 import { useCurriculum, useLearningSummary } from '@/features/learning/hooks';
 import { pathLevel } from '@/features/learning/curriculum';
+import { useDailyLoop } from '@/features/learning/dailyLoop';
 import { lessonScrollY, pinnedUnitId, type UnitTop } from '@/features/learning/path';
 import { WarmLesson } from '@/features/learning/lessonWarmup';
 import { daysLabel } from '@/features/learning/streak';
@@ -96,6 +97,7 @@ export default function HomeScreen() {
   const courseLevel = useLanguageStartLevel();
   const summary = useLearningSummary();
   const curriculum = useCurriculum();
+  const daily = useDailyLoop();
   const missions = useDailyMissions();
   const streakRepair = useStreakRepair();
   const energy = useEnergy();
@@ -206,7 +208,8 @@ export default function HomeScreen() {
   const flame = flameTier(streak).color;
   // De noche y sin practicar hoy: aviso «se apaga en…» y la llama del chip titila (no si ya la perdió).
   const atRisk = streakAtRisk(streak, activeToday, now) && !streakRepair.data;
-  const currentLesson = curriculum.data.currentByLevel[level]?.id;
+  // Con el curso terminado, la que toca del repaso diario.
+  const currentLesson = (curriculum.data.currentByLevel[level] ?? daily?.current)?.id;
   const claimable = Boolean(missions.data?.all_done && !missions.data.claimed);
   const outOfEnergy = Boolean(energy.view && !energy.view.plus && energy.view.energy === 0);
 
@@ -399,7 +402,7 @@ export default function HomeScreen() {
       <StreakWidgetPrompt />
       <StreakLostAsk days={focused && !tourPending ? lost.days : null} onShown={lost.done} />
       {/* La lección que toca se precarga: al tocarla abre al instante (lessonWarmup.ts). */}
-      <WarmLesson lessonId={curriculum.data.currentByLevel[level]?.id} />
+      <WarmLesson lessonId={currentLesson} />
       <LearnHero />
       {units.length === 0 ? (
         <EmptyState title={t.noUnits} />
@@ -409,6 +412,7 @@ export default function HomeScreen() {
           units={units}
           nextLevel={nextLevel}
           pendingUnits={pendingUnits}
+          daily={daily}
           viewport={WINDOWED_PATH ? pathViewport : undefined}
           selected={openLesson}
           onUnitTops={(tops) => {
