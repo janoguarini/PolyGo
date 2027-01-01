@@ -1,7 +1,7 @@
 -- =====================================================================
 -- XP de Ranked después de las 10 partidas del día: ganar o perder suma 10 (antes, 0).
 --
--- ESTADO: PENDIENTE de aplicar en producción. Va después de 20270428120000_coach_extra.
+-- ESTADO: APLICADA en producción el 2027-01-01 (historial 357). Va después de 20270428120000_coach_extra.
 -- Rollback: supabase/rollback/20270513120000_ranked_xp_after_cap.down.sql.
 --
 --   * Las primeras 10 partidas del día siguen igual: 30 al ganar, 10 al perder o empatar.
