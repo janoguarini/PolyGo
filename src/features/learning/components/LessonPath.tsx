@@ -46,6 +46,7 @@ import { useEnergy } from '@/features/plus/api';
 import { ShakingChest } from '@/features/starChests/ShakingChest';
 import { STAR_CHEST_ART } from '@/features/starChests/art';
 import { SkipLevelCard } from '@/features/skip-level/components/SkipLevelCard';
+import { XpPill } from '@/features/xp/XpPill';
 import { useStrings } from '@/i18n';
 
 import type { LessonStatus, UnitWithStatus } from '../curriculum';
@@ -58,6 +59,7 @@ import {
   circleLayout,
   lessonKind,
   lessonStars,
+  lessonXp,
   mapLayout,
   mapRowHeight,
   segmentPath,
@@ -99,6 +101,8 @@ interface PathNode {
   title: string;
   bestAccuracy: number | null;
   stars: 0 | 1 | 2 | 3;
+  /** La XP que vas a ganar; sin valor en las que todavía no existen. */
+  xp?: number;
   /** Texto del recuadro cuando está bloqueada. */
   lockedMessage: string;
   onStart?: () => void;
@@ -457,6 +461,8 @@ function buildDaily(daily: DailyLoop, units: UnitWithStatus[], t: Strings): Path
       title: lesson.title,
       bestAccuracy: lesson.bestAccuracy,
       stars,
+      // Por el curso, no por el círculo: ya las habías completado.
+      xp: lessonXp(lesson.status === 'completed'),
       label: `${overline}: ${lesson.title}. ${
         status === 'locked'
           ? t.locked
@@ -501,6 +507,7 @@ function buildSections(units: UnitWithStatus[], t: Strings) {
         title: lesson.title,
         bestAccuracy: lesson.bestAccuracy,
         stars,
+        xp: lessonXp(lesson.status === 'completed'),
         label: `${overline}: ${lesson.title}. ${
           lesson.status === 'locked'
             ? t.locked
@@ -974,9 +981,16 @@ function LessonPopover({
       <View
         style={[styles.arrow, { left: x - ARROW / 2 - 1 }, !locked && { borderColor: accent.fill }]}
       />
-      <Text variant="overline" color={locked ? 'textMuted' : perfect ? 'gold' : 'primarySoft'}>
-        {node.overline} · {locked ? t.locked : current ? t.statusPending : t.statusDone}
-      </Text>
+      <View style={styles.popoverTop}>
+        <Text
+          variant="overline"
+          color={locked ? 'textMuted' : perfect ? 'gold' : 'primarySoft'}
+          style={styles.flex}
+        >
+          {node.overline} · {locked ? t.locked : current ? t.statusPending : t.statusDone}
+        </Text>
+        {locked && node.xp ? <XpPill amount={node.xp} /> : null}
+      </View>
       <Text variant="heading">{node.title}</Text>
 
       {locked ? (
@@ -1005,6 +1019,7 @@ function LessonPopover({
                 <RotateCcw color={colors.onPrimary} size={18} />
               )
             }
+            trailing={node.xp ? <XpPill amount={node.xp} /> : undefined}
             onPress={node.onStart ?? (() => {})}
           />
           {energy && !energy.plus ? (
@@ -1174,6 +1189,7 @@ const useStyles = themedStyles(() =>
       borderColor: colors.borderStrong,
       transform: [{ rotate: '45deg' }],
     },
+    popoverTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     popoverStars: { flexDirection: 'row', gap: spacing.xs },
   }),
 );

@@ -4,6 +4,8 @@
  * brillo) y se arrima a su borde.
  */
 
+import { XP } from '@shared/xp';
+
 import type { LessonStatus } from './curriculum';
 
 /** Diámetro de un nodo común. */
@@ -151,4 +153,9 @@ export function lessonKind(lessonId: string): LessonKind {
   if (lessonId.endsWith('-words')) return 'words';
   if (lessonId.endsWith('-final')) return 'final';
   return 'lesson';
+}
+
+/** La XP que da una lección: completa la primera vez, poca al repetirla. */
+export function lessonXp(completed: boolean): number {
+  return completed ? XP.amounts.lesson_repeat : XP.amounts.lesson_first;
 }

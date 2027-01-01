@@ -130,6 +130,23 @@ describe('mapa de aprendizaje', () => {
   });
 });
 
+it.each([
+  ['a1-u01-rev1', '+20 XP', 'la que toca'],
+  ['a1-u01-l03', '+20 XP', 'bloqueada'],
+  ['a1-u01-l01', '+5 XP', 'ya hecha'],
+])('la ficha de %s dice %s (%s)', async (selected, xp) => {
+  await render(<LessonPath units={[unit]} selected={selected} onSelectedChange={() => {}} />);
+  for (const path of screen.getAllByTestId('lesson-map-path')) {
+    await act(() =>
+      fireEvent(path, 'layout', {
+        nativeEvent: { layout: { x: 0, y: 0, width: 335, height: 400 } },
+      }),
+    );
+  }
+  expect(screen.getAllByText(/^\+\d+ XP$/, { includeHiddenElements: true })).toHaveLength(1);
+  expect(screen.getByText(xp, { includeHiddenElements: true })).toBeTruthy();
+});
+
 describe('ventana de dibujo (Android)', () => {
   /** Unidad `n` con 3 lecciones, todas en el mismo estado. */
   const unitN = (n: number, status: 'completed' | 'current' | 'locked'): UnitWithStatus => {

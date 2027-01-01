@@ -23,6 +23,7 @@ import { AppImage } from '@/design-system/components/AppImage';
 import { PolyCoin } from '@/design-system/components/PolyCoin';
 import { mascotCelebrate } from '@/design-system/imageData.generated';
 import { roadStrings } from '@/features/xp/roadStrings';
+import { XpPill } from '@/features/xp/XpPill';
 import { TierBadge } from '@/features/profile/components/AchievementBadge';
 import { useStrings } from '@/i18n';
 import { toUserMessage } from '@/lib/errors';
@@ -189,13 +190,7 @@ export function SessionResults(props: Props) {
               variant={props.primaryGold ? 'gold' : 'primary'}
               size="lg"
               onPress={props.onPrimary}
-              trailing={
-                props.primaryXp ? (
-                  <View style={styles.xpPill}>
-                    <Text style={styles.xpPillText}>+{props.primaryXp} XP</Text>
-                  </View>
-                ) : undefined
-              }
+              trailing={props.primaryXp ? <XpPill amount={props.primaryXp} /> : undefined}
             />
             <Button label={t.back} variant="ghost" onPress={props.onExit} style={styles.back} />
           </>
@@ -469,13 +464,6 @@ const useStyles = themedStyles(() =>
       backgroundColor: colors.surfaceRaised,
     },
     chipText: { flexShrink: 1, fontWeight: '800', fontVariant: ['tabular-nums'] },
-    xpPill: {
-      paddingHorizontal: spacing.sm,
-      paddingVertical: spacing.xxs,
-      borderRadius: 999,
-      backgroundColor: '#4C1D95',
-    },
-    xpPillText: { color: '#FFE38A', fontSize: 14, lineHeight: 18, fontWeight: '800' },
     back: { marginBottom: -spacing.sm },
     words: {
       borderRadius: radii.md,

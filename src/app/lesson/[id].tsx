@@ -26,6 +26,7 @@ import {
   useSubmitSession,
 } from '@/features/learning/hooks';
 import { useDailyLoop } from '@/features/learning/dailyLoop';
+import { lessonXp } from '@/features/learning/path';
 import { pickNewWordHints } from '@/features/learning/newWordHints';
 import { sessionStats, type PlayerState } from '@/features/learning/player';
 import { pickSpeakingExercises } from '@/features/learning/speaking';
@@ -61,7 +62,6 @@ import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { NoEnergyState } from '@/features/plus/components/NoEnergyState';
 import { useLocale, useStrings } from '@/i18n';
 import type { StarChest } from '@shared/starChests';
-import { XP } from '@shared/xp';
 import { lessonStrings } from '@/i18n/screens/lesson';
 
 /** Lo que se espera el guardado de la lección anterior antes de decir que está tardando. */
@@ -158,12 +158,7 @@ function LessonScreen() {
     if (place) setFirstTime(place.lesson.status !== 'completed');
   }
 
-  const predictedGain =
-    firstTime === undefined
-      ? undefined
-      : firstTime
-        ? XP.amounts.lesson_first
-        : XP.amounts.lesson_repeat;
+  const predictedGain = firstTime === undefined ? undefined : lessonXp(!firstTime);
   // Si subiste de nivel: resultados → «Nivel 10» → «Tu camino» → el mapa, cada una con «Siguiente».
   const exitResults = withPacedAd(celebration.guard(() => router.back()));
   const levelUp = useLevelUpGate({
@@ -419,12 +414,7 @@ function LessonScreen() {
     return <NoEnergyState view={energy.view} source="lesson" />;
   }
   // Lo que va a dar la siguiente: se ve en el botón y como tramo claro en la barra de nivel.
-  const nextGain =
-    hasNext && next
-      ? next.status === 'completed'
-        ? XP.amounts.lesson_repeat
-        : XP.amounts.lesson_first
-      : undefined;
+  const nextGain = hasNext && next ? lessonXp(next.status === 'completed') : undefined;
 
   return (
     <>

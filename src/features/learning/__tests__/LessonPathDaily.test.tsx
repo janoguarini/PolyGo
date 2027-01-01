@@ -83,6 +83,8 @@ it('con el curso terminado el camino sigue en el círculo, no en «próximamente
 
 it('la ficha se abre sólo en el círculo y empieza esa lección', async () => {
   await renderLoop(2, 'daily:b1-u01-l03');
+  // Ya la habías hecho: paga como al repetirla.
+  expect(screen.getByText('+5 XP', { includeHiddenElements: true })).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Empezar lección' }));
   expect(mockPush).toHaveBeenCalledWith({
     pathname: '/lesson/[id]',
