@@ -1,7 +1,7 @@
 -- =====================================================================
 -- El cofre del repaso diario: 20 Polys al completar el círculo de 5 lecciones de un curso terminado.
 --
--- ESTADO: preparada, SIN aplicar en producción. Va después de 20270505120000_star_chests.
+-- ESTADO: APLICADA en producción el 2027-01-01 (historial 356). Va después de 20270505120000_star_chests.
 -- Rollback: supabase/rollback/20270512120000_daily_loop_chest.down.sql.
 --
 --   * Los valores están en daily_loop_config(), copia de shared/dailyLoop.ts (una prueba los compara).
