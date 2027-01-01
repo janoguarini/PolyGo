@@ -7,6 +7,8 @@ import { Text } from './Text';
 
 export interface TextFieldProps extends TextInputProps {
   label: string;
+  /** El campo ya se entiende por lo que lo rodea: la etiqueta queda sólo para el lector de pantalla. */
+  hideLabel?: boolean;
   error?: string;
   hint?: string;
   /** Ícono dentro del campo, a la derecha (p. ej. un tilde de «disponible»). */
@@ -17,6 +19,7 @@ export interface TextFieldProps extends TextInputProps {
 
 export function TextField({
   label,
+  hideLabel,
   error,
   hint,
   trailing,
@@ -38,9 +41,11 @@ export function TextField({
 
   return (
     <View style={styles.wrapper}>
-      <Text variant="caption" color="text">
-        {label}
-      </Text>
+      {hideLabel ? null : (
+        <Text variant="caption" color="text">
+          {label}
+        </Text>
+      )}
       <View>
         <TextInput
           accessibilityLabel={label}

@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { checkAnswer } from '@shared/answers';
 import type { Exercise, UserAnswer } from '@shared/exercises';
 
 import {
@@ -20,6 +21,7 @@ import { shuffle, shuffleDifferent } from '../random';
 import { applyJaCandidate, buildJaImeIndex, jaComposition, jaImeCandidates } from '../japaneseIme';
 import { applyCandidate, buildImeIndex, composition, imeCandidates } from '../pinyinIme';
 import { TargetText, useSessionLanguage } from '../readings';
+import { isEcho, splitReply } from '../reply';
 import { prefetchSpeech, speak } from '../speech';
 import { answerInputStrings } from '../strings';
 import { useFit } from './fit';
@@ -196,7 +198,24 @@ function TextInputAnswer({ exercise, disabled, onSubmit }: Props) {
     () => (ime ? imeCandidates(ime, typing) : jaIme ? jaImeCandidates(jaIme, typing) : []),
     [ime, jaIme, typing],
   );
-  const submit = () => value.trim() && onSubmit({ kind: 'text', value });
+  // «Contéstale al zorro»: tu globo, con lo que te toca decir. Copiar su pregunta se avisa una vez, antes de
+  // corregir (salvo que repetirla esté bien: «Good morning!»).
+  const reply = exercise.payload.type === 'short_answer' ? splitReply(exercise.payload) : null;
+  const [echo, setEcho] = useState<'no' | 'shown' | 'past'>('no');
+  const submit = () => {
+    if (!value.trim()) return;
+    const answer: UserAnswer = { kind: 'text', value };
+    if (
+      reply &&
+      echo === 'no' &&
+      isEcho(value, reply.line) &&
+      !checkAnswer(exercise, answer).correct
+    ) {
+      setEcho('shown');
+      return;
+    }
+    onSubmit(answer);
+  };
   return (
     <AnswerLayout
       alignTop
@@ -205,42 +224,68 @@ function TextInputAnswer({ exercise, disabled, onSubmit }: Props) {
       }
     >
       {/* Con el teclado abierto de entrada, el espacio libre lo ocupa el teclado. */}
-      <TextField
-        label={
-          exercise.type === 'complete_word'
-            ? t.completeWord
-            : ime
-              ? t.yourAnswerChinese
-              : t.yourAnswer(language)
-        }
-        value={value}
-        onChangeText={setValue}
-        editable={!disabled}
-        autoFocus
-        multiline={exercise.type !== 'complete_word'}
-        submitBehavior="submit"
-        autoCapitalize="none"
-        autoCorrect={false}
-        spellCheck={false}
-        returnKeyType="done"
-        onSubmitEditing={submit}
-        placeholder={
-          ime
-            ? t.imePlaceholder
-            : jaIme
-              ? t.jaImePlaceholder
-              : language.script === 'han'
-                ? t.pinyinPlaceholder
-                : t.placeholder
-        }
-        style={
-          exercise.type === 'complete_word'
-            ? styles.wordField
-            : ime
-              ? styles.hanArea
-              : [styles.textArea, [null, styles.textCompact, styles.textMinimal][fit]]
-        }
-      />
+      {reply ? (
+        <View style={styles.replyTask} accessibilityLiveRegion="polite">
+          <Text style={styles.replyIcon} accessible={false}>
+            {echo === 'shown' ? '🦊' : '👉'}
+          </Text>
+          <Text variant="bodyStrong" color="gold" style={styles.replyText}>
+            {echo === 'shown'
+              ? t.echo
+              : !reply.task
+                ? t.yourTurn
+                : reply.task.kind === 'hint'
+                  ? t.replyHint(reply.task.text)
+                  : reply.task.text}
+          </Text>
+        </View>
+      ) : null}
+      <View style={reply ? styles.replyRow : undefined}>
+        <TextField
+          hideLabel={reply !== null}
+          label={
+            exercise.type === 'complete_word'
+              ? t.completeWord
+              : ime
+                ? t.yourAnswerChinese
+                : t.yourAnswer(language)
+          }
+          value={value}
+          onChangeText={(text) => {
+            setValue(text);
+            if (echo === 'shown') setEcho('past');
+          }}
+          editable={!disabled}
+          autoFocus
+          multiline={exercise.type !== 'complete_word'}
+          submitBehavior="submit"
+          autoCapitalize="none"
+          autoCorrect={false}
+          spellCheck={false}
+          returnKeyType="done"
+          onSubmitEditing={submit}
+          placeholder={
+            ime
+              ? t.imePlaceholder
+              : jaIme
+                ? t.jaImePlaceholder
+                : language.script === 'han'
+                  ? t.pinyinPlaceholder
+                  : reply
+                    ? t.replyPlaceholder
+                    : t.placeholder
+          }
+          style={[
+            exercise.type === 'complete_word'
+              ? styles.wordField
+              : ime
+                ? styles.hanArea
+                : [styles.textArea, [null, styles.textCompact, styles.textMinimal][fit]],
+            reply && styles.replyField,
+          ]}
+        />
+        {reply ? <View style={styles.replyTail} pointerEvents="none" /> : null}
+      </View>
       {ime ? (
         <PinyinCandidateBar
           candidates={candidates}
@@ -542,6 +587,9 @@ function MatchInput({
   );
 }
 
+/** Lado de la punta de tu globo (la misma que la del zorro). */
+const TAIL = 14;
+
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     // Crecen desde su contenido (no desde 0): si el enunciado también crece, las respuestas nunca
@@ -570,6 +618,28 @@ const useStyles = themedStyles(() =>
       paddingTop: spacing.md,
       paddingBottom: spacing.md,
       textAlignVertical: 'top',
+    },
+    // «Contéstale al zorro»: tu globo, a la derecha y con la punta hacia ti (el del zorro, al revés).
+    replyTask: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+    replyIcon: { fontSize: 18, lineHeight: 24 },
+    replyText: { flex: 1 },
+    replyRow: { marginLeft: spacing.xl, marginRight: spacing.sm },
+    replyField: {
+      borderRadius: radii.xl,
+      borderColor: colors.primaryBright,
+      backgroundColor: colors.surfaceHighlight,
+    },
+    replyTail: {
+      position: 'absolute',
+      right: -TAIL / 2,
+      top: 24,
+      width: TAIL,
+      height: TAIL,
+      backgroundColor: colors.surfaceHighlight,
+      borderTopWidth: 1.5,
+      borderRightWidth: 1.5,
+      borderColor: colors.primaryBright,
+      transform: [{ rotate: '45deg' }],
     },
     wordField: { fontSize: 22, lineHeight: 28, minHeight: 60, textAlign: 'center' },
     options: { gap: spacing.md },

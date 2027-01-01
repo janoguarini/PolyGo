@@ -75,6 +75,10 @@ export const answerInputStrings = defineStrings({
     jaImeHint: 'Escribe en romaji y toca la palabra en japonés',
     jaImeNoMatch: (typed: string) => `No hay palabras para «${typed}»`,
     placeholder: 'Escribe aquí…',
+    yourTurn: 'Tu turno: contéstale',
+    replyHint: (hint: string) => `Pista: ${hint}`,
+    replyPlaceholder: 'Escribe tu respuesta…',
+    echo: 'Eso es lo que te dijo el zorro. ¿Tú qué le contestas?',
     yourSentence: 'Tu oración',
     tapInOrder: 'Toca o arrastra las palabras',
     matchHint: (lang: LanguageConfig) =>
@@ -96,6 +100,10 @@ export const answerInputStrings = defineStrings({
     jaImeHint: 'Type in romaji and tap the Japanese word',
     jaImeNoMatch: (typed: string) => `No words for “${typed}”`,
     placeholder: 'Type here…',
+    yourTurn: 'Your turn: reply',
+    replyHint: (hint: string) => `Hint: ${hint}`,
+    replyPlaceholder: 'Type your reply…',
+    echo: 'That’s what the fox said. What would you reply?',
     yourSentence: 'Your sentence',
     tapInOrder: 'Tap or drag the words',
     matchHint: (lang: LanguageConfig) =>
@@ -117,6 +125,10 @@ export const answerInputStrings = defineStrings({
     jaImeHint: 'Escreva em romaji e toque na palavra em japonês',
     jaImeNoMatch: (typed: string) => `Nenhuma palavra para “${typed}”`,
     placeholder: 'Escreva aqui…',
+    yourTurn: 'Sua vez: responda',
+    replyHint: (hint: string) => `Dica: ${hint}`,
+    replyPlaceholder: 'Escreva sua resposta…',
+    echo: 'Isso é o que a raposa disse. O que você responde?',
     yourSentence: 'Sua frase',
     tapInOrder: 'Toque ou arraste as palavras',
     matchHint: (lang: LanguageConfig) =>
@@ -138,6 +150,10 @@ export const answerInputStrings = defineStrings({
     jaImeHint: 'Scrivi in romaji e tocca la parola in giapponese',
     jaImeNoMatch: (typed: string) => `Nessuna parola per «${typed}»`,
     placeholder: 'Scrivi qui…',
+    yourTurn: 'Tocca a te: rispondi',
+    replyHint: (hint: string) => `Suggerimento: ${hint}`,
+    replyPlaceholder: 'Scrivi la tua risposta…',
+    echo: 'Questo è ciò che ha detto la volpe. Tu cosa rispondi?',
     yourSentence: 'La tua frase',
     tapInOrder: 'Tocca o trascina le parole',
     matchHint: (lang: LanguageConfig) =>
@@ -159,6 +175,10 @@ export const answerInputStrings = defineStrings({
     jaImeNoMatch: (typed: string) => `Aucun mot pour « ${typed} »`,
     pinyinPlaceholder: 'Ex. : ni3 hao3',
     placeholder: 'Écris ici…',
+    yourTurn: 'À toi : réponds',
+    replyHint: (hint: string) => `Indice : ${hint}`,
+    replyPlaceholder: 'Écris ta réponse…',
+    echo: 'C’est ce qu’a dit le renard. Et toi, que réponds-tu ?',
     yourSentence: 'Ta phrase',
     tapInOrder: 'Touche ou fais glisser les mots',
     matchHint: (lang: LanguageConfig) =>
@@ -175,6 +195,7 @@ export const answerRecapStrings = defineStrings({
     yourAnswer: 'TU RESPUESTA',
     yourAnswerCorrect: '✓ TU RESPUESTA',
     correctAnswer: 'RESPUESTA CORRECTA',
+    couldReply: 'PODRÍAS CONTESTAR',
     alsoSaid: 'TAMBIÉN SE DICE',
   },
   en: {
@@ -182,6 +203,7 @@ export const answerRecapStrings = defineStrings({
     yourAnswer: 'YOUR ANSWER',
     yourAnswerCorrect: '✓ YOUR ANSWER',
     correctAnswer: 'CORRECT ANSWER',
+    couldReply: 'YOU COULD REPLY',
     alsoSaid: 'ALSO SAID',
   },
   'pt-BR': {
@@ -189,6 +211,7 @@ export const answerRecapStrings = defineStrings({
     yourAnswer: 'SUA RESPOSTA',
     yourAnswerCorrect: '✓ SUA RESPOSTA',
     correctAnswer: 'RESPOSTA CORRETA',
+    couldReply: 'VOCÊ PODERIA RESPONDER',
     alsoSaid: 'TAMBÉM SE DIZ',
   },
   it: {
@@ -196,6 +219,7 @@ export const answerRecapStrings = defineStrings({
     yourAnswer: 'LA TUA RISPOSTA',
     yourAnswerCorrect: '✓ LA TUA RISPOSTA',
     correctAnswer: 'RISPOSTA CORRETTA',
+    couldReply: 'POTRESTI RISPONDERE',
     alsoSaid: 'SI DICE ANCHE',
   },
   fr: {
@@ -203,6 +227,7 @@ export const answerRecapStrings = defineStrings({
     yourAnswer: 'TA RÉPONSE',
     yourAnswerCorrect: '✓ TA RÉPONSE',
     correctAnswer: 'BONNE RÉPONSE',
+    couldReply: 'TU POURRAIS RÉPONDRE',
     alsoSaid: 'ON DIT AUSSI',
   },
 });
@@ -871,9 +896,9 @@ export const promptStrings = defineStrings({
     image: 'Imagen del ejercicio',
     /** Idioma de apoyo del curso (el de la frase a traducir). */
     inSupport: (code: string) => `EN ${languageName(code, 'es').toUpperCase()}`,
-    /** Consigna de las preguntas abiertas (short_answer), en vez de «Responde en inglés». */
-    whatWouldYouAnswer: (code: string) =>
-      `¿Qué responderías en ${languageName(code, 'es').toLowerCase()}?`,
+    /** Consigna de las preguntas abiertas (short_answer): el zorro habla y tú le contestas. */
+    replyToFox: (code: string) =>
+      `Contéstale al zorro en ${languageName(code, 'es').toLowerCase()}`,
     maskedLabel: (masked: string) => `Palabra incompleta: ${masked.replace(/_/g, ' guion bajo ')}`,
     hint: (hint: string) => `Pista: ${hint}`,
     listenAgain: 'Toca para volver a escuchar · 🐢 más despacio',
@@ -885,7 +910,7 @@ export const promptStrings = defineStrings({
   en: {
     image: 'Exercise image',
     inSupport: (code: string) => `IN ${languageName(code, 'en').toUpperCase()}`,
-    whatWouldYouAnswer: (code: string) => `What would you answer in ${languageName(code, 'en')}?`,
+    replyToFox: (code: string) => `Reply to the fox in ${languageName(code, 'en')}`,
     maskedLabel: (masked: string) => `Incomplete word: ${masked.replace(/_/g, ' blank ')}`,
     hint: (hint: string) => `Hint: ${hint}`,
     listenAgain: 'Tap to listen again · 🐢 slower',
@@ -896,8 +921,7 @@ export const promptStrings = defineStrings({
   'pt-BR': {
     image: 'Imagem do exercício',
     inSupport: (code: string) => `EM ${ptName(code).toUpperCase()}`,
-    whatWouldYouAnswer: (code: string) =>
-      `O que você responderia em ${ptName(code).toLowerCase()}?`,
+    replyToFox: (code: string) => `Responda à raposa em ${ptName(code).toLowerCase()}`,
     maskedLabel: (masked: string) => `Palavra incompleta: ${masked.replace(/_/g, ' lacuna ')}`,
     hint: (hint: string) => `Dica: ${hint}`,
     listenAgain: 'Toque para ouvir de novo · 🐢 mais devagar',
@@ -908,7 +932,7 @@ export const promptStrings = defineStrings({
   it: {
     image: 'Immagine dell’esercizio',
     inSupport: (code: string) => `IN ${itName(code).toUpperCase()}`,
-    whatWouldYouAnswer: (code: string) => `Cosa risponderesti in ${itName(code).toLowerCase()}?`,
+    replyToFox: (code: string) => `Rispondi alla volpe in ${itName(code).toLowerCase()}`,
     maskedLabel: (masked: string) => `Parola incompleta: ${masked.replace(/_/g, ' spazio vuoto ')}`,
     hint: (hint: string) => `Suggerimento: ${hint}`,
     listenAgain: 'Tocca per riascoltare · 🐢 più lentamente',
@@ -919,7 +943,7 @@ export const promptStrings = defineStrings({
   fr: {
     image: 'Image de l’exercice',
     inSupport: (code: string) => `EN ${frName(code).toUpperCase()}`,
-    whatWouldYouAnswer: (code: string) => `Que répondrais-tu en ${frName(code).toLowerCase()} ?`,
+    replyToFox: (code: string) => `Réponds au renard en ${frName(code).toLowerCase()}`,
     maskedLabel: (masked: string) => `Mot incomplet : ${masked.replace(/_/g, ' blanc ')}`,
     hint: (hint: string) => `Indice : ${hint}`,
     listenAgain: 'Touche pour réécouter · 🐢 plus lentement',

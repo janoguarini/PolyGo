@@ -82,7 +82,7 @@ async function answer(correct: boolean) {
     }
   } else if (p.type === 'short_answer') {
     await fireEvent.changeText(
-      screen.getByPlaceholderText('Escribe aquí…'),
+      screen.getByPlaceholderText(/^Escribe (aquí|tu respuesta)…$/),
       correct ? e.answer : 'zzz qqq',
     );
   } else if ('options' in p) {

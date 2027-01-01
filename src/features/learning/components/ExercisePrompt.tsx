@@ -9,6 +9,7 @@ import { useStrings } from '@/i18n';
 
 import { chinesePrompt } from '../neutralPrompt';
 import { TargetText, useSessionLanguage } from '../readings';
+import { splitReply } from '../reply';
 import { markNewWordTipDone, useShowNewWordTip } from '../newWordTip';
 import { speak, spokenText } from '../speech';
 import { formatDialogue } from '@shared/dialogue';
@@ -83,6 +84,10 @@ export function ExercisePrompt({
     if (autoplay) speak(autoplay);
   }, [exercise.id, autoplay]);
 
+  // Lo que dice el zorro, sin lo que te toca contestar (eso va en tu globo: AnswerInput).
+  const reply = p.type === 'short_answer' ? splitReply(p) : null;
+  const meaning = p.type === 'short_answer' ? (reply?.meaning ?? p.translation) : '';
+
   // «Tócala para ver qué significa»: sólo la primera palabra nueva de todas; después alcanza con el
   // chip y el subrayado.
   const tipAvailable = useShowNewWordTip();
@@ -112,10 +117,9 @@ export function ExercisePrompt({
         <Text variant="heading">
           {spoken
             ? speakT.sayIn(language.code)
-            : // Preguntas abiertas: «¿Qué responderías en inglés?» en vez de «Responde en inglés». En chino
-              // la consigna del contenido queda, «en pinyin» pasa a «en chino» (se eligen caracteres).
-              p.type === 'short_answer' && language.code !== 'zh'
-              ? t.whatWouldYouAnswer(language.code)
+            : // «Contéstale al zorro en inglés» en vez de «Responde en inglés»: se ve que el que habla es él.
+              reply
+              ? t.replyToFox(language.code)
               : language.script === 'han'
                 ? chinesePrompt(exercise.prompt)
                 : exercise.prompt}
@@ -268,8 +272,14 @@ export function ExercisePrompt({
 
       {p.type === 'short_answer' ? (
         <FoxBubble pose="wave" emojis={emojis}>
-          <BubbleText text={p.question} />
-          <Text variant="caption">{formatDialogue(p.translation)}</Text>
+          <BubbleText text={reply?.line ?? p.question} />
+          {meaning ? <Text variant="caption">{formatDialogue(meaning)}</Text> : null}
+          {/* Ya respondiste y tu globo no está: queda a la vista lo que te tocaba contestar. */}
+          {answered && reply?.task ? (
+            <Text variant="caption" color="gold">
+              👉 {reply.task.text}
+            </Text>
+          ) : null}
           {/* Una escena sólo con emojis (PW) no tiene nada para escuchar. */}
           {spokenText(p.question) ? (
             <View style={styles.row}>

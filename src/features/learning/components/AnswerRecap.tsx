@@ -8,6 +8,7 @@ import { Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
 
 import { TargetText } from '../readings';
+import { splitReply } from '../reply';
 import { answerRecapStrings } from '../strings';
 import { SpeakButton } from './SpeakButton';
 
@@ -114,7 +115,13 @@ export function AnswerRecap({ exercise, verdict, answer, meaning }: Props) {
 
       <View style={styles.block}>
         <Text variant="overline" color="success">
-          {exact ? t.yourAnswerCorrect : alternative ? t.alsoSaid : t.correctAnswer}
+          {exact
+            ? t.yourAnswerCorrect
+            : alternative
+              ? t.alsoSaid
+              : payload.type === 'short_answer' && splitReply(payload)
+                ? t.couldReply
+                : t.correctAnswer}
         </Text>
         <View style={styles.answerRow}>
           <View style={styles.flex}>
