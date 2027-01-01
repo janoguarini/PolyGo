@@ -1,8 +1,13 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
-import { __setInterfaceLanguageForTests, INTERFACE_LANGUAGES } from '@/i18n';
+import { cosmeticById } from '@shared/cosmetics';
+
+import { __setInterfaceLanguageForTests, getStrings, INTERFACE_LANGUAGES } from '@/i18n';
+
+import { cosmeticStrings } from '@/features/cosmetics/strings';
 
 import type { BuyPolysOutcome, PolyPacksState } from '../../buyPolys';
+import type { Goal } from '../goal';
 import { PACKS_WITHOUT_PRICES } from '../packs';
 import { PolysStore, type StorePort } from '../PolysStore';
 
@@ -40,27 +45,34 @@ const MINE = {
 };
 const SHOPPER = { owned: new Set<string>(), onSale: null };
 
-async function open(over: Partial<StorePort> = {}) {
+const PIRATE: Goal = { kind: 'item', item: cosmeticById('skin-pirate')!, price: 850 };
+const STREAK: Goal = { kind: 'streak', days: 12, price: 250 };
+
+async function open(over: Partial<StorePort> = {}, goal: Goal | null = null) {
   const port = {
     load: jest.fn(async () => store()),
     buy: jest.fn(async (): Promise<BuyPolysOutcome> => ({ status: 'cancelled' })),
     recover: jest.fn(async () => null),
+    use: jest.fn(async (g: Goal) => ({ balance: 1290 - g.price })),
     track: jest.fn(),
     ...over,
   };
   const onShop = jest.fn();
+  const onDone = jest.fn();
   await render(
     <PolysStore
       port={port}
       balance={140}
       shopper={SHOPPER}
       mine={MINE}
+      goal={goal}
       onBack={jest.fn()}
+      onDone={onDone}
       onShop={onShop}
     />,
   );
   await act(async () => {});
-  return { port, onShop };
+  return { port, onShop, onDone };
 }
 const press = async (name: RegExp) => fireEvent.press(screen.getByRole('button', { name }));
 /** El toque tal cual llega, sin esperar a que se vuelva a dibujar. */
@@ -185,5 +197,103 @@ describe('comprar Polys', () => {
     __setInterfaceLanguageForTests(ui);
     await open();
     expect(JSON.stringify(screen.toJSON())).not.toMatch(/undefined|\[object/);
+  });
+});
+
+describe('con una meta', () => {
+  const paid = async (): Promise<BuyPolysOutcome> => ({
+    status: 'success',
+    polys: 1150,
+    balance: 1290,
+  });
+
+  it('elige el más chico que alcanza y sólo esa etiqueta', async () => {
+    const { port } = await open({}, PIRATE);
+    expect(pack(1150).props.accessibilityLabel).toContain('Te alcanza');
+    expect(pack(5000).props.accessibilityLabel).not.toContain('Rinde más');
+    expect(screen.getByText('Pirata')).toBeTruthy();
+    expect(screen.getByText(/Te sobran/)).toHaveTextContent('¡Te alcanza! Te sobran 440');
+    expect(screen.getByLabelText('Tienes 140 Polys. Te faltan 710.')).toBeTruthy();
+    expect(port.track).toHaveBeenCalledWith('polys_store_viewed', {
+      origin: 'item',
+      item_id: 'skin-pirate',
+      missing: 710,
+    });
+  });
+
+  it('con uno que no alcanza: candado, cuánto falta, y se puede comprar igual', async () => {
+    const { port, onShop } = await open(
+      { buy: jest.fn(async () => ({ status: 'success', polys: 200, balance: 340 }) as const) },
+      PIRATE,
+    );
+    await fireEvent.press(pack(200));
+    expect(screen.getByTestId('goal-dim')).toBeTruthy();
+    expect(screen.getByText(/todavía te faltan/)).toHaveTextContent(
+      'Con este todavía te faltan 510',
+    );
+    await press(/Comprar 200/);
+    expect(port.buy).toHaveBeenCalledTimes(1);
+    await screen.findByTestId('win');
+    expect(screen.queryByText('Estrenar Pirata')).toBeNull();
+    await press(/Elegir en la Tienda/);
+    expect(onShop).toHaveBeenCalledWith('skin-pirate');
+  });
+
+  it('pagar no gasta nada; estrenar gasta una sola vez aunque se toque dos', async () => {
+    let finish: (r: { balance: number; equipped: boolean }) => void = () => {};
+    const use = jest.fn(
+      () => new Promise<{ balance: number; equipped: boolean }>((r) => (finish = r)),
+    );
+    const { onDone } = await open({ buy: paid, use }, PIRATE);
+    await press(/Comprar 1\.150/);
+    const button = await screen.findByRole('button', { name: 'Estrenar Pirata' });
+    expect(use).not.toHaveBeenCalled();
+    await act(async () => {
+      tap(button);
+      tap(button);
+    });
+    expect(use).toHaveBeenCalledTimes(1);
+    await act(async () => finish({ balance: 440, equipped: false }));
+    expect(screen.getByText('Pirata ya es tuyo')).toBeTruthy();
+    expect(screen.getByText(/Te quedan/)).toHaveTextContent('Te quedan 440 Polys.');
+    expect(screen.getByText(getStrings(cosmeticStrings).stored('Pirata'))).toBeTruthy();
+    await press(/Seguir/);
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it('racha: recuperar gasta una vez y dice los días', async () => {
+    const use = jest.fn(async () => ({ balance: 1040 }));
+    await open({ buy: paid, use }, STREAK);
+    expect(screen.getByText('Recupera tus 12 días')).toBeTruthy();
+    expect(pack(200).props.accessibilityState).toMatchObject({ checked: true });
+    await press(/Comprar 200/);
+    const button = await screen.findByRole('button', { name: 'Recuperar mi racha' });
+    await act(async () => {
+      tap(button);
+      tap(button);
+    });
+    expect(use).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('12 días, a salvo')).toBeTruthy();
+  });
+
+  it('si falla, lo dice y se puede reintentar', async () => {
+    const use = jest
+      .fn<Promise<{ balance: number }>, []>()
+      .mockRejectedValueOnce(new Error('x'))
+      .mockResolvedValue({ balance: 440 });
+    await open({ buy: paid, use }, PIRATE);
+    await press(/Comprar 1\.150/);
+    await screen.findByText('Estrenar Pirata');
+    await press(/Estrenar/);
+    expect(await screen.findByText(/Tus Polys siguen en tu saldo/)).toBeTruthy();
+    await press(/Estrenar/);
+    expect(await screen.findByText('Pirata ya es tuyo')).toBeTruthy();
+  });
+
+  it('sin confirmar no festeja ni deja gastar', async () => {
+    await open({ buy: async () => ({ status: 'confirming' }) }, PIRATE);
+    await press(/Comprar 1\.150/);
+    expect(await screen.findByText(/Pago recibido/)).toBeTruthy();
+    expect(screen.queryByText(/Estrenar/)).toBeNull();
   });
 });

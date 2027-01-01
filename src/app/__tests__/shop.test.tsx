@@ -5,13 +5,14 @@ import ShopScreen from '../shop';
 const mockBuy = jest.fn();
 const mockPush = jest.fn();
 let mockBalance = 10_000;
+let mockParams: { item?: string; visit?: string } = {};
 
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
 jest.mock('@/features/profile/components/MyPlayerCard', () => ({ MyPlayerCard: () => null }));
 jest.mock('@/features/polys/DailyEarningsCard', () => ({ DailyEarningsCard: () => null }));
 jest.mock('expo-router', () => ({
   router: { back: jest.fn(), push: (...a: unknown[]) => mockPush(...a) },
-  useLocalSearchParams: () => ({}),
+  useLocalSearchParams: () => mockParams,
 }));
 jest.mock('expo-haptics', () => ({
   notificationAsync: jest.fn(),
@@ -74,6 +75,16 @@ describe('tienda: barra fija de compra', () => {
     await render(<ShopScreen />);
     await fireEvent.press(screen.getByText('Explorador'));
     await fireEvent.press(screen.getByText('Conseguir Polys'));
-    expect(mockPush).toHaveBeenCalledWith('/buy-polys');
+    expect(mockPush).toHaveBeenCalledWith('/buy-polys?item=skin-explorer');
+  });
+
+  it('al volver de Comprar Polys queda elegido el artículo que trae', async () => {
+    mockBalance = 10_000;
+    mockParams = {};
+    const view = await render(<ShopScreen />);
+    mockParams = { item: 'skin-dj', visit: '1' };
+    await view.rerender(<ShopScreen />);
+    await fireEvent.press(screen.getByText('Desbloquear por 500'));
+    expect(mockBuy).toHaveBeenCalledWith('skin-dj', expect.anything());
   });
 });

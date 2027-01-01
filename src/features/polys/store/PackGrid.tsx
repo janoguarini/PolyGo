@@ -188,7 +188,10 @@ function PackCard({
             style={[
               styles.price,
               !wide && styles.centered,
-              { fontSize: long ? (wide ? 13 : 14) : sizes.price, lineHeight: sizes.priceLine },
+              {
+                fontSize: off || (long && wide) ? 13 : long ? 14 : sizes.price,
+                lineHeight: sizes.priceLine,
+              },
               checked && styles.priceOn,
             ]}
             numberOfLines={1}

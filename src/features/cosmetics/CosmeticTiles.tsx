@@ -367,7 +367,7 @@ export function CosmeticAction({
             label={t.getPolys}
             variant="gold"
             icon={<PolyCoin size={20} />}
-            onPress={() => router.push('/buy-polys' as Href)}
+            onPress={() => router.push(`/buy-polys?item=${item.id}` as Href)}
           />
           {combos}
         </View>

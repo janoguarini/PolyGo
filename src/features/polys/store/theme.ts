@@ -21,5 +21,7 @@ export const PACK_ART: Record<PolyProductId, ImageSourcePropType> = {
   polygo_polys_5000: require('../../../../assets/rewards/polys/pack-5000.webp'),
 };
 
+export const STREAK_FLAME: ImageSourcePropType = require('../../../../assets/rewards/polys/streak-flame.webp');
+
 /** La moneda ilustrada, sólo de esta pantalla: el resto de la app usa PolyCoin. */
 export const COIN: ImageSourcePropType = require('../../../../assets/rewards/polys/coin.webp');

@@ -24,8 +24,11 @@ import { playSound, type SoundEffect } from '@/lib/sounds';
 
 import type { BuyPolysOutcome, PolyPackOffer, PolyPacksState, PolysSyncResult } from '../buyPolys';
 import { buyPolysStrings } from '../buyPolysStrings';
+import { cosmeticStrings } from '@/features/cosmetics/strings';
 import { Figure, type Outfit } from './Figure';
 import { formatPolys } from './formatPolys';
+import { goalPack, smallestFit, type Goal } from './goal';
+import { GoalFigure, GoalShowcase, wearing } from './GoalShowcase';
 import { GoldButton } from './GoldButton';
 import { MIN_BOTTOM, storeLayout } from './layout';
 import { LookShowcase } from './LookShowcase';
@@ -44,7 +47,17 @@ import { C, COIN, PACK_ART } from './theme';
 import { CountUp, WinScreen } from './WinScreen';
 
 export type StoreEvent =
-  'polys_store_viewed' | 'polys_pack_selected' | 'polys_purchase_started' | 'polys_purchase_result';
+  | 'polys_store_viewed'
+  | 'polys_pack_selected'
+  | 'polys_purchase_started'
+  | 'polys_purchase_result'
+  | 'polys_goal_used';
+
+export interface UsedGoal {
+  balance: number;
+  /** false: se compró pero quedó guardado, porque no combina con el avatar. */
+  equipped?: boolean;
+}
 
 /** Lo que toca la tienda y el servidor. La prueba de Configuración pasa uno simulado. */
 export interface StorePort {
@@ -52,6 +65,8 @@ export interface StorePort {
   buy: (pack: PolyPackOffer, balance: number | null) => Promise<BuyPolysOutcome>;
   /** Acredita compras pagadas que habían quedado sin acreditar. */
   recover: () => Promise<PolysSyncResult | null>;
+  /** Gasta los Polys en la meta. Falla si el servidor no lo hizo. */
+  use: (goal: Goal) => Promise<UsedGoal>;
   track: (event: StoreEvent, props: Record<string, string | number | null>) => void;
 }
 
@@ -61,6 +76,26 @@ const PICK_SOUNDS: readonly SoundEffect[] = ['star1', 'star1', 'star2', 'star3',
 interface Credited {
   polys: number;
   balance: number | null;
+  /** La meta que tenía al pagar: con el saldo nuevo ya le alcanza y deja de serlo. */
+  goal: Goal | null;
+}
+
+function cheer() {
+  playSound('complete');
+  void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+}
+
+/** De dónde viene y cuánto le falta, para la medición. Sin montos de dinero. */
+function aboutGoal(
+  goal: Goal | null,
+  balance: number | undefined,
+): Record<string, string | number> {
+  if (!goal) return { origin: 'balance' };
+  return {
+    origin: goal.kind,
+    ...(goal.kind === 'item' ? { item_id: goal.item.id } : null),
+    ...(balance === undefined ? null : { missing: Math.max(0, goal.price - balance) }),
+  };
 }
 
 /**
@@ -72,8 +107,10 @@ export function PolysStore({
   balance,
   shopper,
   mine,
+  goal = null,
   banner,
   onBack,
+  onDone,
   onShop,
 }: {
   port: StorePort;
@@ -81,13 +118,18 @@ export function PolysStore({
   balance: number | undefined;
   shopper: Omit<Shopper, 'avatarId'> | null;
   mine: Outfit | null;
+  /** Para qué le faltan Polys. undefined mientras se averigua; null sin meta. */
+  goal?: Goal | null | undefined;
   /** Aviso fijo arriba de todo (la prueba dice que no cobra). */
   banner?: string;
   onBack: () => void;
+  /** Después de estrenar o de recuperar la racha: vuelve a donde estaba. */
+  onDone: () => void;
   /** A la Tienda, con ese artículo elegido. */
   onShop: (itemId: string | null) => void;
 }) {
   const t = useStrings(buyPolysStrings);
+  const cosmetics = useStrings(cosmeticStrings);
   const language = useInterfaceLanguage();
   const insets = useSafeAreaInsets();
   const window = useWindowDimensions();
@@ -100,8 +142,16 @@ export function PolysStore({
   const [buying, setBuying] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [credited, setCredited] = useState<Credited | null>(null);
+  const [using, setUsing] = useState(false);
+  const [useFailed, setUseFailed] = useState(false);
+  const [used, setUsed] = useState<{ goal: Goal; result: UsedGoal } | null>(null);
   /** Se marca en el mismo toque: dos toques seguidos no abren dos pagos. */
   const paying = useRef(false);
+  const spending = useRef(false);
+  const goalNow = useRef(goal);
+  useEffect(() => {
+    goalNow.current = goal;
+  }, [goal]);
 
   const load = useCallback(() => {
     void port.load().then(setState);
@@ -109,9 +159,9 @@ export function PolysStore({
   useEffect(load, [load]);
 
   const celebrate = useCallback((won: Credited) => {
-    playSound('complete');
-    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    cheer();
     setMessage(null);
+    setUseFailed(false);
     setCredited(won);
   }, []);
 
@@ -121,43 +171,53 @@ export function PolysStore({
     useCallback(() => {
       void port.recover().then((r) => {
         if (r && r.credited > 0 && !paying.current) {
-          celebrate({ polys: r.credited, balance: r.balance });
+          celebrate({ polys: r.credited, balance: r.balance, goal: goalNow.current ?? null });
         }
       });
     }, [port, celebrate]),
   );
 
+  const about = aboutGoal(goal ?? null, balance);
+  const viewed = useRef(false);
   useEffect(() => {
-    port.track('polys_store_viewed', { origin: 'balance' });
-  }, [port]);
+    if (viewed.current || goal === undefined) return;
+    viewed.current = true;
+    port.track('polys_store_viewed', about);
+  }, [port, goal, about]);
 
   useEffect(() => {
-    if (!credited) return;
+    if (!credited && !used) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      setCredited(null);
+      if (used) onDone();
+      else if (!spending.current) setCredited(null);
       return true;
     });
     return () => sub.remove();
-  }, [credited]);
+  }, [credited, used, onDone]);
 
   const loading = state === null;
   const packs = state?.packs ?? PACKS_WITHOUT_PRICES;
   const valid = packs.find((p) => p.productId === picked && (loading || forSale(p)));
-  const pack = valid ?? packs.find((p) => p.productId === defaultPack(packs))!;
+  const wanted = goal && balance !== undefined ? goalPack(packs, balance, goal.price) : null;
+  const pack = valid ?? packs.find((p) => p.productId === (wanted ?? defaultPack(packs)))!;
   const look = shopper && mine ? lookFor(pack.polys, { ...shopper, avatarId: mine.avatarId }) : [];
 
   const best = bestValue(packs);
-  const tags: Partial<Record<PolyProductId, string>> = {
-    ...(best ? { [best]: t.bestValue } : null),
-    [RECOMMENDED]: t.recommended,
-  };
+  const fit = wanted
+    ? smallestFit([packs.find((p) => p.productId === wanted)!], balance!, goal!.price)
+    : null;
+  const tags: Partial<Record<PolyProductId, string>> = goal
+    ? fit
+      ? { [fit]: t.fits }
+      : {}
+    : { ...(best ? { [best]: t.bestValue } : null), [RECOMMENDED]: t.recommended };
 
   const select = (next: PolyPackOffer) => {
     if (next.productId === pack.productId || paying.current) return;
     setPicked(next.productId);
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     playSound(PICK_SOUNDS[packs.indexOf(next)] ?? 'star1');
-    port.track('polys_pack_selected', { origin: 'balance', product_id: next.productId });
+    port.track('polys_pack_selected', { ...about, product_id: next.productId });
   };
 
   const buy = async () => {
@@ -166,7 +226,7 @@ export function PolysStore({
     setMessage(null);
     setBuying(true);
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    const event = { origin: 'balance', product_id: pack.productId };
+    const event = { ...about, product_id: pack.productId };
     port.track('polys_purchase_started', event);
     const outcome = await port
       .buy(pack, balance ?? null)
@@ -176,7 +236,7 @@ export function PolysStore({
     port.track('polys_purchase_result', { ...event, result: outcome.status });
     switch (outcome.status) {
       case 'success':
-        return celebrate(outcome);
+        return celebrate({ ...outcome, goal: goal ?? null });
       case 'cancelled':
         return; // cerró la hoja de pago: no es un error
       case 'confirming':
@@ -192,6 +252,25 @@ export function PolysStore({
       default:
         return setMessage(t.error);
     }
+  };
+
+  /** Gasta los Polys en la meta, una sola vez por más que se toque dos. */
+  const spend = async (target: Goal) => {
+    if (spending.current) return;
+    spending.current = true;
+    setUseFailed(false);
+    setUsing(true);
+    const result = await port.use(target).catch(() => null);
+    spending.current = false;
+    setUsing(false);
+    port.track('polys_goal_used', {
+      ...aboutGoal(target, undefined),
+      result: result ? 'success' : 'error',
+    });
+    if (!result) return setUseFailed(true);
+    cheer();
+    setCredited(null);
+    setUsed({ goal: target, result });
   };
 
   const retry = () => {
@@ -217,8 +296,42 @@ export function PolysStore({
   ) : null;
   const top = banner ? 0 : insets.top;
 
+  const nameOf = (g: Goal) => (g.kind === 'item' ? cosmetics.name(g.item) : '');
+
+  if (used) {
+    const { goal: target, result } = used;
+    const left = formatPolys(result.balance, language);
+    const title = target.kind === 'item' ? t.worn(nameOf(target)) : t.saved(target.days);
+    return (
+      <View style={styles.root}>
+        <StatusBar style="light" />
+        {sign}
+        <WinScreen
+          key="used"
+          art={mine ? <GoalFigure goal={target} mine={mine} size={sizes.winFigure} /> : null}
+          title={
+            <Text style={styles.winTitle} accessibilityRole="header">
+              {title}
+            </Text>
+          }
+          body={t.left(left)}
+          accent={left}
+          say={`${title}. ${t.left(left)}`}
+          notice={result.equipped === false ? cosmetics.stored(nameOf(target)) : null}
+          fire={target.kind === 'streak'}
+          primary={{ label: t.go, onPress: onDone }}
+          sizes={sizes}
+          insets={{ top, bottom: insets.bottom }}
+          moving={moving}
+        />
+      </View>
+    );
+  }
+
   if (credited) {
     const total = credited.balance === null ? '' : formatPolys(credited.balance, language);
+    const target = credited.goal;
+    const ready = target !== null && (credited.balance ?? balance ?? 0) >= target.price;
     const won =
       shopper && mine ? lookFor(credited.polys, { ...shopper, avatarId: mine.avatarId }) : [];
     const body = total ? t.nowHave(total) : null;
@@ -227,6 +340,7 @@ export function PolysStore({
         <StatusBar style="light" />
         {sign}
         <WinScreen
+          key="credited"
           art={
             <Figure size={sizes.winArt} name="pack">
               <AppImage
@@ -240,13 +354,23 @@ export function PolysStore({
           body={body}
           accent={total}
           say={`+${t.polys(formatPolys(credited.polys, language))}. ${body ?? ''}`}
-          primary={{
-            label: t.toShop,
-            onPress: () => {
-              setCredited(null);
-              onShop(won[0]?.id ?? null);
-            },
-          }}
+          notice={useFailed ? t.useFailed : null}
+          primary={
+            ready
+              ? {
+                  label: target.kind === 'item' ? t.wear(nameOf(target)) : t.repair,
+                  loading: using,
+                  onPress: () => void spend(target),
+                }
+              : {
+                  label: t.toShop,
+                  onPress: () => {
+                    setCredited(null);
+                    // Si todavía le falta para el artículo, a ese artículo; si no, al primero del look.
+                    onShop((target?.kind === 'item' ? target.item.id : won[0]?.id) ?? null);
+                  },
+                }
+          }
           secondary={{ label: t.later, onPress: () => setCredited(null) }}
           sizes={sizes}
           insets={{ top, bottom: insets.bottom }}
@@ -255,6 +379,13 @@ export function PolysStore({
       </View>
     );
   }
+
+  const scene =
+    goal === undefined
+      ? null
+      : goal
+        ? mine && wearing(goal, mine).backgroundId
+        : (look.find((i) => i.kind === 'background')?.id ?? null);
 
   return (
     <View style={styles.root} onLayout={(e) => setHeight(e.nativeEvent.layout.height)}>
@@ -270,7 +401,8 @@ export function PolysStore({
         <View style={[styles.stage, { paddingTop: top }]}>
           <View style={styles.scene}>
             <Scene
-              backgroundId={look.find((i) => i.kind === 'background')?.id ?? null}
+              backgroundId={scene}
+              glow={goal?.kind === 'streak' ? 'fire' : 'violet'}
               moving={moving}
             />
           </View>
@@ -305,12 +437,22 @@ export function PolysStore({
             </View>
           </View>
           <View style={[styles.hero, { minHeight: sizes.hero, paddingBottom: sizes.heroBottom }]}>
-            <LookShowcase
-              polys={pack.polys}
-              look={look}
-              mine={shopper ? mine : null}
-              sizes={sizes}
-            />
+            {goal && balance !== undefined ? (
+              <GoalShowcase
+                goal={goal}
+                balance={balance}
+                polys={pack.polys}
+                mine={mine}
+                sizes={sizes}
+              />
+            ) : (
+              <LookShowcase
+                polys={pack.polys}
+                look={goal === undefined ? [] : look}
+                mine={shopper && goal !== undefined ? mine : null}
+                sizes={sizes}
+              />
+            )}
           </View>
         </View>
         <PackGrid
@@ -363,7 +505,8 @@ const styles = StyleSheet.create({
   stage: { flexGrow: 1 },
   // El dibujo llega hasta arriba de todo y se funde justo antes de los packs.
   scene: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 20 },
-  bar: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14 },
+  // Por encima de la capa oscura de la meta.
+  bar: { zIndex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14 },
   back: {
     width: 44,
     height: 44,
@@ -423,6 +566,14 @@ const styles = StyleSheet.create({
   retry: { minHeight: 44, paddingHorizontal: 20, justifyContent: 'center' },
   retryText: { fontSize: 15, lineHeight: 20, fontWeight: '900', color: C.gold },
   legal: { fontSize: 12, color: C.muted, textAlign: 'center' },
+  winTitle: {
+    fontSize: 31,
+    lineHeight: 36,
+    fontWeight: '900',
+    letterSpacing: -0.9,
+    color: C.white,
+    textAlign: 'center',
+  },
   banner: {
     paddingBottom: 4,
     paddingHorizontal: 14,

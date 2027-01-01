@@ -76,6 +76,7 @@ export type AnalyticsEvent =
   | 'polys_pack_selected'
   | 'polys_purchase_started'
   | 'polys_purchase_result'
+  | 'polys_goal_used'
   | 'plus_viewed'
   // Qué mostró, qué plan tocó y si cerró sin comprar (nunca con la prueba simulada).
   | 'plus_ready'

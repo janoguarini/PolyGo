@@ -1,4 +1,5 @@
 import * as Haptics from 'expo-haptics';
+import { router, type Href } from 'expo-router';
 import { Flame, Snowflake } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -16,6 +17,7 @@ import {
   themedStyles,
 } from '@/design-system';
 import { FormMessage } from '@/features/auth/FormMessage';
+import { cosmeticStrings } from '@/features/cosmetics/strings';
 import { daysLabel } from '@/features/learning/streak';
 import { useStrings } from '@/i18n';
 import { toUserMessage } from '@/lib/errors';
@@ -76,9 +78,10 @@ export function StreakRepairCard({ offer }: { offer: StreakRepairOffer }) {
   const styles = useStyles();
   const t = useStrings(polysStrings);
   const polys = usePolys();
+  const { getPolys } = useStrings(cosmeticStrings);
   const repair = useRepairStreak();
   const balance = polys.data?.balance ?? 0;
-  const short = balance < offer.price;
+  const short = polys.data !== undefined && balance < offer.price;
 
   if (repair.isSuccess) {
     return (
@@ -118,14 +121,23 @@ export function StreakRepairCard({ offer }: { offer: StreakRepairOffer }) {
           </Text>
         </View>
       </View>
-      <Button
-        label={t.repairFor(offer.price)}
-        icon={<PolyCoin size={20} />}
-        disabled={short}
-        loading={repair.isPending}
-        accessibilityHint={t.costHint(offer.price, balance)}
-        onPress={() => repair.mutate(undefined, { onSuccess: celebrate })}
-      />
+      {short ? (
+        <Button
+          label={getPolys}
+          variant="gold"
+          icon={<PolyCoin size={20} />}
+          onPress={() => router.push('/buy-polys?goal=streak' as Href)}
+        />
+      ) : (
+        <Button
+          label={t.repairFor(offer.price)}
+          icon={<PolyCoin size={20} />}
+          disabled={!polys.data}
+          loading={repair.isPending}
+          accessibilityHint={t.costHint(offer.price, balance)}
+          onPress={() => repair.mutate(undefined, { onSuccess: celebrate })}
+        />
+      )}
       {short ? (
         <Text variant="caption" align="center">
           {t.short(offer.price - balance)}

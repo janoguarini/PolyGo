@@ -17,6 +17,7 @@ import type { StoryAchievement } from '@/features/share/story/content';
 import { StoryShareView } from '@/features/share/story/StoryShareView';
 import { useInterfaceLanguage } from '@/i18n';
 
+import { POLYS_CASES, PolysStorePreview, type PolysCase } from './PolysStorePreview';
 import { testNotices, type TestNotice } from './notices';
 
 type Ask = 'signup' | 'streak_lost' | 'rank_up' | 'prompt';
@@ -43,6 +44,7 @@ export function ReleaseDevPanel() {
   const language = useMyProfile().data?.profile.target_language ?? 'en';
   const [ask, setAsk] = useState<Ask | null>(null);
   const [story, setStory] = useState<StoryAchievement | null>(null);
+  const [polys, setPolys] = useState<PolysCase | null>(null);
   const [note, setNote] = useState<string | null>(null);
   if (!forceAllowed()) return null;
 
@@ -102,6 +104,23 @@ export function ReleaseDevPanel() {
         <Button key={label} label={label} variant="secondary" onPress={() => setStory(a)} />
       ))}
 
+      <Text variant="heading">Pantalla de Polys</Text>
+      <Text variant="caption">
+        Con 140 Polys de ejemplo y una compra simulada: no cobra, no suma ni gasta nada.
+      </Text>
+      {POLYS_CASES.map(([id, label]) => (
+        <Button key={id} label={label} variant="secondary" onPress={() => setPolys(id)} />
+      ))}
+
+      <Modal
+        visible={polys !== null}
+        animationType="slide"
+        statusBarTranslucent
+        navigationBarTranslucent
+        onRequestClose={() => setPolys(null)}
+      >
+        {polys ? <PolysStorePreview name={polys} onClose={() => setPolys(null)} /> : null}
+      </Modal>
       <Modal visible={ask === 'signup'} animationType="fade" onRequestClose={close}>
         <SignupPushScreen preview onDone={close} />
       </Modal>

@@ -36,6 +36,21 @@ RevenueCat ── webhook ──► plus-store  (mismo camino: recuperación si 
 - Medición (`polys_store_viewed`, `polys_pack_selected`, `polys_purchase_started`, `polys_purchase_result`): origen,
   artículo, producto, cuánto falta y resultado. Nunca montos de dinero.
 
+## Con una meta
+
+- Se llega con `?item=<id>` (Tienda y Personalizar, `CosmeticAction`) o `?goal=streak` (`StreakRepairCard`) cuando
+  no alcanza. La ruta sólo dice cuál: el precio sale del catálogo y los días, de `get_streak_repair`
+  (`store/goal.ts`). Se revisa al volver a la pantalla; si ya no tiene sentido, va la pantalla sin meta.
+- Queda elegido el pack más chico que alcanza con su saldo, con «Te alcanza».
+- Pagar **nunca** gasta los Polys. Después del festejo, «Estrenar …» o «Recuperar mi racha» usan `useBuyCosmetic` y
+  `useRepairStreak`. Si falla, los Polys quedan en el saldo y se puede reintentar (`polys_goal_used` mide los dos).
+- Lo que no alcanza se ve apagado con una capa oscura: el filtro de grises de React Native no anda en iPhone.
+
+## Probar sin comprar
+
+Configuración → herramientas internas → «Pantalla de Polys»: cinco casos con 140 Polys de ejemplo, los componentes
+reales y todo simulado (`src/features/devPanel/PolysStorePreview.tsx`).
+
 ## Seguridad
 
 - **La app nunca acredita** ni manda cantidades, precios o ids libres: `store_credit_poly_purchases` sólo
