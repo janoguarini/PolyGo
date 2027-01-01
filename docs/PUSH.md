@@ -82,7 +82,8 @@ entrar, uno.
   (`pushTrack.ts`).
 - **`ultimo-momento`** (sólo dentro de `avisos-nuevos`): en lugar de la de las 21, a las 23:20 en iPhone
   («muere en 40 minutos») o a las 22:50 en Android («a medianoche»: sin permiso de alarmas exactas puede
-  llegar tarde). Dos noches ignoradas y vuelve a las 21.
+  llegar tarde). Dos noches ignoradas y vuelve a las 21. A quien tiene «Salva tu racha» del servidor no le toca
+  ni cuenta como participante: recibe la de las 21 y el cartel de las 22.
 
 El día del aviso «tu prueba termina» (2 días antes del cobro) es sólo suyo en los dos calendarios, haya sonado
 o no. Mientras no se sabe si hay prueba (sin red, la tienda no contesta), el ya programado no se toca:
@@ -114,3 +115,6 @@ Desafíos, salas, ventas y solicitudes de amistad salen por **un solo módulo**,
   (`off`, `testers` u `on`; los probadores son los de `coach_testers`).
 - **Cada 15 minutos** `push_tick()` (pg_cron) mira si hay algo pendiente; sólo entonces llama a
   `push-worker` (pg_net). La dirección y la clave viven en la tabla `push_worker`, nunca en el repositorio.
+- **«Salva tu racha»** en la pantalla de bloqueo del iPhone: `push-worker` la arranca a las 22 y la cierra. Va
+  directo a Apple, sin sonido, con el interruptor `streak_lock_alert` (docs/STREAK_LOCK_ALERT.md).
+- Los pasos de `push-worker` son independientes: si uno falla, los otros siguen.

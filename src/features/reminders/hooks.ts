@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 
 import { track } from '@/lib/analytics';
 
+import { useAuth } from '@/features/auth/AuthProvider';
 import { EXPERIMENTS, useBackgroundExperiment } from '@/features/experiments';
 import { useLearningSummary } from '@/features/learning/hooks';
 import { trialNoticeAt, type ActiveTrial } from '@/features/plus/trial';
@@ -12,6 +13,7 @@ import { useTrialState } from '@/features/plus/useTrial';
 import type { PushAskSource } from '@/features/push/ask';
 import { usePhonePermission, type PermissionResult } from '@/features/push/permission';
 import { getStrings, useInterfaceLanguage, useLocale } from '@/i18n';
+import { useStreakAlertOn } from '@/features/widgets/streakAlertDevice';
 import { plusTrialStrings } from '@/i18n/screens/plusTrial';
 
 import {
@@ -103,22 +105,26 @@ export function useReminderSync() {
   const inNew =
     useBackgroundExperiment(EXPERIMENTS.newPushes, granted && smart !== undefined) === 'test';
   const ctx = usePlanContext(inNew, smart);
-  const lastMoment =
-    useBackgroundExperiment(
-      EXPERIMENTS.lastMoment,
-      Boolean(
-        ctx &&
-        p &&
-        lastMomentEligible({
-          prefs: p,
-          track: EMPTY_TRACK,
-          streakDays: ctx.streakDays,
-          activeToday: ctx.activeToday,
-          streakFreezes,
-          freezePending,
-        }),
-      ),
-    ) === 'test';
+  // Quien tiene «Salva tu racha» del servidor ya recibe ese cartel a las 22: ni el de las 23:20 ni la prueba.
+  // Mientras no se sabe (null), tampoco entra.
+  const lockAlert = useStreakAlertOn(useAuth().session?.user.id ?? null);
+  const lastMomentVariant = useBackgroundExperiment(
+    EXPERIMENTS.lastMoment,
+    Boolean(
+      lockAlert === false &&
+      ctx &&
+      p &&
+      lastMomentEligible({
+        prefs: p,
+        track: EMPTY_TRACK,
+        streakDays: ctx.streakDays,
+        activeToday: ctx.activeToday,
+        streakFreezes,
+        freezePending,
+      }),
+    ),
+  );
+  const lastMoment = lockAlert !== true && lastMomentVariant === 'test';
 
   useEffect(() => {
     if (!p || streakDays === undefined || activeToday === undefined) return;

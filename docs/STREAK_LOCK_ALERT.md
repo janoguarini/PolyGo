@@ -1,7 +1,7 @@
 # Alerta de racha en la pantalla de bloqueo (iOS)
 
-**Estado (2026-11-29):** parte A (app) hecha en local, sin commit y sin build. Parte B (servidor, push)
-preparada a medias: migración en `supabase/pending/`, envío por APNs sin hacer. Nada en producción.
+**Estado (2026-12-31):** la app (parte A) y el servidor que la arranca con la app cerrada (parte B) están en el
+repositorio. La migración de la parte B está preparada y **sin aplicar**; el interruptor nace apagado.
 
 Independiente del widget «Racha» de la pantalla de inicio (no se tocó) y de la lógica de rachas: todo
 sale del resumen del servidor (`get_learning_summary`) que ya usa la app.
@@ -16,16 +16,18 @@ sale del resumen del servidor (`get_learning_summary`) que ya usa la app.
 | Cuándo alerta | Siempre presente; alerta en las últimas 2 h si el día sigue pendiente | Sólo en las últimas 2 h, con el día pendiente |
 | Archivos | `src/widgets/PolygoStreakAlert.ios.tsx` | `src/widgets/StreakAlertActivity.ios.tsx` |
 
-Lógica pura: `src/features/widgets/streakAlert.ts` (tests: `__tests__/streakAlert.test.ts`).
+Reglas, textos (5 idiomas) y contenido, compartidos con el servidor: `shared/streakAlert.ts`.
+Línea de tiempo y plan de la app: `src/features/widgets/streakAlert.ts` (tests: `__tests__/streakAlert.test.ts`).
 Sincronización: `streakAlertSync.ts` + `useStreakAlertSync.ts` (montado en `src/app/(tabs)/_layout.tsx`).
-Textos (5 idiomas): `streakAlertStrings.ts`. Imágenes: `assets/widgets/lock/sad-{hourglass,please,panic,raincloud}.png`
+El teléfono en el servidor: `streakAlertDevice.ts`. Imágenes: `assets/widgets/lock/sad-{hourglass,please,panic,raincloud}.png`
 (1086 × 362, a sangre: iOS redondea el banner).
 
 ## Reglas
 
-- **Alerta:** faltan 2 h o menos para la medianoche local (zona del teléfono, la misma del resumen),
-  el día está pendiente (`active_today = false`) y hay racha (`streak_days > 0`). Sin racha no hay nada
-  que salvar: queda discreto («Empieza tu racha hoy»).
+- **Alerta:** desde las 22:00 locales hasta la medianoche, si la racha **se corta de verdad** esa noche: hay
+  racha (`streak_days > 0`), falta la lección (`active_today = false`) y ningún protector cubre el día
+  (`freeze_pending + 1 > streak_freezes`). Es `atRisk`; en la base, `streak_alerts_due`. Sin racha queda
+  discreto («Empieza tu racha hoy»).
 - **Cronómetro:** `Text timerInterval` de SwiftUI, de las 22 h a la medianoche real. Lo avanza el
   sistema cada segundo **sin recargar el widget** (no consume el presupuesto de WidgetKit).
 - **Al completar la lección:** la app invalida el resumen; con `active_today = true` el widget vuelve a
@@ -53,20 +55,71 @@ Textos (5 idiomas): `streakAlertStrings.ts`. Imágenes: `assets/widgets/lock/sad
   «¡Mañana hay revancha!» hasta que la app o el servidor las cierren.
 - Si el usuario las desactivó en Ajustes, `start` falla en silencio y queda sólo el widget.
 
-## Parte B — servidor (pendiente)
+## Parte B — el servidor
 
-1. Migración `supabase/pending/20270120120000_live_activity_tokens.sql` (sin aplicar): tabla de tokens
-   push-to-start y `register_live_activity_token()`. La app ya registra el token.
-2. Falta: función programada (cada 15 min) que, para cada token cuya zona esté entre las 22:00 y 22:14,
-   pregunte el resumen del usuario y, si el día sigue pendiente con racha, mande un push APNs
-   `liveactivity` con `"event": "start"`, `"attributes-type": "LiveActivityAttributes"`,
-   `"attributes": {"url": "polygo://"}` y `"content-state": {"name": "StreakAlert", "props": "<JSON>"}`
-   (el formato de expo-widgets). Y a la medianoche, `"event": "end"`.
-3. Requiere: clave APNs (.p8, Key ID, Team ID) como secretos de la función, y autorización para
-   aplicar la migración y desplegar.
+La Live Activity también sale con la app cerrada (iOS 17.2+). Migración
+`supabase/pending/20270510120000_streak_lock_alert.sql`, envío en `shared/streakAlertPush.ts` y
+`shared/apns.ts`, dentro de `push-worker` (docs/PUSH.md).
+
+**A quién.** Entre las 22:00 y las 22:45 del reloj del teléfono, con la regla de arriba. La racha sale de
+`streak_state()`, la misma función que usa `get_learning_summary`. Respeta los recordatorios de PolyGo, no el
+permiso de notificaciones: iOS maneja las Actividades en vivo aparte, y si están apagadas no entrega token.
+
+**Una por teléfono y por noche.** La clave de `streak_alert_nights` es (teléfono, noche). La toma quien la vaya a
+mostrar: el servidor (`push_claim_streak_alerts`) o la app (`claim_streak_alert`). Si Apple no contesta a
+tiempo no se repite, porque pudo haber llegado.
+
+**Registro.** `register_streak_alert_device`: token push-to-start, zona horaria, entorno de Apple y las URIs de
+las 4 imágenes. Responde si el aviso está prendido para esa cuenta: con eso la app sabe si le toca
+`ultimo-momento`. Al apagar los recordatorios o cerrar sesión, `forget_streak_alert_device`.
+
+**Token de cierre.** Con una actividad en curso la app guarda su token (`save_streak_alert_activity`). Va sin
+sesión, con el identificador del teléfono, porque iOS puede despertar la app con el iPhone bloqueado y ahí el
+llavero no se lee.
+
+**Cuándo se cierra.** Lección en ese iPhone: al instante. En otro dispositivo o a la medianoche: en la vuelta
+siguiente del servidor, si tiene el token de cierre. Sin él, `stale-date` la pasa a «¡Mañana hay revancha!» y
+se saca al abrir la app.
+
+**El envío.** Directo a Apple, porque Expo no cubre Live Activities. Sin `sound`; vence un minuto antes de la
+medianoche. El contenido es el de expo-widgets:
+
+```json
+{
+  "aps": {
+    "timestamp": 1811898060,
+    "event": "start",
+    "content-state": { "name": "StreakAlert", "props": "<JSON de StreakAlertActivityProps>" },
+    "attributes-type": "LiveActivityAttributes",
+    "attributes": { "url": "polygo://" },
+    "input-push-token": 1,
+    "stale-date": 1811905200,
+    "alert": { "title": "¡Tu zorro te necesita!", "body": "12 días" }
+  }
+}
+```
+
+| Apple contesta | Qué se hace |
+|---|---|
+| 200 | Contado como `delivered` en `push_sends` (`streak_alert` o `streak_alert_end`) |
+| 410, `BadDeviceToken` | Se borra el teléfono; se vuelve a registrar al abrir la app |
+| Sin red, 429, 5xx | Se reintenta en la vuelta siguiente, hasta las 22:45 |
+| Clave, topic o entorno mal | A `push_problems` (🚨 en Salud técnica), sin reintentar |
+
+**Secretos de la función:** `APNS_KEY` (el archivo .p8), `APNS_KEY_ID` y `APNS_TEAM_ID`. Si falta alguno no se
+manda nada y queda anotado `ApnsNotConfigured`.
+
+**Interruptor:** `streak_lock_alert` en `feature_switches` (`off`, `testers` u `on`). En `off` no se consulta ni
+se manda nada.
+
+**Pruebas:** `supabase/tests/streakLockAlert.test.mjs`, `shared/__tests__/apns.test.ts` y
+`src/features/widgets/__tests__/streakAlertSync.test.ts`.
+
+**Para salir a producción**, en orden: esta migración, los tres secretos, desplegar `push-worker`, la tarea
+programada (`20270430120100_push_schedule.sql`), `testers` y `on`. Vuelta atrás: el interruptor en `off`; después,
+`supabase/rollback/20270510120000_streak_lock_alert.down.sql`.
 
 ## Build
 
-Requiere **build nueva de iOS**: el widget nuevo es una configuración de la extensión y la Live
-Activity agrega la marca de push en Info.plist. No sale por actualización OTA. Android no cambia
-(`"android": null`).
+La primera vez requirió una build nueva de iOS (extensión de widgets y permiso de Actividades en vivo). La
+parte B es sólo JavaScript y servidor. Android no cambia (`"android": null`).

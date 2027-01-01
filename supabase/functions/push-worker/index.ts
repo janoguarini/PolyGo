@@ -1,9 +1,11 @@
-// push-worker: manda las solicitudes de amistad que ya pueden sonar y lee los recibos de Expo.
+// push-worker: manda las solicitudes de amistad que ya pueden sonar, arranca y cierra «Salva tu racha» en la
+// pantalla de bloqueo del iPhone y lee los recibos de Expo.
 //
 // Sólo la llama la base (push_tick, cada 15 minutos o al llegar una solicitud) y sólo si hay algo
 // pendiente. Trae la cabecera x-push-key, que se compara con la guardada en push_worker: sin ella, 401.
 //
 // Desplegar con --no-verify-jwt: la base no manda un JWT de Supabase.
+// APNS_KEY, APNS_KEY_ID y APNS_TEAM_ID: la clave .p8 de Apple. Sin las tres, «Salva tu racha» no sale.
 // EXPO_ACCESS_TOKEN (opcional): sólo hace falta si se activa "enhanced push security" en EAS.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
@@ -32,7 +34,17 @@ Deno.serve(async (req: Request) => {
   if (error) return json({ error: 'unavailable' }, 500);
   if (allowed !== true) return json({ error: 'unauthorized' }, 401);
   try {
-    return json(await runPushWorker({ admin, accessToken: Deno.env.get('EXPO_ACCESS_TOKEN') }));
+    return json(
+      await runPushWorker({
+        admin,
+        accessToken: Deno.env.get('EXPO_ACCESS_TOKEN'),
+        apns: {
+          key: Deno.env.get('APNS_KEY'),
+          keyId: Deno.env.get('APNS_KEY_ID'),
+          teamId: Deno.env.get('APNS_TEAM_ID'),
+        },
+      }),
+    );
   } catch (e) {
     console.error('push-worker:', e instanceof Error ? e.message : e);
     return json({ error: 'failed' }, 500);

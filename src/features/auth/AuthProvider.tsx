@@ -1,5 +1,6 @@
 import type { Session } from '@supabase/supabase-js';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { AppState, Platform } from 'react-native';
 
 import { clearStreakAlert } from '@/features/widgets/streakAlertSync';
 import { clearWidgets } from '@/features/widgets/sync';
@@ -75,8 +76,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     });
 
+    // iPhone: el sistema puede arrancar la app con el teléfono bloqueado (al llegar «Salva tu racha») y ahí el
+    // llavero no se deja leer. Al abrirla se vuelve a leer la sesión: sin esto mostraría el inicio de sesión.
+    const state =
+      Platform.OS === 'ios'
+        ? AppState.addEventListener('change', (next) => {
+            if (next !== 'active') return;
+            void readStoredSession().then((stored) => {
+              if (mounted && stored) setSession((current) => current ?? stored);
+            });
+          })
+        : null;
+
     return () => {
       mounted = false;
+      state?.remove();
       data.subscription.unsubscribe();
     };
   }, []);

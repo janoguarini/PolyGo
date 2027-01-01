@@ -84,7 +84,9 @@ function expo({ ticket, receipt, down = false } = {}) {
             );
             return { data: row.r, error: null };
           } catch (e) {
-            return { data: null, error: { message: e.message } };
+            // Como PostgREST cuando la función no existe (acá no está 20270510120000_streak_lock_alert).
+            const code = e.code === '42883' ? 'PGRST202' : e.code;
+            return { data: null, error: { code, message: e.message } };
           }
         },
       },
@@ -155,7 +157,12 @@ test('cada envío queda guardado y a los 15 minutos se lee su recibo', async () 
   assert.equal(e.calls(), 1, 'antes de los 15 minutos no se pide el recibo');
   await older(16);
   assert.equal(await tick(), 'not_configured');
-  assert.deepEqual(await runPushWorker(e.deps), { requests: 0, receipts: 2 });
+  assert.deepEqual(await runPushWorker(e.deps), {
+    requests: 0,
+    started: 0,
+    ended: 0,
+    receipts: 2,
+  });
   const rows = (
     await db.query('select token, platform, status, error from public.push_sends order by id')
   ).rows;

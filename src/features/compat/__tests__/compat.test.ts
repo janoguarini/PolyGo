@@ -9,6 +9,7 @@ import { mustUpdate, parseCompatibility } from '../status';
 /** Fase C.5: compatibilidad de la build con el servidor (la lógica de la política está en SQL). */
 
 const mockConstants = { expoConfig: { version: '1.4.0' } as { version?: string } | null };
+jest.mock('@/features/widgets/streakAlertDevice', () => ({ forgetBeforeSignOut: async () => {} }));
 jest.mock('expo-constants', () => ({
   __esModule: true,
   get default() {

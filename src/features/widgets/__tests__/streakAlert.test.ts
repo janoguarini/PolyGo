@@ -1,7 +1,6 @@
 import type { StringsDef } from '@/i18n';
 
 import {
-  ALERT_WINDOW_MS,
   STREAK_ALERT_FOXES,
   STREAK_ALERT_MESSAGES,
   alertWindow,
@@ -36,7 +35,7 @@ describe('ventana de alerta', () => {
   it('termina en la medianoche local real y empieza 2 h antes', () => {
     const w = alertWindow(at(2027, 1, 20, 15, 30));
     expect(new Date(w.deadline)).toEqual(at(2027, 1, 21, 0));
-    expect(w.deadline - w.from).toBe(ALERT_WINDOW_MS);
+    expect(w.deadline - w.from).toBe(2 * 3_600_000);
     expect(new Date(w.from)).toEqual(at(2027, 1, 20, 22));
   });
 });
@@ -105,7 +104,7 @@ describe('línea de tiempo del widget de bloqueo', () => {
 });
 
 describe('Live Activity', () => {
-  const image = (fox: string) => `file://${fox}.png`;
+  const image = Object.fromEntries(STREAK_ALERT_FOXES.map((fox) => [fox, `file://${fox}.png`]));
 
   it('se muestra sólo en las últimas 2 h, con racha y el día pendiente', () => {
     expect(liveActivityPlan(summary(false, 5), at(2027, 1, 20, 21, 59), texts, image).action).toBe('end');
@@ -114,8 +113,19 @@ describe('Live Activity', () => {
     if (plan.action === 'show') {
       expect(plan.props.days).toBe(5);
       expect(plan.props.deadline).toBe(at(2027, 1, 21, 0).getTime());
-      expect(plan.props.image).toBe(image(foxOfDay('2027-01-20')));
+      expect(plan.props.image).toBe(`file://${foxOfDay('2027-01-20')}.png`);
     }
+  });
+
+  it('un protector que cubre el día no deja decir que la racha se corta', () => {
+    const night = at(2027, 1, 20, 23);
+    const s = (freezes: number, freeze_pending: number) => ({ ...summary(false, 5, freezes), freeze_pending });
+    expect(liveActivityPlan(s(1, 0), night, texts, image).action).toBe('end');
+    expect(liveActivityPlan(s(2, 1), night, texts, image).action).toBe('end');
+    // El que tiene se gastó en ayer.
+    expect(liveActivityPlan(s(1, 1), night, texts, image).action).toBe('show');
+    const widget = buildStreakAlertTimeline({ summary: s(1, 0), now: night, texts, days: 1 });
+    expect(widget.map((e) => e.props.mode)).toEqual(['calm']);
   });
 
   it('se cierra al completar la lección o sin racha', () => {

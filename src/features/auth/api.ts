@@ -3,6 +3,7 @@ import type * as WebBrowserModule from 'expo-web-browser';
 import { Platform } from 'react-native';
 
 import { unregisterPush } from '@/features/friends/pushToken';
+import { forgetBeforeSignOut } from '@/features/widgets/streakAlertDevice';
 import { CURRICULUM_API, CURRICULUM_API_SIGNUP_KEY } from '@/lib/clientInfo';
 import { requireSupabase } from '@/lib/supabase';
 
@@ -226,7 +227,7 @@ export async function updatePassword(password: string) {
 
 export async function signOut() {
   // Antes de perder la sesión: este teléfono deja de recibir avisos de esta cuenta.
-  await unregisterPush();
+  await Promise.all([unregisterPush(), forgetBeforeSignOut()]);
   const { error } = await requireSupabase().auth.signOut();
   if (error) throw error;
 }

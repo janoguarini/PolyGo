@@ -1,3 +1,5 @@
+import { coveredByFreeze } from '@shared/streakAlert';
+
 import type { LearningSummary } from '@/features/learning/api';
 import { shuffle } from '@/features/learning/random';
 
@@ -129,7 +131,7 @@ export function nextDayWithoutActivity(s: StreakSummary): StreakSummary {
     return { ...s, active_today: false, freeze_pending: 0 };
   }
   const gap = (s.freeze_pending ?? 0) + 1;
-  const alive = s.streak_days > 0 && gap <= (s.streak_freezes ?? 0);
+  const alive = s.streak_days > 0 && coveredByFreeze(s);
   return {
     ...s,
     active_today: false,

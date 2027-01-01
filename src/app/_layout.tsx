@@ -30,6 +30,7 @@ import { avatarPhotoUrl } from '@/lib/avatarPhoto';
 import { prefetchImages } from '@/features/perf/prefetchImages';
 import { envProblems } from '@/lib/env';
 import { configureNotifications } from '@/features/reminders/notifications';
+import { useStreakAlertWatcher } from '@/features/widgets/useStreakAlertSync';
 import { XpCelebration } from '@/features/xp/XpCelebration';
 import {
   getStrings,
@@ -118,6 +119,8 @@ function RootNavigator() {
   useApplySoundEffectsPref();
   // Avisos del servidor: registra este teléfono al entrar, al volver y si cambia el permiso.
   usePushRegistration();
+  // iPhone: el token para cerrar «Salva tu racha» cuando la arranca el servidor.
+  useStreakAlertWatcher();
   // El idioma de la interfaz guardado en el perfil (si lo eligió) manda sobre el del dispositivo.
   useApplyProfileInterfaceLanguage();
   // Fase C.5: versión mínima del servidor. No espera la respuesta: sólo bloquea un rechazo explícito.

@@ -40,6 +40,9 @@ export type PendingRpc =
   | 'sync_level_rewards'
   // Registro del teléfono con su zona horaria (20270430120000_push_delivery).
   | 'register_push_device'
+  // «Salva tu racha» con la app cerrada (20270510120000_streak_lock_alert).
+  | 'register_streak_alert_device'
+  | 'claim_streak_alert'
   // Idiomas del perfil público (20270122130000_public_profile_languages).
   | 'get_public_languages';
 

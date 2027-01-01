@@ -1003,6 +1003,11 @@ function Notifications() {
 const PUSH_PROBLEMS: Record<string, string> = {
   InvalidCredentials:
     'Credenciales: falta o no vale la clave en Expo (FCM V1 en Android, APNs en iPhone)',
+  ApnsNotConfigured: 'Salva tu racha: faltan los secretos de Apple (APNS_KEY, APNS_KEY_ID, APNS_TEAM_ID)',
+  ApnsBadKey: 'Salva tu racha: APNS_KEY no es una clave .p8',
+  InvalidProviderToken: 'Salva tu racha: Apple rechaza la clave (APNS_KEY, APNS_KEY_ID o APNS_TEAM_ID)',
+  BadEnvironmentKeyInToken: 'Salva tu racha: la clave de Apple no vale para ese entorno',
+  TopicDisallowed: 'Salva tu racha: la clave de Apple no vale para esta app',
   MismatchSenderId: 'Credenciales de Android: la clave es de otro proyecto de Firebase',
 };
 

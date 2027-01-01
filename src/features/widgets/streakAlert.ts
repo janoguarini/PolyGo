@@ -1,9 +1,30 @@
 import {
+  ALERT_HOUR,
+  STREAK_ALERT_LINK,
+  activityProps,
+  atRisk,
+  messageFor,
+  type StreakAlertActivityProps,
+  type StreakAlertTexts,
+} from '@shared/streakAlert';
+
+import {
   localDateOf,
   nextDayWithoutActivity,
   nextLocalMidnight,
   type StreakSummary,
 } from './streak';
+
+export {
+  STREAK_ALERT_FOXES,
+  STREAK_ALERT_MESSAGES,
+  atRisk,
+  foxOfDay,
+  messageOfDay,
+  type StreakAlertActivityProps,
+  type StreakAlertFox,
+  type StreakAlertTexts,
+} from '@shared/streakAlert';
 
 /**
  * Alerta de racha en la pantalla de bloqueo de iOS (lógica pura, testeable). Dos piezas, ambas
@@ -12,54 +33,19 @@ import {
  *     discreto hasta 2 h antes del fin del día y en alerta (con cronómetro) en esas 2 h si el día sigue
  *     pendiente. iOS lo dibuja monocromo en la pantalla de bloqueo: sólo texto y símbolos.
  *   · Live Activity a color (como la de Duolingo): el banner con el zorro, el cronómetro y la racha.
+ * Reglas, textos y contenido de la actividad: shared/streakAlert.ts (los usa también el servidor).
  * El estado sale SIEMPRE del resumen del servidor (get_learning_summary): no hay otra lógica de rachas.
  * El cronómetro es el temporizador nativo de SwiftUI (Text timerInterval): lo avanza el sistema cada
  * segundo sin recargar el widget, y siempre cuenta hasta la medianoche local real.
  */
 
-/** La alerta se enciende cuando faltan esto o menos para el fin del día local. */
-export const ALERT_WINDOW_MS = 2 * 60 * 60 * 1000;
-
-/** Ilustraciones (assets/widgets/lock/<nombre>.png): rotan en este orden, una por día. */
-export const STREAK_ALERT_FOXES = [
-  'sad-hourglass',
-  'sad-please',
-  'sad-panic',
-  'sad-raincloud',
-] as const;
-export type StreakAlertFox = (typeof STREAK_ALERT_FOXES)[number];
-
-/** Cantidad de mensajes motivacionales (los textos están en streakAlertStrings, por idioma). */
-export const STREAK_ALERT_MESSAGES = 5;
-
-export const STREAK_ALERT_LINK = 'polygo://';
-
-const MS_PER_DAY = 86_400_000;
-
-/** Día absoluto de una fecha local YYYY-MM-DD (independiente de la zona horaria). */
-export function dayIndex(localDate: string): number {
-  const [y, m, d] = localDate.split('-').map(Number) as [number, number, number];
-  return Math.round(Date.UTC(y, m - 1, d) / MS_PER_DAY);
-}
-
-/** Ilustración del día según la fecha local. Estable todo el día. */
-export function foxOfDay(localDate: string): StreakAlertFox {
-  return STREAK_ALERT_FOXES[dayIndex(localDate) % STREAK_ALERT_FOXES.length]!;
-}
-
-/** Mensaje del día (índice en la lista del idioma). Desfasado de la imagen para que no vayan juntos. */
-export function messageOfDay(localDate: string): number {
-  return (dayIndex(localDate) * 2 + 1) % STREAK_ALERT_MESSAGES;
-}
-
-/** Fin del día local de `now` (medianoche siguiente) e inicio de la alerta (2 h antes). */
+/** Medianoche siguiente a `now` e inicio de la alerta (las 22 locales, también si esa noche cambia la hora). */
 export function alertWindow(now: Date): { from: number; deadline: number } {
-  const deadline = nextLocalMidnight(now).getTime();
-  return { from: deadline - ALERT_WINDOW_MS, deadline };
+  return {
+    from: new Date(now.getFullYear(), now.getMonth(), now.getDate(), ALERT_HOUR).getTime(),
+    deadline: nextLocalMidnight(now).getTime(),
+  };
 }
-
-/** ¿Hay una racha que salvar? Día pendiente y algo que perder. */
-export const atRisk = (s: StreakSummary) => !s.active_today && (s.streak_days ?? 0) > 0;
 
 export type StreakAlertMode = 'calm' | 'alert';
 
@@ -79,27 +65,6 @@ export interface StreakAlertProps {
   /** «12 días». */
   label: string;
   url: string;
-}
-
-/** Lo que recibe la Live Activity (a color). */
-export interface StreakAlertActivityProps {
-  days: number;
-  from: number;
-  deadline: number;
-  message: string;
-  /** URI local (file://) de la ilustración del día en la carpeta compartida. '' = sin imagen. */
-  image: string;
-  /** Texto si el día ya terminó y la actividad quedó vieja. */
-  expired: string;
-}
-
-export interface StreakAlertTexts {
-  messages: readonly string[];
-  calmDone: string;
-  calmPending: string;
-  calmStart: string;
-  expired: string;
-  days: (n: number) => string;
 }
 
 export interface StreakAlertInput {
@@ -124,7 +89,7 @@ function props(
     done: s.active_today,
     from: window.from,
     deadline: window.deadline,
-    message: texts.messages[messageOfDay(localDate) % texts.messages.length] ?? '',
+    message: messageFor(localDate, texts),
     calm: s.active_today ? texts.calmDone : days > 0 ? texts.calmPending : texts.calmStart,
     label: texts.days(days),
     url: STREAK_ALERT_LINK,
@@ -170,22 +135,20 @@ export function liveActivityPlan(
   summary: StreakSummary,
   now: Date,
   texts: StreakAlertTexts,
-  image: (fox: StreakAlertFox) => string,
+  images: Partial<Readonly<Record<string, string>>>,
 ): { action: 'show'; props: StreakAlertActivityProps } | { action: 'end' } {
   const window = alertWindow(now);
   const t = now.getTime();
   if (!atRisk(summary) || t < window.from || t >= window.deadline) return { action: 'end' };
-  const localDate = localDateOf(now);
   return {
     action: 'show',
-    props: {
-      days: Math.max(0, Math.floor(summary.streak_days)),
-      from: window.from,
-      deadline: window.deadline,
-      message: texts.messages[messageOfDay(localDate) % texts.messages.length] ?? '',
-      image: image(foxOfDay(localDate)),
-      expired: texts.expired,
-    },
+    props: activityProps({
+      days: summary.streak_days,
+      localDate: localDateOf(now),
+      ...window,
+      texts,
+      images,
+    }),
   };
 }
 
