@@ -691,7 +691,6 @@ function Body({
             onPlayAgain={withPacedAd(() => onRetry())}
             playAgainLabel={state.room ? t.backToRoom : undefined}
             onExit={withPacedAd(onExit)}
-            inviteCode={mine?.profile.public_code ?? null}
             language={state.languageCode ?? mine?.profile.target_language ?? null}
             reward={
               // Sólo las ranked con ELO dan XP (ganar o perder); el resultado ya llega liquidado.

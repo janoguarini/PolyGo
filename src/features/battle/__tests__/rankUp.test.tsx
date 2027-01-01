@@ -335,14 +335,14 @@ describe('XP en el resultado de la partida', () => {
 
 describe('el rango siempre se ve sin scrollear', () => {
   it('el zorro usa sólo lo que sobra después de reservar el título, la división y la XP', () => {
-    // iPhone 14/15/16 (852 pt menos zonas seguras ≈ 759): zorro mediano; división y XP enteras.
-    expect(resultFoxSize(759, true)).toBe(259);
+    // iPhone 14/15/16 (852 pt menos zonas seguras ≈ 759): zorro mediano y todo a la vista, hasta los botones.
+    expect(resultFoxSize(759, true)).toBe(169);
     // Pantallas altas: tope de 300.
     expect(resultFoxSize(1_000, true)).toBe(300);
-    // iPhone SE (≈ 627): zorro chico, todavía visible.
-    expect(resultFoxSize(627, true)).toBe(127);
-    // Más chica todavía: no entra, se oculta y quedan el rango y la XP a la vista.
-    expect(resultFoxSize(590, true)).toBe(0);
+    // Android de 800 pt (≈ 748): zorro un poco más chico.
+    expect(resultFoxSize(748, true)).toBe(158);
+    // iPhone SE (≈ 647): no entra, se oculta y quedan el rango y la XP a la vista.
+    expect(resultFoxSize(647, true)).toBe(0);
     // Sin ELO no hay tarjeta de división: el zorro puede ser más grande.
     expect(resultFoxSize(759, false)).toBe(300);
   });

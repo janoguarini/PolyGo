@@ -11,9 +11,6 @@ export const coachMomentsStrings = defineStrings({
           ? `La fallaste en «${lesson}». Hoy te salió.`
           : 'Antes la fallaste. Hoy te salió.',
     hitMastered: 'Superado',
-    fixTitle: 'Se te escapó una',
-    fixPut: (given: string) => `Pusiste «${given}»`,
-    fixCta: 'Arreglarla ahora',
     fixed: 'Arreglada',
     fixedNext: 'Mañana vemos si se quedó',
     seeWeek: 'Ver mi semana',
@@ -50,9 +47,6 @@ export const coachMomentsStrings = defineStrings({
           ? `You missed it in “${lesson}”. Today you got it.`
           : 'You missed it before. Today you got it.',
     hitMastered: 'Beaten',
-    fixTitle: 'One got away',
-    fixPut: (given: string) => `You put “${given}”`,
-    fixCta: 'Fix it now',
     fixed: 'Fixed',
     fixedNext: 'Tomorrow we’ll see if it stuck',
     seeWeek: 'See my week',
@@ -88,9 +82,6 @@ export const coachMomentsStrings = defineStrings({
           ? `Você errou em «${lesson}». Hoje acertou.`
           : 'Antes você errou. Hoje acertou.',
     hitMastered: 'Superado',
-    fixTitle: 'Uma escapou',
-    fixPut: (given: string) => `Você colocou «${given}»`,
-    fixCta: 'Corrigir agora',
     fixed: 'Corrigida',
     fixedNext: 'Amanhã vemos se ficou',
     seeWeek: 'Ver minha semana',
@@ -126,9 +117,6 @@ export const coachMomentsStrings = defineStrings({
           ? `L’avevi sbagliata in «${lesson}». Oggi ti è riuscita.`
           : 'Prima l’avevi sbagliata. Oggi ti è riuscita.',
     hitMastered: 'Superato',
-    fixTitle: 'Una ti è sfuggita',
-    fixPut: (given: string) => `Hai messo «${given}»`,
-    fixCta: 'Correggila ora',
     fixed: 'Corretta',
     fixedNext: 'Domani vediamo se è rimasta',
     seeWeek: 'Vedi la mia settimana',
@@ -164,9 +152,6 @@ export const coachMomentsStrings = defineStrings({
           ? `Tu l’avais ratée dans « ${lesson} ». Aujourd’hui, c’est bon.`
           : 'Tu l’avais ratée avant. Aujourd’hui, c’est bon.',
     hitMastered: 'Surmonté',
-    fixTitle: 'Une t’a échappé',
-    fixPut: (given: string) => `Tu as mis « ${given} »`,
-    fixCta: 'La corriger maintenant',
     fixed: 'Corrigée',
     fixedNext: 'Demain, on verra si c’est resté',
     seeWeek: 'Voir ma semaine',

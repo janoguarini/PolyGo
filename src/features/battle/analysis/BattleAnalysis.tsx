@@ -62,10 +62,22 @@ export function BattleAnalysisCard({ battleId, count, children }: Props) {
             </View>
           </View>
           <View style={styles.flex}>
-            <Text style={styles.ctaTitle}>{t.seeMistakes(count)}</Text>
+            <Text
+              style={styles.ctaTitle}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.7}
+            >
+              {t.seeMistakes(count)}
+            </Text>
             <View style={styles.ctaHintRow}>
               <Gem color="#FFFFFF" size={12} />
-              <Text style={styles.ctaHint} numberOfLines={1}>
+              <Text
+                style={styles.ctaHint}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.6}
+              >
                 {plus === true ? t.plusHint : t.freeHint}
               </Text>
             </View>

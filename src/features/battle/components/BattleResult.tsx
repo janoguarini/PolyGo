@@ -1,12 +1,11 @@
 import * as Haptics from 'expo-haptics';
-import { RotateCcw, Share2 } from 'lucide-react-native';
+import { RotateCcw } from 'lucide-react-native';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Share, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import type { BattleFinish, PlayerResult } from '@shared/protocol';
 import { getRank } from '@shared/ranking';
-import { generateVictoryLink } from '@shared/smartLinks';
 import { accuracy } from '@shared/wordRush';
 
 import {
@@ -20,18 +19,15 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
-import { FixCard } from '@/features/coach/plan/FixCard';
 import { HitCard } from '@/features/coach/plan/HitCard';
 import { TierBadge } from '@/features/profile/components/AchievementBadge';
 import { useRankLabels } from '@/features/ranked/strings';
-import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { useStrings } from '@/i18n';
-import { smartLinkStrings } from '@/i18n/screens/smartLink';
 import { playSound } from '@/lib/sounds';
 
 import { BattleAnalysisCard } from '../analysis/BattleAnalysis';
 import { RankUpAsk } from '@/features/push/components/PushAskSheet';
-import { RankUpCelebration, rankUpKind, rankUpShare } from './RankUpCelebration';
+import { RankUpCelebration, rankUpKind } from './RankUpCelebration';
 import { ResultHero } from './ResultHero';
 import { ScoreDuel } from './ScoreDuel';
 import { battleStrings } from '../strings';
@@ -45,11 +41,6 @@ interface Props {
   onExit: () => void;
   /** Recompensa bajo el encabezado (la XP de la partida: XpRewardCard). */
   reward?: ReactNode;
-  /**
-   * Código de invitación de quien juega (profiles.public_code): «Compartir victoria» lo pone en el
-   * enlace, así quien se instale desde ahí queda atribuido. Sin él, el enlace sale sin código.
-   */
-  inviteCode?: string | null;
   /** Idioma en que se jugó: el rango y la primera victoria son de ese idioma, no del perfil. */
   language?: string | null;
 }
@@ -64,13 +55,11 @@ export function BattleResult({
   playAgainLabel,
   onExit,
   reward,
-  inviteCode = null,
   language = null,
 }: Props) {
   const styles = useStyles();
   const t = useStrings(battleStrings);
   const achievementTitle = useAchievementTitle();
-  const ts = useStrings(smartLinkStrings);
   const me = result.players.find((p) => p.slot === result.yourSlot)!;
   const opponent = result.players.find((p) => p.slot !== result.yourSlot);
   const practice = result.mode === 'practice';
@@ -114,6 +103,9 @@ export function BattleResult({
     : me.outcome === 'win' || me.outcome === 'loss'
       ? me.outcome
       : null;
+
+  // «Jugar otra» entra al lado de «Volver»; los textos largos (sala, práctica, desafío), uno por fila.
+  const sideBySide = !playAgainLabel && result.mode === 'ranked' && !result.friendly;
 
   const score = opponent ? (
     <ScoreDuel me={me} opponent={opponent} />
@@ -162,9 +154,6 @@ export function BattleResult({
       {/* Algo que antes fallaba y hoy le salió (sólo con el Coach nuevo encendido). */}
       {practice ? null : <HitCard battleId={result.battleId} />}
 
-      {/* Un error de esta partida para arreglar ahora (gratis; sólo con el Coach nuevo encendido). */}
-      {result.mistakeCount ? <FixCard battleId={result.battleId} /> : null}
-
       {result.mistakeCount ? (
         // Con errores: el marcador y «Analiza tus N errores» (la puerta a Plus) en una sola tarjeta.
         <BattleAnalysisCard battleId={result.battleId} count={result.mistakeCount}>
@@ -205,34 +194,28 @@ export function BattleResult({
         </Animated.View>
       ) : null}
 
-      <Button
-        label={
-          playAgainLabel ??
-          (practice || result.mode === 'bot_practice'
-            ? t.practiceAgain
-            : result.friendly
-              ? t.newChallenge
-              : t.playAgain)
-        }
-        size="lg"
-        icon={<RotateCcw color={colors.onPrimary} size={20} />}
-        onPress={onPlayAgain}
-      />
-      {victory && !rankUpShare(rankUp, me.ratingAfter, language) ? (
-        // Si el festejo ya ofreció compartir la historia, no se ofrece de nuevo por la misma partida.
+      <View style={sideBySide ? styles.buttonRow : styles.buttons}>
         <Button
-          label={ts.shareVictory}
-          variant="secondary"
-          icon={<Share2 color={colors.text} size={20} />}
-          onPress={() => {
-            void Share.share({ message: ts.victoryMessage(generateVictoryLink(inviteCode)) }).catch(
-              () => {},
-            );
-            trackSmartLinkCreated('victory', Boolean(inviteCode));
-          }}
+          label={
+            playAgainLabel ??
+            (practice || result.mode === 'bot_practice'
+              ? t.practiceAgain
+              : result.friendly
+                ? t.newChallenge
+                : t.playAgain)
+          }
+          size="lg"
+          icon={<RotateCcw color={colors.onPrimary} size={20} />}
+          onPress={onPlayAgain}
+          style={sideBySide ? styles.flex : undefined}
         />
-      ) : null}
-      <Button label={t.back} variant="ghost" onPress={onExit} />
+        <Button
+          label={t.back}
+          variant={sideBySide ? 'secondary' : 'ghost'}
+          size={sideBySide ? 'lg' : 'md'}
+          onPress={onExit}
+        />
+      </View>
       {rankUp && celebrating && me.ratingBefore != null && me.ratingAfter != null ? (
         <RankUpCelebration
           ratingBefore={me.ratingBefore}
@@ -356,6 +339,8 @@ const useStyles = themedStyles(() =>
     scoreCard: { paddingVertical: spacing.md },
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     flex: { flex: 1 },
+    buttons: { gap: spacing.lg },
+    buttonRow: { flexDirection: 'row-reverse', gap: spacing.md },
     score: { minWidth: 56, textAlign: 'right' },
     rating: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
     achievements: { borderColor: colors.goldStrong },

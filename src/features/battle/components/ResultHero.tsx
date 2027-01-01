@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { ArrowRight, Crown } from 'lucide-react-native';
+import { ArrowRight } from 'lucide-react-native';
 import { useContext, useEffect } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
@@ -36,20 +36,22 @@ import { AppImage } from '@/design-system/components/AppImage';
 const FOX = { win: foxVictory, loss: foxDefeat };
 const FOX_LABEL = { win: 'foxWin', loss: 'foxLoss' } as const;
 /**
- * Alto que necesita el resto del resultado para que la tarjeta de división (con el ELO) y la de
- * experiencia SIEMPRE se vean completas sin scrollear: barra superior, corona, título, ELO, subtítulo,
- * la tarjeta de división, la de XP (compacta) y los espacios entre medio (medido en el iPhone, con margen).
+ * Alto que necesita el resto del resultado para que TODO se vea sin desplazar, hasta los botones:
+ * título, ELO, tarjeta de división, XP (compacta), marcador con «Analiza tus errores», botones y los
+ * espacios entre medio (medido, con margen).
  */
-const RESERVED_RATED = 500;
-/** Sin ELO no hay tarjetas de rango: el zorro puede ser más grande. */
-const RESERVED_UNRATED = 330;
+const RESERVED_RATED = 590;
+/** Sin ELO no hay tarjetas de rango ni de XP: el zorro puede ser más grande. */
+const RESERVED_UNRATED = 410;
+/** La línea de abajo del título («La próxima es tuya»), cuando está. */
+const SUBTITLE = 22;
 const FOX_MAX = 300;
 /** Más chico que esto no se luce: mejor no mostrarlo y dejar el rango a la vista. */
 const FOX_MIN = 110;
 
 /**
  * Tamaño del zorro según el alto disponible (pantalla menos zonas seguras): lo que sobra después de
- * reservar el título y el rango, hasta FOX_MAX. 0 = no entra (pantalla chica): no se muestra.
+ * reservar todo lo demás, hasta FOX_MAX. 0 = no entra (pantalla chica): no se muestra.
  */
 export function resultFoxSize(availableHeight: number, rated: boolean): number {
   const size = Math.min(FOX_MAX, availableHeight - (rated ? RESERVED_RATED : RESERVED_UNRATED));
@@ -74,10 +76,11 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
   const win = outcome === 'win';
   const rated = ratingBefore !== null && ratingAfter !== null;
   const delta = rated ? ratingAfter - ratingBefore : 0;
+  const line = subtitle ?? (win ? null : t.nextOneIsYours);
   const { height } = useWindowDimensions();
   // Sin proveedor (p. ej. en tests) las zonas seguras valen 0.
   const insets = useContext(SafeAreaInsetsContext) ?? { top: 0, bottom: 0 };
-  const foxSize = resultFoxSize(height - insets.top - insets.bottom, rated);
+  const foxSize = resultFoxSize(height - insets.top - insets.bottom - (line ? SUBTITLE : 0), rated);
   const reduceMotion = useReducedMotion();
   // Victoria y derrota entran igual: sólo se funden, sin rebote, zoom ni deslizamiento (se movía
   // demasiado).
@@ -85,15 +88,7 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
 
   return (
     <View style={styles.wrap}>
-      {win ? (
-        <Animated.View entering={enter()} style={styles.crown}>
-          <Crown color={colors.primaryBright} size={34} strokeWidth={2.2} />
-        </Animated.View>
-      ) : null}
-      <Animated.View
-        entering={enter()}
-        style={[styles.titles, !win && styles.lossTitles]}
-      >
+      <Animated.View entering={enter()} style={styles.titles}>
         <Text variant="display" align="center" color="textStrong" style={styles.title}>
           {win ? t.victory : t.defeat}
         </Text>
@@ -103,9 +98,9 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
             {delta} ELO
           </Text>
         ) : null}
-        {(subtitle ?? (win ? null : t.nextOneIsYours)) ? (
+        {line ? (
           <Text color="textMuted" align="center">
-            {subtitle ?? t.nextOneIsYours}
+            {line}
           </Text>
         ) : null}
       </Animated.View>
@@ -265,9 +260,7 @@ const BAR = 10;
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     wrap: { gap: spacing.sm, alignItems: 'stretch' },
-    crown: { alignSelf: 'center' },
     titles: { alignItems: 'center', gap: spacing.xxs },
-    lossTitles: { marginTop: spacing.sm },
     title: { fontSize: 40, lineHeight: 46 },
     // El tamaño lo da resultFoxSize (cuadrado, según el alto de la pantalla).
     foxWrap: {

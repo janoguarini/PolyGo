@@ -79,10 +79,10 @@ describe('compartir después de una Ranked', () => {
     expect(mockShare).toHaveBeenCalledWith({ kind: 'rank', tier: 'silver', language: 'fr' });
   });
 
-  it('una división no ofrece la historia: queda «Compartir victoria»', async () => {
+  it('una división no ofrece compartir nada', async () => {
     await show({});
     expect(screen.queryByText('Compartir logro')).toBeNull();
-    expect(screen.getByText('Compartir victoria')).toBeTruthy();
+    expect(screen.queryByText('Compartir victoria')).toBeNull();
   });
 
   it('un amistoso, una práctica o una partida sin ELO no la ofrecen', async () => {

@@ -29,7 +29,7 @@ export function duelShare(mine: number, theirs: number): number {
 }
 
 /**
- * El marcador en una sola fila: lo verde es lo que hiciste tú y lo rojo lo del rival. Arranca parejo y se
+ * El marcador en una sola barra, con los nombres arriba: lo verde es lo que hiciste tú y lo rojo lo del rival. Arranca parejo y se
  * corre hasta el resultado. Los aciertos los dice el lector de pantalla.
  */
 export function ScoreDuel({ me, opponent }: { me: PlayerResult; opponent: PlayerResult }) {
@@ -47,16 +47,28 @@ export function ScoreDuel({ me, opponent }: { me: PlayerResult; opponent: Player
 
   return (
     <View
-      style={styles.row}
+      style={styles.wrap}
       accessible
       accessibilityLabel={[
         t.lineA11y(t.you, me.score, me.correct, me.answered),
         t.lineA11y(opponent.username, opponent.score, opponent.correct, opponent.answered),
       ].join('. ')}
     >
-      <Text variant="bodyStrong" color="textStrong">
-        {t.you}
-      </Text>
+      <View style={styles.names}>
+        <Text variant="caption" color="textStrong">
+          {t.you}
+        </Text>
+        <Text
+          variant="caption"
+          color="text"
+          align="right"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          style={styles.rival}
+        >
+          {opponent.username}
+        </Text>
+      </View>
       <View style={styles.bar}>
         <LinearGradient
           colors={['#F43F5E', '#BE123C']}
@@ -81,19 +93,16 @@ export function ScoreDuel({ me, opponent }: { me: PlayerResult; opponent: Player
           </Text>
         </View>
       </View>
-      <Text variant="bodyStrong" color="text" numberOfLines={1} style={styles.rival}>
-        {opponent.username}
-      </Text>
     </View>
   );
 }
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
-    row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    rival: { maxWidth: '30%' },
+    wrap: { gap: spacing.xs },
+    names: { flexDirection: 'row', gap: spacing.md, paddingHorizontal: spacing.xs },
+    rival: { flex: 1 },
     bar: {
-      flex: 1,
       height: 28,
       borderRadius: 999,
       overflow: 'hidden',
