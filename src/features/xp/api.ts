@@ -29,6 +29,8 @@ export interface XpState {
   /** Lo acreditado ahora (vacío si no había nada nuevo o si es la primera vez). */
   granted: XpGrant[];
   granted_total: number;
+  /** Lo que suma una ranked pasado el tope del día (20270513120000). Sin dato: base sin esa migración. */
+  ranked_after_cap?: number;
   /** Sólo en el modo PREVIEW de desarrollo (datos de ejemplo); sync_xp nunca lo manda. */
   preview?: true;
 }

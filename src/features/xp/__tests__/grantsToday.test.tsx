@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { lessonXp } from '@/features/learning/path';
 
 import type { XpState } from '../api';
-import { useLessonRepeatsToday } from '../repeatsToday';
+import { useLessonRepeatsToday, useRankedGrantsToday } from '../grantsToday';
 import { XpRewardCard } from '../XpRewardCard';
 
 const mockCount = jest.fn();
@@ -16,6 +16,7 @@ jest.mock('@/lib/supabase', () => ({
     from: () => {
       const q: Record<string, unknown> = { select: () => q };
       q.eq = (k: string, v: string) => (mockFilters(k, v), q);
+      q.in = (k: string, v: string[]) => (mockFilters(k, v), q);
       q.then = (done: (v: unknown) => void) => done({ count: mockCount(), error: null });
       return q;
     },
@@ -59,11 +60,23 @@ it('cuenta las de hoy y vuelve a leer cuando cambia la XP', async () => {
   mockCount.mockReturnValue(9);
   const { result, rerender } = await renderHook(() => useLessonRepeatsToday(), { wrapper });
   await waitFor(() => expect(result.current).toBe(9));
-  expect(mockFilters).toHaveBeenCalledWith('source', 'lesson_repeat');
+  expect(mockFilters).toHaveBeenCalledWith('source', ['lesson_repeat']);
   mockXp = state(15);
   mockCount.mockReturnValue(10);
   await rerender({});
   await waitFor(() => expect(result.current).toBe(10));
+});
+
+it('las ranked: ganadas y perdidas juntas, por día UTC; mientras no se sabe, undefined', async () => {
+  mockXp = state(10);
+  mockCount.mockReturnValue(10);
+  const { result } = await renderHook(() => useRankedGrantsToday(), { wrapper });
+  await waitFor(() => expect(result.current).toBe(10));
+  expect(mockFilters).toHaveBeenCalledWith('source', ['ranked_win', 'ranked_loss']);
+  expect(mockFilters).toHaveBeenCalledWith('day', new Date().toISOString().slice(0, 10));
+  mockXp = null;
+  const none = await renderHook(() => useRankedGrantsToday(), { wrapper });
+  expect(none.result.current).toBeUndefined();
 });
 
 it('sin XP en la base no pregunta nada', async () => {
@@ -79,6 +92,13 @@ describe('los resultados', () => {
     await render(<XpRewardCard before={mockXp} saved={false} predictedGain={0} />);
     expect(screen.getByText(/Hoy ya sumaste toda la XP por repetir/)).toBeTruthy();
     expect(screen.queryByText(/^\+/)).toBeNull();
+  });
+
+  it('Ranked: al perder, la ganancia se ve sin esperar al servidor', async () => {
+    mockXp = state(10);
+    await render(<XpRewardCard before={mockXp} saved compact predictedGain={10} />);
+    expect(screen.queryByText('Sumando experiencia…')).toBeNull();
+    expect(screen.getByText('20 / 50 XP')).toBeTruthy();
   });
 
   it('si el servidor igual sumó, se ve lo que sumó', async () => {

@@ -380,7 +380,7 @@ Cofre del día ───► user_mission_rewards┘                 └─► pl
 | Completar una lección **por primera vez** | 20 | id de la lección | — (el contenido es finito) |
 | Repetir una lección ya completada | 5 | id de la sesión | 10 por día local |
 | Completar un repaso | 10 | id de la sesión | 5 por día local |
-| Ganar una ranked (también si el rival abandona) | 30 | id de la partida | 10 partidas ranked por día UTC (compartido) |
+| Ganar una ranked (también si el rival abandona) | 30 | id de la partida | 10 partidas ranked por día UTC (compartido); después, 10 por partida, ganada o perdida (20270513120000) |
 | Perder/empatar una ranked jugándola hasta el final | 10 | id de la partida | (mismo tope) |
 | Abandonar una ranked | 0 | — | — |
 | Desafío diario (3 misiones + cofre) | 40 | fecha | 1 por día |

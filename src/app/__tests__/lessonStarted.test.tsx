@@ -63,7 +63,7 @@ jest.mock('@/features/starChests/api', () => ({ useStarChests: () => ({ data: nu
 jest.mock('@/features/starChests/StarChestOpener', () => ({ StarChestOpener: () => null }));
 jest.mock('@/features/starChests/LessonStarsRow', () => ({ LessonStarsRow: () => null }));
 jest.mock('@/features/xp/api', () => ({ useXp: () => ({ data: undefined }) }));
-jest.mock('@/features/xp/repeatsToday', () => ({ useLessonRepeatsToday: () => 0 }));
+jest.mock('@/features/xp/grantsToday', () => ({ useLessonRepeatsToday: () => 0 }));
 jest.mock('@/features/xp/XpRewardCard', () => ({ XpRewardCard: () => null }));
 jest.mock('@/features/xp/useLevelUpGate', () => ({ useLevelUpGate: () => ({}) }));
 

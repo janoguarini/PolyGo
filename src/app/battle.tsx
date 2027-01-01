@@ -50,7 +50,13 @@ import {
 import { ArcadeSearching } from '@/features/battle/arcade/ArcadeSearching';
 import { ArcadeStage } from '@/features/battle/arcade/ArcadeStage';
 import { arcade, arcadeText } from '@/features/battle/arcade/theme';
-import { battleGivesXp, isRankedSearch, matchLabel, ratingNote } from '@/features/battle/labels';
+import {
+  battleGivesXp,
+  battleXp,
+  isRankedSearch,
+  matchLabel,
+  ratingNote,
+} from '@/features/battle/labels';
 import { rankedDisabled, rankedOpen } from '@/features/battle/availability';
 import { battleErrorMessage, battleServerConfigured } from '@/features/battle/client';
 import { usesArcadeShell } from '@/features/battle/format';
@@ -80,6 +86,7 @@ import { useSpeechLanguage } from '@/features/learning/speech';
 import { useMyProfile, usePublicProfile } from '@/features/profile/hooks';
 import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { useXp, type XpState } from '@/features/xp/api';
+import { useRankedGrantsToday } from '@/features/xp/grantsToday';
 import { useLevelUpGate } from '@/features/xp/useLevelUpGate';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { useRankLabels } from '@/features/ranked/strings';
@@ -277,6 +284,10 @@ function BattleView({
   // juega; el servidor la acredita al liquidar.
   const xp = useXp();
   const [xpBefore, setXpBefore] = useState<{ battleId: string; xp: XpState | null } | null>(null);
+  // Las ranked que ya dieron XP hoy, antes de ésta: queda fija al terminar (después la cuenta la incluye).
+  const rankedNow = useRankedGrantsToday();
+  const [rankedBefore, setRankedBefore] = useState(rankedNow);
+  if (state.phase !== 'finished' && rankedBefore !== rankedNow) setRankedBefore(rankedNow);
   if (
     state.battleId &&
     state.phase !== 'finished' &&
@@ -355,8 +366,12 @@ function BattleView({
   }, [exit]);
 
   // Si subiste de nivel, las pantallas de nivel van antes de jugar otra o de salir.
+  const xpPrior = finish && xpBefore?.battleId === finish.battleId ? xpBefore.xp : undefined;
+  const predictedGain =
+    finish && xpPrior ? battleXp(finish, rankedBefore, xpPrior.ranked_after_cap) : undefined;
   const levelUp = useLevelUpGate({
-    before: finish && xpBefore?.battleId === finish.battleId ? xpBefore.xp : undefined,
+    before: xpPrior,
+    predictedGain,
     actions: {
       again: celebration.guard(() => onStart(state.mode, true), { staysHere: true }),
       exit: celebration.guard(exit),
@@ -453,7 +468,8 @@ function BattleView({
         onRetry={levelUp.guard('again')}
         onExit={levelUp.guard('exit')}
         inviteeName={inviteeName}
-        xpBefore={xpBefore}
+        xpBefore={xpPrior}
+        predictedGain={predictedGain}
         onUpdateChallenge={session.updateChallenge}
         onStartRoom={session.startRoom}
       />
@@ -478,8 +494,10 @@ interface BodyProps {
   onRetry: () => void;
   onExit: () => void;
   inviteeName?: string;
-  /** XP de antes de la partida (de qué partida es: battleId). */
-  xpBefore?: { battleId: string; xp: XpState | null } | null;
+  /** XP de antes de la partida que terminó. */
+  xpBefore?: XpState | null;
+  /** XP que da la partida según las reglas (battleXp): se ve al instante. */
+  predictedGain?: number;
   onUpdateChallenge?: ChallengeUpdate;
   onStartRoom?: StartRoom;
 }
@@ -493,6 +511,7 @@ function Body({
   onExit,
   inviteeName,
   xpBefore,
+  predictedGain,
   onUpdateChallenge,
   onStartRoom,
 }: BodyProps) {
@@ -695,11 +714,7 @@ function Body({
             reward={
               // Sólo las ranked con ELO dan XP (ganar o perder); el resultado ya llega liquidado.
               battleGivesXp(state.result) ? (
-                <XpRewardCard
-                  before={xpBefore?.battleId === state.result.battleId ? xpBefore.xp : undefined}
-                  saved
-                  compact
-                />
+                <XpRewardCard before={xpBefore} predictedGain={predictedGain} saved compact />
               ) : null
             }
           />

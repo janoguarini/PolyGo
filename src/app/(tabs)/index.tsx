@@ -53,7 +53,7 @@ import { pathLevel } from '@/features/learning/curriculum';
 import { DailyChestOpener } from '@/features/learning/components/DailyChestOpener';
 import { useDailyChest } from '@/features/learning/dailyChest';
 import { useDailyLoop } from '@/features/learning/dailyLoop';
-import { useLessonRepeatsToday } from '@/features/xp/repeatsToday';
+import { useLessonRepeatsToday } from '@/features/xp/grantsToday';
 import { lessonScrollY, pinnedUnitId, type UnitTop } from '@/features/learning/path';
 import { WarmLesson } from '@/features/learning/lessonWarmup';
 import { flameTier } from '@/features/learning/streakLevels';

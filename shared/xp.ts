@@ -1,6 +1,7 @@
 /**
  * Experiencia (XP) y nivel global del jugador. Fuente única de los valores: la base los replica en
- * public.xp_config() y public.xp_level_need() (20261222120200_player_xp; el Coach, 20270425120000 y 20270428120000) y
+ * public.xp_config() y public.xp_level_need() (20261222120200_player_xp; el Coach, 20270425120000 y 20270428120000; Ranked pasado
+ * el tope, 20270513120000) y
  * supabase/tests/xp.test.mjs compara ambos lados.
  *
  * - El XP mide experiencia acumulada en toda la cuenta (todos los idiomas). El nivel sale del XP.
@@ -45,7 +46,8 @@ export const XP = {
   } satisfies Record<XpSource, number>,
   /**
    * Topes por día (día local de la sesión para lecciones y repasos; día UTC para ranked). Las
-   * ganancias de ranked comparten un único tope: las primeras N partidas del día dan XP.
+   * ganancias de ranked comparten un único tope: las primeras N partidas del día dan la XP completa y
+   * las demás, rankedAfterCap.
    * lesson_first no tiene tope: el contenido es finito. daily_challenge es 1 por día por su clave.
    */
   dailyCaps: {
@@ -56,6 +58,8 @@ export const XP = {
     coach_day: 2,
     coach_extra: 3,
   },
+  /** Partida ranked pasado el tope del día, ganada o perdida: siempre suma algo. */
+  rankedAfterCap: 10,
   /**
    * Margen (días) que vuelve a mirar cada sincronización: cubre sesiones y partidas que se
    * registran tarde (cola sin conexión). Lo que llegue después de este margen no suma XP.
@@ -68,6 +72,15 @@ export const XP = {
   /** Vacía a propósito: los premios están en shared/levelRewards.ts. */
   levelRewards: [] as readonly { level: number }[],
 } as const;
+
+/**
+ * XP de una ranked terminada, sabiendo cuántas ya dieron XP hoy. `afterCap`: lo que da la base pasado el
+ * tope (una base sin 20270513120000 no lo informa: undefined = no se sabe, se espera al servidor).
+ */
+export function rankedXp(won: boolean, rankedToday: number, afterCap?: number): number | undefined {
+  if (rankedToday >= XP.dailyCaps.ranked) return afterCap;
+  return won ? XP.amounts.ranked_win : XP.amounts.ranked_loss;
+}
 
 /** XP necesaria para pasar del nivel `level` al siguiente. */
 export function xpForNextLevel(level: number): number {

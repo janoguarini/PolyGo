@@ -1,4 +1,5 @@
 import type { BattleFinish } from '@shared/protocol';
+import { rankedXp } from '@shared/xp';
 
 import type { battleScreenStrings } from '@/i18n/screens/battle';
 
@@ -58,4 +59,21 @@ export function isRankedSearch(
 /** Si la partida suma XP (y se muestra la tarjeta de XP): sólo Ranked con ELO, ganes o pierdas. */
 export function battleGivesXp(result: Pick<BattleFinish, 'mode' | 'rating' | 'friendly'>): boolean {
   return result.mode === 'ranked' && result.rating !== 'unrated' && !result.friendly;
+}
+
+/**
+ * La XP que da la partida según las reglas (shared/xp.ts), para mostrarla sin esperar al servidor.
+ * `rankedToday`: las ranked que ya dieron XP hoy, antes de ésta. undefined: no se sabe.
+ */
+export function battleXp(
+  result: Pick<BattleFinish, 'mode' | 'rating' | 'friendly' | 'players' | 'yourSlot'>,
+  rankedToday: number | undefined,
+  afterCap?: number,
+): number | undefined {
+  const me = result.players.find((p) => p.slot === result.yourSlot);
+  if (!battleGivesXp(result) || !me?.outcome || rankedToday === undefined) return undefined;
+  const won = me.outcome === 'win';
+  // Abandonar no suma (ganar porque abandonó el rival, sí).
+  if (!won && me.forfeited) return 0;
+  return rankedXp(won, rankedToday, afterCap);
 }

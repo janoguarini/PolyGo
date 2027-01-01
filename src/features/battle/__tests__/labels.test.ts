@@ -1,7 +1,7 @@
 import { battleScreenStrings } from '@/i18n/screens/battle';
 import { rankedScreenStrings } from '@/i18n/screens/ranked';
 
-import { battleGivesXp, isRankedSearch, matchLabel, ratingNote } from '../labels';
+import { battleGivesXp, battleXp, isRankedSearch, matchLabel, ratingNote } from '../labels';
 
 const es = battleScreenStrings.es;
 const en = battleScreenStrings.en;
@@ -116,5 +116,41 @@ describe('qué partidas muestran la XP ganada', () => {
     expect(battleGivesXp({ mode: 'practice', rating: 'unrated' })).toBe(false);
     expect(battleGivesXp({ mode: 'bot_practice', rating: 'unrated' })).toBe(false);
     expect(battleGivesXp({ mode: 'ranked', rating: 'competitive', friendly: true })).toBe(false);
+  });
+});
+
+describe('cuánta XP da la partida', () => {
+  const result = (outcome: 'win' | 'loss' | 'draw', forfeited = false) => ({
+    mode: 'ranked' as const,
+    rating: 'competitive' as const,
+    yourSlot: 1 as const,
+    players: [
+      {
+        slot: 1 as const,
+        username: 'yo',
+        score: 0,
+        correct: 0,
+        answered: 1,
+        outcome,
+        forfeited,
+        ratingBefore: null,
+        ratingAfter: null,
+      },
+    ],
+  });
+
+  it('30 al ganar y 10 al perder o empatar; abandonar, 0', () => {
+    expect(battleXp(result('win'), 9)).toBe(30);
+    expect(battleXp(result('loss'), 9)).toBe(10);
+    expect(battleXp(result('draw'), 0)).toBe(10);
+    expect(battleXp(result('loss', true), 0)).toBe(0);
+  });
+
+  it('pasadas las 10 del día suma 10 igual; si la base no lo informa o no se sabe, se espera', () => {
+    expect(battleXp(result('win'), 10, 10)).toBe(10);
+    expect(battleXp(result('loss'), 15, 10)).toBe(10);
+    expect(battleXp(result('loss'), 10)).toBeUndefined();
+    expect(battleXp(result('win'), undefined, 10)).toBeUndefined();
+    expect(battleXp({ ...result('win'), rating: 'unrated' as const }, 0, 10)).toBeUndefined();
   });
 });
