@@ -149,6 +149,22 @@ const ROWS = [
   ['frame_coach_wave', 'frame', 'exclusive', 'Ola', null, 'coach'],
   ['skin-astronaut', 'skin', 'exclusive', 'Astronauta', null, 'coach'],
   ['bg_coach_moon', 'background', 'exclusive', 'Luna', null, 'coach'],
+  // ---------- colección 4 (posiciones 72–85; 20270511120000_shop_collection_4). ----------
+  ['skin-footballer', 'skin', 'common', 'Futbolista', 250, 'polys'],
+  ['skin-dj', 'skin', 'rare', 'DJ', 500, 'polys'],
+  ['skin-arctic', 'skin', 'rare', 'Ártico', 500, 'polys'],
+  ['skin-pirate', 'skin', 'epic', 'Pirata', 850, 'polys'],
+  ['skin-viking', 'skin', 'epic', 'Vikingo', 850, 'polys'],
+  // «Cosmonauta»: el Astronauta es el exclusivo del cofre del Coach.
+  ['skin-cosmonaut', 'skin', 'epic', 'Cosmonauta', 850, 'polys'],
+  ['skin-pharaoh', 'skin', 'legendary', 'Faraón', 1300, 'polys'],
+  ['skin-phoenix', 'skin', 'mythic', 'Fénix', 2000, 'polys'],
+  ['frame_sakura', 'frame', 'rare', 'Sakura', 400, 'polys'],
+  ['frame_tide', 'frame', 'epic', 'Marea', 700, 'polys'],
+  ['frame_flames', 'frame', 'legendary', 'Llamas', 1300, 'polys'],
+  ['bg_beach', 'background', 'common', 'Playa', 200, 'polys'],
+  ['bg_underwater_city', 'background', 'epic', 'Ciudad submarina', 650, 'polys'],
+  ['bg_sky_castle', 'background', 'legendary', 'Castillo en las nubes', 1300, 'polys'],
   // ---------- catálogo anterior: retirado, lo conserva quien lo tiene ----------
   ['frame_mint', 'frame', 'common', 'Menta', 150, 'polys', 'retired'],
   ['frame_coral', 'frame', 'common', 'Coral', 150, 'polys', 'retired'],
@@ -224,7 +240,9 @@ export function visibleCosmetics(
 ): CosmeticItem[] {
   const shown = (c: CosmeticItem) =>
     !c.retired && !isHiddenCourseItem(c) && (c.source !== 'coach' || coach);
-  return COSMETICS.filter((c) => c.kind === kind && (shown(c) || owned.has(c.id)));
+  const items = COSMETICS.filter((c) => c.kind === kind && (shown(c) || owned.has(c.id)));
+  // Primero lo gratis y lo que se compra; después, lo que sólo se gana.
+  return [...items.filter((c) => !isEarnedOnly(c)), ...items.filter(isEarnedOnly)];
 }
 
 /** Se gana, no se compra: Plus, invitaciones, eventos, rango o temporada. */

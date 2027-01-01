@@ -8,7 +8,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { usePolys } from '@/features/polys/api';
 import { useMyProfile } from '@/features/profile/hooks';
 
-import { useOwnedCosmetics } from './api';
+import { useOnSale, useOwnedCosmetics } from './api';
 
 /** Lo ya avisado en este teléfono: el último día y los ítems. */
 export interface AffordableSeen {
@@ -26,6 +26,8 @@ export function affordableItems(
   balance: number,
   owned: ReadonlySet<string>,
   avatarId: string | null,
+  /** Lo que la base vende hoy. */
+  onSale: ReadonlySet<string>,
 ): CosmeticItem[] {
   return COSMETICS.filter(
     (c) =>
@@ -34,6 +36,7 @@ export function affordableItems(
       !isHiddenCourseItem(c) &&
       c.price !== null &&
       c.price <= balance &&
+      onSale.has(c.id) &&
       !owned.has(c.id) &&
       isCosmeticCompatible(avatarId, c.id),
   ).sort((a, b) => b.price! - a.price!);
@@ -75,13 +78,14 @@ function parseSeen(raw: string | null): AffordableSeen {
   }
 }
 
-/** Saldo, lo que ya tiene y su avatar: lo que hace falta para saber qué puede comprar. */
+/** Saldo, lo que ya tiene, su avatar y lo que está en venta: lo que hace falta para saber qué puede comprar. */
 function useShopper() {
   const balance = usePolys().data?.balance;
   const owned = useOwnedCosmetics().data;
   const avatarId = useMyProfile().data?.profile.avatar_id;
-  return balance !== undefined && owned && avatarId !== undefined
-    ? { balance, owned, avatarId }
+  const onSale = useOnSale();
+  return balance !== undefined && owned && avatarId !== undefined && onSale
+    ? { balance, owned, avatarId, onSale }
     : null;
 }
 
@@ -89,7 +93,10 @@ function useShopper() {
 export function useTopAffordable(enabled: boolean): CosmeticItem | null {
   const shopper = useShopper();
   if (!enabled || !shopper) return null;
-  return affordableItems(shopper.balance, new Set(shopper.owned), shopper.avatarId)[0] ?? null;
+  return (
+    affordableItems(shopper.balance, new Set(shopper.owned), shopper.avatarId, shopper.onSale)[0] ??
+    null
+  );
 }
 
 /**
@@ -101,9 +108,15 @@ export function useAffordableNotice(enabled: boolean): CosmeticItem | null {
   const shopper = useShopper();
   const [item, setItem] = useState<CosmeticItem | null>(null);
   const [decided, setDecided] = useState(false);
-  const { balance, owned, avatarId } = shopper ?? {};
+  const { balance, owned, avatarId, onSale } = shopper ?? {};
   const ready =
-    enabled && !decided && userId && balance !== undefined && owned && avatarId !== undefined;
+    enabled &&
+    !decided &&
+    userId &&
+    balance !== undefined &&
+    owned &&
+    avatarId !== undefined &&
+    onSale;
 
   useEffect(() => {
     if (!ready) return;
@@ -113,7 +126,7 @@ export function useAffordableNotice(enabled: boolean): CosmeticItem | null {
       .then((raw) => {
         if (cancelled) return;
         const next = nextAffordableNotice(
-          affordableItems(balance, new Set(owned), avatarId),
+          affordableItems(balance, new Set(owned), avatarId, onSale),
           parseSeen(raw),
           localDay(),
         );
@@ -127,7 +140,7 @@ export function useAffordableNotice(enabled: boolean): CosmeticItem | null {
     return () => {
       cancelled = true;
     };
-  }, [ready, userId, balance, owned, avatarId]);
+  }, [ready, userId, balance, owned, avatarId, onSale]);
 
   return enabled ? item : null;
 }

@@ -4,12 +4,7 @@ import { Check, Paintbrush, PlusCircle, ScanFace, Smile } from 'lucide-react-nat
 import { memo, useCallback, useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import {
-  cosmeticById,
-  visibleCosmetics,
-  type CosmeticItem,
-  type CosmeticKind,
-} from '@shared/cosmetics';
+import { cosmeticById, type CosmeticItem, type CosmeticKind } from '@shared/cosmetics';
 
 import {
   Button,
@@ -33,7 +28,7 @@ import {
   useCosmeticContext,
 } from '@/features/cosmetics/CosmeticTiles';
 import { useCoachEnabled } from '@/features/coach/plan/api';
-import { useEquipCosmetic, useOwnedCosmetics } from '@/features/cosmetics/api';
+import { useEquipCosmetic, useOwnedCosmetics, useVisibleCosmetics } from '@/features/cosmetics/api';
 import { cosmeticStatus, type CosmeticStatus } from '@/features/cosmetics/state';
 import { cosmeticStrings } from '@/features/cosmetics/strings';
 import { RARITY_COLORS } from '@/features/cosmetics/visuals';
@@ -76,8 +71,8 @@ export default function ShopScreen() {
   const [linked] = useState(() => cosmeticById(itemParam));
   const [kind, setKind] = useState<CosmeticKind>(linked?.kind ?? 'skin');
   const [selectedId, setSelectedId] = useState<string | null>(linked?.id ?? null);
-  const coachOn = useCoachEnabled();
   const ownedSet = useMemo(() => new Set(owned.data ?? []), [owned.data]);
+  const items = useVisibleCosmetics(kind, ownedSet, useCoachEnabled());
   const ctx = useCosmeticContext(ownedSet);
   // Primer dibujo sin la grilla (abre al instante); React la agrega enseguida con prioridad baja.
   const gridReady = useDeferredValue(true, false);
@@ -101,7 +96,6 @@ export default function ShopScreen() {
   const me = profile.data.profile;
   const equippedId =
     kind === 'skin' ? me.avatar_id : kind === 'frame' ? me.frame_id : me.background_id;
-  const items = visibleCosmetics(kind, ownedSet, coachOn);
   const selected =
     items.find((c) => c.id === selectedId) ?? items.find((c) => c.id === equippedId) ?? items[0]!;
   const statusOf = (item: CosmeticItem) => cosmeticStatus(item, ctx, equippedId);

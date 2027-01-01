@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMemo } from 'react';
 
-import type { CosmeticKind } from '@shared/cosmetics';
+import { visibleCosmetics, type CosmeticItem, type CosmeticKind } from '@shared/cosmetics';
 import type { BadgeId } from '@shared/referrals';
 
 import { useAuth } from '@/features/auth/AuthProvider';
@@ -9,6 +10,7 @@ import { requireSupabase } from '@/lib/supabase';
 
 export const cosmeticKeys = {
   owned: (userId: string) => ['cosmetics', 'owned', userId] as const,
+  onSale: () => ['cosmetics-on-sale'] as const,
   flair: (userId: string) => ['cosmetics', 'flair', userId] as const,
 };
 
@@ -78,6 +80,45 @@ export function useOwnedCosmetics() {
     ...ownedCosmeticsQuery(userId ?? 'anonymous'),
     enabled: Boolean(userId),
   });
+}
+
+/** Ids que la base vende hoy (precio y disponible). */
+export async function fetchOnSale(): Promise<string[]> {
+  const { data, error } = await requireSupabase()
+    .from('cosmetic_items')
+    .select('id')
+    .eq('is_available', true)
+    .eq('is_retired', false)
+    .not('price', 'is', null);
+  if (error) throw error;
+  return data.map((row) => row.id);
+}
+
+/**
+ * Lo que la base vende, o null mientras no se sabe. La app puede salir antes que la migración que carga
+ * ítems nuevos: no se ofrece nada que la base todavía no pueda vender.
+ */
+export function useOnSale(): ReadonlySet<string> | null {
+  const userId = useAuth().session?.user.id;
+  const { data } = useQuery({
+    queryKey: cosmeticKeys.onSale(),
+    queryFn: fetchOnSale,
+    enabled: Boolean(userId),
+    staleTime: 60 * 60_000,
+  });
+  return useMemo(() => (data ? new Set(data) : null), [data]);
+}
+
+/** El catálogo para mostrar: sin lo que se vende pero la base todavía no tiene. */
+export function useVisibleCosmetics(
+  kind: CosmeticKind,
+  owned: ReadonlySet<string>,
+  coach: boolean,
+): CosmeticItem[] {
+  const onSale = useOnSale();
+  return visibleCosmetics(kind, owned, coach).filter(
+    (c) => c.price === null || owned.has(c.id) || !onSale || onSale.has(c.id),
+  );
 }
 
 /** Después de comprar o equipar: el perfil, la clasificación, lo propio y el saldo. */

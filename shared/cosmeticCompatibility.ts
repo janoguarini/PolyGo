@@ -21,7 +21,8 @@
  * laureles y oro, astronomía y conocimiento antiguo; Cyber = neón, energía, cristal tecnológico,
  * espacio. Colección 2: Azteca = selva, pirámide, oro y turquesa; Dragón = noche oriental, templo,
  * dragón entre nubes; Rey = corona, oro y realeza; Titán = armadura y cristal violeta, energía;
- * Diamante (Plus) = cristal y brillo, espacio.
+ * Diamante (Plus) = cristal y brillo, espacio. Colección 4: los avatares son neutros; Sakura, Marea y
+ * Llamas, y Playa, Ciudad submarina y Castillo, van con quien comparte su clima.
  */
 
 import { cosmeticById, type CosmeticId, type CosmeticItem, type SkinId } from './cosmetics';
@@ -33,40 +34,90 @@ export interface SkinCompatibility {
 
 export const SKIN_COMPATIBILITY: Partial<Record<SkinId, SkinCompatibility>> = {
   'skin-ninja': {
-    frames: ['frame_leaf', 'frame_crystal', 'frame_elite'],
-    backgrounds: ['bg_forest', 'bg_mountain', 'bg_neon', 'bg_temple'],
+    frames: ['frame_leaf', 'frame_crystal', 'frame_elite', 'frame_sakura', 'frame_flames'],
+    backgrounds: ['bg_forest', 'bg_mountain', 'bg_neon', 'bg_temple', 'bg_beach'],
   },
   'skin-explorer': {
-    frames: ['frame_leaf', 'frame_stellar', 'frame_crystal'],
-    backgrounds: ['bg_mountain', 'bg_forest', 'bg_aurora', 'bg_dimension'],
+    frames: ['frame_leaf', 'frame_stellar', 'frame_crystal', 'frame_sakura', 'frame_tide'],
+    backgrounds: [
+      'bg_mountain',
+      'bg_forest',
+      'bg_aurora',
+      'bg_dimension',
+      'bg_beach',
+      'bg_underwater_city',
+      'bg_sky_castle',
+    ],
   },
   'skin-academic': {
-    frames: ['frame_leaf', 'frame_stellar', 'frame_master'],
-    backgrounds: ['bg_aurora', 'bg_space', 'bg_galaxy', 'bg_dimension'],
+    frames: ['frame_leaf', 'frame_stellar', 'frame_master', 'frame_sakura'],
+    backgrounds: [
+      'bg_aurora',
+      'bg_space',
+      'bg_galaxy',
+      'bg_dimension',
+      'bg_underwater_city',
+      'bg_sky_castle',
+    ],
   },
   'skin-cyber': {
-    frames: ['frame_stellar', 'frame_crystal', 'frame_elite'],
-    backgrounds: ['bg_neon', 'bg_space', 'bg_galaxy', 'bg_dimension'],
+    frames: ['frame_stellar', 'frame_crystal', 'frame_elite', 'frame_tide'],
+    backgrounds: ['bg_neon', 'bg_space', 'bg_galaxy', 'bg_dimension', 'bg_underwater_city'],
   },
   'skin-aztec': {
-    frames: ['frame_leaf', 'frame_elite', 'frame_master'],
-    backgrounds: ['bg_forest', 'bg_mountain', 'bg_aurora', 'bg_temple'],
+    frames: ['frame_leaf', 'frame_elite', 'frame_master', 'frame_flames'],
+    backgrounds: ['bg_forest', 'bg_mountain', 'bg_aurora', 'bg_temple', 'bg_beach'],
   },
   'skin-dragon': {
-    frames: ['frame_stellar', 'frame_crystal', 'frame_elite'],
-    backgrounds: ['bg_temple', 'bg_space', 'bg_galaxy', 'bg_forest'],
+    frames: ['frame_stellar', 'frame_crystal', 'frame_elite', 'frame_sakura', 'frame_flames'],
+    backgrounds: ['bg_temple', 'bg_space', 'bg_galaxy', 'bg_forest', 'bg_sky_castle'],
   },
   'skin-king': {
-    frames: ['frame_stellar', 'frame_elite', 'frame_master'],
-    backgrounds: ['bg_aurora', 'bg_mountain', 'bg_galaxy', 'bg_dimension'],
+    frames: ['frame_stellar', 'frame_elite', 'frame_master', 'frame_flames'],
+    backgrounds: [
+      'bg_aurora',
+      'bg_mountain',
+      'bg_galaxy',
+      'bg_dimension',
+      'bg_beach',
+      'bg_sky_castle',
+    ],
   },
   'skin-titan': {
-    frames: ['frame_crystal', 'frame_elite', 'frame_master', 'frame_diamond'],
-    backgrounds: ['bg_neon', 'bg_space', 'bg_galaxy', 'bg_dimension'],
+    frames: [
+      'frame_crystal',
+      'frame_elite',
+      'frame_master',
+      'frame_diamond',
+      'frame_tide',
+      'frame_flames',
+    ],
+    backgrounds: [
+      'bg_neon',
+      'bg_space',
+      'bg_galaxy',
+      'bg_dimension',
+      'bg_underwater_city',
+      'bg_sky_castle',
+    ],
   },
   'skin-diamond': {
-    frames: ['frame_stellar', 'frame_crystal', 'frame_elite', 'frame_diamond'],
-    backgrounds: ['bg_aurora', 'bg_space', 'bg_galaxy', 'bg_dimension'],
+    frames: [
+      'frame_stellar',
+      'frame_crystal',
+      'frame_elite',
+      'frame_diamond',
+      'frame_sakura',
+      'frame_tide',
+    ],
+    backgrounds: [
+      'bg_aurora',
+      'bg_space',
+      'bg_galaxy',
+      'bg_dimension',
+      'bg_underwater_city',
+      'bg_sky_castle',
+    ],
   },
 };
 

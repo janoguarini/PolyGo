@@ -6,13 +6,7 @@ import { Crown, Lock, Paintbrush, PenLine, ScanFace, Smile } from 'lucide-react-
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import {
-  cosmeticById,
-  isSkinId,
-  visibleCosmetics,
-  type CosmeticKind,
-  type CosmeticRarity,
-} from '@shared/cosmetics';
+import { cosmeticById, isSkinId, type CosmeticKind, type CosmeticRarity } from '@shared/cosmetics';
 import { compatibilityFor, isCosmeticCompatible } from '@shared/cosmeticCompatibility';
 import { DEFAULT_AVATAR, USERNAME_MAX, cleanPlayerName, isValidPlayerName } from '@shared/profile';
 
@@ -42,7 +36,12 @@ import {
   useCosmeticContext,
 } from '@/features/cosmetics/CosmeticTiles';
 import { useCoachEnabled } from '@/features/coach/plan/api';
-import { buyCosmetic, equipCosmetic, useOwnedCosmetics } from '@/features/cosmetics/api';
+import {
+  buyCosmetic,
+  equipCosmetic,
+  useOwnedCosmetics,
+  useVisibleCosmetics,
+} from '@/features/cosmetics/api';
 import { cosmeticStatus, isUnlocked } from '@/features/cosmetics/state';
 import { cosmeticStrings } from '@/features/cosmetics/strings';
 import { usePolys } from '@/features/polys/api';
@@ -618,7 +617,7 @@ function CosmeticPicker({
   const ct = useStrings(cosmeticStrings);
   // Marcos y fondos: sólo los que combinan con el avatar elegido (también los bloqueados que
   // combinan, para que se vea qué se puede conseguir). Cambia al instante al cambiar de avatar.
-  const catalog = visibleCosmetics(kind, ctx.owned, useCoachEnabled());
+  const catalog = useVisibleCosmetics(kind, ctx.owned, useCoachEnabled());
   const all = catalog.filter((c) => kind === 'skin' || isCosmeticCompatible(avatarId, c.id));
   // Cuántos quedan ocultos: así se entiende que no desaparecieron, sino que combinan con otro avatar.
   const hidden = catalog.length - all.length;

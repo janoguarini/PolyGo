@@ -1,9 +1,10 @@
-import { Crown, Gem, Medal, Zap } from 'lucide-react-native';
+import { Crown, Medal, Zap } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { cosmeticById } from '@shared/cosmetics';
 
 import { PolyCoin, colors, radii } from '@/design-system';
+import { AppImage } from '@/design-system/components/AppImage';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { ProfileBackdrop } from '@/features/cosmetics/ProfileBackdrop';
 import { cosmeticStrings } from '@/features/cosmetics/strings';
@@ -22,11 +23,7 @@ export function usePrizeText(): (prize: Prize) => string {
   return (prize) => {
     switch (prize.kind) {
       case 'badge':
-        return prize.feature === 'wings'
-          ? r.wings
-          : prize.feature === 'crown'
-            ? r.crown
-            : r.badge(r.colors[prize.level] ?? '');
+        return r.badge(r.emblems[prize.level] ?? '');
       case 'title':
         return r.title(x.title(prize.title));
       case 'item': {
@@ -54,7 +51,13 @@ export function PrizeIcon({
 }) {
   switch (prize.kind) {
     case 'badge':
-      return <Gem color={levelStage(prize.level).light} size={size} />;
+      return (
+        <AppImage
+          source={levelStage(prize.level).gem}
+          style={{ width: size, height: size }}
+          resizeMode="contain"
+        />
+      );
     case 'title':
       return <Crown color={colors.gold} fill={colors.gold} size={size} />;
     case 'item':

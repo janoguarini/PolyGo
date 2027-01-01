@@ -34,4 +34,13 @@ export const SKIN_IMAGES: Partial<Record<string, ImageSourcePropType>> = {
   // Los del cofre del Coach.
   'skin-coach': require('../../assets/profile/avatars/coach.webp'),
   'skin-astronaut': require('../../assets/profile/avatars/astronaut.webp'),
+  // Colección 4.
+  'skin-footballer': require('../../assets/profile/avatars/footballer.webp'),
+  'skin-dj': require('../../assets/profile/avatars/dj.webp'),
+  'skin-arctic': require('../../assets/profile/avatars/arctic.webp'),
+  'skin-pirate': require('../../assets/profile/avatars/pirate.webp'),
+  'skin-viking': require('../../assets/profile/avatars/viking.webp'),
+  'skin-cosmonaut': require('../../assets/profile/avatars/cosmonaut.webp'),
+  'skin-pharaoh': require('../../assets/profile/avatars/pharaoh.webp'),
+  'skin-phoenix': require('../../assets/profile/avatars/phoenix.webp'),
 };

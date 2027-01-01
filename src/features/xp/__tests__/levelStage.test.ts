@@ -1,18 +1,6 @@
 import { LEVEL_STAGES, levelStage, startsLevelStage } from '../levelStage';
 
-function luminance(hex: string): number {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-}
-function contrast(a: string, b: string): number {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi! + 0.05) / (lo! + 0.05);
-}
-
-describe('etapas del rombo de nivel', () => {
+describe('etapas del emblema de nivel', () => {
   it('cambia cada 10 niveles y se queda en la última', () => {
     const at = (level: number) => levelStage(level).minLevel;
     expect([0, 1, 9].map(at)).toEqual([1, 1, 1]);
@@ -33,10 +21,9 @@ describe('etapas del rombo de nivel', () => {
     ]);
   });
 
-  it('el número se lee sobre las dos mitades del rombo (≥ 4.5:1)', () => {
-    for (const s of LEVEL_STAGES) {
-      expect(contrast(s.ink, s.light)).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(s.ink, s.base)).toBeGreaterThanOrEqual(4.5);
-    }
+  it('cada etapa tiene su emblema y su rombo, todos distintos', () => {
+    const art = LEVEL_STAGES.flatMap((s) => [s.emblem, s.gem]);
+    expect(art.every(Boolean)).toBe(true);
+    for (const s of LEVEL_STAGES) expect(s.gemWidth).toBeGreaterThan(0.4);
   });
 });

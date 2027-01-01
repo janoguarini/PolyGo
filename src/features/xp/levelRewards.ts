@@ -10,7 +10,7 @@ import { polysKeys } from '@/features/polys/api';
 import { callPendingRpc, isMissingRpc } from '@/lib/pendingRpc';
 
 import { useXp } from './api';
-import { LEVEL_STAGES, levelStage } from './levelStage';
+import { LEVEL_STAGES, startsLevelStage } from './levelStage';
 import { xpPreview } from './previewGate';
 import { LEVEL_TITLES } from './titles';
 
@@ -80,7 +80,7 @@ export function useRefreshOnLevelReward() {
 }
 
 export type Prize =
-  | { kind: 'badge'; level: number; feature: 'wings' | 'crown' | 'color' }
+  | { kind: 'badge'; level: number }
   | { kind: 'title'; title: string }
   | { kind: 'item'; id: string }
   | { kind: 'energy' }
@@ -91,17 +91,11 @@ const sum = (prizes: Prize[]) =>
 
 /**
  * Todo lo que da llegar a `level`, de lo más vistoso a lo menos. `rewards: false` (la base sin premios)
- * deja sólo lo que sale del nivel: el rombo y el título.
+ * deja sólo lo que sale del nivel: el emblema y el título.
  */
 export function levelPrizes(level: number, opts: { rewards: boolean; plus: boolean }): Prize[] {
   const prizes: Prize[] = [];
-  const stage = LEVEL_STAGES.find((s) => s.minLevel === level);
-  if (stage && level > 1) {
-    const before = levelStage(level - 1);
-    const feature =
-      stage.crown && !before.crown ? 'crown' : stage.wings && !before.wings ? 'wings' : 'color';
-    prizes.push({ kind: 'badge', level, feature });
-  }
+  if (startsLevelStage(level)) prizes.push({ kind: 'badge', level });
   const title = level > 1 ? LEVEL_TITLES.find((t) => t.minLevel === level) : undefined;
   if (title) prizes.push({ kind: 'title', title: title.title });
   if (!opts.rewards) return prizes;
@@ -122,7 +116,7 @@ export function prizesBetween(
   const all: Prize[] = [];
   for (let l = from + 1; l <= Math.min(to, MAX_REWARD_LEVEL); l++)
     all.push(...levelPrizes(l, opts));
-  // El rombo no se repite como premio: es el protagonista de la pantalla.
+  // El emblema no se repite como premio: es el protagonista de la pantalla.
   const rest: Prize[] = all.filter(
     (p) => p.kind !== 'polys' && p.kind !== 'energy' && p.kind !== 'badge',
   );
@@ -132,7 +126,7 @@ export function prizesBetween(
   return rest;
 }
 
-/** Próximo nivel en el que cambia el rombo (null: ya es el último). */
+/** Próximo nivel en el que cambia el emblema (null: ya es el último). */
 export function nextStageLevel(level: number): number | null {
   return LEVEL_STAGES.find((s) => s.minLevel > level)?.minLevel ?? null;
 }

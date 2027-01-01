@@ -1,13 +1,13 @@
 import * as Haptics from 'expo-haptics';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, ZoomIn, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { AppImage } from '@/design-system/components/AppImage';
 import { usePlus } from '@/features/plus/api';
+import { useMyProfile } from '@/features/profile/hooks';
 import { useStrings } from '@/i18n';
 import { playSound } from '@/lib/sounds';
 
@@ -20,10 +20,13 @@ import { roadStrings } from './roadStrings';
 import { xpStrings } from './strings';
 import { PrizeIcon, usePrizeText } from './usePrizeText';
 
-const GEM = 190;
+/** Medidas de la escena respecto del ancho del zorro: el emblema le tapa el cuerpo y deja ver la cara. */
+const EMBLEM = 0.7;
+const EMBLEM_TOP = 0.79;
+const MAX_FOX = 340;
 
 /**
- * Subir de nivel, en dos pantallas que la persona pasa con «Siguiente»: el nivel nuevo con lo que ganó y
+ * Subir de nivel, en dos pantallas que la persona pasa con «Siguiente»: el emblema con lo que ganó y
  * «Tu camino» hasta el nivel 100. Nada avanza solo ni hace esperar.
  */
 export function LevelUpMoment({
@@ -64,7 +67,11 @@ export function LevelUpMoment({
         </Animated.View>
       ) : (
         <>
-          <Glow color={levelStage(to).base} />
+          <AppImage
+            source={require('../../../assets/profile/levels/level-up.webp')}
+            style={StyleSheet.absoluteFill}
+            resizeMode="cover"
+          />
           <Reward from={from} to={to} onNext={() => (xp ? setRoad(true) : onClose())} />
         </>
       )}
@@ -83,6 +90,10 @@ function Reward({ from, to, onNext }: { from: number; to: number; onNext: () => 
   const prizes = prizesBetween(from, to, { rewards: available, plus });
   const next = nextStageLevel(to);
   const changed = levelStage(to) !== levelStage(from);
+  const avatarId = useMyProfile().data?.profile.avatar_id;
+  // El zorro y el emblema ocupan lo que dejan los premios: entran en cualquier teléfono.
+  const [stage, setStage] = useState<{ width: number; height: number } | null>(null);
+  const fox = stage ? Math.min(MAX_FOX, stage.width, stage.height / (EMBLEM_TOP + EMBLEM)) : 0;
 
   useEffect(() => {
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
@@ -91,17 +102,34 @@ function Reward({ from, to, onNext }: { from: number; to: number; onNext: () => 
 
   return (
     <View style={styles.reward}>
-      <View style={styles.center} accessible accessibilityLiveRegion="assertive">
-        <Animated.View
-          entering={reduceMotion ? undefined : ZoomIn.duration(220)}
-          style={styles.gem}
-        >
-          <LevelBadge level={to} size={GEM} />
-        </Animated.View>
+      <View
+        style={styles.stage}
+        onLayout={(e) => {
+          const { width, height } = e.nativeEvent.layout;
+          setStage({ width, height });
+        }}
+      >
+        {stage ? (
+          <Animated.View
+            entering={reduceMotion ? undefined : ZoomIn.duration(220)}
+            style={[styles.scene, { width: fox, height: fox * (EMBLEM_TOP + EMBLEM) }]}
+          >
+            <AppImage
+              source={require('../../../assets/mascot/fox-trophy.webp')}
+              style={{ width: fox, height: fox }}
+              resizeMode="contain"
+            />
+            <View style={[styles.emblem, { top: fox * EMBLEM_TOP }]}>
+              <LevelBadge level={to} size={fox * EMBLEM} />
+            </View>
+          </Animated.View>
+        ) : null}
+      </View>
+      <View style={styles.texts} accessible accessibilityLiveRegion="assertive">
         <Text style={styles.level}>{t.level(to)}</Text>
-        <Text variant="bodyStrong" color="text" align="center">
+        <Text variant="bodyStrong" color="textStrong" align="center" style={styles.onArt}>
           {changed
-            ? r.newColor(r.colors[levelStage(to).minLevel] ?? '')
+            ? r.newEmblem(r.emblems[levelStage(to).minLevel] ?? '')
             : next
               ? r.nextStage(next)
               : r.topStage}
@@ -110,7 +138,7 @@ function Reward({ from, to, onNext }: { from: number; to: number; onNext: () => 
       <View style={styles.prizes}>
         {prizes.slice(0, 4).map((p, i) => (
           <View key={`${p.kind}${i}`} style={styles.prize}>
-            <PrizeIcon prize={p} />
+            <PrizeIcon prize={p} avatarId={avatarId} />
             <Text variant="heading" color="textStrong" numberOfLines={1} style={styles.flex}>
               {text(p)}
             </Text>
@@ -122,35 +150,31 @@ function Reward({ from, to, onNext }: { from: number; to: number; onNext: () => 
   );
 }
 
-/** Resplandor del color del rombo, detrás. */
-function Glow({ color }: { color: string }) {
-  return (
-    <View style={StyleSheet.absoluteFill} pointerEvents="none">
-      <LinearGradient colors={['#110F24', '#07060F']} style={StyleSheet.absoluteFill} />
-      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
-        <Defs>
-          <RadialGradient id="level-glow" cx="50%" cy="36%" rx="75%" ry="38%">
-            <Stop offset="0" stopColor={color} stopOpacity={0.6} />
-            <Stop offset="1" stopColor={color} stopOpacity={0} />
-          </RadialGradient>
-        </Defs>
-        <Rect width="100%" height="100%" fill="url(#level-glow)" />
-      </Svg>
-    </View>
-  );
-}
-
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: '#07060F', paddingHorizontal: spacing.lg },
     road: { flex: 1, gap: spacing.lg },
     flex: { flex: 1 },
-    center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
-    gem: { width: GEM, height: GEM, marginBottom: spacing.xxl },
+    stage: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+    scene: { alignItems: 'center' },
+    emblem: { position: 'absolute' },
+    texts: { alignItems: 'center' },
+    onArt: {
+      textShadowColor: 'rgba(0, 0, 0, 0.85)',
+      textShadowOffset: { width: 0, height: 1 },
+      textShadowRadius: 8,
+    },
     reward: { flex: 1, gap: spacing.lg },
-    level: { color: colors.textStrong, fontSize: 42, lineHeight: 50, fontWeight: '900' },
-    // Alto de tres premios: el rombo no se mueve según cuántos sean.
-    prizes: { gap: spacing.sm, minHeight: 184 },
+    level: {
+      color: colors.textStrong,
+      fontSize: 42,
+      lineHeight: 50,
+      fontWeight: '900',
+      textShadowColor: 'rgba(0, 0, 0, 0.85)',
+      textShadowOffset: { width: 0, height: 2 },
+      textShadowRadius: 12,
+    },
+    prizes: { gap: spacing.sm },
     prize: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -158,7 +182,7 @@ const useStyles = themedStyles(() =>
       minHeight: 56,
       paddingHorizontal: spacing.lg,
       borderRadius: radii.lg,
-      backgroundColor: '#221E42',
+      backgroundColor: 'rgba(34, 30, 66, 0.9)',
     },
   }),
 );

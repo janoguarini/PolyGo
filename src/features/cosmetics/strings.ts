@@ -68,6 +68,20 @@ const deFr = (label: string) => (/^[AEIOUÉ]/i.test(label) ? `d’${label}` : `d
  * test compara ambos lados): sus nombres quedan en español y acá se traducen por id estable.
  */
 const NAMES_EN: Record<CosmeticId, string> = {
+  'skin-footballer': 'Footballer',
+  'skin-dj': 'DJ',
+  'skin-arctic': 'Arctic',
+  'skin-pirate': 'Pirate',
+  'skin-viking': 'Viking',
+  'skin-cosmonaut': 'Cosmonaut',
+  'skin-pharaoh': 'Pharaoh',
+  'skin-phoenix': 'Phoenix',
+  frame_sakura: 'Sakura',
+  frame_tide: 'Tide',
+  frame_flames: 'Flames',
+  bg_beach: 'Beach',
+  bg_underwater_city: 'Underwater City',
+  bg_sky_castle: 'Sky Castle',
   frame_level_10: 'Violet',
   frame_level_20: 'Turquoise',
   frame_level_30: 'Rose',
@@ -157,6 +171,20 @@ const NAMES_EN: Record<CosmeticId, string> = {
 };
 
 const NAMES_PT: Record<CosmeticId, string> = {
+  'skin-footballer': 'Jogador de Futebol',
+  'skin-dj': 'DJ',
+  'skin-arctic': 'Ártico',
+  'skin-pirate': 'Pirata',
+  'skin-viking': 'Viking',
+  'skin-cosmonaut': 'Cosmonauta',
+  'skin-pharaoh': 'Faraó',
+  'skin-phoenix': 'Fênix',
+  frame_sakura: 'Sakura',
+  frame_tide: 'Maré',
+  frame_flames: 'Chamas',
+  bg_beach: 'Praia',
+  bg_underwater_city: 'Cidade Submarina',
+  bg_sky_castle: 'Castelo nas Nuvens',
   frame_level_10: 'Violeta',
   frame_level_20: 'Turquesa',
   frame_level_30: 'Rosa',
@@ -246,6 +274,20 @@ const NAMES_PT: Record<CosmeticId, string> = {
 };
 
 const NAMES_IT: Record<CosmeticId, string> = {
+  'skin-footballer': 'Calciatore',
+  'skin-dj': 'DJ',
+  'skin-arctic': 'Artico',
+  'skin-pirate': 'Pirata',
+  'skin-viking': 'Vichingo',
+  'skin-cosmonaut': 'Cosmonauta',
+  'skin-pharaoh': 'Faraone',
+  'skin-phoenix': 'Fenice',
+  frame_sakura: 'Sakura',
+  frame_tide: 'Marea',
+  frame_flames: 'Fiamme',
+  bg_beach: 'Spiaggia',
+  bg_underwater_city: 'Città Sommersa',
+  bg_sky_castle: 'Castello tra le Nuvole',
   frame_level_10: 'Viola',
   frame_level_20: 'Turchese',
   frame_level_30: 'Rosa',
@@ -600,6 +642,20 @@ const STATUS_IT: Record<keyof typeof STATUS_ES, string> = {
 };
 
 const NAMES_FR: Record<CosmeticId, string> = {
+  'skin-footballer': 'Footballeur',
+  'skin-dj': 'DJ',
+  'skin-arctic': 'Arctique',
+  'skin-pirate': 'Pirate',
+  'skin-viking': 'Viking',
+  'skin-cosmonaut': 'Cosmonaute',
+  'skin-pharaoh': 'Pharaon',
+  'skin-phoenix': 'Phénix',
+  frame_sakura: 'Sakura',
+  frame_tide: 'Marée',
+  frame_flames: 'Flammes',
+  bg_beach: 'Plage',
+  bg_underwater_city: 'Cité Sous-marine',
+  bg_sky_castle: 'Château des Nuages',
   frame_level_10: 'Violet',
   frame_level_20: 'Turquoise',
   frame_level_30: 'Rose',

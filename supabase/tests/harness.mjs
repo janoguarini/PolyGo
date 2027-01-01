@@ -147,6 +147,8 @@ const CHEST_CATALOGS = {
   '20270504120000_coach_rewards.sql': '-- ---------- los premios ----------',
 };
 
+const SHOP_COLLECTION_4 = '20270511120000_shop_collection_4.sql';
+
 export async function applySharedMirrorPending(db) {
   for (const file of SHARED_MIRROR_PENDING) {
     // Ya aplicada por la corrida (POLYGO_TEST_EXTRA_PENDING): no repetirla (no todas son idempotentes).
@@ -157,6 +159,9 @@ export async function applySharedMirrorPending(db) {
     if (EXTRA_PENDING.includes(file)) continue;
     await db.exec(readFileSync(join(MIGRATIONS_DIR, '..', 'pending', file), 'utf8').split(end)[0]);
   }
+  // Después del cofre del Coach: las posiciones del catálogo siguen ese orden.
+  if (!EXTRA_PENDING.includes(SHOP_COLLECTION_4))
+    await db.exec(readFileSync(join(MIGRATIONS_DIR, '..', 'pending', SHOP_COLLECTION_4), 'utf8'));
 }
 
 /**

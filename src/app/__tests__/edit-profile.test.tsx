@@ -53,10 +53,13 @@ jest.mock('@/features/profile/hooks', () => ({
 jest.mock('@/features/profile/api', () => ({
   isUsernameAvailable: (...a: unknown[]) => mockAvailable(...a),
 }));
+const { visibleCosmetics: mockVisible } =
+  jest.requireActual<typeof import('@shared/cosmetics')>('@shared/cosmetics');
 jest.mock('@/features/cosmetics/api', () => ({
   buyCosmetic: (...a: unknown[]) => mockBuy(...a),
   equipCosmetic: (...a: unknown[]) => mockEquip(...a),
   useOwnedCosmetics: () => ({ data: mockOwned, isPending: false, isError: false }),
+  useVisibleCosmetics: (...a: Parameters<typeof mockVisible>) => mockVisible(...a),
   useBuyCosmetic: () => ({ mutate: jest.fn(), isPending: false }),
   useEquipCosmetic: () => ({ mutate: jest.fn(), isPending: false }),
 }));

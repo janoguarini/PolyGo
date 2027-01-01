@@ -141,14 +141,10 @@ export function LevelRoad({ xp }: { xp: XpState }) {
   );
 }
 
-/** Lo primero de la fila: el rombo nuevo con alas o corona; si sólo cambia de color, el marco. */
+/** Lo primero de la fila: el marco; el emblema ya se ve a la izquierda. */
 function headline(prizes: Prize[]): Prize[] {
-  const badge = prizes.find((p) => p.kind === 'badge');
   const item = prizes.find((p) => p.kind === 'item');
-  if (badge?.kind === 'badge' && badge.feature === 'color' && item) {
-    return [item, ...prizes.filter((p) => p !== item && p !== badge)];
-  }
-  return prizes;
+  return item ? [item, ...prizes.filter((p) => p !== item && p.kind !== 'badge')] : prizes;
 }
 
 const useStyles = themedStyles(() =>

@@ -46,6 +46,7 @@ jest.mock('react-native-reanimated', () => {
     },
   };
 });
+jest.mock('@/features/profile/hooks', () => ({ useMyProfile: () => ({ data: undefined }) }));
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
 jest.mock('react-native-safe-area-context', () => ({
   ...jest.requireActual('react-native-safe-area-context'),
@@ -67,7 +68,7 @@ describe('premios de cada nivel', () => {
       expect(levelPrizes(l, on).length).toBeGreaterThan(0);
   });
 
-  it('nivel 10: rombo nuevo, título, marco y 20 Polys; el 11 suma energía y, con Plus, 20 Polys más', () => {
+  it('nivel 10: emblema nuevo, título, marco y 20 Polys; el 11 suma energía y, con Plus, 20 Polys más', () => {
     expect(levelPrizes(10, on).map((p) => p.kind)).toEqual(['badge', 'title', 'item', 'polys']);
     expect(levelPrizes(11, on)).toEqual([{ kind: 'energy' }, { kind: 'polys', amount: 20 }]);
     expect(levelPrizes(11, { rewards: true, plus: true })).toEqual([{ kind: 'polys', amount: 40 }]);
@@ -81,7 +82,7 @@ describe('premios de cada nivel', () => {
     ]);
   });
 
-  it('próximo cambio de rombo', () => {
+  it('próximo cambio de emblema', () => {
     expect([1, 10, 47, 100].map(nextStageLevel)).toEqual([10, 20, 50, null]);
   });
 });
@@ -91,7 +92,7 @@ describe('subida de nivel', () => {
     const onClose = jest.fn();
     await render(<LevelUpMoment from={9} to={10} xp={xpAt(10)} onClose={onClose} />);
     expect(screen.getByText('Nivel 10')).toBeTruthy();
-    expect(screen.getByText('Tu rombo ahora es violeta')).toBeTruthy();
+    expect(screen.getByText('Estrenas el emblema Violeta')).toBeTruthy();
     expect(screen.getByText('Título «Aprendiz»')).toBeTruthy();
     expect(screen.getByText('Marco Violeta')).toBeTruthy();
     expect(screen.getByText('+20 Polys')).toBeTruthy();
