@@ -33,6 +33,7 @@ import { BattleAnalysisCard } from '../analysis/BattleAnalysis';
 import { RankUpAsk } from '@/features/push/components/PushAskSheet';
 import { RankUpCelebration, rankUpKind, rankUpShare } from './RankUpCelebration';
 import { ResultHero } from './ResultHero';
+import { ScoreDuel } from './ScoreDuel';
 import { battleStrings } from '../strings';
 import { useAchievementTitle } from '@/features/profile/strings';
 
@@ -114,6 +115,12 @@ export function BattleResult({
       ? me.outcome
       : null;
 
+  const score = opponent ? (
+    <ScoreDuel me={me} opponent={opponent} />
+  ) : (
+    <Line label={t.you} player={me} />
+  );
+
   return (
     <View style={styles.wrap}>
       {heroOutcome ? (
@@ -161,14 +168,10 @@ export function BattleResult({
       {result.mistakeCount ? (
         // Con errores: el marcador y «Analiza tus N errores» (la puerta a Plus) en una sola tarjeta.
         <BattleAnalysisCard battleId={result.battleId} count={result.mistakeCount}>
-          <Line label={t.you} player={me} highlight />
-          {opponent ? <Line label={opponent.username} player={opponent} /> : null}
+          {score}
         </BattleAnalysisCard>
       ) : (
-        <Card style={styles.gap}>
-          <Line label={t.you} player={me} highlight />
-          {opponent ? <Line label={opponent.username} player={opponent} /> : null}
-        </Card>
+        <Card style={styles.scoreCard}>{score}</Card>
       )}
 
       {!heroOutcome &&
@@ -245,15 +248,8 @@ export function BattleResult({
   );
 }
 
-function Line({
-  label,
-  player,
-  highlight,
-}: {
-  label: string;
-  player: PlayerResult;
-  highlight?: boolean;
-}) {
+/** Sin rival (práctica): aciertos y puntos. */
+function Line({ label, player }: { label: string; player: PlayerResult }) {
   const styles = useStyles();
   const t = useStrings(battleStrings);
   const pct = Math.round(accuracy(player) * 100);
@@ -264,12 +260,7 @@ function Line({
       accessibilityLabel={t.lineA11y(label, player.score, player.correct, player.answered)}
     >
       <View style={[styles.flex, styles.nameRow]}>
-        <Text
-          variant="bodyStrong"
-          color={highlight ? 'textStrong' : 'text'}
-          numberOfLines={1}
-          style={styles.shrink}
-        >
+        <Text variant="bodyStrong" color="textStrong" numberOfLines={1} style={styles.shrink}>
           {label}
         </Text>
       </View>
@@ -362,6 +353,7 @@ const useStyles = themedStyles(() =>
     emojiWin: { backgroundColor: 'rgba(247, 215, 116, 0.16)' },
     emoji: { fontSize: 64, lineHeight: 78, textAlign: 'center' },
     gap: { gap: spacing.md },
+    scoreCard: { paddingVertical: spacing.md },
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     flex: { flex: 1 },
     score: { minWidth: 56, textAlign: 'right' },
