@@ -70,10 +70,20 @@ export default function ShopScreen() {
   const missions = useDailyMissions();
   const repair = useStreakRepair();
   const { height } = useWindowDimensions();
-  const { item: itemParam } = useLocalSearchParams<{ item?: string }>();
+  const { item: itemParam, visit } = useLocalSearchParams<{ item?: string; visit?: string }>();
   const [linked] = useState(() => cosmeticById(itemParam));
   const [kind, setKind] = useState<CosmeticKind>(linked?.kind ?? 'skin');
   const [selectedId, setSelectedId] = useState<string | null>(linked?.id ?? null);
+  // De «Comprar Polys» se vuelve a esta misma Tienda con otro artículo: cada vuelta trae su `visit`.
+  const [seenVisit, setSeenVisit] = useState(visit);
+  if (visit !== seenVisit) {
+    setSeenVisit(visit);
+    const next = cosmeticById(itemParam);
+    if (next) {
+      setKind(next.kind);
+      setSelectedId(next.id);
+    }
+  }
   const ownedSet = useMemo(() => new Set(owned.data ?? []), [owned.data]);
   const items = useVisibleCosmetics(kind, ownedSet, useCoachEnabled());
   const ctx = useCosmeticContext(ownedSet);

@@ -70,6 +70,12 @@ export type AnalyticsEvent =
   // Economía de Polys v2 (src/features/polys/analytics.ts).
   | 'polys_earned'
   | 'daily_cap_reached'
+  // «Comprar Polys» (src/features/polys/store): origin = balance | item | streak, el artículo, el producto y
+  // cuántos Polys faltan. Nunca montos de dinero.
+  | 'polys_store_viewed'
+  | 'polys_pack_selected'
+  | 'polys_purchase_started'
+  | 'polys_purchase_result'
   | 'plus_viewed'
   // Qué mostró, qué plan tocó y si cerró sin comprar (nunca con la prueba simulada).
   | 'plus_ready'

@@ -17,7 +17,7 @@ export interface PolyPack {
   bonusPct: number;
   /** Precio base en USD (sólo referencia para cargar en las tiendas; la app muestra el de la tienda). */
   usd: number;
-  /** El destacado («Más elegido»). */
+  /** El recomendado («Recomendado»). */
   popular?: boolean;
   /** Se dibuja con el cofre del tesoro. */
   chest?: boolean;

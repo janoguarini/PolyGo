@@ -23,7 +23,7 @@ const DEFAULT_FOCUS = { x: 0.5, y: 0.5, zoom: 1 };
 const BORDER = 1;
 
 /** Tamaño y posición del arte para que el punto focal quede centrado sin dejar huecos. */
-function artFrame(
+export function artFrame(
   box: { width: number; height: number },
   focus: { x: number; y: number; zoom: number },
   border: number,

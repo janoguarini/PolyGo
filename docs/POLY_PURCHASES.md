@@ -15,13 +15,26 @@ RevenueCat ── webhook ──► plus-store  (mismo camino: recuperación si 
 ```
 
 1. La pantalla pide a la tienda los 5 productos y muestra **su** precio (`priceString`, localizado).
-2. Al tocar un pack: hoja de pago nativa. Cancelar, pago pendiente, sin red o no permitido → mensaje,
+2. Tocar un pack sólo lo **elige** (cambia la vidriera y el botón). El botón «Comprar 1.150 Polys» abre la
+   hoja de pago nativa; mientras tanto no se cambia de pack. Cancelar, pago pendiente, sin red o no permitido → mensaje,
    **nada se acredita**.
 3. Si la tienda cobró, la app pide al servidor que sincronice (hasta 3 intentos). El servidor lee las
    compras en RevenueCat con su clave secreta y las acredita. Éxito sólo si el saldo del servidor subió
-   lo del pack → «¡Compra exitosa! 🎉 Se acreditaron X Polys en tu cuenta.»
+   lo del pack → festejo a pantalla completa con «+1.150», el saldo que devolvió el servidor y «Elegir en la
+   Tienda». Lo que se acredita al volver a la pantalla (recuperación) se festeja igual.
 4. Si el servidor no respondió: «Pago recibido, estamos acreditando…». La compra está a salvo en
    RevenueCat; la acredita el webhook o la próxima vez que se abra la tienda (`useFocusEffect`).
+
+## La vidriera
+
+- `shared/polyLooks.ts`: qué se muestra con cada pack (sólo ids; los precios salen de `COSMETICS`). Tres looks por
+  pack en orden de preferencia: va el primero del que la persona no tiene nada; si ya tiene algo de los tres, el
+  artículo más caro que le falta y alcanza con el pack. No cuenta su saldo. Si cambia un precio y un look deja de
+  entrar en su pack, falla `polyLooks.test.ts`.
+- «Recomendado» va en el de 1150 (`popular` en `polyPacks.ts`). «Rinde más» se calcula con los precios de la tienda
+  y no va si falta alguno o hay empate.
+- Medición (`polys_store_viewed`, `polys_pack_selected`, `polys_purchase_started`, `polys_purchase_result`): origen,
+  artículo, producto, cuánto falta y resultado. Nunca montos de dinero.
 
 ## Seguridad
 
@@ -48,10 +61,13 @@ RevenueCat ── webhook ──► plus-store  (mismo camino: recuperación si 
 | `supabase/functions/plus-store/index.ts` (+ `store.generated.js`) | Acredita compras de Polys al sincronizar y en el webhook |
 | `src/features/polys/buyPolys.ts` | Productos, compra, sincronización y resultados |
 | `src/features/polys/buyPolysStrings.ts` | Textos (5 idiomas, español neutro) |
-| `src/app/buy-polys.tsx` | La pantalla |
+| `src/app/buy-polys.tsx` | La ruta: une la pantalla con la tienda, el servidor y lo que la persona tiene |
+| `src/features/polys/store/` | La pantalla (`PolysStore`), vidriera, packs, botón y festejo |
+| `shared/polyLooks.ts` | Qué se viste con cada pack |
+| `assets/rewards/polys/` | Dibujos de los packs, la moneda y la llama |
 | `src/app/_layout.tsx`, `src/app/shop.tsx` | Ruta; tocar el saldo en la Tienda abre «Comprar Polys» |
 | `src/features/plus/purchases.ts` | `purchaserReady()` (esperar la configuración del SDK) |
-| Pruebas | `shared/__tests__/polyPacks.test.ts`, `supabase/tests/polyIap.test.mjs` |
+| Pruebas | `shared/__tests__/polyPacks.test.ts`, `shared/__tests__/polyLooks.test.ts`, `src/features/polys/store/__tests__/`, `supabase/tests/polyIap.test.mjs` |
 
 ## Pasos manuales
 
