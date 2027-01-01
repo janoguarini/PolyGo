@@ -22,39 +22,32 @@ function setup(outcomes: ShowOutcome[] = ['closed'], excluded = false) {
 }
 
 describe('ritmo del intersticial', () => {
-  it('toca con 2 lecciones, 3 Ranked o 2 repasos', () => {
-    expect(adDue({ lesson: 1, ranked: 2, review: 1 })).toBe(false);
-    expect(adDue({ lesson: 2, ranked: 0, review: 0 })).toBe(true);
-    expect(adDue({ lesson: 0, ranked: 3, review: 0 })).toBe(true);
-    expect(adDue({ lesson: 0, ranked: 0, review: 2 })).toBe(true);
-  });
+  const KINDS = ['lesson', 'ranked', 'review'] as const;
 
-  it('no muestra antes de tiempo', async () => {
-    const { pacer, show } = setup();
-    await pacer.record('lesson', 'a');
-    await pacer.record('ranked', 'b');
-    await pacer.record('ranked', 'c');
-    await pacer.record('review', 'd');
-    await pacer.showIfDue();
-    expect(show).not.toHaveBeenCalled();
-  });
+  it.each(KINDS.flatMap((a) => KINDS.map((b) => [a, b] as const)))(
+    '%s y %s: la primera no muestra, la segunda sí, y vuelve a contar desde cero',
+    async (first, second) => {
+      const { pacer, show, preload } = setup();
+      await pacer.record(first, '1');
+      expect(preload).toHaveBeenCalledTimes(1); // ya se pide, para que llegue a la segunda
+      await pacer.showIfDue();
+      expect(show).not.toHaveBeenCalled();
+      await pacer.record(second, '2');
+      await pacer.showIfDue();
+      expect(show).toHaveBeenCalledTimes(1);
+      expect(await pacer.peek()).toEqual({ lesson: 0, ranked: 0, review: 0 });
+      await pacer.record(first, '3');
+      await pacer.showIfDue();
+      expect(show).toHaveBeenCalledTimes(1);
+      await pacer.record(second, '4');
+      await pacer.showIfDue();
+      expect(show).toHaveBeenCalledTimes(2);
+    },
+  );
 
-  it('lo primero que se cumple dispara el anuncio y reinicia todo', async () => {
-    const { pacer, show, preload } = setup();
-    await pacer.record('ranked', 'r1');
-    expect(preload).not.toHaveBeenCalled();
-    await pacer.record('ranked', 'r2');
-    // Una sesión antes de que toque ya se pide (si está cargado o cargando, preload no hace nada).
-    expect(preload).toHaveBeenCalledTimes(1);
-    await pacer.record('lesson', 'l1');
-    await pacer.record('lesson', 'l2');
-    await pacer.showIfDue();
-    expect(show).toHaveBeenCalledTimes(1);
-    expect(await pacer.peek()).toEqual({ lesson: 0, ranked: 0, review: 0 });
-    // Después del reinicio, una sola Ranked más no alcanza.
-    await pacer.record('ranked', 'r3');
-    await pacer.showIfDue();
-    expect(show).toHaveBeenCalledTimes(1);
+  it('lo que guardó una versión anterior se suma', () => {
+    expect(adDue(parseCounts('{"lesson":1,"ranked":2,"review":1}'))).toBe(true);
+    expect(adDue(parseCounts('{"lesson":0,"ranked":1,"review":0}'))).toBe(false);
   });
 
   it('la misma sesión no cuenta dos veces', async () => {
@@ -111,7 +104,7 @@ describe('gracia: 3 entre lecciones y partidas de Ranked', () => {
     expect(inAdGrace(3, undefined)).toBe(false);
   });
 
-  it('en gracia no cuenta ni muestra; después empieza de cero (cada 2 lecciones)', async () => {
+  it('en gracia no cuenta ni muestra; después empieza de cero', async () => {
     let lessons = 0;
     const show = jest.fn(async () => ({ outcome: 'closed' as const }));
     let stored: string | null = null;
@@ -136,7 +129,7 @@ describe('gracia: 3 entre lecciones y partidas de Ranked', () => {
     expect(show).toHaveBeenCalledTimes(1);
   });
 
-  it('quien sólo juega Ranked sale de la gracia y ve uno cada 3 partidas', async () => {
+  it('quien sólo juega Ranked sale de la gracia y ve uno cada 2 partidas', async () => {
     let ranked = 0;
     const show = jest.fn(async () => ({ outcome: 'closed' as const }));
     let stored: string | null = null;
@@ -152,11 +145,11 @@ describe('gracia: 3 entre lecciones y partidas de Ranked', () => {
       ranked = i;
     }
     expect(show).not.toHaveBeenCalled();
-    for (let i = 4; i <= 6; i++) {
+    for (let i = 4; i <= 7; i++) {
       await pacer.record('ranked', `r${i}`);
       await pacer.showIfDue();
     }
-    expect(show).toHaveBeenCalledTimes(1);
+    expect(show).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -173,17 +166,17 @@ describe('precarga antes de que toque', () => {
     return { pacer, preload };
   };
 
-  it('falta una: 1 lección, 2 Ranked o 1 repaso', () => {
-    expect(adNear({ lesson: 0, ranked: 1, review: 0 })).toBe(false);
+  it('falta una: con la primera actividad, sea cual sea', () => {
+    expect(adNear({ lesson: 0, ranked: 0, review: 0 })).toBe(false);
     expect(adNear({ lesson: 1, ranked: 0, review: 0 })).toBe(true);
-    expect(adNear({ lesson: 0, ranked: 2, review: 0 })).toBe(true);
+    expect(adNear({ lesson: 0, ranked: 1, review: 0 })).toBe(true);
     expect(adNear({ lesson: 0, ranked: 0, review: 1 })).toBe(true);
   });
 
   it.each([
     ['ya toca', '{"lesson":2}', 1],
-    ['falta una sesión', '{"ranked":2}', 1],
-    ['faltan dos', '{"ranked":1}', 0],
+    ['toca sumando tipos', '{"lesson":1,"ranked":1}', 1],
+    ['falta una sesión', '{"ranked":1}', 1],
     ['nada contado', null, 0],
   ])('al abrir la app, %s', async (_, stored, times) => {
     const { pacer, preload } = at(stored);

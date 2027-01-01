@@ -449,7 +449,7 @@ function LessonScreen() {
     <>
       {/* «Siguiente lección» también abre al instante: la presentación se pide al guardarse ésta. */}
       {hasNext && next ? <WarmLesson lessonId={next.id} confirmed={saved} /> : null}
-      {/* Intersticial cada 2 lecciones (o 3 Ranked / 2 repasos), al salir de los resultados. */}
+      {/* Intersticial cada 2 actividades (pacing.ts), al salir de los resultados. */}
       <AdActivityRecorder kind="lesson" sessionKey={sessionId} />
       <SimulationFrame>
         <SessionResults

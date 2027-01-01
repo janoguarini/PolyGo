@@ -9,8 +9,8 @@ export const INTERSTITIAL_MAX_AGE_MS = 55 * 60_000;
 /**
  * Servicio de interstitial (Fase 1: unidad de prueba de Google).
  *
- * Sólo prepara y muestra. Cuándo lo decide pacing.ts (cada 2 lecciones, 3 Ranked o 2 repasos, al
- * salir de los resultados).
+ * Sólo prepara y muestra. Cuándo lo decide pacing.ts (cada 2 actividades, al salir de los
+ * resultados).
  */
 export function createInterstitialService(deps: {
   adUnitId: string | null;

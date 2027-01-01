@@ -42,10 +42,6 @@ export const interstitialAd = createInterstitialService({
 });
 
 /**
- * Intersticial cada 2 lecciones, 3 Ranked o 2 repasos (lo primero que se cumpla), sólo al salir de
- * una pantalla de resultados. Ver pacing.ts.
- */
-/**
  * Lecciones completadas y partidas de Ranked de la cuenta (del servidor), para la gracia: sin
  * intersticiales hasta que sumen 3 (pacing.ts).
  */
@@ -62,6 +58,10 @@ export function setAdsGraceProgress(lessons: number | undefined, ranked: number 
   else prepareInterstitial();
 }
 
+/**
+ * Intersticial cada 2 actividades (lecciones, Ranked y repasos, sumados), sólo al salir de una pantalla
+ * de resultados. Ver pacing.ts.
+ */
 export const adPacer = createAdPacer({
   inGrace: () => inAdGrace(lessonsCompleted, rankedPlayed),
   show: () => interstitialAd.show(),

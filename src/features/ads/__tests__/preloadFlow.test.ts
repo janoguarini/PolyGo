@@ -94,15 +94,33 @@ describe.each(['android', 'ios'] as const)('en %s', (os) => {
     ads[0]!.finish();
     await session('lesson', 'l4');
     await leave();
-    expect(shown()).toEqual([]); // sale cada 2 lecciones, igual que antes
+    expect(shown()).toEqual([]); // falta una
     await session('lesson', 'l5');
     await leave();
     expect(shown()).toEqual(['closed']);
     expect(ads.map((a) => a.loads)).toEqual([1, 1]); // y ya pidió el siguiente
   });
 
+  it('Ranked y lección mezcladas: un solo pedido por anuncio mostrado', async () => {
+    const { app, ads, session, leave, shown } = open(new Map());
+    app.setAdsGraceProgress(9, 4);
+    await app.adsController.setEligibility('eligible');
+    for (let round = 0; round < 3; round++) {
+      await session('ranked', `r${round}`);
+      expect(ads.map((a) => a.loads)).toEqual(Array(round + 1).fill(1));
+      if (round === 0) ads[0]!.finish(); // los demás se pidieron al cerrarse el anterior
+      await leave();
+      expect(shown()).toHaveLength(round);
+      await session('lesson', `l${round}`);
+      await leave();
+      expect(shown()).toEqual(Array(round + 1).fill('closed'));
+      ads[round + 1]!.finish();
+    }
+    expect(ads.map((a) => a.loads)).toEqual([1, 1, 1, 1]);
+  });
+
   it('al reabrir: precarga si falta una sesión o ya toca, en cualquier orden de llegada de los datos', async () => {
-    for (const counts of ['{"lesson":1}', '{"ranked":3}']) {
+    for (const counts of ['{"lesson":1}', '{"ranked":1}', '{"ranked":3}']) {
       for (const graceFirst of [true, false]) {
         const { app, ads } = open(new Map([['polygo.adPacing.v1', counts]]));
         if (graceFirst) app.setAdsGraceProgress(9, 4);
@@ -122,7 +140,7 @@ describe.each(['android', 'ios'] as const)('en %s', (os) => {
   });
 
   it('al reabrir sin nada cerca no pide', async () => {
-    const { app, ads } = open(new Map([['polygo.adPacing.v1', '{"ranked":1}']]));
+    const { app, ads } = open(new Map());
     await app.adsController.setEligibility('eligible');
     app.setAdsGraceProgress(9, 4);
     await tick();

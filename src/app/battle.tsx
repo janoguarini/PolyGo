@@ -699,7 +699,7 @@ function Body({
     case 'finished':
       return state.result ? (
         <>
-          {/* Ranked (no amistosos ni práctica) cuenta para el intersticial: cada 3, al salir. */}
+          {/* Ranked (no amistosos ni práctica) cuenta para el intersticial (pacing.ts), al salir. */}
           {state.result.mode === 'ranked' && !state.result.friendly ? (
             <AdActivityRecorder kind="ranked" sessionKey={state.result.battleId} />
           ) : null}

@@ -2,8 +2,8 @@ import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 
 /**
- * Cuándo toca un intersticial: cada 2 lecciones, 3 Ranked o 2 repasos, lo que se cumpla primero.
- * Al mostrarse, los tres contadores vuelven a cero.
+ * Cuándo toca un intersticial: cada 2 actividades entre lecciones, Ranked y repasos, en cualquier
+ * combinación. Se guarda cuántas hubo de cada tipo; al mostrarse, todo vuelve a cero.
  *
  * El anuncio sale SÓLO al salir de una pantalla de resultados (nunca durante una lección, un repaso,
  * el emparejamiento ni una partida). Si cuando toca no hay anuncio cargado, queda pendiente para la
@@ -14,9 +14,9 @@ import { Platform } from 'react-native';
  * repasos). Así quien sólo juega Ranked también sale de la gracia (antes contaban sólo las lecciones y
  * nunca veía un intersticial). El video opcional de energía sí está desde el primer día.
  *
- * Precarga: no se espera a que toque. Se pide una sesión antes (y al terminar la gracia), y al abrir la
- * app si ya toca o falta una. Antes se pedía recién al tocar, unos segundos antes de mostrarlo, y en
- * Android no llegaba a tiempo casi la mitad de las veces.
+ * Precarga: no se espera a que toque. Se pide una actividad antes (o sea, tras la primera), al terminar la
+ * gracia y al abrir la app si ya toca o falta una. Antes se pedía recién al tocar, unos segundos antes de
+ * mostrarlo, y en Android no llegaba a tiempo casi la mitad de las veces.
  */
 
 /** Lecciones completadas + partidas de Ranked (en total, según el servidor) antes del primer intersticial. */
@@ -38,28 +38,22 @@ export function inAdGrace(
 
 export type AdActivity = 'lesson' | 'ranked' | 'review';
 
-export const AD_PACING_THRESHOLDS: Record<AdActivity, number> = {
-  lesson: 2,
-  ranked: 3,
-  review: 2,
-};
+/** Actividades terminadas (lecciones, Ranked y repasos, sumados) para que toque un intersticial. */
+export const AD_EVERY = 2;
 
 export type AdPacingCounts = Record<AdActivity, number>;
 
 export const emptyCounts = (): AdPacingCounts => ({ lesson: 0, ranked: 0, review: 0 });
 
-/** ¿Algún contador llegó a su umbral? */
+const total = (c: AdPacingCounts) => c.lesson + c.ranked + c.review;
+
 export function adDue(counts: AdPacingCounts): boolean {
-  return (Object.keys(AD_PACING_THRESHOLDS) as AdActivity[]).some(
-    (k) => counts[k] >= AD_PACING_THRESHOLDS[k],
-  );
+  return total(counts) >= AD_EVERY;
 }
 
 /** ¿Ya toca, o toca con una sesión más? Es cuando conviene tener el anuncio cargado. */
 export function adNear(counts: AdPacingCounts): boolean {
-  return (Object.keys(AD_PACING_THRESHOLDS) as AdActivity[]).some(
-    (k) => counts[k] >= AD_PACING_THRESHOLDS[k] - 1,
-  );
+  return total(counts) >= AD_EVERY - 1;
 }
 
 /** ¿Acaba de salir de la gracia? Sólo si antes se sabía que estaba: al abrir la app todavía no se sabe. */
