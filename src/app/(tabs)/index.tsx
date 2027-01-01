@@ -40,12 +40,14 @@ import {
 } from '@/features/learning/components/LessonPath';
 import { PathScenery } from '@/features/learning/components/PathScenery';
 import { StreakCalendar } from '@/features/learning/components/StreakCalendar';
+import { StreakLostBanner } from '@/features/learning/components/StreakLostBanner';
 import {
   DyingFlame,
   StreakRiskBanner,
   streakAtRisk,
   useNow,
 } from '@/features/learning/components/StreakRiskBanner';
+import { lostKey, riskKey, useStreakNotice } from '@/features/learning/useStreakNotice';
 import { useCurriculum, useLearningSummary } from '@/features/learning/hooks';
 import { pathLevel } from '@/features/learning/curriculum';
 import { DailyChestOpener } from '@/features/learning/components/DailyChestOpener';
@@ -54,7 +56,6 @@ import { useDailyLoop } from '@/features/learning/dailyLoop';
 import { useLessonRepeatsToday } from '@/features/xp/repeatsToday';
 import { lessonScrollY, pinnedUnitId, type UnitTop } from '@/features/learning/path';
 import { WarmLesson } from '@/features/learning/lessonWarmup';
-import { daysLabel } from '@/features/learning/streak';
 import { flameTier } from '@/features/learning/streakLevels';
 import { streakStrings } from '@/features/learning/strings';
 import { useDailyMissions } from '@/features/missions/api';
@@ -107,6 +108,8 @@ export default function HomeScreen() {
   const openDailyChest = useCallback(() => setChestOpen(true), []);
   const missions = useDailyMissions();
   const streakRepair = useStreakRepair();
+  const repair = streakRepair.data;
+  const notice = useStreakNotice();
   const energy = useEnergy();
   const lost = useStreakLost(summary.data?.streak_days, streakRepair.data?.lost_streak);
   const focused = useIsFocused();
@@ -214,7 +217,7 @@ export default function HomeScreen() {
   // La llama lleva el color de su nivel (Chispa, Fuego, azul, violeta, dorada) cuando hoy ya practicó.
   const flame = flameTier(streak).color;
   // De noche y sin practicar hoy: aviso «se apaga en…» y la llama del chip titila (no si ya la perdió).
-  const atRisk = streakAtRisk(streak, activeToday, now) && !streakRepair.data;
+  const atRisk = streakAtRisk(streak, activeToday, now) && !repair;
   // Con el curso terminado, la que toca del repaso diario.
   const currentLesson = (curriculum.data.currentByLevel[level] ?? daily?.current)?.id;
   const claimable = Boolean(missions.data?.all_done && !missions.data.claimed);
@@ -278,7 +281,7 @@ export default function HomeScreen() {
         activeToday={activeToday}
         freezes={freezes}
       />
-      {atRisk ? (
+      {atRisk && notice.shows(riskKey(now)) ? (
         <StreakRiskBanner
           streak={streak}
           freezes={freezes}
@@ -288,26 +291,17 @@ export default function HomeScreen() {
               ? router.push({ pathname: '/lesson/[id]', params: { id: currentLesson } })
               : setCalendarOpen(true)
           }
+          onClose={() => notice.close(riskKey(now))}
         />
       ) : null}
       {/* Sin energía, el panel queda a la vista; si no, se abre en un globo desde el chip. */}
       {outOfEnergy ? <EnergyPanel compact /> : null}
-      {streakRepair.data ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t.lostStreakA11y(daysLabel(streakRepair.data.lost_streak))}
-          onPress={() => router.push('/shop')}
-          style={({ pressed }) => [styles.banner, styles.risk, pressed && styles.riskPressed]}
-        >
-          <Flame color={colors.streak} size={22} />
-          <View style={styles.flex}>
-            <Text variant="bodyStrong" color="streak">
-              {t.lostStreak(daysLabel(streakRepair.data.lost_streak))}
-            </Text>
-            <Text variant="caption">{t.recoverable}</Text>
-          </View>
-          <ChevronRight color={colors.streak} size={20} />
-        </Pressable>
+      {repair && notice.shows(lostKey(repair)) ? (
+        <StreakLostBanner
+          days={repair.lost_streak}
+          onOpen={() => router.push('/shop')}
+          onClose={() => notice.close(lostKey(repair))}
+        />
       ) : null}
       {claimable ? (
         <Pressable
@@ -483,7 +477,6 @@ const useStyles = themedStyles(() =>
       borderWidth: 1,
       backgroundColor: colors.surfaceRaised,
     },
-    risk: { borderColor: colors.streak },
     claim: { borderColor: colors.info },
     freezeBadge: { flexDirection: 'row', alignItems: 'center', gap: 2, marginLeft: 2 },
     riskPressed: { opacity: 0.85 },

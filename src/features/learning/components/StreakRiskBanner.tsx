@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { Flame } from 'lucide-react-native';
+import { Flame, X } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -13,8 +13,9 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { calmEnter, Text, colors, radii, spacing, themedStyles } from '@/design-system';
+import { calmEnter, MIN_TOUCH, Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { defineStrings, useStrings } from '@/i18n';
+import { learnStrings } from '@/i18n/screens/learn';
 
 import { daysLabel } from '../streak';
 import { flameTier } from '../streakLevels';
@@ -55,14 +56,17 @@ export function StreakRiskBanner({
   freezes,
   now,
   onSave,
+  onClose,
 }: {
   streak: number;
   freezes: number;
   now: Date;
   onSave: () => void;
+  onClose: () => void;
 }) {
   const styles = useStyles();
   const t = useStrings(streakRiskStrings);
+  const { closeNotice } = useStrings(learnStrings);
   const minutes = minutesUntilMidnight(now);
   const urgent = minutes <= URGENT_MINUTES;
   // Espacio que no corta: «4 h» nunca queda partido en dos renglones.
@@ -83,7 +87,7 @@ export function StreakRiskBanner({
       >
         <DyingFlame color={tint} size={34} />
         <View style={styles.body}>
-          <Text variant="bodyStrong" style={{ color: tint }}>
+          <Text variant="bodyStrong" style={[styles.title, { color: tint }]}>
             {t.title(daysLabel(streak), left)}
           </Text>
           <Text variant="caption">{freezes > 0 ? t.subFreeze(freezes) : t.sub}</Text>
@@ -99,6 +103,14 @@ export function StreakRiskBanner({
             </Text>
           </LinearGradient>
         </View>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={closeNotice}
+        onPress={onClose}
+        style={({ pressed }) => [styles.close, pressed && styles.pressed]}
+      >
+        <X color={colors.textMuted} size={20} />
       </Pressable>
     </Animated.View>
   );
@@ -149,6 +161,17 @@ const useStyles = themedStyles(() =>
       borderWidth: 1.5,
     },
     pressed: { opacity: 0.85 },
+    // Lugar para la X, que va encima.
+    title: { paddingRight: MIN_TOUCH - spacing.md },
+    close: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      width: MIN_TOUCH,
+      height: MIN_TOUCH,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
     body: { flex: 1, gap: spacing.xs },
     cta: {
       flexDirection: 'row',
