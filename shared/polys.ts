@@ -82,7 +82,9 @@ export type PolyReason =
   /** El cofre de una semana terminada con el Coach (open_coach_chest). */
   | 'coach_week'
   /** Los cofres de estrellas (shared/starChests.ts). */
-  | 'star_chest';
+  | 'star_chest'
+  /** El cofre del repaso diario (shared/dailyLoop.ts). */
+  | 'daily_loop';
 
 /** Texto corto de cada movimiento, para el aviso de "+5 Polys". */
 export function polyReasonLabel(reason: PolyReason): string {
@@ -133,5 +135,7 @@ export function polyReasonLabel(reason: PolyReason): string {
       return 'Semana con el Coach';
     case 'star_chest':
       return 'Cofre de estrellas';
+    case 'daily_loop':
+      return 'Repaso diario';
   }
 }

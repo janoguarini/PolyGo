@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { type QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { PolyReason } from '@shared/polys';
 
@@ -30,6 +30,14 @@ export interface PolysState {
 export const polysKeys = {
   wallet: (userId: string) => ['learning', 'polys', userId] as const,
 };
+
+/** El saldo que devolvió el servidor al pagar algo aparte (un cofre). */
+export function setPolysBalance(qc: QueryClient, userId: string, balance: number) {
+  qc.setQueryData<PolysState>(
+    polysKeys.wallet(userId),
+    (state) => state && { ...state, balance, granted: [] },
+  );
+}
 
 /** Acredita lo ganado que falte (idempotente: la base decide) y devuelve el saldo. */
 export async function syncPolys(): Promise<PolysState> {

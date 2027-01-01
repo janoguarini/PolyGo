@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useIsFocused } from 'expo-router';
 import { ArrowDown, ArrowUp, ChevronRight, Flame, Snowflake } from 'lucide-react-native';
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
   Platform,
   Pressable,
@@ -48,6 +48,8 @@ import {
 } from '@/features/learning/components/StreakRiskBanner';
 import { useCurriculum, useLearningSummary } from '@/features/learning/hooks';
 import { pathLevel } from '@/features/learning/curriculum';
+import { DailyChestOpener } from '@/features/learning/components/DailyChestOpener';
+import { useDailyChest } from '@/features/learning/dailyChest';
 import { useDailyLoop } from '@/features/learning/dailyLoop';
 import { lessonScrollY, pinnedUnitId, type UnitTop } from '@/features/learning/path';
 import { WarmLesson } from '@/features/learning/lessonWarmup';
@@ -98,6 +100,9 @@ export default function HomeScreen() {
   const summary = useLearningSummary();
   const curriculum = useCurriculum();
   const daily = useDailyLoop();
+  const dailyChest = useDailyChest(daily);
+  const [chestOpen, setChestOpen] = useState(false);
+  const openDailyChest = useCallback(() => setChestOpen(true), []);
   const missions = useDailyMissions();
   const streakRepair = useStreakRepair();
   const energy = useEnergy();
@@ -403,6 +408,9 @@ export default function HomeScreen() {
       <StreakLostAsk days={focused && !tourPending ? lost.days : null} onShown={lost.done} />
       {/* La lección que toca se precarga: al tocarla abre al instante (lessonWarmup.ts). */}
       <WarmLesson lessonId={currentLesson} />
+      {chestOpen && daily ? (
+        <DailyChestOpener loop={daily} onClose={() => setChestOpen(false)} />
+      ) : null}
       <LearnHero />
       {units.length === 0 ? (
         <EmptyState title={t.noUnits} />
@@ -413,6 +421,8 @@ export default function HomeScreen() {
           nextLevel={nextLevel}
           pendingUnits={pendingUnits}
           daily={daily}
+          dailyChest={dailyChest}
+          onOpenDailyChest={openDailyChest}
           viewport={WINDOWED_PATH ? pathViewport : undefined}
           selected={openLesson}
           onUnitTops={(tops) => {

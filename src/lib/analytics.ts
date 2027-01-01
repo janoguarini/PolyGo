@@ -65,6 +65,8 @@ export type AnalyticsEvent =
   // terminar una lección (src/features/starChests).
   | 'star_card_opened'
   | 'star_chest_opened'
+  // El cofre del repaso diario (curso terminado): de qué curso y cuántos Polys.
+  | 'daily_loop_chest_opened'
   // Economía de Polys v2 (src/features/polys/analytics.ts).
   | 'polys_earned'
   | 'daily_cap_reached'

@@ -1,4 +1,6 @@
-import { DAILY_LOOP_SIZE, courseFinished, dailyLessons } from '../dailyLoop';
+import { DAILY_LOOP } from '@shared/dailyLoop';
+
+import { courseFinished, dailyLessons } from '../dailyLoop';
 import type { UnitWithStatus } from '../curriculum';
 
 jest.mock('@/lib/supabase', () => ({ requireSupabase: jest.fn(), supabase: null }));
@@ -14,7 +16,7 @@ describe('lecciones del repaso diario', () => {
 
   it('5 distintas, una de cada tramo del curso, iguales en cualquier teléfono', () => {
     const today = ids(all, '2027-01-01');
-    expect(new Set(today).size).toBe(DAILY_LOOP_SIZE);
+    expect(new Set(today).size).toBe(DAILY_LOOP.lessons);
     today.forEach((id, i) => {
       const n = Number(id.slice(1));
       expect(n).toBeGreaterThanOrEqual(Math.floor((i * 503) / 5));

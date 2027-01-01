@@ -1279,6 +1279,11 @@ export const pathStrings = defineStrings({
     dailyTitle: '♾️ Repaso diario',
     dailyDescription: '5 lecciones de todo el curso. Mañana, otras 5.',
     dailyDone: '¡Listo por hoy! Mañana te esperan 5 lecciones nuevas.',
+    dailyChestTitle: '¡Círculo completo!',
+    dailyChestReady: '¡Completaste el círculo! Abre tu cofre antes de que termine el día.',
+    dailyChestOpen: 'Abrir el cofre de hoy',
+    dailyChestGoal: (total: number, polys: number) =>
+      `Completa las ${total} y abre un cofre con ${polys} Polys.`,
     dailyProgress: (done: number, total: number) =>
       `Repaso diario: ${done} de ${total} lecciones hechas`,
     energyCost: (energy: number, max: number) => `Completarla usa 1 de energía (${energy}/${max})`,
@@ -1328,6 +1333,11 @@ export const pathStrings = defineStrings({
     dailyTitle: '♾️ Daily review',
     dailyDescription: '5 lessons from the whole course. Tomorrow, 5 more.',
     dailyDone: 'Done for today! 5 new lessons are waiting for you tomorrow.',
+    dailyChestTitle: 'Circle complete!',
+    dailyChestReady: 'You completed the circle! Open your chest before the day ends.',
+    dailyChestOpen: 'Open today’s chest',
+    dailyChestGoal: (total: number, polys: number) =>
+      `Complete all ${total} and open a chest with ${polys} Polys.`,
     dailyProgress: (done: number, total: number) =>
       `Daily review: ${done} of ${total} lessons done`,
     energyCost: (energy: number, max: number) => `Completing it uses 1 energy (${energy}/${max})`,
@@ -1378,6 +1388,11 @@ export const pathStrings = defineStrings({
     dailyTitle: '♾️ Revisão diária',
     dailyDescription: '5 lições de todo o curso. Amanhã, outras 5.',
     dailyDone: 'Tudo pronto por hoje! Amanhã há 5 lições novas esperando você.',
+    dailyChestTitle: 'Círculo completo!',
+    dailyChestReady: 'Você completou o círculo! Abra seu baú antes que o dia termine.',
+    dailyChestOpen: 'Abrir o baú de hoje',
+    dailyChestGoal: (total: number, polys: number) =>
+      `Complete as ${total} e abra um baú com ${polys} Polys.`,
     dailyProgress: (done: number, total: number) =>
       `Revisão diária: ${done} de ${total} lições feitas`,
     energyCost: (energy: number, max: number) => `Concluí-la usa 1 de energia (${energy}/${max})`,
@@ -1428,6 +1443,12 @@ export const pathStrings = defineStrings({
     dailyTitle: '♾️ Ripasso quotidiano',
     dailyDescription: '5 lezioni da tutto il corso. Domani, altre 5.',
     dailyDone: 'Per oggi hai finito! Domani ti aspettano 5 nuove lezioni.',
+    dailyChestTitle: 'Cerchio completato!',
+    dailyChestReady:
+      'Hai completato il cerchio! Apri il tuo forziere prima che finisca la giornata.',
+    dailyChestOpen: 'Apri il forziere di oggi',
+    dailyChestGoal: (total: number, polys: number) =>
+      `Completale tutte e ${total} e apri un forziere con ${polys} Polys.`,
     dailyProgress: (done: number, total: number) =>
       `Ripasso quotidiano: ${done} lezioni su ${total} completate`,
     energyCost: (energy: number, max: number) =>
@@ -1480,6 +1501,11 @@ export const pathStrings = defineStrings({
     dailyTitle: '♾️ Révision du jour',
     dailyDescription: '5 leçons de tout le cours. Demain, 5 autres.',
     dailyDone: 'C’est fini pour aujourd’hui ! Demain, 5 nouvelles leçons t’attendent.',
+    dailyChestTitle: 'Cercle terminé !',
+    dailyChestReady: 'Tu as terminé le cercle ! Ouvre ton coffre avant la fin de la journée.',
+    dailyChestOpen: 'Ouvrir le coffre du jour',
+    dailyChestGoal: (total: number, polys: number) =>
+      `Termine les ${total} et ouvre un coffre avec ${polys} Polys.`,
     dailyProgress: (done: number, total: number) =>
       `Révision du jour : ${done} leçons sur ${total} terminées`,
     energyCost: (energy: number, max: number) => `La terminer coûte 1 énergie (${energy}/${max})`,

@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import type { LessonWithStatus, UnitWithStatus } from '../curriculum';
+import type { DailyChest } from '../dailyChest';
 import type { DailyLoop } from '../dailyLoop';
 import { LessonPath } from '../components/LessonPath';
 
@@ -32,13 +33,16 @@ const unit = {
 } satisfies UnitWithStatus;
 
 const daily = (done: number): DailyLoop => ({
+  course: 'en-from-es',
   day: '2027-01-01',
   lessons: lessons.slice(0, 5),
   done: new Set(lessons.slice(0, done).map((l) => l.id)),
   current: lessons.slice(0, 5)[done],
+  saved: done === 5,
 });
 
-async function renderLoop(done: number, selected: string | null = null) {
+async function renderLoop(done: number, selected: string | null = null, chest?: DailyChest) {
+  const onOpenChest = jest.fn();
   const onCurrentLayout = jest.fn();
   const onSelectedChange = jest.fn();
   await render(
@@ -46,6 +50,8 @@ async function renderLoop(done: number, selected: string | null = null) {
       units={[unit]}
       nextLevel={{ id: 'B2', ready: false }}
       daily={daily(done)}
+      dailyChest={chest}
+      onOpenDailyChest={onOpenChest}
       selected={selected}
       onSelectedChange={onSelectedChange}
       onCurrentLayout={onCurrentLayout}
@@ -57,7 +63,7 @@ async function renderLoop(done: number, selected: string | null = null) {
   for (const path of screen.getAllByTestId('lesson-map-path')) {
     await act(() => fireEvent(path, 'layout', layout(60)));
   }
-  return { onCurrentLayout, onSelectedChange };
+  return { onCurrentLayout, onSelectedChange, onOpenChest };
 }
 
 beforeEach(() => mockPush.mockClear());
@@ -88,4 +94,26 @@ it('con las 5 hechas dice que mañana hay otras', async () => {
   await renderLoop(5);
   expect(screen.getByText('¡Listo por hoy! Mañana te esperan 5 lecciones nuevas.')).toBeTruthy();
   expect(screen.getByText('5/5')).toBeTruthy();
+});
+
+describe('el cofre del centro', () => {
+  const open = () => screen.queryByRole('button', { name: 'Abrir el cofre de hoy' });
+
+  it('mientras falta alguna dice cuánto trae y no se puede abrir', async () => {
+    await renderLoop(2, null, { polys: 20, state: 'closed' });
+    expect(screen.getByText('Completa las 5 y abre un cofre con 20 Polys.')).toBeTruthy();
+    expect(open()).toBeNull();
+  });
+
+  it('con las 5 se abre al tocarlo', async () => {
+    const { onOpenChest } = await renderLoop(5, null, { polys: 20, state: 'ready' });
+    await fireEvent.press(open()!);
+    expect(onOpenChest).toHaveBeenCalledTimes(1);
+  });
+
+  it('abierto, queda «Listo por hoy»', async () => {
+    await renderLoop(5, null, { polys: 20, state: 'opened' });
+    expect(screen.getByText('¡Listo por hoy! Mañana te esperan 5 lecciones nuevas.')).toBeTruthy();
+    expect(open()).toBeNull();
+  });
 });

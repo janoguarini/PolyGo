@@ -38,14 +38,18 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
+import { AppImage } from '@/design-system/components/AppImage';
 import { useTourTarget } from '@/features/onboarding/tourTargets';
 
 import { energyStatusText } from '@/features/plus/components/Energy';
 import { useEnergy } from '@/features/plus/api';
+import { ShakingChest } from '@/features/starChests/ShakingChest';
+import { STAR_CHEST_ART } from '@/features/starChests/art';
 import { SkipLevelCard } from '@/features/skip-level/components/SkipLevelCard';
 import { useStrings } from '@/i18n';
 
 import type { LessonStatus, UnitWithStatus } from '../curriculum';
+import type { DailyChest } from '../dailyChest';
 import type { DailyLoop } from '../dailyLoop';
 import {
   MAP_CURRENT_SIZE,
@@ -131,6 +135,9 @@ interface Props {
   pendingUnits?: number;
   /** Curso terminado: el camino sigue en el círculo del repaso diario, en vez de «próximamente». */
   daily?: DailyLoop | null;
+  /** El cofre del centro del círculo; null: sin cofre (la base todavía no lo tiene). */
+  dailyChest?: DailyChest | null;
+  onOpenDailyChest?: () => void;
   /**
    * Con valor (Android), sólo se dibuja el recorrido de las unidades cerca de esta zona (más la de la
    * lección actual y sus vecinas); las demás dejan su hueco con el alto exacto, así el scroll y la
@@ -167,6 +174,8 @@ export function LessonPath({
   nextLevel,
   pendingUnits = 0,
   daily = null,
+  dailyChest = null,
+  onOpenDailyChest,
   viewport,
 }: Props) {
   const styles = useStyles();
@@ -367,10 +376,16 @@ export function LessonPath({
             onSelect={select}
             onPathLayout={onPathLayout}
             circle
+            chest={dailyChest}
+            onOpenChest={onOpenDailyChest}
           />
-          {daily.done.size === daily.lessons.length ? (
+          {daily.done.size === daily.lessons.length || dailyChest ? (
             <Text variant="bodyStrong" color="textStrong" align="center" style={styles.onScene}>
-              {t.dailyDone}
+              {dailyChest?.state === 'ready'
+                ? t.dailyChestReady
+                : dailyChest && daily.done.size < daily.lessons.length
+                  ? t.dailyChestGoal(daily.lessons.length, dailyChest.polys)
+                  : t.dailyDone}
             </Text>
           ) : null}
         </View>
@@ -694,6 +709,8 @@ const PathSection = memo(function PathSection({
   onPathLayout,
   active = true,
   circle = false,
+  chest = null,
+  onOpenChest,
 }: {
   unitId?: string;
   firstIndex: number;
@@ -705,6 +722,8 @@ const PathSection = memo(function PathSection({
   active?: boolean;
   /** El repaso diario: en círculo, con cuántas llevas en el centro. */
   circle?: boolean;
+  chest?: DailyChest | null;
+  onOpenChest?: () => void;
 }) {
   const styles = useStyles();
   const t = useStrings(pathStrings);
@@ -740,7 +759,20 @@ const PathSection = memo(function PathSection({
             height={height}
             radius={ring?.radius}
           />
-          {ring ? (
+          {ring && chest?.state === 'ready' ? (
+            <Pressable
+              style={[
+                styles.ringCenter,
+                { left: ring.center.x - RING_CENTER / 2, top: ring.center.y - RING_CENTER / 2 },
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel={t.dailyChestOpen}
+              hitSlop={12}
+              onPress={onOpenChest}
+            >
+              <ShakingChest size={80} />
+            </Pressable>
+          ) : ring ? (
             <View
               style={[
                 styles.ringCenter,
@@ -749,7 +781,14 @@ const PathSection = memo(function PathSection({
               accessible
               accessibilityLabel={t.dailyProgress(done, nodes.length)}
             >
-              {done === nodes.length ? (
+              {chest ? (
+                <AppImage
+                  source={chest.state === 'opened' ? STAR_CHEST_ART.open : STAR_CHEST_ART.closed}
+                  style={styles.ringChest}
+                  resizeMode="contain"
+                  accessible={false}
+                />
+              ) : done === nodes.length ? (
                 <Check color={colors.success} size={30} strokeWidth={3.5} />
               ) : (
                 <Repeat color={colors.primarySoft} size={26} strokeWidth={2.75} />
@@ -1020,6 +1059,7 @@ const useStyles = themedStyles(() =>
       justifyContent: 'center',
       backgroundColor: colors.surfaceRaised,
     },
+    ringChest: { width: 50, height: 50 },
     flex: { flex: 1 },
     tabular: { fontVariant: ['tabular-nums'] },
 

@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
+import { DAILY_LOOP } from '@shared/dailyLoop';
+
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useLanguageStartLevel } from '@/features/courses/hooks';
 import { useUnconfirmed } from '@/features/plus/unconfirmed';
@@ -12,14 +14,13 @@ import { pathLevel, type LessonWithStatus, type UnitWithStatus } from './curricu
 import { useCurriculum, useStudyCourse } from './hooks';
 import { shuffle } from './random';
 
-/** Lecciones del círculo de cada día. */
-export const DAILY_LOOP_SIZE = 5;
-
 /**
  * Repaso diario: con el curso terminado, un círculo de 5 lecciones que cambia cada día. Son lecciones del
  * curso que ya hiciste, así que se juegan, se guardan y suman (racha, XP, misiones) como al repetirlas.
  */
 export interface DailyLoop {
+  /** Código del curso. */
+  course: string;
   /** Día local al que corresponde (AAAA-MM-DD). */
   day: string;
   lessons: LessonWithStatus[];
@@ -27,6 +28,8 @@ export interface DailyLoop {
   done: ReadonlySet<string>;
   /** La que toca; ausente con las 5 hechas o mientras no se sabe cuáles hiciste. */
   current?: LessonWithStatus;
+  /** Las 5 hechas y guardadas en el servidor: el cofre se puede abrir. */
+  saved: boolean;
 }
 
 /** ¿No queda ninguna lección por hacer desde el nivel donde empezaste? */
@@ -48,7 +51,7 @@ export function dailyLessons<L extends { id: string }>(
   day: string,
   seed: string,
 ): L[] {
-  const size = Math.min(DAILY_LOOP_SIZE, lessons.length);
+  const size = Math.min(DAILY_LOOP.lessons, lessons.length);
   const today = dayNumber(day);
   return Array.from({ length: size }, (_, i) => {
     const part = lessons.slice(
@@ -98,13 +101,15 @@ export function useDailyLoop(): DailyLoop | null {
   // Sin conexión no se sabe cuáles hiciste: se puede jugar igual.
   const known = saved.data !== undefined || saved.isError;
   return useMemo(() => {
-    if (!lessons) return null;
+    if (!lessons || !course) return null;
     const done = new Set([...(saved.data ?? []), ...saving.split(',')]);
     return {
+      course,
       day,
       lessons,
       done: new Set(lessons.filter((l) => done.has(l.id)).map((l) => l.id)),
       current: known ? lessons.find((l) => !done.has(l.id)) : undefined,
+      saved: lessons.every((l) => saved.data?.includes(l.id)),
     };
-  }, [lessons, saved.data, saving, known, day]);
+  }, [lessons, course, saved.data, saving, known, day]);
 }

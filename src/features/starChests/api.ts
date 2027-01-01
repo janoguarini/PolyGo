@@ -4,7 +4,7 @@ import { nextStarChest, type StarChest } from '@shared/starChests';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { lessonStars } from '@/features/learning/path';
-import { polysKeys, type PolysState } from '@/features/polys/api';
+import { setPolysBalance } from '@/features/polys/api';
 import { callPendingRpc, isMissingRpc } from '@/lib/pendingRpc';
 import { requireSupabase } from '@/lib/supabase';
 
@@ -96,10 +96,7 @@ export function useOpenStarChest() {
       callPendingRpc<OpenedStarChest>('open_star_chest', { p_stars: stars }),
     onSuccess: (got) => {
       if (!userId) return;
-      qc.setQueryData<PolysState>(
-        polysKeys.wallet(userId),
-        (state) => state && { ...state, balance: got.balance, granted: [] },
-      );
+      setPolysBalance(qc, userId, got.balance);
       qc.setQueryData<StarChests | null>(
         starKeys.chests(userId),
         (state) =>
