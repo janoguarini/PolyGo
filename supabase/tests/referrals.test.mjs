@@ -3,15 +3,21 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
+import { readMigration, readRollback } from './coachHelpers.mjs';
 import { createDb, createUser, as } from './harness.mjs';
 import { REFERRALS, parseInviteCode } from '../../shared/referrals.ts';
 
+const FIRST = '20270515120000_referral_first.sql';
 let db;
 
 before(async () => {
   db = await createDb();
   // Supabase tiene esta columna en auth.users; el stub del harness no.
   await db.exec(`alter table auth.users add column if not exists email_confirmed_at timestamptz`);
+  // feature_on() la necesita (20270421120000_coach_plan).
+  await db.exec(`create table if not exists public.coach_testers (user_id uuid primary key)`);
+  await db.exec(readMigration('20270429120000_ad_gift.sql'));
+  await db.exec(readMigration(FIRST));
 });
 
 const one = async (sql, params = []) => (await db.query(sql, params)).rows[0];
@@ -348,4 +354,140 @@ test('perfil: insignia Plus visible y premios no comprables', async () => {
     rpc(ref, `select public.equip_cosmetic('frame', 'frame_referral_legend') as r`),
     /item_unavailable|item_not_owned/,
   );
+});
+
+// ---------- el primer amigo (20270515120000_referral_first) ----------
+const firstMode = (mode) =>
+  db.query(`update public.feature_switches set mode = $1 where key = 'referral_first'`, [mode]);
+const firstRow = (u) =>
+  one(`select * from public.referral_rewards where user_id = $1 and milestone = 1`, [u]);
+const withFriends = async (count) => {
+  const ref = await account({ ageDays: 60 });
+  for (let i = 0; i < count; i++) await validInvite(ref);
+  return ref;
+};
+/** Lo que leen las apps 1.0.x: 3, 5 y 10, siempre con insignia. */
+const assertOldMilestones = (s) => {
+  assert.deepEqual(
+    s.milestones.map(({ granted_at: _, ...m }) => m),
+    JSON.parse(JSON.stringify(REFERRALS.milestones)),
+  );
+  assert.ok(s.milestones.every((m) => typeof m.badge === 'string' && m.badge));
+  assert.ok(s.just_granted.every((g) => typeof g.badge === 'string' && g.badge));
+};
+
+test('primer amigo: sale apagado, y apagado no paga ni aparece', async () => {
+  const mode = await one(`select mode from public.feature_switches where key = 'referral_first'`);
+  assert.equal(mode.mode, 'off');
+  const ref = await withFriends(1);
+  const s = await status(ref);
+  assert.equal(s.first, null);
+  assert.equal(s.qualified, 1);
+  assert.equal(await balance(ref), 0);
+  assert.equal(await firstRow(ref), undefined);
+  assertOldMilestones(s);
+});
+
+test('primer amigo: 100 Polys una sola vez, lo pida quien invita o quien llegó', async () => {
+  await firstMode('on');
+  const ref = await account({ ageDays: 60 });
+  assert.deepEqual((await status(ref)).first, { ...REFERRALS.first, granted_at: null });
+  const u = await account();
+  await claim(u, await codeOf(ref));
+  assert.equal((await status(ref)).first.granted_at, null);
+  await study(u);
+  // Lo entrega la app de quien llegó, y quien invitó lo encuentra entregado sin just_granted.
+  await syncRef(u);
+  assert.equal(await balance(ref), 100);
+  const s = await status(ref);
+  assert.ok(s.first.granted_at);
+  assert.deepEqual(s.just_granted, []);
+  assertOldMilestones(s);
+  for (const who of [ref, u]) {
+    await status(who);
+    await syncRef(who);
+  }
+  assert.equal(await balance(ref), 100);
+  const tx = await one(
+    `select count(*)::int as c from public.poly_transactions
+      where user_id = $1 and reason = 'referral' and ref = 'milestone:1'`,
+    [ref],
+  );
+  assert.equal(tx.c, 1);
+  // Sin insignia, y si quien llegó borra su cuenta no se vuelve a pagar.
+  const badges = await one(`select count(*)::int as c from public.user_badges where user_id = $1`, [
+    ref,
+  ]);
+  assert.equal(badges.c, 0);
+  await db.query(`delete from auth.users where id = $1`, [u]);
+  await validInvite(ref);
+  await status(ref);
+  assert.equal(await balance(ref), 100);
+});
+
+test('primer amigo: quien ya tenía 1, 2 o 5 lo cobra al prenderse, y los demás premios no cambian', async () => {
+  await firstMode('off');
+  const before = [];
+  for (const count of [1, 2, 5]) {
+    const ref = await withFriends(count);
+    await status(ref);
+    before.push([ref, await balance(ref), await plusDaysLeft(ref)]);
+  }
+  await firstMode('on');
+  for (const [ref, had, days] of before) {
+    const s = await status(ref);
+    assert.ok(s.first.granted_at);
+    assert.deepEqual(s.just_granted, []);
+    assertOldMilestones(s);
+    await status(ref);
+    assert.equal(await balance(ref), had + 100);
+    assert.equal(await plusDaysLeft(ref), days);
+  }
+});
+
+test('primer amigo: en testers, sólo para quien invita y es de prueba', async () => {
+  await firstMode('testers');
+  const tester = await withFriends(1);
+  const other = await withFriends(1);
+  await db.query(`insert into public.coach_testers (user_id) values ($1)`, [tester]);
+  assert.ok((await status(tester)).first.granted_at);
+  assert.equal((await status(other)).first, null);
+  assert.equal(await balance(other), 0);
+});
+
+test('primer amigo: la vuelta atrás conserva lo entregado y volver a aplicar no paga dos veces', async () => {
+  await firstMode('on');
+  const ref = await withFriends(3);
+  await status(ref);
+  const had = await balance(ref);
+  assert.equal(had, 100);
+  await db.exec(readRollback(FIRST));
+  let s = await status(ref);
+  assert.equal('first' in s, false);
+  assertOldMilestones(s);
+  assert.equal(await balance(ref), had);
+  assert.ok(await firstRow(ref));
+  // Los de siempre se siguen entregando.
+  await validInvite(ref);
+  await validInvite(ref);
+  await status(ref);
+  assert.equal(await balance(ref), had + 750);
+
+  await db.exec(readMigration(FIRST));
+  assert.equal((await status(ref)).first, null);
+  await firstMode('on');
+  s = await status(ref);
+  assert.ok(s.first.granted_at);
+  assert.equal(await balance(ref), had + 750);
+
+  // Sin nadie que lo haya cobrado, la base queda como antes.
+  await db.query(`delete from public.referral_rewards where milestone = 1`);
+  await db.exec(readRollback(FIRST));
+  await assert.rejects(
+    db.query(`insert into public.referral_rewards (user_id, milestone, polys) values ($1, 1, 1)`, [
+      ref,
+    ]),
+    /milestone_check/,
+  );
+  await db.exec(readMigration(FIRST));
 });

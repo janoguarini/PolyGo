@@ -29,6 +29,8 @@ export interface ReferralMilestone {
 export const REFERRALS = {
   /** Días desde que se creó la cuenta del invitado en los que todavía puede cargar un código. */
   attributionWindowDays: 7,
+  /** El primer amigo: sólo Polys. Aparte de `milestones`, que las apps 1.0.x leen siempre con insignia. */
+  first: { at: 1, polys: 100 },
   milestones: [
     { at: 3, polys: 0, plus_days: 7, badge: 'recruiter', items: [] },
     { at: 5, polys: 750, plus_days: 0, badge: 'ambassador', items: ['skin-social-explorer'] },
@@ -42,6 +44,7 @@ export const REFERRALS = {
   ],
 } as const satisfies {
   attributionWindowDays: number;
+  first: { at: number; polys: number };
   milestones: readonly ReferralMilestone[];
 };
 
