@@ -16,9 +16,12 @@ import { roadStrings } from './roadStrings';
 import { xpStrings } from './strings';
 import { PrizeIcon, usePrizeText } from './usePrizeText';
 
-const ROW = 66;
-const BIG_ROW = 96;
+const ROW = 78;
+const BIG_ROW = 116;
 const GAP = 10;
+/** Emblema completo (con alas y corona): es el premio que se ve venir. */
+const EMBLEM = 72;
+const BIG_EMBLEM = 108;
 /** Del 2 al 100: todo el camino. */
 const LEVELS = Array.from({ length: MAX_REWARD_LEVEL - 1 }, (_, i) => i + 2);
 
@@ -75,7 +78,7 @@ export function LevelRoad({ xp }: { xp: XpState }) {
             next && styles.rowNext,
           ]}
         >
-          <LevelBadge level={item} size={big ? 54 : 40} />
+          <LevelBadge level={item} size={big ? BIG_EMBLEM : EMBLEM} />
           <View style={styles.flex}>
             <Text
               variant={big ? 'heading' : 'bodyStrong'}
@@ -113,7 +116,7 @@ export function LevelRoad({ xp }: { xp: XpState }) {
           maxed ? t.levelMaxA11y(level) : t.levelA11y(level, xp.into, xp.need, xp.remaining)
         }
       >
-        <LevelBadge level={level} size={42} />
+        <LevelBadge level={level} size={EMBLEM} />
         <View style={styles.flex}>
           <ProgressBar value={maxed ? 1 : xp.into / xp.need} height={14} colors={XP_BAR_COLORS} />
           {maxed ? null : (
@@ -158,14 +161,15 @@ const useStyles = themedStyles(() =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: spacing.md,
-      paddingHorizontal: spacing.lg,
+      paddingLeft: spacing.sm,
+      paddingRight: spacing.lg,
       marginBottom: GAP,
       borderRadius: radii.lg,
       borderWidth: 1.5,
       borderColor: colors.border,
       backgroundColor: colors.surface,
     },
-    rowBig: { gap: spacing.lg, backgroundColor: '#2A1766', borderColor: colors.goldStrong },
+    rowBig: { backgroundColor: '#2A1766', borderColor: colors.goldStrong },
     rowNext: { borderColor: colors.gold },
   }),
 );
