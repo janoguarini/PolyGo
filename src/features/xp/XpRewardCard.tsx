@@ -260,11 +260,6 @@ export function XpRewardCard({
               </Text>
             </View>
           )}
-          {settled && !maxed ? (
-            <Text variant="bodyStrong" color="text" style={styles.tabular}>
-              {t.rewardMissing(nf.format(current.remaining))}
-            </Text>
-          ) : null}
         </View>
 
         {/* Del nivel de hoy al que viene: se ve de dónde a dónde vas. */}

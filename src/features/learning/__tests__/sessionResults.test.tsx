@@ -181,7 +181,7 @@ describe('XP ganada en los resultados', () => {
     mockXp = before;
     await render(<XpRewardCard before={before} saved={false} predictedGain={20} nextGain={20} />);
     expect(screen.getByText('+20 XP')).toBeTruthy();
-    expect(screen.getByText('Te faltan 60')).toBeTruthy();
+    expect(screen.queryByText('Te faltan 60')).toBeNull();
     expect(screen.getByText('60 XP más y llegas al nivel 4')).toBeTruthy();
   });
 
@@ -203,7 +203,7 @@ describe('XP ganada en los resultados', () => {
     mockXp = xpState({ total: 120, into: 40, remaining: 40, granted_total: 20 });
     await view.rerender(<XpRewardCard before={before} saved />);
     expect(screen.getByText('+20 XP')).toBeTruthy();
-    expect(screen.getByText('Te faltan 40')).toBeTruthy();
+    expect(screen.getByText('Faltan 40 XP para el nivel 4')).toBeTruthy();
     expect(screen.getByLabelText('Ganaste 20 de experiencia. Nivel 3')).toBeTruthy();
   });
 
