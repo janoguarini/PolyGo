@@ -51,7 +51,10 @@ export const BADGES: Record<BadgeId, { name: string; description: string }> = {
   recruiter: { name: 'Reclutador', description: '3 amigos aprendiendo contigo' },
   ambassador: { name: 'Embajador PolyGo', description: '5 amigos aprendiendo contigo' },
   elite_inviter: { name: 'Invitador Élite', description: '10 amigos aprendiendo contigo' },
-  season_1_gold: { name: 'Temporada 1 · Oro', description: 'Terminaste la Temporada 1 en Oro o más' },
+  season_1_gold: {
+    name: 'Temporada 1 · Oro',
+    description: 'Terminaste la Temporada 1 en Oro o más',
+  },
   season_1_diamond: {
     name: 'Temporada 1 · Diamante',
     description: 'Terminaste la Temporada 1 en Diamante o más',
@@ -88,12 +91,26 @@ export function inviteLink(code: string): string {
 }
 
 /**
+ * El código dentro de lo que la persona copió: el código solo ('PG-ABC123' o 'abc123'), el enlace o el
+ * mensaje entero con el enlace. Una palabra suelta de un texto cualquiera no cuenta.
+ */
+export function findInviteCode(text: string | null | undefined): string | null {
+  if (!text) return null;
+  const match =
+    /(?:^|[^A-Z0-9])PG-([A-Z0-9]{6})(?![A-Z0-9])/i.exec(text) ??
+    /^\s*([A-Z0-9]{6})\s*$/i.exec(text);
+  return match ? `PG-${match[1]!.toUpperCase()}` : null;
+}
+
+/**
  * Extrae un código de lo que pegue o abra el usuario: 'PG-ABC123', 'abc123', el enlace web o el
  * deep link polygo://invite/PG-ABC123. null si no hay un código con forma válida (el servidor
  * decide si existe).
  */
 export function parseInviteCode(input: string | null | undefined): string | null {
   if (!input) return null;
+  const found = findInviteCode(input);
+  if (found) return found;
   const match = /(?:^|[/\s])(?:PG-)?([A-Z0-9]{6})\s*$/i.exec(input.trim());
   return match ? `PG-${match[1]!.toUpperCase()}` : null;
 }

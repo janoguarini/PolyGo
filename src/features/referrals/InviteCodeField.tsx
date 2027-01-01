@@ -14,6 +14,7 @@ import {
   savePendingInviteCode,
   useClaimReferral,
 } from './api';
+import { PasteCodeButton, canPasteCode } from './PasteCodeButton';
 
 /**
  * «¿Te invitó alguien?» en el registro (opcional). En iPhone el código no sobrevive a la instalación, así
@@ -109,13 +110,22 @@ export function InviteCodeField({ invite }: { invite: ReturnType<typeof useInvit
         placeholder="PG-ABC123"
         error={claim.isError ? referralErrorMessage(claim.error) : undefined}
       />
-      <Button
-        label={s.useCode}
-        variant="secondary"
-        disabled={!code}
-        loading={claim.isPending}
-        onPress={() => code && claim.mutate(code)}
-      />
+      {code || !canPasteCode ? (
+        <Button
+          label={s.useCode}
+          variant="secondary"
+          disabled={!code}
+          loading={claim.isPending}
+          onPress={() => code && claim.mutate(code)}
+        />
+      ) : (
+        <PasteCodeButton
+          onCode={(pasted) => {
+            invite.change(pasted);
+            claim.mutate(pasted);
+          }}
+        />
+      )}
     </View>
   );
 }

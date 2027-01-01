@@ -25,7 +25,7 @@ parámetros (`a`, `c`): un id de contenido nunca reemplaza al código de invitac
      Al abrirse por primera vez, la app lee ese dato con `getInstallReferrerAsync` (de
      `expo-application`, una sola vez por instalación) y guarda el código.
    - En **iPhone** nunca se redirige sola. Muestra la tienda, «Abrir en PolyGo» y el código con un
-     botón para copiarlo.
+     botón para copiarlo. Al tocar la tienda también se copia, y la página lo avisa.
    - Si no hay URL de la tienda, muestra «muy pronto» y un enlace al sitio. Nunca un enlace roto.
 3. **Canje**: con el registro terminado, `ReferralBootstrap` (y `/enlace`) llaman a
    `processPendingReferral` → `claim_referral` (servidor). El rechazo del servidor es definitivo y
@@ -57,7 +57,9 @@ por IP y modelo de teléfono) muestran un aviso de pegado del sistema o no son c
 fingerprinting choca con las reglas de privacidad de Apple. **No se implementó ninguna simulación.**
 En iPhone, quien instala desde un enlace carga el código a mano en **Amigos → Agregar →
 ¿Te invitó alguien?**, en **Configuración → ¿Te invitó alguien?** (desaparece con el código usado o a los 7 días), o en el último paso del registro (opcional), durante los primeros 7 días. La página web le muestra el código y el botón
-para copiarlo, y el mensaje compartido también lo incluye. Si en el futuro hace falta
+para copiarlo, y el mensaje compartido también lo incluye. Con el código copiado, la app
+ofrece un botón para pegarlo (`PasteCodeButton`, `expo-clipboard`, desde la 1.1.0): en iPhone es el de Apple,
+que no pide permiso, y nunca se lee el portapapeles sin que la persona toque. Si en el futuro hace falta
 automatizarlo, la opción confiable es un proveedor de deferred deep linking (Branch, AppsFlyer,
 Adjust).
 

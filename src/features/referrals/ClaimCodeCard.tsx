@@ -9,6 +9,7 @@ import { useStrings } from '@/i18n';
 import { inviteFriendsStrings } from '@/i18n/screens/invite-friends';
 
 import { referralErrorMessage, useClaimReferral, useMyReferral } from './api';
+import { PasteCodeButton, canPasteCode } from './PasteCodeButton';
 
 /**
  * Cargar a mano el código de quien te invitó, en Invitar amigos y en Configuración. Sólo existe mientras
@@ -57,13 +58,22 @@ export function ClaimCodeCard({ collapsed }: { collapsed?: (open: () => void) =>
       {claim.isError ? (
         <FormMessage tone="error" message={referralErrorMessage(claim.error)} />
       ) : null}
-      <Button
-        label={s.useCode}
-        variant="secondary"
-        disabled={!code}
-        loading={claim.isPending}
-        onPress={() => code && claim.mutate(code)}
-      />
+      {code || !canPasteCode ? (
+        <Button
+          label={s.useCode}
+          variant="secondary"
+          disabled={!code}
+          loading={claim.isPending}
+          onPress={() => code && claim.mutate(code)}
+        />
+      ) : (
+        <PasteCodeButton
+          onCode={(pasted) => {
+            setValue(pasted);
+            claim.mutate(pasted);
+          }}
+        />
+      )}
     </View>
   );
 }

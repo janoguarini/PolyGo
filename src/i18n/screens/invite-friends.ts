@@ -45,6 +45,8 @@ export const inviteFriendsStrings = defineStrings({
     claimed: (username: string, friends?: boolean) =>
       `¡Listo! Te sumaste con la invitación de @${username}.${friends ? ' ¡Ya son amigos!' : ''}`,
     useCode: 'Usar código',
+    pasteCode: 'Pegar código',
+    pasteEmpty: 'No encontramos un código en lo que copiaste.',
   },
   en: {
     loadError: 'We couldn’t load your invites. Check your connection.',
@@ -89,6 +91,8 @@ export const inviteFriendsStrings = defineStrings({
     claimed: (username: string, friends?: boolean) =>
       `Done! You joined with @${username}’s invite.${friends ? ' You’re now friends!' : ''}`,
     useCode: 'Use code',
+    pasteCode: 'Paste code',
+    pasteEmpty: 'We couldn’t find a code in what you copied.',
   },
   'pt-BR': {
     loadError: 'Não conseguimos carregar seus convites. Verifique sua conexão.',
@@ -133,6 +137,8 @@ export const inviteFriendsStrings = defineStrings({
     claimed: (username: string, friends?: boolean) =>
       `Pronto! Você entrou com o convite de @${username}.${friends ? ' Agora vocês são amigos!' : ''}`,
     useCode: 'Usar código',
+    pasteCode: 'Colar código',
+    pasteEmpty: 'Não encontramos um código no que você copiou.',
   },
   it: {
     loadError: 'Non siamo riusciti a caricare i tuoi inviti. Controlla la connessione.',
@@ -177,6 +183,8 @@ export const inviteFriendsStrings = defineStrings({
     claimed: (username: string, friends?: boolean) =>
       `Fatto! Ti sei iscritto con l’invito di @${username}.${friends ? ' Ora siete amici!' : ''}`,
     useCode: 'Usa codice',
+    pasteCode: 'Incolla codice',
+    pasteEmpty: 'Non abbiamo trovato un codice in ciò che hai copiato.',
   },
   fr: {
     loadError: 'Impossible de charger tes invitations. Vérifie ta connexion.',
@@ -221,5 +229,7 @@ export const inviteFriendsStrings = defineStrings({
     claimed: (username: string, friends?: boolean) =>
       `C’est fait ! Tu as rejoint PolyGo avec l’invitation de @${username}.${friends ? ' Vous êtes maintenant amis !' : ''}`,
     useCode: 'Utiliser le code',
+    pasteCode: 'Coller le code',
+    pasteEmpty: 'Aucun code trouvé dans ce que tu as copié.',
   },
 });
