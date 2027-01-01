@@ -1,7 +1,7 @@
 -- =====================================================================
 -- «Salva tu racha» en la pantalla de bloqueo del iPhone, arrancada por el servidor (docs/STREAK_LOCK_ALERT.md).
 --
--- ESTADO: PREPARADA, NO APLICADA. Reemplaza a 20270120120000_live_activity_tokens, que nunca se aplicó.
+-- ESTADO: APLICADA en producción el 2027-01-01 (historial 355), con el interruptor en off. Reemplaza a 20270120120000_live_activity_tokens, que nunca se aplicó.
 --
 -- Partes:
 --   1. streak_state(): la cuenta de la racha, sacada de get_learning_summary, que responde lo mismo.

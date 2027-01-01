@@ -1,7 +1,7 @@
 # Alerta de racha en la pantalla de bloqueo (iOS)
 
 **Estado (2026-12-31):** la app (parte A) y el servidor que la arranca con la app cerrada (parte B) están en el
-repositorio. La migración de la parte B está preparada y **sin aplicar**; el interruptor nace apagado.
+repositorio. La migración de la parte B está aplicada en producción (2027-01-01), con el interruptor apagado.
 
 Independiente del widget «Racha» de la pantalla de inicio (no se tocó) y de la lógica de rachas: todo
 sale del resumen del servidor (`get_learning_summary`) que ya usa la app.
