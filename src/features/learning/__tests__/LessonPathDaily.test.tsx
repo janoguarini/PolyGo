@@ -41,7 +41,12 @@ const daily = (done: number): DailyLoop => ({
   saved: done === 5,
 });
 
-async function renderLoop(done: number, selected: string | null = null, chest?: DailyChest) {
+async function renderLoop(
+  done: number,
+  selected: string | null = null,
+  chest?: DailyChest,
+  repeatsToday?: number,
+) {
   const onOpenChest = jest.fn();
   const onCurrentLayout = jest.fn();
   const onSelectedChange = jest.fn();
@@ -50,6 +55,7 @@ async function renderLoop(done: number, selected: string | null = null, chest?: 
       units={[unit]}
       nextLevel={{ id: 'B2', ready: false }}
       daily={daily(done)}
+      repeatsToday={repeatsToday}
       dailyChest={chest}
       onOpenDailyChest={onOpenChest}
       selected={selected}
@@ -90,6 +96,17 @@ it('la ficha se abre sólo en el círculo y empieza esa lección', async () => {
     pathname: '/lesson/[id]',
     params: { id: 'b1-u01-l03', from: 'path' },
   });
+});
+
+it('con las 10 repetidas del día ya no promete XP, y dice por qué', async () => {
+  const hidden = { includeHiddenElements: true };
+  await renderLoop(2, 'daily:b1-u01-l03', undefined, 9);
+  expect(screen.getByText('+5 XP', hidden)).toBeTruthy();
+  await screen.unmount();
+  await renderLoop(2, 'daily:b1-u01-l03', undefined, 10);
+  expect(screen.queryByText(/XP$/, hidden)).toBeNull();
+  expect(screen.getByText(/Hoy ya sumaste toda la XP por repetir/)).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Empezar lección' })).toBeTruthy();
 });
 
 it('con las 5 hechas dice que mañana hay otras', async () => {

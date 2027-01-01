@@ -73,7 +73,7 @@ export function XpRewardCard({
   /**
    * XP que va a dar la sesión según las reglas (shared/xp.ts). Con esto la ganancia se ve al
    * instante, sin «Sumando experiencia…»; cuando responde el servidor, si dio otra cosa (p. ej. un
-   * tope diario), se corrige a lo real.
+   * tope diario), se corrige a lo real. 0: hoy ya no suma por repetir, y se dice.
    */
   predictedGain?: number;
   /** XP de la próxima lección: tramo claro en la barra y «3 lecciones más y llegas al nivel 10». */
@@ -94,7 +94,7 @@ export function XpRewardCard({
   useEffect(() => suppressXpAnnouncements(), []);
 
   // Al instante: lo previsto por las reglas.
-  if (!after && before && predictedGain && predictedGain > 0) {
+  if (!after && before && predictedGain !== undefined) {
     setAfter(predictXp(before, predictedGain));
   }
   // La respuesta nueva de sync_xp (llega después de guardar) es el «después» real; se fija una vez.
@@ -102,7 +102,9 @@ export function XpRewardCard({
   // objeto): una relectura durante la lección trae otro objeto con la misma XP de antes.
   // Sin previsión (Ranked) alcanza con que llegue una respuesta nueva, como siempre.
   const fresh =
-    xp.data && before && (predictedGain ? xp.data.total !== before.total : xp.data !== before);
+    xp.data &&
+    before &&
+    (predictedGain !== undefined ? xp.data.total !== before.total : xp.data !== before);
   if (!confirmed && saved && before && xp.data && fresh) {
     setConfirmed(true);
     if (!after || after.total !== xp.data.total) setAfter(xp.data);
@@ -234,11 +236,21 @@ export function XpRewardCard({
     <Animated.View
       entering={reduceMotion ? undefined : calmEnter(200)}
       accessible
-      accessibilityLabel={after ? t.rewardA11y(gained, current.level) : t.rewardAdding}
+      accessibilityLabel={
+        !after
+          ? t.rewardAdding
+          : predictedGain === 0 && gained === 0
+            ? t.repeatCap
+            : t.rewardA11y(gained, current.level)
+      }
     >
       <Card style={styles.card}>
         <View style={styles.top}>
-          {after ? (
+          {after && predictedGain === 0 && gained === 0 ? (
+            <Text variant="caption" color="text" style={styles.capped}>
+              {t.repeatCap}
+            </Text>
+          ) : after ? (
             <Text style={styles.gain}>+{nf.format(shownGain)} XP</Text>
           ) : (
             <View style={styles.gainRow}>
@@ -285,6 +297,7 @@ const useStyles = themedStyles(() =>
       justifyContent: 'space-between',
       gap: spacing.md,
     },
+    capped: { flex: 1 },
     road: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     flex: { flex: 1, gap: spacing.xxs },
     gainRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, minHeight: 36 },

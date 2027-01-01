@@ -132,6 +132,7 @@ export const xpStrings = defineStrings({
     continue: 'Continuar',
     // XpRewardCard (resultados de la lección)
     rewardTitle: 'EXPERIENCIA',
+    repeatCap: 'Hoy ya sumaste toda la XP por repetir. Mañana vuelves a sumar.',
     rewardAdding: 'Sumando experiencia…',
     rewardMissing: (xp: string) => `Te faltan ${xp}`,
     rewardLessonsLeft: (n: number, level: number): string =>
@@ -163,6 +164,7 @@ export const xpStrings = defineStrings({
     levelUpHint: 'Every lesson, review and match brings you closer to the next level.',
     continue: 'Continue',
     rewardTitle: 'EXPERIENCE',
+    repeatCap: 'You’ve earned all of today’s XP for repeating. You can earn more tomorrow.',
     rewardAdding: 'Adding up your experience…',
     rewardMissing: (xp: string) => `${xp} to go`,
     rewardLessonsLeft: (n: number, level: number): string =>
@@ -195,6 +197,7 @@ export const xpStrings = defineStrings({
     levelUpHint: 'Cada lição, revisão e partida te deixa mais perto do próximo nível.',
     continue: 'Continuar',
     rewardTitle: 'EXPERIÊNCIA',
+    repeatCap: 'Você já ganhou todo o XP de hoje por repetir. Amanhã volta a ganhar.',
     rewardAdding: 'Somando experiência…',
     rewardMissing: (xp: string) => `Faltam ${xp}`,
     rewardLessonsLeft: (n: number, level: number): string =>
@@ -227,6 +230,8 @@ export const xpStrings = defineStrings({
     levelUpHint: 'Ogni lezione, ripasso e partita ti avvicina al prossimo livello.',
     continue: 'Continua',
     rewardTitle: 'ESPERIENZA',
+    repeatCap:
+      'Per oggi hai già ottenuto tutti gli XP per le ripetizioni. Domani ne guadagni altri.',
     rewardAdding: 'Sto sommando l’esperienza…',
     rewardMissing: (xp: string) => `Ne mancano ${xp}`,
     rewardLessonsLeft: (n: number, level: number): string =>
@@ -259,6 +264,7 @@ export const xpStrings = defineStrings({
     levelUpHint: 'Chaque leçon, révision et partie te rapproche du niveau suivant.',
     continue: 'Continuer',
     rewardTitle: 'EXPÉRIENCE',
+    repeatCap: 'Tu as déjà gagné tout l’XP du jour pour les répétitions. Tu en regagneras demain.',
     rewardAdding: 'On compte ton expérience…',
     rewardMissing: (xp: string) => `Encore ${xp}`,
     rewardLessonsLeft: (n: number, level: number): string =>

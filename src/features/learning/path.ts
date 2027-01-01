@@ -155,7 +155,11 @@ export function lessonKind(lessonId: string): LessonKind {
   return 'lesson';
 }
 
-/** La XP que da una lección: completa la primera vez, poca al repetirla. */
-export function lessonXp(completed: boolean): number {
-  return completed ? XP.amounts.lesson_repeat : XP.amounts.lesson_first;
+/**
+ * La XP que da una lección: completa la primera vez, poca al repetirla y nada si hoy ya repetiste las
+ * que suman (`repeatsToday`: useLessonRepeatsToday).
+ */
+export function lessonXp(completed: boolean, repeatsToday: number): number {
+  if (!completed) return XP.amounts.lesson_first;
+  return repeatsToday < XP.dailyCaps.lesson_repeat ? XP.amounts.lesson_repeat : 0;
 }

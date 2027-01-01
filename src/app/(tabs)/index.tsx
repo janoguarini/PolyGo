@@ -51,6 +51,7 @@ import { pathLevel } from '@/features/learning/curriculum';
 import { DailyChestOpener } from '@/features/learning/components/DailyChestOpener';
 import { useDailyChest } from '@/features/learning/dailyChest';
 import { useDailyLoop } from '@/features/learning/dailyLoop';
+import { useLessonRepeatsToday } from '@/features/xp/repeatsToday';
 import { lessonScrollY, pinnedUnitId, type UnitTop } from '@/features/learning/path';
 import { WarmLesson } from '@/features/learning/lessonWarmup';
 import { daysLabel } from '@/features/learning/streak';
@@ -101,6 +102,7 @@ export default function HomeScreen() {
   const curriculum = useCurriculum();
   const daily = useDailyLoop();
   const dailyChest = useDailyChest(daily);
+  const repeatsToday = useLessonRepeatsToday();
   const [chestOpen, setChestOpen] = useState(false);
   const openDailyChest = useCallback(() => setChestOpen(true), []);
   const missions = useDailyMissions();
@@ -421,6 +423,7 @@ export default function HomeScreen() {
           nextLevel={nextLevel}
           pendingUnits={pendingUnits}
           daily={daily}
+          repeatsToday={repeatsToday}
           dailyChest={dailyChest}
           onOpenDailyChest={openDailyChest}
           viewport={WINDOWED_PATH ? pathViewport : undefined}

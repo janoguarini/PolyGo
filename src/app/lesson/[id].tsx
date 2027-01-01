@@ -57,6 +57,7 @@ import { lessonStarGain, type LessonStarGain } from '@/features/starChests/lesso
 import { StarChestOpener } from '@/features/starChests/StarChestOpener';
 import { starChestStrings } from '@/features/starChests/strings';
 import { useXp, type XpState } from '@/features/xp/api';
+import { useLessonRepeatsToday } from '@/features/xp/repeatsToday';
 import { useLevelUpGate } from '@/features/xp/useLevelUpGate';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { NoEnergyState } from '@/features/plus/components/NoEnergyState';
@@ -158,7 +159,12 @@ function LessonScreen() {
     if (place) setFirstTime(place.lesson.status !== 'completed');
   }
 
-  const predictedGain = firstTime === undefined ? undefined : lessonXp(!firstTime);
+  // Las repetidas que ya sumaron antes de ésta: quedan fijas al terminar (después la cuenta la incluye).
+  const repeatsNow = useLessonRepeatsToday();
+  const [repeatsBefore, setRepeatsBefore] = useState(repeatsNow);
+  if (!finished && repeatsBefore !== repeatsNow) setRepeatsBefore(repeatsNow);
+
+  const predictedGain = firstTime === undefined ? undefined : lessonXp(!firstTime, repeatsBefore);
   // Si subiste de nivel: resultados → «Nivel 10» → «Tu camino» → el mapa, cada una con «Siguiente».
   const exitResults = withPacedAd(celebration.guard(() => router.back()));
   const levelUp = useLevelUpGate({
@@ -414,7 +420,10 @@ function LessonScreen() {
     return <NoEnergyState view={energy.view} source="lesson" />;
   }
   // Lo que va a dar la siguiente: se ve en el botón y como tramo claro en la barra de nivel.
-  const nextGain = hasNext && next ? lessonXp(next.status === 'completed') : undefined;
+  const nextGain =
+    hasNext && next
+      ? lessonXp(next.status === 'completed', repeatsBefore + (firstTime ? 0 : 1))
+      : undefined;
 
   return (
     <>

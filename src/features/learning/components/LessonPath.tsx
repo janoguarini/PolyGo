@@ -46,6 +46,7 @@ import { useEnergy } from '@/features/plus/api';
 import { ShakingChest } from '@/features/starChests/ShakingChest';
 import { STAR_CHEST_ART } from '@/features/starChests/art';
 import { SkipLevelCard } from '@/features/skip-level/components/SkipLevelCard';
+import { xpStrings } from '@/features/xp/strings';
 import { XpPill } from '@/features/xp/XpPill';
 import { useStrings } from '@/i18n';
 
@@ -101,8 +102,8 @@ interface PathNode {
   title: string;
   bestAccuracy: number | null;
   stars: 0 | 1 | 2 | 3;
-  /** La XP que vas a ganar; sin valor en las que todavía no existen. */
-  xp?: number;
+  /** Ya la completaste alguna vez (da menos XP); sin valor en las que todavía no existen. */
+  repeated?: boolean;
   /** Texto del recuadro cuando está bloqueada. */
   lockedMessage: string;
   onStart?: () => void;
@@ -142,6 +143,8 @@ interface Props {
   /** El cofre del centro del círculo; null: sin cofre (la base todavía no lo tiene). */
   dailyChest?: DailyChest | null;
   onOpenDailyChest?: () => void;
+  /** Lecciones repetidas que ya dieron XP hoy (useLessonRepeatsToday). */
+  repeatsToday?: number;
   /**
    * Con valor (Android), sólo se dibuja el recorrido de las unidades cerca de esta zona (más la de la
    * lección actual y sus vecinas); las demás dejan su hueco con el alto exacto, así el scroll y la
@@ -180,6 +183,7 @@ export function LessonPath({
   daily = null,
   dailyChest = null,
   onOpenDailyChest,
+  repeatsToday = 0,
   viewport,
 }: Props) {
   const styles = useStyles();
@@ -351,6 +355,7 @@ export function LessonPath({
               selected={owned ? selected : null}
               onSelect={select}
               onPathLayout={onPathLayout}
+              repeatsToday={repeatsToday}
               active={isActive(index, unit.id, height, owned)}
             />
           </View>
@@ -380,6 +385,7 @@ export function LessonPath({
             onSelect={select}
             onPathLayout={onPathLayout}
             circle
+            repeatsToday={repeatsToday}
             chest={dailyChest}
             onOpenChest={onOpenDailyChest}
           />
@@ -462,7 +468,7 @@ function buildDaily(daily: DailyLoop, units: UnitWithStatus[], t: Strings): Path
       bestAccuracy: lesson.bestAccuracy,
       stars,
       // Por el curso, no por el círculo: ya las habías completado.
-      xp: lessonXp(lesson.status === 'completed'),
+      repeated: lesson.status === 'completed',
       label: `${overline}: ${lesson.title}. ${
         status === 'locked'
           ? t.locked
@@ -507,7 +513,7 @@ function buildSections(units: UnitWithStatus[], t: Strings) {
         title: lesson.title,
         bestAccuracy: lesson.bestAccuracy,
         stars,
-        xp: lessonXp(lesson.status === 'completed'),
+        repeated: lesson.status === 'completed',
         label: `${overline}: ${lesson.title}. ${
           lesson.status === 'locked'
             ? t.locked
@@ -716,6 +722,7 @@ const PathSection = memo(function PathSection({
   onPathLayout,
   active = true,
   circle = false,
+  repeatsToday = 0,
   chest = null,
   onOpenChest,
 }: {
@@ -729,6 +736,7 @@ const PathSection = memo(function PathSection({
   active?: boolean;
   /** El repaso diario: en círculo, con cuántas llevas en el centro. */
   circle?: boolean;
+  repeatsToday?: number;
   chest?: DailyChest | null;
   onOpenChest?: () => void;
 }) {
@@ -821,6 +829,7 @@ const PathSection = memo(function PathSection({
               // Una instancia por lección: al pasar de una a otra se vuelve a abrir con su animación.
               key={open.key}
               node={open}
+              xp={open.repeated === undefined ? null : lessonXp(open.repeated, repeatsToday)}
               x={openPoint.x}
               top={
                 openPoint.y +
@@ -948,11 +957,14 @@ const LessonNode = memo(function LessonNode({
 /** Recuadro bajo una lección: título, estado, estrellas y empezar/repetir, o qué falta si está bloqueada. */
 function LessonPopover({
   node,
+  xp,
   x,
   top,
   accent,
 }: {
   node: PathNode;
+  /** La XP que vas a ganar; null: no se sabe. */
+  xp: number | null;
   x: number;
   top: number;
   accent: Accent;
@@ -964,6 +976,7 @@ function LessonPopover({
   const percent = Math.round((node.bestAccuracy ?? 0) * 100);
   const energy = useEnergy().view;
   const t = useStrings(pathStrings);
+  const tx = useStrings(xpStrings);
   const reduceMotion = useReducedMotion();
 
   return (
@@ -989,7 +1002,7 @@ function LessonPopover({
         >
           {node.overline} · {locked ? t.locked : current ? t.statusPending : t.statusDone}
         </Text>
-        {locked && node.xp ? <XpPill amount={node.xp} /> : null}
+        {locked && xp ? <XpPill amount={xp} /> : null}
       </View>
       <Text variant="heading">{node.title}</Text>
 
@@ -1019,9 +1032,14 @@ function LessonPopover({
                 <RotateCcw color={colors.onPrimary} size={18} />
               )
             }
-            trailing={node.xp ? <XpPill amount={node.xp} /> : undefined}
+            trailing={xp ? <XpPill amount={xp} /> : undefined}
             onPress={node.onStart ?? (() => {})}
           />
+          {xp === 0 ? (
+            <Text variant="caption" align="center">
+              {tx.repeatCap}
+            </Text>
+          ) : null}
           {energy && !energy.plus ? (
             <Text variant="caption" align="center">
               {t.energyCost(energy.energy, energy.max)}
