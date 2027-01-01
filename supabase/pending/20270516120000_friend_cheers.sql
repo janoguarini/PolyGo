@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Felicitar a un amigo por lo que logró («Actividad reciente» de la pestaña Amigos).
 --
--- ESTADO: PENDIENTE, no aplicada. Sale apagada. Vuelta atrás: supabase/rollback/20270516120000_friend_cheers.down.sql
+-- ESTADO: APLICADA en producción 2027-01-01 (historial 360), interruptor en testers. Vuelta atrás: supabase/rollback/20270516120000_friend_cheers.down.sql
 --
 -- Partes:
 --   1. Interruptor friend_cheers (feature_switches): off, testers u on.
