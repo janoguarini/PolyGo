@@ -1,9 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, renderHook, screen } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 
 import type { CoachHomeOn } from '../api';
 import { simulatedHome, type Simulation } from '../simulate';
-import { trainDoor, trainHref } from '../train';
+import { trainDoor, trainHref, useTraining } from '../train';
 
 import AnalysisRoute from '../../../../app/ranked-analysis/[battleId]';
 import RankedTrainingRoute from '../../../../app/ranked-training';
@@ -141,17 +141,12 @@ describe('a dónde lleva entrenar errores', () => {
       { kind: 'classic' },
       '/x',
     ],
-    [
-      'día 1, dos gratis',
-      on({}),
-      { kind: 'day', day: 1, free: free(1) },
-      { pathname: '/coach-day', params: { day: '1' } },
-    ],
+    ['día 1, dos gratis', on({}), { kind: 'day', day: 1, free: free(1) }, '/practice'],
     [
       'día 2, una gratis',
       on({ day: 2, free: 1 }),
       { kind: 'day', day: 2, free: free(2) },
-      { pathname: '/coach-day', params: { day: '2' } },
+      '/practice',
     ],
     [
       'día 3 sin Plus',
@@ -163,14 +158,14 @@ describe('a dónde lleva entrenar errores', () => {
       'día 3 con Plus',
       on({ day: 3, free: 0, plus: true }),
       { kind: 'day', day: 3, free: null },
-      { pathname: '/coach-day', params: { day: '3' } },
+      '/practice',
     ],
     ['ya hizo el de hoy', on({ day: 2, doneToday: true, free: 1 }), { kind: 'done' }, '/practice'],
     [
-      'ya hizo el de hoy, con Plus: seguir entrenando',
+      'ya hizo el de hoy, con Plus',
       on({ day: 2, doneToday: true, plus: true }),
       { kind: 'loose' },
-      { pathname: '/coach-day', params: { extra: expect.any(String) } },
+      '/practice',
     ],
     [
       'hoy sólo le quedan palabras nuevas: entrenar errores no abre nada',
@@ -197,11 +192,10 @@ describe('a dónde lleva entrenar errores', () => {
   });
 });
 
-describe('Ranked, el análisis y el enlace directo', () => {
-  const day1 = { pathname: '/coach-day', params: { day: '1' } };
+describe('Ranked, el análisis y el enlace directo llevan al mismo lugar', () => {
   it.each([
-    ['sin Plus', on({}), 'Ir al día de hoy', 'Gratis, 1 de 2', day1],
-    ['con Plus', on({ plus: true }), 'Ir al día de hoy', null, day1],
+    ['sin Plus', on({}), 'Ir al día de hoy', null, null],
+    ['con Plus', on({ plus: true }), 'Ir al día de hoy', null, null],
     [
       'día 3 sin gratis',
       on({ day: 3, free: 0 }),
@@ -216,15 +210,19 @@ describe('Ranked, el análisis y el enlace directo', () => {
     expect(screen.getByText('Te quedan 33 por entrenar')).toBeTruthy();
     expect(screen.getByText(hint)).toBeTruthy();
     await fireEvent.press(screen.getByTestId('ranked-mistakes-cta'));
-    expect(mockPush).toHaveBeenLastCalledWith(href);
+    // Nada se empieza desde afuera: a la pestaña Coach (sin días gratis, a Plus).
+    if (href) expect(mockPush).toHaveBeenLastCalledWith(href);
+    else {
+      expect(mockNavigate).toHaveBeenLastCalledWith('/practice');
+      expect(mockPush).not.toHaveBeenCalled();
+    }
     await ranked.unmount();
 
     mockPush.mockClear();
     const analysis = await render(<AnalysisRoute />);
     const sub = title === 'Seguir con Plus' ? note : 'Te quedan 33 por entrenar';
     await fireEvent.press(screen.getByRole('button', { name: `${title}. ${sub}` }));
-    // El análisis no empieza el día: lleva a la pestaña Coach (sin días gratis, a Plus).
-    if (title === 'Seguir con Plus') expect(mockPush).toHaveBeenLastCalledWith(href);
+    if (href) expect(mockPush).toHaveBeenLastCalledWith(href);
     else {
       expect(mockDismissTo).toHaveBeenLastCalledWith('/practice');
       expect(mockPush).not.toHaveBeenCalled();
@@ -237,6 +235,14 @@ describe('Ranked, el análisis y el enlace directo', () => {
     expect(screen.getByText('redirect:/practice')).toBeTruthy();
     // El número de siempre ni se pide.
     expect(mockClassic).not.toHaveBeenCalledWith('en');
+  });
+
+  it('«Mis errores»: vuelve a la pestaña Coach, sin empezar el día', async () => {
+    mockHome = on({});
+    const { result } = await renderHook(() => useTraining('errors', null, '/coach'));
+    result.current!.open();
+    expect(mockDismissTo).toHaveBeenLastCalledWith('/practice');
+    expect(mockPush).not.toHaveBeenCalled();
   });
 
   it('desde el análisis, con el día hecho y Plus: a la pestaña Coach, sin empezar otra sesión', async () => {

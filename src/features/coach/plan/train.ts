@@ -12,8 +12,8 @@ import { nextTitle, todayOf, usePlanCopy } from './copy';
 import { trackCoach, useSeen } from './events';
 
 /**
- * Entrenar errores: una sola puerta para toda la app. Con el Coach nuevo y en un curso con plan es el día
- * de hoy; con el interruptor apagado o en un curso sin plan, lo de siempre.
+ * Entrenar errores: una sola puerta para toda la app. Con el Coach nuevo y en un curso con plan lleva a la
+ * pestaña Coach, sin empezar nada: ahí se decide; con el interruptor apagado o en un curso sin plan, lo de siempre.
  */
 export type TrainDoor =
   | { kind: 'classic' }
@@ -62,12 +62,10 @@ export function trainHref(door: TrainDoor, classic: Href): Href {
       return classic;
     case 'lesson':
       return '/';
-    case 'day':
-      return { pathname: '/coach-day', params: { day: String(door.day) } };
     case 'locked':
       return plusHref('coach_today');
+    case 'day':
     case 'loose':
-      return extraHref();
     case 'done':
       return '/practice';
   }
@@ -82,7 +80,7 @@ export interface Training {
   left: string | null;
   /** Qué pasa al tocar. Nulo si es lo de siempre. */
   title: string | null;
-  /** Lo que conviene saber antes: gasta una gratis, hace falta Plus, qué toca mañana. */
+  /** Lo que conviene saber antes: hace falta Plus, qué toca mañana. */
   note: string | null;
   open: () => void;
 }
@@ -103,8 +101,6 @@ export function useTraining(
   useSeen('plus_offer_shown', door?.kind === 'locked' ? { place } : null);
   if (!door) return null;
 
-  // Desde el análisis de una partida no se empieza nada: lleva a la pestaña Coach, y ahí se decide.
-  const toCoach = place === 'analysis' && (door.kind === 'day' || door.kind === 'loose');
   const count = home ? home.counts.to_train : ranked;
   const copy = (): { title: string | null; note: string | null } => {
     switch (door.kind) {
@@ -113,10 +109,7 @@ export function useTraining(
       case 'lesson':
         return { title: t.noLessonsCta, note: t.noLessons };
       case 'day':
-        return {
-          title: t.goToday,
-          note: door.free && !toCoach ? t.free(door.free.nth, door.free.of) : null,
-        };
+        return { title: t.goToday, note: null };
       case 'locked':
         return { title: t.lockedCta, note: t.lockedWhy };
       case 'loose':
@@ -138,14 +131,11 @@ export function useTraining(
         if (door.kind === 'locked') trackCoach('plus_offer_tapped', { place });
         else trackCoach('coach_card_tapped', { place, status: door.kind });
       }
-      if (toCoach) {
-        router.dismissTo('/practice');
-        return;
-      }
       const href = trainHref(door, classic);
-      // Las pestañas no se apilan encima de esta pantalla.
-      if (door.kind === 'done' || door.kind === 'lesson') router.navigate(href);
-      else router.push(href);
+      if (door.kind === 'classic' || door.kind === 'locked') router.push(href);
+      // Una pestaña no se apila: desde Ranked se cambia, y desde una pantalla de encima se vuelve a ella.
+      else if (place === 'ranked') router.navigate(href);
+      else router.dismissTo(href);
     },
   };
 }
