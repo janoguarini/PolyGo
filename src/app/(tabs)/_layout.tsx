@@ -8,6 +8,8 @@ import { useCoachEnabled } from '@/features/coach/plan/api';
 import { useCoachDot } from '@/features/coach/plan/learnCard';
 import { useFriends } from '@/features/friends/api';
 import { BattleInviteBanner } from '@/features/friends/components/BattleInviteBanner';
+import { useCheersDot } from '@/features/friends/feed/cheers';
+import { friendFeedStrings } from '@/features/friends/feed/strings';
 import { useBattleInvitePush } from '@/features/friends/push';
 import { usePresence, type PresenceInvites } from '@/features/friends/social';
 import { useSalesAlertChannel } from '@/features/admin/useSalesAlertChannel';
@@ -82,6 +84,9 @@ export default function TabsLayout() {
     (useFriends().data?.filter((f) => f.state === 'incoming').length ?? 0) +
     invites.battle.length +
     invites.party.length;
+  // Te felicitaron y todavía no lo viste: un punto en Amigos. Si hay globito con número, manda el globito.
+  const cheersT = useStrings(friendFeedStrings);
+  const cheersDot = useCheersDot() && pendingRequests === 0;
   // En la computadora, las pestañas van en una barra lateral.
   const { width } = useWindowDimensions();
   const sidebar = Platform.OS === 'web' && width >= 900;
@@ -154,7 +159,13 @@ export default function TabsLayout() {
           name="friends"
           options={{
             title: t.friends,
-            tabBarIcon: ({ color, size }) => <Users color={color} size={size} />,
+            tabBarAccessibilityLabel: cheersDot ? cheersT.tabA11y : undefined,
+            tabBarIcon: ({ color, size }) => (
+              <View>
+                <Users color={color} size={size} />
+                {cheersDot ? <View testID="cheers-dot" style={styles.dot} /> : null}
+              </View>
+            ),
             tabBarBadge: pendingRequests > 0 ? pendingRequests : undefined,
             tabBarBadgeStyle: { backgroundColor: colors.danger, fontSize: 11 },
           }}

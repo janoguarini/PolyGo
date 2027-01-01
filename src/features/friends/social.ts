@@ -78,7 +78,7 @@ export async function declineBattleInvite(code: string) {
   if (error) throw error;
 }
 
-function useAppActive(): boolean {
+export function useAppActive(): boolean {
   const [active, setActive] = useState(AppState.currentState === 'active');
   useEffect(() => {
     const sub = AppState.addEventListener('change', (s) => setActive(s === 'active'));

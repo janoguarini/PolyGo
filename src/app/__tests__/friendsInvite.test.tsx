@@ -27,6 +27,7 @@ jest.mock('@/features/friends/components/PushPromptCard', () => ({ PushPromptCar
 jest.mock('@/features/friends/components/FriendActivityFeed', () => ({
   FriendActivityFeed: () => null,
 }));
+jest.mock('@/features/friends/components/ReceivedCheers', () => ({ ReceivedCheers: () => null }));
 const mockRefreshFeed = jest.fn();
 jest.mock('@/features/friends/feed/api', () => ({ useRefreshFeed: () => mockRefreshFeed }));
 jest.mock('@/lib/useTabPressScroll', () => ({ useTabPressScroll: () => {} }));

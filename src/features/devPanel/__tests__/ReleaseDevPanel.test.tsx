@@ -102,6 +102,10 @@ describe('panel de pruebas de avisos, energía e historias', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Cerrar' }));
     await fireEvent.press(screen.getByText('Ya felicitados y uno que agradeció'));
     expect(screen.getByLabelText('Mati te dio las gracias')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Cerrar' }));
+    await fireEvent.press(screen.getByText('Te felicitaron tres'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Dar las gracias a Nico y 2 más' }));
+    expect(screen.getByLabelText('Diste las gracias')).toBeTruthy();
     expect(mockTrack).not.toHaveBeenCalled();
   });
 

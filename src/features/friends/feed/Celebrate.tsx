@@ -75,6 +75,20 @@ function Pop({ children }: { children: ReactNode }) {
   return <Animated.View style={style}>{children}</Animated.View>;
 }
 
+/** Baja un poco al aparecer. */
+export function Drop({ children }: { children: ReactNode }) {
+  return useReducedMotion() ? children : <Fall>{children}</Fall>;
+}
+
+function Fall({ children }: { children: ReactNode }) {
+  const t = useOnce(450, [0.2, 1.2, 0.4, 1]);
+  const style = useAnimatedStyle(() => ({
+    opacity: Math.min(1, 0.2 + 0.8 * t.value),
+    transform: [{ translateY: -14 * (1 - t.value) }],
+  }));
+  return <Animated.View style={style}>{children}</Animated.View>;
+}
+
 /** El brillo dorado que cruza la fila. */
 export function Shine({ width }: { width: number }) {
   return useReducedMotion() ? null : <Sweep width={width} />;

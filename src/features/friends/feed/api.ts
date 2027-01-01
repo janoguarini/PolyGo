@@ -74,11 +74,11 @@ export function useSendCheer() {
   );
 }
 
-/** Bajar para actualizar. */
+/** Bajar para actualizar: la actividad y las felicitaciones que recibiste. */
 export function useRefreshFeed() {
   const qc = useQueryClient();
-  return useCallback(
-    () => void qc.refetchQueries({ queryKey: ['friends', 'feed'], type: 'active' }),
-    [qc],
-  );
+  return useCallback(() => {
+    for (const what of ['feed', 'cheers'])
+      void qc.refetchQueries({ queryKey: ['friends', what], type: 'active' });
+  }, [qc]);
 }

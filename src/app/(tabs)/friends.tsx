@@ -22,6 +22,7 @@ import {
   ChallengeFriendsCard,
 } from '@/features/friends/components/ChallengeFriendsCard';
 import { FriendActivityFeed } from '@/features/friends/components/FriendActivityFeed';
+import { ReceivedCheers } from '@/features/friends/components/ReceivedCheers';
 import { StatusAvatar, openPlayer } from '@/features/friends/components/PlayerRow';
 import { useRefreshFeed } from '@/features/friends/feed/api';
 import { EmptyFriends } from '@/features/friends/feed/EmptyFriends';
@@ -111,6 +112,8 @@ export default function FriendsScreen() {
           {prizeWaiting ? <View style={styles.prizeDot} testID="prize-dot" /> : null}
         </Pressable>
       </View>
+
+      <ReceivedCheers focused={focused} visit={visit} />
 
       <ChallengeFriendsCard friends={accepted} prizeWaiting={prizeWaiting} />
 

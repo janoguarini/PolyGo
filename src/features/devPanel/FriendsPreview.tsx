@@ -3,16 +3,21 @@ import { StyleSheet, View } from 'react-native';
 
 import { Button, Card, Screen, Text, spacing } from '@/design-system';
 import { EmptyFriends } from '@/features/friends/feed/EmptyFriends';
+import type { ReceivedCheers } from '@/features/friends/feed/cheers';
 import type { FeedEvent } from '@/features/friends/feed/feed';
 import { FriendFeedView, type FeedPort } from '@/features/friends/feed/FriendFeedView';
+import { ReceivedCheersView } from '@/features/friends/feed/ReceivedCheersView';
 
-export type FriendsCase = 'five' | 'one' | 'no_button' | 'cheered' | 'nobody';
+export type FriendsCase =
+  'five' | 'one' | 'no_button' | 'cheered' | 'nobody' | 'got_one' | 'got_three';
 export const FRIENDS_CASES: [FriendsCase, string][] = [
   ['five', 'Cinco amigos'],
   ['one', 'Un solo amigo'],
   ['no_button', 'Sin Felicitar (base sin el cambio)'],
   ['cheered', 'Ya felicitados y uno que agradeció'],
   ['nobody', 'Sin amigos'],
+  ['got_one', 'Te felicitó una persona'],
+  ['got_three', 'Te felicitaron tres'],
 ];
 
 const HOUR = 3_600_000;
@@ -52,6 +57,21 @@ const CASES: Record<FriendsCase, FeedEvent[]> = {
   no_button: FIVE.map((e) => ({ ...e, eventKey: null })),
   cheered: FIVE.slice(0, 3).map((e, i) => ({ ...e, cheered: true, thanked: i === 1 })),
   nobody: [],
+  got_one: FIVE.slice(0, 3),
+  got_three: FIVE.slice(0, 3),
+};
+
+const face = (username: string, avatar_id: string) => ({
+  user_id: username,
+  username,
+  avatar_id,
+  avatar_path: null,
+  frame_id: null,
+});
+const NICO = face('Nico', 'skin-dj');
+const RECEIVED: Partial<Record<FriendsCase, ReceivedCheers>> = {
+  got_one: { last_id: 1, people: 1, kind: 'streak', faces: [NICO] },
+  got_three: { last_id: 3, people: 3, kind: 'streak', faces: [NICO, face('Mati', 'skin-pirate')] },
 };
 
 const PORT: FeedPort = { send: async () => {}, reload: () => {}, open: () => {} };
@@ -62,6 +82,11 @@ export function FriendsPreview({ name, onClose }: { name: FriendsCase; onClose: 
   return (
     <Screen edges={['top', 'bottom']} footer={<Button label="Cerrar" onPress={onClose} />}>
       <Text variant="caption">Prueba: amigos de ejemplo, no manda nada</Text>
+      <ReceivedCheersView
+        key={`got${again}`}
+        cheers={RECEIVED[name] ?? null}
+        thank={async () => {}}
+      />
       <Card>
         <Text color="textMuted">Lo demás de la pestaña Amigos</Text>
       </Card>
