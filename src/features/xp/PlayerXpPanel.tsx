@@ -34,7 +34,7 @@ export function PlayerXpPanel({ xp }: { xp: XpState | null | undefined }) {
         maxed ? t.levelMaxA11y(xp.level) : t.levelA11y(xp.level, xp.into, xp.need, xp.remaining)
       }
     >
-      <LevelBadge level={xp.level} size={74} />
+      <LevelBadge level={xp.level} size={42} />
       <View style={styles.body}>
         <View style={styles.titleRow}>
           <Text variant="bodyStrong" style={styles.level} numberOfLines={1}>
@@ -91,6 +91,6 @@ const useStyles = themedStyles(() =>
       backgroundColor: '#FB923C',
     },
     previewText: { color: '#1C0A00', fontWeight: '900', letterSpacing: 0.5 },
-    placeholder: { height: 74 },
+    placeholder: { height: 42 },
   }),
 );
