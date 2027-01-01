@@ -120,71 +120,77 @@ export default function ShopScreen() {
         void polys.refetch();
       }}
       refreshing={owned.isRefetching}
-    >
-      <View style={styles.header}>
-        <View style={styles.flex}>
-          <ScreenHeader title={t.title} onBack={() => router.back()} />
+      header={
+        <View style={styles.header}>
+          <View style={styles.flex}>
+            <ScreenHeader title={t.title} onBack={() => router.back()} />
+          </View>
+          {/* Tocar el saldo abre «Comprar Polys». */}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t.balanceA11y(polys.data?.balance ?? 0)}
+            accessibilityHint={buy.title}
+            onPress={() => router.push('/buy-polys' as Href)}
+            hitSlop={6}
+            style={({ pressed }) => [styles.balance, pressed && styles.balancePressed]}
+          >
+            <PolyCoin size={22} />
+            <Text variant="heading" color="gold" style={styles.tabular}>
+              {polys.data?.balance ?? '–'}
+            </Text>
+            <PlusCircle color={colors.gold} size={18} />
+          </Pressable>
         </View>
-        {/* Tocar el saldo abre «Comprar Polys». */}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t.balanceA11y(polys.data?.balance ?? 0)}
-          accessibilityHint={buy.title}
-          onPress={() => router.push('/buy-polys' as Href)}
-          hitSlop={6}
-          style={({ pressed }) => [styles.balance, pressed && styles.balancePressed]}
-        >
-          <PolyCoin size={22} />
-          <Text variant="heading" color="gold" style={styles.tabular}>
-            {polys.data?.balance ?? '–'}
-          </Text>
-          <PlusCircle color={colors.gold} size={18} />
-        </Pressable>
-      </View>
-
+      }
+      // Las pestañas y tu tarjeta quedan fijas: lo que pruebas se ve aunque bajes por la grilla.
+      stickyHeaderIndices={[linked ? 0 : 1]}
+      contentStyle={styles.content}
+    >
       {linked ? null : care}
 
-      <View style={styles.tabs} accessibilityRole="tablist">
-        {TABS.map(({ kind: k, label, Icon }) => {
-          const active = k === kind;
-          return (
-            <Pressable
-              key={k}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: active }}
-              onPress={() => {
-                setKind(k);
-                setSelectedId(null);
-              }}
-              style={[styles.tab, active && styles.tabActive]}
-            >
-              <Icon color={active ? colors.onPrimary : colors.textMuted} size={16} />
-              <Text variant="bodyStrong" color={active ? 'onPrimary' : 'textMuted'}>
-                {t[label]}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      <View style={styles.sticky}>
+        <View style={styles.tabs} accessibilityRole="tablist">
+          {TABS.map(({ kind: k, label, Icon }) => {
+            const active = k === kind;
+            return (
+              <Pressable
+                key={k}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: active }}
+                onPress={() => {
+                  setKind(k);
+                  setSelectedId(null);
+                }}
+                style={[styles.tab, active && styles.tabActive]}
+              >
+                <Icon color={active ? colors.onPrimary : colors.textMuted} size={16} />
+                <Text variant="bodyStrong" color={active ? 'onPrimary' : 'textMuted'}>
+                  {t[label]}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
 
-      {/* La misma tarjeta del Perfil, al mismo tamaño, con el ítem elegido puesto. */}
-      <MyPlayerCard
-        preview
-        profile={{
-          ...me,
-          avatar_id: kind === 'skin' && selected.available ? selected.id : me.avatar_id,
-          frame_id: kind === 'frame' ? selected.id : me.frame_id,
-          background_id: kind === 'background' ? selected.id : me.background_id,
-        }}
-        // El marco de rango sin rango todavía: el de Bronce como muestra.
-        rating={
-          ctx.rating !== null
-            ? profile.data.rating
-            : selected.id === 'frame_rank'
-              ? { rating: 200, wins: 1 }
-              : null
-        }
-      />
+        {/* La misma tarjeta del Perfil, al mismo tamaño, con el ítem elegido puesto. */}
+        <MyPlayerCard
+          preview
+          profile={{
+            ...me,
+            avatar_id: kind === 'skin' && selected.available ? selected.id : me.avatar_id,
+            frame_id: kind === 'frame' ? selected.id : me.frame_id,
+            background_id: kind === 'background' ? selected.id : me.background_id,
+          }}
+          // El marco de rango sin rango todavía: el de Bronce como muestra.
+          rating={
+            ctx.rating !== null
+              ? profile.data.rating
+              : selected.id === 'frame_rank'
+                ? { rating: 200, wins: 1 }
+                : null
+          }
+        />
+      </View>
       <ItemCard
         key={selected.id}
         item={selected}
@@ -311,7 +317,24 @@ function ItemCard({
 const useStyles = themedStyles(() =>
   StyleSheet.create({
     flex: { flex: 1 },
-    header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      paddingHorizontal: spacing.xl,
+      paddingTop: spacing.xl,
+      paddingBottom: spacing.sm,
+    },
+    content: { paddingTop: spacing.sm },
+    // Opaco y de borde a borde: la grilla pasa por debajo sin verse.
+    sticky: {
+      gap: spacing.lg,
+      marginHorizontal: -spacing.xl,
+      marginBottom: -spacing.sm,
+      paddingHorizontal: spacing.xl,
+      paddingBottom: spacing.sm,
+      backgroundColor: colors.background,
+    },
     balancePressed: { opacity: 0.75 },
     balance: {
       flexDirection: 'row',

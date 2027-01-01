@@ -32,6 +32,8 @@ export interface ScreenProps {
   scrollRef?: Ref<ScrollViewInstance>;
   /** Contenido fijo arriba del scroll (no se desplaza). */
   header?: ReactNode;
+  /** Hijos que, al llegar arriba, quedan fijos mientras el resto sigue pasando por debajo. */
+  stickyHeaderIndices?: number[];
   /** Contenido flotante sobre el scroll (p. ej. un botón de acceso rápido). */
   overlay?: ReactNode;
   /** Ilustración fija detrás del scroll (no recibe toques; el contenido pasa por encima). */
@@ -57,6 +59,7 @@ export function Screen({
   refreshing = false,
   scrollRef,
   header,
+  stickyHeaderIndices,
   overlay,
   background,
   onScroll,
@@ -68,6 +71,7 @@ export function Screen({
   const content = scroll ? (
     <ScrollView
       ref={scrollRef}
+      stickyHeaderIndices={stickyHeaderIndices}
       // El SafeAreaView ya aplica el margen superior; sin esto iOS lo suma otra vez dentro del scroll.
       contentInsetAdjustmentBehavior="never"
       automaticallyAdjustContentInsets={false}
