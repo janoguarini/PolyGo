@@ -76,7 +76,7 @@ export function XpRewardCard({
    * tope diario), se corrige a lo real. 0: hoy ya no suma por repetir, y se dice.
    */
   predictedGain?: number;
-  /** XP de la próxima lección: tramo claro en la barra y «3 lecciones más y llegas al nivel 10». */
+  /** XP de la próxima lección: tramo claro en la barra y «155 XP más y llegas al nivel 10». */
   nextGain?: number;
 }) {
   const styles = useStyles();
@@ -169,7 +169,7 @@ export function XpRewardCard({
   const caption = maxed
     ? t.maxReached
     : nextGain
-      ? t.rewardLessonsLeft(Math.ceil(current.remaining / nextGain), current.level + 1)
+      ? t.rewardXpLeft(nf.format(current.remaining), current.level + 1)
       : t.remaining(nf.format(current.remaining), current.level + 1);
 
   const badge = (size: number) => (

@@ -176,13 +176,13 @@ describe('lecciones en partes', () => {
 });
 
 describe('XP ganada en los resultados', () => {
-  it('con la próxima lección: cuántas faltan para el nivel que viene', async () => {
+  it('con la próxima lección: cuánta XP falta para el nivel que viene', async () => {
     const before = xpState({});
     mockXp = before;
     await render(<XpRewardCard before={before} saved={false} predictedGain={20} nextGain={20} />);
     expect(screen.getByText('+20 XP')).toBeTruthy();
     expect(screen.getByText('Te faltan 60')).toBeTruthy();
-    expect(screen.getByText('3 lecciones más y llegas al nivel 4')).toBeTruthy();
+    expect(screen.getByText('60 XP más y llegas al nivel 4')).toBeTruthy();
   });
 
   it('mientras se guarda: «Sumando experiencia…» con el nivel de antes; y tapa el aviso global', async () => {

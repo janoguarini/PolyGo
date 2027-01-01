@@ -135,10 +135,7 @@ export const xpStrings = defineStrings({
     repeatCap: 'Hoy ya sumaste toda la XP por repetir. Mañana vuelves a sumar.',
     rewardAdding: 'Sumando experiencia…',
     rewardMissing: (xp: string) => `Te faltan ${xp}`,
-    rewardLessonsLeft: (n: number, level: number): string =>
-      n === 1
-        ? `¡1 lección más y llegas al nivel ${level}!`
-        : `${n} lecciones más y llegas al nivel ${level}`,
+    rewardXpLeft: (xp: string, level: number) => `${xp} XP más y llegas al nivel ${level}`,
     rewardLevelUp: (n: number) => `¡SUBISTE AL NIVEL ${n}!`,
     rewardA11y: (gained: number, level: number) =>
       `Ganaste ${gained} de experiencia. Nivel ${level}`,
@@ -167,10 +164,7 @@ export const xpStrings = defineStrings({
     repeatCap: 'You’ve earned all of today’s XP for repeating. You can earn more tomorrow.',
     rewardAdding: 'Adding up your experience…',
     rewardMissing: (xp: string) => `${xp} to go`,
-    rewardLessonsLeft: (n: number, level: number): string =>
-      n === 1
-        ? `1 more lesson to reach level ${level}!`
-        : `${n} more lessons to reach level ${level}`,
+    rewardXpLeft: (xp: string, level: number) => `${xp} more XP to reach level ${level}`,
     rewardLevelUp: (n: number) => `YOU REACHED LEVEL ${n}!`,
     rewardA11y: (gained: number, level: number) =>
       `You earned ${gained} experience. Level ${level}`,
@@ -200,10 +194,7 @@ export const xpStrings = defineStrings({
     repeatCap: 'Você já ganhou todo o XP de hoje por repetir. Amanhã volta a ganhar.',
     rewardAdding: 'Somando experiência…',
     rewardMissing: (xp: string) => `Faltam ${xp}`,
-    rewardLessonsLeft: (n: number, level: number): string =>
-      n === 1
-        ? `Mais 1 lição e você chega ao nível ${level}!`
-        : `Mais ${n} lições e você chega ao nível ${level}`,
+    rewardXpLeft: (xp: string, level: number) => `Mais ${xp} XP e você chega ao nível ${level}`,
     rewardLevelUp: (n: number) => `VOCÊ CHEGOU AO NÍVEL ${n}!`,
     rewardA11y: (gained: number, level: number) =>
       `Você ganhou ${gained} de experiência. Nível ${level}`,
@@ -234,10 +225,7 @@ export const xpStrings = defineStrings({
       'Per oggi hai già ottenuto tutti gli XP per le ripetizioni. Domani ne guadagni altri.',
     rewardAdding: 'Sto sommando l’esperienza…',
     rewardMissing: (xp: string) => `Ne mancano ${xp}`,
-    rewardLessonsLeft: (n: number, level: number): string =>
-      n === 1
-        ? `Ancora 1 lezione e arrivi al livello ${level}!`
-        : `Ancora ${n} lezioni e arrivi al livello ${level}`,
+    rewardXpLeft: (xp: string, level: number) => `Ancora ${xp} XP e arrivi al livello ${level}`,
     rewardLevelUp: (n: number) => `HAI RAGGIUNTO IL LIVELLO ${n}!`,
     rewardA11y: (gained: number, level: number) =>
       `Hai guadagnato ${gained} di esperienza. Livello ${level}`,
@@ -267,10 +255,7 @@ export const xpStrings = defineStrings({
     repeatCap: 'Tu as déjà gagné tout l’XP du jour pour les répétitions. Tu en regagneras demain.',
     rewardAdding: 'On compte ton expérience…',
     rewardMissing: (xp: string) => `Encore ${xp}`,
-    rewardLessonsLeft: (n: number, level: number): string =>
-      n === 1
-        ? `Plus qu’une leçon avant le niveau ${level} !`
-        : `Encore ${n} leçons avant le niveau ${level}`,
+    rewardXpLeft: (xp: string, level: number) => `Encore ${xp} XP avant le niveau ${level}`,
     rewardLevelUp: (n: number) => `TU PASSES AU NIVEAU ${n} !`,
     rewardA11y: (gained: number, level: number) =>
       `Tu as gagné ${gained} d’expérience. Niveau ${level}`,
