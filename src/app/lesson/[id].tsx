@@ -57,7 +57,7 @@ import { lessonStarGain, type LessonStarGain } from '@/features/starChests/lesso
 import { StarChestOpener } from '@/features/starChests/StarChestOpener';
 import { starChestStrings } from '@/features/starChests/strings';
 import { useXp, type XpState } from '@/features/xp/api';
-import { useLessonRepeatsToday } from '@/features/xp/grantsToday';
+import { useLessonRepeatsToday } from '@/features/xp/repeatsToday';
 import { useLevelUpGate } from '@/features/xp/useLevelUpGate';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { NoEnergyState } from '@/features/plus/components/NoEnergyState';

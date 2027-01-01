@@ -1,5 +1,5 @@
 import type { BattleFinish } from '@shared/protocol';
-import { rankedXp } from '@shared/xp';
+import { XP } from '@shared/xp';
 
 import type { battleScreenStrings } from '@/i18n/screens/battle';
 
@@ -63,17 +63,15 @@ export function battleGivesXp(result: Pick<BattleFinish, 'mode' | 'rating' | 'fr
 
 /**
  * La XP que da la partida según las reglas (shared/xp.ts), para mostrarla sin esperar al servidor.
- * `rankedToday`: las ranked que ya dieron XP hoy, antes de ésta. undefined: no se sabe.
+ * undefined: esta partida no da XP.
  */
 export function battleXp(
   result: Pick<BattleFinish, 'mode' | 'rating' | 'friendly' | 'players' | 'yourSlot'>,
-  rankedToday: number | undefined,
-  afterCap?: number,
 ): number | undefined {
   const me = result.players.find((p) => p.slot === result.yourSlot);
-  if (!battleGivesXp(result) || !me?.outcome || rankedToday === undefined) return undefined;
+  if (!battleGivesXp(result) || !me?.outcome) return undefined;
   const won = me.outcome === 'win';
   // Abandonar no suma (ganar porque abandonó el rival, sí).
   if (!won && me.forfeited) return 0;
-  return rankedXp(won, rankedToday, afterCap);
+  return won ? XP.amounts.ranked_win : XP.amounts.ranked_loss;
 }

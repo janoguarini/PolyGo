@@ -380,8 +380,8 @@ Cofre del día ───► user_mission_rewards┘                 └─► pl
 | Completar una lección **por primera vez** | 20 | id de la lección | — (el contenido es finito) |
 | Repetir una lección ya completada | 5 | id de la sesión | 10 por día local |
 | Completar un repaso | 10 | id de la sesión | 5 por día local |
-| Ganar una ranked (también si el rival abandona) | 30 | id de la partida | 10 partidas ranked por día UTC (compartido); después, 10 por partida, ganada o perdida (20270513120000) |
-| Perder/empatar una ranked jugándola hasta el final | 10 | id de la partida | (mismo tope) |
+| Ganar una ranked (también si el rival abandona) | 30 | id de la partida | sin tope (20270514120000; antes, 10 partidas por día UTC) |
+| Perder/empatar una ranked jugándola hasta el final | 10 | id de la partida | sin tope |
 | Abandonar una ranked | 0 | — | — |
 | Desafío diario (3 misiones + cofre) | 40 | fecha | 1 por día |
 | Partidas amistosas, canceladas | 0 | — | — |
@@ -391,7 +391,7 @@ Cambios respecto de la propuesta inicial (todos para evitar abuso, ninguno cambi
 1. «Completar una lección +20» se aplica **una vez por lección**; repetirla vale 5 con tope. Sin esto,
    repetir la lección más corta sería la forma más rápida de subir.
 2. Perder da 10 sólo si se jugó hasta el final: entrar y abandonar al instante no da XP.
-3. Tope diario en repasos y ranked.
+3. Tope diario en repasos (en ranked lo hubo hasta 20270514120000).
 
 Máximo diario sin lecciones nuevas: 50 (repeticiones) + 50 (repasos) + 300 (ranked) + 40 (desafío) =
 **440 XP**. Las lecciones nuevas suman 20 cada una pero se agotan con el curso.

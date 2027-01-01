@@ -86,7 +86,6 @@ import { useSpeechLanguage } from '@/features/learning/speech';
 import { useMyProfile, usePublicProfile } from '@/features/profile/hooks';
 import { trackSmartLinkCreated } from '@/features/referrals/smartLinks';
 import { useXp, type XpState } from '@/features/xp/api';
-import { useRankedGrantsToday } from '@/features/xp/grantsToday';
 import { useLevelUpGate } from '@/features/xp/useLevelUpGate';
 import { XpRewardCard } from '@/features/xp/XpRewardCard';
 import { useRankLabels } from '@/features/ranked/strings';
@@ -284,10 +283,6 @@ function BattleView({
   // juega; el servidor la acredita al liquidar.
   const xp = useXp();
   const [xpBefore, setXpBefore] = useState<{ battleId: string; xp: XpState | null } | null>(null);
-  // Las ranked que ya dieron XP hoy, antes de ésta: queda fija al terminar (después la cuenta la incluye).
-  const rankedNow = useRankedGrantsToday();
-  const [rankedBefore, setRankedBefore] = useState(rankedNow);
-  if (state.phase !== 'finished' && rankedBefore !== rankedNow) setRankedBefore(rankedNow);
   if (
     state.battleId &&
     state.phase !== 'finished' &&
@@ -367,8 +362,7 @@ function BattleView({
 
   // Si subiste de nivel, las pantallas de nivel van antes de jugar otra o de salir.
   const xpPrior = finish && xpBefore?.battleId === finish.battleId ? xpBefore.xp : undefined;
-  const predictedGain =
-    finish && xpPrior ? battleXp(finish, rankedBefore, xpPrior.ranked_after_cap) : undefined;
+  const predictedGain = finish ? battleXp(finish) : undefined;
   const levelUp = useLevelUpGate({
     before: xpPrior,
     predictedGain,

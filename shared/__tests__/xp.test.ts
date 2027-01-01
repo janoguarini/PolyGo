@@ -62,8 +62,6 @@ describe('ganancias', () => {
     expect(XP.amounts.lesson_repeat).toBeLessThan(XP.amounts.lesson_first);
     expect(XP.dailyCaps.lesson_repeat * XP.amounts.lesson_repeat).toBeLessThanOrEqual(50);
     expect(XP.dailyCaps.review * XP.amounts.review).toBeLessThanOrEqual(50);
-    // Tope de ranked: ni ganando todas se pasa de 300 XP por día.
-    expect(XP.dailyCaps.ranked * XP.amounts.ranked_win).toBeLessThanOrEqual(300);
   });
 
   it('no hay recompensas por nivel sin aprobar', () => {

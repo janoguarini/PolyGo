@@ -139,18 +139,11 @@ describe('cuánta XP da la partida', () => {
     ],
   });
 
-  it('30 al ganar y 10 al perder o empatar; abandonar, 0', () => {
-    expect(battleXp(result('win'), 9)).toBe(30);
-    expect(battleXp(result('loss'), 9)).toBe(10);
-    expect(battleXp(result('draw'), 0)).toBe(10);
-    expect(battleXp(result('loss', true), 0)).toBe(0);
-  });
-
-  it('pasadas las 10 del día suma 10 igual; si la base no lo informa o no se sabe, se espera', () => {
-    expect(battleXp(result('win'), 10, 10)).toBe(10);
-    expect(battleXp(result('loss'), 15, 10)).toBe(10);
-    expect(battleXp(result('loss'), 10)).toBeUndefined();
-    expect(battleXp(result('win'), undefined, 10)).toBeUndefined();
-    expect(battleXp({ ...result('win'), rating: 'unrated' as const }, 0, 10)).toBeUndefined();
+  it('30 al ganar y 10 al perder o empatar; abandonar, 0; sin ELO, nada', () => {
+    expect(battleXp(result('win'))).toBe(30);
+    expect(battleXp(result('loss'))).toBe(10);
+    expect(battleXp(result('draw'))).toBe(10);
+    expect(battleXp(result('loss', true))).toBe(0);
+    expect(battleXp({ ...result('win'), rating: 'unrated' as const })).toBeUndefined();
   });
 });

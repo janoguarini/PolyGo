@@ -9,6 +9,7 @@ import { coachWorld, readMigration, readRollback } from './coachHelpers.mjs';
 import { XP, xpForNextLevel, xpProgress } from '../../shared/xp.ts';
 
 const AFTER_CAP = '20270513120000_ranked_xp_after_cap.sql';
+const UNCAPPED = '20270514120000_ranked_xp_uncapped.sql';
 
 let db;
 let lessons;
@@ -17,6 +18,7 @@ before(async () => {
   // Con el XP del Coach (coachXp.test.mjs), que cambia xp_config y sync_xp: lo de siempre sigue igual.
   ({ db } = await coachWorld());
   await db.exec(readMigration(AFTER_CAP));
+  await db.exec(readMigration(UNCAPPED));
   lessons = (await db.query(`select id from public.lessons order by id limit 12`)).rows.map(
     (r) => r.id,
   );
@@ -90,7 +92,6 @@ test('xp_config y la curva replican shared/xp.ts', async () => {
   assert.deepEqual(cfg, {
     amounts: XP.amounts,
     dailyCaps: XP.dailyCaps,
-    rankedAfterCap: XP.rankedAfterCap,
     lookbackDays: XP.lookbackDays,
     curve: XP.curve,
     maxLevel: XP.maxLevel,
@@ -157,7 +158,7 @@ test('topes diarios: repetir lecciones y repasos no da XP infinita', async () =>
   assert.equal((await sync(u)).granted_total, XP.amounts.review);
 });
 
-test('ranked: ganar 30, perder 10, abandonar 0, amistosas 0 y tope diario compartido', async () => {
+test('ranked: ganar 30, perder 10, abandonar 0, amistosas 0 y sin tope diario', async () => {
   const u = await player('xp_ranked@test.dev');
   await sync(u);
   await battle(u, { result: 'win' });
@@ -172,41 +173,27 @@ test('ranked: ganar 30, perder 10, abandonar 0, amistosas 0 y tope diario compar
   for (let i = 0; i < 12; i++) await battle(u, { result: 'win' });
   await sync(u);
   const s = await sources(u);
-  // 4 + 12 partidas: 10 con la XP completa (8 ganadas y 2 no) y 6 pasado el tope.
-  assert.equal(s.ranked_win.xp + s.ranked_loss.xp, 8 * 30 + 2 * 10 + 6 * XP.rankedAfterCap);
+  assert.deepEqual(s.ranked_win, { n: 14, xp: 14 * 30 });
+  assert.deepEqual(s.ranked_loss, { n: 2, xp: 2 * 10 });
 });
 
-test('ranked pasado el tope: ganar o perder suma 10, una sola vez por partida', async () => {
-  const u = await player('xp_aftercap@test.dev');
-  assert.equal((await sync(u)).ranked_after_cap, XP.rankedAfterCap);
-  for (let i = 0; i < XP.dailyCaps.ranked; i++) await battle(u, { result: 'win' });
-  assert.equal((await sync(u)).granted_total, 300);
-  await battle(u, { result: 'loss' });
-  assert.equal((await sync(u)).granted_total, 10);
-  await battle(u, { result: 'win' });
-  await battle(u, { result: 'draw' });
-  await battle(u, { result: 'loss', forfeited: true, status: 'forfeited' });
-  const r = await sync(u);
-  assert.equal(r.granted_total, 20);
-  assert.equal(r.total, 330);
-  const again = await sync(u);
-  assert.equal(again.granted_total, 0);
-  assert.equal(again.total, 330);
-});
-
-test('al aplicarla, lo que dio 0 por el tope recibe sus 10; al volver atrás, nadie pierde XP', async () => {
-  const u = await player('xp_rollback@test.dev');
+test('sin tope: las victorias que dieron 10 pasan a 30; al volver atrás, nadie pierde XP', async () => {
+  const u = await player('xp_uncapped@test.dev');
   await sync(u);
-  await db.exec(readRollback(AFTER_CAP));
-  for (let i = 0; i < XP.dailyCaps.ranked + 1; i++) await battle(u, { result: 'loss' });
-  const old = await sync(u);
-  assert.equal(old.total, 100);
-  assert.equal('ranked_after_cap' in old, false);
-  await db.exec(readMigration(AFTER_CAP));
-  assert.equal((await sync(u)).total, 110);
-  await db.exec(readRollback(AFTER_CAP));
-  assert.equal((await sync(u)).total, 110);
-  await db.exec(readMigration(AFTER_CAP));
+  await db.exec(readRollback(UNCAPPED));
+  for (let i = 0; i < 11; i++) await battle(u, { result: 'win' });
+  await battle(u, { result: 'loss' });
+  assert.equal((await sync(u)).total, 10 * 30 + 10 + 10);
+  await db.exec(readMigration(UNCAPPED));
+  assert.equal((await sync(u)).total, 11 * 30 + 10);
+  await battle(u, { result: 'win' });
+  await battle(u, { result: 'loss' });
+  await battle(u, { result: 'loss', forfeited: true, status: 'forfeited' });
+  assert.equal((await sync(u)).granted_total, 30 + 10);
+  assert.equal((await sync(u)).granted_total, 0);
+  await db.exec(readRollback(UNCAPPED));
+  assert.equal((await sync(u)).total, 12 * 30 + 20);
+  await db.exec(readMigration(UNCAPPED));
   const acl = await one(
     `select has_function_privilege('anon', 'public.sync_xp()', 'execute') as anon,
             has_function_privilege('authenticated', 'public.sync_xp()', 'execute') as auth`,

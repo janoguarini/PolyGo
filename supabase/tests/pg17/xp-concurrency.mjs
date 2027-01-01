@@ -199,12 +199,13 @@ async function main() {
     }
 
     // X3: tope compartido de ranked con 4 sincronizaciones solapadas.
+    // (migrations/ todavía tiene el tope de 10; lo quita pending/20270514120000.)
     {
       const u = await newUser();
       await session(sync(u, 0));
       await session(battles(u, 15));
       await Promise.all([0, 30, 60, 90].map((d) => session(sync(u), { delayMs: d })));
-      assert.deepEqual(await ledger(u), [`ranked_win=${XP.dailyCaps.ranked}`]);
+      assert.deepEqual(await ledger(u), ['ranked_win=10']);
       assert.equal(await consistent(u), 't');
       console.log('X3 ok: 15 victorias, 4 dispositivos →', await ledger(u));
     }
