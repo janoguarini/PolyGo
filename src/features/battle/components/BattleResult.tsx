@@ -123,6 +123,7 @@ export function BattleResult({
           ratingAfter={unrated ? null : me.ratingAfter}
           placedBefore={me.placedBefore ?? true}
           subtitle={subtitle}
+          analysis={Boolean(result.mistakeCount)}
         />
       ) : (
         <Animated.View entering={calmEnter()} style={styles.header}>

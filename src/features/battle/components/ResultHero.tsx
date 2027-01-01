@@ -37,12 +37,13 @@ const FOX = { win: foxVictory, loss: foxDefeat };
 const FOX_LABEL = { win: 'foxWin', loss: 'foxLoss' } as const;
 /**
  * Alto que necesita el resto del resultado para que TODO se vea sin desplazar, hasta los botones:
- * título, ELO, tarjeta de división, XP (compacta), marcador con «Analiza tus errores», botones y los
- * espacios entre medio (medido, con margen).
+ * título, ELO, tarjeta de división, XP (compacta), marcador, botones y los espacios entre medio (medido).
  */
-const RESERVED_RATED = 590;
+const RESERVED_RATED = 490;
 /** Sin ELO no hay tarjetas de rango ni de XP: el zorro puede ser más grande. */
-const RESERVED_UNRATED = 410;
+const RESERVED_UNRATED = 330;
+/** «Analiza tus errores», dentro de la tarjeta del marcador: sólo si hubo errores. */
+const ANALYSIS = 92;
 /** La línea de abajo del título («La próxima es tuya»), cuando está. */
 const SUBTITLE = 22;
 const FOX_MAX = 300;
@@ -53,8 +54,11 @@ const FOX_MIN = 110;
  * Tamaño del zorro según el alto disponible (pantalla menos zonas seguras): lo que sobra después de
  * reservar todo lo demás, hasta FOX_MAX. 0 = no entra (pantalla chica): no se muestra.
  */
-export function resultFoxSize(availableHeight: number, rated: boolean): number {
-  const size = Math.min(FOX_MAX, availableHeight - (rated ? RESERVED_RATED : RESERVED_UNRATED));
+export function resultFoxSize(availableHeight: number, rated: boolean, analysis = false): number {
+  const size = Math.min(
+    FOX_MAX,
+    availableHeight - (rated ? RESERVED_RATED : RESERVED_UNRATED) - (analysis ? ANALYSIS : 0),
+  );
   return size >= FOX_MIN ? Math.round(size) : 0;
 }
 
@@ -66,10 +70,19 @@ interface Props {
   /** Si ya estaba posicionado: la primera victoria te posiciona en vez de «ascender». */
   placedBefore: boolean;
   subtitle: string | null;
+  /** Abajo va «Analiza tus errores»: el zorro le deja lugar. */
+  analysis?: boolean;
 }
 
 /** Encabezado de victoria o derrota: título, el zorro (festejando o triste) y la división. */
-export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, subtitle }: Props) {
+export function ResultHero({
+  outcome,
+  ratingBefore,
+  ratingAfter,
+  placedBefore,
+  subtitle,
+  analysis = false,
+}: Props) {
   const styles = useStyles();
   const t = useStrings(battleStrings);
   const ranks = useRankLabels();
@@ -80,7 +93,11 @@ export function ResultHero({ outcome, ratingBefore, ratingAfter, placedBefore, s
   const { height } = useWindowDimensions();
   // Sin proveedor (p. ej. en tests) las zonas seguras valen 0.
   const insets = useContext(SafeAreaInsetsContext) ?? { top: 0, bottom: 0 };
-  const foxSize = resultFoxSize(height - insets.top - insets.bottom - (line ? SUBTITLE : 0), rated);
+  const foxSize = resultFoxSize(
+    height - insets.top - insets.bottom - (line ? SUBTITLE : 0),
+    rated,
+    analysis,
+  );
   const reduceMotion = useReducedMotion();
   // Victoria y derrota entran igual: sólo se funden, sin rebote, zoom ni deslizamiento (se movía
   // demasiado).

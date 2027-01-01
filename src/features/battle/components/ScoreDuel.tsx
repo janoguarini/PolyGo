@@ -1,4 +1,3 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
@@ -15,6 +14,7 @@ import type { PlayerResult } from '@shared/protocol';
 import { Text, colors, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
 
+import { arcade } from '../arcade/theme';
 import { battleStrings } from '../strings';
 
 /** El tramo más corto: que siempre entre su puntaje. */
@@ -29,8 +29,8 @@ export function duelShare(mine: number, theirs: number): number {
 }
 
 /**
- * El marcador en una sola barra, con los nombres arriba: lo verde es lo que hiciste tú y lo rojo lo del rival. Arranca parejo y se
- * corre hasta el resultado. Los aciertos los dice el lector de pantalla.
+ * El marcador en una sola barra, con los nombres arriba y los colores del tira y afloja de la partida
+ * (ArcadeHud): violeta lo tuyo, naranja lo del rival. Arranca parejo y se corre hasta el resultado. Los aciertos los dice el lector de pantalla.
  */
 export function ScoreDuel({ me, opponent }: { me: PlayerResult; opponent: PlayerResult }) {
   const styles = useStyles();
@@ -70,25 +70,12 @@ export function ScoreDuel({ me, opponent }: { me: PlayerResult; opponent: Player
         </Text>
       </View>
       <View style={styles.bar}>
-        <LinearGradient
-          colors={['#F43F5E', '#BE123C']}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={StyleSheet.absoluteFill}
-        />
-        <Animated.View style={[styles.mine, mine]}>
-          <LinearGradient
-            colors={['#16A34A', '#4ADE80']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-            style={StyleSheet.absoluteFill}
-          />
-        </Animated.View>
+        <Animated.View style={[styles.mine, mine]} />
         <View style={styles.scores}>
-          <Text style={[styles.score, styles.scoreMine]} maxFontSizeMultiplier={1.2}>
+          <Text style={styles.score} maxFontSizeMultiplier={1.2}>
             {me.score}
           </Text>
-          <Text style={styles.score} maxFontSizeMultiplier={1.2}>
+          <Text style={[styles.score, styles.scoreRival]} maxFontSizeMultiplier={1.2}>
             {opponent.score}
           </Text>
         </View>
@@ -107,13 +94,14 @@ const useStyles = themedStyles(() =>
       borderRadius: 999,
       overflow: 'hidden',
       justifyContent: 'center',
+      backgroundColor: arcade.rival,
     },
     mine: {
       position: 'absolute',
       left: 0,
       top: 0,
       bottom: 0,
-      overflow: 'hidden',
+      backgroundColor: arcade.violet,
       borderRightWidth: 3,
       borderRightColor: colors.surface,
     },
@@ -129,6 +117,7 @@ const useStyles = themedStyles(() =>
       fontVariant: ['tabular-nums'],
       color: '#FFFFFF',
     },
-    scoreMine: { color: '#052E16' },
+    // Oscuro: el blanco no se lee bien sobre el naranja.
+    scoreRival: { color: arcade.bgDeep },
   }),
 );
