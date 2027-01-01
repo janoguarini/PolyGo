@@ -16,7 +16,6 @@ jest.mock('@/features/share/ShareAchievement', () => ({
     return null;
   },
 }));
-jest.mock('@/features/coach/plan/HitCard', () => ({ HitCard: () => null }));
 jest.mock('@/features/push/components/PushAskSheet', () => ({ RankUpAsk: () => null }));
 jest.mock('../components/RankFrameUnlock', () => ({ RankFrameUnlock: () => null }));
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));

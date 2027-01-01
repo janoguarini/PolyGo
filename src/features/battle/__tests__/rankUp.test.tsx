@@ -10,8 +10,6 @@ import { rankFrameAlreadyUnlocked } from '../components/RankFrameUnlock';
 import { rankUpKind } from '../components/RankUpCelebration';
 import { resultFoxSize } from '../components/ResultHero';
 
-// La tarjeta del Coach pide sus datos: se prueba aparte (hitCard.test.tsx).
-jest.mock('@/features/coach/plan/HitCard', () => ({ HitCard: () => null }));
 // Ofrecer los avisos después del festejo se prueba aparte (push/__tests__/retryAsk.test.tsx).
 jest.mock('@/features/push/components/PushAskSheet', () => ({ RankUpAsk: () => null }));
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));

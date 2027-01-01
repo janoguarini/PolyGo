@@ -13,8 +13,6 @@ import { BattleResult } from '../components/BattleResult';
 import { battleReducer, initialBattleState, type BattleState } from '../state';
 
 jest.mock('@/features/learning/speech', () => ({ speak: jest.fn(), stopSpeaking: jest.fn() }));
-// La tarjeta del Coach pide sus datos: se prueba aparte (hitCard.test.tsx).
-jest.mock('@/features/coach/plan/HitCard', () => ({ HitCard: () => null }));
 // Lleva al análisis y pide la sesión: se prueba aparte (battleAnalysis.test.tsx).
 jest.mock('../analysis/BattleAnalysis', () => {
   const { View } = jest.requireActual('react-native');

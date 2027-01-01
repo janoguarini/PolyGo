@@ -1,16 +1,8 @@
 import { defineStrings } from '..';
 
-/** El Coach fuera de su pestaña: al terminar una Ranked, en Aprender, en una lección, la palabra y el aviso. */
+/** El Coach fuera de su pestaña: en Aprender, en una lección, la palabra y el aviso. */
 export const coachMomentsStrings = defineStrings({
   es: {
-    hitTitle: 'Esta vez no se te escapó',
-    hitBefore: (rival: string | null, lesson: string | null) =>
-      rival
-        ? `La fallaste contra ${rival}. Hoy te salió.`
-        : lesson
-          ? `La fallaste en «${lesson}». Hoy te salió.`
-          : 'Antes la fallaste. Hoy te salió.',
-    hitMastered: 'Superado',
     fixed: 'Arreglada',
     fixedNext: 'Mañana vemos si se quedó',
     seeWeek: 'Ver mi semana',
@@ -39,14 +31,6 @@ export const coachMomentsStrings = defineStrings({
     pushBody: (text: string) => `Ayer arreglaste «${text}». Compruébalo en 5 minutos.`,
   },
   en: {
-    hitTitle: 'It didn’t get away this time',
-    hitBefore: (rival: string | null, lesson: string | null) =>
-      rival
-        ? `You missed it against ${rival}. Today you got it.`
-        : lesson
-          ? `You missed it in “${lesson}”. Today you got it.`
-          : 'You missed it before. Today you got it.',
-    hitMastered: 'Beaten',
     fixed: 'Fixed',
     fixedNext: 'Tomorrow we’ll see if it stuck',
     seeWeek: 'See my week',
@@ -74,14 +58,6 @@ export const coachMomentsStrings = defineStrings({
     pushBody: (text: string) => `Yesterday you fixed “${text}”. Check it in 5 minutes.`,
   },
   'pt-BR': {
-    hitTitle: 'Desta vez não escapou',
-    hitBefore: (rival: string | null, lesson: string | null) =>
-      rival
-        ? `Você errou contra ${rival}. Hoje acertou.`
-        : lesson
-          ? `Você errou em «${lesson}». Hoje acertou.`
-          : 'Antes você errou. Hoje acertou.',
-    hitMastered: 'Superado',
     fixed: 'Corrigida',
     fixedNext: 'Amanhã vemos se ficou',
     seeWeek: 'Ver minha semana',
@@ -109,14 +85,6 @@ export const coachMomentsStrings = defineStrings({
     pushBody: (text: string) => `Ontem você corrigiu «${text}». Confira em 5 minutos.`,
   },
   it: {
-    hitTitle: 'Stavolta non ti è sfuggita',
-    hitBefore: (rival: string | null, lesson: string | null) =>
-      rival
-        ? `L’avevi sbagliata contro ${rival}. Oggi ti è riuscita.`
-        : lesson
-          ? `L’avevi sbagliata in «${lesson}». Oggi ti è riuscita.`
-          : 'Prima l’avevi sbagliata. Oggi ti è riuscita.',
-    hitMastered: 'Superato',
     fixed: 'Corretta',
     fixedNext: 'Domani vediamo se è rimasta',
     seeWeek: 'Vedi la mia settimana',
@@ -144,14 +112,6 @@ export const coachMomentsStrings = defineStrings({
     pushBody: (text: string) => `Ieri hai corretto «${text}». Verificalo in 5 minuti.`,
   },
   fr: {
-    hitTitle: 'Cette fois, tu l’as eue',
-    hitBefore: (rival: string | null, lesson: string | null) =>
-      rival
-        ? `Tu l’avais ratée contre ${rival}. Aujourd’hui, c’est bon.`
-        : lesson
-          ? `Tu l’avais ratée dans « ${lesson} ». Aujourd’hui, c’est bon.`
-          : 'Tu l’avais ratée avant. Aujourd’hui, c’est bon.',
-    hitMastered: 'Surmonté',
     fixed: 'Corrigée',
     fixedNext: 'Demain, on verra si c’est resté',
     seeWeek: 'Voir ma semaine',

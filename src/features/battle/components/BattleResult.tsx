@@ -19,7 +19,6 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
-import { HitCard } from '@/features/coach/plan/HitCard';
 import { TierBadge } from '@/features/profile/components/AchievementBadge';
 import { useRankLabels } from '@/features/ranked/strings';
 import { useStrings } from '@/i18n';
@@ -151,9 +150,6 @@ export function BattleResult({
       )}
 
       {reward}
-
-      {/* Algo que antes fallaba y hoy le salió (sólo con el Coach nuevo encendido). */}
-      {practice ? null : <HitCard battleId={result.battleId} />}
 
       {result.mistakeCount ? (
         // Con errores: el marcador y «Analiza tus N errores» (la puerta a Plus) en una sola tarjeta.
