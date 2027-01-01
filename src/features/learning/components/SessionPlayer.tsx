@@ -132,6 +132,8 @@ interface Props {
   shownOptions?: Record<string, readonly string[] | null>;
   onClose: () => void;
   onFinished: (state: PlayerState) => void;
+  /** Después de cada respuesta: lo contestado hasta ahora (para retomar con `answered`). */
+  onProgress?: (attempts: Attempt[]) => void;
   /**
    * Si llega, el veredicto de cada respuesta lo da el servidor (no se corrige en el dispositivo) y el
    * feedback muestra su corrección. Sin conexión, la respuesta queda pendiente con «Reintentar».
@@ -177,6 +179,7 @@ export function SessionPlayer({
   shownOptions,
   onClose,
   onFinished,
+  onProgress,
   grade,
   instant,
   maxRetries,
@@ -270,6 +273,11 @@ export function SessionPlayer({
       ? `${id}#${state.attempts.filter((a) => a.exerciseId === id).length + 1}`
       : null;
   }, [state.phase, state.queue, state.attempts]);
+
+  // Antes que onFinished: lo último que se avisa es que terminó.
+  useEffect(() => {
+    if (state.attempts.length > 0) onProgress?.(state.attempts);
+  }, [state.attempts, onProgress]);
 
   useEffect(() => {
     if (state.phase === 'finished' && !finishedReported.current) {

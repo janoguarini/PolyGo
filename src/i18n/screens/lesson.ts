@@ -4,7 +4,7 @@ import { defineStrings } from '..';
 export const lessonStrings = defineStrings({
   es: {
     exitTitle: '¿Salir de la lección?',
-    exitMessage: 'Vas a perder el progreso de esta lección.',
+    exitMessage: 'Puedes seguir donde la dejaste mientras no cierres la app.',
     stay: 'Seguir',
     leave: 'Salir',
     loading: 'Cargando lección…',
@@ -30,7 +30,7 @@ export const lessonStrings = defineStrings({
   },
   en: {
     exitTitle: 'Leave the lesson?',
-    exitMessage: 'You’ll lose your progress in this lesson.',
+    exitMessage: 'You can pick up where you left off as long as you don’t close the app.',
     stay: 'Keep going',
     leave: 'Leave',
     loading: 'Loading lesson…',
@@ -56,7 +56,7 @@ export const lessonStrings = defineStrings({
   },
   'pt-BR': {
     exitTitle: 'Sair da lição?',
-    exitMessage: 'Você vai perder o progresso desta lição.',
+    exitMessage: 'Você pode continuar de onde parou, desde que não feche o app.',
     stay: 'Continuar',
     leave: 'Sair',
     loading: 'Carregando lição…',
@@ -81,7 +81,7 @@ export const lessonStrings = defineStrings({
   },
   it: {
     exitTitle: 'Vuoi uscire dalla lezione?',
-    exitMessage: 'Perderai i progressi di questa lezione.',
+    exitMessage: 'Puoi riprendere da dove eri rimasto, se non chiudi l’app.',
     stay: 'Continua',
     leave: 'Esci',
     loading: 'Caricamento della lezione…',
@@ -107,7 +107,7 @@ export const lessonStrings = defineStrings({
   },
   fr: {
     exitTitle: 'Quitter la leçon ?',
-    exitMessage: 'Tu vas perdre ta progression dans cette leçon.',
+    exitMessage: 'Tu pourras reprendre où tu en étais tant que tu ne fermes pas l’appli.',
     stay: 'Continuer',
     leave: 'Quitter',
     loading: 'Chargement de la leçon…',

@@ -28,7 +28,7 @@ import {
 import { useDailyLoop } from '@/features/learning/dailyLoop';
 import { lessonXp } from '@/features/learning/path';
 import { pickNewWordHints } from '@/features/learning/newWordHints';
-import { sessionStats, type PlayerState } from '@/features/learning/player';
+import { sessionStats, type Attempt, type PlayerState } from '@/features/learning/player';
 import { pickSpeakingExercises } from '@/features/learning/speaking';
 import { loadListeningPause } from '@/features/learning/listeningPause';
 import { loadSpeakingPause } from '@/features/learning/speakingPause';
@@ -38,6 +38,7 @@ import { metaFirstLesson } from '@/lib/metaEvents';
 import { matchPresentations, toGradedAttempts } from '@/features/learning/presentation';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { uuid } from '@/features/learning/random';
+import { forgetLesson, keepLesson, lessonInProgress } from '@/features/learning/lessonResume';
 import { takeWarmSession, WarmLesson } from '@/features/learning/lessonWarmup';
 import { useCelebrationGate } from '@/features/learning/useCelebrationGate';
 import {
@@ -99,8 +100,10 @@ function LessonScreen() {
   // lección abre al instante.
   const qc = useQueryClient();
   const userId = useAuth().session?.user.id;
+  // Si la dejó a medias con la app abierta, sigue donde estaba, con la misma sesión (lessonResume.ts).
+  const [resumed] = useState(() => lessonInProgress(userId, id));
   const [opening] = useState(() => {
-    const warm = takeWarmSession(qc, id);
+    const warm = resumed?.sessionId ?? takeWarmSession(qc, id);
     const ready =
       warm !== undefined &&
       qc.getQueryData(lessonPresentationQuery(warm, id).queryKey) !== undefined &&
@@ -241,25 +244,26 @@ function LessonScreen() {
   const ready = Boolean(!waiting && canPlay && content.data && presented);
   if (ready && !started) {
     setStarted(true);
-    setStartedAt(() => new Date());
+    setStartedAt(() => new Date(Date.now() - (resumed?.playedMs ?? 0)));
   }
 
-  // Analítica: lección empezada (la pantalla «sin energía» no cuenta), abierta y terminada.
+  // Analítica: lección empezada (la pantalla «sin energía» no cuenta), abierta y terminada. Retomarla no
+  // cuenta como otra.
   const counts = canPlay === true && !waiting;
-  const counted = useRef(false);
+  const counted = useRef(resumed !== undefined);
   useEffect(() => {
     if (!counts || counted.current) return;
     counted.current = true;
     track('lesson_started', { lesson_id: id });
   }, [id, counts]);
   useEffect(() => {
-    if (!started) return;
+    if (!started || resumed) return;
     track('lesson_opened', {
       from: from === 'next' || from === 'path' ? from : 'other',
       preloaded: opening.preloaded,
       ms: Date.now() - opening.at,
     });
-  }, [started, from, opening]);
+  }, [started, from, opening, resumed]);
 
   const save = useCallback(
     (attempts: AttemptInput[], graded?: GradedAttemptInput[]) =>
@@ -267,8 +271,22 @@ function LessonScreen() {
     [submit, sessionId, id, startedAt],
   );
 
+  const handleProgress = useCallback(
+    (attempts: Attempt[]) => {
+      if (!userId) return;
+      keepLesson(userId, id, { sessionId, attempts, playedMs: Date.now() - startedAt.getTime() });
+    },
+    [userId, id, sessionId, startedAt],
+  );
+  // El contenido cambió mientras estaba a medias: no se puede seguir; al volver a entrar arranca de nuevo.
+  const stale = Boolean(resumed && presentation.data && content.data && !presented);
+  useEffect(() => {
+    if (stale && userId) forgetLesson(userId, id);
+  }, [stale, userId, id]);
+
   const handleFinished = useCallback(
     (state: PlayerState) => {
+      if (userId) forgetLesson(userId, id);
       const attempts = state.attempts.map((a) => ({
         exerciseId: a.exerciseId,
         answer: a.answer,
@@ -374,6 +392,8 @@ function LessonScreen() {
         allowCantListen
         newWordHints={newWordHints}
         cheerEvery={5}
+        answered={resumed?.attempts}
+        onProgress={handleProgress}
         onClose={confirmExit}
         onFinished={handleFinished}
       />
