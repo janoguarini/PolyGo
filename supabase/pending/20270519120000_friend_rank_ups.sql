@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Actividad de amigos: se ven todas las subidas de rango.
 --
--- ESTADO: PENDIENTE, no aplicada. Vuelta atrás: supabase/rollback/20270519120000_friend_rank_ups.down.sql
+-- ESTADO: APLICADA en producción 2027-01-01 (historial 364). Vuelta atrás: supabase/rollback/20270519120000_friend_rank_ups.down.sql
 --
 -- Antes sólo contaba cruzar un múltiplo de 100. Desde la escalera nueva los rangos no empiezan ahí: entrar a
 -- Oro (750), Platino (1150), Maestro (2650) o Gran Maestro (3250), y a casi todas las divisiones, no aparecía.
