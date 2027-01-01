@@ -1,7 +1,7 @@
 -- =====================================================================
 -- XP de Ranked sin tope: cada partida terminada da 30 al ganar y 10 al perder o empatar.
 --
--- ESTADO: PENDIENTE de aplicar en producción. Va después de 20270513120000_ranked_xp_after_cap.
+-- ESTADO: APLICADA en producción el 2027-01-01 (historial 358). Va después de 20270513120000_ranked_xp_after_cap.
 -- Rollback: supabase/rollback/20270514120000_ranked_xp_uncapped.down.sql.
 --
 --   * Abandonar sigue sin sumar. Cada partida se acredita una sola vez (clave única de xp_events).
