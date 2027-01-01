@@ -9,8 +9,8 @@
       - Android: un intento (una vez por visita) de abrir la app; sin la app, Google Play con el
         código en el Install Referrer (la app lo recupera al instalarse).
       - iPhone: nunca se redirige solo (en Instagram/Facebook los Universal Links no abren la app y
-        mandar a la App Store a quien ya la tiene sería un error). Botones + el código para copiar:
-        iOS no permite recuperar el código después de instalar sin un proveedor externo.
+        mandar a la App Store a quien ya la tiene sería un error). Botones + el código, que se copia
+        al tocar la tienda: iOS no permite recuperarlo después de instalar sin un proveedor externo.
       - Sin URL de tienda: se dice «muy pronto» y se ofrece el sitio. Nunca un enlace roto.
     -->
     <title>PolyGo</title>
@@ -98,6 +98,7 @@
             appstore: 'Descargar en App Store', site: 'Conocer PolyGo',
             soon: 'PolyGo llega muy pronto a tu tienda de apps.',
             refLabel: 'CÓDIGO DE INVITACIÓN', copy: 'Copiar código', copied: '¡Copiado!',
+            refHintIos: 'Al tocar «Descargar» el código se copia solo. En PolyGo, toca <b>¿Te invitó alguien?</b> al registrarte, o en <b>Amigos → Agregar</b>, y pégalo (en los primeros 7 días de tu cuenta).',
             refHint: 'Si instalas PolyGo, ve a <b>Amigos → Agregar → ¿Te invitó alguien?</b> y escribe este código (en los primeros 7 días de tu cuenta).',
             refHintAndroid: 'Si instalas desde este enlace, el código se carga solo. Si no, escríbelo en <b>Amigos → Agregar → ¿Te invitó alguien?</b>',
             gameHint: '¿No se abrió? Abre PolyGo, ve a <b>Amigos → ¡Desafiar! → Tengo un código</b> y escribe el código.',
@@ -112,6 +113,7 @@
             appstore: 'Download on the App Store', site: 'Discover PolyGo',
             soon: 'PolyGo is coming to your app store very soon.',
             refLabel: 'INVITE CODE', copy: 'Copy code', copied: 'Copied!',
+            refHintIos: 'The code is copied when you tap “Download”. In PolyGo, tap <b>Did someone invite you?</b> when signing up, or in <b>Friends → Add</b>, and paste it (within your account’s first 7 days).',
             refHint: 'After installing PolyGo, go to <b>Friends → Add → Did someone invite you?</b> and type this code (within your account’s first 7 days).',
             refHintAndroid: 'If you install from this link, the code is added automatically. If not, type it in <b>Friends → Add → Did someone invite you?</b>',
             gameHint: 'Didn’t open? Open PolyGo, go to <b>Friends → Challenge! → I have a code</b> and type the code.',
@@ -126,6 +128,7 @@
             appstore: 'Baixar na App Store', site: 'Conhecer o PolyGo',
             soon: 'O PolyGo chega muito em breve à sua loja de apps.',
             refLabel: 'CÓDIGO DE CONVITE', copy: 'Copiar código', copied: 'Copiado!',
+            refHintIos: 'Ao tocar em “Baixar”, o código é copiado. No PolyGo, toque em <b>Alguém te convidou?</b> ao se cadastrar, ou em <b>Amigos → Adicionar</b>, e cole (nos primeiros 7 dias da sua conta).',
             refHint: 'Depois de instalar o PolyGo, vá em <b>Amigos → Adicionar → Alguém te convidou?</b> e digite este código (nos primeiros 7 dias da sua conta).',
             refHintAndroid: 'Se você instalar por este link, o código entra sozinho. Se não, digite em <b>Amigos → Adicionar → Alguém te convidou?</b>',
             gameHint: 'Não abriu? Abra o PolyGo, vá em <b>Amigos → Desafiar! → Tenho um código</b> e digite o código.',
@@ -140,6 +143,7 @@
             appstore: 'Scarica su App Store', site: 'Scopri PolyGo',
             soon: 'PolyGo arriva molto presto nel tuo store.',
             refLabel: 'CODICE INVITO', copy: 'Copia codice', copied: 'Copiato!',
+            refHintIos: 'Quando tocchi «Scarica» il codice viene copiato. Su PolyGo, tocca <b>Ti ha invitato qualcuno?</b> durante la registrazione, o in <b>Amici → Aggiungi</b>, e incollalo (nei primi 7 giorni del tuo account).',
             refHint: 'Dopo aver installato PolyGo, vai su <b>Amici → Aggiungi → Qualcuno ti ha invitato?</b> e scrivi questo codice (nei primi 7 giorni del tuo account).',
             refHintAndroid: 'Se installi da questo link, il codice si inserisce da solo. Altrimenti scrivilo in <b>Amici → Aggiungi → Qualcuno ti ha invitato?</b>',
             gameHint: 'Non si è aperto? Apri PolyGo, vai su <b>Amici → Sfida! → Ho un codice</b> e scrivi il codice.',
@@ -154,6 +158,7 @@
             appstore: 'Télécharger dans l’App Store', site: 'Découvrir PolyGo',
             soon: 'PolyGo arrive très bientôt sur ton store.',
             refLabel: 'CODE D’INVITATION', copy: 'Copier le code', copied: 'Copié !',
+            refHintIos: 'Quand tu touches « Télécharger », le code est copié. Dans PolyGo, touche <b>Quelqu’un t’a invité ?</b> à l’inscription, ou dans <b>Amis → Ajouter</b>, et colle-le (dans les 7 premiers jours de ton compte).',
             refHint: 'Après avoir installé PolyGo, va dans <b>Amis → Ajouter → Quelqu’un t’a invité ?</b> et tape ce code (dans les 7 premiers jours de ton compte).',
             refHintAndroid: 'Si tu installes depuis ce lien, le code s’ajoute tout seul. Sinon, tape-le dans <b>Amis → Ajouter → Quelqu’un t’a invité ?</b>',
             gameHint: 'Ça ne s’est pas ouvert ? Ouvre PolyGo, va dans <b>Amis → Défier ! → J’ai un code</b> et tape le code.',
@@ -258,14 +263,29 @@
           $('refLabel').textContent = t.refLabel;
           $('ref').textContent = ref;
           $('copy').textContent = t.copy;
-          $('refHint').innerHTML = android && playUrl ? t.refHintAndroid : t.refHint;
+          $('refHint').innerHTML = android && playUrl ? t.refHintAndroid : ios && APP_STORE ? t.refHintIos : t.refHint;
           $('refCard').hidden = false;
-          $('copy').addEventListener('click', function () {
+          var copyRef = function () {
             var done = function () { $('copy').textContent = t.copied; };
+            // Navegadores dentro de otras apps: sin la API nueva, el método clásico.
+            var classic = function () {
+              var box = document.createElement('textarea');
+              box.value = ref;
+              box.setAttribute('readonly', '');
+              box.style.cssText = 'position:fixed;top:0;opacity:0';
+              document.body.appendChild(box);
+              box.select();
+              box.setSelectionRange(0, ref.length);
+              try { if (document.execCommand('copy')) done(); } catch (e) { /* se copia a mano */ }
+              document.body.removeChild(box);
+            };
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(ref).then(done, function () {});
-            }
-          });
+              navigator.clipboard.writeText(ref).then(done, classic);
+            } else classic();
+          };
+          $('copy').addEventListener('click', copyRef);
+          // iPhone no conserva el código al instalar: se lo lleva copiado (lo dice refHintIos).
+          if (ios && APP_STORE) $('store').addEventListener('click', copyRef);
         }
 
         // Android: un solo intento automático por visita (nunca en bucle: al volver atrás no se
