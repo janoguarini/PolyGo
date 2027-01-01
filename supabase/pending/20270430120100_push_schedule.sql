@@ -5,6 +5,7 @@
 -- de la función depende del proyecto. Antes de aplicarla, con la función ya desplegada:
 --   update public.push_worker set url = 'https://<proyecto>.supabase.co/functions/v1/push-worker';
 --
+-- ESTADO: APLICADA en producción 2027-01-01 (historial 363), con push-worker desplegada.
 -- Vuelta atrás: supabase/rollback/20270430120100_push_schedule.down.sql
 create extension if not exists pg_cron;
 create extension if not exists pg_net;

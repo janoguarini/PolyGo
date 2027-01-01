@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 
+import { friendCheerPushes } from '@shared/friendCheerPush';
 import { friendRequestPushes } from '@shared/friendRequestPush';
 
 import { fill, type PlanType } from '@/features/reminders/plan';
@@ -90,6 +91,23 @@ export function testNotices(ui: InterfaceLanguage): TestNotice[] {
       v,
     );
     add('Solicitud de amistad', 'friend_request', v, push!, push!.data?.route as string);
+  }
+  for (const [variant, name, others, kind, value] of [
+    ['rango', 'Sofi', 2, 'rank_up', 412],
+    ['racha', 'Leo', 0, 'streak', 30],
+    ['varios', 'Sofi', 1, null, null],
+  ] as const) {
+    const [push] = friendCheerPushes({
+      user_id: '',
+      name,
+      others,
+      kind,
+      value,
+      interface_language: ui,
+      tokens: [''],
+      ttl: 0,
+    });
+    add('Te felicitaron', 'friend_cheer', variant, push!, push!.data.route as string);
   }
   return out;
 }

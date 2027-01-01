@@ -140,7 +140,9 @@ function server(when, answer = () => [200], { keys = KEYS, break: broken } = {})
           );
           return { data: row.r, error: null };
         } catch (e) {
-          return { data: null, error: { message: e.message } };
+          // Igual que PostgREST cuando la función no existe.
+          const code = e.code === '42883' ? 'PGRST202' : e.code;
+          return { data: null, error: { code, message: e.message } };
         }
       },
     },

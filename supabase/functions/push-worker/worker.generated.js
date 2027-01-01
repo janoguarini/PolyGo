@@ -6,8 +6,198 @@ function pushLanguage(ctx) {
   return ctx.languageCode === "es" ? "en" : "es";
 }
 
-// shared/friendRequestPush.ts
+// shared/ranking.ts
+var RATING_CONFIG = {
+  /**
+   * Todos arrancan "sin posicionar" con este rating oculto. Mientras no ganen ninguna partida,
+   * perder o empatar no lo mueve; la primera victoria los posiciona en Bronce III (~115).
+   */
+  initialRating: 100,
+  ratingFloor: 100,
+  /**
+   * K base: una partida pareja mueve ~16 antes del multiplicador del rango del jugador
+   * (TierDefinition.winMultiplier / lossMultiplier): abajo se gana más de lo que se pierde y arriba al
+   * revés, como en los juegos competitivos. Ver docs/RANKING_SYSTEM.md.
+   */
+  kFactor: 32,
+  /**
+   * Anti-farming: multiplicador de K según cuántas partidas ranked se jugaron
+   * contra el mismo rival en las últimas 24 h (contando la actual).
+   */
+  repeatOpponentWindowHours: 24,
+  repeatOpponentMultipliers: [
+    { fromMatch: 1, multiplier: 1 },
+    { fromMatch: 3, multiplier: 0.5 },
+    { fromMatch: 5, multiplier: 0 }
+  ]
+};
+var TIERS = [
+  tier("bronze", "Bronce", 0, true, 1.6, 0.5),
+  tier("silver", "Plata", 400, true, 1.3, 0.75),
+  tier("gold", "Oro", 750, true, 1.1, 0.95),
+  tier("platinum", "Platino", 1150, true, 1, 1.05),
+  tier("emerald", "Esmeralda", 1600, true, 0.9, 1.4),
+  tier("diamond", "Diamante", 2100, true, 0.75, 1.9),
+  tier("master", "Maestro", 2650, false, 0.55, 2.2),
+  tier("grandmaster", "Gran Maestro", 3250, false, 0.45, 2.25)
+];
+function tier(id, name, minRating, hasDivisions, winMultiplier, lossMultiplier) {
+  return { id, name, minRating, hasDivisions, winMultiplier, lossMultiplier };
+}
+var BRONZE_DIVISION_BASE = 100;
+var DIVISIONS = ["III", "II", "I"];
+function getRank(rawRating) {
+  const rating = Math.max(0, Math.floor(rawRating));
+  let index = 0;
+  for (let i = 0; i < TIERS.length; i++) {
+    if (rating >= TIERS[i].minRating) index = i;
+  }
+  const tier2 = TIERS[index];
+  const nextTier = TIERS[index + 1] ?? null;
+  if (!tier2.hasDivisions || !nextTier) {
+    return buildRank(tier2, null, tier2.minRating, nextTier?.minRating ?? null, rating);
+  }
+  const base = tier2.id === "bronze" ? BRONZE_DIVISION_BASE : tier2.minRating;
+  const span = (nextTier.minRating - base) / DIVISIONS.length;
+  const bounds = DIVISIONS.map((_, i) => Math.round(base + span * i));
+  let divIndex = 0;
+  for (let i = 0; i < bounds.length; i++) {
+    if (rating >= bounds[i]) divIndex = i;
+  }
+  const stepMin = divIndex === 0 ? tier2.minRating : bounds[divIndex];
+  const nextStepMin = bounds[divIndex + 1] ?? nextTier.minRating;
+  return buildRank(tier2, DIVISIONS[divIndex], stepMin, nextStepMin, rating);
+}
+function buildRank(tier2, division, stepMin, nextStepMin, rating) {
+  const progressBase = tier2.id === "bronze" && division === "III" ? RATING_CONFIG.ratingFloor : stepMin;
+  const progress = nextStepMin === null ? 1 : clamp01((rating - progressBase) / Math.max(1, nextStepMin - progressBase));
+  return {
+    tier: tier2,
+    division,
+    label: division ? `${tier2.name} ${division}` : tier2.name,
+    stepMin,
+    nextStepMin,
+    progress
+  };
+}
+function clamp01(n) {
+  return Math.min(1, Math.max(0, n));
+}
+
+// shared/tierNames.ts
+var TIER_NAMES = {
+  es: {
+    bronze: "Bronce",
+    silver: "Plata",
+    gold: "Oro",
+    platinum: "Platino",
+    emerald: "Esmeralda",
+    diamond: "Diamante",
+    master: "Maestro",
+    grandmaster: "Gran Maestro"
+  },
+  en: {
+    bronze: "Bronze",
+    silver: "Silver",
+    gold: "Gold",
+    platinum: "Platinum",
+    emerald: "Emerald",
+    diamond: "Diamond",
+    master: "Master",
+    grandmaster: "Grandmaster"
+  },
+  "pt-BR": {
+    bronze: "Bronze",
+    silver: "Prata",
+    gold: "Ouro",
+    platinum: "Platina",
+    emerald: "Esmeralda",
+    diamond: "Diamante",
+    master: "Mestre",
+    grandmaster: "Grão-Mestre"
+  },
+  it: {
+    bronze: "Bronzo",
+    silver: "Argento",
+    gold: "Oro",
+    platinum: "Platino",
+    emerald: "Smeraldo",
+    diamond: "Diamante",
+    master: "Maestro",
+    grandmaster: "Gran Maestro"
+  },
+  fr: {
+    bronze: "Bronze",
+    silver: "Argent",
+    gold: "Or",
+    platinum: "Platine",
+    emerald: "Émeraude",
+    diamond: "Diamant",
+    master: "Maître",
+    grandmaster: "Grand Maître"
+  }
+};
+
+// shared/friendCheerPush.ts
 var TEXTS = {
+  es: {
+    one: (name) => `🎉 ${name} te felicitó`,
+    more: (name, n) => `🎉 ${name} y ${n} más te felicitaron`,
+    rank: (tier2) => `Por subir a ${tier2}.`,
+    streak: (days) => `Por tus ${days} días de racha.`,
+    several: "Por tus últimos logros."
+  },
+  en: {
+    one: (name) => `🎉 ${name} congratulated you`,
+    more: (name, n) => `🎉 ${name} and ${n} more congratulated you`,
+    rank: (tier2) => `For reaching ${tier2}.`,
+    streak: (days) => `For your ${days}-day streak.`,
+    several: "For your latest achievements."
+  },
+  "pt-BR": {
+    one: (name) => `🎉 ${name} te deu parabéns`,
+    more: (name, n) => `🎉 ${name} e mais ${n} te deram parabéns`,
+    rank: (tier2) => `Por subir para ${tier2}.`,
+    streak: (days) => `Pelos seus ${days} dias de sequência.`,
+    several: "Pelas suas últimas conquistas."
+  },
+  it: {
+    one: (name) => `🎉 ${name} si congratula con te`,
+    more: (name, n) => `🎉 ${name} e altri ${n} si congratulano con te`,
+    rank: (tier2) => `Hai raggiunto ${tier2}.`,
+    streak: (days) => `Per la tua serie di ${days} giorni.`,
+    several: "Per i tuoi ultimi traguardi."
+  },
+  fr: {
+    one: (name) => `🎉 ${name} te félicite`,
+    more: (name, n) => `🎉 ${name} et ${n} de plus te félicitent`,
+    rank: (tier2) => `Tu as atteint le rang ${tier2}.`,
+    streak: (days) => `Pour ta série de ${days} jours.`,
+    several: "Pour tes derniers exploits."
+  }
+};
+function friendCheerPushes(claim) {
+  const language = pushLanguage({
+    interfaceLanguage: claim.interface_language,
+    languageCode: claim.language_code
+  });
+  const t = TEXTS[language];
+  const body = claim.kind === null || claim.value === null ? t.several : claim.kind === "streak" ? t.streak(claim.value) : t.rank(TIER_NAMES[language][getRank(claim.value).tier.id]);
+  return claim.tokens.map((to) => ({
+    to,
+    title: claim.others > 0 ? t.more(claim.name, claim.others) : t.one(claim.name),
+    body,
+    data: { type: "friend_cheer", kind: "smart", route: "/friends", variant: "friend_cheer" },
+    sound: "default",
+    priority: "high",
+    // En Android, el canal tranquilo de los avisos de práctica: no salta arriba de lo que esté haciendo.
+    channelId: "smart-push",
+    ttl: claim.ttl
+  }));
+}
+
+// shared/friendRequestPush.ts
+var TEXTS2 = {
   es: {
     a: { title: "👋 {nombre} te agregó en PolyGo", body: "Acepta y resuélvanlo en un duelo de 60 segundos." },
     b: { title: "🤝 Solicitud de {nombre}", body: "¿La aceptas o te da miedo perder?" }
@@ -30,7 +220,7 @@ var TEXTS = {
   }
 };
 function friendRequestPushes(claim, variant) {
-  const text = TEXTS[pushLanguage({
+  const text = TEXTS2[pushLanguage({
     interfaceLanguage: claim.interface_language,
     languageCode: claim.language_code
   })][variant];
@@ -531,8 +721,19 @@ async function sendFriendRequests(deps, random) {
   }
   return claims.length;
 }
+async function sendFriendCheers(deps) {
+  const { data, error } = await deps.admin.rpc("push_claim_friend_cheers", { p_limit: 100 });
+  if (error?.code === "PGRST202") return 0;
+  if (error) throw new Error(error.message);
+  const claims = data ?? [];
+  for (const claim of claims) {
+    const result = await sendPushes(deps, "friend_cheer", friendCheerPushes(claim));
+    if (!result.reached) await deps.admin.rpc("push_retry_friend_cheer", { p_user: claim.user_id });
+  }
+  return claims.length;
+}
 async function runPushWorker(deps, random = Math.random) {
-  const done = { requests: 0, started: 0, ended: 0, receipts: 0 };
+  const done = { requests: 0, cheers: 0, started: 0, ended: 0, receipts: 0 };
   const failed = [];
   const step = async (name, run) => {
     try {
@@ -543,6 +744,7 @@ async function runPushWorker(deps, random = Math.random) {
   };
   await step("streak_alert", () => sendStreakAlerts(deps));
   await step("friend_requests", async () => ({ requests: await sendFriendRequests(deps, random) }));
+  await step("friend_cheers", async () => ({ cheers: await sendFriendCheers(deps) }));
   await step("receipts", async () => ({ receipts: (await readReceipts(deps)).read }));
   if (failed.length > 0) throw new Error(failed.join(" · "));
   return done;

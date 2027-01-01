@@ -1,4 +1,5 @@
 import { getRank, type RankInfo, type TierId } from '@shared/ranking';
+import { TIER_NAMES } from '@shared/tierNames';
 
 import {
   defineStrings,
@@ -16,58 +17,7 @@ import {
  * Uso: `const ranks = useRankLabels(); ranks.label(getRank(rating))` en componentes, o
  * `getRankLabel(rank)` / `getTierName(id)` fuera de React.
  */
-export const tierNames = defineStrings<Record<TierId, string>>({
-  es: {
-    bronze: 'Bronce',
-    silver: 'Plata',
-    gold: 'Oro',
-    platinum: 'Platino',
-    emerald: 'Esmeralda',
-    diamond: 'Diamante',
-    master: 'Maestro',
-    grandmaster: 'Gran Maestro',
-  },
-  en: {
-    bronze: 'Bronze',
-    silver: 'Silver',
-    gold: 'Gold',
-    platinum: 'Platinum',
-    emerald: 'Emerald',
-    diamond: 'Diamond',
-    master: 'Master',
-    grandmaster: 'Grandmaster',
-  },
-  'pt-BR': {
-    bronze: 'Bronze',
-    silver: 'Prata',
-    gold: 'Ouro',
-    platinum: 'Platina',
-    emerald: 'Esmeralda',
-    diamond: 'Diamante',
-    master: 'Mestre',
-    grandmaster: 'Grão-Mestre',
-  },
-  it: {
-    bronze: 'Bronzo',
-    silver: 'Argento',
-    gold: 'Oro',
-    platinum: 'Platino',
-    emerald: 'Smeraldo',
-    diamond: 'Diamante',
-    master: 'Maestro',
-    grandmaster: 'Gran Maestro',
-  },
-  fr: {
-    bronze: 'Bronze',
-    silver: 'Argent',
-    gold: 'Or',
-    platinum: 'Platine',
-    emerald: 'Émeraude',
-    diamond: 'Diamant',
-    master: 'Maître',
-    grandmaster: 'Grand Maître',
-  },
-});
+export const tierNames = defineStrings<Record<TierId, string>>(TIER_NAMES);
 
 const unplacedNames = defineStrings({
   es: { unplaced: 'Sin posicionar' },

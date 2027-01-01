@@ -54,7 +54,7 @@ beforeEach(() => {
 describe('panel de pruebas de avisos, energía e historias', () => {
   it.each(INTERFACE_LANGUAGES)('los avisos de ejemplo salen completos (%s)', (ui) => {
     const all = testNotices(ui);
-    expect(all).toHaveLength(31);
+    expect(all).toHaveLength(34);
     for (const n of all) {
       expect(n.title && n.body).toBeTruthy();
       expect(n.title + n.body).not.toMatch(/[{}]|undefined/);

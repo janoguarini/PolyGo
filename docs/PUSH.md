@@ -113,6 +113,10 @@ Desafíos, salas, ventas y solicitudes de amistad salen por **un solo módulo**,
 - **Solicitud de amistad:** una sola vez por solicitud, respeta `notify_challenges` y los bloqueos, y entre las
   23 y las 8 de quien la recibe espera a las 9. Interruptor `friend_pushes` en `feature_switches`
   (`off`, `testers` u `on`; los probadores son los de `coach_testers`).
+- **«Sofi y 2 más te felicitaron»** (`shared/friendCheerPush.ts`): el último de la fila. A las 19 de su zona, sólo
+  un día en que ya practicó (ahí los avisos del teléfono no suenan) y sin otro aviso de amigos ese día. Uno cada
+  7 días como mucho, por cambiar de rango o por 7, 30, 100 o 365 días de racha; un mes sin él tras dos ignorados.
+  Interruptor `friend_cheer_push`. Migración 20270518120000_friend_cheer_push, aplicada en producción (2027-01-01) y prendida para todos.
 - **Cada 15 minutos** `push_tick()` (pg_cron) mira si hay algo pendiente; sólo entonces llama a
   `push-worker` (pg_net). La dirección y la clave viven en la tabla `push_worker`, nunca en el repositorio.
 - **«Salva tu racha»** en la pantalla de bloqueo del iPhone: `push-worker` la arranca a las 22 y la cierra. Va

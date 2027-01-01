@@ -159,6 +159,7 @@ test('cada envío queda guardado y a los 15 minutos se lee su recibo', async () 
   assert.equal(await tick(), 'not_configured');
   assert.deepEqual(await runPushWorker(e.deps), {
     requests: 0,
+    cheers: 0,
     started: 0,
     ended: 0,
     receipts: 2,
