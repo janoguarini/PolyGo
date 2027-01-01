@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Ajustes → «Ayuda»: la gente avisa un error o sugiere una mejora, y el panel de administración los lee.
 --
--- ESTADO: PENDIENTE, no aplicada. Vuelta atrás: supabase/rollback/20270517120000_app_feedback.down.sql
+-- ESTADO: APLICADA en producción 2027-01-01 (historial 361). Vuelta atrás: supabase/rollback/20270517120000_app_feedback.down.sql
 --
 -- Compatibilidad: sólo agrega. Las apps 1.0.x no cambian. La app nueva sin esta migración abre el correo con
 -- el mensaje ya escrito. Requiere 20270102120000_superadmin_no_mfa (admin.assert_superadmin).
