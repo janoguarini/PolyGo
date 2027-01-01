@@ -207,11 +207,11 @@ function required(key, label, locale = ES) {
     return `<a href="mailto:${escape(config[key])}">${escape(config[key])}</a>`;
   }
   // Fechas traducidas: «privacyUpdatedLocalized»: { "pt-BR": "…" } en site.config.json.
-  if (locale !== ES && key === 'privacyUpdated') {
-    const value = config.privacyUpdatedLocalized?.[locale.code];
+  if (locale !== ES && key.endsWith('Updated')) {
+    const value = config[`${key}Localized`]?.[locale.code];
     if (value) return escape(value);
     warnings.push(
-      `Falta "privacyUpdatedLocalized.${locale.code}" (${label}) en website/site.config.json`,
+      `Falta "${key}Localized.${locale.code}" (${label}) en website/site.config.json`,
     );
     return `<mark>[completar: ${label}]</mark>`;
   }
