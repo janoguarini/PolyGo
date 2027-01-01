@@ -153,7 +153,7 @@ describe('celebración en el resultado', () => {
     expect(screen.queryByText('¡ASCENDISTE!')).toBeNull();
     expect(screen.getAllByText('Bronce II')).toHaveLength(1);
     // Debajo sigue el resultado de siempre.
-    expect(screen.getByText('Ascendiste a')).toBeTruthy();
+    expect(screen.getByLabelText(/^Ascendiste a /)).toBeTruthy();
   });
 
   it('al llegar a un rango nuevo dice «¡NUEVO RANGO!»', async () => {
@@ -334,15 +334,17 @@ describe('XP en el resultado de la partida', () => {
 describe('el rango siempre se ve sin scrollear', () => {
   it('el zorro usa sólo lo que sobra después de reservar el título, la división y la XP', () => {
     // iPhone 14/15/16 (852 pt menos zonas seguras ≈ 759): zorro mediano y todo a la vista, hasta los botones.
-    expect(resultFoxSize(759, true, true)).toBe(177);
+    expect(resultFoxSize(759, true, true)).toBe(215);
     // Sin errores no está «Analiza tus errores»: ese lugar es para el zorro.
-    expect(resultFoxSize(759, true)).toBe(269);
+    expect(resultFoxSize(759, true)).toBe(300);
     // Pantallas altas: tope de 300.
     expect(resultFoxSize(1_000, true)).toBe(300);
     // Android de 800 pt (≈ 748): zorro un poco más chico.
-    expect(resultFoxSize(748, true, true)).toBe(166);
-    // iPhone SE (≈ 647): no entra, se oculta y quedan el rango y la XP a la vista.
-    expect(resultFoxSize(647, true, true)).toBe(0);
+    expect(resultFoxSize(748, true, true)).toBe(204);
+    // iPhone SE (≈ 647): chico, todavía visible.
+    expect(resultFoxSize(647, true, true)).toBe(103);
+    // Más chica todavía: no entra, se oculta y quedan el rango y la XP a la vista.
+    expect(resultFoxSize(620, true, true)).toBe(0);
     // Sin ELO no hay tarjeta de división: el zorro puede ser más grande.
     expect(resultFoxSize(759, false)).toBe(300);
   });

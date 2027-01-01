@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { ArrowRight } from 'lucide-react-native';
+import { ArrowDown, ArrowRight, ArrowUp } from 'lucide-react-native';
 import { useContext, useEffect } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
@@ -39,7 +39,7 @@ const FOX_LABEL = { win: 'foxWin', loss: 'foxLoss' } as const;
  * Alto que necesita el resto del resultado para que TODO se vea sin desplazar, hasta los botones:
  * título, ELO, tarjeta de división, XP (compacta), marcador, botones y los espacios entre medio (medido).
  */
-const RESERVED_RATED = 490;
+const RESERVED_RATED = 452;
 /** Sin ELO no hay tarjetas de rango ni de XP: el zorro puede ser más grande. */
 const RESERVED_UNRATED = 330;
 /** «Analiza tus errores», dentro de la tarjeta del marcador: sólo si hubo errores. */
@@ -48,7 +48,7 @@ const ANALYSIS = 92;
 const SUBTITLE = 22;
 const FOX_MAX = 300;
 /** Más chico que esto no se luce: mejor no mostrarlo y dejar el rango a la vista. */
-const FOX_MIN = 110;
+const FOX_MIN = 100;
 
 /**
  * Tamaño del zorro según el alto disponible (pantalla menos zonas seguras): lo que sobra después de
@@ -85,7 +85,6 @@ export function ResultHero({
 }: Props) {
   const styles = useStyles();
   const t = useStrings(battleStrings);
-  const ranks = useRankLabels();
   const win = outcome === 'win';
   const rated = ratingBefore !== null && ratingAfter !== null;
   const delta = rated ? ratingAfter - ratingBefore : 0;
@@ -138,9 +137,8 @@ export function ResultHero({
       {rated && !placedBefore && !win ? (
         <Animated.View entering={calmEnter(250)}>
           <Card style={styles.division} accessibilityLabel={t.stillUnplaced}>
-            <RankEmblemForRating rating={ratingAfter} size={64} dimmed />
+            <RankEmblemForRating rating={ratingAfter} size={44} dimmed />
             <View style={styles.flex}>
-              <Text variant="caption">{ranks.unplaced}</Text>
               <Text variant="heading">{t.noRankYet}</Text>
               <Text variant="caption">{t.unplacedHint}</Text>
             </View>
@@ -212,51 +210,59 @@ function DivisionProgress({
   const eloColor = delta > 0 ? 'primarySoft' : delta < 0 ? 'danger' : 'textStrong';
 
   return (
-    <Card
-      style={[styles.division, promoted && styles.promoted, demoted && styles.demoted]}
+    // Card sólo lee su etiqueta si es un botón: la lleva la caja.
+    <View
+      accessible
       accessibilityLabel={`${heading} ${afterLabel}. ${placedBefore ? t.eloBeforeAfterA11y(before, after) + '. ' : ''}${next}`}
     >
-      <RankEmblemForRating rating={after} size={56} />
-      <View style={styles.flex}>
-        <Text variant="caption">{heading}</Text>
-        <View style={styles.rankRow}>
-          <Text
-            variant="title"
-            color={promoted || !placedBefore ? 'primarySoft' : demoted ? 'danger' : 'textStrong'}
-            style={styles.flexShrink}
-            numberOfLines={1}
-          >
-            {afterLabel}
-          </Text>
-          {/* ELO de antes → ahora (al posicionarte por primera vez no hay «antes»). */}
-          <View style={styles.eloChange}>
-            {placedBefore ? (
-              <>
-                <Text variant="bodyStrong" color="textMuted" style={styles.tabular}>
-                  {before}
-                </Text>
-                <ArrowRight color={colors.textMuted} size={16} />
-              </>
+      <Card style={[styles.division, promoted && styles.promoted, demoted && styles.demoted]}>
+        <RankEmblemForRating rating={after} size={44} />
+        <View style={styles.flex}>
+          <View style={styles.rankRow}>
+            {/* Cambió de división: la flecha lo dice (el texto entero, para el lector de pantalla). */}
+            {promoted || !placedBefore ? (
+              <ArrowUp color={colors.primarySoft} size={18} strokeWidth={3} />
+            ) : demoted ? (
+              <ArrowDown color={colors.danger} size={18} strokeWidth={3} />
             ) : null}
-            <Text variant="heading" color={eloColor} style={styles.tabular}>
-              {after}
+            <Text
+              variant="heading"
+              color={promoted || !placedBefore ? 'primarySoft' : demoted ? 'danger' : 'textStrong'}
+              style={styles.flexShrink}
+              numberOfLines={1}
+            >
+              {afterLabel}
             </Text>
-            <Text variant="caption">ELO</Text>
+            {/* ELO de antes → ahora (al posicionarte por primera vez no hay «antes»). */}
+            <View style={styles.eloChange}>
+              {placedBefore ? (
+                <>
+                  <Text variant="bodyStrong" color="textMuted" style={styles.tabular}>
+                    {before}
+                  </Text>
+                  <ArrowRight color={colors.textMuted} size={16} />
+                </>
+              ) : null}
+              <Text variant="heading" color={eloColor} style={styles.tabular}>
+                {after}
+              </Text>
+              <Text variant="caption">ELO</Text>
+            </View>
           </View>
+          <View style={styles.track}>
+            <Animated.View style={[styles.fill, barStyle]}>
+              <LinearGradient
+                colors={gradients.primary}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={StyleSheet.absoluteFill}
+              />
+            </Animated.View>
+          </View>
+          <Text variant="caption">{next}</Text>
         </View>
-        <View style={styles.track}>
-          <Animated.View style={[styles.fill, barStyle]}>
-            <LinearGradient
-              colors={gradients.primary}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={StyleSheet.absoluteFill}
-            />
-          </Animated.View>
-        </View>
-        <Text variant="caption">{next}</Text>
-      </View>
-    </Card>
+      </Card>
+    </View>
   );
 }
 
@@ -272,7 +278,7 @@ function nextLabel(
   return t.eloToNext(Math.max(1, rank.nextStepMin - Math.floor(rating)), next);
 }
 
-const BAR = 10;
+const BAR = 8;
 
 const useStyles = themedStyles(() =>
   StyleSheet.create({
@@ -285,11 +291,17 @@ const useStyles = themedStyles(() =>
       marginVertical: -spacing.md,
     },
     fox: { width: '100%', height: '100%' },
-    rankRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    rankRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
     flexShrink: { flexShrink: 1 },
     eloChange: { marginLeft: 'auto', flexDirection: 'row', alignItems: 'center', gap: spacing.xxs },
     tabular: { fontVariant: ['tabular-nums'] },
-    division: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    // Baja, como la de XP: así el zorro tiene más lugar.
+    division: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      paddingVertical: spacing.sm,
+    },
     promoted: { borderColor: colors.primaryBright },
     demoted: { borderColor: colors.dangerStrong },
     flex: { flex: 1, gap: spacing.xxs },
