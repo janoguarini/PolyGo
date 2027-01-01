@@ -1,6 +1,13 @@
 import { Timer, UserRound } from 'lucide-react-native';
 import { useEffect, type ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import Animated, {
   FadeIn,
   ZoomIn,
@@ -17,7 +24,7 @@ import { botLevelFor } from '@shared/botLevel';
 import { COUNTRIES, flagEmoji } from '@shared/profile';
 import { getRank } from '@shared/ranking';
 
-import { TIER_COLORS } from '@/design-system';
+import { Text as FitText, TIER_COLORS } from '@/design-system';
 import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 import { ProfileBackdrop } from '@/features/cosmetics/ProfileBackdrop';
 import { LevelBadge } from '@/features/xp/LevelBadge';
@@ -62,86 +69,120 @@ export function ArcadeLobby({
   const seconds = Math.round((state.arcade?.durationMs ?? 60_000) / 1000);
   const note = ratingNote(state, t);
 
-  if (state.phase === 'countdown') {
-    const left = remainingMs(state.startsAt, state.clockOffset, now);
-    const shown = left === null ? null : left > 0 ? Math.ceil(left / 1000) : null;
-    // Igual que «¡Rival encontrado!»: tú arriba, el rival abajo, a todo el ancho; la cuenta regresiva
-    // ocupa el lugar del VS, entre los dos.
-    const counter = (
-      <View style={styles.countWrap}>
-        {shown === null ? (
-          <Text style={styles.go}>{left === null ? '…' : t.go}</Text>
-        ) : (
-          <Animated.Text
-            key={shown}
-            entering={reduceMotion ? undefined : ZoomIn.duration(220)}
-            style={styles.count}
-            accessibilityLabel={a.countdownA11y(shown)}
-            accessibilityLiveRegion="polite"
-          >
-            {shown}
-          </Animated.Text>
-        )}
-      </View>
-    );
-    return (
-      <View style={styles.center}>
-        <View style={styles.countHead}>
-          <Text style={arcadeText.label}>{a.getReady}</Text>
-          <Text style={styles.mode}>{a.modeName}</Text>
-        </View>
-        {opponent ? (
-          <View style={styles.versusStack}>
-            <PlayerBanner player={me} name={t.you} override={myLook} />
-            {counter}
-            <PlayerBanner
-              player={opponent}
-              name={opponent.username ?? '…'}
-              override={rivalLook}
-              seed={state.battleId}
-            />
-          </View>
-        ) : (
-          counter
-        )}
-      </View>
-    );
-  }
+  const { height } = useWindowDimensions();
+  const size = lobbySize(height);
 
-  // Rival encontrado: confirmar antes de que venza el plazo.
-  const left = remainingMs(state.readyDeadline, state.clockOffset, now);
+  // Un solo armado para «¡Rival encontrado!» y la cuenta regresiva: el encabezado, las tarjetas, lo del
+  // medio (VS o número) y lo de abajo ocupan siempre lo mismo, así al empezar nada se mueve de lugar.
+  const counting = state.phase === 'countdown';
+  const startsIn = counting ? remainingMs(state.startsAt, state.clockOffset, now) : null;
+  const shown = startsIn !== null && startsIn > 0 ? Math.ceil(startsIn / 1000) : null;
+  const left = counting ? null : remainingMs(state.readyDeadline, state.clockOffset, now);
+  const middle = !counting ? (
+    <VersusDivider />
+  ) : shown === null ? (
+    <Text style={styles.go} maxFontSizeMultiplier={1}>
+      {startsIn === null ? '…' : t.go}
+    </Text>
+  ) : (
+    <Animated.Text
+      key={shown}
+      entering={reduceMotion ? undefined : ZoomIn.duration(220)}
+      style={[styles.count, { fontSize: size.middle * 0.9, lineHeight: size.middle }]}
+      maxFontSizeMultiplier={1}
+      accessibilityLabel={a.countdownA11y(shown)}
+      accessibilityLiveRegion="polite"
+    >
+      {shown}
+    </Animated.Text>
+  );
+
   return (
-    <Animated.View entering={reduceMotion ? undefined : FadeIn.duration(200)} style={styles.center}>
-      <Text style={arcadeText.label}>{t.opponentFound}</Text>
-      <Versus me={me} opponent={opponent} youLabel={t.you} myLook={myLook} seed={state.battleId} />
-      <View style={styles.modeRow}>
-        <Text style={styles.mode}>{a.modeName}</Text>
-        <View style={styles.duration}>
-          <Timer color={arcade.gold} size={14} />
-          <Text style={styles.durationText}>{a.durationChip(seconds)}</Text>
+    <Animated.View
+      entering={reduceMotion ? undefined : FadeIn.duration(200)}
+      style={[styles.center, { gap: size.gap }]}
+    >
+      <View style={styles.head}>
+        <Text style={arcadeText.label} maxFontSizeMultiplier={1.2}>
+          {counting ? a.getReady : t.opponentFound}
+        </Text>
+        <View style={styles.modeRow}>
+          <Text style={styles.mode} maxFontSizeMultiplier={1.1}>
+            {a.modeName}
+          </Text>
+          <View style={styles.duration}>
+            <Timer color={arcade.gold} size={14} />
+            <Text style={styles.durationText} maxFontSizeMultiplier={1.2}>
+              {a.durationChip(seconds)}
+            </Text>
+          </View>
         </View>
       </View>
-      {note ? <Text style={styles.note}>{note}</Text> : null}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ disabled: state.iAmReady }}
-        disabled={state.iAmReady}
-        onPress={onReady}
-        style={({ pressed }) => [
-          styles.ready,
-          state.iAmReady && styles.readyDone,
-          pressed && styles.pressed,
-        ]}
+      {opponent ? (
+        <View style={styles.versusStack}>
+          <PlayerBanner
+            player={me}
+            name={t.you}
+            override={myLook}
+            compact={size.compact}
+            height={size.banner}
+          />
+          <View style={[styles.middle, { height: size.middle }]}>{middle}</View>
+          <PlayerBanner
+            player={opponent}
+            name={opponent.username ?? '…'}
+            override={rivalLook}
+            seed={state.battleId}
+            compact={size.compact}
+            height={size.banner}
+          />
+        </View>
+      ) : (
+        <View style={[styles.middle, { height: size.middle }]}>{middle}</View>
+      )}
+      {/* En la cuenta regresiva ya no hay nada que confirmar: se oculta, pero conserva su lugar. */}
+      <View
+        style={[styles.foot, counting && styles.hidden]}
+        pointerEvents={counting ? 'none' : 'auto'}
+        accessibilityElementsHidden={counting}
+        importantForAccessibility={counting ? 'no-hide-descendants' : 'auto'}
       >
-        <Text style={[styles.readyText, state.iAmReady && styles.readyTextDone]}>
-          {state.iAmReady ? t.waitingOpponent : t.ready}
+        {note ? (
+          <Text style={styles.note} maxFontSizeMultiplier={1.2}>
+            {note}
+          </Text>
+        ) : null}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ disabled: counting || state.iAmReady }}
+          disabled={counting || state.iAmReady}
+          onPress={onReady}
+          style={({ pressed }) => [
+            styles.ready,
+            state.iAmReady && styles.readyDone,
+            pressed && styles.pressed,
+          ]}
+        >
+          <Text
+            style={[styles.readyText, state.iAmReady && styles.readyTextDone]}
+            maxFontSizeMultiplier={1.2}
+          >
+            {state.iAmReady ? t.waitingOpponent : t.ready}
+          </Text>
+        </Pressable>
+        <Text style={styles.caption} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+          {left === null ? ' ' : t.confirmIn(Math.ceil(left / 1000))}
         </Text>
-      </Pressable>
-      {left !== null ? (
-        <Text style={styles.caption}>{t.confirmIn(Math.ceil(left / 1000))}</Text>
-      ) : null}
+      </View>
     </Animated.View>
   );
+}
+
+/** Medidas según el alto del teléfono, para que todo entre también en los chicos. */
+function lobbySize(height: number) {
+  const tight = height < 700;
+  const banner = Math.round(Math.min(168, Math.max(112, (height - 510) / 2)));
+  return { banner, compact: banner < 140, middle: tight ? 80 : 104, gap: tight ? 12 : 18 };
 }
 
 /** El «VS» entre las dos tarjetas. */
@@ -236,29 +277,6 @@ export function WaitingBanner({
   );
 }
 
-function Versus({
-  me,
-  opponent,
-  youLabel,
-  myLook,
-  seed,
-}: {
-  me: PublicPlayer | undefined;
-  opponent: PublicPlayer | undefined;
-  youLabel: string;
-  myLook?: MyLook;
-  seed: string | null;
-}) {
-  // Rival encontrado: uno arriba del otro, cada uno a todo el ancho para que se vea su fondo entero.
-  return (
-    <View style={styles.versusStack}>
-      <PlayerBanner player={me} name={youLabel} override={myLook} />
-      <VersusDivider />
-      <PlayerBanner player={opponent} name={opponent?.username ?? '…'} seed={seed} />
-    </View>
-  );
-}
-
 /**
  * Tarjeta de jugador a todo el ancho: su fondo de perfil completo, avatar con marco, nombre, ELO y
  * rango con su color. Mismo formato para vos y para el rival. `compact`: más baja (espera con código).
@@ -330,26 +348,27 @@ export function PlayerBanner({
           ) : null}
         </View>
         <View style={styles.bannerText}>
-          <Text style={styles.bannerName} numberOfLines={1}>
+          {/* Nombre, país y rango siempre enteros: si son largos, se achica la letra. */}
+          <FitText style={styles.bannerName} {...FIT}>
             {name}
-          </Text>
+          </FitText>
           {flag && countryLabel ? (
             <View style={styles.country}>
               <Text style={styles.countryFlag}>{flag}</Text>
-              <Text style={styles.countryName} numberOfLines={1}>
+              <FitText style={styles.countryName} {...FIT}>
                 {countryLabel}
-              </Text>
+              </FitText>
             </View>
           ) : null}
           {rating !== undefined ? (
-            <Text style={styles.bannerRating} numberOfLines={1}>
+            <FitText style={styles.bannerRating} {...FIT}>
               {placed ? `${rating} ELO` : ranks.unplaced}
               {placed && rank ? (
                 <Text style={{ color: TIER_COLORS[rank.tier.id].light }}>
                   {`  ·  ${ranks.label(rank)}`}
                 </Text>
               ) : null}
-            </Text>
+            </FitText>
           ) : null}
           {pending ? (
             <View style={styles.pending} accessibilityLiveRegion="polite">
@@ -396,9 +415,20 @@ export interface MyLook {
   level?: number | null;
 }
 
+/** Una línea que nunca se corta con «…». */
+const FIT = {
+  numberOfLines: 1,
+  adjustsFontSizeToFit: true,
+  minimumFontScale: 0.5,
+  maxFontSizeMultiplier: 1.2,
+} as const;
+
 const styles = StyleSheet.create({
-  center: { flex: 1, justifyContent: 'center', alignItems: 'stretch', gap: 18 },
-  countHead: { alignItems: 'center', gap: 2 },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'stretch' },
+  head: { alignItems: 'center', gap: 2 },
+  middle: { justifyContent: 'center' },
+  foot: { gap: 12 },
+  hidden: { opacity: 0 },
   // Rival encontrado: tarjetas a todo el ancho, una arriba de la otra, con un VS en el medio.
   versusStack: { alignSelf: 'stretch', gap: 10 },
   // Tarjetas altas: el fondo de perfil se ve más y la pantalla no queda vacía.
@@ -448,12 +478,13 @@ const styles = StyleSheet.create({
   level: { position: 'absolute', bottom: -12, left: 0, right: 0, alignItems: 'center' },
   bannerText: { flex: 1, gap: 4 },
   bannerContent: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 4 },
-  bannerName: { color: arcade.text, fontSize: 26, fontWeight: '900' },
-  bannerRating: { color: arcade.muted, fontSize: 16, fontWeight: '800' },
+  bannerName: { color: arcade.text, fontSize: 26, lineHeight: 32, fontWeight: '900' },
+  bannerRating: { color: arcade.muted, fontSize: 16, lineHeight: 21, fontWeight: '800' },
   country: {
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-start',
+    maxWidth: '100%',
     gap: 6,
     paddingHorizontal: 8,
     paddingVertical: 2,
@@ -461,7 +492,13 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.35)',
   },
   countryFlag: { fontSize: 16 },
-  countryName: { color: arcade.text, fontSize: 13, fontWeight: '800' },
+  countryName: {
+    flexShrink: 1,
+    color: arcade.text,
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '800',
+  },
   vsRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   vsLine: { flex: 1, height: 1, backgroundColor: arcade.border },
   vsLineBig: { height: 2, backgroundColor: arcade.violetGlow, opacity: 0.6 },
@@ -521,8 +558,21 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.85 },
   readyText: { color: arcade.bgDeep, fontSize: 18, fontWeight: '900' },
   readyTextDone: { color: arcade.muted },
-  caption: { color: arcade.muted, fontSize: 13, fontWeight: '600', textAlign: 'center' },
-  countWrap: { alignItems: 'center', justifyContent: 'center', minHeight: 120 },
-  count: { color: arcade.gold, fontSize: 120, lineHeight: 140, fontWeight: '900' },
-  go: { color: arcade.success, fontSize: 64, fontWeight: '900' },
+  // Alto fijo: vacía (sin plazo) ocupa lo mismo que con texto.
+  caption: {
+    minHeight: 22,
+    color: arcade.muted,
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  count: { color: arcade.gold, fontWeight: '900', textAlign: 'center' },
+  go: {
+    color: arcade.success,
+    fontSize: 64,
+    lineHeight: 76,
+    fontWeight: '900',
+    textAlign: 'center',
+  },
 });

@@ -170,6 +170,34 @@ describe('Word Rush antes de jugar (identidad oscura, un solo modo)', () => {
     expect(screen.getByRole('button', { name: 'Esperando a tu rival…' })).toBeDisabled();
   });
 
+  it('al empezar la cuenta regresiva nada se mueve: lo de abajo se oculta pero guarda su lugar', async () => {
+    const rated = { rating: 'competitive', calibration: null } as const;
+    const note = 'Partida clasificatoria: mueve tu ELO.';
+    const view = await render(
+      <ArcadeLobby state={fromSnapshot(snapshot(rated))} now={100_000} onReady={jest.fn()} />,
+    );
+    expect(screen.getByText(note)).toBeTruthy();
+    await view.rerender(
+      <ArcadeLobby
+        state={fromSnapshot(
+          snapshot({
+            ...rated,
+            status: 'ready',
+            startsAt: 103_000,
+            endsAt: 163_000,
+            readyDeadline: null,
+          }),
+        )}
+        now={100_000}
+        onReady={jest.fn()}
+      />,
+    );
+    expect(screen.queryByText(note)).toBeNull();
+    expect(screen.queryByRole('button', { name: '¡Listo!' })).toBeNull();
+    expect(screen.getByText(note, { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByText('¡Listo!', { includeHiddenElements: true })).toBeTruthy();
+  });
+
   it('cuenta regresiva del servidor: 3, 2, 1 y «¡Ya!»', async () => {
     const state = fromSnapshot(
       snapshot({ status: 'ready', startsAt: 103_000, endsAt: 163_000, readyDeadline: null }),
