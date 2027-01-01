@@ -2,7 +2,7 @@
 
 Centro de control privado de PolyGo, **sólo para `janitogap`**. Dos caras sobre las mismas RPC:
 
-- **En la app** (principal): Perfil → «Panel de administración» → `/admin` (13 módulos + ficha de usuario). Ver §9.
+- **En la app** (principal): Perfil → «Panel de administración» → `/admin` (14 módulos + ficha de usuario). Ver §9.
 - **Web local** (`admin/`, opcional): `127.0.0.1:5174`, sin URL pública ni deploy.
 
 - Código: [`admin/`](../admin) (Vite + React + TypeScript, sin librerías de gráficos).
@@ -132,16 +132,16 @@ Las fórmulas de cada KPI están en [`admin/src/lib/metrics.ts`](../admin/src/li
    - `has_schema_privilege('authenticated', 'admin', 'USAGE')` → false.
    - `has_function_privilege('anon', 'public.admin_overview(date,date,jsonb)', 'EXECUTE')` → false.
    - Advisors de seguridad sin hallazgos nuevos.
-4. Probar desde el panel: entrar como janitogap, recorrer los 13 módulos, y entrar con `janotester` para confirmar «Acceso denegado».
+4. Probar desde el panel: entrar como janitogap, recorrer los 14 módulos, y entrar con `janotester` para confirmar «Acceso denegado».
 
 **Rollback:** el bloque `Rollback` al comienzo de la migración (`drop schema admin cascade`, borrar las funciones `public.admin_*` y los 6 índices). No toca datos de la app.
 
 ## 9. Panel dentro de la app
 
 - **Botón:** `src/features/admin/AdminEntryCard.tsx`, arriba del perfil. Se dibuja sólo si el UID de la sesión es `SUPERADMIN_UID` (`src/features/admin/api.ts`). Es una decisión **visual**: así ningún otro usuario consulta la base al abrir su perfil (y no se llenan los eventos de seguridad). Quien autoriza es la base; cambiar ese valor en un cliente no da acceso a nada.
-- **Rutas:** `src/app/admin/_layout.tsx` (gate), `index.tsx` (inicio con KPIs y módulos), `[section].tsx` (los 13 módulos), `user/[id].tsx` (ficha). Registradas en `src/app/_layout.tsx` dentro de la zona de usuarios con sesión.
+- **Rutas:** `src/app/admin/_layout.tsx` (gate), `index.tsx` (inicio con KPIs y módulos), `[section].tsx` (los 14 módulos), `user/[id].tsx` (ficha). Registradas en `src/app/_layout.tsx` dentro de la zona de usuarios con sesión.
 - **Gate:** `AdminGate` llama a `admin_session_check`; sin `allowed`, muestra «Acceso denegado». Si una RPC devuelve `admin_forbidden`, se vuelve a verificar.
-- **Datos:** `src/features/admin/modules.tsx`, con React Query (60 s de caché y «tirar para actualizar»). Período y Free/Plus compartidos por todo el panel. Sólo lectura.
+- **Datos:** `src/features/admin/modules.tsx`, con React Query (60 s de caché y «tirar para actualizar»). Período y Free/Plus compartidos por todo el panel. Sólo lectura, salvo marcar como vistos los mensajes de la gente (`Feedback.tsx`, 20270517120000_app_feedback).
 - **Idioma:** español fijo. Es una herramienta interna del dueño y es la única excepción a docs/I18N_GUIDE.md (no usa `defineStrings`).
 - **Requiere una build nueva** (no hay OTA). Sin build, el botón no aparece en el teléfono.
 - **Riesgo a tener en cuenta:** sin MFA, quien tenga la contraseña de la cuenta, o el teléfono desbloqueado con la app abierta, ve el panel.

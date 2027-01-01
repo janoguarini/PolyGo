@@ -38,6 +38,8 @@ export type AdminRpc =
   | 'admin_health'
   | 'admin_push_health'
   | 'admin_content'
+  | 'admin_feedback'
+  | 'admin_feedback_done'
   | 'admin_audit';
 
 export class AdminError extends Error {

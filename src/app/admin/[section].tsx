@@ -7,7 +7,7 @@ import { PeriodBar } from '@/features/admin/components';
 import { MODULES, ModuleView, type ModuleId } from '@/features/admin/modules';
 
 /** Sin período: estos módulos muestran el estado actual. */
-const NO_PERIOD: readonly ModuleId[] = ['users', 'health', 'content', 'admin'];
+const NO_PERIOD: readonly ModuleId[] = ['users', 'feedback', 'health', 'content', 'admin'];
 
 export default function AdminSection() {
   useTheme();

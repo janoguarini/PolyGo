@@ -198,6 +198,7 @@ function RootNavigator() {
           />
           <Stack.Screen name="edit-profile" options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="settings" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="feedback" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="courses" options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="course-start/[code]" options={{ animation: 'slide_from_right' }} />
           {/* Sin gesto de salida: abandonar el test se confirma con la X (no se guarda nada). */}

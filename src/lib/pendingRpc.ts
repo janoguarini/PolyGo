@@ -41,6 +41,8 @@ export type PendingRpc =
   | 'send_friend_cheer'
   | 'get_received_cheers'
   | 'thank_friend_cheers'
+  /** Avisar un error o sugerir una mejora (20270517120000_app_feedback). */
+  | 'send_app_feedback'
   // Colección 3 (20270121120000_catalog_rewards).
   | 'sync_cosmetic_rewards'
   | 'claim_event_item'

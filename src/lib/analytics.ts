@@ -93,6 +93,8 @@ export type AnalyticsEvent =
   | 'friend_cheer_sent'
   | 'friend_cheers_received'
   | 'friend_cheers_thanked'
+  // Ajustes → Ayuda: error o mejora, y si fue por la base o por correo. Nunca el texto.
+  | 'feedback_sent'
   | 'plus_viewed'
   // Qué mostró, qué plan tocó y si cerró sin comprar (nunca con la prueba simulada).
   | 'plus_ready'

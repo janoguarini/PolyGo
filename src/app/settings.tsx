@@ -27,6 +27,7 @@ import { BlockedUsersSection } from '@/features/blocks/BlockedUsersSection';
 import { useChangeInterfaceLanguage } from '@/features/courses/hooks';
 import { CoachDevPanel } from '@/features/coach/plan/CoachDevPanel';
 import { ExperimentsPanel } from '@/features/experiments/ExperimentsPanel';
+import { feedbackStrings } from '@/features/feedback/strings';
 import { ReleaseDevPanel } from '@/features/devPanel/ReleaseDevPanel';
 import { forceAllowed } from '@/features/experiments/force';
 import { useEnablePush, usePushPermission } from '@/features/friends/components/PushPromptCard';
@@ -60,6 +61,7 @@ export default function SettingsScreen() {
   useTheme();
   const t = useStrings(settingsStrings);
   const invite = useStrings(inviteFriendsStrings);
+  const feedback = useStrings(feedbackStrings);
   const { data, isPending, isError, refetch } = useMyProfile();
   const updateSettings = useUpdateSettings();
   const logout = useMutation({ mutationFn: signOut });
@@ -228,6 +230,16 @@ export default function SettingsScreen() {
 
       <Section title={t.blocked}>
         <BlockedUsersSection />
+      </Section>
+
+      <Section title={feedback.section}>
+        <Group>
+          <LinkRow
+            emoji="💬"
+            label={feedback.row}
+            onPress={() => router.push('/feedback' as Href)}
+          />
+        </Group>
       </Section>
 
       <Section title={t.account}>

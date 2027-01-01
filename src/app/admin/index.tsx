@@ -8,6 +8,7 @@ import {
   HeartHandshake,
   LayoutDashboard,
   Megaphone,
+  MessageSquare,
   Repeat,
   ShieldCheck,
   Swords,
@@ -39,6 +40,7 @@ import { MODULES, type ModuleId } from '@/features/admin/modules';
 const MODULE_LOOK: Record<ModuleId, { Icon: LucideIcon; color: string }> = {
   overview: { Icon: LayoutDashboard, color: SERIES.active },
   users: { Icon: Users, color: SERIES.active },
+  feedback: { Icon: MessageSquare, color: SERIES.lessons },
   growth: { Icon: TrendingUp, color: SERIES.signups },
   learning: { Icon: GraduationCap, color: SERIES.lessons },
   ranked: { Icon: Swords, color: SERIES.battles },
@@ -57,7 +59,7 @@ const open = (id: ModuleId) => router.push(`/admin/${id}` as Href);
 /**
  * Inicio del panel, pensado para leerse en un segundo: arriba el estado (verde / naranja / rojo),
  * después las 4 métricas clave con su tendencia y la variación contra el período anterior, la base de
- * usuarios con medidores y, al final, los 13 módulos.
+ * usuarios con medidores y, al final, los 14 módulos.
  */
 export default function AdminHome() {
   useTheme();

@@ -5,6 +5,7 @@ import { Text, TextField } from '@/design-system';
 
 import { AdsDiagnostics } from './AdsDiagnostics';
 import { useAdmin, usePeriodArgs, type Json } from './api';
+import { Feedback } from './Feedback';
 import { AlertList, SERIES } from './charts';
 import {
   AdminAsync,
@@ -34,11 +35,12 @@ import {
   tierName,
 } from './format';
 
-// Los 13 módulos del panel, sobre las mismas RPC que el panel web (docs/ADMIN_PANEL.md).
+// Los 14 módulos del panel, sobre las mismas RPC que el panel web (docs/ADMIN_PANEL.md).
 
 export const MODULES = [
   { id: 'overview', label: 'Overview', hint: 'Usuarios, actividad, negocio y alertas' },
   { id: 'users', label: 'Usuarios', hint: 'Buscar usuarios y ver su ficha' },
+  { id: 'feedback', label: 'Mensajes', hint: 'Errores y mejoras que manda la gente' },
   { id: 'growth', label: 'Crecimiento', hint: 'Registros, activación y distribución' },
   { id: 'learning', label: 'Aprendizaje', hint: 'Lecciones, precisión y puntos difíciles' },
   { id: 'ranked', label: 'Ranked', hint: 'Partidas, resultados, ELO y ranking' },
@@ -67,6 +69,8 @@ export function ModuleView({ id }: { id: ModuleId }) {
       return <Overview />;
     case 'users':
       return <Users />;
+    case 'feedback':
+      return <Feedback />;
     case 'growth':
       return <Growth />;
     case 'learning':
