@@ -46,7 +46,7 @@ No se agregó ninguna migración; el sistema existente ya cubre las reglas:
   verificó el email, terminó el registro y completó su primera lección. Cada hito se paga una vez
   (PK `referral_rewards`) y con un bloqueo por referente.
 - El primer amigo paga 100 Polys (hito 1) si `feature_switches.referral_first` alcanza a quien invitó
-  (`supabase/pending/20270515120000_referral_first.sql`, **sin aplicar**). `get_referral_status` lo
+  (`supabase/pending/20270515120000_referral_first.sql`, en producción desde 2027-01-01, interruptor en off). `get_referral_status` lo
   devuelve en `first`, nunca dentro de `milestones`: las apps 1.0.x leen la insignia de cada hito, y
   uno sin insignia las rompe.
 - Al canjear, quien invitó y quien llegó quedan amigos en la app, salvo bloqueo, rechazo previo o límite

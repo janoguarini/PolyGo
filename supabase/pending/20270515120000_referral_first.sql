@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Invitaciones: 100 Polys por el primer amigo que cuenta.
 --
--- ESTADO: PENDIENTE, sin aplicar. Va después de 20270429120000_ad_gift (feature_switches). Rollback:
+-- ESTADO: APLICADA en producción el 2027-01-01 (historial 359), interruptor en off. Va después de 20270429120000_ad_gift (feature_switches). Rollback:
 -- supabase/rollback/20270515120000_referral_first.down.sql.
 --
 --   * Sale apagado: feature_switches.referral_first = off. Se mira sobre quien invita. Apagado no paga.
