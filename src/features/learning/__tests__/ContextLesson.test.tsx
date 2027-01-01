@@ -198,7 +198,49 @@ describe('escucha en contexto', () => {
     expect(screen.getByText(/Reproduciendo… 2 de/)).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Detener el audio' }));
     expect(stop).toHaveBeenCalled();
-    expect(screen.getByText('Puedes volver a escucharlo las veces que quieras.')).toBeTruthy();
+    expect(
+      screen.getByText('Toca un mensaje para escuchar solo ese, o el altavoz para todo.'),
+    ).toBeTruthy();
+  });
+
+  it('tocar un mensaje: suena sólo ese y se lee mientras habla; después se tapa', async () => {
+    const p = payload(listening[0]!);
+    if (p.stimulus.kind !== 'listening') throw new Error('escucha');
+    const { lines, speakers } = p.stimulus;
+    await setup([listening[0]!]);
+    const bubble = (i: number) =>
+      screen.getByRole('button', { name: `Escuchar el mensaje ${i + 1}, de ${lines[i]!.speaker}` });
+    await fireEvent.press(bubble(1));
+    const [said, , handlers] = dialogue.mock.calls.at(-1)!;
+    expect(said).toEqual([
+      { text: lines[1]!.text, voice: speakers.find((s) => s.name === lines[1]!.speaker)!.voice },
+    ]);
+    expect(screen.getByText(lines[1]!.text)).toBeTruthy();
+    expect(screen.queryByText(lines[0]!.text)).toBeNull();
+    expect(screen.getByText(new RegExp(`Reproduciendo… 2 de ${lines.length}`))).toBeTruthy();
+    // Otro mensaje: cambia el que suena y el que se lee.
+    await fireEvent.press(bubble(0));
+    expect(screen.getByText(lines[0]!.text)).toBeTruthy();
+    expect(screen.queryByText(lines[1]!.text)).toBeNull();
+    await act(async () => dialogue.mock.calls.at(-1)![2].onDone());
+    expect(screen.queryByText(lines[0]!.text)).toBeNull();
+    expect(handlers.slow).toBe(false);
+  });
+
+  it('tocar de nuevo el mensaje que suena lo corta', async () => {
+    const stop = jest.fn();
+    dialogue.mockImplementation(() => stop);
+    const p = payload(listening[0]!);
+    if (p.stimulus.kind !== 'listening') throw new Error('escucha');
+    const [line] = p.stimulus.lines;
+    await setup([listening[0]!]);
+    await fireEvent.press(
+      screen.getByRole('button', { name: `Escuchar el mensaje 1, de ${line!.speaker}` }),
+    );
+    stop.mockClear();
+    await fireEvent.press(screen.getByText(line!.text));
+    expect(stop).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText(line!.text)).toBeNull();
   });
 
   it('si el audio falla, lo dice y se puede reintentar', async () => {

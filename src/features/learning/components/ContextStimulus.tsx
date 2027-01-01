@@ -105,7 +105,8 @@ function ReadingCard({ stimulus, answered }: { stimulus: ReadingStimulus; answer
 
 type AudioState =
   | { status: 'idle'; heard: boolean }
-  | { status: 'playing'; line: number; slow: boolean }
+  /** `single`: suena sólo ese mensaje (lo tocó) y mientras tanto se lee. */
+  | { status: 'playing'; line: number; slow: boolean; single?: boolean }
   | { status: 'error' };
 
 function ListeningCard({
@@ -149,6 +150,20 @@ function ListeningCard({
     begin(slow);
   };
 
+  /** Tocar un mensaje: suena sólo ese; tocarlo otra vez mientras suena lo corta. */
+  const playOne = (line: number) => {
+    if (audio.status === 'playing' && audio.single && audio.line === line) return stop();
+    const { text, speaker } = stimulus.lines[line]!;
+    setAudio({ status: 'playing', line, slow: false, single: true });
+    cancel.current?.();
+    cancel.current = speakDialogue([{ text, voice: voiceOf.get(speaker) ?? 'a' }], stimulus.rate, {
+      slow: false,
+      onDone: () => setAudio({ status: 'idle', heard: true }),
+      onError: () => setAudio({ status: 'error' }),
+      onVoices: ({ available }) => setVoices((v) => ({ distinct: v?.distinct ?? true, available })),
+    });
+  };
+
   const stop = () => {
     cancel.current?.();
     cancel.current = null;
@@ -178,6 +193,8 @@ function ListeningCard({
         stimulus={stimulus}
         revealed={answered || noAudio}
         playingLine={playing ? audio.line : null}
+        readingLine={playing && audio.single ? audio.line : null}
+        onPressLine={playOne}
       />
       <View style={styles.controls}>
         <Pressable
@@ -213,7 +230,9 @@ function ListeningCard({
               : playing
                 ? t.playing(audio.slow, audio.line + 1, stimulus.lines.length)
                 : audio.status === 'idle' && audio.heard
-                  ? t.listenAgain
+                  ? stimulus.lines.length > 1
+                    ? t.listenOne
+                    : t.listenAgain
                   : t.tapToListen}
           </Text>
         </View>
@@ -244,16 +263,22 @@ const SPEAKER_AVATARS = ['skin-classic', 'skin-academic'] as const;
 /**
  * El diálogo como un chat: cada personaje con su avatar, uno a la izquierda y otro a la derecha, y la
  * línea que suena resaltada. Antes de responder las burbujas van tapadas («• • •»): leer la
- * transcripción invalidaría la escucha. Después (o sin audio) muestran el texto.
+ * transcripción invalidaría la escucha. Después (o sin audio) muestran el texto. Cada burbuja se toca para
+ * escuchar sólo ese mensaje, y mientras suena se lee.
  */
 function ChatDialogue({
   stimulus,
   revealed,
   playingLine,
+  readingLine,
+  onPressLine,
 }: {
   stimulus: ListeningStimulus;
   revealed: boolean;
   playingLine: number | null;
+  /** La que se está escuchando sola: muestra su texto. */
+  readingLine: number | null;
+  onPressLine: (line: number) => void;
 }) {
   const styles = useStyles();
   const t = useStrings(stimulusStrings);
@@ -269,6 +294,7 @@ function ChatDialogue({
         const side = sideOf.get(line.speaker) ?? 0;
         const right = side === 1;
         const active = playingLine === i;
+        const readable = revealed || readingLine === i;
         // Primera línea de una tanda del mismo personaje: lleva avatar y nombre.
         const first = i === 0 || stimulus.lines[i - 1]!.speaker !== line.speaker;
         return (
@@ -282,15 +308,22 @@ function ChatDialogue({
                   {line.speaker}
                 </Text>
               ) : null}
-              <View
-                style={[
+              <Pressable
+                accessibilityRole="button"
+                // Con el texto a la vista se lee el texto; tapado, de quién es el mensaje.
+                accessibilityLabel={readable ? undefined : t.playLine(line.speaker, i + 1)}
+                accessibilityHint={readable ? t.playLineHint : undefined}
+                onPress={() => onPressLine(i)}
+                hitSlop={4}
+                style={({ pressed }) => [
                   styles.chatBubble,
                   right ? styles.chatBubbleRight : styles.chatBubbleLeft,
                   active && styles.chatBubbleActive,
                   inline && styles.chatBubbleInline,
+                  pressed && styles.pressed,
                 ]}
               >
-                {revealed ? (
+                {readable ? (
                   <TargetText variant="body" color="textStrong">
                     {line.text}
                   </TargetText>
@@ -305,7 +338,7 @@ function ChatDialogue({
                     {active ? '🔊  • • •' : '• • •'}
                   </Text>
                 )}
-              </View>
+              </Pressable>
             </View>
           </View>
         );

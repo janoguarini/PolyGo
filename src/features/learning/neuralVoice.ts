@@ -220,6 +220,34 @@ export function prefetchNeural(language: string, slot: TtsSlot, text: string): v
     .catch(() => undefined);
 }
 
+/** Con señal débil una descarga puede no terminar nunca: pasado este tiempo, sigue quien llama. */
+const DOWNLOAD_WAIT_MS = 5_000;
+/** Un audio que no avanza en este tiempo está trabado (una llamada, otra app, un archivo a medias). */
+const STALL_MS = 3_000;
+
+function inTime(clip: Promise<string>): Promise<string> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('neural_voice_slow')), DOWNLOAD_WAIT_MS);
+  });
+  return Promise.race([clip, late]).finally(() => clearTimeout(timer));
+}
+
+/** Borra un audio guardado que no se puede reproducir. */
+function discard(uri: string): void {
+  const at = preloaded.indexOf(uri);
+  if (at >= 0) preloaded.splice(at, 1);
+  try {
+    void audio()
+      .clearPreloadedSource?.({ uri })
+      .catch(() => undefined);
+    const file = new (fileSystem().File)(uri);
+    if (uri.startsWith('file:') && file.exists) file.delete();
+  } catch {
+    // No estaba guardado.
+  }
+}
+
 export interface NeuralPlayback {
   /** 1 = velocidad normal; «lento» la baja sin cambiar el tono. */
   rate?: number;
@@ -242,9 +270,10 @@ export function playNeural(
   const mine = ++token;
   const key = ttsKey(text);
   const voice = indexes.get(language)!.voices[slot];
+  const clip = localUri(language, voice, key);
   void (async () => {
     try {
-      const uri = await localUri(language, voice, key);
+      const uri = await inTime(clip);
       if (mine !== token) return;
       const p = player();
       p.pause();
@@ -252,20 +281,50 @@ export function playNeural(
       loadedUri = uri;
       p.setPlaybackRate(options.rate ?? 1, 'high');
       let started = false;
+      let position = -1;
+      let nudged = false;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const finish = (then?: () => void) => {
+        clearTimeout(timer);
+        sub.remove();
+        if (mine === token) then?.();
+      };
+      const fail = () => {
+        finish(() => {
+          p.pause();
+          options.onError?.();
+        });
+      };
+      /** Se rearma con cada avance: si el audio no avanza, se empuja una vez y después se da por fallado. */
+      const watch = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (mine !== token) return finish();
+          if (nudged) return fail();
+          nudged = true;
+          p.play();
+          watch();
+        }, STALL_MS);
+      };
       const sub = p.addListener('playbackStatusUpdate', (status) => {
-        if (mine !== token) {
-          sub.remove();
-          return;
+        if (mine !== token) return finish();
+        if (status.error) {
+          // Archivo dañado: la próxima vez se baja de nuevo.
+          discard(uri);
+          return fail();
+        }
+        if (status.playing && status.currentTime !== position) {
+          position = status.currentTime;
+          nudged = false;
+          watch();
         }
         if (!started && status.playing) {
           started = true;
           options.onStart?.();
         }
-        if (status.didJustFinish) {
-          sub.remove();
-          options.onDone?.();
-        }
+        if (status.didJustFinish) finish(options.onDone);
       });
+      watch();
       p.play();
     } catch {
       if (mine === token) options.onError?.();

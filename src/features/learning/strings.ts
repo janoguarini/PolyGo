@@ -418,6 +418,9 @@ export const stimulusStrings = defineStrings({
     playing: (slow: boolean, line: number, total: number) =>
       `Reproduciendo${slow ? ' despacio' : ''}… ${line} de ${total}`,
     listenAgain: 'Puedes volver a escucharlo las veces que quieras.',
+    listenOne: 'Toca un mensaje para escuchar solo ese, o el altavoz para todo.',
+    playLine: (name: string, line: number) => `Escuchar el mensaje ${line}, de ${name}`,
+    playLineHint: 'Toca para escuchar solo este mensaje',
     tapToListen: 'Toca el altavoz para escuchar.',
     speakers: (names: string[]) =>
       names.length > 1 ? `Hablan: ${names.join(' y ')}` : `Habla: ${names[0]}`,
@@ -463,6 +466,9 @@ export const stimulusStrings = defineStrings({
     playing: (slow: boolean, line: number, total: number) =>
       `Playing${slow ? ' slowly' : ''}… ${line} of ${total}`,
     listenAgain: 'You can listen again as many times as you like.',
+    listenOne: 'Tap a message to hear just that one, or the speaker for all.',
+    playLine: (name: string, line: number) => `Play message ${line}, from ${name}`,
+    playLineHint: 'Tap to hear just this message',
     tapToListen: 'Tap the speaker to listen.',
     speakers: (names: string[]) =>
       names.length > 1 ? `Speakers: ${names.join(' and ')}` : `Speaker: ${names[0]}`,
@@ -508,6 +514,9 @@ export const stimulusStrings = defineStrings({
     playing: (slow: boolean, line: number, total: number) =>
       `Reproduzindo${slow ? ' devagar' : ''}… ${line} de ${total}`,
     listenAgain: 'Você pode ouvir de novo quantas vezes quiser.',
+    listenOne: 'Toque em uma mensagem para ouvir só ela, ou no alto-falante para ouvir tudo.',
+    playLine: (name: string, line: number) => `Ouvir a mensagem ${line}, de ${name}`,
+    playLineHint: 'Toque para ouvir só esta mensagem',
     tapToListen: 'Toque no alto-falante para ouvir.',
     speakers: (names: string[]) =>
       names.length > 1 ? `Falam: ${names.join(' e ')}` : `Fala: ${names[0]}`,
@@ -553,6 +562,9 @@ export const stimulusStrings = defineStrings({
     playing: (slow: boolean, line: number, total: number) =>
       `Riproduzione${slow ? ' lenta' : ''}… ${line} di ${total}`,
     listenAgain: 'Puoi riascoltarlo tutte le volte che vuoi.',
+    listenOne: 'Tocca un messaggio per sentire solo quello, o l’altoparlante per tutto.',
+    playLine: (name: string, line: number) => `Ascolta il messaggio ${line}, di ${name}`,
+    playLineHint: 'Tocca per ascoltare solo questo messaggio',
     tapToListen: 'Tocca l’altoparlante per ascoltare.',
     speakers: (names: string[]) =>
       names.length > 1 ? `Parlano: ${names.join(' e ')}` : `Parla: ${names[0]}`,
@@ -598,6 +610,9 @@ export const stimulusStrings = defineStrings({
     playing: (slow: boolean, line: number, total: number) =>
       `Lecture${slow ? ' lente' : ''}… ${line} sur ${total}`,
     listenAgain: 'Tu peux le réécouter autant de fois que tu veux.',
+    listenOne: 'Touche un message pour l’écouter seul, ou le haut-parleur pour tout.',
+    playLine: (name: string, line: number) => `Écouter le message ${line}, de ${name}`,
+    playLineHint: 'Touche pour écouter seulement ce message',
     tapToListen: 'Touche le haut-parleur pour écouter.',
     speakers: (names: string[]) =>
       names.length > 1 ? `Interlocuteurs : ${names.join(' et ')}` : `Interlocuteur : ${names[0]}`,

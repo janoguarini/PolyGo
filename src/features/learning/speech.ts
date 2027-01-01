@@ -340,36 +340,13 @@ export function speakDialogue(
   const language = currentLanguage;
   const speed = handlers.slow ? Math.min(rate, SPEECH_RATES.slow) : rate;
   const alive = () => token === dialogueToken;
-  if (lines.length > 0 && lines.every((l) => hasNeuralClip(language, l.voice, l.text))) {
-    void configureAudio();
-    void Speech.stop();
-    handlers.onVoices?.({ available: true, distinct: true });
-    const playLine = (i: number) => {
-      if (!alive()) return;
-      if (i >= lines.length) {
-        handlers.onDone?.();
-        return;
-      }
-      const line = lines[i]!;
-      handlers.onLine?.(i);
-      playNeural(language, line.voice, line.text, {
-        rate: handlers.slow ? NEURAL_SLOW_RATE : 1,
-        onDone: () => playLine(i + 1),
-        onError: () => {
-          if (alive()) handlers.onError?.(new Error('neural_voice_failed'));
-        },
-      });
-    };
-    playLine(0);
-    return () => {
-      if (alive()) stopSpeaking();
-    };
-  }
-  void (async () => {
+  /** Con la voz del teléfono, desde esa línea. */
+  const withDevice = async (from: number) => {
     try {
       await configureAudio();
       const voices = await pickDialogueVoices(locale);
-      if (alive()) handlers.onVoices?.({ available: voices.available, distinct: voices.distinct });
+      if (!alive()) return;
+      handlers.onVoices?.({ available: voices.available, distinct: voices.distinct });
       if (await Speech.isSpeakingAsync()) await Speech.stop();
       const sayLine = (i: number) => {
         if (!alive()) return;
@@ -391,11 +368,38 @@ export function speakDialogue(
           },
         });
       };
-      sayLine(0);
+      sayLine(from);
     } catch (error) {
       if (alive()) handlers.onError?.(error);
     }
-  })();
+  };
+  if (lines.length > 0 && lines.every((l) => hasNeuralClip(language, l.voice, l.text))) {
+    void configureAudio();
+    void Speech.stop();
+    handlers.onVoices?.({ available: true, distinct: true });
+    // Todas a la vez: así no se espera una descarga entre un mensaje y el siguiente.
+    for (const l of lines) prefetchNeural(language, l.voice, l.text);
+    const playLine = (i: number) => {
+      if (!alive()) return;
+      if (i >= lines.length) {
+        handlers.onDone?.();
+        return;
+      }
+      const line = lines[i]!;
+      handlers.onLine?.(i);
+      playNeural(language, line.voice, line.text, {
+        rate: handlers.slow ? NEURAL_SLOW_RATE : 1,
+        onDone: () => playLine(i + 1),
+        // No se pudo bajar o se trabó: la conversación sigue desde ahí con la voz del teléfono.
+        onError: () => {
+          if (alive()) void withDevice(i);
+        },
+      });
+    };
+    playLine(0);
+  } else {
+    void withDevice(0);
+  }
   return () => {
     if (alive()) stopSpeaking();
   };

@@ -96,6 +96,73 @@ describe('voz neural', () => {
     expect(onVoices).toHaveBeenCalledWith({ available: true, distinct: true });
     expect(mockPlayer.play).toHaveBeenCalled();
   });
+
+  describe('un audio que no suena no deja la conversación trabada', () => {
+    type Status = {
+      playing?: boolean;
+      currentTime?: number;
+      didJustFinish?: boolean;
+      error?: string;
+    };
+    const status = (s: Status) =>
+      (mockPlayer.addListener.mock.calls as unknown as [string, (s: Status) => void][]).at(-1)![1](
+        s,
+      );
+    const LINES = [
+      { text: 'I want a coffee', voice: 'a' as const },
+      { text: 'Me too', voice: 'b' as const },
+    ];
+    const start = async () => {
+      const handlers = { onLine: jest.fn(), onDone: jest.fn(), onError: jest.fn() };
+      const cancel = speakDialogue(LINES, 0.9, handlers);
+      await jest.advanceTimersByTimeAsync(0);
+      return { ...handlers, cancel };
+    };
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
+
+    it('frenado: lo empuja una vez y, si no, sigue con la voz del teléfono desde ahí', async () => {
+      const h = await start();
+      status({ playing: true, currentTime: 0.1 });
+      status({ playing: false, currentTime: 1, didJustFinish: true });
+      await jest.advanceTimersByTimeAsync(0);
+      expect(h.onLine.mock.calls).toEqual([[0], [1]]);
+      const plays = mockPlayer.play.mock.calls.length;
+      await jest.advanceTimersByTimeAsync(3_000);
+      expect(mockPlayer.play.mock.calls.length).toBe(plays + 1);
+      expect(Speech.speak).not.toHaveBeenCalled();
+      await jest.advanceTimersByTimeAsync(3_000);
+      expect(Speech.speak).toHaveBeenCalledTimes(1);
+      expect(jest.mocked(Speech.speak).mock.calls[0]![0]).toBe('Me too.');
+      jest.mocked(Speech.speak).mock.calls[0]![1]!.onDone!();
+      expect(h.onDone).toHaveBeenCalledTimes(1);
+      expect(h.onError).not.toHaveBeenCalled();
+    });
+
+    it('mientras avanza no lo corta, por largo que sea', async () => {
+      await start();
+      for (let t = 1; t <= 10; t++) {
+        status({ playing: true, currentTime: t });
+        await jest.advanceTimersByTimeAsync(2_000);
+      }
+      expect(Speech.speak).not.toHaveBeenCalled();
+    });
+
+    it('archivo dañado: sigue enseguida', async () => {
+      await start();
+      status({ playing: false, currentTime: 0, error: 'Cannot Open' });
+      await jest.advanceTimersByTimeAsync(0);
+      expect(jest.mocked(Speech.speak).mock.calls[0]![0]).toBe('I want a coffee.');
+    });
+
+    it('detenido a mano: no vuelve a hablar', async () => {
+      const h = await start();
+      h.cancel();
+      await jest.advanceTimersByTimeAsync(20_000);
+      expect(Speech.speak).not.toHaveBeenCalled();
+      expect(h.onError).not.toHaveBeenCalled();
+    });
+  });
 });
 
 describe('idioma de la voz por pantalla', () => {
