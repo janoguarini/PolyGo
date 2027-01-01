@@ -663,7 +663,7 @@ if (config.appLinks && existsSync(join(src, 'enlace', 'index.html'))) {
   );
   if (!appStoreUrl) warnings.push('Sin URL de App Store: los enlaces en iPhone muestran «muy pronto»');
   const og = {
-    invite: ['🎉 ¡Te invitaron a PolyGo!', 'Aprende idiomas jugando con tus amigos.'],
+    invite: ['¡Te desafiaron en PolyGo!', 'Partidas de 60 segundos para aprender idiomas. ¿Crees que puedes ganar?', 'og-reto.jpg'],
     achievement: ['🏆 ¡Mira este logro en PolyGo!', 'Súmate y aprende idiomas jugando.'],
     victory: ['⚔️ ¡Te desafiaron en PolyGo!', '¿Crees que puedes ganar?'],
     challenge: ['🎉 ¡Te invitaron a jugar en PolyGo!', 'Toca para entrar a la partida.'],
@@ -681,6 +681,8 @@ if (config.appLinks && existsSync(join(src, 'enlace', 'index.html'))) {
       path,
       ogTitle: og[kind][0],
       ogDescription: og[kind][1],
+      // La invitación trae su propia imagen; las demás rutas, la del sitio.
+      ogImage: og[kind][2] ?? 'og-es.jpg',
     };
     const page = template.replace(/\{\{(\w+)\}\}/g, (m, key) => {
       if (!(key in vars)) throw new Error(`enlace/index.html: variable desconocida ${m}`);
