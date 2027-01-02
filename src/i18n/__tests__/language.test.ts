@@ -51,11 +51,15 @@ describe('detección del idioma del sistema', () => {
     expect(interfaceLanguageForLocale(tag)).toBe(lang);
   });
 
-  it('idiomas no soportados no dan idioma; la sugerencia final es español', () => {
+  it('idiomas no soportados no dan idioma; la sugerencia final es inglés', () => {
     expect(interfaceLanguageForLocale('de-DE')).toBeNull();
     expect(interfaceLanguageForLocale('')).toBeNull();
-    expect(deviceInterfaceLanguage(['de-DE', 'ja-JP'])).toBe('es');
-    expect(deviceInterfaceLanguage([])).toBe('es');
+    expect(deviceInterfaceLanguage(['de-DE', 'ja-JP'])).toBe('en');
+    expect(deviceInterfaceLanguage([])).toBe('en');
+    // Quien tiene el teléfono en catalán, gallego o euskera, en español.
+    expect(deviceInterfaceLanguage(['ca-ES'])).toBe('es');
+    expect(deviceInterfaceLanguage(['gl-ES'])).toBe('es');
+    expect(deviceInterfaceLanguage(['eu-ES'])).toBe('es');
   });
 
   it('toma el primer idioma preferido que se soporta', () => {
@@ -73,11 +77,11 @@ describe('hidratación y persistencia', () => {
     expect(i18n.getInterfaceLanguage()).toBe('it');
   });
 
-  it('un teléfono en portugués abre en pt-BR; uno en alemán, en español', async () => {
+  it('un teléfono en portugués abre en pt-BR; uno en alemán, en inglés', async () => {
     mockLocales = locales('pt-BR');
     expect(await load().hydrateInterfaceLanguage()).toBe('pt-BR');
     mockLocales = locales('de-DE');
-    expect(await load().hydrateInterfaceLanguage()).toBe('es');
+    expect(await load().hydrateInterfaceLanguage()).toBe('en');
   });
 
   it('la elección manual guardada gana sobre el teléfono y persiste entre aperturas', async () => {

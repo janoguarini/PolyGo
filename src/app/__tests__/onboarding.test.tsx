@@ -5,9 +5,12 @@ import { courseByCode } from '@shared/courses';
 import { currentItem, replayPlacement } from '@shared/placement';
 
 import { placementBankFor } from '@/features/placement/session';
-import { __setInterfaceLanguageForTests } from '@/i18n';
+import { __setInterfaceLanguageForTests, getInterfaceLanguage } from '@/i18n';
 
 import OnboardingScreen, { onboardingCourses } from '../onboarding';
+
+let mockPhone = 'es';
+jest.mock('expo-localization', () => ({ getLocales: () => [{ languageTag: mockPhone }] }));
 
 const mockMutate = jest.fn();
 const mockAvailable = jest.fn();
@@ -87,8 +90,14 @@ beforeEach(() => {
   mockMutate.mockReset();
   mockAvailable.mockReset().mockResolvedValue(true);
   mockSaveUi.mockReset().mockResolvedValue('saved');
-  __setInterfaceLanguageForTests('es');
+  phoneIn('es', 'es');
 });
+
+/** Teléfono en `tag`, con la app abierta en `ui`. */
+function phoneIn(tag: string, ui: Parameters<typeof __setInterfaceLanguageForTests>[0]) {
+  mockPhone = tag;
+  __setInterfaceLanguageForTests(ui);
+}
 
 const press = (label: string | RegExp) => fireEvent.press(screen.getByText(label));
 
@@ -312,12 +321,15 @@ describe('registro en otros idiomas de interfaz', () => {
     expect(screen.getByText('¿Qué idioma quieres aprender?')).toBeTruthy();
   });
 
-  it('cambiar el idioma de la app en la bienvenida traduce el registro al instante', async () => {
+  it('la bienvenida no pregunta el idioma de la app: usa el del teléfono', async () => {
+    // Quedó guardado el español de otra cuenta; el teléfono está en italiano.
+    phoneIn('it-IT', 'es');
     await render(<OnboardingScreen />);
-    await fireEvent.press(screen.getByLabelText('Idioma de la app: Italiano'));
     expect(screen.getByText('Ciao! 👋')).toBeTruthy();
     expect(screen.getByText('Impara le lingue giocando con PolyGo')).toBeTruthy();
-    expect(screen.queryByText('¡Hola! 👋')).toBeNull();
+    expect(getInterfaceLanguage()).toBe('it');
+    expect(screen.queryByText('Français')).toBeNull();
+    expect(screen.queryByText('English')).toBeNull();
   });
 
   it.each([
@@ -350,7 +362,7 @@ describe('registro en otros idiomas de interfaz', () => {
       'Pour les francophones',
     ],
   ] as const)('%s: todo el recorrido sale en ese idioma', async (ui, start, ask, tile, first) => {
-    __setInterfaceLanguageForTests(ui);
+    phoneIn(ui, ui);
     await render(<OnboardingScreen />);
     await press(start);
     expect(screen.getByText(ask)).toBeTruthy();
@@ -363,7 +375,7 @@ describe('registro en otros idiomas de interfaz', () => {
   });
 
   it('pt-BR: completa el registro y guarda el idioma de la app en el perfil', async () => {
-    __setInterfaceLanguageForTests('pt-BR');
+    phoneIn('pt-BR', 'pt-BR');
     mockMutate.mockImplementation((_input, opts: { onSuccess: () => void }) => opts.onSuccess());
     await render(<OnboardingScreen />);
     await press('Vamos lá! 🚀');
@@ -389,7 +401,7 @@ describe('registro en otros idiomas de interfaz', () => {
   });
 
   it('en inglés: los cursos para angloparlantes arriba y abiertos; los de español, cerrados y a un toque', async () => {
-    __setInterfaceLanguageForTests('en');
+    phoneIn('en', 'en');
     await render(<OnboardingScreen />);
     await press('Let’s go! 🚀');
     const sections = screen.getAllByRole('button', { name: /^For .* speakers, / });
@@ -512,8 +524,24 @@ describe('registro en otros idiomas de interfaz', () => {
               'de-from-fr',
             ]
           : source === 'pt'
-            ? ['en-from-pt', 'es-from-pt', 'fr-from-pt', 'it-from-pt', 'zh-from-pt', 'de-from-pt', 'ja-from-pt']
-            : ['en-from-it', 'es-from-it', 'fr-from-it', 'pt-from-it', 'zh-from-it', 'de-from-it', 'ja-from-it'],
+            ? [
+                'en-from-pt',
+                'es-from-pt',
+                'fr-from-pt',
+                'it-from-pt',
+                'zh-from-pt',
+                'de-from-pt',
+                'ja-from-pt',
+              ]
+            : [
+                'en-from-it',
+                'es-from-it',
+                'fr-from-it',
+                'pt-from-it',
+                'zh-from-it',
+                'de-from-it',
+                'ja-from-it',
+              ],
       ]);
       expect(sections.slice(1).map(([s, e]) => [s, e])).toEqual(
         (['es', 'en', 'pt', 'it', 'fr'] as const)
@@ -524,7 +552,7 @@ describe('registro en otros idiomas de interfaz', () => {
   });
 
   it('pt-BR: el inglés para hablantes de portugués se registra con su curso', async () => {
-    __setInterfaceLanguageForTests('pt-BR');
+    phoneIn('pt-BR', 'pt-BR');
     mockMutate.mockImplementation((_input, opts: { onSuccess: () => void }) => opts.onSuccess());
     await render(<OnboardingScreen />);
     await press('Vamos lá! 🚀');
@@ -541,7 +569,7 @@ describe('registro en otros idiomas de interfaz', () => {
   });
 
   it('pt-BR: el curso llega a B2, así que se puede empezar en B1 (y en B2)', async () => {
-    __setInterfaceLanguageForTests('pt-BR');
+    phoneIn('pt-BR', 'pt-BR');
     mockMutate.mockImplementation((_input, opts: { onSuccess: () => void }) => opts.onSuccess());
     await render(<OnboardingScreen />);
     await press('Vamos lá! 🚀');
@@ -565,7 +593,7 @@ describe('registro en otros idiomas de interfaz', () => {
   });
 
   it('español: el inglés para hispanohablantes publica A1–B2, así que abre B1 y B2', async () => {
-    __setInterfaceLanguageForTests('es');
+    phoneIn('es', 'es');
     mockMutate.mockImplementation((_input, opts: { onSuccess: () => void }) => opts.onSuccess());
     await render(<OnboardingScreen />);
     await press('¡Empecemos! 🚀');
@@ -592,7 +620,7 @@ describe('registro en otros idiomas de interfaz', () => {
   });
 
   it('español: un curso que publica hasta B1 (francés) abre B1 y mantiene B2 cerrado', async () => {
-    __setInterfaceLanguageForTests('es');
+    phoneIn('es', 'es');
     await render(<OnboardingScreen />);
     await press('¡Empecemos! 🚀');
     await fireEvent.press(screen.getByLabelText('Francés, A1–B1'));

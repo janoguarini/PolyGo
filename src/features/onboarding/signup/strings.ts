@@ -20,8 +20,6 @@ export const signupStrings = defineStrings({
     finish: '¡Empezar a jugar! 🎮',
     back: 'Paso anterior',
     progressA11y: 'Progreso del registro',
-    appLanguage: 'Idioma de la app',
-    appLanguageA11y: (name: string) => `Idioma de la app: ${name}`,
     taughtFrom: (language: string) => `Explicado en ${language}`,
     levelTitles: {
       A1: 'Desde cero',
@@ -71,8 +69,6 @@ export const signupStrings = defineStrings({
     finish: 'Start playing! 🎮',
     back: 'Previous step',
     progressA11y: 'Sign-up progress',
-    appLanguage: 'App language',
-    appLanguageA11y: (name: string) => `App language: ${name}`,
     taughtFrom: (language: string) => `Taught in ${language}`,
     levelTitles: {
       A1: 'From scratch',
@@ -119,8 +115,6 @@ export const signupStrings = defineStrings({
     finish: 'Começar a jogar! 🎮',
     back: 'Etapa anterior',
     progressA11y: 'Progresso do cadastro',
-    appLanguage: 'Idioma do app',
-    appLanguageA11y: (name: string) => `Idioma do app: ${name}`,
     taughtFrom: (language: string) => `Explicado em ${language}`,
     levelTitles: {
       A1: 'Do zero',
@@ -167,8 +161,6 @@ export const signupStrings = defineStrings({
     finish: 'Inizia a giocare! 🎮',
     back: 'Passaggio precedente',
     progressA11y: 'Avanzamento della registrazione',
-    appLanguage: 'Lingua dell’app',
-    appLanguageA11y: (name: string) => `Lingua dell’app: ${name}`,
     taughtFrom: (language: string) => `Spiegato in ${language}`,
     levelTitles: {
       A1: 'Da zero',
@@ -215,8 +207,6 @@ export const signupStrings = defineStrings({
     finish: 'Commencer à jouer ! 🎮',
     back: 'Étape précédente',
     progressA11y: 'Progression de l’inscription',
-    appLanguage: 'Langue de l’appli',
-    appLanguageA11y: (name: string) => `Langue de l’appli : ${name}`,
     taughtFrom: (language: string) => `Expliqué en ${language}`,
     levelTitles: {
       A1: 'Débutant complet',

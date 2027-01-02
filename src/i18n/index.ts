@@ -51,7 +51,8 @@ export const LOCALES: Record<InterfaceLanguage, string> = {
 
 /**
  * Idioma de interfaz para una etiqueta BCP 47 del sistema («pt-PT», «it_IT», «en-GB»…). Todo el
- * portugués va a pt-BR (es la única variante que hay); lo que no se soporta, a español.
+ * portugués va a pt-BR (es la única variante que hay); lo que no se soporta, null. En
+ * catalán, gallego y euskera, español.
  */
 export function interfaceLanguageForLocale(
   tag: string | null | undefined,
@@ -59,6 +60,9 @@ export function interfaceLanguageForLocale(
   const lang = (tag ?? '').toLowerCase().replace('_', '-').split('-')[0];
   switch (lang) {
     case 'es':
+    case 'ca':
+    case 'gl':
+    case 'eu':
       return 'es';
     case 'en':
       return 'en';
@@ -94,14 +98,14 @@ function deviceLocaleTags(): string[] {
 
 /**
  * Sugerencia a partir del sistema: el primer idioma preferido que soportamos (un iPhone en «it, en»
- * queda en italiano; uno en «de, en», en inglés). Si ninguno se soporta, español.
+ * queda en italiano; uno en «de, en», en inglés). Si ninguno se soporta, inglés.
  */
 export function deviceInterfaceLanguage(tags: string[] = deviceLocaleTags()): InterfaceLanguage {
   for (const tag of tags) {
     const lang = interfaceLanguageForLocale(tag);
     if (lang) return lang;
   }
-  return 'es';
+  return 'en';
 }
 
 // --- Estado global (una sola fuente para React y para el código que no es React)

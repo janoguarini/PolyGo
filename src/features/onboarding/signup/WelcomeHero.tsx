@@ -25,7 +25,7 @@ function Flag({ flag, size }: { flag: string; size: number }) {
 
 /**
  * Primer paso del registro: el zorro saluda rodeado de banderas, «¡Hola!» y una línea. Nada más: se
- * entiende de un vistazo y entra en la pantalla sin scroll (el idioma de la app va debajo).
+ * entiende de un vistazo y entra en la pantalla sin scroll.
  */
 export function WelcomeHero() {
   const styles = useStyles();

@@ -52,9 +52,7 @@ import { useCompleteOnboarding } from '@/features/profile/hooks';
 import { useUsernameCheck } from '@/features/profile/useUsernameCheck';
 import { InviteCodeField, useInviteCode } from '@/features/referrals/InviteCodeField';
 import {
-  INTERFACE_LANGUAGES,
-  INTERFACE_LANGUAGE_FLAGS,
-  INTERFACE_LANGUAGE_LABELS,
+  deviceInterfaceLanguage,
   setInterfaceLanguage,
   useInterfaceLanguage,
   useStrings,
@@ -75,10 +73,10 @@ import { useKeyboardVisible } from '@/lib/useKeyboardVisible';
  * sólo se pregunta lo que cambia el curso. El objetivo diario y el look se sacaron el 2026-12-26: el
  * primero queda en DEFAULT_DAILY_GOAL y las skins se descubren en la Tienda.
  *
- * Todo el texto sale de signupStrings en el idioma de la interfaz, que se puede cambiar en la
- * bienvenida (arranca con el del teléfono). El curso a aprender no viene elegido de antemano: se elige
- * en el selector agrupado por idioma de origen (CoursePicker), con abierta la sección del idioma de la
- * interfaz.
+ * Todo el texto sale de signupStrings en el idioma del teléfono. No se pregunta acá (se confundía con
+ * el idioma a estudiar): después se cambia en Ajustes. El curso a aprender no viene elegido de
+ * antemano: se elige en el selector agrupado por idioma de origen (CoursePicker), con abierta la
+ * sección del idioma de la interfaz.
  *
  * En el paso del nivel se elige a mano o se hace el test de nivel del curso elegido (el mismo de los
  * cursos nuevos, docs/PLACEMENT_TEST.md), que ocupa la pantalla y deja puesto el nivel estimado.
@@ -122,6 +120,8 @@ export default function OnboardingScreen() {
   const ui = useInterfaceLanguage();
   const languageName = useLanguageName();
   const chooseLanguage = useChooseInterfaceLanguage();
+  // Cuenta nueva: el idioma del teléfono, aunque haya quedado guardado el de otra cuenta.
+  useEffect(() => void setInterfaceLanguage(deviceInterfaceLanguage()), []);
   const [stepIndex, setStepIndex] = useState(0);
   // Sin curso preelegido: nadie viene a aprender inglés por defecto.
   const [courseCode, setCourseCode] = useState<string | null>(null);
@@ -153,7 +153,6 @@ export default function OnboardingScreen() {
   const progress = stepIndex / (STEPS.length - 1);
   // En cada curso sólo se elige un nivel con contenido.
   const sections = useMemo(() => onboardingCourses(ui), [ui]);
-  // Si se cambia el idioma de la app y el elegido deja de ofrecerse, no queda elegido.
   const chosen =
     sections.flatMap((s) => s.courses).find((c) => c.course.code === courseCode)?.course ?? null;
   const lang = chosen ? courseLanguage(chosen) : DEFAULT_LANGUAGE;
@@ -366,41 +365,6 @@ export default function OnboardingScreen() {
       >
         {typingName ? null : bubble ? <MascotBubble {...bubble} /> : <WelcomeHero />}
 
-        {isWelcome && (
-          // Idioma de la app: arranca con el del teléfono y cambia todo el registro al instante.
-          <View style={styles.uiLanguages}>
-            <Text variant="overline" color="textMuted" align="center">
-              {t.appLanguage}
-            </Text>
-            <View style={styles.uiChips}>
-              {INTERFACE_LANGUAGES.map((id) => (
-                <Pressable
-                  key={id}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: ui === id }}
-                  accessibilityLabel={t.appLanguageA11y(INTERFACE_LANGUAGE_LABELS[id])}
-                  onPress={() => {
-                    void Haptics.selectionAsync();
-                    void setInterfaceLanguage(id);
-                  }}
-                  style={[styles.uiChip, ui === id && styles.uiChipSelected]}
-                >
-                  <RNText style={styles.uiFlag}>{INTERFACE_LANGUAGE_FLAGS[id]}</RNText>
-                  <Text
-                    variant="caption"
-                    color={ui === id ? 'textStrong' : 'textMuted'}
-                    numberOfLines={1}
-                    adjustsFontSizeToFit
-                    minimumFontScale={0.8}
-                  >
-                    {INTERFACE_LANGUAGE_LABELS[id]}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-          </View>
-        )}
-
         {step === 'language' && (
           // Agrupado por idioma de origen: arriba y abierta, la sección del idioma de la interfaz.
           <CoursePicker
@@ -588,24 +552,5 @@ const useStyles = themedStyles(() =>
     bars: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
     bar: { width: 10, borderRadius: 3 },
     barEmpty: { backgroundColor: colors.surfaceHighlight },
-    uiLanguages: { gap: spacing.sm },
-    // Los 5 idiomas en una sola fila: bandera grande y el nombre debajo.
-    uiChips: { flexDirection: 'row', justifyContent: 'center', gap: spacing.xs },
-    uiChip: {
-      flex: 1,
-      maxWidth: 76,
-      alignItems: 'center',
-      gap: 2,
-      minHeight: 60,
-      justifyContent: 'center',
-      paddingHorizontal: 2,
-      paddingVertical: spacing.xs,
-      borderRadius: radii.lg,
-      borderWidth: 1.5,
-      borderColor: colors.brandBorder,
-      backgroundColor: colors.surfaceRaised,
-    },
-    uiChipSelected: { borderColor: colors.primaryBright, backgroundColor: colors.surfaceHighlight },
-    uiFlag: { fontSize: 26, lineHeight: 32 },
   }),
 );
