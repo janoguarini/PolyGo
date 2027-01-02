@@ -11,7 +11,7 @@ const entry = (userId: string, rating: number, joinedAt = 0, languageCode = 'en'
   languageCode,
 });
 
-// Rangos (shared/ranking.ts): Bronce 0–399 · Plata 400–749 · Oro 750–1149 · Platino 1150–1599.
+// Rangos (shared/ranking.ts): Bronce 0–399 · Plata 400–699 · Oro 700–999 · Platino 1000–1599.
 const BRONZE = 200;
 const SILVER = 500;
 const GOLD = 900;
@@ -30,16 +30,13 @@ test('configuración: 1,5 s sólo el mismo rango, después ±1 rango, nunca más
 });
 
 test('rangos por rating', () => {
-  assert.deepEqual(
-    [0, 399, 400, 749, 750, 1149, 1150].map(tierIndex),
-    [0, 0, 1, 1, 2, 2, 3],
-  );
+  assert.deepEqual([0, 399, 400, 699, 700, 999, 1000].map(tierIndex), [0, 0, 1, 1, 2, 2, 3]);
 });
 
 test('mismo rango: empareja al instante aunque el ELO esté lejos dentro del rango', () => {
   const mm = new Matchmaker();
   mm.join(entry('a', 410, 0));
-  mm.join(entry('b', 740, 0));
+  mm.join(entry('b', 690, 0));
   const pairs = mm.takePairs(0);
   assert.deepEqual(
     pairs.map(([x, y]) => [x.userId, y.userId]),
@@ -90,7 +87,7 @@ test('siempre prefiere el mismo rango aunque el vecino tenga el ELO más cercano
   const mm = new Matchmaker();
   mm.join(entry('plata', 420, 0));
   mm.join(entry('bronce-cerca', 395, 1));
-  mm.join(entry('plata-lejos', 740, 2));
+  mm.join(entry('plata-lejos', 690, 2));
   const [pair] = mm.takePairs(10_000);
   assert.deepEqual([pair![0].userId, pair![1].userId], ['plata', 'plata-lejos']);
   assert.ok(mm.get('bronce-cerca'));
@@ -99,7 +96,7 @@ test('siempre prefiere el mismo rango aunque el vecino tenga el ELO más cercano
 test('dentro del mismo rango elige el ELO más cercano y prioriza al que más espera', () => {
   const mm = new Matchmaker();
   mm.join(entry('a', 1000, 0));
-  mm.join(entry('far', 1140, 1));
+  mm.join(entry('far', 1400, 1));
   mm.join(entry('near', 1010, 2));
   const [pair] = mm.takePairs(10);
   assert.deepEqual([pair![0].userId, pair![1].userId], ['a', 'near']);

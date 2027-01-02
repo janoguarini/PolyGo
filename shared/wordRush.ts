@@ -5,7 +5,7 @@
 
 import { WORD_RUSH, type QuestionKind, type QuestionView } from './protocol';
 import { apostropheOnly, canonicalForm, editDistance } from './answers';
-import { TIERS, getRank, type MatchOutcome, type TierId } from './ranking';
+import { getRank, tierMinRating, type MatchOutcome, type TierId } from './ranking';
 
 export interface RushWord {
   id: string;
@@ -96,8 +96,7 @@ export function rushLevelMix(
  * Desde Oro, las «mentiras» de Swipe y los distractores de Audio salen de preferencia del mismo nivel
  * (y de la misma unidad) que la respuesta: parecidas de verdad, no regaladas.
  */
-export const closeDistractors = (rating: number) =>
-  rating >= TIERS.find((t) => t.id === 'gold')!.minRating;
+export const closeDistractors = (rating: number) => rating >= tierMinRating('gold');
 
 /**
  * Nivel de una palabra según su unidad: a1-uNN, a2-uNN o, en otros idiomas, it-a1-uNN (content/index.ts);
@@ -183,7 +182,7 @@ export interface RushQuestion {
  * 'write' de public.rush_questions; el guion del bot en public.start_bot_match.
  */
 export const WRITING = {
-  minRating: TIERS.find((t) => t.id === 'gold')!.minRating,
+  minRating: tierMinRating('gold'),
   every: 3,
   timeFactor: 2,
 } as const;

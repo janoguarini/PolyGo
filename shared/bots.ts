@@ -15,8 +15,8 @@ export const BOT_CONFIG = {
   /**
    * Habilidad por rating (interpolación lineal entre puntos; fuera del rango se satura). Empinada
    * abajo: en Bronce los bots son lentos y en cada rango se nota que responden más rápido.
-   * meanMs = tiempo medio de respuesta. Copiada en SQL: public.bot_skill. Los puntos siguen a los
-   * rangos (escalera v2): Plata 400, Platino 1150, Diamante 2100, Gran Maestro 3250.
+   * meanMs = tiempo medio de respuesta. Copiada en SQL: public.bot_skill. Son
+   * puntajes propios de la curva, no los mínimos de los rangos: si cambia la escalera (TIERS), no se mueven.
    */
   skillCurve: [
     { rating: 100, accuracy: 0.5, meanMs: 6_500 },
