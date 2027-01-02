@@ -3,7 +3,6 @@ import { router, useFocusEffect } from 'expo-router';
 import {
   CalendarDays,
   ChevronRight,
-  Crosshair,
   Gamepad2,
   KeyRound,
   Swords,
@@ -42,7 +41,6 @@ import {
   themedStyles,
   gradients,
 } from '@/design-system';
-import { useTraining } from '@/features/coach/plan/train';
 import { rankedDisabled, rankedOpen } from '@/features/battle/availability';
 import { warmBattleServer } from '@/features/battle/client';
 import { battleStrings } from '@/features/battle/strings';
@@ -170,7 +168,7 @@ export default function RankedScreen() {
               <Text color="textMuted">{t.disabledBody}</Text>
             </Card>
           ) : (
-            <MatchMode languageCode={me.data.profile.target_language} />
+            <MatchMode />
           )}
 
           <FriendChallengeCard />
@@ -181,7 +179,7 @@ export default function RankedScreen() {
 }
 
 /** La tarjeta del modo y, al volver de una victoria, la tira para invitar. */
-function MatchMode({ languageCode }: { languageCode: string }) {
+function MatchMode() {
   const styles = useStyles();
   const afterWin = useAfterWin();
   const insets = useSafeAreaInsets();
@@ -209,7 +207,6 @@ function MatchMode({ languageCode }: { languageCode: string }) {
     <View style={styles.mode} onLayout={(e) => setTop(e.nativeEvent.layout.y)} testID="match-mode">
       {above ? strip : null}
       <MatchModeCard
-        languageCode={languageCode}
         underButton={above ? null : strip}
         onButton={setButtonBottom}
         onPlay={afterWin.hide}
@@ -223,12 +220,10 @@ function MatchMode({ languageCode }: { languageCode: string }) {
  * sin ELO). Sin textos explicativos: los formatos se descubren jugando.
  */
 function MatchModeCard({
-  languageCode,
   underButton,
   onButton,
   onPlay,
 }: {
-  languageCode: string;
   underButton: ReactNode;
   /** Dónde termina «Buscar partida», desde arriba de la tarjeta. */
   onButton: (bottom: number) => void;
@@ -236,13 +231,6 @@ function MatchModeCard({
 }) {
   const styles = useStyles();
   const t = useStrings(rankedScreenStrings);
-  // Errores por entrenar: con el Coach nuevo, su número y su día; si no, los de Ranked de siempre.
-  const training = useTraining('ranked', languageCode, '/coach');
-  const pending = training?.count ?? 0;
-  const mistakesTitle = training?.left ?? t.rankedMistakes(pending);
-  const mistakesHint = training?.title
-    ? [training.title, training.note].filter(Boolean).join('. ')
-    : t.rankedMistakesCta;
   return (
     <Card gradient={gradients.rankedPanel} style={[styles.matchCard, styles.glowCard]}>
       <SectionTitle icon={<Gamepad2 color={colors.primarySoft} size={18} />} centered>
@@ -277,30 +265,6 @@ function MatchModeCard({
           router.push({ pathname: '/battle', params: { mode: 'practice' } });
         }}
       />
-      {training && pending > 0 ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={
-            training.left ? `${mistakesTitle}. ${mistakesHint}` : t.rankedMistakesA11y(pending)
-          }
-          onPress={training.open}
-          style={({ pressed }) => [styles.mistakes, pressed && styles.pressed]}
-          testID="ranked-mistakes-cta"
-        >
-          <View style={styles.mistakesIcon}>
-            <Crosshair color={colors.gold} size={20} />
-          </View>
-          <View style={styles.flex}>
-            <Text variant="bodyStrong" color="textStrong">
-              {mistakesTitle}
-            </Text>
-            <Text variant="caption" color="text">
-              {mistakesHint}
-            </Text>
-          </View>
-          <ChevronRight color={colors.textMuted} size={20} />
-        </Pressable>
-      ) : null}
     </Card>
   );
 }
@@ -502,25 +466,5 @@ const useStyles = themedStyles(() =>
       ...elevation.glow,
     },
     pressed: { opacity: 0.75 },
-    flex: { flex: 1 },
-    mistakes: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.md,
-      minHeight: MIN_TOUCH,
-      padding: spacing.md,
-      borderRadius: radii.lg,
-      backgroundColor: colors.inset,
-      borderWidth: 1,
-      borderColor: colors.goldStrong,
-    },
-    mistakesIcon: {
-      width: 36,
-      height: 36,
-      borderRadius: 18,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: 'rgba(247, 215, 116, 0.14)',
-    },
   }),
 );

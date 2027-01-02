@@ -39,19 +39,6 @@ jest.mock('@/features/profile/hooks', () => ({
 jest.mock('@/features/ranked/api', () => ({
   useMyLeaderboardPosition: () => ({ data: null, refetch: jest.fn() }),
 }));
-// Errores de Ranked sin entrenar (aviso que lleva al entrenamiento): cada test elige cuántos.
-let mockPending = 0;
-const mockPendingLanguage = jest.fn();
-jest.mock('@/features/coach/plan/api', () => ({
-  useCoachHome: () => ({ data: { enabled: false }, isLoading: false }),
-}));
-jest.mock('@/features/coach/plan/events', () => ({ trackCoach: jest.fn(), useSeen: jest.fn() }));
-jest.mock('@/features/coach/rankedMistakes', () => ({
-  useRankedMistakesPending: (language: string) => {
-    mockPendingLanguage(language);
-    return { data: mockPending };
-  },
-}));
 jest.mock('@/features/polys/PolysChip', () => ({ PolysChip: () => null }));
 jest.mock('@/lib/useTabPressScroll', () => ({ useTabPressScroll: () => {} }));
 
@@ -67,7 +54,6 @@ beforeEach(() => {
   mockAfterWin.hide.mockClear();
   mockAfterWin.close.mockClear();
   mockDisabled = false;
-  mockPending = 0;
 });
 
 describe('pestaña Ranked', () => {
@@ -133,21 +119,6 @@ describe('pestaña Ranked', () => {
     },
   );
 
-  it('con errores de Ranked sin entrenar: aviso que lleva al Coach', async () => {
-    mockDisabled = false;
-    mockPending = 9;
-    await render(<RankedScreen />);
-
-    expect(mockPendingLanguage).toHaveBeenCalledWith('en');
-    expect(screen.getByText('9 errores de Ranked sin entrenar')).toBeTruthy();
-    await fireEvent.press(
-      screen.getByRole('button', {
-        name: '9 errores de Ranked sin entrenar. Abre el Coach',
-      }),
-    );
-    expect(mockPush).toHaveBeenLastCalledWith('/coach');
-  });
-
   describe('la tira de después de ganar', () => {
     /** «Buscar partida» termina 160 más abajo de donde empieza la tarjeta; el teléfono de jest mide 1334. */
     const place = async (top: number) => {
@@ -188,11 +159,5 @@ describe('pestaña Ranked', () => {
       await fireEvent.press(screen.getByRole('button', { name: 'Buscar partida' }));
       expect(mockAfterWin.hide).toHaveBeenCalledTimes(1);
     });
-  });
-
-  it('sin errores pendientes no hay aviso', async () => {
-    mockDisabled = false;
-    await render(<RankedScreen />);
-    expect(screen.queryByText(/sin entrenar/)).toBeNull();
   });
 });

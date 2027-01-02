@@ -87,7 +87,7 @@ export interface Training {
 
 export function useTraining(
   /** Desde dónde se toca (analítica). */
-  place: 'ranked' | 'analysis' | 'errors',
+  place: 'analysis' | 'errors',
   language: string | null | undefined,
   /** A dónde lleva lo de siempre desde esa pantalla. */
   classic: Href,
@@ -133,8 +133,7 @@ export function useTraining(
       }
       const href = trainHref(door, classic);
       if (door.kind === 'classic' || door.kind === 'locked') router.push(href);
-      // Una pestaña no se apila: desde Ranked se cambia, y desde una pantalla de encima se vuelve a ella.
-      else if (place === 'ranked') router.navigate(href);
+      // Una pestaña no se apila: desde una pantalla de encima se vuelve a ella.
       else router.dismissTo(href);
     },
   };

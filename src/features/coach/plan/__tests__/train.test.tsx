@@ -9,10 +9,9 @@ import AnalysisRoute from '../../../../app/ranked-analysis/[battleId]';
 import RankedTrainingRoute from '../../../../app/ranked-training';
 import RankedScreen from '../../../../app/(tabs)/ranked';
 
-// Las tres pantallas de verdad, con la misma cuenta: la puerta y el número tienen que coincidir.
+// Las pantallas de verdad, con la misma cuenta: la puerta y el número tienen que coincidir.
 let mockHome: { data?: unknown; isLoading: boolean } = { isLoading: false };
 const mockPush = jest.fn();
-const mockNavigate = jest.fn();
 const mockDismissTo = jest.fn();
 jest.mock('../api', () => ({
   useCoachHome: () => mockHome,
@@ -34,7 +33,6 @@ jest.mock('expo-router', () => {
   return {
     router: {
       push: (href: unknown) => mockPush(href),
-      navigate: (href: unknown) => mockNavigate(href),
       dismissTo: (href: unknown) => mockDismissTo(href),
       back: jest.fn(),
       replace: jest.fn(),
@@ -192,7 +190,7 @@ describe('a dónde lleva entrenar errores', () => {
   });
 });
 
-describe('Ranked, el análisis y el enlace directo llevan al mismo lugar', () => {
+describe('el análisis y el enlace directo llevan al mismo lugar', () => {
   it.each([
     ['sin Plus', on({}), 'Ir al día de hoy', null, null],
     ['con Plus', on({ plus: true }), 'Ir al día de hoy', null, null],
@@ -205,23 +203,10 @@ describe('Ranked, el análisis y el enlace directo llevan al mismo lugar', () =>
     ],
   ])('curso con plan, %s', async (_n, home, title, note, href) => {
     mockHome = home;
-    const ranked = await render(<RankedScreen />);
-    const hint = note ? `${title}. ${note}` : title;
-    expect(screen.getByText('Te quedan 33 por entrenar')).toBeTruthy();
-    expect(screen.getByText(hint)).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('ranked-mistakes-cta'));
-    // Nada se empieza desde afuera: a la pestaña Coach (sin días gratis, a Plus).
-    if (href) expect(mockPush).toHaveBeenLastCalledWith(href);
-    else {
-      expect(mockNavigate).toHaveBeenLastCalledWith('/practice');
-      expect(mockPush).not.toHaveBeenCalled();
-    }
-    await ranked.unmount();
-
-    mockPush.mockClear();
     const analysis = await render(<AnalysisRoute />);
     const sub = title === 'Seguir con Plus' ? note : 'Te quedan 33 por entrenar';
     await fireEvent.press(screen.getByRole('button', { name: `${title}. ${sub}` }));
+    // Nada se empieza desde afuera: a la pestaña Coach (sin días gratis, a Plus).
     if (href) expect(mockPush).toHaveBeenLastCalledWith(href);
     else {
       expect(mockDismissTo).toHaveBeenLastCalledWith('/practice');
@@ -235,6 +220,20 @@ describe('Ranked, el análisis y el enlace directo llevan al mismo lugar', () =>
     expect(screen.getByText('redirect:/practice')).toBeTruthy();
     // El número de siempre ni se pide.
     expect(mockClassic).not.toHaveBeenCalledWith('en');
+  });
+
+  it.each([
+    ['prendido', on({})],
+    ['prendido, en un curso sin plan', NO_PLAN],
+    ['apagado', OFF],
+  ])('con errores por entrenar y el Coach %s, en Ranked no hay tarjeta', async (_n, home) => {
+    mockHome = home;
+    await render(<RankedScreen />);
+    expect(screen.getByRole('button', { name: 'Practicar sin ELO' })).toBeTruthy();
+    expect(screen.queryByTestId('ranked-mistakes-cta')).toBeNull();
+    expect(screen.queryByText(/entrenar/)).toBeNull();
+    // Ni pide cuántos hay.
+    expect(mockClassic).not.toHaveBeenCalled();
   });
 
   it('«Mis errores»: vuelve a la pestaña Coach, sin empezar el día', async () => {
@@ -255,13 +254,6 @@ describe('Ranked, el análisis y el enlace directo llevan al mismo lugar', () =>
 
   it('apagado: todo como hoy', async () => {
     mockHome = OFF;
-    const ranked = await render(<RankedScreen />);
-    await fireEvent.press(
-      screen.getByRole('button', { name: '9 errores de Ranked sin entrenar. Abre el Coach' }),
-    );
-    expect(mockPush).toHaveBeenLastCalledWith('/coach');
-    await ranked.unmount();
-
     const analysis = await render(<AnalysisRoute />);
     await fireEvent.press(
       screen.getByRole('button', {
@@ -278,12 +270,6 @@ describe('Ranked, el análisis y el enlace directo llevan al mismo lugar', () =>
 
   it('curso sin plan: lo de siempre, con el número del Coach', async () => {
     mockHome = NO_PLAN;
-    const ranked = await render(<RankedScreen />);
-    expect(screen.getByText('Te quedan 33 por entrenar')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('ranked-mistakes-cta'));
-    expect(mockPush).toHaveBeenLastCalledWith('/coach');
-    await ranked.unmount();
-
     const analysis = await render(<AnalysisRoute />);
     await fireEvent.press(
       screen.getByRole('button', { name: 'Practicar mis errores. Te quedan 33 por entrenar' }),
