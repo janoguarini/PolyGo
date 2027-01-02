@@ -299,7 +299,7 @@ test('temporada: premia el rango FINAL al cerrar, una vez, sólo el servidor', a
   const silver = await player('s1d');
   await rate(peakThenGold, [2300, 800]); // tocó Diamante pero TERMINÓ en Oro
   await rate(diamond, [2200]);
-  await rate(gm, [3300]);
+  await rate(gm, [3400]);
   await rate(silver, [500]);
 
   await assert.rejects(

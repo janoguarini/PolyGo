@@ -25,13 +25,13 @@ describe('expectedScore', () => {
   });
 });
 
-describe('escalera v2: rangos más anchos, ganar menos y perder más al subir', () => {
-  it('cada rango es más ancho que el anterior', () => {
+describe('escalera: ganar menos y perder más al subir', () => {
+  it('300 puntos por rango hasta Oro y 600 desde Platino', () => {
     const widths = TIERS.slice(0, -1).map((t, i) => {
       const from = t.id === 'bronze' ? RATING_CONFIG.ratingFloor : t.minRating;
       return TIERS[i + 1]!.minRating - from;
     });
-    expect(widths).toEqual([300, 350, 400, 450, 500, 550, 600]);
+    expect(widths).toEqual([300, 300, 300, 600, 600, 600, 600]);
   });
 
   it('al subir, el multiplicador de victoria baja y el de derrota sube', () => {
@@ -74,17 +74,17 @@ describe('escalera v2: rangos más anchos, ganar menos y perder más al subir', 
 
 describe('computeRatingChange', () => {
   it('victoria entre iguales: 16 × multiplicador del rango', () => {
-    const r = computeRatingChange({ rating: 1000, opponentRating: 1000, outcome: 'win' });
+    const r = computeRatingChange({ rating: 900, opponentRating: 900, outcome: 'win' });
     expect(r).toMatchObject({
-      before: 1000,
-      after: 1000 + Math.round(16 * tierOf('gold').winMultiplier),
+      before: 900,
+      after: 900 + Math.round(16 * tierOf('gold').winMultiplier),
       kFactor: 32,
       tierMultiplier: tierOf('gold').winMultiplier,
     });
   });
 
   it('derrota entre iguales: −16 × multiplicador de derrota', () => {
-    const r = computeRatingChange({ rating: 1000, opponentRating: 1000, outcome: 'loss' });
+    const r = computeRatingChange({ rating: 900, opponentRating: 900, outcome: 'loss' });
     expect(r.delta).toBe(-Math.round(16 * tierOf('gold').lossMultiplier));
   });
 
@@ -164,37 +164,56 @@ describe('getRank', () => {
     expect(r.progress).toBe(0);
   });
 
-  it('respeta los límites exactos de tier', () => {
-    expect(getRank(399).tier.id).toBe('bronze');
-    expect(getRank(400).label).toBe('Plata III');
-    expect(getRank(749).tier.id).toBe('silver');
-    expect(getRank(750).label).toBe('Oro III');
-    expect(getRank(1150).label).toBe('Platino III');
-    expect(getRank(1600).label).toBe('Esmeralda III');
-    expect(getRank(2100).label).toBe('Diamante III');
-    expect(getRank(2649).tier.id).toBe('diamond');
-    expect(getRank(2650).label).toBe('Maestro');
-    expect(getRank(3249).label).toBe('Maestro');
-    expect(getRank(3250).label).toBe('Gran Maestro');
+  const STEPS: [from: number, label: string][] = [
+    [0, 'Bronce III'],
+    [200, 'Bronce II'],
+    [300, 'Bronce I'],
+    [400, 'Plata III'],
+    [500, 'Plata II'],
+    [600, 'Plata I'],
+    [700, 'Oro III'],
+    [800, 'Oro II'],
+    [900, 'Oro I'],
+    [1000, 'Platino III'],
+    [1200, 'Platino II'],
+    [1400, 'Platino I'],
+    [1600, 'Esmeralda III'],
+    [1800, 'Esmeralda II'],
+    [2000, 'Esmeralda I'],
+    [2200, 'Diamante III'],
+    [2400, 'Diamante II'],
+    [2600, 'Diamante I'],
+    [2800, 'Maestro'],
+    [3400, 'Gran Maestro'],
+  ];
+
+  it.each(STEPS.slice(1).map(([from, label], i) => [from - 1, STEPS[i]![1], from, label] as const))(
+    '%i es %s y %i es %s',
+    (last, before, from, label) => {
+      expect(getRank(last).label).toBe(before);
+      expect(getRank(last).nextStepMin).toBe(from);
+      expect(getRank(from)).toMatchObject({ label, stepMin: from });
+    },
+  );
+
+  it('una victoria que cruza cada límite sube de escalón', () => {
+    for (const [i, [from, label]] of STEPS.entries()) {
+      if (i === 0) continue;
+      const rating = from - 1;
+      const { after } = computeRatingChange({ rating, opponentRating: rating, outcome: 'win' });
+      expect([getRank(rating).label, getRank(after).label]).toEqual([STEPS[i - 1]![1], label]);
+    }
   });
 
-  it('divisiones de Bronce de 100 puntos', () => {
-    expect(getRank(199).label).toBe('Bronce III');
-    expect(getRank(200).label).toBe('Bronce II');
-    expect(getRank(300).label).toBe('Bronce I');
-  });
-
-  it('las divisiones se agrandan con el rango', () => {
-    // Plata 400–750: divisiones de ~117; Diamante 2100–2650: de ~183.
-    expect(getRank(516).label).toBe('Plata III');
-    expect(getRank(517).label).toBe('Plata II');
-    expect(getRank(2283).label).toBe('Diamante II');
+  it('1014 es Platino III y 812 es Oro II', () => {
+    expect(getRank(1014).label).toBe('Platino III');
+    expect(getRank(812).label).toBe('Oro II');
   });
 
   it('progreso dentro de la división', () => {
-    const r = getRank(1225); // Platino III: 1150–1300
-    expect(r.stepMin).toBe(1150);
-    expect(r.nextStepMin).toBe(1300);
+    const r = getRank(1100); // Platino III: 1000–1200
+    expect(r.stepMin).toBe(1000);
+    expect(r.nextStepMin).toBe(1200);
     expect(r.progress).toBeCloseTo(0.5);
   });
 

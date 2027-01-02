@@ -4,6 +4,7 @@
  * Gran Maestro con él.
  */
 import { ARCADE, createChallengeStream, sentencePool } from '../../shared/arcade';
+import { tierMinRating } from '../../shared/ranking';
 import { RUSH_MIN_LEVEL_ITEMS, levelMixFor, rushPool, type RushWord } from '../../shared/wordRush';
 import {
   RANKED_BANK_LANGUAGES,
@@ -52,7 +53,7 @@ describe.each(RANKED_BANK_LANGUAGES.map((l) => [l]))(
         unitId: null,
         level: s.level,
       }));
-      const gm = 3_300;
+      const gm = tierMinRating('grandmaster');
       const pool = rushPool(asWords, gm);
       const mix = levelMixFor(pool, (w) => w.level, RUSH_MIN_LEVEL_ITEMS.words, gm);
       // C1 y dichos siempre; B2 también si el banco del idioma lo tiene (GM pide un 15 % de B2).

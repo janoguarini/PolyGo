@@ -33,13 +33,13 @@ En la base: `ranked_rating_after()` (RPC viejas sin servidor), con los multiplic
 | Rango        | Desde | Ancho | Victoria pareja | Derrota pareja | % de victorias para no bajar |
 | ------------ | ----- | ----- | --------------- | -------------- | ---------------------------- |
 | Bronce       | 0     | 300¹  | +26 (×1,6)      | −8 (×0,5)      | 24 %                         |
-| Plata        | 400   | 350   | +21 (×1,3)      | −12 (×0,75)    | 37 %                         |
-| Oro          | 750   | 400   | +18 (×1,1)      | −15 (×0,95)    | 46 %                         |
-| Platino      | 1150  | 450   | +16 (×1)        | −17 (×1,05)    | 51 %                         |
-| Esmeralda    | 1600  | 500   | +14 (×0,9)      | −22 (×1,4)     | 61 %                         |
-| Diamante     | 2100  | 550   | +12 (×0,75)     | −30 (×1,9)     | 72 %                         |
-| Maestro      | 2650  | 600   | +9 (×0,55)      | −35 (×2,2)     | 80 %                         |
-| Gran Maestro | 3250  | —     | +7 (×0,45)      | −36 (×2,25)    | 83 %                         |
+| Plata        | 400   | 300   | +21 (×1,3)      | −12 (×0,75)    | 37 %                         |
+| Oro          | 700   | 300   | +18 (×1,1)      | −15 (×0,95)    | 46 %                         |
+| Platino      | 1000  | 600   | +16 (×1)        | −17 (×1,05)    | 51 %                         |
+| Esmeralda    | 1600  | 600   | +14 (×0,9)      | −22 (×1,4)     | 61 %                         |
+| Diamante     | 2200  | 600   | +12 (×0,75)     | −30 (×1,9)     | 72 %                         |
+| Maestro      | 2800  | 600   | +9 (×0,55)      | −35 (×2,2)     | 80 %                         |
+| Gran Maestro | 3400  | —     | +7 (×0,45)      | −36 (×2,25)    | 83 %                         |
 
 ¹ Desde el piso de 100.
 
@@ -48,11 +48,11 @@ Partidas que hacen falta para pasar cada rango según el % de victorias (esperan
 | Rango     | 78 % | 72 %  | 65 % | 55 % | 35 % |
 | --------- | ---- | ----- | ---- | ---- | ---- |
 | Bronce    | 16   | 19    | 22   | 29   | 80   |
-| Plata     | 26   | 30    | 38   | 58   | baja |
-| Oro       | 39   | 48    | 65   | 141  | baja |
-| Platino   | 51   | 66    | 100  | 363  | baja |
-| Esmeralda | 79   | 122   | 329  | baja | baja |
-| Diamante  | 206  | 4.297 | baja | baja | baja |
+| Plata     | 22   | 26    | 32   | 50   | baja |
+| Oro       | 29   | 36    | 49   | 106  | baja |
+| Platino   | 68   | 88    | 133  | 484  | baja |
+| Esmeralda | 95   | 146   | 395  | baja | baja |
+| Diamante  | 225  | 4.687 | baja | baja | baja |
 | Maestro   | baja | baja  | baja | baja | baja |
 
 ## Modo de juego: Word Rush
@@ -100,13 +100,15 @@ Las builds anteriores (formato clásico, protocolo 2) también reciben el bot a 
 | Tier         | Rating mínimo | Divisiones (III → II → I)          |
 | ------------ | ------------- | ---------------------------------- |
 | Bronce       | 0             | III < 200 · II 200–299 · I 300–399 |
-| Plata        | 400           | III 400 · II 517 · I 633           |
-| Oro          | 750           | III 750 · II 883 · I 1017          |
-| Platino      | 1150          | III 1150 · II 1300 · I 1450        |
-| Esmeralda    | 1600          | III 1600 · II 1767 · I 1933        |
-| Diamante     | 2100          | III 2100 · II 2283 · I 2467        |
-| Maestro      | 2650          | sin divisiones                     |
-| Gran Maestro | 3250          | sin divisiones                     |
+| Plata        | 400           | III 400 · II 500 · I 600           |
+| Oro          | 700           | III 700 · II 800 · I 900           |
+| Platino      | 1000          | III 1000 · II 1200 · I 1400        |
+| Esmeralda    | 1600          | III 1600 · II 1800 · I 2000        |
+| Diamante     | 2200          | III 2200 · II 2400 · I 2600        |
+| Maestro      | 2800          | sin divisiones                     |
+| Gran Maestro | 3400          | sin divisiones                     |
+
+Son números redondos desde la 1.1.0 (migración `20270520120000_rank_round_numbers`, **pendiente**): antes Oro empezaba en 750, Platino en 1150, Diamante en 2100, Maestro en 2650 y Gran Maestro en 3250. Cambiar los mínimos no es subir de rango: la base mira lo anterior al cambio con los números de antes (`rank_tiers_changed_at()`), así que no aparecen subidas viejas en la actividad de amigos ni salen avisos. La curva de habilidad del bot (`BOT_CONFIG.skillCurve`, `public.bot_skill`) tiene sus propios puntos y no sigue a los rangos.
 
 Un usuario nuevo se muestra **"Sin posicionar"** (sin número de ELO, fuera de la clasificación) hasta ganar una partida; entonces entra en **Bronce III**. El logro "Escalador" (rango máximo) también cuenta recién al posicionarse.
 
@@ -152,6 +154,6 @@ En partidas entre personas y desafíos manda el rating más bajo de los dos. Con
 
 Esto rige sólo para el formato clásico de 75 s: los desafíos con amigos y las builds anteriores con el protocolo 2 hasta el corte (BATTLE_PROTOCOL). Word Rush no tiene preguntas para escribir.
 
-Desde Oro (750) una de cada tres preguntas (la 3.ª, 6.ª, 9.ª…) no tiene opciones: se muestra la palabra en español y hay que escribirla en inglés (`WRITING`, `withWriting` en `shared/wordRush.ts`; espejo SQL `public.rush_writing` y la marca `write` en `public.rush_questions`). Se corrige como en las lecciones (`checkWritten`: sin importar mayúsculas, espacios ni contracciones; un error de tipeo se tolera desde 8 letras). En esas preguntas el bonus de velocidad tiene el doble de margen y el bot tarda el doble (`start_bot_match` / `settle_bot_match`). Al fallar se muestra cómo se escribía.
+Desde Oro (700) una de cada tres preguntas (la 3.ª, 6.ª, 9.ª…) no tiene opciones: se muestra la palabra en español y hay que escribirla en inglés (`WRITING`, `withWriting` en `shared/wordRush.ts`; espejo SQL `public.rush_writing` y la marca `write` en `public.rush_questions`). Se corrige como en las lecciones (`checkWritten`: sin importar mayúsculas, espacios ni contracciones; un error de tipeo se tolera desde 8 letras). En esas preguntas el bonus de velocidad tiene el doble de margen y el bot tarda el doble (`start_bot_match` / `settle_bot_match`). Al fallar se muestra cómo se escribía.
 
 En chino no hay preguntas para escribir (`writingEnabled`, espejo `public.rush_writing_for`). El servidor de partidas las manda desde el protocolo 2 (`battle:answer` con `text`) y las corrige él. La migración `20261104150000_ranked_server_authority` corrige el flujo viejo: `settle_bot_match` usaba `rush_writing` sin idioma y en chino desde Oro le daba al bot más bonus de velocidad que el que mostraba la app.

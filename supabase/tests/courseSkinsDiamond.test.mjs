@@ -3,7 +3,7 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { as, createDb, createUser } from './harness.mjs';
+import { applyRankScale, as, createDb, createUser } from './harness.mjs';
 import { COURSE_SKIN_REWARDS, COURSE_SKIN_TIER } from '../../shared/cosmeticRewards.ts';
 import { TIERS } from '../../shared/ranking.ts';
 
@@ -31,6 +31,7 @@ const rate = (user, language, rating, peak) =>
 
 before(async () => {
   db = await createDb();
+  await applyRankScale(db);
   await db.exec(UP);
 });
 

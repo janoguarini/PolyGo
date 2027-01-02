@@ -4,7 +4,7 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { createDb } from './harness.mjs';
+import { createDb, roundNumbersMirror } from './harness.mjs';
 import { TIERS, computeRatingChange } from '../../shared/ranking.ts';
 import { ACHIEVEMENT_FAMILIES } from '../../shared/achievements.ts';
 import { BOT_CONFIG } from '../../shared/bots.ts';
@@ -73,6 +73,7 @@ test('la migración aplica, es idempotente y deja la escalera de shared/ranking.
   await db.exec(MIGRATION);
   await db.exec(MIGRATION); // segunda vez: no falla ni cambia nada
   await db.exec(ELO_CURVE); // multiplicadores vigentes desde Esmeralda
+  await db.exec(roundNumbersMirror()); // mínimos vigentes
   const { rows } = await db.query('select * from public.rank_tiers() order by i');
   assert.deepEqual(
     rows.map((r) => [r.tier, r.min_rating, r.win_mult, r.loss_mult]),

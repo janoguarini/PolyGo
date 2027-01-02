@@ -2,7 +2,7 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { getRank } from '../../shared/ranking.ts';
+import { getRank, TIERS } from '../../shared/ranking.ts';
 import { as, createDb, createUser } from './harness.mjs';
 import { applyAndRehearse, LIVE_FILES, readMigration } from './coachHelpers.mjs';
 
@@ -18,6 +18,7 @@ before(async () => {
     '20270430120000_push_delivery.sql',
     '20270510120000_streak_lock_alert.sql',
     '20270516120000_friend_cheers.sql',
+    '20270411120000_ranked_elo_curve.sql',
     '20270518120000_friend_cheer_push.sql',
   ])
     await db.exec(readMigration(f));
@@ -25,6 +26,7 @@ before(async () => {
     `update public.feature_switches set mode = 'on' where key in ('friend_cheers', 'friend_cheer_push')`,
   );
   await applyAndRehearse(db, '20270519120000_friend_rank_ups.sql');
+  await db.exec(readMigration('20270520120000_rank_round_numbers.sql'));
 });
 
 const rows = (user, sql, params = []) =>
@@ -70,30 +72,30 @@ test('los escalones son los de shared/ranking.ts, punto por punto', async () => 
 
 test('entrar a cualquier rango aparece, y se puede felicitar', async () => {
   const [me, pal] = await friends();
-  const into = [400, 750, 1150, 1600, 2100, 2650, 3250];
+  const into = TIERS.slice(1).map((t) => t.minRating);
   for (const at of into) await battle(pal, at - 8, at + 6);
   assert.deepEqual(
     await ups(me),
     into.map((at) => at + 6),
   );
   const gold = (await rows(me, 'select * from public.get_friend_feed()')).find(
-    (e) => e.value2 === 756,
+    (e) => e.value2 === 706,
   );
   await rows(me, 'select public.send_friend_cheer($1, $2)', [pal, gold.event_key]);
   const { rows: push } = await db.query(
     'select value from public.friend_cheers_to_push($1, 0, now())',
     [pal],
   );
-  assert.deepEqual(push, [{ value: 756 }], 'y cuenta para el aviso al teléfono');
+  assert.deepEqual(push, [{ value: 706 }], 'y cuenta para el aviso al teléfono');
 });
 
 test('una división nueva aparece; cruzar 100 puntos sin subir, bajar o no moverse, no', async () => {
   const [me, pal] = await friends();
-  await battle(pal, 510, 520);
-  await battle(pal, 795, 810);
+  await battle(pal, 490, 510);
+  await battle(pal, 1095, 1110);
   await battle(pal, 760, 740);
   await battle(pal, 900, 900);
-  assert.deepEqual(await ups(me), [520]);
+  assert.deepEqual(await ups(me), [510]);
 });
 
 test('desde la app nadie llama a rank_step', async () => {

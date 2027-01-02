@@ -134,7 +134,7 @@ const promptsOf = (seen: ChallengeView[]) =>
   );
 
 test('Gran Maestro: la mayoría del contenido sale del banco (C1 y dichos)', async () => {
-  const store = setup(3300, 'ok');
+  const store = setup(3400, 'ok');
   const prompts = promptsOf(await rankedChallenges(store));
   assert.ok(prompts.length >= 5, `vio ${prompts.length} palabras`);
   const fromBank = prompts.filter((p) => p.startsWith('bank')).length;
@@ -153,7 +153,7 @@ test('Bronce: nada del banco ni de B2 (sólo A1)', async () => {
 });
 
 test('si el banco no se puede leer, la partida se juega igual con el contenido de los cursos', async () => {
-  const store = setup(3300, 'fails');
+  const store = setup(3400, 'fails');
   const prompts = promptsOf(await rankedChallenges(store));
   assert.ok(prompts.length >= 5, `vio ${prompts.length} palabras`);
   assert.ok(prompts.every((p) => !p.startsWith('bank')));

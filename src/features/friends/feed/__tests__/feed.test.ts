@@ -21,7 +21,7 @@ const ev = (kind: FeedEvent['kind'], at: string, more: Partial<FeedEvent> = {}):
 });
 const kinds = (events: FeedEvent[]) => feedRows(events).map((r) => r.kind);
 const streak = ev('streak', '2026-12-28T00:00:00+00:00');
-const rank = ev('rank_up', '2026-12-31T10:00:00Z', { value: 745, value2: 760 });
+const rank = ev('rank_up', '2026-12-31T10:00:00Z', { value: 695, value2: 710 });
 const medal = ev('achievement', '2026-12-31T11:00:00Z', { value: null, label: 'Campeón' });
 const wins = ev('wins_week', '2026-12-31T12:00:00Z');
 const lessons = ev('lessons_week', '2026-12-31T13:00:00Z');

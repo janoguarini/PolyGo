@@ -11,7 +11,7 @@ import type {
   ArcadeStats,
   ChallengeView,
 } from './arcade';
-import type { MatchOutcome } from './ranking';
+import { tierMinRating, type MatchOutcome } from './ranking';
 
 /**
  * 2: respuestas escritas (`text`), práctica contra bots y tipo de partida (`rating`) — Word Rush 75 s.
@@ -143,11 +143,11 @@ export const PARTY_DIFFICULTIES: readonly PartyDifficulty[] = [
 
 /** Rating que decide el contenido de cada dificultad fija (Bronce, Plata, Oro, Platino, Esmeralda). */
 export const PARTY_DIFFICULTY_RATING: Readonly<Record<Exclude<PartyDifficulty, 'auto'>, number>> = {
-  a1: 0,
-  a2: 400,
-  b1: 750,
-  b2: 1150,
-  c1: 1600,
+  a1: tierMinRating('bronze'),
+  a2: tierMinRating('silver'),
+  b1: tierMinRating('gold'),
+  b2: tierMinRating('platinum'),
+  c1: tierMinRating('emerald'),
 };
 
 export function isPartyDifficulty(value: unknown): value is PartyDifficulty {

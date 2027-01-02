@@ -34,12 +34,12 @@ var RATING_CONFIG = {
 var TIERS = [
   tier("bronze", "Bronce", 0, true, 1.6, 0.5),
   tier("silver", "Plata", 400, true, 1.3, 0.75),
-  tier("gold", "Oro", 750, true, 1.1, 0.95),
-  tier("platinum", "Platino", 1150, true, 1, 1.05),
+  tier("gold", "Oro", 700, true, 1.1, 0.95),
+  tier("platinum", "Platino", 1e3, true, 1, 1.05),
   tier("emerald", "Esmeralda", 1600, true, 0.9, 1.4),
-  tier("diamond", "Diamante", 2100, true, 0.75, 1.9),
-  tier("master", "Maestro", 2650, false, 0.55, 2.2),
-  tier("grandmaster", "Gran Maestro", 3250, false, 0.45, 2.25)
+  tier("diamond", "Diamante", 2200, true, 0.75, 1.9),
+  tier("master", "Maestro", 2800, false, 0.55, 2.2),
+  tier("grandmaster", "Gran Maestro", 3400, false, 0.45, 2.25)
 ];
 function tier(id, name, minRating, hasDivisions, winMultiplier, lossMultiplier) {
   return { id, name, minRating, hasDivisions, winMultiplier, lossMultiplier };

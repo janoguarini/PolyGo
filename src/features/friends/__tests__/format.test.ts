@@ -26,7 +26,7 @@ function friend(partial: Partial<FriendEntry>): FriendEntry {
 }
 
 test('liga: rango, sin posicionar o sin rango', () => {
-  expect(leagueLabel(950, true)).toBe('Oro II');
+  expect(leagueLabel(950, true)).toBe('Oro I');
   expect(leagueLabel(100, false)).toBe('Sin posicionar');
   expect(leagueLabel(null, false)).toBe('Sin rango');
 });

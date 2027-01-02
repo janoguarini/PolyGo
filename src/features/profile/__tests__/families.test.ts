@@ -93,7 +93,7 @@ describe('mis medallas', () => {
       value: 14,
     });
     // Escalador a un paso y Repasador completo: ninguno de los dos.
-    const other = myMedals(mine({ peak_rating: 1149, reviews_completed: 100, wins: 2 }));
+    const other = myMedals(mine({ peak_rating: 999, reviews_completed: 100, wins: 2 }));
     expect(nearestMedal(other)?.family.metric).toBe('wins');
   });
 

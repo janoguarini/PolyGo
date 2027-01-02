@@ -2,7 +2,7 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 
-import { createDb, createUser, as } from './harness.mjs';
+import { applyRankScale, createDb, createUser, as } from './harness.mjs';
 import { exercisesFixtureSql } from './fixtures.mjs';
 import { lessonStars } from '../../src/features/learning/path.ts';
 import { achievementRows } from '../../shared/achievements.ts';
@@ -38,6 +38,7 @@ const FIXTURE = `
 
 before(async () => {
   db = await createDb();
+  await applyRankScale(db);
   await db.exec(FIXTURE);
   alice = await createUser(db, 'alice@test.dev');
   bob = await createUser(db, 'bob@test.dev');

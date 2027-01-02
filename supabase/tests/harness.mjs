@@ -149,6 +149,20 @@ const CHEST_CATALOGS = {
 
 const SHOP_COLLECTION_4 = '20270511120000_shop_collection_4.sql';
 
+const ROUND_NUMBERS = '20270520120000_rank_round_numbers.sql';
+/** Los números de la escalera (shared/ranking.ts), sin la actividad de amigos, que necesita otras migraciones. */
+export const roundNumbersMirror = () =>
+  readFileSync(join(MIGRATIONS_DIR, '..', 'pending', ROUND_NUMBERS), 'utf8').split(
+    '-- ---------- actividad de amigos y avisos ----------',
+  )[0];
+
+/** Sólo la escalera de hoy (shared/ranking.ts), para las pruebas que no necesitan el resto. */
+export async function applyRankScale(db) {
+  for (const file of ['20270116120000_ranked_ladder_v2.sql', '20270411120000_ranked_elo_curve.sql'])
+    await db.exec(readFileSync(join(MIGRATIONS_DIR, '..', 'pending', file), 'utf8'));
+  await db.exec(roundNumbersMirror());
+}
+
 export async function applySharedMirrorPending(db) {
   for (const file of SHARED_MIRROR_PENDING) {
     // Ya aplicada por la corrida (POLYGO_TEST_EXTRA_PENDING): no repetirla (no todas son idempotentes).
@@ -162,6 +176,7 @@ export async function applySharedMirrorPending(db) {
   // Después del cofre del Coach: las posiciones del catálogo siguen ese orden.
   if (!EXTRA_PENDING.includes(SHOP_COLLECTION_4))
     await db.exec(readFileSync(join(MIGRATIONS_DIR, '..', 'pending', SHOP_COLLECTION_4), 'utf8'));
+  if (!EXTRA_PENDING.includes(ROUND_NUMBERS)) await db.exec(roundNumbersMirror());
 }
 
 /**

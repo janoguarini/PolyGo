@@ -95,7 +95,7 @@ describe('recompensas de racha e idioma', () => {
     expect(cosmeticStatus(skin, { owned: new Set(), plus: false, placed: false, progress }, null)).toMatchObject({
       kind: 'locked',
       reason: 'course',
-      progress: { done: 820, goal: 2100 },
+      progress: { done: 820, goal: 2200 },
     });
   });
   it('idioma: base sin la regla por rango → dice cómo se gana, sin inventar un avance', () => {

@@ -118,7 +118,7 @@ describe('mis logros', () => {
     await layout();
     await fireEvent.press(screen.getByRole('button', { name: /^Escalador: Rango Oro$/ }));
     expect(screen.getByText('Llegaste a Oro')).toBeTruthy();
-    expect(screen.getByText(/^Llega a 1\.?150 de ELO\. Hoy tienes 828\.$/)).toBeTruthy();
+    expect(screen.getByText(/^Llega a 1\.?000 de ELO\. Hoy tienes 828\.$/)).toBeTruthy();
   });
 });
 

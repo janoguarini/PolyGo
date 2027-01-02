@@ -110,8 +110,8 @@ describe('palabras según el rango', () => {
     expect(rushLevels(100)).toEqual(['A1']);
     expect(rushLevels(399)).toEqual(['A1']);
     expect(rushLevels(400)).toEqual(['A1', 'A2']);
-    expect(rushLevels(750)).toEqual(['A1', 'A2', 'B1']);
-    expect(rushLevels(1150)).toEqual(['A2', 'B1', 'B2']);
+    expect(rushLevels(700)).toEqual(['A1', 'A2', 'B1']);
+    expect(rushLevels(1000)).toEqual(['A2', 'B1', 'B2']);
     expect(rushLevels(1600)).toEqual(['B1', 'B2', 'C1']);
     expect(rushLevels(3300)).toEqual(['B2', 'C1', 'IDIOM']);
   });

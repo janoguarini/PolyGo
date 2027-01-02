@@ -65,7 +65,7 @@ test('el monto y los umbrales replican shared/', async () => {
 test('rango: paga 20 una sola vez si llegaste; no si no llegaste', async () => {
   const u = await createUser(db, 'share_rank@test.dev');
   await rejects(claim(u, 'rank', 'rank:gold'), 'not_achieved');
-  await ranked(u, 760); // Oro (750) sin llegar a Platino (1150)
+  await ranked(u, 760); // Oro (700) sin llegar a Platino (1000)
   const first = await claim(u, 'rank', 'rank:gold');
   assert.deepEqual(first.granted, [{ reason: 'share', ref: 'rank:gold', amount: 20 }]);
   assert.equal(first.balance, 20);

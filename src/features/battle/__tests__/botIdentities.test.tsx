@@ -330,7 +330,7 @@ describe('rival encontrado (lobby)', () => {
     );
     expect(screen.getByText('bob')).toBeTruthy();
     expect(screen.getByText(/^1100 ELO/)).toBeTruthy();
-    expect(screen.getByText(/·\s+Oro I$/)).toBeTruthy();
+    expect(screen.getByText(/·\s+Platino III$/)).toBeTruthy();
     expect(screen.getByText('avatar:panda-red marco:frame_crystal')).toBeTruthy();
     // Mi propio perfil, también tal cual.
     expect(screen.getByText('avatar:cat-red marco:frame_leaf')).toBeTruthy();

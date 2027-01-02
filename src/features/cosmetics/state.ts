@@ -1,6 +1,6 @@
 import { COURSE_SKIN_TIER, STREAK_DAYS_FOR } from '@shared/cosmeticRewards';
 import type { CosmeticItem } from '@shared/cosmetics';
-import { TIERS } from '@shared/ranking';
+import { tierMinRating } from '@shared/ranking';
 
 import { getStrings } from '@/i18n';
 
@@ -26,7 +26,7 @@ export interface RewardProgress {
 }
 
 /** ELO desde el que se gana el avatar de un idioma (Diamante). */
-const COURSE_SKIN_RATING = TIERS.find((t) => t.id === COURSE_SKIN_TIER)!.minRating;
+const COURSE_SKIN_RATING = tierMinRating(COURSE_SKIN_TIER);
 
 /** Avance de una recompensa de racha o idioma (null si el servidor todavía no respondió). */
 export function rewardProgress(

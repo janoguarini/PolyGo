@@ -41,16 +41,16 @@ describe('RankCard', () => {
 
   it('muestra rango y ELO restante para jugadores establecidos', async () => {
     await render(
-      <RankCard rating={rating({ rating: 1350, peak_rating: 1350, games_played: 10, wins: 10 })} />,
+      <RankCard rating={rating({ rating: 1300, peak_rating: 1300, games_played: 10, wins: 10 })} />,
     );
     expect(screen.getByText('Platino II')).toBeTruthy();
-    expect(screen.getByText('1350 ELO')).toBeTruthy();
+    expect(screen.getByText('1300 ELO')).toBeTruthy();
     expect(screen.getByText('100 ELO para el siguiente rango')).toBeTruthy();
   });
 
   it('indica el rango máximo', async () => {
     await render(
-      <RankCard rating={rating({ rating: 3300, peak_rating: 3300, games_played: 50, wins: 50 })} />,
+      <RankCard rating={rating({ rating: 3400, peak_rating: 3400, games_played: 50, wins: 50 })} />,
     );
     expect(screen.getByText('Gran Maestro')).toBeTruthy();
     expect(screen.getByText('Rango máximo alcanzado')).toBeTruthy();
