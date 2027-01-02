@@ -371,7 +371,7 @@ describe('la identidad es la misma en toda la experiencia', () => {
     expect(fromHistory).toEqual(expected);
   });
 
-  it('el historial dibuja el avatar de la identidad (no el zorro que guarda la base)', async () => {
+  it('el historial dibuja el avatar y el marco de la identidad (no el zorro que guarda la base)', async () => {
     await render(
       <MatchHistoryItem
         match={{
@@ -391,7 +391,7 @@ describe('la identidad es la misma en toda la experiencia', () => {
       />,
     );
     expect(screen.getByText('Fede Martínez')).toBeTruthy();
-    expect(screen.getByText(`avatar:${FEDE.avatarId}`)).toBeTruthy();
+    expect(screen.getByText(`avatar:${FEDE.avatarId} marco:${FEDE.frameId}`)).toBeTruthy();
     expect(screen.queryByText('BOT')).toBeNull();
   });
 

@@ -1,10 +1,11 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Avatar, Text, colors, radii, spacing, useTheme } from '@/design-system';
+import { Text, colors, radii, spacing, useTheme } from '@/design-system';
 import { useLocale, useStrings } from '@/i18n';
 
 import { playerLook } from '@/features/battle/rivalLook';
+import { FramedAvatar } from '@/features/cosmetics/FramedAvatar';
 
 import type { MatchHistoryEntry } from '../api';
 import { formatDelta } from '../stats';
@@ -19,12 +20,12 @@ const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
 
 const RESULT_COLOR = { win: 'success', loss: 'danger', draw: 'textMuted' } as const;
 
-/** Alto de la fila `compact` (44 pt para tocar): el perfil lo reserva mientras carga. */
-export const MATCH_ROW_HEIGHT = 44;
+/** Alto de la fila `compact`: el perfil lo reserva mientras carga. */
+export const MATCH_ROW_HEIGHT = 52;
 
 /**
  * Una partida terminada. El resultado se nombra con texto, no sólo con color. `compact` (perfil): sólo el
- * rival, el resultado y el ELO, en una línea; todo lo demás está en el historial.
+ * rival (avatar, marco y nombre), el resultado y el ELO, en una línea; todo lo demás está en el historial.
  */
 export function MatchHistoryItem({
   match,
@@ -40,8 +41,19 @@ export function MatchHistoryItem({
   const opponentName = match.opponent?.username ?? t.deletedPlayer;
   const delta =
     match.isRanked && match.ratingDelta !== null ? formatDelta(match.ratingDelta) : null;
-  // Un rival de práctica se ve con el avatar de su identidad (el mismo que en la partida).
-  const opponentAvatarId = playerLook(match.opponent).avatarId;
+  // Un rival de práctica se ve con el avatar y el marco de su identidad (los mismos que en la partida).
+  const look = playerLook(match.opponent);
+  const avatar = (
+    <View style={styles.avatar}>
+      <FramedAvatar
+        avatarId={look.avatarId}
+        // Con marco, el avatar va más chico: el conjunto ocupa lo mismo.
+        size={look.frameId ? 32 : 38}
+        frameId={look.frameId}
+        rating={match.opponent?.rating}
+      />
+    </View>
+  );
   const opponentId = match.opponent?.id ?? null;
   const canOpen = Boolean(opponentId && match.opponent?.username);
 
@@ -69,6 +81,7 @@ export function MatchHistoryItem({
         style={({ pressed }) => [styles.compact, pressed && styles.pressed]}
       >
         <View style={[styles.marker, { backgroundColor: colors[color] }]} />
+        {avatar}
         <Text variant="bodyStrong" color="textStrong" numberOfLines={1} style={styles.name}>
           {opponentName}
         </Text>
@@ -91,7 +104,7 @@ export function MatchHistoryItem({
       <View
         style={[styles.marker, { backgroundColor: colors[RESULT_COLOR[match.result ?? 'draw']] }]}
       />
-      <Avatar avatarId={opponentAvatarId} size={36} />
+      {avatar}
       <View style={styles.body}>
         <View style={styles.nameRow}>
           <Text variant="bodyStrong" numberOfLines={1} style={styles.shrink}>
@@ -129,10 +142,12 @@ const styles = StyleSheet.create({
   compact: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
+    gap: spacing.sm,
     height: MATCH_ROW_HEIGHT,
-    paddingVertical: spacing.xs,
+    paddingVertical: spacing.sm,
   },
+  // Ancho fijo: los nombres quedan alineados, con marco o sin él.
+  avatar: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   name: { flex: 1 },
   pressed: { opacity: 0.8 },
   marker: { width: 4, alignSelf: 'stretch', borderRadius: radii.sm },

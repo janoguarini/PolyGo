@@ -1,5 +1,6 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
+import { fetchFrames } from '@/features/profile/playerFrames';
 import { requireSupabase } from '@/lib/supabase';
 
 export interface LeaderboardEntry {
@@ -50,17 +51,6 @@ export async function fetchLeaderboard(
     wins: row.wins,
     position: Number(row.position),
   }));
-}
-
-/**
- * Marcos puestos de esos jugadores. Por RPC: cada usuario sólo lee su propia fila de profiles
- * (20270206120000_security_hardening).
- */
-async function fetchFrames(userIds: string[]): Promise<Map<string, string>> {
-  if (userIds.length === 0) return new Map();
-  const { data, error } = await requireSupabase().rpc('get_profile_frames', { p_ids: userIds });
-  if (error) throw error;
-  return new Map((data ?? []).flatMap((p) => (p.frame_id ? [[p.id, p.frame_id] as const] : [])));
 }
 
 /**

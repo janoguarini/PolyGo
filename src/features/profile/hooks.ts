@@ -26,6 +26,7 @@ import {
   type ProfilePatch,
   type ReportReason,
 } from './api';
+import { withRivalFrames } from './playerFrames';
 
 export const profileKeys = {
   me: (userId: string) => ['profile', 'me', userId] as const,
@@ -183,7 +184,7 @@ export function useMatchHistory(pageSize = MATCH_PAGE_SIZE) {
   const userId = session?.user.id;
   return useInfiniteQuery({
     queryKey: [...profileKeys.matches(userId ?? 'anonymous'), pageSize],
-    queryFn: ({ pageParam }) => fetchMatchHistory(pageParam, pageSize),
+    queryFn: async ({ pageParam }) => withRivalFrames(await fetchMatchHistory(pageParam, pageSize)),
     initialPageParam: null as string | null,
     getNextPageParam: (last) =>
       last.length < pageSize ? undefined : (last[last.length - 1]?.endedAt ?? undefined),

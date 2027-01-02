@@ -182,13 +182,15 @@ export interface MatchHistoryEntry {
   totalAnswers: number;
   ratingDelta: number | null;
   ratingAfter: number | null;
-  /** null si el rival borró su cuenta. */
   /** null si el rival borró su cuenta. Un bot no tiene id (isBot). */
   opponent: {
     id: string | null;
     username: string | null;
     avatarId: string | null;
     isBot: boolean;
+    /** Marco y ELO de un rival real (playerFrames.ts): sólo en el historial que se dibuja. */
+    frameId?: string | null;
+    rating?: number | null;
   } | null;
   opponentScore: number | null;
 }
