@@ -68,7 +68,7 @@ export function CourseMenu({
             pressed && styles.pressed,
           ]}
         >
-          <Text style={styles.flag}>{language.flag}</Text>
+          <Text style={[styles.flag, compact && styles.flagCompact]}>{language.flag}</Text>
           {/* El nombre corto («CHINO»; el entero está en la lista). Si aun así no entra, se achica. */}
           {compact ? null : (
             <Text
@@ -126,13 +126,14 @@ const useStyles = themedStyles(() =>
     language: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
     centered: { alignSelf: 'center' },
     compact: {
-      minHeight: 38,
-      paddingHorizontal: spacing.sm,
+      minHeight: 40,
+      paddingHorizontal: spacing.sm + 2,
       borderRadius: radii.pill,
-      backgroundColor: colors.surfaceRaised,
-      borderWidth: 1,
-      borderColor: colors.border,
+      backgroundColor: colors.surfaceHighlight,
+      borderWidth: 1.5,
+      borderColor: colors.primaryBright,
     },
+    flagCompact: { fontSize: 25, lineHeight: 30 },
     flag: { fontSize: 20, lineHeight: 24 },
     name: { flexShrink: 1 },
     chevronOpen: { transform: [{ rotate: '180deg' }] },

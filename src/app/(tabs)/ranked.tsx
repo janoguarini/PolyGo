@@ -396,7 +396,7 @@ const useStyles = themedStyles(() =>
     backdrop: { position: 'absolute', top: -400, left: 0, right: 0, height: 760 },
     headerBlock: { gap: spacing.sm },
     header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-    title: { flex: 1, fontStyle: 'italic', fontWeight: '900', fontSize: 38, lineHeight: 44 },
+    title: { flex: 1, fontStyle: 'italic', fontWeight: '900', fontSize: 34, lineHeight: 40 },
     season: {
       flexDirection: 'row',
       alignItems: 'center',
