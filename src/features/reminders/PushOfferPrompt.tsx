@@ -24,7 +24,6 @@ const DELAY_MS = 1200;
 export function PushOfferPrompt({ enabled }: { enabled: boolean }) {
   const userId = useAuth().session?.user.id;
   const [visible, setVisible] = useState(false);
-  const [test, setTest] = useState(false);
   const onTabs = useSegments()[0] === '(tabs)';
   const ready = enabled && remindersSupported && onTabs;
 
@@ -34,10 +33,8 @@ export function PushOfferPrompt({ enabled }: { enabled: boolean }) {
     const id = setTimeout(() => {
       void (async () => {
         const practiceTimes = await loadPracticeTimes();
-        const ask = await openPushAsk('prompt', userId, () => cancelled, practiceTimes);
-        if (!ask) return;
+        if (!(await openPushAsk('prompt', userId, () => cancelled, practiceTimes))) return;
         if (cancelled) return releasePushAsk();
-        setTest(ask.test);
         setVisible(true);
       })();
     }, DELAY_MS);
@@ -54,7 +51,6 @@ export function PushOfferPrompt({ enabled }: { enabled: boolean }) {
   return (
     <PushOfferView
       visible={visible}
-      test={test}
       onAccept={() => {
         close();
         void acceptPushOffer('prompt');
@@ -70,13 +66,10 @@ export function PushOfferPrompt({ enabled }: { enabled: boolean }) {
 /** La vista (separada para probarla sin depender de cuándo aparece). */
 export function PushOfferView({
   visible,
-  test = false,
   onAccept,
   onLater,
 }: {
   visible: boolean;
-  /** Prueba «permiso-al-registro»: sin nombrar el máximo por día. */
-  test?: boolean;
   onAccept: () => void;
   onLater: () => void;
 }) {
@@ -91,9 +84,6 @@ export function PushOfferView({
           </View>
           <Text variant="title" align="center" accessibilityRole="header">
             {t.title}
-          </Text>
-          <Text color="text" align="center">
-            {test ? t.bodyTest : t.body}
           </Text>
           <View style={styles.actions}>
             <Button label={t.accept} size="lg" onPress={onAccept} />
@@ -133,6 +123,6 @@ const useStyles = themedStyles(() =>
       justifyContent: 'center',
       backgroundColor: colors.inset,
     },
-    actions: { alignSelf: 'stretch', gap: spacing.sm, marginTop: spacing.xs },
+    actions: { alignSelf: 'stretch', gap: spacing.sm, marginTop: spacing.md },
   }),
 );

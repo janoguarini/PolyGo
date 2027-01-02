@@ -90,6 +90,8 @@ describe('PushOfferPrompt', () => {
     practiced();
     await show();
     expect(screen.getByText(TITLE)).toBeTruthy();
+    // Sólo la pregunta y los botones.
+    expect(screen.queryByText(/Como máximo 2/)).toBeNull();
     expect(mockRequest).not.toHaveBeenCalled();
     await act(async () => {
       await fireEvent.press(screen.getByText('Sí, avísenme'));
@@ -111,12 +113,10 @@ describe('PushOfferPrompt', () => {
     expect(screen.queryByText(TITLE)).toBeNull();
   });
 
-  it('en la prueba «permiso-al-registro» no nombra el máximo y no vuelve a quien ya vio un pedido', async () => {
+  it('en la prueba «permiso-al-registro» no vuelve a quien ya vio un pedido', async () => {
     mockVariant = 'test';
     practiced();
     await show();
-    expect(screen.getByText(/^Ninguno si ya practicaste/)).toBeTruthy();
-    expect(screen.queryByText(/Como máximo 2/)).toBeNull();
     await fireEvent.press(screen.getByText('Ahora no'));
     await screen.unmount();
     jest.setSystemTime(Date.now() + 4 * 86_400_000);

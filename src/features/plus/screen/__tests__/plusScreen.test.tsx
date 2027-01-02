@@ -45,7 +45,7 @@ const mockOpenAsk = jest.fn();
 jest.mock('@/features/push/openAsk', () => ({
   openPushAsk: async (...a: unknown[]) => {
     mockOpenAsk(...a);
-    return mockAsk ? { test: true } : null;
+    return mockAsk;
   },
   releasePushAsk: jest.fn(),
 }));

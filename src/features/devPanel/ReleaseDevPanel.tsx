@@ -225,7 +225,7 @@ export function ReleaseDevPanel() {
       </Modal>
       <StreakLostView {...sheet('streak_lost')} days={12} />
       <RankUpView {...sheet('rank_up')} rating={410} />
-      <PushOfferView {...sheet('prompt')} test />
+      <PushOfferView {...sheet('prompt')} />
       <Modal
         visible={story !== null}
         transparent

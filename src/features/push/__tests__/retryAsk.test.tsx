@@ -120,7 +120,7 @@ it('con la reseña recién pedida, los avisos esperan y después salen; el del c
   await lost(4);
   expect(button()).toBeNull();
   await screen.unmount();
-  expect(await openPushAsk('trial', 'u1', () => false)).toEqual({ test: true });
+  expect(await openPushAsk('trial', 'u1', () => false)).toBe(true);
   releasePushAsk();
   await wait(60_000);
   mockFiles.clear();
