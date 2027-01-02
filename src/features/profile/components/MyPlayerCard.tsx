@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import type { ComponentProps } from 'react';
 
 import { useAuth } from '@/features/auth/AuthProvider';
@@ -26,7 +27,15 @@ export function MyPlayerCard(
       // La liga va en su propia tarjeta (en el Perfil, justo debajo).
       showRank={false}
       subtitle={xp.isError ? null : <PlayerTitle xp={state} choice={titleChoice} />}
-      footer={xp.isError ? null : <PlayerXpPanel xp={state} />}
+      footer={
+        xp.isError ? null : (
+          // Probándote algo en la Tienda no se toca.
+          <PlayerXpPanel
+            xp={state}
+            onPress={props.preview ? undefined : () => router.push('/levels')}
+          />
+        )
+      }
     />
   );
 }

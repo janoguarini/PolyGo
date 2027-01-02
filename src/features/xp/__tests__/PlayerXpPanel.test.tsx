@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import type { XpState } from '../api';
 import { PlayerXpPanel } from '../PlayerXpPanel';
@@ -47,6 +47,16 @@ describe('PlayerXpPanel', () => {
   it('modo PREVIEW conserva la etiqueta', async () => {
     await render(<PlayerXpPanel xp={xp({ preview: true })} />);
     expect(screen.getByText('PREVIEW')).toBeTruthy();
+  });
+
+  it('en tu perfil se toca; en el de otra persona, no', async () => {
+    const onPress = jest.fn();
+    await render(<PlayerXpPanel xp={xp()} onPress={onPress} />);
+    await fireEvent.press(screen.getByRole('button', { name: /Nivel 11/ }));
+    expect(onPress).toHaveBeenCalledTimes(1);
+    await screen.unmount();
+    await render(<PlayerXpPanel xp={xp()} />);
+    expect(screen.queryByRole('button')).toBeNull();
   });
 
   it('nivel máximo', async () => {
