@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
+import { Lock } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 
@@ -14,14 +15,12 @@ import {
   spacing,
   themedStyles,
 } from '@/design-system';
-import { AppImage } from '@/design-system/components/AppImage';
 import { openLesson, useNextLessonId, useStarLessonId } from '@/features/learning/nextLesson';
 import { PolyAmount } from '@/features/polys/PolyAmount';
 import { starChestStrings } from '@/features/starChests/strings';
 import { useLocale, useStrings } from '@/i18n';
 import { track } from '@/lib/analytics';
 
-import { RING_ART_SMALL } from '../achievementArt';
 import { isRankFamily, myMedals, nearness, ringOf, type Medal } from '../families';
 import { useMyAchievements } from '../hooks';
 import { useMedalText } from '../medalText';
@@ -29,7 +28,6 @@ import { medalStrings } from '../medalStrings';
 import { FamilyBadge } from './AchievementBadge';
 
 const BIG = 150;
-const GLOW = BIG + 40;
 const SHORT_DATE: Intl.DateTimeFormatOptions = {
   day: 'numeric',
   month: 'numeric',
@@ -96,15 +94,7 @@ function Detail({
     <>
       <View style={styles.hero}>
         <View style={styles.medal}>
-          <Svg width={GLOW} height={GLOW} style={styles.glow} pointerEvents="none">
-            <Defs>
-              <RadialGradient id="medal-glow" cx="50%" cy="50%" r="50%">
-                <Stop offset="0.55" stopColor={glow} stopOpacity={0.5} />
-                <Stop offset="1" stopColor={glow} stopOpacity={0} />
-              </RadialGradient>
-            </Defs>
-            <Circle cx={GLOW / 2} cy={GLOW / 2} r={GLOW / 2} fill="url(#medal-glow)" />
-          </Svg>
+          <Glow id="medal-glow" size={BIG} spread={20} color={glow} />
           <FamilyBadge family={family} level={level} size={BIG} />
         </View>
         <Text variant="title" align="center" accessibilityRole="header">
@@ -123,7 +113,44 @@ function Detail({
   );
 }
 
-/** Los niveles: el aro de cada uno, su meta y, si ya está, cuándo lo consiguió. */
+/** Resplandor detrás de una medalla de `size`, que sale `spread` de cada lado. */
+function Glow({
+  id,
+  size,
+  spread,
+  color,
+}: {
+  id: string;
+  size: number;
+  spread: number;
+  color: string;
+}) {
+  const full = size + spread * 2;
+  return (
+    <Svg
+      width={full}
+      height={full}
+      style={{ position: 'absolute', left: -spread, top: -spread }}
+      pointerEvents="none"
+    >
+      <Defs>
+        <RadialGradient id={id} cx="50%" cy="50%" r="50%">
+          <Stop offset="0.55" stopColor={color} stopOpacity={0.5} />
+          <Stop offset="1" stopColor={color} stopOpacity={0} />
+        </RadialGradient>
+      </Defs>
+      <Circle cx={full / 2} cy={full / 2} r={full / 2} fill={`url(#${id})`} />
+    </Svg>
+  );
+}
+
+/** De la primera a la última van creciendo; la última, el premio mayor, casi el doble que la primera. */
+const rungWeight = (i: number, last: number) => (i === last ? 1.8 : 1 + (0.2 * i) / last);
+
+/**
+ * Los niveles, todos con su aro de verdad para que se vea lo que viene: a color los conseguidos, con el dibujo
+ * en gris los que faltan. El último va siempre a color y con resplandor. Debajo, su meta y cuándo lo consiguió.
+ */
 function Ladder({ medal: { family, level, dates } }: { medal: Medal }) {
   const styles = useStyles();
   const t = useStrings(medalStrings);
@@ -131,33 +158,52 @@ function Ladder({ medal: { family, level, dates } }: { medal: Medal }) {
   const locale = useLocale();
   const short = new Intl.DateTimeFormat(locale, SHORT_DATE);
   const full = new Intl.DateTimeFormat(locale, FULL_DATE);
+  const [width, setWidth] = useState(0);
+  const last = family.tiers.length - 1;
+  const total = family.tiers.reduce((sum, _, i) => sum + rungWeight(i, last), 0);
+  const unit = Math.min(36, (width - spacing.xs * last) / total);
   return (
-    <View style={styles.ladder}>
+    <View
+      testID="medal-ladder"
+      style={styles.ladder}
+      onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+    >
       {family.tiers.map((tier, i) => {
         const date = dates[i] ? new Date(dates[i]!) : null;
         const done = i < level;
+        const top = i === last;
+        const ring = text.ringId(family, i + 1);
+        const size = Math.floor(unit * rungWeight(i, last));
         return (
           <View
             key={tier.id}
-            style={styles.rung}
+            style={[styles.rung, { flexGrow: rungWeight(i, last) }]}
             accessible
             accessibilityLabel={t.levelA11y(
-              text.ringId(family, i + 1),
+              ring,
               text.amount(family, tier.threshold),
               date ? full.format(date) : null,
             )}
           >
-            <AppImage
-              source={RING_ART_SMALL[done ? ringOf(family, i + 1) : 'locked']}
-              style={styles.ring}
-              resizeMode="contain"
-            />
+            {width > 0 ? (
+              <View style={{ width: size, height: size }}>
+                {top ? (
+                  <Glow id="top-glow" size={size} spread={14} color={TIER_COLORS[ring].light} />
+                ) : null}
+                <FamilyBadge family={family} level={i + 1} size={size} gray={!done && !top} />
+                {top && !done ? (
+                  <View style={styles.lock}>
+                    <Lock color="#FFFFFF" size={11} strokeWidth={2.8} />
+                  </View>
+                ) : null}
+              </View>
+            ) : null}
             <Text
               variant="caption"
-              color={done ? 'textStrong' : i === level ? 'gold' : 'textMuted'}
+              color={i === level ? 'gold' : done || top ? 'textStrong' : 'textMuted'}
               numberOfLines={1}
               adjustsFontSizeToFit
-              style={done || i === level ? styles.strong : undefined}
+              style={done || top || i === level ? styles.strong : undefined}
             >
               {text.number(tier.threshold)}
             </Text>
@@ -165,10 +211,10 @@ function Ladder({ medal: { family, level, dates } }: { medal: Medal }) {
               variant="caption"
               numberOfLines={1}
               adjustsFontSizeToFit
-              minimumFontScale={0.7}
-              style={styles.date}
+              minimumFontScale={0.6}
+              style={[styles.date, top && !date && { color: TIER_COLORS[ring].light }]}
             >
-              {date ? short.format(date) : ' '}
+              {date ? short.format(date) : top ? t.ring(ring) : '\u00a0'}
             </Text>
           </View>
         );
@@ -255,10 +301,21 @@ const useStyles = themedStyles(() =>
     flex: { flex: 1 },
     hero: { alignItems: 'center', gap: spacing.xs },
     medal: { width: BIG, height: BIG, marginBottom: spacing.sm },
-    glow: { position: 'absolute', left: (BIG - GLOW) / 2, top: (BIG - GLOW) / 2 },
-    ladder: { flexDirection: 'row', gap: spacing.xs },
-    rung: { flex: 1, minWidth: 0, alignItems: 'center', gap: 2 },
-    ring: { width: '100%', maxWidth: 38, aspectRatio: 1 },
+    ladder: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.xs, minHeight: 108 },
+    rung: { flexBasis: 0, minWidth: 0, alignItems: 'center', gap: 2 },
+    lock: {
+      position: 'absolute',
+      right: -3,
+      bottom: -3,
+      width: 22,
+      height: 22,
+      borderRadius: 11,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: '#2E1065',
+      borderWidth: 1.5,
+      borderColor: 'rgba(255,255,255,0.7)',
+    },
     strong: { fontWeight: '800' },
     date: { fontSize: 11, lineHeight: 14 },
     next: {

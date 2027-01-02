@@ -17,21 +17,24 @@ const METRIC_BY_ICON = new Map(ACHIEVEMENT_FAMILIES.map((f) => [f.icon, f.metric
 
 /**
  * Medalla de un logro: su dibujo y, encima, el aro del nivel (los de la escalera de Ranked). Sin nivel,
- * el dibujo en gris y el aro bloqueado. Decorativa: quien la usa pone el texto accesible.
+ * el dibujo en gris y el aro bloqueado; con `gray`, el dibujo en gris dentro del aro del nivel (lo que se puede
+ * ganar). Decorativa: quien la usa pone el texto accesible.
  */
 export function FamilyBadge({
   family,
   level,
   size = 64,
+  gray = false,
 }: {
   family: Pick<AchievementFamilyDef, 'icon' | 'colors'>;
   level: number;
   size?: number;
+  gray?: boolean;
 }) {
   useTheme();
   const metric = METRIC_BY_ICON.get(family.icon);
   const small = size < SMALL_BELOW;
-  const art = level <= 0 ? ART_GRAY : small ? ART_SMALL : ART;
+  const art = gray || level <= 0 ? ART_GRAY : small ? ART_SMALL : ART;
   return (
     <View
       style={{ width: size, height: size }}

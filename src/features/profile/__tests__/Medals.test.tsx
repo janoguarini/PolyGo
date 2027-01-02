@@ -52,12 +52,24 @@ const layout = () =>
 
 afterEach(() => __setInterfaceLanguageForTests('es'));
 
+/** Qué se ve en cada nivel, en orden: el dibujo y el aro. */
+const rungs = async () => {
+  await fireEvent(screen.getByTestId('medal-ladder'), 'layout', {
+    nativeEvent: { layout: { width: 345 } },
+  });
+  const files = [...JSON.stringify(screen.toJSON()).matchAll(/achievements\/([\w/]+)\.webp/g)];
+  const names = files.map((m) => m[1]!.replace('small/', '').replace('rings/', ''));
+  // Cada medalla son dos imágenes: dibujo y aro.
+  const pairs = names.flatMap((n, k) => (k % 2 ? [] : [`${n} ${names[k + 1]}`]));
+  return pairs.slice(-6);
+};
+
 describe('mis logros', () => {
   it('la más cerca con lo que falta y sus Polys; las medallas dicen el número real', async () => {
     mockMine = rows({ perfect_lessons: 14, wins: 68 });
     await render(<MyAchievementsCard />);
     await layout();
-    expect(screen.getByText('Logros 2 de 13')).toBeTruthy();
+    expect(screen.getByText('Logros 2 de 12')).toBeTruthy();
     expect(screen.getByText('Suman todos tus idiomas')).toBeTruthy();
     expect(screen.getByText('Te falta 1 para 15 lecciones perfectas')).toBeTruthy();
     expect(screen.getByText('+30')).toBeTruthy();
@@ -73,6 +85,16 @@ describe('mis logros', () => {
     expect(screen.getByText('Medalla de Platino: 68 victorias')).toBeTruthy();
     expect(screen.getByText('Próxima: Esmeralda')).toBeTruthy();
     expect(screen.getByText('Llevas 68 de 100 victorias')).toBeTruthy();
+    // Se ve todo lo que viene: cada aro de su color, en gris lo que falta y el último a color.
+    expect(await rungs()).toEqual([
+      'wins bronze',
+      'wins silver',
+      'wins gold',
+      'wins platinum',
+      'gray/wins emerald',
+      'wins diamond',
+    ]);
+    expect(screen.getByText('Diamante')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Jugar una Ranked' }));
     expect(mockRouter.navigate).toHaveBeenCalledWith('/ranked');
   });
@@ -81,7 +103,7 @@ describe('mis logros', () => {
     mockMine = rows({});
     await render(<MyAchievementsCard />);
     await layout();
-    expect(screen.getByText('Logros 0 de 13')).toBeTruthy();
+    expect(screen.getByText('Logros 0 de 12')).toBeTruthy();
     await fireEvent.press(
       screen.getByRole('button', { name: 'Erudito. Completa lecciones distintas. +10 Polys' }),
     );
@@ -116,7 +138,7 @@ it('logros de otro: la meta de su nivel, porque el servidor no manda cuánto lle
     />,
   );
   await layout();
-  expect(screen.getByText('Logros 1 de 13')).toBeTruthy();
+  expect(screen.getByText('Logros 1 de 12')).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Campeón: 50 victorias' }));
   expect(screen.getByText('Gana partidas Ranked. Tú todavía no la tienes.')).toBeTruthy();
 });
