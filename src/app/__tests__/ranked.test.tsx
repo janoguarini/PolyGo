@@ -39,6 +39,13 @@ jest.mock('@/features/profile/hooks', () => ({
 jest.mock('@/features/ranked/api', () => ({
   useMyLeaderboardPosition: () => ({ data: null, refetch: jest.fn() }),
 }));
+jest.mock('@/features/learning/hooks', () => ({
+  useStudyLanguage: () => ({ code: 'en', flag: '🇺🇸' }),
+}));
+const mockMenu = jest.fn();
+jest.mock('@/features/courses/CourseMenu', () => ({
+  CourseMenu: (p: unknown) => (mockMenu(p), null),
+}));
 jest.mock('@/features/polys/PolysChip', () => ({ PolysChip: () => null }));
 jest.mock('@/lib/useTabPressScroll', () => ({ useTabPressScroll: () => {} }));
 
@@ -57,6 +64,16 @@ beforeEach(() => {
 });
 
 describe('pestaña Ranked', () => {
+  it('en el encabezado, la bandera del idioma que estudia, también si ese idioma no abrió', async () => {
+    mockOpen = false;
+    await render(<RankedScreen />);
+    mockOpen = true;
+    expect(mockMenu).toHaveBeenLastCalledWith({
+      language: { code: 'en', flag: '🇺🇸' },
+      compact: true,
+    });
+  });
+
   it('disponible: ofrece buscar partida y practicar, y no muestra el aviso', async () => {
     mockDisabled = false;
     await render(<RankedScreen />);

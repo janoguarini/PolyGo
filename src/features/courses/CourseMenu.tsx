@@ -14,7 +14,8 @@ import { CourseSwitcher } from './CourseSwitcher';
 import { useCourseList } from './useCourseList';
 
 /**
- * Idioma que estudias, arriba a la izquierda de Aprender. Al apoyar el dedo sale un globo con tus
+ * Idioma que estudias, arriba a la izquierda de Aprender y en el encabezado de Ranked (`compact`: sólo la
+ * bandera, del alto de los otros botones). Al apoyar el dedo sale un globo con tus
  * cursos (cambiar o «+» para agregar otro).
  *
  * Tiene su propio estado y el globo flota (Modal): abrirlo no redibuja Aprender ni empuja el mapa
@@ -22,8 +23,10 @@ import { useCourseList } from './useCourseList';
  */
 export function CourseMenu({
   language,
+  compact = false,
 }: {
   language: { code: string; flag: string; status?: string };
+  compact?: boolean;
 }) {
   const styles = useStyles();
   const t = useStrings(learnStrings);
@@ -51,7 +54,7 @@ export function CourseMenu({
   return (
     <>
       {warm ? <CourseListWarmup /> : null}
-      <View ref={anchor} collapsable={false} style={styles.anchor}>
+      <View ref={anchor} collapsable={false} style={[styles.anchor, compact && styles.centered]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t.studying(name, beta)}
@@ -59,26 +62,34 @@ export function CourseMenu({
           accessibilityState={{ expanded: at !== null }}
           {...press}
           hitSlop={8}
-          style={({ pressed }) => [styles.language, pressed && styles.pressed]}
+          style={({ pressed }) => [
+            styles.language,
+            compact && styles.compact,
+            pressed && styles.pressed,
+          ]}
         >
           <Text style={styles.flag}>{language.flag}</Text>
           {/* El nombre corto («CHINO»; el entero está en la lista). Si aun así no entra, se achica. */}
-          <Text
-            variant="overline"
-            color="primarySoft"
-            numberOfLines={1}
-            adjustsFontSizeToFit
-            minimumFontScale={0.6}
-            style={styles.name}
-          >
-            {shortName(language.code).toUpperCase()}
-            {beta ? ' · BETA' : ''}
-          </Text>
-          <ChevronDown
-            color={colors.primarySoft}
-            size={14}
-            style={at ? styles.chevronOpen : undefined}
-          />
+          {compact ? null : (
+            <Text
+              variant="overline"
+              color="primarySoft"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.6}
+              style={styles.name}
+            >
+              {shortName(language.code).toUpperCase()}
+              {beta ? ' · BETA' : ''}
+            </Text>
+          )}
+          {compact ? null : (
+            <ChevronDown
+              color={colors.primarySoft}
+              size={14}
+              style={at ? styles.chevronOpen : undefined}
+            />
+          )}
         </Pressable>
       </View>
       <Modal transparent visible={at !== null} animationType="none" onRequestClose={close}>
@@ -113,6 +124,15 @@ const useStyles = themedStyles(() =>
   StyleSheet.create({
     anchor: { alignSelf: 'flex-start', maxWidth: '100%' },
     language: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+    centered: { alignSelf: 'center' },
+    compact: {
+      minHeight: 38,
+      paddingHorizontal: spacing.sm,
+      borderRadius: radii.pill,
+      backgroundColor: colors.surfaceRaised,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
     flag: { fontSize: 20, lineHeight: 24 },
     name: { flexShrink: 1 },
     chevronOpen: { transform: [{ rotate: '180deg' }] },

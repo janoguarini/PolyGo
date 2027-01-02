@@ -2,7 +2,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
 import {
   CalendarDays,
-  ChevronRight,
   Gamepad2,
   KeyRound,
   Swords,
@@ -44,6 +43,8 @@ import {
 import { rankedDisabled, rankedOpen } from '@/features/battle/availability';
 import { warmBattleServer } from '@/features/battle/client';
 import { battleStrings } from '@/features/battle/strings';
+import { CourseMenu } from '@/features/courses/CourseMenu';
+import { useStudyLanguage } from '@/features/learning/hooks';
 import { useActiveSeason, useMyProfile } from '@/features/profile/hooks';
 import { seasonEndDate, seasonNumber } from '@/features/profile/season';
 import { PolysChip } from '@/features/polys/PolysChip';
@@ -70,6 +71,7 @@ export default function RankedScreen() {
   const unavailableTitle = useStrings(battleStrings).rankedUnavailableTitle;
   const locale = useLocale();
   const me = useMyProfile();
+  const language = useStudyLanguage();
   const season = useActiveSeason();
   const seasonNo = season.data ? seasonNumber(season.data.name) : null;
   const position = useMyLeaderboardPosition(null);
@@ -102,9 +104,17 @@ export default function RankedScreen() {
 
       <View style={styles.headerBlock}>
         <View style={styles.header}>
-          <Text variant="display" style={styles.title}>
+          <Text
+            variant="display"
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+            style={styles.title}
+          >
             Ranked
           </Text>
+          {/* En qué idioma juegas: el que estudias. Al tocarla salen los otros y el «+». */}
+          <CourseMenu language={language} compact />
           <PolysChip style={styles.chip} />
           <Pressable
             accessibilityRole="button"
@@ -123,7 +133,6 @@ export default function RankedScreen() {
               <Text variant="bodyStrong" style={styles.trophyText}>
                 {position.data?.position ? `#${position.data.position}` : t.top}
               </Text>
-              <ChevronRight color={palette.ink900} size={16} strokeWidth={2.5} />
             </LinearGradient>
           </Pressable>
         </View>
@@ -415,8 +424,7 @@ const useStyles = themedStyles(() =>
       alignItems: 'center',
       gap: spacing.xs,
       minHeight: CHIP_HEIGHT,
-      paddingLeft: spacing.md,
-      paddingRight: spacing.sm,
+      paddingHorizontal: spacing.md,
       borderRadius: radii.pill,
       borderWidth: 1.5,
       borderColor: '#FFF1B8',

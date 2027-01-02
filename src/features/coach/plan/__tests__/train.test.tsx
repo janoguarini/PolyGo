@@ -60,7 +60,9 @@ jest.mock('@/features/learning/speech', () => ({ speak: jest.fn() }));
 jest.mock('@/features/learning/components/SessionPlayer', () => ({ SessionPlayer: () => null }));
 jest.mock('@/features/learning/hooks', () => ({
   useStudyCourse: () => ({ code: 'en-from-es', target: 'en', source: 'es' }),
+  useStudyLanguage: () => ({ code: 'en', flag: '🇺🇸' }),
 }));
+jest.mock('@/features/courses/CourseMenu', () => ({ CourseMenu: () => null }));
 jest.mock('@/features/auth/AuthProvider', () => ({
   useAuth: () => ({ session: { user: { id: 'u1' } } }),
 }));

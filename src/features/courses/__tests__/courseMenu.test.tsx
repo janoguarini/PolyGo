@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { __setInterfaceLanguageForTests, type InterfaceLanguage } from '@/i18n';
 import { getLanguageName } from '@/i18n/languages';
@@ -23,4 +23,11 @@ it.each<[InterfaceLanguage, string]>([
   await render(<CourseMenu language={{ code: 'zh', flag: '🇨🇳' }} />);
   expect(screen.getByText(short)).toBeTruthy();
   expect(screen.getByRole('button', { name: new RegExp(getLanguageName('zh')) })).toBeTruthy();
+});
+
+it('compacto (Ranked): sólo la bandera, y se toca igual', async () => {
+  await render(<CourseMenu compact language={{ code: 'zh', flag: '🇨🇳' }} />);
+  expect(screen.getByText('🇨🇳')).toBeTruthy();
+  expect(screen.queryByText('CHINO')).toBeNull();
+  await fireEvent.press(screen.getByRole('button', { name: /Estudiando Chino/i }));
 });
