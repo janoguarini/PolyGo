@@ -31,7 +31,7 @@ export async function openPushAsk(
     if (source === 'prompt' && test) {
       if (!(await mayAskForPush(source, { practiceTimes, signupTest: true }))) return null;
     }
-    if (cancelled() || !claimPrompt(PROMPT_ID)) return null;
+    if (cancelled() || !claimPrompt(PROMPT_ID, { always: source === 'trial' })) return null;
     const times = await recordPushAsk(source);
     track('push_prompt_shown', { times, source });
     return { test };

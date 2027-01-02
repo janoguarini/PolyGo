@@ -12,6 +12,10 @@ import { resultFoxSize } from '../components/ResultHero';
 
 // Ofrecer los avisos después del festejo se prueba aparte (push/__tests__/retryAsk.test.tsx).
 jest.mock('@/features/push/components/PushAskSheet', () => ({ RankUpAsk: () => null }));
+// La reseña se prueba en storeReview y en rankUpShare.
+jest.mock('@/features/storeReview/ReviewArea', () => ({
+  ReviewArea: (p: { children: React.ReactNode }) => p.children,
+}));
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
 jest.mock('expo-haptics', () => ({
   impactAsync: jest.fn(),

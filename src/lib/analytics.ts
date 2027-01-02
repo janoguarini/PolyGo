@@ -118,6 +118,13 @@ export type AnalyticsEvent =
   | 'retention_offer_shown'
   | 'retention_offer_accepted'
   | 'retention_offer_declined'
+  // Reseñas (src/features/storeReview). «requested» es que se le pidió a la tienda, no que se vio: no avisa.
+  // moment, times (1, 2 o 3 en el año); «returned», ms y sólo Android; «store_opened», from: card | settings.
+  | 'store_review_requested'
+  | 'store_review_returned'
+  | 'store_review_card_shown'
+  | 'store_review_card_dismissed'
+  | 'store_review_store_opened'
   | 'widget_prompt_shown'
   | 'widget_prompt_add'
   | 'widget_prompt_dismissed'

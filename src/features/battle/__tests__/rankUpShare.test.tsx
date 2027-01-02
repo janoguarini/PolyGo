@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import type { BattleFinish, PlayerResult } from '@shared/protocol';
 
@@ -16,7 +16,21 @@ jest.mock('@/features/share/ShareAchievement', () => ({
     return null;
   },
 }));
-jest.mock('@/features/push/components/PushAskSheet', () => ({ RankUpAsk: () => null }));
+/** El pedido de avisos al subir de rango: lo que recibió. */
+let mockAsk: { active: boolean; onSkip: (skipped: true) => void } | null = null;
+jest.mock('@/features/push/components/PushAskSheet', () => ({
+  RankUpAsk: (p: typeof mockAsk) => {
+    mockAsk = p;
+    return null;
+  },
+}));
+let mockMoment: string | null = null;
+jest.mock('@/features/storeReview/ReviewArea', () => ({
+  ReviewArea: (p: { moment: string | null; children: React.ReactNode }) => {
+    mockMoment = p.moment;
+    return p.children;
+  },
+}));
 jest.mock('../components/RankFrameUnlock', () => ({ RankFrameUnlock: () => null }));
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
@@ -58,6 +72,7 @@ const first = { ratingBefore: 0, ratingAfter: 40, placedBefore: false };
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockAsk = mockMoment = null;
   jest.useFakeTimers();
   __setInterfaceLanguageForTests('es');
 });
@@ -94,5 +109,54 @@ describe('compartir después de una Ranked', () => {
       expect(screen.queryByText('Compartir logro')).toBeNull();
       await view.unmount();
     }
+  });
+});
+
+describe('la reseña al terminar una partida', () => {
+  const same = { ratingBefore: 185, ratingAfter: 190 };
+  const close = async () => {
+    await act(async () => jest.advanceTimersByTime(3_000));
+    await fireEvent.press(screen.getByText('¡Vamos!'));
+  };
+
+  it('ganó una Ranked con ELO, sí', async () => {
+    await show(same);
+    expect(mockMoment).toBe('ranked_win');
+  });
+
+  it('derrota, empate, amistosa, práctica y sin ELO, no', async () => {
+    for (const [me, over] of [
+      [{ ...same, outcome: 'loss' }, {}],
+      [{ ...same, outcome: 'draw' }, {}],
+      [same, { friendly: true }],
+      [same, { mode: 'practice' }],
+      [same, { rating: 'unrated' }],
+      [same, { mode: 'bot_practice' }],
+    ] as [Partial<PlayerResult>, Partial<BattleFinish>][]) {
+      await show(me, over);
+      expect(mockMoment).toBeNull();
+      await screen.unmount();
+    }
+  });
+
+  it.each([
+    ['división', {}],
+    ['rango', { ratingBefore: 390, ratingAfter: 410 }],
+    ['entró al ranking', first],
+  ])('subió (%s): después del festejo y sólo si no le toca el pedido de avisos', async (_, me) => {
+    await show(me);
+    expect(mockMoment).toBeNull();
+    await close();
+    expect(mockAsk?.active).toBe(true);
+    expect(mockMoment).toBeNull();
+    await act(async () => mockAsk!.onSkip(true));
+    expect(mockMoment).toBe('rank_up');
+  });
+
+  it('si en el festejo tocó compartir, no', async () => {
+    await show({ ratingBefore: 390, ratingAfter: 410 });
+    await fireEvent.press(screen.getByText('Compartir logro'));
+    await act(async () => mockAsk!.onSkip(true));
+    expect(mockMoment).toBeNull();
   });
 });

@@ -83,6 +83,7 @@ export function RankUpCelebration({
   kind,
   battleId,
   language,
+  onShare,
   onClose,
 }: {
   ratingBefore: number;
@@ -91,6 +92,8 @@ export function RankUpCelebration({
   battleId: string;
   /** Idioma de la partida: el rating es por idioma. null: no se sabe y no se ofrece compartir. */
   language: string | null;
+  /** Tocó «Compartir logro». */
+  onShare?: () => void;
   onClose: () => void;
 }) {
   const t = useStrings(battleStrings);
@@ -225,7 +228,10 @@ export function RankUpCelebration({
             {offerShare ? (
               <Pressable
                 accessibilityRole="button"
-                onPress={() => setSharing(true)}
+                onPress={() => {
+                  setSharing(true);
+                  onShare?.();
+                }}
                 style={({ pressed }) => [
                   styles.button,
                   styles.shareButton,

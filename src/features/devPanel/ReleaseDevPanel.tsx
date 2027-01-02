@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import * as StoreReview from 'expo-store-review';
 import { useState } from 'react';
 import { Modal, StyleSheet } from 'react-native';
 
@@ -16,6 +17,8 @@ import { PushOfferView } from '@/features/reminders/PushOfferPrompt';
 import type { StoryAchievement } from '@/features/share/story/content';
 import { StoryShareView } from '@/features/share/story/StoryShareView';
 import { AfterWinStrip } from '@/features/referrals/AfterWinStrip';
+import { resetReviewHistory } from '@/features/storeReview/history';
+import { ReviewCardView } from '@/features/storeReview/ReviewCard';
 import { useInterfaceLanguage } from '@/i18n';
 
 import { FRIENDS_CASES, FriendsPreview, type FriendsCase } from './FriendsPreview';
@@ -51,6 +54,8 @@ export function ReleaseDevPanel() {
   const [invite, setInvite] = useState<InviteCase | null>(null);
   const [friends, setFriends] = useState<FriendsCase | null>(null);
   const [strip, setStrip] = useState(false);
+  const [reviewCard, setReviewCard] = useState(false);
+  const [reviewNote, setReviewNote] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   if (!forceAllowed()) return null;
 
@@ -64,6 +69,20 @@ export function ReleaseDevPanel() {
         : 'El teléfono no tiene permiso para avisos: actívalo en sus ajustes.',
     );
   };
+  const requestReview = async () => {
+    const available = await StoreReview.isAvailableAsync().catch(() => false);
+    setReviewNote(
+      available
+        ? 'Pedido. La tienda decide si se ve, y no avisa.'
+        : 'Aquí no está disponible (en TestFlight es así siempre).',
+    );
+    if (available) await StoreReview.requestReview().catch(() => {});
+  };
+  const resetReviews = () =>
+    resetReviewHistory().then(
+      () => setReviewNote('Historial borrado. Vuelve a entrar al perfil para ver la tarjeta.'),
+      () => setReviewNote('No se pudo borrar.'),
+    );
   const simulate = (failure: AdFailure | null) => {
     setSimulatedAdFailure(failure);
     // El video que ya estaba cargado no sirve para la prueba.
@@ -148,6 +167,31 @@ export function ReleaseDevPanel() {
       {FRIENDS_CASES.map(([id, label]) => (
         <Button key={id} label={label} variant="secondary" onPress={() => setFriends(id)} />
       ))}
+
+      <Text variant="heading">Reseñas</Text>
+      <Text variant="caption">{reviewNote ?? 'No miden ni gastan los pedidos del año.'}</Text>
+      <Button
+        label="Ver la tarjeta"
+        variant="secondary"
+        onPress={() => setReviewCard(!reviewCard)}
+      />
+      {reviewCard ? (
+        <ReviewCardView
+          seen
+          onPress={() => setReviewNote('Aquí abriría la tienda.')}
+          onClose={() => setReviewCard(false)}
+        />
+      ) : null}
+      <Button
+        label="Pedir el cuadro ahora"
+        variant="secondary"
+        onPress={() => void requestReview()}
+      />
+      <Button
+        label="Borrar el historial de reseñas"
+        variant="secondary"
+        onPress={() => void resetReviews()}
+      />
 
       <Modal
         visible={friends !== null}

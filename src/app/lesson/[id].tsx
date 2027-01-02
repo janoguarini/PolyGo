@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert } from 'react-native';
+import { Alert, StyleSheet } from 'react-native';
 
 import { Button, EmptyState, ErrorState, LoadingState, Screen } from '@/design-system';
 import { withPacedAd } from '@/features/ads';
@@ -26,7 +26,7 @@ import {
   useSubmitSession,
 } from '@/features/learning/hooks';
 import { useDailyLoop } from '@/features/learning/dailyLoop';
-import { lessonXp } from '@/features/learning/path';
+import { lessonStars, lessonXp } from '@/features/learning/path';
 import { pickNewWordHints } from '@/features/learning/newWordHints';
 import { sessionStats, type Attempt, type PlayerState } from '@/features/learning/player';
 import { pickSpeakingExercises } from '@/features/learning/speaking';
@@ -52,6 +52,7 @@ import { useEnergy } from '@/features/plus/api';
 import { saveDeadline } from '@/features/plus/saveDeadline';
 import { energyStrings } from '@/features/plus/strings';
 import { grantLessonPolysInstantly } from '@/features/polys/instantLessonPolys';
+import { ReviewArea } from '@/features/storeReview/ReviewArea';
 import { useStarChests } from '@/features/starChests/api';
 import { LessonStarsRow } from '@/features/starChests/LessonStarsRow';
 import { lessonStarGain, type LessonStarGain } from '@/features/starChests/lessonStars';
@@ -445,8 +446,15 @@ function LessonScreen() {
       ? lessonXp(next.status === 'completed', repeatsBefore + (firstTime ? 0 : 1))
       : undefined;
 
+  // La reseña: guardada con 3 estrellas y sin nada más por ver (cofre, nivel nuevo).
+  const stats = sessionStats(finished.state);
+  const reviewMoment =
+    saved && !problem && !completedChest && !levelUp.expected && lessonStars(stats.accuracy) === 3
+      ? 'lesson_3_stars'
+      : null;
+
   return (
-    <>
+    <ReviewArea moment={reviewMoment} style={styles.results}>
       {/* «Siguiente lección» también abre al instante: la presentación se pide al guardarse ésta. */}
       {hasNext && next ? <WarmLesson lessonId={next.id} confirmed={saved} /> : null}
       {/* Intersticial cada 2 actividades (pacing.ts), al salir de los resultados. */}
@@ -455,7 +463,7 @@ function LessonScreen() {
         <SessionResults
           title={content.data.lesson.title}
           takeaways={content.data.lesson.takeaways}
-          stats={sessionStats(finished.state)}
+          stats={stats}
           durationSeconds={Math.round((finished.endedAt.getTime() - startedAt.getTime()) / 1000)}
           words={content.data.words}
           saving={submit.isPending}
@@ -548,6 +556,8 @@ function LessonScreen() {
           }}
         />
       ) : null}
-    </>
+    </ReviewArea>
   );
 }
+
+const styles = StyleSheet.create({ results: { flex: 1 } });

@@ -3,11 +3,12 @@ import type { ReactNode } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { __setInterfaceLanguageForTests } from '@/i18n';
-import { claimPrompt, releasePrompt } from '@/lib/promptGate';
+import { __resetPromptGate, claimPrompt, releasePrompt, releaseReview } from '@/lib/promptGate';
 
 import { recordPushAsk, recordShared } from '../ask';
 import { RankUpAsk, StreakLostAsk } from '../components/PushAskSheet';
 import { __forgetPushHistory, loadPushHistory } from '../history';
+import { openPushAsk, releasePushAsk } from '../openAsk';
 import { useStreakLost } from '../useStreakLost';
 
 const mockFiles = new Map<string, string>();
@@ -60,6 +61,7 @@ beforeEach(() => {
   jest.useFakeTimers();
   jest.clearAllMocks();
   mockFiles.clear();
+  __resetPromptGate();
   __forgetPushHistory();
   __setInterfaceLanguageForTests('es');
   mockGranted = false;
@@ -94,6 +96,37 @@ it('subida de rango: el nombre del rango, después del festejo', async () => {
   await fireEvent.press(screen.getByText('Ahora no'));
   expect(button()).toBeNull();
   expect(mockRequest).not.toHaveBeenCalled();
+});
+
+it('subida de rango: avisa cuando no se pide (la reseña la espera), y si se pide no', async () => {
+  const onSkip = jest.fn();
+  const ask = (active: boolean) => <RankUpAsk active={active} rating={1210} onSkip={onSkip} />;
+  await render(ask(false), { wrapper });
+  await wait(1500);
+  await screen.rerender(ask(true));
+  await wait(1500);
+  expect(button()).toBeTruthy();
+  expect(onSkip).not.toHaveBeenCalled();
+  await screen.unmount();
+  mockVariant = 'control';
+  await render(ask(true), { wrapper });
+  await wait(1500);
+  expect(button()).toBeNull();
+  expect(onSkip).toHaveBeenCalledWith(true);
+});
+
+it('con la reseña recién pedida, los avisos esperan y después salen; el del cobro sale igual', async () => {
+  releaseReview(true);
+  await lost(4);
+  expect(button()).toBeNull();
+  await screen.unmount();
+  expect(await openPushAsk('trial', 'u1', () => false)).toEqual({ test: true });
+  releasePushAsk();
+  await wait(60_000);
+  mockFiles.clear();
+  __forgetPushHistory();
+  await lost(4);
+  expect(button()).toBeTruthy();
 });
 
 it('no aparece fuera de la prueba, con permiso, el día que compartió, otra vez el mismo día ni tapado', async () => {

@@ -22,6 +22,10 @@ jest.mock('../analysis/BattleAnalysis', () => {
     ),
   };
 });
+// La reseña se prueba en storeReview y en rankUpShare.
+jest.mock('@/features/storeReview/ReviewArea', () => ({
+  ReviewArea: (p: { children: React.ReactNode }) => p.children,
+}));
 jest.mock('@/lib/sounds', () => ({ playSound: jest.fn() }));
 jest.mock('expo-haptics', () => ({
   impactAsync: jest.fn(),

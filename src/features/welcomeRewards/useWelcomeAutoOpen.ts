@@ -6,11 +6,13 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { useLearningSummary } from '@/features/learning/hooks';
 import { fetchMatchHistory } from '@/features/profile/api';
 import { profileKeys } from '@/features/profile/hooks';
+import { claimPrompt, releasePrompt } from '@/lib/promptGate';
 
 import { hasWelcomeRewardToday, useWelcomeRewards } from './api';
 
 /** Una vez por sesión de la app: no vuelve a abrirse si el usuario la cerró sin cobrar. */
 let openedThisSession = false;
+const PROMPT_ID = 'welcome-rewards';
 
 /** Fecha local YYYY-MM-DD de un instante (la misma zona que usa el servidor para `date`). */
 export function localDate(iso: string): string {
@@ -46,6 +48,7 @@ export const canOpenOver = (
  * el día: al menos una lección (o repaso) o una partida Ranked. Se monta en el layout de pestañas,
  * así aparece al volver de la lección o de la partida, en la pestaña donde esté. Nunca tapa una
  * lección o una partida en curso: sólo se abre con una pestaña a la vista.
+ * Con otro aviso abierto o la reseña recién pedida, espera a la próxima vez que se vuelva a una pestaña.
  * Con la migración sin aplicar, el estado es null y no pasa nada.
  */
 export function useWelcomeAutoOpen(enabled: boolean, coachOn = false) {
@@ -61,9 +64,12 @@ export function useWelcomeAutoOpen(enabled: boolean, coachOn = false) {
     if (!show || openedThisSession) return;
     // Deja que la pestaña termine de aparecer antes de presentar la pantalla.
     const id = setTimeout(() => {
+      if (!claimPrompt(PROMPT_ID)) return;
       openedThisSession = true;
       router.push('/welcome-rewards');
+      // Es una pantalla, no una ventana: no le guarda el lugar a los demás.
+      releasePrompt(PROMPT_ID);
     }, 600);
     return () => clearTimeout(id);
-  }, [show]);
+  }, [show, tab]);
 }

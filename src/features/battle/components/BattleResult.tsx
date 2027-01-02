@@ -25,6 +25,8 @@ import { useStrings } from '@/i18n';
 import { playSound } from '@/lib/sounds';
 
 import { BattleAnalysisCard } from '../analysis/BattleAnalysis';
+import { ReviewArea } from '@/features/storeReview/ReviewArea';
+import { battleGivesXp } from '../labels';
 import { RankUpAsk } from '@/features/push/components/PushAskSheet';
 import { RankUpCelebration, rankUpKind } from './RankUpCelebration';
 import { ResultHero } from './ResultHero';
@@ -86,6 +88,16 @@ export function BattleResult({
       ? null
       : rankUpKind(me.ratingBefore, me.ratingAfter, me.placedBefore ?? true, victory);
   const [celebrating, setCelebrating] = useState(rankUp !== null);
+  // La reseña: al ganar con ELO, o al cerrar el festejo si no compartió ni le toca el pedido de avisos.
+  const [shared, setShared] = useState(false);
+  const [pushSkipped, setPushSkipped] = useState(false);
+  const reviewMoment = rankUp
+    ? !celebrating && !shared && pushSkipped
+      ? 'rank_up'
+      : null
+    : victory && battleGivesXp(result)
+      ? 'ranked_win'
+      : null;
   // Ganaste: acorde y vibración cuando cae el zorro (subir de rango ya trae su propio festejo).
   const cheer = victory && rankUp === null;
   useEffect(() => {
@@ -113,7 +125,7 @@ export function BattleResult({
   );
 
   return (
-    <View style={styles.wrap}>
+    <ReviewArea moment={reviewMoment} style={styles.wrap}>
       {heroOutcome ? (
         <ResultHero
           outcome={heroOutcome}
@@ -220,11 +232,14 @@ export function BattleResult({
           kind={rankUp}
           battleId={result.battleId}
           language={language}
+          onShare={() => setShared(true)}
           onClose={() => setCelebrating(false)}
         />
       ) : null}
-      {rankUp ? <RankUpAsk active={!celebrating} rating={me.ratingAfter!} /> : null}
-    </View>
+      {rankUp ? (
+        <RankUpAsk active={!celebrating} rating={me.ratingAfter!} onSkip={setPushSkipped} />
+      ) : null}
+    </ReviewArea>
   );
 }
 

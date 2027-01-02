@@ -1,6 +1,8 @@
 import { act, renderHook } from '@testing-library/react-native';
 import { router, useSegments } from 'expo-router';
 
+import { claimPrompt, releasePrompt, releaseReview } from '@/lib/promptGate';
+
 import { canOpenOver, useWelcomeAutoOpen } from '../useWelcomeAutoOpen';
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn() }, useSegments: jest.fn() }));
@@ -21,15 +23,29 @@ const settle = () => act(async () => jest.advanceTimersByTime(1000));
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => jest.useRealTimers());
 
-it('con el Coach nuevo a la vista espera, y se abre al pasar a otra pestaña', async () => {
+it('espera con el Coach nuevo a la vista, con otro aviso o con la reseña recién pedida; nunca se pierde', async () => {
   at('practice');
   const { rerender } = await renderHook(() => useWelcomeAutoOpen(true, true));
   await settle();
   expect(router.push).not.toHaveBeenCalled();
-  at('ranked');
-  await rerender(undefined);
-  await settle();
+  const goTo = async (tab: string) => {
+    at(tab);
+    await rerender(undefined);
+    await settle();
+  };
+  claimPrompt('push-offer');
+  await goTo('ranked');
+  releasePrompt('push-offer');
+  releaseReview(true);
+  await goTo('friends');
+  expect(router.push).not.toHaveBeenCalled();
+  await act(async () => jest.advanceTimersByTime(60_000));
+  await goTo('ranked');
   expect(router.push).toHaveBeenCalledWith('/welcome-rewards');
+  // Una vez por sesión, y no les guarda el lugar a los demás avisos.
+  await goTo('friends');
+  expect(router.push).toHaveBeenCalledTimes(1);
+  expect(claimPrompt('streak-widget')).toBe(true);
 });
 
 it('con el Coach apagado, en esa pestaña se abre como siempre; en una lección, nunca', () => {

@@ -27,6 +27,9 @@ import { BlockedUsersSection } from '@/features/blocks/BlockedUsersSection';
 import { useChangeInterfaceLanguage } from '@/features/courses/hooks';
 import { CoachDevPanel } from '@/features/coach/plan/CoachDevPanel';
 import { ExperimentsPanel } from '@/features/experiments/ExperimentsPanel';
+import { hasStore } from '@/features/storeReview/activities';
+import { openStoreReview } from '@/features/storeReview/openStore';
+import { storeReviewStrings } from '@/features/storeReview/strings';
 import { feedbackStrings } from '@/features/feedback/strings';
 import { ReleaseDevPanel } from '@/features/devPanel/ReleaseDevPanel';
 import { forceAllowed } from '@/features/experiments/force';
@@ -62,6 +65,7 @@ export default function SettingsScreen() {
   const t = useStrings(settingsStrings);
   const invite = useStrings(inviteFriendsStrings);
   const feedback = useStrings(feedbackStrings);
+  const review = useStrings(storeReviewStrings);
   const { data, isPending, isError, refetch } = useMyProfile();
   const updateSettings = useUpdateSettings();
   const logout = useMutation({ mutationFn: signOut });
@@ -234,6 +238,17 @@ export default function SettingsScreen() {
 
       <Section title={feedback.section}>
         <Group>
+          {hasStore ? (
+            <>
+              <LinkRow
+                emoji="⭐"
+                label={review.row}
+                a11yHint={review.opens}
+                onPress={() => void openStoreReview('settings')}
+              />
+              <Divider />
+            </>
+          ) : null}
           <LinkRow
             emoji="💬"
             label={feedback.row}

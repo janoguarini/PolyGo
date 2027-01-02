@@ -16,6 +16,8 @@ import { createAdsController } from './controller';
 import type { LoadFailure } from './fullscreen';
 import { createInterstitialService } from './interstitial';
 import { nativeAds } from './native';
+import { leaveResults } from '@/features/storeReview/leaving';
+
 import { adGraceEnded, createAdPacer, inAdGrace, type AdActivity } from './pacing';
 import { createRewardedService } from './rewarded';
 import { failingAd, simulatedAdFailure } from './simulateFailure';
@@ -89,10 +91,13 @@ export function recordAdActivity(kind: AdActivity, key: string): void {
   if (adsEnabled) void adPacer.record(kind, key);
 }
 
-/** Envuelve una salida de resultados: primero el intersticial si toca, después `fn`. */
+/**
+ * Envuelve una salida de resultados: primero el intersticial si toca, después `fn`. Si ahí se pidió la
+ * reseña, esta vez sin anuncio: queda pendiente para la próxima salida.
+ */
 export function withPacedAd<A extends unknown[]>(fn: (...args: A) => void): (...args: A) => void {
-  if (!adsEnabled) return fn;
   return (...args: A) => {
+    if (leaveResults() || !adsEnabled) return fn(...args);
     void adPacer.showIfDue().finally(() => fn(...args));
   };
 }

@@ -15,6 +15,7 @@ import {
   StatsRow,
 } from '@/features/profile/components/ProfileSections';
 import { useMyProfile } from '@/features/profile/hooks';
+import { ReviewCard } from '@/features/storeReview/ReviewCard';
 import { StarCard } from '@/features/starChests/StarCard';
 import { useXp } from '@/features/xp/api';
 import { xpPreview } from '@/features/xp/previewGate';
@@ -25,7 +26,7 @@ import { useTabPressScroll } from '@/lib/useTabPressScroll';
  * Perfil propio (Perfil 2.0), en orden de prioridad: encabezado en una fila (marca, racha, Polys y
  * Ajustes); tarjeta del jugador (MyPlayerCard: avatar, marco y fondo equipados y, debajo del dibujo,
  * el nivel global con la barra de XP y lo que falta); rango del idioma que estudia, con su bandera;
- * franja de ranked; idiomas; estrellas; logros; Plus (sólo quien no lo tiene) y competitivo.
+ * franja de ranked; «Califica PolyGo» cada tanto; idiomas; estrellas; logros; Plus (sólo quien no lo tiene) y competitivo.
  * El rango y la franja son de un idioma; las estrellas y los logros suman todos, y lo dicen.
  * Todo con datos del servidor: el XP lo otorga la base (sync_xp) y es independiente del ELO.
  */
@@ -63,6 +64,7 @@ export default function ProfileScreen() {
         <RankSummaryCard rating={rating} language={rating.language_code} interactive />
       ) : null}
       <StatsRow rating={rating} streak={streak ?? 0} />
+      <ReviewCard />
       <LanguagesCard current={profile.target_language} startLevel={startLevel} />
       <StarCard />
       <MyAchievementsCard />

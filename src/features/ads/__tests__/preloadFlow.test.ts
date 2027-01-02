@@ -119,6 +119,26 @@ describe.each(['android', 'ios'] as const)('en %s', (os) => {
     expect(ads.map((a) => a.loads)).toEqual([1, 1, 1, 1]);
   });
 
+  it('si se pidió la reseña, esa salida va sin anuncio y la siguiente sí lo lleva', async () => {
+    const { app, ads, session, leave, shown } = open(new Map());
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { watchLeaving } = require('@/features/storeReview/leaving');
+    app.setAdsGraceProgress(9, 4);
+    await app.adsController.setEligibility('eligible');
+    await session('lesson', 'l1');
+    await session('ranked', 'r1');
+    ads[0]!.finish();
+    const results = watchLeaving(() => {});
+    results.asked();
+    await leave();
+    results.release();
+    expect(shown()).toEqual([]);
+    expect(await app.adPacer.peek()).toEqual({ lesson: 1, ranked: 1, review: 0 });
+    await session('lesson', 'l2');
+    await leave();
+    expect(shown()).toEqual(['closed']);
+  });
+
   it('al reabrir: precarga si falta una sesión o ya toca, en cualquier orden de llegada de los datos', async () => {
     for (const counts of ['{"lesson":1}', '{"ranked":1}', '{"ranked":3}']) {
       for (const graceFirst of [true, false]) {

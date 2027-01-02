@@ -34,9 +34,17 @@ export function StreakLostAsk({ days, onShown }: { days: number | null; onShown:
   return <StreakLostView {...ask} days={shownDays} />;
 }
 
-/** Subió de rango o de división, después del festejo. */
-export function RankUpAsk({ active, rating }: { active: boolean; rating: number }) {
-  return <RankUpView {...useAsk('rank_up', active)} rating={rating} />;
+/** Subió de rango o de división, después del festejo. `onSkip`: esta vez no se pide (que no cambie). */
+export function RankUpAsk({
+  active,
+  rating,
+  onSkip,
+}: {
+  active: boolean;
+  rating: number;
+  onSkip?: (skipped: true) => void;
+}) {
+  return <RankUpView {...useAsk('rank_up', active, undefined, onSkip)} rating={rating} />;
 }
 
 interface AskProps {
@@ -49,6 +57,7 @@ function useAsk(
   source: 'streak_lost' | 'rank_up',
   active: boolean,
   onShown?: () => void,
+  onSkip?: (skipped: true) => void,
 ): AskProps {
   const userId = useAuth().session?.user.id;
   const [visible, setVisible] = useState(false);
@@ -59,11 +68,15 @@ function useAsk(
   }
 
   useEffect(() => {
-    if (!active || !remindersSupported) return;
+    if (!active) return;
     let cancelled = false;
     const id = setTimeout(() => {
+      if (!remindersSupported) return onSkip?.(true);
       void openPushAsk(source, userId, () => cancelled).then((ok) => {
-        if (!ok) return;
+        if (!ok) {
+          if (!cancelled) onSkip?.(true);
+          return;
+        }
         if (cancelled) releasePushAsk();
         else setVisible(true);
       });
@@ -72,7 +85,7 @@ function useAsk(
       cancelled = true;
       clearTimeout(id);
     };
-  }, [active, source, userId]);
+  }, [active, source, userId, onSkip]);
   // Si la pantalla se cierra con la ventana abierta, el lugar queda libre.
   useEffect(() => (visible ? releasePushAsk : undefined), [visible]);
 

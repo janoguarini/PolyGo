@@ -181,8 +181,9 @@ jest.mock('@/features/learning/presentation', () => ({
     p && c ? { byExercise: new Map(), shownOptions: {} } : null,
   toGradedAttempts: () => [],
 }));
+let mockAccuracy = 1;
 jest.mock('@/features/learning/player', () => ({
-  sessionStats: () => ({ accuracy: 1, firstTryCorrect: 3, total: 3, mistakes: [] }),
+  sessionStats: () => ({ accuracy: mockAccuracy, firstTryCorrect: 3, total: 3, mistakes: [] }),
 }));
 jest.mock('@/features/learning/components/SessionPlayer', () => {
   const RN = jest.requireActual('react-native');
@@ -268,6 +269,13 @@ jest.mock('@/features/reminders/practiceLog', () => ({ recordPractice: jest.fn()
 jest.mock('@/features/polys/instantLessonPolys', () => ({ grantLessonPolysInstantly: () => 0 }));
 jest.mock('@/features/xp/api', () => ({ useXp: () => ({ data: undefined }) }));
 jest.mock('@/features/xp/XpRewardCard', () => ({ XpRewardCard: () => null }));
+let mockMoment: string | null = null;
+jest.mock('@/features/storeReview/ReviewArea', () => ({
+  ReviewArea: (p: { moment: string | null; children: React.ReactNode }) => {
+    mockMoment = p.moment;
+    return p.children;
+  },
+}));
 let mockLevelUp = false;
 jest.mock('@/features/xp/useLevelUpGate', () => ({
   useLevelUpGate: () => ({
@@ -343,6 +351,8 @@ beforeEach(() => {
     stars: null,
   });
   mockLevelUp = false;
+  mockAccuracy = 1;
+  mockMoment = null;
   [mockAd, mockAffordable, mockCoachNotice].forEach((f) => f.mockClear());
   Object.defineProperty(mockServer, 'now', { get: () => Date.now(), configurable: true });
   jest.spyOn(AppState, 'addEventListener').mockImplementation((_e, fn) => {
@@ -682,6 +692,51 @@ it('rechazo definitivo con la próxima ya abierta: lo dice y no pide una bloquea
   expect(screen.getByText('Tu lección anterior no se guardó')).toBeTruthy();
   expect(mockServer.starts).toEqual(['l1']);
   expect(events('lesson_save_rejected')).toEqual([{ code: 'incomplete_lesson', resend: false }]);
+});
+
+describe('la reseña al terminar una lección', () => {
+  const finish = async () => {
+    await open('l1');
+    await press('JUGANDO');
+    await settle(3_000);
+  };
+
+  it('guardada con 3 estrellas, sí; antes de guardarse, no', async () => {
+    const save = deferred();
+    mockServer.gate = save.promise;
+    await finish();
+    expect(mockMoment).toBeNull();
+    save.done();
+    await settle(100);
+    expect(mockMoment).toBe('lesson_3_stars');
+  });
+
+  it('90 % son 3 estrellas; 89 % son 2 y no', async () => {
+    mockAccuracy = 0.89;
+    await finish();
+    expect(mockMoment).toBeNull();
+    await view.unmount();
+    mockAccuracy = 0.9;
+    await finish();
+    expect(mockMoment).toBe('lesson_3_stars');
+  });
+
+  it('con un cofre para abrir, una subida de nivel o un problema al guardar, no', async () => {
+    mockServer.stars = { base: 48, opened: [10, 25] };
+    await finish();
+    expect(screen.getByText('Abrir tu cofre')).toBeTruthy();
+    expect(mockMoment).toBeNull();
+    await view.unmount();
+    mockServer.stars = null;
+    mockLevelUp = true;
+    await finish();
+    expect(mockMoment).toBeNull();
+    await view.unmount();
+    mockLevelUp = false;
+    mockServer.fail = network();
+    await finish();
+    expect(mockMoment).toBeNull();
+  });
 });
 
 describe('cofres de estrellas', () => {

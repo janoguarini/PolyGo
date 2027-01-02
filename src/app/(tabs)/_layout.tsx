@@ -25,7 +25,6 @@ import { useStarChests } from '@/features/starChests/api';
 import { starChestStrings } from '@/features/starChests/strings';
 import { usePushOpen, useReminderSync } from '@/features/reminders/hooks';
 import { PushOfferPrompt } from '@/features/reminders/PushOfferPrompt';
-import { useStoreReviewPrompt } from '@/features/storeReview/useStoreReviewPrompt';
 import { useTrialNotice } from '@/features/plus/useTrial';
 import { useWelcomeAutoOpen } from '@/features/welcomeRewards/useWelcomeAutoOpen';
 import { useStreakAlertSync } from '@/features/widgets/useStreakAlertSync';
@@ -73,8 +72,6 @@ export default function TabsLayout() {
   const tourPending = useTourPending(userId);
   // Tocar un aviso abre su pantalla (el permiso se ofrece abajo, en PushOfferPrompt).
   usePushOpen();
-  // Valorar la app: tras 5 actividades entre lecciones y Ranked (o racha 7, Plata, 1 unidad), una sola vez; nunca sobre el tutorial.
-  useStoreReviewPrompt(!tourPending);
   // El título elegido (antes sólo en el teléfono) se sube una vez: así lo ven los demás.
   useSyncTitleChoice(userId);
   // País detectado (cuenta de la tienda; si no, región del teléfono). Visible por defecto; sólo se oculta.
