@@ -109,15 +109,15 @@ var LANGUAGES = [
     support: { code: "en", targetName: "Spanish" }
   },
   {
-    // Alemán A1–B1 (docs/DE_A1_A2.md, docs/DE_B1.md): abierto con la versión 1.0 de la app. Sin
-    // Ranked (no hay banco de Word Rush en alemán): la pestaña muestra «Próximamente».
+    // Alemán A1–B1 (docs/DE_A1_A2.md, docs/DE_B1.md): abierto con la versión 1.0 de la app.
+    // Ranked desde la 1.1.0 (docs/RANKED_DE_JA.md; languages.ranked_available).
     code: "de",
     name: "Alemán",
     inName: "en alemán",
     alName: "al alemán",
     flag: "🇩🇪",
     status: "available",
-    ranked: false,
+    ranked: true,
     speechLocale: "de-DE",
     script: "latin",
     variant: "Alemán estándar de Alemania",
@@ -125,14 +125,14 @@ var LANGUAGES = [
   },
   {
     // Japonés A1–B1 (docs/JA_A1_A2.md, docs/JA_B1.md), con romaji encima: abierto con la versión 1.0
-    // de la app. Sin Ranked, como el alemán.
+    // de la app. Ranked desde la 1.1.0, como el alemán.
     code: "ja",
     name: "Japonés",
     inName: "en japonés",
     alName: "al japonés",
     flag: "🇯🇵",
     status: "available",
-    ranked: false,
+    ranked: true,
     speechLocale: "ja-JP",
     script: "ja",
     variant: "Japonés estándar (hiragana, katakana y kanji básicos, con romaji)",
@@ -9790,7 +9790,7 @@ var GROUPS = {
     会议 会意|权利 权力|报复 抱负|形式 形势|树 数 束|进 近|里 理 礼 李|油 游 由|带 戴 代`,
   ja: `え へ|かぜ 風邪|来ます 着ます きます|に 二|さん 三|は わ|を お|ご 五|いち 一|し 四|はな 花 鼻|
     はし 橋 箸|あめ 雨 飴|かみ 紙 髪 神|いま 今 居間|あつい 暑い 熱い 厚い|はやい 早い 速い|
-    き 木 気|ひ 日 火|かう 買う 飼う|きる 切る 着る|みる 見る 診る|きく 聞く 聴く 菊|せき 席 咳`
+    き 木 気|ひ 日 火|かう 買う 飼う|きる 切る 着る|みる 見る 診る|きく 聞く 聴く 菊|せき 席 咳|はち ハチ 八|くも クモ 雲|さい サイ|雇う 野党`
 };
 var clean = (s) => s.normalize("NFC").toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,;:!?¿¡…。，、？！]/g, " ").replace(/\s+/g, " ").trim();
 var index = new Map(

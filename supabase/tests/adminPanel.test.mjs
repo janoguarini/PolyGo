@@ -283,11 +283,23 @@ test('nadie puede darse el rol: ni escribir admin.*, ni llamar la guardia, ni ha
     ),
     /permission denied/,
   );
+  // Ni con el nombre visible: desde 20270407 (nombres libres) hay un solo nombre y no se repite.
+  await assert.rejects(
+    asUser(
+      'authenticated',
+      normal,
+      'aal2',
+      `update public.profiles set display_name = 'janitogap' where id = $1`,
+      [normal],
+    ),
+    /username_taken/,
+  );
+  // Uno parecido sí puede, y tampoco da nada.
   await asUser(
     'authenticated',
     normal,
     'aal2',
-    `update public.profiles set display_name = 'janitogap' where id = $1`,
+    `update public.profiles set display_name = 'janitogap fan' where id = $1`,
     [normal],
   );
   await rejects(callRpc('authenticated', normal, 'aal2', rpcs()[1]), /admin_forbidden/);
@@ -554,7 +566,7 @@ test('usuarios: búsqueda, filtros, internas marcadas y ficha sin email ni token
   const { r: found } = await asAdmin(
     `select public.admin_users_list('janitogap', '{}', true, 'username', 10, 0) as r`,
   );
-  // Encuentra la cuenta (marcada interna) y también al usuario común que se puso ese nombre visible.
+  // Encuentra la cuenta (marcada interna) y también al usuario común que se puso un nombre parecido.
   assert.equal(found.rows.find((x) => x.username === 'janitogap').internal, true);
   assert.ok(found.rows.some((x) => x.username === 'normal' && !x.internal));
   const { r: hidden } = await asAdmin(

@@ -94,15 +94,15 @@ var LANGUAGES = [
     support: { code: "en", targetName: "Spanish" }
   },
   {
-    // Alemán A1–B1 (docs/DE_A1_A2.md, docs/DE_B1.md): abierto con la versión 1.0 de la app. Sin
-    // Ranked (no hay banco de Word Rush en alemán): la pestaña muestra «Próximamente».
+    // Alemán A1–B1 (docs/DE_A1_A2.md, docs/DE_B1.md): abierto con la versión 1.0 de la app.
+    // Ranked desde la 1.1.0 (docs/RANKED_DE_JA.md; languages.ranked_available).
     code: "de",
     name: "Alemán",
     inName: "en alemán",
     alName: "al alemán",
     flag: "🇩🇪",
     status: "available",
-    ranked: false,
+    ranked: true,
     speechLocale: "de-DE",
     script: "latin",
     variant: "Alemán estándar de Alemania",
@@ -110,14 +110,14 @@ var LANGUAGES = [
   },
   {
     // Japonés A1–B1 (docs/JA_A1_A2.md, docs/JA_B1.md), con romaji encima: abierto con la versión 1.0
-    // de la app. Sin Ranked, como el alemán.
+    // de la app. Ranked desde la 1.1.0, como el alemán.
     code: "ja",
     name: "Japonés",
     inName: "en japonés",
     alName: "al japonés",
     flag: "🇯🇵",
     status: "available",
-    ranked: false,
+    ranked: true,
     speechLocale: "ja-JP",
     script: "ja",
     variant: "Japonés estándar (hiragana, katakana y kanji básicos, con romaji)",
