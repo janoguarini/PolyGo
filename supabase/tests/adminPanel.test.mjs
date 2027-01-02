@@ -568,7 +568,7 @@ test('usuarios: búsqueda, filtros, internas marcadas y ficha sin email ni token
   );
   // Encuentra la cuenta (marcada interna) y también al usuario común que se puso un nombre parecido.
   assert.equal(found.rows.find((x) => x.username === 'janitogap').internal, true);
-  assert.ok(found.rows.some((x) => x.username === 'normal' && !x.internal));
+  assert.ok(found.rows.some((x) => x.id === normal && !x.internal));
   const { r: hidden } = await asAdmin(
     `select public.admin_users_list('janitogap', '{}', false, 'username', 10, 0) as r`,
   );
