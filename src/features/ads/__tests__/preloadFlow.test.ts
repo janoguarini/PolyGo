@@ -84,11 +84,11 @@ describe.each(['android', 'ios'] as const)('en %s', (os) => {
   it('la primera oportunidad de cada persona ya encuentra el anuncio cargado', async () => {
     const { app, ads, session, leave, shown } = open(new Map());
     await app.adsController.setEligibility('eligible');
-    app.setAdsGraceProgress(2, 0);
+    app.setAdsGraceProgress(1, 0);
     await session('lesson', 'l3');
     await leave();
     expect(ads).toHaveLength(0); // en gracia no se pide nada
-    app.setAdsGraceProgress(3, 0);
+    app.setAdsGraceProgress(2, 0);
     await tick();
     expect(ads.map((a) => a.loads)).toEqual([1]); // terminó la gracia
     ads[0]!.finish();
@@ -152,8 +152,8 @@ describe.each(['android', 'ios'] as const)('en %s', (os) => {
       new Map([['polygo.adPacing.v1', '{"lesson":2}']]),
     );
     await app.adsController.setEligibility('excluded');
+    app.setAdsGraceProgress(1, 0);
     app.setAdsGraceProgress(2, 0);
-    app.setAdsGraceProgress(3, 0);
     app.prepareInterstitial();
     await session('lesson', 'a');
     await leave();

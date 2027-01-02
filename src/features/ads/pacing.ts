@@ -9,10 +9,11 @@ import { Platform } from 'react-native';
  * el emparejamiento ni una partida). Si cuando toca no hay anuncio cargado, queda pendiente para la
  * próxima salida de resultados. Plus y Sin publicidad nunca ven anuncios (adsCanServe).
  *
- * Gracia: hasta que la cuenta sume 3 entre lecciones completadas y partidas de Ranked (3 lecciones,
- * 3 Ranked, 2 Ranked y 1 lección…) no hay intersticiales ni se cuenta nada (ni lecciones, ni Ranked, ni
+ * Gracia: hasta que la cuenta sume 2 entre lecciones completadas y partidas de Ranked (2 lecciones,
+ * 2 Ranked o una de cada una) no hay intersticiales ni se cuenta nada (ni lecciones, ni Ranked, ni
  * repasos). Así quien sólo juega Ranked también sale de la gracia (antes contaban sólo las lecciones y
- * nunca veía un intersticial). El video opcional de energía sí está desde el primer día.
+ * nunca veía un intersticial). Así el primero sale recién en la 4.ª
+ * actividad. El video opcional de energía sí está desde el primer día.
  *
  * Precarga: no se espera a que toque. Se pide una actividad antes (o sea, tras la primera), al terminar la
  * gracia y al abrir la app si ya toca o falta una. Antes se pedía recién al tocar, unos segundos antes de
@@ -20,7 +21,7 @@ import { Platform } from 'react-native';
  */
 
 /** Lecciones completadas + partidas de Ranked (en total, según el servidor) antes del primer intersticial. */
-export const AD_GRACE_SESSIONS = 3;
+export const AD_GRACE_SESSIONS = 2;
 
 /**
  * ¿Sigue en gracia? Con las lecciones solas alcanza para salir; si no alcanzan y todavía no llegó el dato

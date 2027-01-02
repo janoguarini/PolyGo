@@ -43,7 +43,7 @@ export const interstitialAd = createInterstitialService({
 
 /**
  * Lecciones completadas y partidas de Ranked de la cuenta (del servidor), para la gracia: sin
- * intersticiales hasta que sumen 3 (pacing.ts).
+ * intersticiales hasta que sumen 2 (pacing.ts).
  */
 let lessonsCompleted: number | undefined;
 let rankedPlayed: number | undefined;

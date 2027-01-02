@@ -56,7 +56,7 @@ export function AdsBootstrap() {
   const userId = session?.user.id ?? null;
   useEffect(() => setAdsUser(userId), [userId]);
 
-  // Gracia del intersticial: sin anuncios hasta sumar 3 entre lecciones y partidas de Ranked (pacing.ts).
+  // Gracia del intersticial: sin anuncios hasta sumar 2 entre lecciones y partidas de Ranked (pacing.ts).
   const lessonsCompleted = useLearningSummary().data?.lessons_completed;
   const rankedPlayed = useMyRankedGamesPlayed(signedIn).data;
   useEffect(
