@@ -27,6 +27,7 @@ import {
 } from '@/features/learning/hooks';
 import { useDailyLoop } from '@/features/learning/dailyLoop';
 import { lessonStars, lessonXp } from '@/features/learning/path';
+import { shownUnlocks } from '@/features/profile/families';
 import { pickNewWordHints } from '@/features/learning/newWordHints';
 import { sessionStats, type Attempt, type PlayerState } from '@/features/learning/player';
 import { pickSpeakingExercises } from '@/features/learning/speaking';
@@ -198,7 +199,7 @@ function LessonScreen() {
     Boolean(finished) &&
       submit.isSuccess &&
       !completedChest &&
-      !submit.data.achievements_unlocked?.length &&
+      shownUnlocks(submit.data.achievements_unlocked).length === 0 &&
       !levelUp.expected,
   );
 
@@ -470,7 +471,7 @@ function LessonScreen() {
           saveError={null}
           saveProblem={problem}
           saved={saved}
-          achievements={submit.data?.achievements_unlocked ?? []}
+          achievements={shownUnlocks(submit.data?.achievements_unlocked)}
           onRetrySave={() => save(finished.attempts, finished.graded)}
           extra={<WritingPracticeCard lessonId={id} />}
           reward={

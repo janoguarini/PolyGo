@@ -70,7 +70,7 @@ describe('Logros de otro jugador', () => {
     }));
     await render(<PlayerAchievementsScreen />);
     expect(screen.getByText('Logros de ana')).toBeTruthy();
-    expect(screen.getByText('1 de 13')).toBeTruthy();
+    expect(screen.getByText('1 de 12')).toBeTruthy();
     await fireEvent(screen.getByTestId('medal-grid'), 'layout', {
       nativeEvent: { layout: { width: 360 } },
     });

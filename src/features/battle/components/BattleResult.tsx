@@ -20,6 +20,7 @@ import {
   themedStyles,
 } from '@/design-system';
 import { TierBadge } from '@/features/profile/components/AchievementBadge';
+import { shownUnlocks } from '@/features/profile/families';
 import { useRankLabels } from '@/features/ranked/strings';
 import { useStrings } from '@/i18n';
 import { playSound } from '@/lib/sounds';
@@ -88,6 +89,7 @@ export function BattleResult({
       ? null
       : rankUpKind(me.ratingBefore, me.ratingAfter, me.placedBefore ?? true, victory);
   const [celebrating, setCelebrating] = useState(rankUp !== null);
+  const unlocked = shownUnlocks(result.achievementsUnlocked);
   // La reseña: al ganar con ELO, o al cerrar el festejo si no compartió ni le toca el pedido de avisos.
   const [shared, setShared] = useState(false);
   const [pushSkipped, setPushSkipped] = useState(false);
@@ -185,13 +187,13 @@ export function BattleResult({
         />
       ) : null}
 
-      {result.achievementsUnlocked.length > 0 ? (
+      {unlocked.length > 0 ? (
         <Animated.View entering={calmEnter(300)}>
           <Card style={[styles.gap, styles.achievements]} accessibilityLabel={t.newAchievements}>
             <Text variant="overline" color="gold">
-              {t.achievementsUnlocked(result.achievementsUnlocked.length)}
+              {t.achievementsUnlocked(unlocked.length)}
             </Text>
-            {result.achievementsUnlocked.map((a) => (
+            {unlocked.map((a) => (
               <View key={a.id} style={styles.row}>
                 <TierBadge id={a.id} size={52} />
                 <Text variant="bodyStrong" color="textStrong">

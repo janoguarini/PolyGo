@@ -11,7 +11,6 @@ import type { MatchResult } from './stats';
 
 const EN_FAMILY_TITLES: Record<string, string> = {
   best_streak_days: 'On fire',
-  goal_days: 'Goal getter',
   lessons_completed: 'Scholar',
   perfect_lessons: 'Perfectionist',
   stars_earned: 'Collector',
@@ -27,7 +26,6 @@ const EN_FAMILY_TITLES: Record<string, string> = {
 
 const PT_FAMILY_TITLES: Record<string, string> = {
   best_streak_days: 'Pegando fogo',
-  goal_days: 'Focado na meta',
   lessons_completed: 'Erudito',
   perfect_lessons: 'Perfeccionista',
   stars_earned: 'Colecionador',
@@ -43,7 +41,6 @@ const PT_FAMILY_TITLES: Record<string, string> = {
 
 const IT_FAMILY_TITLES: Record<string, string> = {
   best_streak_days: 'In fiamme',
-  goal_days: 'Obiettivo centrato',
   lessons_completed: 'Erudito',
   perfect_lessons: 'Perfezionista',
   stars_earned: 'Collezionista',
@@ -59,7 +56,6 @@ const IT_FAMILY_TITLES: Record<string, string> = {
 
 const FR_FAMILY_TITLES: Record<string, string> = {
   best_streak_days: 'En feu',
-  goal_days: 'Objectif atteint',
   lessons_completed: 'Érudit',
   perfect_lessons: 'Perfectionniste',
   stars_earned: 'Collectionneur',

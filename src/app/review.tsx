@@ -78,6 +78,7 @@ import { buildReviewExercises } from '@/features/learning/review';
 import { pickSpeakingExercises } from '@/features/learning/speaking';
 import { SessionLanguageProvider } from '@/features/learning/SessionLanguageProvider';
 import { useCelebrationGate } from '@/features/learning/useCelebrationGate';
+import { shownUnlocks } from '@/features/profile/families';
 import { chargePracticeEnergy, useEnergy } from '@/features/plus/api';
 import { NoEnergyState } from '@/features/plus/components/NoEnergyState';
 import { plusHref } from '@/features/plus/plusLink';
@@ -545,7 +546,7 @@ function ServerReviewScreen({ mode, focus }: { mode: ReviewMode; focus?: ReviewF
         saving={submit.isPending}
         saveError={submit.error}
         saved={submit.isSuccess}
-        achievements={submit.data?.achievements_unlocked ?? []}
+        achievements={shownUnlocks(submit.data?.achievements_unlocked)}
         onRetrySave={() => save(finished.state)}
         extra={
           <>

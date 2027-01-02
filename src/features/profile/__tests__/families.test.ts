@@ -5,10 +5,12 @@ import {
   byNearness,
   earnedCount,
   familyOfAchievement,
+  isRetiredTitle,
   levelPolys,
   myMedals,
   nearestMedal,
   ringOf,
+  shownUnlocks,
   theirMedals,
   topMedals,
 } from '../families';
@@ -79,9 +81,9 @@ describe('mis medallas', () => {
     expect(wins.dates.filter(Boolean)).toHaveLength(4);
   });
 
-  it('cuenta logros, no niveles: 12 de 13', () => {
+  it('cuenta logros, no niveles: 12 de 12', () => {
     const medals = myMedals(mine(JANITOGAP));
-    expect([earnedCount(medals), medals.length]).toEqual([12, 13]);
+    expect([earnedCount(medals), medals.length]).toEqual([12, 12]);
   });
 
   it('la más cerca es valor / próxima meta, sin contar Escalador ni las completas', () => {
@@ -129,10 +131,33 @@ describe('mis medallas', () => {
   });
 
   it('«Ver todos»: lo más cercano primero, lo completo después y lo sin empezar al final', () => {
-    const order = names(byNearness(myMedals(mine({ ...JANITOGAP, reviews_completed: 100 }))));
+    const order = names(
+      byNearness(myMedals(mine({ ...JANITOGAP, reviews_completed: 100, wins: 0 }))),
+    );
     expect(order[0]).toBe('perfect_lessons');
     expect(order.at(-2)).toBe('reviews_completed');
-    expect(order.at(-1)).toBe('goal_days');
+    expect(order.at(-1)).toBe('wins');
+  });
+});
+
+describe('«Objetivo cumplido», que ya no se muestra', () => {
+  const goal = { id: 'goal_1', unlocked_at: '2026-12-01T12:00:00Z' };
+
+  it('ni en los míos ni en los de otro, aunque lo tenga', () => {
+    expect(names(myMedals(mine({ goal_days: 5 })))).not.toContain('goal_days');
+    const theirs = theirMedals([goal]);
+    expect(names(theirs)).not.toContain('goal_days');
+    expect([earnedCount(theirs), theirs.length]).toEqual([0, 12]);
+  });
+
+  it('ni como logro nuevo; los demás, sí', () => {
+    expect(shownUnlocks([goal, { id: 'first_win' }])).toEqual([{ id: 'first_win' }]);
+    expect(shownUnlocks(undefined)).toEqual([]);
+  });
+
+  it('ni en la actividad de amigos', () => {
+    expect(isRetiredTitle('Objetivo cumplido · Nivel 2')).toBe(true);
+    expect(isRetiredTitle('Campeón · Nivel 2')).toBe(false);
   });
 });
 
@@ -165,7 +190,7 @@ it('logros de otro: niveles con su fecha, sin cuánto lleva', () => {
   const medals = theirMedals(
     ['first_win', 'wins_10', 'streak_3', 'desconocido'].map((id) => ({ id, unlocked_at: at })),
   );
-  expect(medals).toHaveLength(ACHIEVEMENT_FAMILIES.length);
+  expect(medals).toHaveLength(12);
   expect(earnedCount(medals)).toBe(2);
   expect(medals.find((m) => m.family.metric === 'wins')).toMatchObject({
     level: 2,

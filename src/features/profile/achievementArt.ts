@@ -7,7 +7,6 @@ type Art = Record<string, ImageSourcePropType>;
 
 export const ART: Art = {
   best_streak_days: require('../../../assets/profile/achievements/best_streak_days.webp'),
-  goal_days: require('../../../assets/profile/achievements/goal_days.webp'),
   lessons_completed: require('../../../assets/profile/achievements/lessons_completed.webp'),
   perfect_lessons: require('../../../assets/profile/achievements/perfect_lessons.webp'),
   stars_earned: require('../../../assets/profile/achievements/stars_earned.webp'),
@@ -24,7 +23,6 @@ export const ART: Art = {
 /** 128 px, para medallas de menos de 44. */
 export const ART_SMALL: Art = {
   best_streak_days: require('../../../assets/profile/achievements/small/best_streak_days.webp'),
-  goal_days: require('../../../assets/profile/achievements/small/goal_days.webp'),
   lessons_completed: require('../../../assets/profile/achievements/small/lessons_completed.webp'),
   perfect_lessons: require('../../../assets/profile/achievements/small/perfect_lessons.webp'),
   stars_earned: require('../../../assets/profile/achievements/small/stars_earned.webp'),
@@ -41,7 +39,6 @@ export const ART_SMALL: Art = {
 /** Sin nivel: el mismo dibujo, gris y apagado (iOS no tiene filtro de grises; va hecho en la imagen). */
 export const ART_GRAY: Art = {
   best_streak_days: require('../../../assets/profile/achievements/gray/best_streak_days.webp'),
-  goal_days: require('../../../assets/profile/achievements/gray/goal_days.webp'),
   lessons_completed: require('../../../assets/profile/achievements/gray/lessons_completed.webp'),
   perfect_lessons: require('../../../assets/profile/achievements/gray/perfect_lessons.webp'),
   stars_earned: require('../../../assets/profile/achievements/gray/stars_earned.webp'),

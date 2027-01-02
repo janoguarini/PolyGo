@@ -23,6 +23,20 @@ export interface Medal {
 
 export type MyMedal = Medal & { value: number };
 
+/**
+ * «Objetivo cumplido» no se muestra más (1.1.0): ni en los perfiles ni como logro nuevo. La base lo sigue
+ * dando y las versiones anteriores lo muestran, por eso sigue en el catálogo compartido.
+ */
+const RETIRED = ACHIEVEMENT_FAMILIES.find((f) => f.metric === 'goal_days')!;
+const SHOWN = ACHIEVEMENT_FAMILIES.filter((f) => f !== RETIRED);
+
+/** Los logros recién desbloqueados que se muestran. */
+export const shownUnlocks = <T extends { id: string }>(unlocked: readonly T[] | undefined): T[] =>
+  (unlocked ?? []).filter((a) => familyOfAchievement(a.id) !== RETIRED);
+
+/** El mismo, cuando sólo llega su nombre en español (actividad de amigos). */
+export const isRetiredTitle = (title: string) => title.startsWith(RETIRED.title);
+
 const familyByTier = new Map(
   ACHIEVEMENT_FAMILIES.flatMap((family) => family.tiers.map((tier) => [tier.id, family] as const)),
 );
@@ -52,7 +66,7 @@ export const levelPolys = (level: number) =>
  */
 export function myMedals(achievements: readonly Achievement[]): MyMedal[] {
   const byId = new Map(achievements.map((a) => [a.id, a]));
-  return ACHIEVEMENT_FAMILIES.flatMap((family) => {
+  return SHOWN.flatMap((family) => {
     const rows = family.tiers.map((tier) => byId.get(tier.id));
     if (rows.every((r) => !r)) return [];
     const level = rows.filter((r) => r?.unlockedAt).length;
@@ -71,7 +85,7 @@ export function myMedals(achievements: readonly Achievement[]): MyMedal[] {
 /** Los logros de otro jugador, con los que todavía no tiene en nivel 0. */
 export function theirMedals(unlocked: readonly { id: string; unlocked_at: string }[]): Medal[] {
   const dates = new Map(unlocked.map((a) => [a.id, a.unlocked_at]));
-  return ACHIEVEMENT_FAMILIES.map((family) => ({
+  return SHOWN.map((family) => ({
     family,
     level: family.tiers.filter((t) => dates.has(t.id)).length,
     next: family.tiers.find((t) => !dates.has(t.id)) ?? null,

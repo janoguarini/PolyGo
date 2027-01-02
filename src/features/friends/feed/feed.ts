@@ -1,5 +1,7 @@
 import { getRank } from '@shared/ranking';
 
+import { isRetiredTitle } from '@/features/profile/families';
+
 import type { FriendActivity } from '../social';
 
 /** Lo que logró un amigo. Sin `eventKey` no se felicita: base sin la función, o con el interruptor apagado. */
@@ -28,7 +30,7 @@ const time = (e: FeedEvent): number => {
 /** Cruzar 100 puntos no siempre cambia el rango que se ve: eso no es una subida. */
 const isShown = (e: FeedEvent): e is FeedRow => {
   if (!(KINDS as readonly string[]).includes(e.kind)) return false;
-  if (e.kind === 'achievement') return Boolean(e.label);
+  if (e.kind === 'achievement') return Boolean(e.label) && !isRetiredTitle(e.label!);
   if (e.value === null) return false;
   if (e.kind !== 'rank_up') return true;
   return e.value2 !== null && getRank(e.value).label !== getRank(e.value2).label;
