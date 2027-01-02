@@ -12,8 +12,9 @@ export function useMedalText() {
   const t = useStrings(medalStrings);
   const a = useStrings(achievementStrings);
   const format = new Intl.NumberFormat(useLocale());
-  // Con los cofres prendidos, Coleccionista no paga Polys: los pagan ellos.
-  const chests = Boolean(useStarChests().data);
+  // Desde el primer cofre abierto, Coleccionista no paga Polys: los pagan ellos. Hasta ahí sí, igual que la
+  // base (20270521120000_collector_first_chest).
+  const chests = Boolean(useStarChests().data?.opened.length);
   const inChests = (m: Medal) => chests && m.family.metric === 'stars_earned';
   const number = (n: number) => format.format(n);
   const amount = (family: AchievementFamilyDef, n: number) =>

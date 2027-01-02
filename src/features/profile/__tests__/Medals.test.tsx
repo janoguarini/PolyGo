@@ -143,9 +143,9 @@ it('logros de otro: la meta de su nivel, porque el servidor no manda cuánto lle
   expect(screen.getByText('Gana partidas Ranked. Tú todavía no la tienes.')).toBeTruthy();
 });
 
-it('con los cofres prendidos, Coleccionista dice dónde están sus Polys y no los promete', async () => {
+it('desde el primer cofre abierto, Coleccionista dice dónde están sus Polys y no los promete', async () => {
   mockMine = rows({ stars_earned: 64 });
-  mockChests = { total: 64, opened: [], ready: [], next: { stars: 100, polys: 50 } };
+  mockChests = { total: 64, opened: [10], ready: [], next: { stars: 100, polys: 50 } };
   await render(<MyAchievementsCard />);
   await layout();
   await fireEvent.press(screen.getByRole('button', { name: 'Coleccionista: 64 estrellas' }));
@@ -153,5 +153,17 @@ it('con los cofres prendidos, Coleccionista dice dónde están sus Polys y no lo
   expect(screen.queryByText('+30')).toBeNull();
   await fireEvent.press(screen.getByRole('button', { name: 'Sumar estrellas' }));
   expect(mockOpenLesson).toHaveBeenCalledWith('l5');
+  mockChests = null;
+});
+
+it('con los cofres prendidos pero ninguno abierto, Coleccionista sigue pagando y lo muestra', async () => {
+  mockMine = rows({ stars_earned: 64 });
+  mockChests = { total: 64, opened: [], ready: [], next: { stars: 100, polys: 50 } };
+  await render(<MyAchievementsCard />);
+  await layout();
+  await fireEvent.press(screen.getByRole('button', { name: 'Coleccionista: 64 estrellas' }));
+  // En la tarjeta de la más cerca y en la hoja.
+  expect(screen.getAllByLabelText('+30 Polys')).toHaveLength(2);
+  expect(screen.queryByText('Los Polys de tus estrellas están en los cofres')).toBeNull();
   mockChests = null;
 });
