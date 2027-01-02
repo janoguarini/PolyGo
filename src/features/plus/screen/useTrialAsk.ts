@@ -53,7 +53,7 @@ export function useTrialAsk(userId: string, onDone: () => void) {
       // Con esto, los avisos de siempre ya cuentan con el de la prueba.
       if (started) qc.setQueryData(trialKey(userId), started);
       if (!started || !pendingNotice(started, locale)) return onDone();
-      if (!(await openPushAsk('trial', userId, () => false))) return onDone();
+      if (!(await openPushAsk('trial', () => false))) return onDone();
       setTrial(started);
     },
     accept: () => {

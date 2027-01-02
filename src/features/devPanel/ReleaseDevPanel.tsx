@@ -31,7 +31,7 @@ const ASKS: [Ask, string][] = [
   ['signup', 'Al terminar el registro'],
   ['streak_lost', 'Perdió la racha'],
   ['rank_up', 'Subió de rango'],
-  ['prompt', 'La ventana de siempre'],
+  ['prompt', 'Al volver de practicar'],
 ];
 const FAILURES: [AdFailure | null, string][] = [
   ['error', 'El video falla (error de Google)'],

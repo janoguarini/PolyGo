@@ -18,7 +18,7 @@ import { smartStrings } from './smartStrings';
 import { reminderStrings } from './strings';
 
 /**
- * El calendario nuevo (prueba «avisos-nuevos»). Todo se programa en el teléfono, en su hora local, para los
+ * El calendario nuevo. Todo se programa en el teléfono, en su hora local, para los
  * próximos 30 días y suponiendo que no vuelve a entrar; se rehace al abrir la app y al practicar.
  *
  * Cada día tiene un turno (la hora que eligió) y, si la racha está en juego, la última llamada de las 21.
@@ -77,7 +77,7 @@ export interface PlanInput extends StreakState {
   ctx: PlanContext;
   practiceTimes: readonly number[];
   track: PushTrack;
-  /** Le toca «Tu racha muere en 40 minutos» en lugar de la última llamada. */
+  /** «Tu racha muere en 40 minutos» en lugar de la última llamada, si cumple lastMomentEligible. */
   lastMoment?: boolean;
   trial?: PlannedReminder | null;
   /** Días que ya son del aviso de la prueba: no sale ningún otro. */
@@ -136,7 +136,7 @@ function streakDaysAtRisk(input: StreakState) {
   return { first, last: first + free };
 }
 
-/** ¿Hoy le puede tocar el de último momento? (para entrar en la prueba sólo si corresponde). */
+/** ¿Hoy le puede tocar el de último momento? */
 export function lastMomentEligible(input: Pick<PlanInput, 'prefs' | 'track'> & StreakState) {
   const risk = streakDaysAtRisk(input);
   const choseNight = Boolean(input.prefs.chosen) && input.prefs.hour >= LAST_CALL_HOUR;

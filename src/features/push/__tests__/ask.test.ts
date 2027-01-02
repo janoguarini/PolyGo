@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
-import { ASK_MAX, PROMPT_AGAIN_MS, decidePushAsk, mayAskForPush, recordPushAsk } from '../ask';
+import { ASK_MAX, decidePushAsk, mayAskForPush, recordPushAsk } from '../ask';
 import { __forgetPushHistory, loadPushHistory, type PushHistory } from '../history';
 import { requestPhonePermission, refreshPermission } from '../permission';
 
@@ -102,18 +102,11 @@ describe('cuándo se pide', () => {
     expect(ask({ source: 'rank_up', ...h({ times: ASK_MAX, lastAt }) })).toBe(false);
   });
 
-  it('la ventana de siempre: después de practicar, dos veces y a los 3 días', () => {
+  it('la ventana al volver de practicar: sólo quien practicó y nunca vio un pedido', () => {
     const base = { source: 'prompt' as const, practiceTimes: [T0 - 1] };
-    const lastAt = T0 - PROMPT_AGAIN_MS;
     expect(ask(base)).toBe(true);
     expect(ask({ ...base, practiceTimes: [] })).toBe(false);
-    expect(ask({ ...base, ...h({ times: 1, lastAt }) })).toBe(true);
-    expect(ask({ ...base, ...h({ times: 1, lastAt: lastAt + 1 }) })).toBe(false);
-    expect(ask({ ...base, practiceTimes: [lastAt - 1], ...h({ times: 1, lastAt }) })).toBe(false);
-    expect(ask({ ...base, ...h({ times: 2, lastAt }) })).toBe(false);
-    // En la prueba nueva sólo la ve quien nunca vio un pedido.
-    expect(ask({ ...base, signupTest: true })).toBe(true);
-    expect(ask({ ...base, signupTest: true, ...h({ times: 1, lastAt }) })).toBe(false);
+    expect(ask({ ...base, ...h({ times: 1, lastAt: T0 - 30 * DAY }) })).toBe(false);
   });
 });
 

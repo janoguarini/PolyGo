@@ -6,7 +6,6 @@ import { useEffect } from 'react';
 import { track } from '@/lib/analytics';
 
 import { useAuth } from '@/features/auth/AuthProvider';
-import { EXPERIMENTS, useBackgroundExperiment } from '@/features/experiments';
 import { useLearningSummary } from '@/features/learning/hooks';
 import { trialNoticeAt, type ActiveTrial } from '@/features/plus/trial';
 import { useTrialState } from '@/features/plus/useTrial';
@@ -24,9 +23,8 @@ import {
   syncReminders,
   type PushData,
 } from './notifications';
-import { lastMomentEligible } from './plan';
 import { useDayKey, usePlanContext } from './planContext';
-import { EMPTY_TRACK, markPushOpened } from './pushTrack';
+import { markPushOpened } from './pushTrack';
 import { useSmartInput } from './smartContext';
 import type { ReminderPrefs, TrialReminder } from './schedule';
 
@@ -79,6 +77,17 @@ export function trialReminder(trial: ActiveTrial | null, locale: string): TrialR
 }
 
 /**
+ * Lo que usan los avisos. `ctx`: los datos del calendario nuevo (plan.ts), para quien dio el permiso; null
+ * mientras falten, y entonces vale el de siempre (schedule.ts).
+ */
+export function useAvisosInput() {
+  const granted = useNotificationsGranted();
+  const summary = useLearningSummary().data;
+  const smart = useSmartInput(summary?.streak_days, summary?.active_today);
+  return { granted, smart, ctx: usePlanContext(granted, smart) };
+}
+
+/**
  * Mantiene programados los recordatorios según la racha de hoy: se reprograma al abrir la app,
  * al terminar una sesión (el resumen se refresca) y al cambiar la preferencia. Se cancelan sólo al
  * cerrar sesión o cambiar de cuenta (notifications.ts): que las pestañas se desmonten no dice nada,
@@ -87,7 +96,7 @@ export function trialReminder(trial: ActiveTrial | null, locale: string): TrialR
 export function useReminderSync() {
   const prefs = useReminderPrefs();
   // Al conceder el permiso se programa enseguida: puede ser lo último que haga antes de cerrar la app.
-  const granted = useNotificationsGranted();
+  const { granted, smart, ctx } = useAvisosInput();
   const summary = useLearningSummary();
   const p = prefs.data;
   const streakDays = summary.data?.streak_days;
@@ -96,35 +105,12 @@ export function useReminderSync() {
   const freezePending = summary.data?.freeze_pending ?? 0;
   // Los textos se arman al programar: al cambiar el idioma de la interfaz se reprograman.
   const language = useInterfaceLanguage();
-  // Push inteligente: horario de oro + el mensaje más fuerte del día (smart.ts).
-  const smart = useSmartInput(streakDays, activeToday);
   const trial = useTrialState();
   const locale = useLocale();
   const day = useDayKey();
-  // Calendario nuevo: sólo quien puede recibir avisos entra en la prueba.
-  const inNew =
-    useBackgroundExperiment(EXPERIMENTS.newPushes, granted && smart !== undefined) === 'test';
-  const ctx = usePlanContext(inNew, smart);
-  // Quien tiene «Salva tu racha» del servidor ya recibe ese cartel a las 22: ni el de las 23:20 ni la prueba.
-  // Mientras no se sabe (null), tampoco entra.
-  const lockAlert = useStreakAlertOn(useAuth().session?.user.id ?? null);
-  const lastMomentVariant = useBackgroundExperiment(
-    EXPERIMENTS.lastMoment,
-    Boolean(
-      lockAlert === false &&
-      ctx &&
-      p &&
-      lastMomentEligible({
-        prefs: p,
-        track: EMPTY_TRACK,
-        streakDays: ctx.streakDays,
-        activeToday: ctx.activeToday,
-        streakFreezes,
-        freezePending,
-      }),
-    ),
-  );
-  const lastMoment = lockAlert !== true && lastMomentVariant === 'test';
+  // Quien tiene «Salva tu racha» del servidor ya recibe ese cartel a las 22: no le toca el de último momento.
+  // Mientras no se sabe (null), tampoco. Si la racha está en juego lo mira plan.ts.
+  const lastMoment = useStreakAlertOn(useAuth().session?.user.id ?? null) === false;
 
   useEffect(() => {
     if (!p || streakDays === undefined || activeToday === undefined) return;

@@ -34,7 +34,7 @@ const dayKey = () => {
   return `${d.toDateString()} ${d.getTimezoneOffset()}`;
 };
 
-/** Lo que el calendario nuevo necesita además de lo de siempre. null: apagado o faltan datos. */
+/** Lo que el calendario nuevo necesita además de lo de siempre. null: sin permiso o faltan datos. */
 export function usePlanContext(
   enabled: boolean,
   smart: { ctx: SmartContext; practiceTimes: number[] } | undefined,

@@ -29,13 +29,6 @@ jest.mock('@/lib/installFile', () => ({
   readInstallFile: async (k: string) => JSON.parse(mockStore.get(k) ?? 'null'),
   writeInstallFile: async (k: string, v: unknown) => void mockStore.set(k, JSON.stringify(v)),
 }));
-jest.mock('@/features/auth/AuthProvider', () => ({
-  useAuth: () => ({ session: { user: { id: 'u1' } } }),
-}));
-let mockVariant: 'control' | 'test' | null = null;
-jest.mock('@/features/experiments/enter', () => ({
-  enterExperiment: async () => ({ variant: mockVariant, forced: false }),
-}));
 const mockRequest = jest.fn();
 jest.mock('../notifications', () => ({
   remindersSupported: true,
@@ -63,7 +56,6 @@ beforeEach(() => {
   mockStore.clear();
   __forgetPushHistory();
   mockSegment = '(tabs)';
-  mockVariant = null;
   __setInterfaceLanguageForTests('es');
   (Notifications.getPermissionsAsync as jest.Mock).mockResolvedValue({
     granted: false,
@@ -113,8 +105,7 @@ describe('PushOfferPrompt', () => {
     expect(screen.queryByText(TITLE)).toBeNull();
   });
 
-  it('en la prueba «permiso-al-registro» no vuelve a quien ya vio un pedido', async () => {
-    mockVariant = 'test';
+  it('no vuelve a quien ya vio un pedido, aunque pasen días y practique', async () => {
     practiced();
     await show();
     await fireEvent.press(screen.getByText('Ahora no'));
@@ -123,11 +114,6 @@ describe('PushOfferPrompt', () => {
     practiced();
     await show();
     expect(screen.queryByText(TITLE)).toBeNull();
-    // Fuera de la prueba, como hoy: la segunda vez sí.
-    mockVariant = 'control';
-    await screen.unmount();
-    await show();
-    expect(screen.getByText(TITLE)).toBeTruthy();
   });
 
   it('con otro aviso abierto espera, sin gastar el ofrecimiento', async () => {

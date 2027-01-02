@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 
 import { languageConfig } from '@shared/languages';
 
-import { EXPERIMENTS, useExperiment } from '@/features/experiments';
 import { useStudyCourse } from '@/features/learning/hooks';
 import { useMyProfile } from '@/features/profile/hooks';
 import { mayAskForPush } from '@/features/push/ask';
@@ -16,9 +15,9 @@ import { useFinishTour, useNextLessonId } from './tour';
 import { TrialMatchScreen } from './trial/TrialMatchScreen';
 
 /**
- * Tutorial de las cuentas nuevas: una partida de prueba contra un bot (se puede saltar), en la prueba
- * «permiso-al-registro» la hora de los avisos, y un cartel que muestra el camino de lecciones. Al cerrarlo llegan las 100 Polys de bienvenida, haya ganado, perdido o
- * saltado la partida.
+ * Tutorial de las cuentas nuevas: una partida de prueba contra un bot (se puede saltar), la hora de los
+ * avisos y un cartel que muestra el camino de lecciones. Al cerrarlo llegan las 100 Polys de bienvenida,
+ * haya ganado, perdido o saltado la partida.
  */
 export function Tutorial({ userId }: { userId: string | undefined }) {
   const finish = useFinishTour(userId);
@@ -36,10 +35,9 @@ export function Tutorial({ userId }: { userId: string | undefined }) {
   useEffect(() => {
     if (mayAsk === null) void mayAskForPush('signup').then(setMayAsk);
   }, [mayAsk]);
-  const askHour = useExperiment(EXPERIMENTS.signupPermission, mayAsk).variant === 'test';
 
   if (played === null) return <TrialMatchScreen gift={firstTime} onDone={setPlayed} />;
-  if (askHour && !asked) return <SignupPushScreen onDone={() => setAsked(true)} />;
+  if (mayAsk && !asked) return <SignupPushScreen onDone={() => setAsked(true)} />;
 
   const choose = (next: 'lesson' | 'ranked' | 'exit') => {
     track('tutorial_next_chosen', { next, played_trial: played });

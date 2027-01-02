@@ -7,7 +7,6 @@ import { getRank } from '@shared/ranking';
 
 import { Button, RankEmblem, Text, colors, spacing, themedStyles } from '@/design-system';
 import { AppImage } from '@/design-system/components/AppImage';
-import { useAuth } from '@/features/auth/AuthProvider';
 import { useRankLabels } from '@/features/ranked/strings';
 import { acceptPushOffer } from '@/features/reminders/acceptPush';
 import { remindersSupported } from '@/features/reminders/notifications';
@@ -59,7 +58,6 @@ function useAsk(
   onShown?: () => void,
   onSkip?: (skipped: true) => void,
 ): AskProps {
-  const userId = useAuth().session?.user.id;
   const [visible, setVisible] = useState(false);
   const [shown, setShown] = useState(false);
   if (visible && !shown) {
@@ -72,7 +70,7 @@ function useAsk(
     let cancelled = false;
     const id = setTimeout(() => {
       if (!remindersSupported) return onSkip?.(true);
-      void openPushAsk(source, userId, () => cancelled).then((ok) => {
+      void openPushAsk(source, () => cancelled).then((ok) => {
         if (!ok) {
           if (!cancelled) onSkip?.(true);
           return;
@@ -85,7 +83,7 @@ function useAsk(
       cancelled = true;
       clearTimeout(id);
     };
-  }, [active, source, userId, onSkip]);
+  }, [active, source, onSkip]);
   // Si la pantalla se cierra con la ventana abierta, el lugar queda libre.
   useEffect(() => (visible ? releasePushAsk : undefined), [visible]);
 

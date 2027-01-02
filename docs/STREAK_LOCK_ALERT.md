@@ -8,13 +8,13 @@ sale del resumen del servidor (`get_learning_summary`) que ya usa la app.
 
 ## Dos piezas
 
-| | Widget de bloqueo «Salva tu racha» | Live Activity «Salva tu racha» |
-|---|---|---|
-| Qué es | Widget WidgetKit (`accessoryRectangular`, `accessoryInline`) | Banner de ActivityKit (como el de Duolingo) + Dynamic Island |
-| Color | **Monocromo**: iOS dibuja los widgets de bloqueo en modo *vibrant* (desatura todo) | **A color**: las 4 ilustraciones del zorro triste |
-| Cómo aparece | El usuario lo agrega una vez (ver abajo) | La app la arranca; con la app cerrada, el servidor por push (parte B) |
-| Cuándo alerta | Siempre presente; alerta en las últimas 2 h si el día sigue pendiente | Sólo en las últimas 2 h, con el día pendiente |
-| Archivos | `src/widgets/PolygoStreakAlert.ios.tsx` | `src/widgets/StreakAlertActivity.ios.tsx` |
+|               | Widget de bloqueo «Salva tu racha»                                                 | Live Activity «Salva tu racha»                                        |
+| ------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Qué es        | Widget WidgetKit (`accessoryRectangular`, `accessoryInline`)                       | Banner de ActivityKit (como el de Duolingo) + Dynamic Island          |
+| Color         | **Monocromo**: iOS dibuja los widgets de bloqueo en modo _vibrant_ (desatura todo) | **A color**: las 4 ilustraciones del zorro triste                     |
+| Cómo aparece  | El usuario lo agrega una vez (ver abajo)                                           | La app la arranca; con la app cerrada, el servidor por push (parte B) |
+| Cuándo alerta | Siempre presente; alerta en las últimas 2 h si el día sigue pendiente              | Sólo en las últimas 2 h, con el día pendiente                         |
+| Archivos      | `src/widgets/PolygoStreakAlert.ios.tsx`                                            | `src/widgets/StreakAlertActivity.ios.tsx`                             |
 
 Reglas, textos (5 idiomas) y contenido, compartidos con el servidor: `shared/streakAlert.ts`.
 Línea de tiempo y plan de la app: `src/features/widgets/streakAlert.ts` (tests: `__tests__/streakAlert.test.ts`).
@@ -39,8 +39,8 @@ El teléfono en el servidor: `streakAlertDevice.ts`. Imágenes: `assets/widgets/
 
 ## Cómo se agrega
 
-- **Widget:** mantener presionada la pantalla de bloqueo → *Personalizar* → *Pantalla de bloqueo* →
-  tocar la zona de widgets → *PolyGo* → *Salva tu racha*. La app no puede agregarlo sola (iOS no lo
+- **Widget:** mantener presionada la pantalla de bloqueo → _Personalizar_ → _Pantalla de bloqueo_ →
+  tocar la zona de widgets → _PolyGo_ → _Salva tu racha_. La app no puede agregarlo sola (iOS no lo
   permite).
 - **Live Activity:** no se agrega: aparece sola. El usuario puede desactivarla en Ajustes → PolyGo →
   Actividades en vivo.
@@ -51,7 +51,7 @@ El teléfono en el servidor: `streakAlertDevice.ts`. Imágenes: `assets/widgets/
   todo va en la línea de tiempo programada y el contador es el temporizador nativo.
 - Widgets de bloqueo: monocromos (vibrant). No hay forma de mostrarlos a color.
 - Live Activities: sólo se pueden arrancar con la app en primer plano, salvo por push-to-start (iOS
-  17.2+). Duran como máximo 8 h activas; quedan *stale* a la medianoche (`staleDate`) y muestran
+  17.2+). Duran como máximo 8 h activas; quedan _stale_ a la medianoche (`staleDate`) y muestran
   «¡Mañana hay revancha!» hasta que la app o el servidor las cierren.
 - Si el usuario las desactivó en Ajustes, `start` falla en silencio y queda sólo el widget.
 
@@ -71,7 +71,7 @@ tiempo no se repite, porque pudo haber llegado.
 
 **Registro.** `register_streak_alert_device`: token push-to-start, zona horaria, entorno de Apple y las URIs de
 las 4 imágenes. Responde si el aviso está prendido para esa cuenta: con eso la app sabe si le toca
-`ultimo-momento`. Al apagar los recordatorios o cerrar sesión, `forget_streak_alert_device`.
+el aviso de último momento. Al apagar los recordatorios o cerrar sesión, `forget_streak_alert_device`.
 
 **Token de cierre.** Con una actividad en curso la app guarda su token (`save_streak_alert_activity`). Va sin
 sesión, con el identificador del teléfono, porque iOS puede despertar la app con el iPhone bloqueado y ahí el
@@ -99,12 +99,12 @@ medianoche. El contenido es el de expo-widgets:
 }
 ```
 
-| Apple contesta | Qué se hace |
-|---|---|
-| 200 | Contado como `delivered` en `push_sends` (`streak_alert` o `streak_alert_end`) |
-| 410, `BadDeviceToken` | Se borra el teléfono; se vuelve a registrar al abrir la app |
-| Sin red, 429, 5xx | Se reintenta en la vuelta siguiente, hasta las 22:45 |
-| Clave, topic o entorno mal | A `push_problems` (🚨 en Salud técnica), sin reintentar |
+| Apple contesta             | Qué se hace                                                                    |
+| -------------------------- | ------------------------------------------------------------------------------ |
+| 200                        | Contado como `delivered` en `push_sends` (`streak_alert` o `streak_alert_end`) |
+| 410, `BadDeviceToken`      | Se borra el teléfono; se vuelve a registrar al abrir la app                    |
+| Sin red, 429, 5xx          | Se reintenta en la vuelta siguiente, hasta las 22:45                           |
+| Clave, topic o entorno mal | A `push_problems` (🚨 en Salud técnica), sin reintentar                        |
 
 **Secretos de la función:** `APNS_KEY` (el archivo .p8), `APNS_KEY_ID` y `APNS_TEAM_ID`. Si falta alguno no se
 manda nada y queda anotado `ApnsNotConfigured`.

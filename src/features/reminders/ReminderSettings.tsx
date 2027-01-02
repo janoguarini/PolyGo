@@ -1,16 +1,13 @@
 import * as Linking from 'expo-linking';
-import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { Button, Card, Text, colors, radii, spacing, themedStyles } from '@/design-system';
-import { EXPERIMENTS, useExperiment } from '@/features/experiments';
 import { useStrings } from '@/i18n';
 import { toUserMessage } from '@/lib/errors';
 
-import { useNotificationsGranted, useReminderPrefs, useSetReminderPrefs } from './hooks';
+import { useAvisosInput, useReminderPrefs, useSetReminderPrefs } from './hooks';
 import { remindersSupported } from './notifications';
 import { turnTime } from './plan';
-import { loadPracticeTimes } from './practiceLog';
 import { DEFAULT_REMINDER, PLAN_HOURS, REMINDER_HOURS, formatReminderTime } from './schedule';
 import { reminderStrings } from './strings';
 
@@ -20,20 +17,16 @@ export function ReminderSettings() {
   const t = useStrings(reminderStrings);
   const prefs = useReminderPrefs();
   const update = useSetReminderPrefs();
-  const granted = useNotificationsGranted();
-
-  // Con el calendario nuevo se muestra la hora que de verdad vale (la suya, su costumbre o las 14).
-  const inNew = useExperiment(EXPERIMENTS.newPushes, granted).variant === 'test';
-  const [times, setTimes] = useState<number[]>([]);
-  useEffect(() => void loadPracticeTimes().then(setTimes), []);
+  const { granted, smart, ctx } = useAvisosInput();
 
   if (!remindersSupported) return null;
   const saved = prefs.data ?? DEFAULT_REMINDER;
   // Sin permiso del teléfono no llega nada: el interruptor se ve apagado (al prenderlo se pide). Los
   // avisos inteligentes no tienen interruptor: llegan solos a quien aceptó las notificaciones.
+  // Con el calendario nuevo se muestra la hora que de verdad vale (la suya, su costumbre o las 14).
   const current = {
     ...saved,
-    ...(inNew ? turnTime(saved, times, new Date()) : null),
+    ...(ctx ? turnTime(saved, smart?.practiceTimes ?? [], new Date()) : null),
     enabled: saved.enabled && granted,
   };
   const blocked = update.data === 'blocked';
@@ -60,7 +53,7 @@ export function ReminderSettings() {
 
       {current.enabled ? (
         <View style={styles.hours} accessibilityRole="radiogroup" accessibilityLabel={t.schedule}>
-          {(inNew ? PLAN_HOURS : REMINDER_HOURS).map((hour) => {
+          {(ctx ? PLAN_HOURS : REMINDER_HOURS).map((hour) => {
             const selected = current.hour === hour && current.minute === 0;
             return (
               <Pressable

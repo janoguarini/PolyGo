@@ -83,7 +83,7 @@ export function useStreakPushTest(active: boolean): { ask: boolean; settled: boo
     if (userId) void deviceStorage.setItem(seenKey(userId), '1').catch(() => {});
     track('streak_start_shown', { first: info.first, can_ask: info.canAsk });
     if (!ask) return;
-    // Cuenta como ofrecida desde que se ve: la ventana de siempre no aparece por unos días.
+    // Cuenta como ofrecida desde que se ve: la ventana al volver de practicar ya no aparece.
     void recordPushAsk('streak').then((times) =>
       track('push_prompt_shown', { times, source: 'streak' }),
     );

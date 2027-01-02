@@ -28,14 +28,6 @@ jest.mock('@/features/auth/AuthProvider', () => ({
   useAuth: () => ({ session: { user: { id: mockUser } } }),
 }));
 jest.mock('@/lib/analytics', () => ({ track: jest.fn() }));
-let mockVariant: string | null = 'test';
-const mockEnter = jest.fn();
-jest.mock('@/features/experiments/enter', () => ({
-  enterExperiment: async () => {
-    mockEnter();
-    return { variant: mockVariant };
-  },
-}));
 const mockRequest = jest.fn();
 jest.mock('@/features/reminders/notifications', () => ({
   remindersSupported: true,
@@ -66,7 +58,6 @@ beforeEach(() => {
   __setInterfaceLanguageForTests('es');
   mockGranted = false;
   mockUser = 'u1';
-  mockVariant = 'test';
   mockRequest.mockReturnValue('granted');
 });
 afterEach(() => jest.useRealTimers());
@@ -108,7 +99,7 @@ it('subida de rango: avisa cuando no se pide (la reseña la espera), y si se pid
   expect(button()).toBeTruthy();
   expect(onSkip).not.toHaveBeenCalled();
   await screen.unmount();
-  mockVariant = 'control';
+  // El mismo día no se pide otra vez.
   await render(ask(true), { wrapper });
   await wait(1500);
   expect(button()).toBeNull();
@@ -120,7 +111,7 @@ it('con la reseña recién pedida, los avisos esperan y después salen; el del c
   await lost(4);
   expect(button()).toBeNull();
   await screen.unmount();
-  expect(await openPushAsk('trial', 'u1', () => false)).toBe(true);
+  expect(await openPushAsk('trial', () => false)).toBe(true);
   releasePushAsk();
   await wait(60_000);
   mockFiles.clear();
@@ -129,31 +120,23 @@ it('con la reseña recién pedida, los avisos esperan y después salen; el del c
   expect(button()).toBeTruthy();
 });
 
-it('no aparece fuera de la prueba, con permiso, el día que compartió, otra vez el mismo día ni tapado', async () => {
+it('no aparece con permiso, el día que compartió, otra vez el mismo día ni tapado', async () => {
   const nothing = async () => {
     await lost(4);
     expect(button()).toBeNull();
     await screen.unmount();
   };
-  mockVariant = 'control';
-  await nothing();
-  mockVariant = null;
-  await nothing();
-  mockVariant = 'test';
   mockGranted = true;
   await nothing();
   mockGranted = false;
   claimPrompt('otra');
   await nothing();
   releasePrompt('otra');
-  mockEnter.mockClear();
   await recordShared();
   await nothing();
   jest.setSystemTime(Date.now() + 86_400_000);
   await recordPushAsk('signup');
   await nothing();
-  // A quien no le toca, ni se lo cuenta en la prueba.
-  expect(mockEnter).not.toHaveBeenCalled();
   expect((await loadPushHistory()).times).toBe(1);
   // Al día siguiente sí, hasta tres veces en total.
   for (const again of [true, true, false]) {

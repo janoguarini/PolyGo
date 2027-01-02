@@ -1,6 +1,6 @@
 import { defineStrings } from '@/i18n';
 
-/** Los pedidos de permiso de la prueba «permiso-al-registro»: el registro, la racha perdida y el rango. */
+/** Los pedidos de permiso: el registro, la racha perdida y el rango. */
 export const pushAskStrings = defineStrings({
   es: {
     signupTitle: '¿A qué hora vas a defender tu racha?',

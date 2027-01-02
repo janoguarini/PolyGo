@@ -272,7 +272,7 @@ export function DailyCelebration({
 
 /**
  * Prueba «avisos-en-racha», grupo B. «Sí» abre el permiso del sistema y sigue con lo que respondan;
- * «Ahora no» no lo abre (la ventana de siempre puede volver a ofrecerlo a los 3 días).
+ * «Ahora no» no lo abre (se puede volver a ofrecer al perder la racha o al subir de rango).
  */
 function PushQuestion({ onContinue }: { onContinue: () => void }) {
   const styles = useStyles();

@@ -238,7 +238,7 @@ const CHANNEL_BY_KIND: Record<NotificationKind, string> = {
   trial: CHANNEL_ID,
 };
 
-/** El calendario nuevo (prueba «avisos-nuevos»). Sin esto, el de siempre. */
+/** Lo que necesita el calendario nuevo. Mientras falte, el de siempre. */
 export interface CalendarInput {
   ctx: PlanContext;
   lastMoment: boolean;

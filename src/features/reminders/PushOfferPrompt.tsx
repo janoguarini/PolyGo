@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 
 import { Button, Text, colors, radii, spacing, themedStyles } from '@/design-system';
-import { useAuth } from '@/features/auth/AuthProvider';
 import { openPushAsk, releasePushAsk } from '@/features/push/openAsk';
 import { useStrings } from '@/i18n';
 import { track } from '@/lib/analytics';
@@ -19,10 +18,9 @@ const DELAY_MS = 1200;
 
 /**
  * Ofrece los avisos al volver a una pestaña después de la primera lección, repaso o partida (cuándo:
- * features/push/ask.ts). Sólo «Sí» abre el permiso del sistema. Si ya está decidido, no aparece.
+ * features/push/ask.ts), sólo a quien nunca vio un pedido. Sólo «Sí» abre el permiso del sistema.
  */
 export function PushOfferPrompt({ enabled }: { enabled: boolean }) {
-  const userId = useAuth().session?.user.id;
   const [visible, setVisible] = useState(false);
   const onTabs = useSegments()[0] === '(tabs)';
   const ready = enabled && remindersSupported && onTabs;
@@ -33,7 +31,7 @@ export function PushOfferPrompt({ enabled }: { enabled: boolean }) {
     const id = setTimeout(() => {
       void (async () => {
         const practiceTimes = await loadPracticeTimes();
-        if (!(await openPushAsk('prompt', userId, () => cancelled, practiceTimes))) return;
+        if (!(await openPushAsk('prompt', () => cancelled, practiceTimes))) return;
         if (cancelled) return releasePushAsk();
         setVisible(true);
       })();
@@ -42,7 +40,7 @@ export function PushOfferPrompt({ enabled }: { enabled: boolean }) {
       cancelled = true;
       clearTimeout(id);
     };
-  }, [ready, userId]);
+  }, [ready]);
 
   useEffect(() => (visible ? releasePushAsk : undefined), [visible]);
 

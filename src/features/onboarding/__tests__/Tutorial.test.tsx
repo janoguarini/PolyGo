@@ -69,15 +69,6 @@ jest.mock('expo-notifications', () => ({
   getPermissionsAsync: async () => ({ granted: mockGranted, canAskAgain: true }),
 }));
 let mockGranted = false;
-let mockVariant: string | null = null;
-const mockEligible = jest.fn();
-jest.mock('@/features/experiments', () => ({
-  EXPERIMENTS: { signupPermission: 'permiso-al-registro' },
-  useExperiment: (_: string, eligible: boolean | null) => {
-    mockEligible(eligible);
-    return { variant: eligible ? mockVariant : null };
-  },
-}));
 const mockSave = jest.fn();
 jest.mock('@/features/reminders/hooks', () => ({
   useSaveReminderPrefs: () => async (p: unknown) => mockSave(p),
@@ -99,8 +90,8 @@ beforeEach(() => {
   mockCourse = 'en-from-es';
   mockStore.clear();
   __forgetPushHistory();
-  mockGranted = false;
-  mockVariant = null;
+  // Ya con permiso: del juego pasa directo al cartel. La pantalla de la hora tiene sus pruebas abajo.
+  mockGranted = true;
   mockRequest.mockReturnValue('granted');
 });
 afterEach(() => jest.useRealTimers());
@@ -192,8 +183,11 @@ it('al rehacerlo no promete otra vez las Polys', async () => {
   expect(screen.queryByText('+100 Polys de bienvenida')).toBeNull();
 });
 
-describe('prueba «permiso-al-registro»', () => {
+describe('la hora de los avisos', () => {
   const ASK = '¿A qué hora vas a defender tu racha?';
+  beforeEach(() => {
+    mockGranted = false;
+  });
   const skip = async () => {
     await render(<Tutorial userId="u1" />, { wrapper });
     await wait(10);
@@ -202,7 +196,6 @@ describe('prueba «permiso-al-registro»', () => {
   };
 
   it('elegir guarda la hora, después abre el permiso y sigue con el cartel', async () => {
-    mockVariant = 'test';
     const order: string[] = [];
     mockSave.mockImplementation(() => order.push('hora'));
     mockRequest.mockImplementation(() => (order.push('permiso'), 'denied'));
@@ -223,7 +216,6 @@ describe('prueba «permiso-al-registro»', () => {
   });
 
   it('«Ahora no» no gasta el permiso y cuenta una vez', async () => {
-    mockVariant = 'test';
     await skip();
     await fireEvent.press(screen.getByText('Ahora no'));
     await wait(10);
@@ -232,11 +224,7 @@ describe('prueba «permiso-al-registro»', () => {
     expect(screen.queryByText(ASK)).toBeNull();
   });
 
-  it('no aparece sin la prueba, con el permiso dado ni al rehacer el tutorial', async () => {
-    await skip();
-    expect(screen.queryByText(ASK)).toBeNull();
-    await screen.unmount();
-    mockVariant = 'test';
+  it('no aparece con el permiso dado ni al rehacer el tutorial', async () => {
     mockGranted = true;
     await skip();
     expect(screen.queryByText(ASK)).toBeNull();
