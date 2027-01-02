@@ -5,7 +5,7 @@ import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
 
 import { Text, colors, radii, spacing, themedStyles } from '@/design-system';
 import { useStrings } from '@/i18n';
-import { useLanguageName } from '@/i18n/languages';
+import { useLanguageName, useLanguageShortName } from '@/i18n/languages';
 import { learnStrings } from '@/i18n/screens/learn';
 import { popIn, useInstantPress } from '@/lib/motion';
 import { useDeferredMount } from '@/lib/useDeferredMount';
@@ -28,6 +28,7 @@ export function CourseMenu({
   const styles = useStyles();
   const t = useStrings(learnStrings);
   const languageName = useLanguageName();
+  const shortName = useLanguageShortName();
   const reduceMotion = useReducedMotion();
   // La lista queda cargada aunque el globo esté cerrado: al abrirlo ya está. Se pide un rato después de
   // abrir Aprender (son los caminos de todos los idiomas, ~885 KB): no compite con el primer dibujo.
@@ -61,7 +62,7 @@ export function CourseMenu({
           style={({ pressed }) => [styles.language, pressed && styles.pressed]}
         >
           <Text style={styles.flag}>{language.flag}</Text>
-          {/* Nombres largos («CHINO MANDARÍN») se achican para leerse enteros junto a energía, Polys y racha. */}
+          {/* El nombre corto («CHINO»; el entero está en la lista). Si aun así no entra, se achica. */}
           <Text
             variant="overline"
             color="primarySoft"
@@ -70,7 +71,7 @@ export function CourseMenu({
             minimumFontScale={0.6}
             style={styles.name}
           >
-            {name.toUpperCase()}
+            {shortName(language.code).toUpperCase()}
             {beta ? ' · BETA' : ''}
           </Text>
           <ChevronDown

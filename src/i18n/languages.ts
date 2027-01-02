@@ -70,6 +70,11 @@ export function languageShortName(code: string | null | undefined, ui: Interface
 export const getLanguageName = (code: string | null | undefined) =>
   languageName(code, getInterfaceLanguage());
 
+export function useLanguageShortName() {
+  const ui = useInterfaceLanguage();
+  return (code: string | null | undefined) => languageShortName(code, ui);
+}
+
 export function useLanguageName() {
   const ui = useInterfaceLanguage();
   return (code: string | null | undefined) => languageName(code, ui);
